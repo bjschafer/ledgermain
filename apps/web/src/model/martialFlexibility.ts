@@ -20,7 +20,9 @@ export function combatFeatsForMartialFlexibility(refData: RefData): Feat[] {
 /**
  * Cheap HTML->text preview for a picker row, truncated to a one-line
  * benefit summary. Same idiom as the engine's per-catalog `plainTextPreview`
- * helpers (e.g. `packages/engine/src/ninja-tricks.ts`).
+ * helpers (e.g. `packages/engine/src/ninja-tricks.ts`). Starts at the
+ * "Benefit(s):" heading when there is one: the flavor line and the
+ * prerequisites ahead of it would otherwise fill the whole budget.
  */
 export function featBenefitSummary(html: string, max = 160): string {
   const text = html
@@ -30,5 +32,7 @@ export function featBenefitSummary(html: string, max = 160): string {
     .replace(/&gt;/g, ">")
     .replace(/\s+/g, " ")
     .trim();
-  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+  const benefit = /\bBenefits?\s*:\s*/i.exec(text);
+  const body = benefit ? text.slice(benefit.index + benefit[0].length) : text;
+  return body.length > max ? `${body.slice(0, max - 1).trimEnd()}…` : body;
 }

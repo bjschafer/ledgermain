@@ -8,6 +8,7 @@ import {
   featBenefitSummary,
 } from "../../model/martialFlexibility.js";
 import { buildPrereqContext, evaluatePrereqs } from "../../model/prereqs.js";
+import { FeatureDescription } from "../builder/ClassFeaturesList.js";
 import { PrereqChecklist } from "../builder/FeatEntry.js";
 import { SearchMiss } from "../builder/SearchMiss.js";
 import { Dialog } from "../Dialog.js";
@@ -129,6 +130,7 @@ export function MartialFlexibilityDialog({
                           </div>
                         ) : null}
                         <PrereqChecklist res={res} />
+                        {feat.description ? <FeatureDescription html={feat.description} /> : null}
                       </div>
                       <TipButton
                         className={`pick-btn ${isBorrowed ? "remove" : "add"}`}

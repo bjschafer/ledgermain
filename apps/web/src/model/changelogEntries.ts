@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-28-martial-flexibility-description",
+    date: "2026-11-28",
+    title: "Read the whole feat before you borrow it",
+    note: "Each feat in the martial flexibility picker now has a description you can open to read the full rules text, and its one line summary starts with what the feat does instead of running out partway through the requirements.",
+  },
+  {
     id: "2026-11-27-counts-as",
     date: "2026-11-27",
     title: "Abilities that count as something else",

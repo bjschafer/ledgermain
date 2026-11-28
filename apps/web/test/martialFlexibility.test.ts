@@ -90,6 +90,11 @@ describe("featBenefitSummary() — plain-text picker-row preview", () => {
   it("leaves short text under the max untouched", () => {
     expect(featBenefitSummary("<p>Short.</p>", 50)).toBe("Short.");
   });
+
+  it("starts at the Benefits heading, skipping flavor text and prerequisites", () => {
+    const summary = featBenefitSummary(featByName("Power Attack").description ?? "");
+    expect(summary.startsWith("You can choose to take a -1 penalty")).toBe(true);
+  });
 });
 
 describe("buildPrereqContext() drives the SAME evaluatePrereqs the builder uses", () => {
