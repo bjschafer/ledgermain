@@ -62,7 +62,6 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
         ) : undefined
       }
     >
-
       {(disabledAbilities.length > 0 || zeroAbilities.length > 0 || dying) && (
         <ul className="cond-notes affliction-warnings">
           {disabledAbilities.map((id) => (
