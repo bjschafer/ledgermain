@@ -9,17 +9,46 @@
 
 import type { CollectionId } from "../shared/collections.js";
 import { COLLECTIONS, collectionCode } from "../shared/collections.js";
+import { featFacetTags } from "../shared/facets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
 
-/** `null` means "no restriction" for both facets. */
+/** `null` means "no restriction" for every facet. */
 export interface SearchFilter {
   query: string;
   collection: CollectionId | null;
   /** Spell level; only meaningful while `collection === "spells"`. */
   level: number | null;
+  /** One of `FEAT_TYPES`; only meaningful while `collection === "feats"`. */
+  featType: string | null;
 }
 
-export const EMPTY_FILTER: SearchFilter = { query: "", collection: null, level: null };
+export const EMPTY_FILTER: SearchFilter = {
+  query: "",
+  collection: null,
+  level: null,
+  featType: null,
+};
+
+/**
+ * The feat tags offered as filters: the rulebooks' feat types. Foundry also
+ * tags some feats `Offensive`, `Defensive`, `Ranged` and the like, but applies
+ * those to only a fraction of the feats they describe, so a filter on one
+ * would silently miss most of its matches.
+ */
+export const FEAT_TYPES = [
+  "Combat",
+  "Critical",
+  "Style",
+  "Teamwork",
+  "Metamagic",
+  "Item Creation",
+  "Grit",
+  "Panache",
+  "Performance",
+  "Story",
+  "Racial",
+  "Mythic",
+] as const;
 
 export interface SearchResult {
   /** The rendered slice, capped at the caller's limit. */
@@ -96,6 +125,9 @@ export function searchIndex(
   for (const entry of entries) {
     if (filter.collection !== null && entry.collection !== filter.collection) continue;
     if (filter.level !== null && entry.level !== filter.level) continue;
+    if (filter.featType !== null && !featFacetTags(entry.facet).includes(filter.featType)) {
+      continue;
+    }
     const rank = query ? rankKeys(nameKey(entry), query) : 0;
     if (rank < 0) continue;
     matches.push({ entry, rank });
@@ -128,4 +160,19 @@ export function spellLevels(entries: readonly IndexEntry[]): number[] {
   const levels = new Set<number>();
   for (const entry of entries) if (entry.collection === "spells") levels.add(entry.level);
   return [...levels].sort((a, b) => a - b);
+}
+
+/** Each of `FEAT_TYPES` some feat carries, in that order, with its feat count. */
+export function featTypeCounts(
+  entries: readonly IndexEntry[],
+): { featType: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const entry of entries) {
+    if (entry.collection !== "feats") continue;
+    for (const tag of featFacetTags(entry.facet)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return FEAT_TYPES.flatMap((featType) => {
+    const count = counts.get(featType);
+    return count === undefined ? [] : [{ featType, count }];
+  });
 }

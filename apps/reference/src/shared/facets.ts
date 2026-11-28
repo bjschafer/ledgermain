@@ -42,9 +42,20 @@ export function spellFacet(spell: Spell, classNames: Record<string, string>): st
   return joinDot([head, shown.length > 0 ? shown.join(", ") : null]);
 }
 
-/** e.g. `Combat` — the feat's tags, which are what players filter on by eye. */
+const FEAT_TAG_SEPARATOR = ", ";
+
+/**
+ * e.g. `Combat` — the feat's tags, which are what players filter on by eye.
+ * The search page's feat-type filter reads them back with `featFacetTags`, so
+ * the index carries no separate tag column.
+ */
 export function featFacet(feat: Feat): string {
-  return feat.tags.length > 0 ? feat.tags.join(", ") : "Feat";
+  return feat.tags.length > 0 ? feat.tags.join(FEAT_TAG_SEPARATOR) : "Feat";
+}
+
+/** The tags a `featFacet` string was built from. No tag contains the separator. */
+export function featFacetTags(facet: string): string[] {
+  return facet.split(FEAT_TAG_SEPARATOR);
 }
 
 /** e.g. `1d8 19–20/×2 · martial melee`. */

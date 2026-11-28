@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
 import { COLLECTIONS } from "../src/shared/collections.js";
@@ -109,6 +110,17 @@ describe("generated index", () => {
       readFileSync(join(refDir, shardPath("feats", bucketForId("cleave", numBuckets))), "utf8"),
     ) as Record<string, Feat>;
     expect(shard.cleave?.prerequisites.feats.map((ref) => ref.id)).toContain("power-attack");
+  });
+
+  it("finds feats for every feat-type filter, so a renamed tag can't drop a chip", () => {
+    const offered = featTypeCounts(index.entries).map((t) => t.featType);
+    expect(offered).toEqual([...FEAT_TYPES]);
+    const combat = searchIndex(
+      index.entries,
+      { query: "power attack", collection: "feats", level: null, featType: "Combat" },
+      5,
+    );
+    expect(combat.entries[0]?.id).toBe("power-attack");
   });
 
   it("names every spellcasting class tag a spell lists", () => {

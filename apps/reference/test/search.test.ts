@@ -3,6 +3,7 @@ import { describe, expect, it } from "bun:test";
 import {
   countByCollection,
   EMPTY_FILTER,
+  featTypeCounts,
   matchRank,
   searchIndex,
   spellLevels,

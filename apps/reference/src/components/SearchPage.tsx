@@ -1,7 +1,13 @@
 import { useMemo, useRef, type Dispatch, type Ref, type SetStateAction } from "react";
 
 import { detailHref } from "../hooks/useHashRoute.js";
-import { countByCollection, searchIndex, spellLevels, type SearchFilter } from "../model/search.js";
+import {
+  countByCollection,
+  featTypeCounts,
+  searchIndex,
+  spellLevels,
+  type SearchFilter,
+} from "../model/search.js";
 import {
   COLLECTION_BADGE,
   COLLECTION_LABEL,
@@ -26,12 +32,18 @@ export function SearchPage({
 
   const counts = useMemo(() => countByCollection(index.entries), [index]);
   const levels = useMemo(() => spellLevels(index.entries), [index]);
+  const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
   const results = useMemo(() => searchIndex(index.entries, filter, RESULT_CAP), [index, filter]);
 
   const browsing = filter.query.trim() === "" && filter.collection === null;
 
   const setCollection = (collection: CollectionId | null) =>
-    setFilter((f) => ({ ...f, collection, level: collection === "spells" ? f.level : null }));
+    setFilter((f) => ({
+      ...f,
+      collection,
+      level: collection === "spells" ? f.level : null,
+      featType: collection === "feats" ? f.featType : null,
+    }));
 
   return (
     <div className="search-page">
@@ -93,6 +105,31 @@ export function SearchPage({
               onClick={() => setFilter((f) => ({ ...f, level }))}
             >
               {level}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {filter.collection === "feats" && (
+        <div className="chip-row" role="group" aria-label="Filter by feat type">
+          <button
+            type="button"
+            className="chip is-small"
+            aria-pressed={filter.featType === null}
+            onClick={() => setFilter((f) => ({ ...f, featType: null }))}
+          >
+            Any type
+          </button>
+          {featTypes.map(({ featType, count }) => (
+            <button
+              key={featType}
+              type="button"
+              className="chip is-small"
+              aria-pressed={filter.featType === featType}
+              onClick={() => setFilter((f) => ({ ...f, featType }))}
+            >
+              {featType}
+              <span className="chip-count">{count}</span>
             </button>
           ))}
         </div>
