@@ -23,4 +23,18 @@ describe("creatureAbilityRows", () => {
     expect(rows[0]).toEqual({ id: "str", label: "Str", score: 16, mod: "+3" });
     expect(rows[3]).toEqual({ id: "int", label: "Int", score: 2, mod: "-4" });
   });
+
+  it("shows the rules score and tags an afflicted ability", () => {
+    // Engine's derived Dex for 17 with 3 damage: 17 - 2 = 15 (+2).
+    const abilities = { ...makeAbilities(), dex: { score: 15, mod: 2 } };
+    const rows = creatureAbilityRows(abilities, { abilityDamage: { dex: 3 } });
+    expect(rows[1]).toEqual({
+      id: "dex",
+      label: "Dex",
+      score: 17,
+      mod: "+2",
+      afflictions: "3 damage",
+    });
+    expect(rows[0]!.afflictions).toBeUndefined();
+  });
 });

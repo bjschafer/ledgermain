@@ -186,12 +186,13 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
           <div className="stat-group-rule" />
         </div>
         <div className="stat-group-grid stat-group-grid--3">
-          {creatureAbilityRows(familiar.abilities).map((a) => (
+          {creatureAbilityRows(familiar.abilities, doc.live.familiar).map((a) => (
             <StatSeal
               key={a.id}
               label={a.label}
               value={`${a.score} (${a.mod})`}
-              className="seal--compact"
+              foot={a.afflictions}
+              className={a.afflictions ? "seal--compact seal--afflicted" : "seal--compact"}
             />
           ))}
         </div>

@@ -50,8 +50,8 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
   {
     id: "2026-11-28-creature-ability-damage",
     date: "2026-11-28",
-    title: "Ability damage on familiars and companions",
-    note: "Your familiar, animal companion, phantom, and eidolon each track their own ability damage, drain, and penalties, right on their panel. A poisoned familiar's lost Dexterity comes off its AC, Reflex save, attacks, and skills, and a companion's lost Constitution comes off its hit points. Damage heals a point a day with the rest of your New Day.",
+    title: "Clearer ability damage, now on familiars and companions too",
+    note: "An ability with damage, drain, or a penalty on it is outlined on your sheet and says how many points it has, even a single point of damage that won't lower the modifier until the second. The score no longer drops when only the modifier should, and the modifier turns green or red when a buff or damage moves it. Your familiar, animal companion, phantom, and eidolon each track their own ability damage, drain, and penalties, right on their panel. A poisoned familiar's lost Dexterity comes off its AC, Reflex save, attacks, and skills, and a companion's lost Constitution comes off its hit points. Damage heals a point a day with the rest of your New Day.",
   },
   {
     id: "2026-11-28-martial-flexibility-description",

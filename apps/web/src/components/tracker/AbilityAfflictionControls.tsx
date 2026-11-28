@@ -5,8 +5,12 @@ import { ABILITY_IDS } from "@pf1/schema";
 
 import { NumberField } from "../builder/NumberField.js";
 import { TipButton } from "../InfoTip.js";
-import type { AbilityAfflictionKind, ActiveAbilityAffliction } from "../../model/afflictions.js";
-import { ABILITY_NAMES, signed } from "../../model/names.js";
+import {
+  afflictionEffectLabel,
+  type AbilityAfflictionKind,
+  type ActiveAbilityAffliction,
+} from "../../model/afflictions.js";
+import { ABILITY_NAMES } from "../../model/names.js";
 
 const KINDS: readonly AbilityAfflictionKind[] = ["damage", "drain", "penalty"];
 
@@ -25,9 +29,7 @@ export function AfflictionList({
           <div className="res-main">
             <div className="res-name">{ABILITY_NAMES[ability]}</div>
             <div className="res-sub">
-              {kind === "drain"
-                ? `drain · score ${signed(-points)}`
-                : `${kind} · ${signed(-Math.floor(points / 2))} mod`}
+              {kind} · {afflictionEffectLabel(kind, points)}
             </div>
           </div>
           <NumberField

@@ -2831,6 +2831,35 @@ a:focus-visible,
   color: var(--faint);
 }
 
+/* Same higher/lower cue as a seal's baseline tint, on the modifier. */
+.ability-pip .ap-mod[data-tint="higher"] {
+  color: var(--sage);
+}
+
+.ability-pip .ap-mod[data-tint="lower"] {
+  color: var(--oxblood-ink);
+}
+
+/* Damage, drain or penalty on this ability, even when it hasn't moved the
+   modifier yet (1 point of damage does nothing until the second). */
+.ability-pip--afflicted {
+  border-color: var(--oxblood-ink);
+}
+
+.ability-pip .ap-afflict {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--oxblood-ink);
+}
+
+.seal--afflicted {
+  border-color: var(--oxblood-ink);
+}
+
+.seal--afflicted .seal-foot {
+  color: var(--oxblood-ink);
+}
+
 /* saves + AC line block */
 .sheet h3 {
   font-size: 0.8125rem;

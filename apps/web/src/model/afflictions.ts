@@ -18,6 +18,7 @@
 import { ABILITY_IDS } from "@pf1/schema";
 import type { AbilityAfflictions, AbilityId, CharacterDoc, DerivedSheet } from "@pf1/schema";
 
+import { ABILITY_NAMES } from "./names.js";
 import { CREATURE_KEYS, type CreatureBuildKey } from "./creatureChanges.js";
 
 /** The three PF1 ability-affliction flavors this module edits. */
@@ -203,16 +204,37 @@ export function disabledByDamageLabel(ability: AbilityId): string {
 }
 
 /**
- * Per-ability "unconscious/helpless" warning (PF1 RAW: Str/Dex/Con damage
- * reaching the current score) or "unable to act coherently" (Int/Wis/Cha).
- * Damage does not lower the score, but the engine's damage modifier-math
- * subtracts `2*floor(points/2)` from the derived score as an implementation
- * trick, so this backs that out to recover the actual current score before
- * comparing, rather than comparing against the already-reduced total (which
- * would trigger far too early).
+ * The score the rules say `ability` has. Damage and penalty never lower the
+ * score (CRB p. 555), but the engine subtracts `2*floor(points/2)` of each
+ * from the derived score to land the modifier exactly, so this adds that back.
+ * Drain genuinely lowers the score and stays in.
  */
-function damageReachesScore(damage: number, derivedScore: number): boolean {
-  return damage > 0 && damage >= derivedScore + 2 * Math.floor(damage / 2);
+function rulesScore(
+  holder: AbilityAfflictions | undefined,
+  ability: AbilityId,
+  derivedScore: number,
+): number {
+  const evenPart = (points: number) => 2 * Math.floor(points / 2);
+  return (
+    derivedScore +
+    evenPart(pointsIn(holder, "damage", ability)) +
+    evenPart(pointsIn(holder, "penalty", ability))
+  );
+}
+
+/**
+ * Per-ability "unconscious/helpless" warning (PF1 RAW: Str/Dex/Con damage
+ * reaching the current score) or "unable to act coherently" (Int/Wis/Cha),
+ * compared against the rules score rather than the engine's reduced one, which
+ * would trigger far too early.
+ */
+function damageReachesScore(
+  holder: AbilityAfflictions | undefined,
+  ability: AbilityId,
+  derivedScore: number,
+): boolean {
+  const damage = pointsIn(holder, "damage", ability);
+  return damage > 0 && damage >= rulesScore(holder, ability, derivedScore);
 }
 
 /** {@link damageReachesScore} for the character's own sheet. */
@@ -221,10 +243,44 @@ export function isDisabledByDamage(
   derived: DerivedSheet,
   ability: AbilityId,
 ): boolean {
-  return damageReachesScore(
-    getAbilityAffliction(doc, "damage", ability),
-    derived.abilities[ability].total,
-  );
+  return damageReachesScore(doc.live, ability, derived.abilities[ability].total);
+}
+
+/** What one affliction does right now, e.g. "−1 mod", "score −2", "no penalty until 2 points". */
+export function afflictionEffectLabel(kind: AbilityAfflictionKind, points: number): string {
+  if (kind === "drain") return `score −${points}`;
+  const modPenalty = Math.floor(points / 2);
+  return modPenalty === 0 ? "no penalty until 2 points" : `−${modPenalty} mod`;
+}
+
+/** How an afflicted ability should read on a stat tile. */
+export interface AfflictedAbilityDisplay {
+  /** The score as the rules read it: drain lowers it, damage and penalty don't. */
+  score: number;
+  /** One short tag per affliction, e.g. "1 damage". */
+  tags: string[];
+  /** One sentence per affliction, for a tooltip. */
+  detail: string;
+}
+
+/** Display for an ability with damage, drain or penalty on it; undefined when it has none. */
+export function afflictedAbilityDisplay(
+  holder: AbilityAfflictions | undefined,
+  ability: AbilityId,
+  derivedScore: number,
+): AfflictedAbilityDisplay | undefined {
+  const active = listAfflictions(holder).filter((a) => a.ability === ability);
+  if (active.length === 0) return undefined;
+  return {
+    score: rulesScore(holder, ability, derivedScore),
+    tags: active.map((a) => `${a.points} ${a.kind}`),
+    detail: active
+      .map(
+        (a) =>
+          `${a.points} ${ABILITY_NAMES[ability]} ${a.kind}: ${afflictionEffectLabel(a.kind, a.points)}.`,
+      )
+      .join(" "),
+  };
 }
 
 /** True when total negative levels have reached/exceeded the character's Hit Dice (= level here). */
@@ -276,9 +332,7 @@ export function creatureAfflictionWarnings(
 ): { disabled: AbilityId[]; zero: { ability: AbilityId; effect: string }[] } {
   const live = doc.live[key];
   return {
-    disabled: ABILITY_IDS.filter((id) =>
-      damageReachesScore(pointsIn(live, "damage", id), abilities[id].score),
-    ),
+    disabled: ABILITY_IDS.filter((id) => damageReachesScore(live, id, abilities[id].score)),
     zero: zeroWarnings((id) => abilities[id].score),
   };
 }

@@ -18,6 +18,7 @@ import type {
 } from "@pf1/schema";
 
 import { useFlashKey } from "../hooks/useFlashKey.js";
+import { afflictedAbilityDisplay } from "../model/afflictions.js";
 import { baselineSheet } from "../model/baseline.js";
 import { ABILITY_IDS } from "../model/doc.js";
 import { bypassChipLabel, bypassTip } from "../model/drBypassDisplay.js";
@@ -262,15 +263,26 @@ export function Sheet({
       <div className="ability-strip">
         {ABILITY_IDS.map((id) => {
           const a = sheet.abilities[id];
+          const afflicted = afflictedAbilityDisplay(doc.live, id, a.total);
+          const baseMod = baseline.abilities[id].mod;
+          const tint = a.mod === baseMod ? undefined : a.mod > baseMod ? "higher" : "lower";
+          const score = afflicted?.score ?? a.total;
           return (
             <InfoTip
-              className="ability-pip"
+              className={afflicted ? "ability-pip ability-pip--afflicted" : "ability-pip"}
               key={id}
-              content={`Total ${a.total}, from a base of ${a.base} before racial and other modifiers`}
+              content={`Total ${score}, from a base of ${a.base} before racial and other modifiers.${afflicted ? ` ${afflicted.detail}` : ""}`}
             >
               <div className="ap-abbr">{ABILITY_ABBR[id]}</div>
-              <div className="ap-mod num">{signed(a.mod)}</div>
-              <div className="ap-score num">{a.total}</div>
+              <div className="ap-mod num" data-tint={tint}>
+                {signed(a.mod)}
+              </div>
+              <div className="ap-score num">{score}</div>
+              {afflicted?.tags.map((tag) => (
+                <div key={tag} className="ap-afflict">
+                  {tag}
+                </div>
+              ))}
             </InfoTip>
           );
         })}

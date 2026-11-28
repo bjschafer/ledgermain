@@ -5,6 +5,7 @@ import { loadRefData } from "@pf1/data-pipeline";
 
 import { addClass, createEmptyDoc, setClassLevel } from "../src/model/doc.js";
 import {
+  afflictedAbilityDisplay,
   abilityZeroWarnings,
   activeAbilityAfflictions,
   activeCreatureAfflictions,
@@ -306,5 +307,38 @@ describe("a tracked creature's own afflictions", () => {
       disabled: ["dex"],
       zero: [{ ability: "dex", effect: "paralyzed" }],
     });
+  });
+});
+
+describe("afflictedAbilityDisplay()", () => {
+  it("is absent for an ability with nothing on it", () => {
+    expect(afflictedAbilityDisplay(doc().live, "dex", 18)).toBeUndefined();
+  });
+
+  it("flags a single point of damage even though the modifier hasn't moved", () => {
+    const d = setAbilityAffliction(fighterAt(1, { dex: 18 }), "damage", "dex", 1);
+    const sheet = compute(d, ref);
+    expect(sheet.abilities.dex.mod).toBe(4);
+    expect(afflictedAbilityDisplay(d.live, "dex", sheet.abilities.dex.total)).toEqual({
+      score: 18,
+      tags: ["1 damage"],
+      detail: "1 Dexterity damage: no penalty until 2 points.",
+    });
+  });
+
+  it("shows the rules score: damage and penalty leave it alone, drain lowers it", () => {
+    let d = fighterAt(1, { dex: 18 });
+    d = setAbilityAffliction(d, "damage", "dex", 3);
+    d = setAbilityAffliction(d, "drain", "dex", 2);
+    d = setAbilityAffliction(d, "penalty", "dex", 2);
+    const sheet = compute(d, ref);
+    // 18 - 2 drain = 16 (+3); -1 for damage, -1 for penalty = +1.
+    expect(sheet.abilities.dex.mod).toBe(1);
+    const shown = afflictedAbilityDisplay(d.live, "dex", sheet.abilities.dex.total)!;
+    expect(shown.score).toBe(16);
+    expect(shown.tags).toEqual(["3 damage", "2 drain", "2 penalty"]);
+    expect(shown.detail).toBe(
+      "3 Dexterity damage: −1 mod. 2 Dexterity drain: score −2. 2 Dexterity penalty: −1 mod.",
+    );
   });
 });

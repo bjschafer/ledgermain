@@ -15,6 +15,7 @@ import {
 } from "@pf1/engine";
 import type { AbilityId, CharacterDoc, DerivedAbilityDC, DerivedSheet, RefData } from "@pf1/schema";
 
+import { afflictedAbilityDisplay } from "./afflictions.js";
 import { abilityTypeSuffix } from "./abilityTypes.js";
 import { ABILITY_IDS } from "./doc.js";
 import { bypassLine } from "./drBypassDisplay.js";
@@ -444,7 +445,8 @@ export function buildPrintSheet(
     header: buildHeader(doc, sheet, refData),
     abilities: ABILITY_IDS.map((id) => {
       const a = sheet.abilities[id];
-      return { id, abbr: ABILITY_ABBR[id], total: a.total, mod: signed(a.mod) };
+      const total = afflictedAbilityDisplay(doc.live, id, a.total)?.score ?? a.total;
+      return { id, abbr: ABILITY_ABBR[id], total, mod: signed(a.mod) };
     }),
     saves: (["fort", "ref", "will"] as const).map((k) => ({
       label: SAVE_NAMES[k],

@@ -192,12 +192,13 @@ export function EidolonPanel({ doc, refData, update }: BuilderProps) {
           <div className="stat-group-rule" />
         </div>
         <div className="stat-group-grid stat-group-grid--3">
-          {creatureAbilityRows(eidolon.abilities).map((a) => (
+          {creatureAbilityRows(eidolon.abilities, doc.live.eidolon).map((a) => (
             <StatSeal
               key={a.id}
               label={a.label}
               value={`${a.score} (${a.mod})`}
-              className="seal--compact"
+              foot={a.afflictions}
+              className={a.afflictions ? "seal--compact seal--afflicted" : "seal--compact"}
             />
           ))}
         </div>

@@ -176,12 +176,13 @@ export function PhantomPanel({ doc, refData, update }: BuilderProps) {
           <div className="stat-group-rule" />
         </div>
         <div className="stat-group-grid stat-group-grid--3">
-          {creatureAbilityRows(phantom.abilities).map((a) => (
+          {creatureAbilityRows(phantom.abilities, doc.live.phantom).map((a) => (
             <StatSeal
               key={a.id}
               label={a.label}
               value={`${a.score} (${a.mod})`}
-              className="seal--compact"
+              foot={a.afflictions}
+              className={a.afflictions ? "seal--compact seal--afflicted" : "seal--compact"}
             />
           ))}
         </div>
