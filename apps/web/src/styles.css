@@ -4003,11 +4003,61 @@ a:focus-visible,
 
 /* Two labelled number fields and nothing else — no name column for the
    controls to line up with, so this one keeps `.res-row`'s old centering.
-   Qualified so it outranks `.res-row`, which is defined later in this file. */
+   Qualified so it outranks `.res-row`, which is defined later in this file.
+   Flush left: it sits outside a `.res-list` box, under a flush heading. */
 .res-row.affliction-neglevels {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
+  padding-inline: 0;
+}
+
+.tracker-col .body > h4.tracker-sub:first-child {
+  margin-top: 0;
+}
+
+/* Kind, then ability, then amount. Equal columns keep all six abilities on one
+   line at panel width and line the two chip rows up edge to edge. */
+.affliction-picker {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.affliction-picker .chips {
+  display: grid;
+  gap: 6px;
+}
+
+.affliction-kinds {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.affliction-abilities {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.affliction-picker .chip {
+  padding-inline: 0;
+}
+
+.affliction-abilities .chip {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.affliction-picker .res-add {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
+.affliction-picker .res-add > button {
+  flex: 1 1 auto;
+}
+
+.affliction-picker .hint {
+  margin: 0;
 }
 
 /* buffs */

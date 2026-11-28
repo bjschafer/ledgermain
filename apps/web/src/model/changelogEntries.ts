@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-28-affliction-picker",
+    date: "2026-11-28",
+    title: "Faster ability damage at the table",
+    note: "Adding ability damage, drain, or a penalty is now three taps: pick the kind, pick the ability, and press Add. A line under the buttons says what the kind you picked does. A second hit of the same kind stacks onto what's already there instead of being refused.",
+  },
+  {
     id: "2026-11-28-creature-ability-damage",
     date: "2026-11-28",
     title: "Clearer ability damage, now on familiars and companions too",

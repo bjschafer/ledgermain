@@ -232,7 +232,7 @@ test("the log records more than hit points, and a rest writes one line for the w
   const caret = afflictions.locator(".panel-caret-btn");
   if ((await caret.getAttribute("aria-expanded")) === "false") await caret.click();
   await afflictions.getByLabel("Points").fill("4");
-  await afflictions.getByRole("button", { name: "Add", exact: true }).click();
+  await afflictions.getByRole("button", { name: "Add 4 Strength damage" }).click();
 
   await page.locator("#play-log").scrollIntoViewIfNeeded();
   await expect(logRows(page).first()).toContainText("Took 4 Strength damage");

@@ -62,13 +62,6 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
         ) : undefined
       }
     >
-      {!anyActive ? (
-        <div className="empty">
-          No ability damage/drain/penalty or negative levels. Add one below.
-        </div>
-      ) : (
-        <AfflictionList active={active} onChange={setAffliction} />
-      )}
 
       {(disabledAbilities.length > 0 || zeroAbilities.length > 0 || dying) && (
         <ul className="cond-notes affliction-warnings">
@@ -92,6 +85,10 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
           ) : null}
         </ul>
       )}
+
+      <h4 className="tracker-sub">Ability damage</h4>
+      {active.length > 0 && <AfflictionList active={active} onChange={setAffliction} />}
+      <AddAbilityAffliction active={active} onAdd={setAffliction} />
 
       <h4 className="tracker-sub">Negative levels</h4>
       <div className="res-row affliction-neglevels">
@@ -129,9 +126,6 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
           (no timer is tracked here, remove them yourself once saved off).
         </p>
       </Explainer>
-
-      <h4 className="tracker-sub">Add an ability affliction</h4>
-      <AddAbilityAffliction active={active} onAdd={setAffliction} />
     </Panel>
   );
 }

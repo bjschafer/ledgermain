@@ -4,15 +4,27 @@ import type { AbilityId } from "@pf1/schema";
 import { ABILITY_IDS } from "@pf1/schema";
 
 import { NumberField } from "../builder/NumberField.js";
-import { TipButton } from "../InfoTip.js";
 import {
   afflictionEffectLabel,
   type AbilityAfflictionKind,
   type ActiveAbilityAffliction,
 } from "../../model/afflictions.js";
-import { ABILITY_NAMES } from "../../model/names.js";
+import { ABILITY_ABBR, ABILITY_NAMES } from "../../model/names.js";
 
 const KINDS: readonly AbilityAfflictionKind[] = ["damage", "drain", "penalty"];
+
+const KIND_LABEL: Record<AbilityAfflictionKind, string> = {
+  damage: "Damage",
+  drain: "Drain",
+  penalty: "Penalty",
+};
+
+// PF1 Core Rulebook, Glossary (Ability Score Damage, Penalty, and Drain).
+const KIND_HINT: Record<AbilityAfflictionKind, string> = {
+  damage: "−1 to the modifier per 2 points. Heals 1 point per day of rest.",
+  drain: "Lowers the score itself. Only restoration magic brings it back.",
+  penalty: "−1 to the modifier per 2 points. Ends when its source does.",
+};
 
 /** The tracked afflictions, each with a stepper and a remove button. */
 export function AfflictionList({
@@ -54,7 +66,10 @@ export function AfflictionList({
   );
 }
 
-/** Ability + kind + points picker that adds one new affliction. */
+/**
+ * Kind, ability and points for one affliction. Adding to an ability that
+ * already has that kind tracked stacks onto it, the way a second hit does.
+ */
 export function AddAbilityAffliction({
   active,
   onAdd,
@@ -65,52 +80,60 @@ export function AddAbilityAffliction({
   const [ability, setAbility] = useState<AbilityId>("str");
   const [kind, setKind] = useState<AbilityAfflictionKind>("damage");
   const [points, setPoints] = useState(1);
-  const alreadyAdded = active.some((a) => a.ability === ability && a.kind === kind);
+  const amount = Number.isNaN(points) ? 1 : points;
+  const existing = active.find((a) => a.ability === ability && a.kind === kind)?.points ?? 0;
 
   return (
-    <div className="res-add">
-      <select
-        value={ability}
-        onChange={(e) => setAbility(e.target.value as AbilityId)}
-        aria-label="Ability"
-      >
-        {ABILITY_IDS.map((id) => (
-          <option key={id} value={id}>
-            {ABILITY_NAMES[id]}
-          </option>
-        ))}
-      </select>
-      <select
-        value={kind}
-        onChange={(e) => setKind(e.target.value as AbilityAfflictionKind)}
-        aria-label="Kind"
-      >
+    <div className="affliction-picker">
+      <div className="chips affliction-kinds" role="group" aria-label="Kind">
         {KINDS.map((k) => (
-          <option key={k} value={k}>
-            {k}
-          </option>
+          <button
+            key={k}
+            type="button"
+            className="chip"
+            aria-pressed={kind === k}
+            onClick={() => setKind(k)}
+          >
+            {KIND_LABEL[k]}
+          </button>
         ))}
-      </select>
-      <NumberField
-        className="num"
-        size={3}
-        value={points}
-        min={1}
-        commitOnChange
-        onCommit={(n) => setPoints(n)}
-        aria-label="Points"
-      />
-      <TipButton
-        className="pick-btn add"
-        disabled={alreadyAdded}
-        disabledReason="Already tracked: adjust it in the list above"
-        onClick={() => {
-          onAdd(kind, ability, Number.isNaN(points) ? 1 : points);
-          setPoints(1);
-        }}
-      >
-        Add
-      </TipButton>
+      </div>
+      <div className="chips affliction-abilities" role="group" aria-label="Ability">
+        {ABILITY_IDS.map((id) => (
+          <button
+            key={id}
+            type="button"
+            className="chip"
+            aria-pressed={ability === id}
+            aria-label={ABILITY_NAMES[id]}
+            onClick={() => setAbility(id)}
+          >
+            {ABILITY_ABBR[id]}
+          </button>
+        ))}
+      </div>
+      <div className="res-add">
+        <NumberField
+          className="num"
+          size={3}
+          value={points}
+          min={1}
+          commitOnChange
+          onCommit={(n) => setPoints(n)}
+          aria-label="Points"
+        />
+        <button
+          type="button"
+          className="pick-btn add"
+          onClick={() => {
+            onAdd(kind, ability, existing + amount);
+            setPoints(1);
+          }}
+        >
+          Add {amount} {ABILITY_NAMES[ability]} {kind}
+        </button>
+      </div>
+      <p className="hint">{KIND_HINT[kind]}</p>
     </div>
   );
 }
