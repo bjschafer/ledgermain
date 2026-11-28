@@ -24,7 +24,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const counts = useMemo(() => countByCollection(index.entries), [index]);
   const levels = useMemo(() => spellLevels(index.entries), [index]);
   const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
-  const results = useMemo(() => searchIndex(index.entries, filter, RESULT_CAP), [index, filter]);
+  const results = useMemo(() => searchIndex(index.entries, filter, limit), [index, filter, limit]);
 
   const browsing = filter.query.trim() === "" && filter.collection === null;
 
