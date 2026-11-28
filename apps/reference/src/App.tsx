@@ -4,6 +4,7 @@ import { DetailPage } from "./components/DetailPage.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
 import { SearchPage } from "./components/SearchPage.js";
 import { SummonPage } from "./components/SummonPage.js";
+import { WhatsNewPage } from "./components/WhatsNewPage.js";
 import { loadIndex } from "./data/loader.js";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useSearchState } from "./hooks/useSearchState.js";
@@ -11,11 +12,13 @@ import type { RefIndex } from "./shared/indexCodec.js";
 
 export function App() {
   const route = useHashRoute();
+  const onWhatsNew = route.kind === "whats-new";
   const [index, setIndex] = useState<RefIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const search = useSearchState();
 
   useEffect(() => {
+    if (onWhatsNew) return;
     let live = true;
     loadIndex().then(
       (loaded) => live && setIndex(loaded),
@@ -24,7 +27,7 @@ export function App() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [onWhatsNew]);
 
   const inRules = route.kind === "detail" && route.collection === "rules";
 
@@ -60,35 +63,38 @@ export function App() {
             Summons
           </a>
         </nav>
-        <span className="app-version">
-          {index
-            ? `Data: PF1 v${index.meta.dataVersion.split("+")[0]} · content ${index.meta.contentVersion}`
-            : "Loading data…"}
-        </span>
       </header>
 
       <main className="app-main">
-        {error && <p className="notice is-error">Could not load the reference index: {error}</p>}
-        {!error && !index && <p className="notice">Loading the reference index…</p>}
-        {index &&
-          (route.kind === "detail" ? (
-            <DetailPage
-              index={index}
-              collection={route.collection}
-              id={route.id}
-              section={route.section}
-            />
-          ) : route.kind === "rules" ? (
-            <DetailPage index={index} collection="rules" id={index.rulesRoot} />
-          ) : route.kind === "summon" ? (
-            <SummonPage index={index} route={route} />
-          ) : (
-            <SearchPage index={index} search={search} />
-          ))}
+        {route.kind === "whats-new" ? (
+          <WhatsNewPage />
+        ) : (
+          <>
+            {error && (
+              <p className="notice is-error">Could not load the reference index: {error}</p>
+            )}
+            {!error && !index && <p className="notice">Loading the reference index…</p>}
+            {index &&
+              (route.kind === "detail" ? (
+                <DetailPage
+                  index={index}
+                  collection={route.collection}
+                  id={route.id}
+                  section={route.section}
+                />
+              ) : route.kind === "rules" ? (
+                <DetailPage index={index} collection="rules" id={index.rulesRoot} />
+              ) : route.kind === "summon" ? (
+                <SummonPage index={index} route={route} />
+              ) : (
+                <SearchPage index={index} search={search} />
+              ))}
+          </>
+        )}
       </main>
 
       <footer className="app-footer">
-        <span>
+        <div>
           Game content under the{" "}
           <a href="OGL.txt" target="_blank" rel="noreferrer">
             OGL
@@ -98,8 +104,17 @@ export function App() {
             notice
           </a>
           .
-        </span>
+          {!onWhatsNew && index && (
+            <div className="app-version">
+              Data: PF1 v{index.meta.dataVersion.split("+")[0]} · content{" "}
+              {index.meta.contentVersion}
+            </div>
+          )}
+        </div>
         <span className="app-footer-actions">
+          <a href="#/whats-new" aria-current={onWhatsNew ? "page" : undefined}>
+            What&apos;s New
+          </a>
           <FeedbackButton />
           <a href="https://ledgermain.app" target="_blank" rel="noreferrer">
             Ledgermain tracker →

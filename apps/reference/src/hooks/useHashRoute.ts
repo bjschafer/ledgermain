@@ -1,6 +1,5 @@
 /**
- * Hash routing, hand-rolled. Four routes and no history state to keep, so a
- * router library would be more bytes than the whole feature.
+ * Hash routing without history state.
  *
  * The summon route is a stable deep-link contract for external callers (the
  * character sheet will eventually link a cast of Summon Monster straight into a
@@ -34,6 +33,7 @@ export interface SummonRouteParams {
 export type Route =
   | { kind: "search" }
   | { kind: "rules" }
+  | { kind: "whats-new" }
   | { kind: "detail"; collection: CollectionId; id: string; section?: string }
   | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams };
 
@@ -71,6 +71,7 @@ export function parseHash(hash: string): Route {
     };
   }
   if (head === "rules" && !second) return { kind: "rules" };
+  if (head === "whats-new" && !second) return { kind: "whats-new" };
   if (head && second && isCollectionId(head)) {
     const section = new URLSearchParams(query).get("s") || undefined;
     return { kind: "detail", collection: head, id: decodeURIComponent(second), section };

@@ -78,7 +78,7 @@ code {
 
 .app-header {
   display: grid;
-  grid-template: "brand modes version" minmax(64px, auto) / minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template: "brand modes ." minmax(64px, auto) / minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 12px;
   border-bottom: 1px solid var(--line);
@@ -148,8 +148,8 @@ code {
 @media (max-width: 640px) {
   .app-header {
     grid-template:
-      "brand version" auto
-      "modes modes" auto / auto minmax(0, 1fr);
+      "brand" auto
+      "modes" auto / minmax(0, 1fr);
     padding-top: 12px;
   }
 
@@ -167,16 +167,6 @@ code {
   }
 }
 
-/* The pinned dataset is the whole trust story of this site — never hide it. */
-.app-version {
-  grid-area: version;
-  text-align: right;
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.03em;
-  color: var(--faint);
-}
-
 .app-main {
   flex: 1;
   padding: 16px 0 32px;
@@ -185,6 +175,7 @@ code {
 .app-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 4px 16px;
   justify-content: space-between;
   padding: 12px 0 20px;
@@ -193,10 +184,17 @@ code {
   color: var(--muted);
 }
 
+.app-version {
+  margin-top: 4px;
+  font-family: var(--mono);
+  color: var(--faint);
+}
+
 .app-footer-actions {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 4px 12px;
 }
 
 /* --------------------------------------------------------------- feedback -- */
@@ -677,6 +675,32 @@ code {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
+}
+
+/* ------------------------------------------------------------- release notes -- */
+
+.release-notes {
+  max-width: 68ch;
+}
+
+.release-notes section {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.release-notes h2 {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+.release-notes ul {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+}
+
+.release-notes li + li {
+  margin-top: 6px;
 }
 
 /* ------------------------------------------------------------------ rules -- */

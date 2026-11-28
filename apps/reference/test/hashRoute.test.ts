@@ -14,9 +14,10 @@ function summonRoute(hash: string): Extract<Route, { kind: "summon" }> {
 }
 
 describe("parseHash", () => {
-  it("keeps the existing routes", () => {
+  it("recognizes top-level pages and entries, with search as the fallback", () => {
     expect(parseHash("")).toEqual({ kind: "search" });
     expect(parseHash("#/")).toEqual({ kind: "search" });
+    expect(parseHash("#/whats-new")).toEqual({ kind: "whats-new" });
     expect(parseHash("#/spells/fireball")).toEqual({
       kind: "detail",
       collection: "spells",
