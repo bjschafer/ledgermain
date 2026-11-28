@@ -271,11 +271,10 @@ function describeAbilityAfflictions(
     if (drain > 0) line(`drained ${drain} ${name}`, "damage");
     else if (drain < 0) line(`restored ${-drain} ${name}`, "healing");
 
-    const penalty = points(after, "abilityPenalty") - points(before, "abilityPenalty");
-    if (penalty > 0) add(`took a ${penalty} point ${name} penalty`, "affliction", "damage");
-    else if (penalty < 0) {
-      add(`shook off ${plural(-penalty, "point")} of ${name} penalty`, "affliction", "healing");
-    }
+    const penalty = delta("abilityPenalty");
+    if (penalty > 0) line(`took a ${penalty} point ${name} penalty`, "damage");
+    else if (penalty < 0)
+      line(`shook off ${plural(-penalty, "point")} of ${name} penalty`, "healing");
   }
 }
 
