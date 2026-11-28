@@ -877,9 +877,9 @@ function ArcanistExploitActionRow({
   const flatCost = action.cost !== undefined && action.cost > 0;
   const noCost = action.cost === 0;
   // The cost belongs to whichever control states it: a flat cost is already on
-  // the spend button, and a no-cost exploit says so where that button would be.
-  // Only a variable cost ("1 or more points") has nowhere else to appear, since
-  // its button reads a bare "Spend".
+  // the spend button, and a zero-cost exploit's label sits where that button
+  // would be. Only a variable cost ("1 or more points") has nowhere else to
+  // appear, since its button reads a bare "Spend".
   const meta = [action.action, flatCost || noCost ? undefined : action.costLabel]
     .filter(Boolean)
     .join(" · ");
@@ -907,7 +907,7 @@ function ArcanistExploitActionRow({
               Spend {action.cost} {action.cost === 1 ? "point" : "points"}
             </button>
           ) : noCost ? (
-            <span className="res-sub">no cost</span>
+            <span className="res-sub">{action.costLabel}</span>
           ) : (
             <>
               <NumberField
