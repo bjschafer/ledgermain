@@ -70,16 +70,28 @@ sudo pacman -S podman distrobox    # rootless; no daemon, no docker group
 distrobox create --yes --name pf1-e2e --image docker.io/library/ubuntu:24.04 \
   --additional-packages "nodejs npm curl ca-certificates"
 
-# from the repo root; double quotes so $PWD expands on the host, not in the box
+# from the repo root; double quotes so $PWD and the pin expand on the host, not in the box
 distrobox enter --name pf1-e2e -- bash -lc \
-  "sudo npm i -g bun && cd $PWD/apps/web && sudo -E node_modules/.bin/playwright install-deps webkit"
+  "curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs \
+   && sudo npm i -g --prefix /usr/local bun@$(cat .bun-version) \
+   && cd $PWD/apps/web && sudo -E node_modules/.bin/playwright install-deps webkit"
 ```
 
 Ubuntu 24.04 is the pin that matters: it's where `libicu74` and `libxml2.so.2`
-come from, and it's what Playwright's own image uses. bun goes in via `npm i -g`
-so it lands in the container's `/usr/local` — the bun install script would put
-it in `~/.bun`, which is _shared_, and could then shadow the host's
-`/usr/bin/bun`. `PF1_E2E_BOX` overrides the box name.
+come from, and it's what Playwright's own image uses. Its own `nodejs` is 18,
+which Vite 8's engines reject (`^20.19.0 || >=22.12.0`), so the recipe installs
+Node 22 from NodeSource. That matters because `bun run dev` executes Vite's
+`node` shebang with the box's Node, not bun: on Node 18 the dev server dies at
+startup with `SyntaxError: The requested module 'node:util' does not provide an
+export named 'styleText'`, and Playwright reports it only as "webServer was not
+able to start".
+
+bun goes in via `npm i -g --prefix /usr/local` so it lands in the container's
+`/usr/local` ahead of `/usr/bin`; Ubuntu's npm defaults its prefix to `/usr`, so
+without `--prefix` an older `/usr/local/bin/bun` baked into the image shadows the
+new one. The bun install script would put it in `~/.bun`, which is _shared_, and
+could then shadow the host's `/usr/bin/bun`. `PF1_E2E_BOX` overrides the box
+name.
 
 After a Playwright version bump, re-run the `install-deps` line; the browsers
 themselves come from the shared cache via the host's `bun run e2e:install`.
