@@ -109,6 +109,21 @@ describe("searchIndex", () => {
     expect(entries.map((e) => e.name)).toEqual(["Fire Shield", "Wall of Fire"]);
   });
 
+  it("filters feats by a whole tag, not a tag that merely contains it", () => {
+    const feats: IndexEntry[] = [
+      { ...feat("Power Attack"), facet: "Combat, Offensive" },
+      { ...feat("Combat Stamina"), facet: "Combat Trick" },
+      { ...feat("Boar Style"), facet: "Combat, Style, Combat Trick" },
+      { ...feat("Toughness"), facet: "General, Defensive" },
+    ];
+    const { entries } = searchIndex(feats, filter({ collection: "feats", featType: "Combat" }), 50);
+    expect(entries.map((e) => e.name)).toEqual(["Boar Style", "Power Attack"]);
+    expect(featTypeCounts(feats)).toEqual([
+      { featType: "Combat", count: 2 },
+      { featType: "Style", count: 1 },
+    ]);
+  });
+
   it("caps the rendered slice but reports the true total", () => {
     const { entries, total } = searchIndex(ENTRIES, filter({ query: "fire" }), 2);
     expect(entries).toHaveLength(2);
