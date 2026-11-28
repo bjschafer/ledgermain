@@ -31,6 +31,7 @@ import { signed } from "../../model/names.js";
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
 import { ConditionChips } from "./ConditionChips.js";
+import { CreatureAfflictions } from "./CreatureAfflictions.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -165,6 +166,14 @@ export function CompanionPanel({ doc, refData, update }: BuilderProps) {
           onToggle={(id) => update((d) => toggleCompanionCondition(d, id))}
         />
       </div>
+
+      <CreatureAfflictions
+        doc={doc}
+        update={update}
+        creatureKey="animalCompanion"
+        name={companion.name}
+        abilities={companion.abilities}
+      />
 
       <div className="stat-group familiar-stat-group">
         <div className="stat-group-header">

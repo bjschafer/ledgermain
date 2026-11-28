@@ -3,32 +3,88 @@
  * negative levels — collectively "afflictions". The mechanical effect (the
  * -1-per-2-points modifier math, the drain-lowers-the- score math, the
  * negative-level penalties) all lives in the engine (`@pf1/engine`
- * `collectModifiers`); this module only edits `doc.live.*` and answers the
- * couple of display-only questions (unconscious? dying?) that the engine
- * deliberately does NOT model (PF1 RAW says "surface a warning," not "compute
- * a knockout").
+ * `collectModifiers` for the character, `abilityAfflictionBuffs` for a tracked
+ * creature); this module only edits `doc.live.*` and answers the couple of
+ * display-only questions (unconscious? dying?) that the engine deliberately
+ * does NOT model (PF1 RAW says "surface a warning," not "compute a knockout").
  *
  * Natural healing: PF1 RAW heals 1 point of ability damage per ability per day
  * of rest, wired into the single "new day" action (`model/rest.ts`
- * `restNewDay`) via {@link restAbilityDamage} below. Players can still adjust
- * ability damage by hand via the per-ability stepper for anything `restNewDay`
- * doesn't cover (e.g. multiple recoveries at once, or correcting a value).
+ * `restNewDay`) via {@link restAbilityDamage} below, for the character and
+ * every tracked creature alike. Players can still adjust ability damage by
+ * hand via the per-ability stepper for anything `restNewDay` doesn't cover
+ * (e.g. multiple recoveries at once, or correcting a value).
  */
 import { ABILITY_IDS } from "@pf1/schema";
-import type { AbilityId, CharacterDoc, DerivedSheet } from "@pf1/schema";
+import type { AbilityAfflictions, AbilityId, CharacterDoc, DerivedSheet } from "@pf1/schema";
+
+import { CREATURE_KEYS, type CreatureBuildKey } from "./creatureChanges.js";
 
 /** The three PF1 ability-affliction flavors this module edits. */
 export type AbilityAfflictionKind = "damage" | "drain" | "penalty";
+
+/** One active affliction, for list rendering. */
+export interface ActiveAbilityAffliction {
+  ability: AbilityId;
+  kind: AbilityAfflictionKind;
+  points: number;
+}
 
 const KIND_TO_FIELD = {
   damage: "abilityDamage",
   drain: "abilityDrain",
   penalty: "abilityPenalty",
-} as const satisfies Record<AbilityAfflictionKind, keyof CharacterDoc["live"]>;
+} as const satisfies Record<AbilityAfflictionKind, keyof AbilityAfflictions>;
 
 function nonNegInt(n: number): number {
   if (Number.isNaN(n)) return 0;
   return Math.max(0, Math.trunc(n));
+}
+
+function pointsIn(
+  holder: AbilityAfflictions | undefined,
+  kind: AbilityAfflictionKind,
+  ability: AbilityId,
+): number {
+  return holder?.[KIND_TO_FIELD[kind]]?.[ability] ?? 0;
+}
+
+/** The one-field patch that sets `kind` on `ability`; 0 removes the entry. */
+function afflictionPatch(
+  holder: AbilityAfflictions | undefined,
+  kind: AbilityAfflictionKind,
+  ability: AbilityId,
+  value: number,
+): AbilityAfflictions {
+  const field = KIND_TO_FIELD[kind];
+  const next = { ...holder?.[field] };
+  const clamped = nonNegInt(value);
+  if (clamped === 0) delete next[ability];
+  else next[ability] = clamped;
+  return { [field]: next };
+}
+
+function listAfflictions(holder: AbilityAfflictions | undefined): ActiveAbilityAffliction[] {
+  const out: ActiveAbilityAffliction[] = [];
+  for (const kind of ["damage", "drain", "penalty"] as const) {
+    for (const ability of ABILITY_IDS) {
+      const points = pointsIn(holder, kind, ability);
+      if (points > 0) out.push({ ability, kind, points });
+    }
+  }
+  return out;
+}
+
+/** `holder` after one day of natural healing, or undefined when it has no damage to heal. */
+function healedOneDay(holder: AbilityAfflictions | undefined): AbilityAfflictions | undefined {
+  const map = holder?.abilityDamage;
+  if (!map || !ABILITY_IDS.some((id) => (map[id] ?? 0) > 0)) return undefined;
+  let next: AbilityAfflictions = {};
+  for (const ability of ABILITY_IDS) {
+    const points = map[ability] ?? 0;
+    if (points > 0) next = afflictionPatch(next, "damage", ability, points - 1);
+  }
+  return next;
 }
 
 /** Current points of `kind` affliction on `ability` (0 when unset). */
@@ -37,8 +93,7 @@ export function getAbilityAffliction(
   kind: AbilityAfflictionKind,
   ability: AbilityId,
 ): number {
-  const map = doc.live[KIND_TO_FIELD[kind]] as Partial<Record<AbilityId, number>> | undefined;
-  return map?.[ability] ?? 0;
+  return pointsIn(doc.live, kind, ability);
 }
 
 /**
@@ -52,48 +107,58 @@ export function setAbilityAffliction(
   ability: AbilityId,
   value: number,
 ): CharacterDoc {
-  const field = KIND_TO_FIELD[kind];
-  const current = (doc.live[field] as Partial<Record<AbilityId, number>> | undefined) ?? {};
-  const clamped = nonNegInt(value);
-  const next = { ...current };
-  if (clamped === 0) delete next[ability];
-  else next[ability] = clamped;
-  return { ...doc, live: { ...doc.live, [field]: next } };
+  return {
+    ...doc,
+    live: { ...doc.live, ...afflictionPatch(doc.live, kind, ability, value) },
+  };
 }
 
 /** Every `{ability, kind, points}` currently active, for panel rendering. */
-export function activeAbilityAfflictions(
+export function activeAbilityAfflictions(doc: CharacterDoc): ActiveAbilityAffliction[] {
+  return listAfflictions(doc.live);
+}
+
+/** A tracked creature's own active afflictions. */
+export function activeCreatureAfflictions(
   doc: CharacterDoc,
-): { ability: AbilityId; kind: AbilityAfflictionKind; points: number }[] {
-  const out: { ability: AbilityId; kind: AbilityAfflictionKind; points: number }[] = [];
-  for (const kind of ["damage", "drain", "penalty"] as const) {
-    const map = doc.live[KIND_TO_FIELD[kind]] as Partial<Record<AbilityId, number>> | undefined;
-    if (!map) continue;
-    for (const ability of ABILITY_IDS) {
-      const points = map[ability] ?? 0;
-      if (points > 0) out.push({ ability, kind, points });
-    }
-  }
-  return out;
+  key: CreatureBuildKey,
+): ActiveAbilityAffliction[] {
+  return listAfflictions(doc.live[key]);
+}
+
+/** Set a tracked creature's own affliction, like {@link setAbilityAffliction}. No-ops if it isn't tracked. */
+export function setCreatureAbilityAffliction(
+  doc: CharacterDoc,
+  key: CreatureBuildKey,
+  kind: AbilityAfflictionKind,
+  ability: AbilityId,
+  value: number,
+): CharacterDoc {
+  if (!doc.build[key]) return doc;
+  const live = doc.live[key];
+  return {
+    ...doc,
+    live: { ...doc.live, [key]: { ...live, ...afflictionPatch(live, kind, ability, value) } },
+  };
 }
 
 /**
  * Rest / new day: heal 1 point of ability DAMAGE per currently-damaged
- * ability (PF1 RAW natural healing, one day of rest = 1 point per ability).
- * Ability DRAIN (lowers the score itself; only restoration magic heals it)
- * and ability PENALTIES (tied to whatever ongoing effect caused them, not to
- * daily rest) are deliberately left untouched. Returns the same doc reference
- * when no ability currently has damage.
+ * ability (PF1 RAW natural healing, one day of rest = 1 point per ability),
+ * on the character and on every tracked creature. Ability DRAIN (lowers the
+ * score itself; only restoration magic heals it) and ability PENALTIES (tied
+ * to whatever ongoing effect caused them, not to daily rest) are deliberately
+ * left untouched. Returns the same doc reference when nothing has damage.
  */
 export function restAbilityDamage(doc: CharacterDoc): CharacterDoc {
-  const map = doc.live.abilityDamage;
-  if (!map) return doc;
-  let next = doc;
-  for (const ability of ABILITY_IDS) {
-    const points = map[ability] ?? 0;
-    if (points > 0) next = setAbilityAffliction(next, "damage", ability, points - 1);
+  let live = doc.live;
+  const own = healedOneDay(live);
+  if (own) live = { ...live, ...own };
+  for (const key of CREATURE_KEYS) {
+    const healed = healedOneDay(live[key]);
+    if (healed) live = { ...live, [key]: { ...live[key], ...healed } };
   }
-  return next;
+  return live === doc.live ? doc : { ...doc, live };
 }
 
 /** Negative levels, split temporary/permanent (both 0 when unset). */
@@ -141,20 +206,25 @@ export function disabledByDamageLabel(ability: AbilityId): string {
  * Per-ability "unconscious/helpless" warning (PF1 RAW: Str/Dex/Con damage
  * reaching the current score) or "unable to act coherently" (Int/Wis/Cha).
  * Damage does not lower the score, but the engine's damage modifier-math
- * (see `@pf1/engine` collect.ts) subtracts `2*floor(points/2)` from the
- * derived `.total` as an implementation trick — so this backs that out to
- * recover the actual current score before comparing, rather than comparing
- * against the already-reduced total (which would trigger far too early).
+ * subtracts `2*floor(points/2)` from the derived score as an implementation
+ * trick, so this backs that out to recover the actual current score before
+ * comparing, rather than comparing against the already-reduced total (which
+ * would trigger far too early).
  */
+function damageReachesScore(damage: number, derivedScore: number): boolean {
+  return damage > 0 && damage >= derivedScore + 2 * Math.floor(damage / 2);
+}
+
+/** {@link damageReachesScore} for the character's own sheet. */
 export function isDisabledByDamage(
   doc: CharacterDoc,
   derived: DerivedSheet,
   ability: AbilityId,
 ): boolean {
-  const damage = getAbilityAffliction(doc, "damage", ability);
-  if (damage === 0) return false;
-  const backedOutTotal = derived.abilities[ability].total + 2 * Math.floor(damage / 2);
-  return damage >= backedOutTotal;
+  return damageReachesScore(
+    getAbilityAffliction(doc, "damage", ability),
+    derived.abilities[ability].total,
+  );
 }
 
 /** True when total negative levels have reached/exceeded the character's Hit Dice (= level here). */
@@ -184,10 +254,33 @@ export function negLevelDeathWarning(doc: CharacterDoc, derived: DerivedSheet): 
 export function abilityZeroWarnings(
   derived: DerivedSheet,
 ): { ability: AbilityId; effect: string }[] {
-  return ABILITY_IDS.filter((id) => derived.abilities[id].total <= 0).map((ability) => ({
+  return zeroWarnings((id) => derived.abilities[id].total);
+}
+
+function zeroWarnings(score: (id: AbilityId) => number): { ability: AbilityId; effect: string }[] {
+  return ABILITY_IDS.filter((id) => score(id) <= 0).map((ability) => ({
     ability,
     effect: ABILITY_ZERO_EFFECT[ability],
   }));
+}
+
+/**
+ * Both warnings above for a tracked creature, from its derived ability scores:
+ * which abilities' damage has reached the current score, and which scores have
+ * dropped to 0 or below.
+ */
+export function creatureAfflictionWarnings(
+  doc: CharacterDoc,
+  key: CreatureBuildKey,
+  abilities: Readonly<Record<AbilityId, { score: number }>>,
+): { disabled: AbilityId[]; zero: { ability: AbilityId; effect: string }[] } {
+  const live = doc.live[key];
+  return {
+    disabled: ABILITY_IDS.filter((id) =>
+      damageReachesScore(pointsIn(live, "damage", id), abilities[id].score),
+    ),
+    zero: zeroWarnings((id) => abilities[id].score),
+  };
 }
 
 const ABILITY_ZERO_EFFECT: Record<AbilityId, string> = {

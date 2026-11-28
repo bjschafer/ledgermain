@@ -438,6 +438,15 @@ describe("deriveCompanion own active conditions (issue #68)", () => {
     expect(wolf.attacks[0]).toMatchObject({ attack: 2, damageBonus: 1 });
     expect(wolf.saves).toEqual({ fort: 5, ref: 5, will: 1 });
   });
+
+  it("2 Str damage (CRB p. 555: -1 Str mod) lowers attack, damage and CMB, not AC", () => {
+    const base = wolf1();
+    const doc = { ...base, live: { ...base.live, animalCompanion: { abilityDamage: { str: 2 } } } };
+    const wolf = deriveCompanion(doc, buildRollData(doc, ref))!;
+    expect(wolf.attacks[0]).toMatchObject({ attack: 1, damageBonus: 0 });
+    expect(wolf.cmb).toBe(1);
+    expect(wolf.ac.normal).toBe(13);
+  });
 });
 
 describe("deriveCompanion primary/secondary natural attacks (issue #68)", () => {

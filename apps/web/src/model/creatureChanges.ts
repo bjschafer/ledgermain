@@ -6,8 +6,9 @@
  */
 import type { Change, CharacterDoc } from "@pf1/schema";
 
-/** The build keys whose creature carries its own `changes`. */
-export type CreatureBuildKey = "familiar" | "animalCompanion" | "phantom" | "eidolon";
+/** The four tracked creatures, by their key under both `build` and `live`. */
+export const CREATURE_KEYS = ["familiar", "animalCompanion", "phantom", "eidolon"] as const;
+export type CreatureBuildKey = (typeof CREATURE_KEYS)[number];
 
 /** Replace the creature's permanent modifiers. No-ops if that creature isn't tracked. */
 export function setCreatureChanges(

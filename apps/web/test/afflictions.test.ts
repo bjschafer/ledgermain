@@ -7,12 +7,16 @@ import { addClass, createEmptyDoc, setClassLevel } from "../src/model/doc.js";
 import {
   abilityZeroWarnings,
   activeAbilityAfflictions,
+  activeCreatureAfflictions,
+  creatureAfflictionWarnings,
   getAbilityAffliction,
   getNegativeLevels,
   hasAnyAffliction,
   isDisabledByDamage,
   negLevelDeathWarning,
+  restAbilityDamage,
   setAbilityAffliction,
+  setCreatureAbilityAffliction,
   setNegativeLevels,
   totalNegativeLevels,
 } from "../src/model/afflictions.js";
@@ -253,5 +257,54 @@ describe("abilityZeroWarnings() (issue #31)", () => {
     const sheet = compute(d, ref);
     expect(isDisabledByDamage(d, sheet, "con")).toBe(true);
     expect(abilityZeroWarnings(sheet)).toContainEqual({ ability: "con", effect: "dead" });
+  });
+});
+
+describe("a tracked creature's own afflictions", () => {
+  const withFamiliar = () => ({
+    ...doc(),
+    build: { ...doc().build, familiar: { speciesId: "cat", name: "Mortlach" } },
+  });
+
+  it("are kept apart from the character's", () => {
+    const d = setCreatureAbilityAffliction(withFamiliar(), "familiar", "damage", "dex", 3);
+    expect(activeCreatureAfflictions(d, "familiar")).toEqual([
+      { ability: "dex", kind: "damage", points: 3 },
+    ]);
+    expect(activeAbilityAfflictions(d)).toEqual([]);
+  });
+
+  it("can't be set on a creature the character doesn't have", () => {
+    const d = doc();
+    expect(setCreatureAbilityAffliction(d, "eidolon", "damage", "str", 2)).toBe(d);
+  });
+
+  it("damage heals a point per day with the character's, leaving drain alone", () => {
+    let d = setCreatureAbilityAffliction(withFamiliar(), "familiar", "damage", "dex", 2);
+    d = setCreatureAbilityAffliction(d, "familiar", "drain", "con", 1);
+    d = setAbilityAffliction(d, "damage", "str", 1);
+    const rested = restAbilityDamage(d);
+    expect(activeCreatureAfflictions(rested, "familiar")).toEqual([
+      { ability: "dex", kind: "damage", points: 1 },
+      { ability: "con", kind: "drain", points: 1 },
+    ]);
+    expect(activeAbilityAfflictions(rested)).toEqual([]);
+  });
+
+  it("warns when damage reaches the score or a score reaches 0", () => {
+    // Dex 4 with 4 damage: the engine's derived score is 4 - 4 = 0.
+    const d = setCreatureAbilityAffliction(withFamiliar(), "familiar", "damage", "dex", 4);
+    const abilities = {
+      str: { score: 3 },
+      dex: { score: 0 },
+      con: { score: 8 },
+      int: { score: 6 },
+      wis: { score: 12 },
+      cha: { score: 7 },
+    };
+    expect(creatureAfflictionWarnings(d, "familiar", abilities)).toEqual({
+      disabled: ["dex"],
+      zero: [{ ability: "dex", effect: "paralyzed" }],
+    });
   });
 });

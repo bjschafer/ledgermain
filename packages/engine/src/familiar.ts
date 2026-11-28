@@ -79,6 +79,7 @@ import {
   type CreatureSaveConditionals,
 } from "./save-categories.js";
 import {
+  abilityAfflictionBuffs,
   applySharedAbilityBonuses,
   applySharedSpeeds,
   routeSharedBuffs,
@@ -863,7 +864,12 @@ export function deriveFamiliar(
     .map((c) => ({ instanceId: `condition:${c.id}`, name: c.name, changes: c.changes }));
 
   const routed = routeSharedBuffs(
-    [...permanentChangesBuff(doc.build.familiar), ...sharedBuffs, ...conditionBuffs],
+    [
+      ...permanentChangesBuff(doc.build.familiar),
+      ...sharedBuffs,
+      ...conditionBuffs,
+      ...abilityAfflictionBuffs(doc.live.familiar),
+    ],
     rollData,
   );
   const { ac: sharedAc, fort: sharedFort, ref: sharedRef, will: sharedWill } = routed;

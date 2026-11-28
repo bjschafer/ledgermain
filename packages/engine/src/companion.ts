@@ -106,6 +106,7 @@ import {
   type CreatureSaveConditionals,
 } from "./save-categories.js";
 import {
+  abilityAfflictionBuffs,
   applySharedAbilityBonuses,
   applySharedSpeeds,
   DEVOTION_WILL_MODIFIER,
@@ -890,6 +891,7 @@ export function deriveCompanion(
       ...permanentChangesBuff(doc.build.animalCompanion),
       ...sharedBuffs,
       ...conditionBuffs,
+      ...abilityAfflictionBuffs(doc.live.animalCompanion),
       ...(master?.buffs ?? []),
     ],
     rollData,

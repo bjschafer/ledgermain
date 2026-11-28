@@ -91,6 +91,7 @@ import {
   type CreatureSaveConditionals,
 } from "./save-categories.js";
 import {
+  abilityAfflictionBuffs,
   applySharedAbilityBonuses,
   DEVOTION_WILL_MODIFIER,
   routeSharedBuffs,
@@ -511,7 +512,12 @@ export function derivePhantom(doc: CharacterDoc, rollData: RollData): DerivedPha
     .map((c) => ({ instanceId: `condition:${c.id}`, name: c.name, changes: c.changes }));
 
   const routed = routeSharedBuffs(
-    [...permanentChangesBuff(doc.build.phantom), ...sharedBuffs, ...conditionBuffs],
+    [
+      ...permanentChangesBuff(doc.build.phantom),
+      ...sharedBuffs,
+      ...conditionBuffs,
+      ...abilityAfflictionBuffs(doc.live.phantom),
+    ],
     rollData,
   );
 

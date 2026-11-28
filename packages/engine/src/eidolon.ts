@@ -197,6 +197,7 @@ import {
   type CreatureSaveConditionals,
 } from "./save-categories.js";
 import {
+  abilityAfflictionBuffs,
   applySharedAbilityBonuses,
   applySharedSpeeds,
   DEVOTION_WILL_MODIFIER,
@@ -1917,7 +1918,12 @@ export function deriveEidolon(
     .map((c) => ({ instanceId: `condition:${c.id}`, name: c.name, changes: c.changes }));
 
   const routed = routeSharedBuffs(
-    [...permanentChangesBuff(doc.build.eidolon), ...sharedBuffs, ...conditionBuffs],
+    [
+      ...permanentChangesBuff(doc.build.eidolon),
+      ...sharedBuffs,
+      ...conditionBuffs,
+      ...abilityAfflictionBuffs(doc.live.eidolon),
+    ],
     rollData,
   );
 

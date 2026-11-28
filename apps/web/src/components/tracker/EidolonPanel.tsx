@@ -36,6 +36,7 @@ import { signed } from "../../model/names.js";
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
 import { ConditionChips } from "./ConditionChips.js";
+import { CreatureAfflictions } from "./CreatureAfflictions.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -155,6 +156,14 @@ export function EidolonPanel({ doc, refData, update }: BuilderProps) {
           onToggle={(id) => update((d) => toggleEidolonCondition(d, id))}
         />
       </div>
+
+      <CreatureAfflictions
+        doc={doc}
+        update={update}
+        creatureKey="eidolon"
+        name={eidolon.name}
+        abilities={eidolon.abilities}
+      />
 
       <p
         className="hint"

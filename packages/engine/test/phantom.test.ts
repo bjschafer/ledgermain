@@ -249,3 +249,17 @@ describe("derivePhantom own active conditions", () => {
     expect(phantom.skills.int!.total).toBe(5);
   });
 });
+
+describe("derivePhantom own ability damage", () => {
+  it("2 Con damage on the spiritualist-7 phantom (Con 13, +1) costs 1 HP per HD and 1 Fort (CRB p. 555)", () => {
+    const base = makeDoc({
+      classes: [{ tag: "spiritualist", level: 7 }],
+      phantom: { focus: "anger", name: "Grief" },
+    });
+    const doc = { ...base, live: { ...base.live, phantom: { abilityDamage: { con: 2 } } } };
+    const phantom = derivePhantom(doc, buildRollData(doc, ref))!;
+    // floor(5.5 * 6) + 0 * 6 = 33, down from 39; Fort 6 - 1 = 5.
+    expect(phantom.hp.max).toBe(33);
+    expect(phantom.saves.fort).toBe(5);
+  });
+});

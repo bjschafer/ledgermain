@@ -38,6 +38,7 @@ import { InfoTip } from "../InfoTip.js";
 import { SpellDetail } from "../SpellDetail.js";
 import { StatSeal } from "../StatSeal.js";
 import { ConditionChips } from "./ConditionChips.js";
+import { CreatureAfflictions } from "./CreatureAfflictions.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -170,6 +171,14 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
           onToggle={(id) => update((d) => toggleFamiliarCondition(d, id))}
         />
       </div>
+
+      <CreatureAfflictions
+        doc={doc}
+        update={update}
+        creatureKey="familiar"
+        name={familiar.name}
+        abilities={familiar.abilities}
+      />
 
       <div className="stat-group familiar-stat-group">
         <div className="stat-group-header">

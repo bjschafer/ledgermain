@@ -2125,10 +2125,22 @@ export interface AnimalCompanionBuild {
 }
 
 /**
+ * A tracked creature's own ability damage, drain and penalty, keyed by
+ * {@link AbilityId}. Same meaning and same modifier math as the master's
+ * `live.abilityDamage`/`abilityDrain`/`abilityPenalty`, tracked separately:
+ * a poisoned familiar's Dex damage is not its master's. Omitted/0 = none.
+ */
+export interface AbilityAfflictions {
+  abilityDamage?: Partial<Record<AbilityId, number>>;
+  abilityDrain?: Partial<Record<AbilityId, number>>;
+  abilityPenalty?: Partial<Record<AbilityId, number>>;
+}
+
+/**
  * Live session state for a tracked familiar (`live.familiar`) — see that
  * field's doc comment.
  */
-export interface FamiliarLiveState {
+export interface FamiliarLiveState extends AbilityAfflictions {
   /** Lethal damage taken so far (current HP = derived max − damage). Omitted/0 = undamaged. */
   damage?: number;
   /** Nonlethal damage taken so far. Omitted/0 = none. */
@@ -2173,7 +2185,7 @@ export interface FamiliarLiveState {
  * kept as a distinct type (rather than a shared alias) so the two can diverge
  * later without a breaking rename.
  */
-export interface AnimalCompanionLiveState {
+export interface AnimalCompanionLiveState extends AbilityAfflictions {
   /** Lethal damage taken so far (current HP = derived max − damage). Omitted/0 = undamaged. */
   damage?: number;
   /** Nonlethal damage taken so far. Omitted/0 = none. */
@@ -2270,7 +2282,7 @@ export interface PhantomBuild {
  * {@link AnimalCompanionLiveState}, plus the manifestation-state toggle
  * unique to phantoms.
  */
-export interface PhantomLiveState {
+export interface PhantomLiveState extends AbilityAfflictions {
   /** Lethal damage taken so far (current HP = derived max − damage). Omitted/0 = undamaged. */
   damage?: number;
   /** Nonlethal damage taken so far. Omitted/0 = none. */
@@ -2494,7 +2506,7 @@ export interface EidolonBuild {
  * {@link AnimalCompanionLiveState}/{@link PhantomLiveState}, plus the
  * summoned/dismissed toggle unique to eidolons.
  */
-export interface EidolonLiveState {
+export interface EidolonLiveState extends AbilityAfflictions {
   /** Lethal damage taken so far (current HP = derived max − damage). Omitted/0 = undamaged. */
   damage?: number;
   /** Nonlethal damage taken so far. Omitted/0 = none. */

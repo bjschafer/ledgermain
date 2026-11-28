@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-28-creature-ability-damage",
+    date: "2026-11-28",
+    title: "Ability damage on familiars and companions",
+    note: "Your familiar, animal companion, phantom, and eidolon each track their own ability damage, drain, and penalties, right on their panel. A poisoned familiar's lost Dexterity comes off its AC, Reflex save, attacks, and skills, and a companion's lost Constitution comes off its hit points. Damage heals a point a day with the rest of your New Day.",
+  },
+  {
     id: "2026-11-28-martial-flexibility-description",
     date: "2026-11-28",
     title: "Read the whole feat before you borrow it",

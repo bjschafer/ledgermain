@@ -532,6 +532,14 @@ describe("deriveEidolon own active conditions", () => {
     expect(eidolon.saves).toEqual({ fort: 3, ref: 1, will: 2 });
     expect(eidolon.skills.per!.total).toBe(0);
   });
+
+  it("2 Wis damage (CRB p. 555: -1 Wis mod) lowers Will and Perception", () => {
+    const base = biped1();
+    const doc = { ...base, live: { ...base.live, eidolon: { abilityDamage: { wis: 2 } } } };
+    const eidolon = deriveEidolon(doc, buildRollData(doc, ref))!;
+    expect(eidolon.saves.will).toBe(1);
+    expect(eidolon.skills.per!.total).toBe(-1);
+  });
 });
 
 describe("baseAbilities override (player-set starting scores)", () => {

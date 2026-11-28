@@ -15,7 +15,7 @@
  * DR/resistances, and `operator: "set"` speed semantics).
  */
 
-import type { AbilityId, ActiveBuff, Change } from "@pf1/schema";
+import type { AbilityAfflictions, AbilityId, ActiveBuff, Change } from "@pf1/schema";
 import { ABILITY_IDS } from "@pf1/schema";
 
 import { acBonusType, isDodgeBonusType } from "./ac-bonus-types.js";
@@ -137,6 +137,33 @@ export function permanentChangesBuff(
   const changes = build?.changes ?? [];
   if (changes.length === 0) return [];
   return [{ instanceId: "permanent", name: "Permanent bonuses", changes: [...changes] }];
+}
+
+/**
+ * A creature's own ability drain, damage and penalty as synthetic buffs, so
+ * they reach every Str/Dex/Con-derived number through
+ * {@link applySharedAbilityBonuses}. Drain lowers the score point for point.
+ * Damage and penalty cost only the modifier, 1 per 2 points (CRB p. 555), so
+ * they subtract the even part: `floor((s - 2k - 10) / 2)` is exactly `k` below
+ * `floor((s - 10) / 2)` whatever the score's parity. Empty when there are none.
+ */
+export function abilityAfflictionBuffs(live: AbilityAfflictions | undefined): ActiveBuff[] {
+  const kinds = [
+    { map: live?.abilityDrain, name: "Ability drain", id: "ability-drain", modOnly: false },
+    { map: live?.abilityDamage, name: "Ability damage", id: "ability-damage", modOnly: true },
+    { map: live?.abilityPenalty, name: "Ability penalty", id: "ability-penalty", modOnly: true },
+  ];
+  const buffs: ActiveBuff[] = [];
+  for (const { map, name, id, modOnly } of kinds) {
+    const changes: Change[] = [];
+    for (const ability of ABILITY_IDS) {
+      const points = map?.[ability] ?? 0;
+      const value = modOnly ? 2 * Math.floor(points / 2) : points;
+      if (value > 0) changes.push({ target: ability, type: "untyped", formula: String(-value) });
+    }
+    if (changes.length > 0) buffs.push({ instanceId: id, name, changes });
+  }
+  return buffs;
 }
 
 /**

@@ -7093,12 +7093,13 @@ input[type="text"].saved-roll-name:focus {
   margin-bottom: 4px;
 }
 
-/* The condition chips at the foot of each companion panel. The heading needs
-   clearance from the rest/damage controls directly above it. */
+/* The condition chips and ability damage at the foot of each companion panel.
+   Each heading needs clearance from the controls directly above it. */
 .familiar-conditions,
 .phantom-conditions,
 .eidolon-conditions,
-.animal-companion-conditions {
+.animal-companion-conditions,
+.creature-afflictions {
   margin-top: 12px;
 }
 

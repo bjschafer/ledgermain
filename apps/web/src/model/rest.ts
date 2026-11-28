@@ -14,8 +14,9 @@
  *      × character level (PF1 RAW night's-rest rate, capped at max — full
  *      2×level bed rest is out of scope for v1). Nonlethal and temp HP are
  *      cleared either way — see `restHp`'s doc comment.
- *   2. Ability damage — `restAbilityDamage`: -1 per damaged ability. Drain
- *      and penalties are untouched (see that function's doc comment).
+ *   2. Ability damage — `restAbilityDamage`: -1 per damaged ability, on the
+ *      character and every tracked creature. Drain and penalties are
+ *      untouched (see that function's doc comment).
  *   3. Resources — `restAllResources`: every stored pool's `used` resets so
  *      remaining uses match its refill value (`max` for almost every pool;
  *      Arcane Reservoir's is lower per RAW). Requires `refData` to derive

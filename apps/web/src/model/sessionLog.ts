@@ -19,7 +19,7 @@
  */
 import { CONDITIONS } from "@pf1/engine";
 import { ABILITY_IDS } from "@pf1/schema";
-import type { AbilityId, CharacterDoc, RefData } from "@pf1/schema";
+import type { AbilityAfflictions, CharacterDoc, RefData } from "@pf1/schema";
 
 import { ABILITY_NAMES } from "./names.js";
 
@@ -252,21 +252,24 @@ function describeConditions(before: CharacterDoc, after: CharacterDoc, add: Add)
   if (lost.length > 0) add(`no longer ${joinNames(lost)}`, "condition", "condition");
 }
 
-function describeAfflictions(before: CharacterDoc, after: CharacterDoc, add: Add): void {
+/** Ability damage/drain/penalty lines between two snapshots of the character or one creature. */
+function describeAbilityAfflictions(
+  before: AbilityAfflictions | undefined,
+  after: AbilityAfflictions | undefined,
+  line: (text: string, tone: Tone) => void,
+): void {
   for (const ability of ABILITY_IDS) {
     const name = ABILITY_NAMES[ability];
-    const points = (
-      doc: CharacterDoc,
-      field: "abilityDamage" | "abilityDrain" | "abilityPenalty",
-    ) => (doc.live[field] as Partial<Record<AbilityId, number>> | undefined)?.[ability] ?? 0;
+    const delta = (field: keyof AbilityAfflictions) =>
+      (after?.[field]?.[ability] ?? 0) - (before?.[field]?.[ability] ?? 0);
 
-    const damage = points(after, "abilityDamage") - points(before, "abilityDamage");
-    if (damage > 0) add(`took ${damage} ${name} damage`, "affliction", "damage");
-    else if (damage < 0) add(`recovered ${-damage} ${name} damage`, "affliction", "healing");
+    const damage = delta("abilityDamage");
+    if (damage > 0) line(`took ${damage} ${name} damage`, "damage");
+    else if (damage < 0) line(`recovered ${-damage} ${name} damage`, "healing");
 
-    const drain = points(after, "abilityDrain") - points(before, "abilityDrain");
-    if (drain > 0) add(`drained ${drain} ${name}`, "affliction", "damage");
-    else if (drain < 0) add(`restored ${-drain} ${name}`, "affliction", "healing");
+    const drain = delta("abilityDrain");
+    if (drain > 0) line(`drained ${drain} ${name}`, "damage");
+    else if (drain < 0) line(`restored ${-drain} ${name}`, "healing");
 
     const penalty = points(after, "abilityPenalty") - points(before, "abilityPenalty");
     if (penalty > 0) add(`took a ${penalty} point ${name} penalty`, "affliction", "damage");
@@ -274,6 +277,12 @@ function describeAfflictions(before: CharacterDoc, after: CharacterDoc, add: Add
       add(`shook off ${plural(-penalty, "point")} of ${name} penalty`, "affliction", "healing");
     }
   }
+}
+
+function describeAfflictions(before: CharacterDoc, after: CharacterDoc, add: Add): void {
+  describeAbilityAfflictions(before.live, after.live, (text, tone) =>
+    add(text, "affliction", tone),
+  );
 
   for (const [field, label] of [
     ["temporary", "negative level"],
@@ -463,6 +472,8 @@ function describeCompanions(before: CharacterDoc, after: CharacterDoc, add: Add)
     const { gained, lost } = conditionDelta(was?.conditions, is?.conditions);
     if (gained.length > 0) add(`${name} became ${joinNames(gained)}`, "companion", "condition");
     if (lost.length > 0) add(`${name} is no longer ${joinNames(lost)}`, "companion", "condition");
+
+    describeAbilityAfflictions(was, is, (text, tone) => add(`${name} ${text}`, "companion", tone));
 
     if (key === "eidolon") {
       const wasSummoned = before.live.eidolon?.summoned ?? false;

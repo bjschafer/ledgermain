@@ -3,7 +3,13 @@ import { describe, expect, it } from "bun:test";
 import type { CharacterDoc } from "@pf1/schema";
 import { loadRefData } from "@pf1/data-pipeline";
 
-import { buildRollData, compute, deriveFamiliar, type FamiliarMasterInputs } from "../src/index.js";
+import {
+  buildRollData,
+  compute,
+  deriveFamiliar,
+  type DerivedFamiliar,
+  type FamiliarMasterInputs,
+} from "../src/index.js";
 
 /**
  * Hand-computed fixture: the owner's actual familiar, "Mortlach" the cat,
@@ -656,5 +662,62 @@ describe("deriveFamiliar own active conditions", () => {
     });
     expect(familiar.saves).toEqual({ fort: 1, ref: 4, will: 5 });
     expect(familiar.skills.per!.total).toBe(7);
+  });
+});
+
+describe("deriveFamiliar own ability damage, drain and penalty", () => {
+  // Same Mortlach fixture: Dex 15 (+2) gives AC 16/touch 14/flat-footed 14,
+  // Init +2, Ref +4, CMB +2 (Tiny: Dex-based), CMD 8, bite +6 (Dex > Str),
+  // Stealth +18, Acrobatics +6. CRB p. 555: every 2 points of damage or
+  // penalty is -1 to the modifier; drain lowers the score itself.
+  function derive(live: NonNullable<CharacterDoc["live"]["familiar"]>) {
+    const base = makeMasterDoc({ familiar: { speciesId: "cat", name: "Mortlach" } });
+    const doc = { ...base, live: { ...base.live, familiar: live } };
+    const sheet = compute(doc, ref);
+    const master: FamiliarMasterInputs = {
+      maxHp: sheet.hp.max,
+      bab: sheet.bab,
+      baseSaves: { fort: 1, ref: 1, will: 4 },
+    };
+    const rollData = buildRollData(doc, ref, sheet.abilities, sheet.speeds, sheet.bab);
+    return deriveFamiliar(doc, master, rollData)!;
+  }
+
+  function expectDexModDownOne(familiar: DerivedFamiliar) {
+    expect(familiar.abilities.dex.mod).toBe(1);
+    expect(familiar.ac).toMatchObject({ normal: 15, touch: 13, flatFooted: 14 });
+    expect(familiar.init).toBe(1);
+    expect(familiar.saves.ref).toBe(3);
+    expect(familiar.cmb).toBe(1);
+    expect(familiar.cmd).toBe(7);
+    expect(familiar.attacks.find((a) => a.name === "Bite")).toMatchObject({ attack: 5 });
+    expect(familiar.skills.ste!.total).toBe(17);
+    expect(familiar.skills.acr!.total).toBe(5);
+  }
+
+  it("3 Dex damage is -1 Dex mod (the odd point does nothing)", () => {
+    expectDexModDownOne(derive({ abilityDamage: { dex: 3 } }));
+  });
+
+  it("2 Dex drain lowers the score to 13 (+1)", () => {
+    const familiar = derive({ abilityDrain: { dex: 2 } });
+    expect(familiar.abilities.dex.score).toBe(13);
+    expectDexModDownOne(familiar);
+  });
+
+  it("2 points of Dex penalty is -1 Dex mod", () => {
+    expectDexModDownOne(derive({ abilityPenalty: { dex: 2 } }));
+  });
+
+  it("1 Dex damage changes nothing", () => {
+    const familiar = derive({ abilityDamage: { dex: 1 } });
+    expect(familiar.abilities.dex.mod).toBe(2);
+    expect(familiar.ac.normal).toBe(16);
+  });
+
+  it("Con damage lowers Fort but not HP, which is half the master's", () => {
+    const familiar = derive({ abilityDamage: { con: 2 } });
+    expect(familiar.saves.fort).toBe(0);
+    expect(familiar.hp.max).toBe(12);
   });
 });

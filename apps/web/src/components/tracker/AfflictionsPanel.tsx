@@ -1,12 +1,9 @@
-import { useState } from "react";
-
 import type { AbilityId } from "@pf1/schema";
 import { ABILITY_IDS } from "@pf1/schema";
 
 import { NumberField } from "../builder/NumberField.js";
 import { Panel } from "../builder/Panel.js";
 import { Explainer } from "../Explainer.js";
-import { TipButton } from "../InfoTip.js";
 import { DropletIcon } from "../icons.js";
 import {
   abilityZeroWarnings,
@@ -22,12 +19,7 @@ import {
 } from "../../model/afflictions.js";
 import { ABILITY_NAMES, signed } from "../../model/names.js";
 import type { BuilderProps } from "../builder/types.js";
-
-const KIND_LABELS: Record<AbilityAfflictionKind, string> = {
-  damage: "damage",
-  drain: "drain",
-  penalty: "penalty",
-};
+import { AddAbilityAffliction, AfflictionList } from "./AbilityAfflictionControls.js";
 
 /**
  * Ability damage/drain/penalty + negative levels. Numbers themselves are
@@ -54,11 +46,8 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
   const dying = negLevelDeathWarning(doc, sheet);
   const zeroAbilities = abilityZeroWarnings(sheet);
 
-  const [addAbility, setAddAbility] = useState<AbilityId>("str");
-  const [addKind, setAddKind] = useState<AbilityAfflictionKind>("damage");
-  const [addPoints, setAddPoints] = useState(1);
-
-  const alreadyAdded = active.some((a) => a.ability === addAbility && a.kind === addKind);
+  const setAffliction = (kind: AbilityAfflictionKind, ability: AbilityId, n: number) =>
+    update((d) => setAbilityAffliction(d, kind, ability, n));
 
   return (
     <Panel
@@ -78,17 +67,7 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
           No ability damage/drain/penalty or negative levels. Add one below.
         </div>
       ) : (
-        <div className="res-list">
-          {active.map((a) => (
-            <AfflictionRow
-              key={`${a.kind}-${a.ability}`}
-              ability={a.ability}
-              kind={a.kind}
-              points={a.points}
-              onChange={(n) => update((d) => setAbilityAffliction(d, a.kind, a.ability, n))}
-            />
-          ))}
-        </div>
+        <AfflictionList active={active} onChange={setAffliction} />
       )}
 
       {(disabledAbilities.length > 0 || zeroAbilities.length > 0 || dying) && (
@@ -152,93 +131,7 @@ export function AfflictionsPanel({ doc, sheet, update }: BuilderProps) {
       </Explainer>
 
       <h4 className="tracker-sub">Add an ability affliction</h4>
-      <div className="res-add">
-        <select
-          value={addAbility}
-          onChange={(e) => setAddAbility(e.target.value as AbilityId)}
-          aria-label="Ability"
-        >
-          {ABILITY_IDS.map((id) => (
-            <option key={id} value={id}>
-              {ABILITY_NAMES[id]}
-            </option>
-          ))}
-        </select>
-        <select
-          value={addKind}
-          onChange={(e) => setAddKind(e.target.value as AbilityAfflictionKind)}
-          aria-label="Kind"
-        >
-          {(Object.keys(KIND_LABELS) as AbilityAfflictionKind[]).map((k) => (
-            <option key={k} value={k}>
-              {KIND_LABELS[k]}
-            </option>
-          ))}
-        </select>
-        <NumberField
-          className="num"
-          size={3}
-          value={addPoints}
-          min={1}
-          commitOnChange
-          onCommit={(n) => setAddPoints(n)}
-          aria-label="Points"
-        />
-        <TipButton
-          className="pick-btn add"
-          disabled={alreadyAdded}
-          disabledReason="Already tracked: adjust it in the list above"
-          onClick={() => {
-            update((d) =>
-              setAbilityAffliction(d, addKind, addAbility, Number.isNaN(addPoints) ? 1 : addPoints),
-            );
-            setAddPoints(1);
-          }}
-        >
-          Add
-        </TipButton>
-      </div>
+      <AddAbilityAffliction active={active} onAdd={setAffliction} />
     </Panel>
-  );
-}
-
-function AfflictionRow({
-  ability,
-  kind,
-  points,
-  onChange,
-}: {
-  ability: AbilityId;
-  kind: AbilityAfflictionKind;
-  points: number;
-  onChange: (n: number) => void;
-}) {
-  const modDelta = Math.floor(points / 2);
-  const sub =
-    kind === "drain" ? `drain · score ${signed(-points)}` : `${kind} · ${signed(-modDelta)} mod`;
-
-  return (
-    <div className="res-row">
-      <div className="res-main">
-        <div className="res-name">{ABILITY_NAMES[ability]}</div>
-        <div className="res-sub">{sub}</div>
-      </div>
-      <NumberField
-        className="num"
-        size={3}
-        value={points}
-        min={0}
-        onCommit={onChange}
-        aria-label={`${ABILITY_NAMES[ability]} ${kind}`}
-      />
-      <button
-        type="button"
-        className="btn-ghost"
-        onClick={() => onChange(0)}
-        aria-label={`remove ${ABILITY_NAMES[ability]} ${kind}`}
-      >
-        ✕
-      </button>
-    </div>
   );
 }

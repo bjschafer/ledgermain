@@ -28,6 +28,7 @@ import {
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
 import { ConditionChips } from "./ConditionChips.js";
+import { CreatureAfflictions } from "./CreatureAfflictions.js";
 import type { BuilderProps } from "../builder/types.js";
 
 const MANIFESTATION_OPTIONS: { id: "ectoplasmic" | "incorporeal" | "confined"; label: string }[] = [
@@ -160,6 +161,14 @@ export function PhantomPanel({ doc, refData, update }: BuilderProps) {
           onToggle={(id) => update((d) => togglePhantomCondition(d, id))}
         />
       </div>
+
+      <CreatureAfflictions
+        doc={doc}
+        update={update}
+        creatureKey="phantom"
+        name={phantom.name}
+        abilities={phantom.abilities}
+      />
 
       <div className="stat-group familiar-stat-group">
         <div className="stat-group-header">

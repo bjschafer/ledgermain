@@ -367,6 +367,12 @@ describe("describeLiveChange: forms and companions", () => {
     ).toBe("Animal companion became Shaken");
   });
 
+  it("logs a companion's own ability damage under its own name", () => {
+    expect(
+      text(withLive({ familiar: {} }), withLive({ familiar: { abilityDamage: { dex: 2 } } })),
+    ).toBe("Familiar took 2 Dexterity damage");
+  });
+
   it("logs an eidolon being summoned and dismissed", () => {
     expect(text(withLive({ eidolon: {} }), withLive({ eidolon: { summoned: true } }))).toBe(
       "Eidolon is summoned",
