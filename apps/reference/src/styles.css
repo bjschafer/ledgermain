@@ -320,6 +320,19 @@ code {
   color: var(--oxblood-ink);
 }
 
+.more-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .more-row .btn-ghost {
+    min-height: 44px;
+  }
+}
+
 /* ------------------------------------------------------------------ search -- */
 
 .search-box {

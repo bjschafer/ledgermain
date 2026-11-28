@@ -50,10 +50,11 @@ const FEAT_TAG_SEPARATOR = ", ";
  * the index carries no separate tag column.
  */
 export function featFacet(feat: Feat): string {
-  return feat.tags.length > 0 ? feat.tags.join(FEAT_TAG_SEPARATOR) : "Feat";
+  // The data repeats a tag on a few feats (Illusive Gnome Style lists Combat twice).
+  return feat.tags.length > 0 ? [...new Set(feat.tags)].join(FEAT_TAG_SEPARATOR) : "Feat";
 }
 
-/** The tags a `featFacet` string was built from. No tag contains the separator. */
+/** The distinct tags a `featFacet` string was built from. No tag contains the separator. */
 export function featFacetTags(facet: string): string[] {
   return facet.split(FEAT_TAG_SEPARATOR);
 }

@@ -6,6 +6,7 @@ import {
   armorFacet,
   conditionFacet,
   featFacet,
+  featFacetTags,
   itemFacet,
   monsterFacet,
   monsterTemplateFacet,
@@ -74,6 +75,17 @@ describe("featFacet", () => {
       prerequisites: { abilities: [], feats: [], skills: [] },
     };
     expect(featFacet(feat)).toBe("Feat");
+  });
+
+  it("lists a tag the data repeats once, so each feat counts once toward its type", () => {
+    const feat: Feat = {
+      id: "illusive-gnome-style",
+      name: "Illusive Gnome Style",
+      uuid: "u",
+      tags: ["Combat", "Style", "Combat", "Racial"],
+      prerequisites: { abilities: [], feats: [], skills: [] },
+    };
+    expect(featFacetTags(featFacet(feat))).toEqual(["Combat", "Style", "Racial"]);
   });
 });
 

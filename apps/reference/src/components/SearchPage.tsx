@@ -1,12 +1,13 @@
-import { useMemo, useRef, type Dispatch, type Ref, type SetStateAction } from "react";
+import { useMemo, useRef, type Ref } from "react";
 
 import { detailHref } from "../hooks/useHashRoute.js";
+import type { SearchState } from "../hooks/useSearchState.js";
 import {
   countByCollection,
   featTypeCounts,
+  RESULT_PAGE,
   searchIndex,
   spellLevels,
-  type SearchFilter,
 } from "../model/search.js";
 import {
   COLLECTION_BADGE,
@@ -16,18 +17,8 @@ import {
 } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
 
-/** Enough rows to scroll through, few enough to stay instant on every keystroke. */
-const RESULT_CAP = 50;
-
-export function SearchPage({
-  index,
-  filter,
-  setFilter,
-}: {
-  index: RefIndex;
-  filter: SearchFilter;
-  setFilter: Dispatch<SetStateAction<SearchFilter>>;
-}) {
+export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
+  const { filter, setFilter, limit, showMore } = search;
   const firstResultRef = useRef<HTMLAnchorElement>(null);
 
   const counts = useMemo(() => countByCollection(index.entries), [index]);
@@ -142,6 +133,7 @@ export function SearchPage({
           entries={results.entries}
           total={results.total}
           firstResultRef={firstResultRef}
+          showMore={showMore}
         />
       )}
     </div>
@@ -152,10 +144,12 @@ function ResultList({
   entries,
   total,
   firstResultRef,
+  showMore,
 }: {
   entries: IndexEntry[];
   total: number;
   firstResultRef: Ref<HTMLAnchorElement>;
+  showMore: () => void;
 }) {
   if (entries.length === 0) return <p className="notice">No matches.</p>;
   return (
@@ -178,7 +172,12 @@ function ResultList({
         ))}
       </ul>
       {total > entries.length && (
-        <p className="notice">{total - entries.length} more… keep typing to narrow it down.</p>
+        <p className="notice more-row">
+          <button type="button" className="btn-ghost" onClick={showMore}>
+            Show {Math.min(RESULT_PAGE, total - entries.length)} more
+          </button>
+          {total - entries.length} left. Typing narrows it down.
+        </p>
       )}
     </>
   );

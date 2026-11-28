@@ -29,6 +29,9 @@ export const EMPTY_FILTER: SearchFilter = {
   featType: null,
 };
 
+/** Rows per page: enough to scroll through, few enough to stay instant on every keystroke. */
+export const RESULT_PAGE = 50;
+
 /**
  * The feat tags offered as filters: the rulebooks' feat types. Foundry also
  * tags some feats `Offensive`, `Defensive`, `Ranged` and the like, but applies
