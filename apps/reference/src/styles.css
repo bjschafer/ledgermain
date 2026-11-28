@@ -677,7 +677,7 @@ code {
 
 /* Headings on this page, one tap from the top: the answer is usually one
    paragraph of a long page. */
-.rule-jump {
+.jump-list {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
@@ -687,53 +687,64 @@ code {
   font-size: 0.8125rem;
 }
 
-.rule-prose h2,
-.rule-prose h3,
-.rule-prose h4 {
+.sectioned-prose h2,
+.sectioned-prose h3,
+.sectioned-prose h4 {
   margin: 20px 0 8px;
   font-size: 1.0625rem;
   color: var(--ink);
 }
 
-.rule-prose h3,
-.rule-prose h4 {
+.sectioned-prose h3,
+.sectioned-prose h4 {
   font-size: 0.9375rem;
 }
 
-.rule-prose strong {
+.sectioned-prose strong {
   color: var(--ink);
 }
 
-.rule-prose ul,
-.rule-prose ol {
+.sectioned-prose ul,
+.sectioned-prose ol {
   margin: 0 0 10px;
   padding-left: 22px;
 }
 
 /* Wide tables scroll inside the column instead of widening the page. */
-.rule-prose table {
+.sectioned-prose table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   margin: 0 0 12px;
 }
 
-.rule-prose thead td,
-.rule-prose th {
+.sectioned-prose thead td,
+.sectioned-prose th {
   color: var(--ink);
   font-weight: 600;
 }
 
-.rule-prose [data-section] {
+.sectioned-prose [data-section] {
   scroll-margin-top: 12px;
 }
 
 /* The heading or paragraph a search hit or jump link named. */
-.rule-prose .is-target {
+.sectioned-prose .is-target {
   margin-inline: -8px;
   padding-inline: 8px;
   border-left: 2px solid var(--gold);
   background: var(--surface);
+}
+
+.sectioned-prose .domain-power h4 {
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+.domain-power-meta {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  color: var(--faint);
 }
 
 .rule-children {
@@ -780,7 +791,7 @@ code {
 }
 
 @media (max-width: 640px) {
-  .rule-jump a,
+  .jump-list a,
   .rule-grandchildren a {
     display: inline-flex;
     align-items: center;

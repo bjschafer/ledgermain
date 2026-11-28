@@ -104,12 +104,13 @@ export function matchRank(name: string, query: string): number {
 
 /**
  * Tie-break order between equally ranked rows. A rules page names a whole
- * concept ("Charge", "Scrolls"), so it leads; a section inside one ("Holding
- * the Charge") is the narrowest hit, so it trails everything else.
+ * concept ("Charge", "Scrolls"), so it leads; a section inside an entry
+ * ("Holding the Charge", a domain's granted power) is the narrowest hit, so
+ * it trails everything else.
  */
 function tieOrder(entry: IndexEntry): number {
-  if (entry.collection !== "rules") return collectionCode(entry.collection);
-  return entry.anchor === undefined ? -1 : COLLECTIONS.length;
+  if (entry.anchor !== undefined) return COLLECTIONS.length;
+  return entry.collection === "rules" ? -1 : collectionCode(entry.collection);
 }
 
 /**

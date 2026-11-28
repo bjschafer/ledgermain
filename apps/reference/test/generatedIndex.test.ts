@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
 import { FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
-import { COLLECTIONS } from "../src/shared/collections.js";
+import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
+import type { DomainEntry } from "../src/shared/domains.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -47,10 +48,21 @@ beforeAll(() => {
 /** Section rows ("Use a Scroll" inside Use Magic Device) point into a page; they aren't entries. */
 const pages = () => index.entries.filter((e) => e.anchor === undefined);
 
+function readEntry<T>(collection: CollectionId, id: string): T | undefined {
+  const path = shardPath(collection, bucketForId(id, index.buckets[collection] ?? 1));
+  return (JSON.parse(readFileSync(join(refDir, path), "utf8")) as Record<string, T>)[id];
+}
+
+/** Cleric domains, subdomains, and druid domains share one collection. */
+const domainCount = () =>
+  (meta.counts.domains ?? 0) + (meta.counts.subdomains ?? 0) + (meta.counts.druidDomains ?? 0);
+
 describe("generated index", () => {
   it("indexes every in-scope entry", () => {
     const expected =
-      FROM_DATA.reduce((n, c) => n + (meta.counts[c] ?? 0), 0) + CONDITION_IDS.length;
+      FROM_DATA.reduce((n, c) => n + (meta.counts[c] ?? 0), 0) +
+      CONDITION_IDS.length +
+      domainCount();
     expect(pages()).toHaveLength(expected);
   });
 
@@ -60,24 +72,54 @@ describe("generated index", () => {
       expect(got).toBe(meta.counts[collection] ?? 0);
     }
     expect(pages().filter((e) => e.collection === "conditions")).toHaveLength(CONDITION_IDS.length);
+    expect(pages().filter((e) => e.collection === "domains")).toHaveLength(domainCount());
   });
 
   it("points every section row at a section its page really has", () => {
     const sections = index.entries.filter((e) => e.anchor !== undefined);
-    expect(sections.length).toBeGreaterThan(0);
-    const numBuckets = index.buckets.rules ?? 1;
+    expect(new Set(sections.map((e) => e.collection))).toEqual(new Set(["rules", "domains"]));
     for (const entry of sections) {
-      expect(entry.collection).toBe("rules");
-      const path = shardPath("rules", bucketForId(entry.id, numBuckets));
-      const shard = JSON.parse(readFileSync(join(refDir, path), "utf8")) as Record<
-        string,
-        RuleEntry
-      >;
-      expect(shard[entry.id]?.sections).toContainEqual({
-        id: entry.anchor ?? "",
-        title: entry.name,
-      });
+      const anchor = entry.anchor ?? "";
+      if (entry.collection === "rules") {
+        expect(readEntry<RuleEntry>("rules", entry.id)?.sections).toContainEqual({
+          id: anchor,
+          title: entry.name,
+        });
+        continue;
+      }
+      expect(entry.collection).toBe("domains");
+      const domain = readEntry<DomainEntry>("domains", entry.id);
+      expect(domain?.powers.find((p) => p.id === anchor)?.name).toBe(entry.name);
+      expect(domain?.html).toContain(`data-section="${anchor}"`);
     }
+  });
+
+  it("stamps every domain power into its page, not only the indexed ones", () => {
+    for (const { id } of pages().filter((e) => e.collection === "domains")) {
+      const domain = readEntry<DomainEntry>("domains", id)!;
+      expect(domain.powers.length).toBeGreaterThan(0);
+      for (const power of domain.powers) {
+        expect(domain.html).toContain(`data-section="${power.id}"`);
+      }
+    }
+  });
+
+  it("finds a domain power once, on the page that grants it", () => {
+    const find = (query: string) =>
+      searchIndex(index.entries, { query, collection: null, level: null, featType: null }, 50)
+        .entries.filter((e) => e.anchor !== undefined && e.name === query)
+        .map((e) => `${e.id}#${e.anchor}`);
+    // Five subdomains keep Strength Surge; only the Strength domain lists it.
+    expect(find("Strength Surge")).toEqual(["strength-domain#strength-surge"]);
+    expect(find("Thundercloud")).toEqual(["cloud-subdomain#thundercloud"]);
+    // Druid domain prose states its own powers; those paragraphs are the targets.
+    expect(find("Cavesight")).toEqual(["cave-domain#cavesight"]);
+  });
+
+  it("links a subdomain to the domain it replaces", () => {
+    expect(readEntry<DomainEntry>("domains", "cloud-subdomain")?.parents).toEqual([
+      { id: "air-domain", name: "Air Domain" },
+    ]);
   });
 
   it("names a rules contents page that exists", () => {

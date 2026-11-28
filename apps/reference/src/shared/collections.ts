@@ -14,6 +14,7 @@ export const COLLECTIONS = [
   "monsters",
   "monster-templates",
   "rules",
+  "domains",
 ] as const;
 
 export type CollectionId = (typeof COLLECTIONS)[number];
@@ -28,6 +29,7 @@ export const COLLECTION_LABEL: Record<CollectionId, string> = {
   monsters: "Monsters",
   "monster-templates": "Templates",
   rules: "Rules",
+  domains: "Domains",
 };
 
 /** Singular label for a badge on a single result row. */
@@ -41,6 +43,7 @@ export const COLLECTION_BADGE: Record<CollectionId, string> = {
   monsters: "Monster",
   "monster-templates": "Template",
   rules: "Rule",
+  domains: "Domain",
 };
 
 export function isCollectionId(value: string): value is CollectionId {

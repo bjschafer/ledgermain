@@ -1,4 +1,58 @@
 import type { SourceRef } from "@pf1/schema";
+import { useEffect, useRef } from "react";
+
+/** Pages with fewer sections than this are short enough to scan without a jump list. */
+const MIN_JUMP_LIST = 3;
+
+/**
+ * Prose whose sections are stamped `data-section`, with a jump list of them
+ * on longer pages. `section` (from `?s=`) scrolls to and marks the heading or
+ * paragraph a search hit named.
+ */
+export function SectionedProse({
+  html,
+  sections,
+  section,
+  href,
+}: {
+  html: string;
+  sections: { id: string; title: string }[];
+  section?: string;
+  href: (sectionId: string) => string;
+}) {
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!section) return;
+    const target = body.current?.querySelector(`[data-section="${CSS.escape(section)}"]`);
+    if (!target) return;
+    target.scrollIntoView({ block: "start" });
+    target.classList.add("is-target");
+    return () => target.classList.remove("is-target");
+  }, [section, html]);
+
+  return (
+    <>
+      {sections.length >= MIN_JUMP_LIST && (
+        <nav className="jump-list" aria-label="On this page">
+          {sections.map((s) => (
+            <a key={s.id} href={href(s.id)}>
+              {s.title}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      {html && (
+        <div
+          ref={body}
+          className="prose sectioned-prose"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      )}
+    </>
+  );
+}
 
 /**
  * Pipeline-produced Foundry HTML (p/em/strong/br), with every `@UUID` link

@@ -1,11 +1,8 @@
 import type { RuleEntry, RuleLink } from "@pf1/schema";
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 
 import { detailHref } from "../hooks/useHashRoute.js";
-import { Sources } from "./parts.js";
-
-/** Pages with fewer headings than this are short enough to scan without a jump list. */
-const MIN_JUMP_LIST = 3;
+import { SectionedProse, Sources } from "./parts.js";
 
 /**
  * One rules page: its own text, a jump list of its headings, and the pages
@@ -14,7 +11,6 @@ const MIN_JUMP_LIST = 3;
  * heading or paragraph a search hit named.
  */
 export function RuleView({ rule, section }: { rule: RuleEntry; section?: string }) {
-  const body = useRef<HTMLDivElement>(null);
   // The pipeline marks cross-page links as `data-rule`; only this site knows its routes.
   const html = useMemo(
     () =>
@@ -25,30 +21,14 @@ export function RuleView({ rule, section }: { rule: RuleEntry; section?: string 
     [rule],
   );
 
-  useEffect(() => {
-    if (!section) return;
-    const target = body.current?.querySelector(`[data-section="${CSS.escape(section)}"]`);
-    if (!target) return;
-    target.scrollIntoView({ block: "start" });
-    target.classList.add("is-target");
-    return () => target.classList.remove("is-target");
-  }, [section, html]);
-
   return (
     <>
-      {rule.sections.length >= MIN_JUMP_LIST && (
-        <nav className="rule-jump" aria-label="On this page">
-          {rule.sections.map((s) => (
-            <a key={s.id} href={detailHref("rules", rule.id, s.id)}>
-              {s.title}
-            </a>
-          ))}
-        </nav>
-      )}
-
-      {html && (
-        <div ref={body} className="prose rule-prose" dangerouslySetInnerHTML={{ __html: html }} />
-      )}
+      <SectionedProse
+        html={html}
+        sections={rule.sections}
+        section={section}
+        href={(id) => detailHref("rules", rule.id, id)}
+      />
 
       {rule.children.length > 0 && (
         <nav className="rule-children" aria-label={rule.html ? "In this section" : "Contents"}>

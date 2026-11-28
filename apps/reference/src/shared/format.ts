@@ -16,6 +16,14 @@ const SCHOOL_NAME: Record<string, string> = {
   uni: "Universal",
 };
 
+/** A URL id from a display name: `Strength Surge` -> `strength-surge`. */
+export function slug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 /** Full school name for a vendored 3-letter abbreviation; unknown codes pass through. */
 export function schoolName(abbrev: string | undefined): string | null {
   if (!abbrev) return null;

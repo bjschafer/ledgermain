@@ -42,6 +42,12 @@ import type {
 import { bucketCount, bucketForId } from "../src/shared/bucketing.js";
 import type { CollectionId } from "../src/shared/collections.js";
 import {
+  buildDomainEntries,
+  domainFacet,
+  domainPowerFacet,
+  type DomainEntry,
+} from "../src/shared/domains.js";
+import {
   armorFacet,
   conditionFacet,
   featFacet,
@@ -52,6 +58,7 @@ import {
   spellFacet,
   weaponFacet,
 } from "../src/shared/facets.js";
+import { slug } from "../src/shared/format.js";
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -62,13 +69,6 @@ const refDir = join(publicDir, "ref");
 
 function readCollection<T>(file: string): Record<string, T> {
   return JSON.parse(readFileSync(join(dataDir, file), "utf8")) as Record<string, T>;
-}
-
-function slug(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 /**
@@ -224,6 +224,29 @@ for (const id of Object.keys(rules).sort()) {
       facet: `in ${rule.name}`,
       level: -1,
       anchor: section.id,
+    });
+  }
+}
+
+const domains = buildDomainEntries({
+  domains: readCollection("domains.json"),
+  subdomains: readCollection("subdomains.json"),
+  druidDomains: readCollection("druid-domains.json"),
+  features: readCollection("class-features.json"),
+});
+emit<DomainEntry>("domains", domains, domainFacet);
+// Each power is a section row on the page that grants it.
+for (const id of Object.keys(domains).sort()) {
+  const page = domains[id]!;
+  for (const power of page.powers) {
+    if (power.inherited) continue;
+    indexEntries.push({
+      id,
+      name: power.name,
+      collection: "domains",
+      facet: domainPowerFacet(page, power),
+      level: -1,
+      anchor: power.id,
     });
   }
 }
