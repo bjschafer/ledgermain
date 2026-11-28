@@ -7,6 +7,7 @@
  * would be needed to load anything cleverer.
  */
 
+import { KIND_INFO, optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
@@ -20,6 +21,8 @@ export interface SearchFilter {
   level: number | null;
   /** One of `FEAT_TYPES`; only meaningful while `collection === "feats"`. */
   featType: string | null;
+  /** A class-option kind label; only meaningful while `collection === "class-options"`. */
+  optionKind: string | null;
 }
 
 export const EMPTY_FILTER: SearchFilter = {
@@ -27,6 +30,7 @@ export const EMPTY_FILTER: SearchFilter = {
   collection: null,
   level: null,
   featType: null,
+  optionKind: null,
 };
 
 /** Rows per page: enough to scroll through, few enough to stay instant on every keystroke. */
@@ -132,6 +136,7 @@ export function searchIndex(
     if (filter.featType !== null && !featFacetTags(entry.facet).includes(filter.featType)) {
       continue;
     }
+    if (filter.optionKind !== null && optionFacetKind(entry.facet) !== filter.optionKind) continue;
     const rank = query ? rankKeys(nameKey(entry), query) : 0;
     if (rank < 0) continue;
     matches.push({ entry, rank });
@@ -179,4 +184,22 @@ export function featTypeCounts(
     const count = counts.get(featType);
     return count === undefined ? [] : [{ featType, count }];
   });
+}
+
+/** Every class-option kind some page carries, by plural label, with its page count. */
+export function optionKindCounts(
+  entries: readonly IndexEntry[],
+): { label: string; plural: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const entry of entries) {
+    if (entry.collection !== "class-options" || entry.anchor !== undefined) continue;
+    const kind = optionFacetKind(entry.facet);
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+  return Object.values(KIND_INFO)
+    .flatMap(({ label, plural }) => {
+      const count = counts.get(label);
+      return count === undefined ? [] : [{ label, plural, count }];
+    })
+    .sort((a, b) => a.plural.localeCompare(b.plural));
 }

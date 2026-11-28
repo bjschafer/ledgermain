@@ -18,8 +18,8 @@ import type {
 } from "@pf1/schema";
 
 import { bucketForId, shardPath } from "../shared/bucketing.js";
+import type { ClassOptionEntry } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
-import type { DomainEntry } from "../shared/domains.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../shared/indexCodec.js";
 
 const BASE = `${import.meta.env.BASE_URL}ref`;
@@ -51,7 +51,7 @@ export interface EntryByCollection {
   monsters: Monster;
   "monster-templates": MonsterTemplate;
   rules: RuleEntry;
-  domains: DomainEntry;
+  "class-options": ClassOptionEntry;
 }
 
 export type AnyEntry = EntryByCollection[CollectionId];

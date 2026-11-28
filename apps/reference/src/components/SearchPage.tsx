@@ -5,6 +5,7 @@ import type { SearchState } from "../hooks/useSearchState.js";
 import {
   countByCollection,
   featTypeCounts,
+  optionKindCounts,
   RESULT_PAGE,
   searchIndex,
   spellLevels,
@@ -24,6 +25,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const counts = useMemo(() => countByCollection(index.entries), [index]);
   const levels = useMemo(() => spellLevels(index.entries), [index]);
   const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
+  const optionKinds = useMemo(() => optionKindCounts(index.entries), [index]);
   const results = useMemo(() => searchIndex(index.entries, filter, limit), [index, filter, limit]);
 
   const browsing = filter.query.trim() === "" && filter.collection === null;
@@ -34,6 +36,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
       collection,
       level: collection === "spells" ? f.level : null,
       featType: collection === "feats" ? f.featType : null,
+      optionKind: collection === "class-options" ? f.optionKind : null,
     }));
 
   return (
@@ -123,6 +126,24 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
               <span className="chip-count">{count}</span>
             </button>
           ))}
+        </div>
+      )}
+
+      {filter.collection === "class-options" && (
+        <div className="chip-row">
+          <select
+            className="kind-filter"
+            aria-label="Filter by kind"
+            value={filter.optionKind ?? ""}
+            onChange={(e) => setFilter((f) => ({ ...f, optionKind: e.target.value || null }))}
+          >
+            <option value="">Every kind</option>
+            {optionKinds.map(({ label, plural, count }) => (
+              <option key={label} value={label}>
+                {plural} ({count})
+              </option>
+            ))}
+          </select>
         </div>
       )}
 

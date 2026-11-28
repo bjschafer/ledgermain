@@ -392,10 +392,24 @@ code {
   font-size: 0.6875rem;
 }
 
+.kind-filter {
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
 @media (max-width: 640px), (pointer: coarse) {
   .chip {
     justify-content: center;
     min-width: 44px;
+    min-height: 44px;
+  }
+
+  .kind-filter {
     min-height: 44px;
   }
 }
@@ -736,12 +750,12 @@ code {
   background: var(--surface);
 }
 
-.sectioned-prose .domain-power h4 {
+.sectioned-prose .option-power h4 {
   margin-bottom: 2px;
   color: var(--ink);
 }
 
-.domain-power-meta {
+.option-power-meta {
   margin: 0 0 6px;
   font-size: 0.8125rem;
   color: var(--faint);

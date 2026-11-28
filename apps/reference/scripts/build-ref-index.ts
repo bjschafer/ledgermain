@@ -40,13 +40,13 @@ import type {
 } from "@pf1/schema";
 
 import { bucketCount, bucketForId } from "../src/shared/bucketing.js";
-import type { CollectionId } from "../src/shared/collections.js";
 import {
-  buildDomainEntries,
-  domainFacet,
-  domainPowerFacet,
-  type DomainEntry,
-} from "../src/shared/domains.js";
+  buildClassOptions,
+  classOptionFacet,
+  optionSectionFacet,
+  type ClassOptionEntry,
+} from "../src/shared/classOptions.js";
+import type { CollectionId } from "../src/shared/collections.js";
 import {
   armorFacet,
   conditionFacet,
@@ -60,6 +60,7 @@ import {
 } from "../src/shared/facets.js";
 import { slug } from "../src/shared/format.js";
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
+import { classOptionDrafts } from "./classOptionDrafts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "../../..");
@@ -228,25 +229,23 @@ for (const id of Object.keys(rules).sort()) {
   }
 }
 
-const domains = buildDomainEntries({
-  domains: readCollection("domains.json"),
-  subdomains: readCollection("subdomains.json"),
-  druidDomains: readCollection("druid-domains.json"),
-  features: readCollection("class-features.json"),
-});
-emit<DomainEntry>("domains", domains, domainFacet);
+const classOptions = buildClassOptions(
+  classOptionDrafts(readCollection),
+  readCollection("class-features.json"),
+);
+emit<ClassOptionEntry>("class-options", classOptions, classOptionFacet);
 // Each power is a section row on the page that grants it.
-for (const id of Object.keys(domains).sort()) {
-  const page = domains[id]!;
-  for (const power of page.powers) {
-    if (power.inherited) continue;
+for (const id of Object.keys(classOptions).sort()) {
+  const page = classOptions[id]!;
+  for (const section of page.sections) {
+    if (section.inherited) continue;
     indexEntries.push({
       id,
-      name: power.name,
-      collection: "domains",
-      facet: domainPowerFacet(page, power),
+      name: section.title,
+      collection: "class-options",
+      facet: optionSectionFacet(page, section),
       level: -1,
-      anchor: power.id,
+      anchor: section.id,
     });
   }
 }

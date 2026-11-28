@@ -10,11 +10,12 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
+import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
+import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
+import type { ClassOptionEntry } from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
-import type { DomainEntry } from "../src/shared/domains.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -53,16 +54,19 @@ function readEntry<T>(collection: CollectionId, id: string): T | undefined {
   return (JSON.parse(readFileSync(join(refDir, path), "utf8")) as Record<string, T>)[id];
 }
 
-/** Cleric domains, subdomains, and druid domains share one collection. */
-const domainCount = () =>
-  (meta.counts.domains ?? 0) + (meta.counts.subdomains ?? 0) + (meta.counts.druidDomains ?? 0);
+/** Every class-option catalog's entries land in the one collection. */
+const optionCount = () =>
+  CATALOGS.reduce(
+    (n, [, file]) => n + Object.keys(JSON.parse(readFileSync(join(dataDir, file), "utf8"))).length,
+    0,
+  );
 
 describe("generated index", () => {
   it("indexes every in-scope entry", () => {
     const expected =
       FROM_DATA.reduce((n, c) => n + (meta.counts[c] ?? 0), 0) +
       CONDITION_IDS.length +
-      domainCount();
+      optionCount();
     expect(pages()).toHaveLength(expected);
   });
 
@@ -72,12 +76,12 @@ describe("generated index", () => {
       expect(got).toBe(meta.counts[collection] ?? 0);
     }
     expect(pages().filter((e) => e.collection === "conditions")).toHaveLength(CONDITION_IDS.length);
-    expect(pages().filter((e) => e.collection === "domains")).toHaveLength(domainCount());
+    expect(pages().filter((e) => e.collection === "class-options")).toHaveLength(optionCount());
   });
 
   it("points every section row at a section its page really has", () => {
     const sections = index.entries.filter((e) => e.anchor !== undefined);
-    expect(new Set(sections.map((e) => e.collection))).toEqual(new Set(["rules", "domains"]));
+    expect(new Set(sections.map((e) => e.collection))).toEqual(new Set(["rules", "class-options"]));
     for (const entry of sections) {
       const anchor = entry.anchor ?? "";
       if (entry.collection === "rules") {
@@ -87,38 +91,52 @@ describe("generated index", () => {
         });
         continue;
       }
-      expect(entry.collection).toBe("domains");
-      const domain = readEntry<DomainEntry>("domains", entry.id);
-      expect(domain?.powers.find((p) => p.id === anchor)?.name).toBe(entry.name);
-      expect(domain?.html).toContain(`data-section="${anchor}"`);
+      const option = readEntry<ClassOptionEntry>("class-options", entry.id);
+      expect(option?.sections.find((s) => s.id === anchor)?.title).toBe(entry.name);
+      expect(option?.html).toContain(`data-section="${anchor}"`);
     }
   });
 
-  it("stamps every domain power into its page, not only the indexed ones", () => {
-    for (const { id } of pages().filter((e) => e.collection === "domains")) {
-      const domain = readEntry<DomainEntry>("domains", id)!;
-      expect(domain.powers.length).toBeGreaterThan(0);
-      for (const power of domain.powers) {
-        expect(domain.html).toContain(`data-section="${power.id}"`);
-      }
+  it("stamps every listed power into its page, indexed or not", () => {
+    for (const { id } of pages().filter((e) => e.collection === "class-options")) {
+      const option = readEntry<ClassOptionEntry>("class-options", id)!;
+      for (const s of option.sections) expect(option.html).toContain(`data-section="${s.id}"`);
     }
   });
 
-  it("finds a domain power once, on the page that grants it", () => {
+  it("finds a power once, on the page that grants it", () => {
     const find = (query: string) =>
-      searchIndex(index.entries, { query, collection: null, level: null, featType: null }, 50)
-        .entries.filter((e) => e.anchor !== undefined && e.name === query)
+      searchIndex(index.entries, { ...EMPTY_FILTER, query }, 50)
+        .entries.filter((e) => e.anchor !== undefined && e.name.startsWith(query))
         .map((e) => `${e.id}#${e.anchor}`);
     // Five subdomains keep Strength Surge; only the Strength domain lists it.
     expect(find("Strength Surge")).toEqual(["strength-domain#strength-surge"]);
     expect(find("Thundercloud")).toEqual(["cloud-subdomain#thundercloud"]);
     // Druid domain prose states its own powers; those paragraphs are the targets.
     expect(find("Cavesight")).toEqual(["cave-domain#cavesight"]);
+    // Run-in powers: a bloodline's, and an oracle revelation.
+    expect(find("Acidic Ray")).toEqual(["aberrant-sorcerer-bloodline#acidic-ray-sp"]);
+    expect(find("Sacred Council")).toEqual(["ancestor-oracle-mystery#sacred-council-su"]);
   });
 
-  it("links a subdomain to the domain it replaces", () => {
-    expect(readEntry<DomainEntry>("domains", "cloud-subdomain")?.parents).toEqual([
+  it("keeps a name shared across kinds on distinct URLs", () => {
+    const ids = pages()
+      .filter((e) => e.collection === "class-options" && e.name === "Aberrant")
+      .map((e) => e.id)
+      .sort();
+    expect(ids).toEqual([
+      "aberrant-bloodrager-bloodline",
+      "aberrant-eidolon-subtype",
+      "aberrant-sorcerer-bloodline",
+    ]);
+  });
+
+  it("links a variant to the option it modifies", () => {
+    expect(readEntry<ClassOptionEntry>("class-options", "cloud-subdomain")?.parents).toEqual([
       { id: "air-domain", name: "Air Domain" },
+    ]);
+    expect(readEntry<ClassOptionEntry>("class-options", "warped")?.parents).toEqual([
+      { id: "aberrant-sorcerer-bloodline", name: "Aberrant" },
     ]);
   });
 
@@ -159,7 +177,7 @@ describe("generated index", () => {
     expect(offered).toEqual([...FEAT_TYPES]);
     const combat = searchIndex(
       index.entries,
-      { query: "power attack", collection: "feats", level: null, featType: "Combat" },
+      { ...EMPTY_FILTER, query: "power attack", collection: "feats", featType: "Combat" },
       5,
     );
     expect(combat.entries[0]?.id).toBe("power-attack");

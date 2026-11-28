@@ -5,6 +5,7 @@ import {
   EMPTY_FILTER,
   featTypeCounts,
   matchRank,
+  optionKindCounts,
   searchIndex,
   spellLevels,
   type SearchFilter,
@@ -121,6 +122,33 @@ describe("searchIndex", () => {
     expect(featTypeCounts(feats)).toEqual([
       { featType: "Combat", count: 2 },
       { featType: "Style", count: 1 },
+    ]);
+  });
+
+  it("filters class options by kind, keeping the powers inside that kind's pages", () => {
+    const option = (name: string, facet: string, anchor?: string): IndexEntry => ({
+      id: "aberrant",
+      name,
+      collection: "class-options",
+      facet,
+      level: -1,
+      ...(anchor ? { anchor } : {}),
+    });
+    const options: IndexEntry[] = [
+      option("Aberrant", "Sorcerer bloodline"),
+      option("Acidic Ray (Sp)", "Sorcerer bloodline: Aberrant · 1st level", "acidic-ray"),
+      option("Aberrant", "Eidolon subtype"),
+      option("Acid Bomb", "Alchemist discovery · Other Bomb Discoveries"),
+    ];
+    const bloodlines = filter({ collection: "class-options", optionKind: "Sorcerer bloodline" });
+    expect(searchIndex(options, bloodlines, 50).entries.map((e) => e.name)).toEqual([
+      "Aberrant",
+      "Acidic Ray (Sp)",
+    ]);
+    expect(optionKindCounts(options)).toEqual([
+      { label: "Alchemist discovery", plural: "Alchemist discoveries", count: 1 },
+      { label: "Eidolon subtype", plural: "Eidolon subtypes", count: 1 },
+      { label: "Sorcerer bloodline", plural: "Sorcerer bloodlines", count: 1 },
     ]);
   });
 

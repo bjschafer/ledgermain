@@ -12,11 +12,11 @@ import type {
 import { useEffect, useMemo, useState } from "react";
 
 import { loadEntry, type AnyEntry } from "../data/loader.js";
+import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
-import type { DomainEntry } from "../shared/domains.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { ClassOptionView } from "./ClassOptionView.js";
 import { conditionNames, ConditionView } from "./ConditionView.js";
-import { DomainView } from "./DomainView.js";
 import { FeatView } from "./FeatView.js";
 import { ArmorView, ItemView, WeaponView } from "./GearView.js";
 import { MonsterDetail, MonsterTemplateView } from "./MonsterView.js";
@@ -157,7 +157,7 @@ function DetailBody({
       return <MonsterTemplateView template={entry as MonsterTemplate} />;
     case "rules":
       return <RuleView rule={entry as RuleEntry} section={section} />;
-    case "domains":
-      return <DomainView domain={entry as DomainEntry} section={section} />;
+    case "class-options":
+      return <ClassOptionView option={entry as ClassOptionEntry} section={section} />;
   }
 }
