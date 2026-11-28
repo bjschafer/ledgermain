@@ -1,9 +1,10 @@
 import { describe, expect, it } from "bun:test";
 
-import type { Feat } from "@pf1/schema";
+import type { ClassLevelPrereqAlternative, Feat } from "@pf1/schema";
 
 import {
   parsePrerequisites,
+  resolveClassLevelPrereqs,
   resolveNamedFeatPrereqs,
   resolveRacePrereqs,
 } from "../src/transform/prereqs.js";
@@ -392,5 +393,148 @@ describe("resolveRacePrereqs", () => {
     const f = feat("No Prereq Feat");
     resolveRacePrereqs([f], RACES);
     expect(f.prerequisites.races).toBeUndefined();
+  });
+});
+
+describe("resolveClassLevelPrereqs", () => {
+  const CLASSES = [
+    { name: "Brawler", tag: "brawler" },
+    { name: "Cleric", tag: "cleric" },
+    { name: "Eldritch Knight", tag: "eldritchKnight" },
+    { name: "Fighter", tag: "fighter" },
+    { name: "Inquisitor", tag: "inquisitor" },
+    { name: "Monk", tag: "monk" },
+    { name: "Monk (Unchained)", tag: "monkUnchained" },
+    { name: "Paladin", tag: "paladin" },
+  ];
+
+  function feat(name: string, prereqText?: string): Feat {
+    return {
+      id: name,
+      name,
+      uuid: `Compendium.pf1.feats.Item.${name}`,
+      tags: [],
+      prerequisites: { abilities: [], feats: [], skills: [], prereqText },
+    };
+  }
+
+  function classLevels(
+    prereqText: string,
+    classes: { name: string; tag: string }[] = CLASSES,
+  ): ClassLevelPrereqAlternative[][] | undefined {
+    const f = feat("Subject", prereqText);
+    resolveClassLevelPrereqs([f], classes);
+    return f.prerequisites.classLevels;
+  }
+
+  it("parses a lone class-level fragment", () => {
+    expect(classLevels("Proficiency with selected weapon, fighter level 4th.")).toEqual([
+      [{ classTag: "fighter", level: 4 }],
+    ]);
+  });
+
+  it("parses one level shared by an 'or' list of class names", () => {
+    expect(classLevels("cleric or inquisitor level 4th.")).toEqual([
+      [
+        { classTag: "cleric", level: 4 },
+        { classTag: "inquisitor", level: 4 },
+      ],
+    ]);
+  });
+
+  it("parses self-contained alternatives that each carry their own level", () => {
+    expect(classLevels("brawler level 4th or fighter level 4th.")).toEqual([
+      [
+        { classTag: "brawler", level: 4 },
+        { classTag: "fighter", level: 4 },
+      ],
+    ]);
+  });
+
+  it("parses a BAB-or-class alternative and leaves the plain bab field unset", () => {
+    const p = parse("Shield Focus, base attack bonus +6 or fighter level 4th.");
+    const f = feat("Subject", p.prereqText);
+    resolveClassLevelPrereqs([f], CLASSES);
+    expect(f.prerequisites.classLevels).toEqual([[{ bab: 6 }, { classTag: "fighter", level: 4 }]]);
+    // The prose is an alternative, so it never becomes an unconditional BAB floor.
+    expect(p.bab).toBeUndefined();
+  });
+
+  it("parses the same group with the class listed first", () => {
+    expect(classLevels("monk level 5th or base attack bonus +6.")).toEqual([
+      [{ classTag: "monk", level: 5 }, { bab: 6 }],
+    ]);
+  });
+
+  it("reassembles an Oxford-comma group split across fragments", () => {
+    // Real-world shape (Pummeling Bully).
+    expect(classLevels("base attack bonus +9, brawler level 5th, or monk level 5th.")).toEqual([
+      [{ bab: 9 }, { classTag: "brawler", level: 5 }, { classTag: "monk", level: 5 }],
+    ]);
+  });
+
+  it("keeps AND-ed class-level fragments as separate groups", () => {
+    // Real-world shape (Divine Expression): bard 1st AND (cleric 1st OR oracle 1st).
+    const classes = [...CLASSES, { name: "Bard", tag: "bard" }, { name: "Oracle", tag: "oracle" }];
+    expect(classLevels("Bard level 1st, cleric or oracle level 1st.", classes)).toEqual([
+      [{ classTag: "bard", level: 1 }],
+      [
+        { classTag: "cleric", level: 1 },
+        { classTag: "oracle", level: 1 },
+      ],
+    ]);
+  });
+
+  it("matches a multiword prestige class name case-insensitively", () => {
+    expect(classLevels("Eldritch Knight level 3rd.")).toEqual([
+      [{ classTag: "eldritchKnight", level: 3 }],
+    ]);
+  });
+
+  it("treats 'or higher' as a plain minimum, not an alternative", () => {
+    expect(classLevels("Fighter level 4th or higher.")).toEqual([
+      [{ classTag: "fighter", level: 4 }],
+    ]);
+  });
+
+  it("never maps an unchained class name", () => {
+    expect(classLevels("monk (unchained) level 4th.")).toBeUndefined();
+  });
+
+  it("leaves a fragment mixing a class level with another condition as prose", () => {
+    expect(classLevels("Grit class feature or fighter level 4th.")).toBeUndefined();
+    expect(classLevels("fighter level 4th and Weapon Focus.")).toBeUndefined();
+  });
+
+  it("leaves an unknown class name as prose", () => {
+    expect(classLevels("samurai level 4th.")).toBeUndefined();
+  });
+
+  it("skips a class name shared by more than one class", () => {
+    const classes = [
+      { name: "Fighter", tag: "fighter" },
+      { name: "Fighter", tag: "fighter2" },
+    ];
+    expect(classLevels("fighter level 4th.", classes)).toBeUndefined();
+  });
+
+  it("does not structure a lone BAB fragment (already `prerequisites.bab`)", () => {
+    expect(classLevels("base attack bonus +6.")).toBeUndefined();
+  });
+
+  it("keeps parsing other fragments when an 'or' group mixes in prose", () => {
+    // Real-world shape (Sunblade): the domain clause's internal "or" must not
+    // hide the plain paladin-level requirement beside it.
+    expect(
+      classLevels(
+        "Word of Healing, paladin level 5th, worshiper of a deity that grants the Fire or Sun domain.",
+      ),
+    ).toEqual([[{ classTag: "paladin", level: 5 }]]);
+  });
+
+  it("leaves a feat with no prereqText untouched", () => {
+    const f = feat("No Prereq Feat");
+    resolveClassLevelPrereqs([f], CLASSES);
+    expect(f.prerequisites.classLevels).toBeUndefined();
   });
 });

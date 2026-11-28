@@ -3,8 +3,8 @@
  * specific weapon's attack or damage line.
  *
  * These are SUBSTITUTIONS, not bonuses, so none of them can be a `Change`
- * (see `ability-substitution.ts`'s opening note for why). They also can't live
- * in `ABILITY_SUBSTITUTIONS` itself: every entry there applies to the whole
+ * (see `stand-ins.ts`'s opening note for why). They also can't live
+ * in `STAND_INS` itself: every entry there applies to the whole
  * character, while each of these is scoped to one weapon TYPE, which that
  * registry deliberately has no predicate for. What they map onto instead is
  * the per-weapon `attackAbility`/`damageAbility` fields the sheet already

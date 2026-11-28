@@ -187,9 +187,13 @@ export const SYSTEM_VERSION = "11.11";
  * adds `meta.sourcePins` — all four pinned upstream SHAs, not just Foundry's
  * `meta.sourceSha`. `test/pinIntegrity.test.ts` asserts they equal the
  * constants below, so a pin edited without a regeneration fails the suite
- * instead of shipping a `data/` directory the pin no longer describes.
+ * instead of shipping a `data/` directory the pin no longer describes. v30
+ * adds `FeatPrerequisites.classLevels`: "fighter level 4th"-style
+ * requirements, each an any-of group that may also offer a BAB minimum
+ * ("base attack bonus +6 or monk level 5th"), parsed by
+ * `resolveClassLevelPrereqs` in `transform/prereqs.ts`.
  */
-export const SCHEMA_VERSION = 29;
+export const SCHEMA_VERSION = 30;
 
 /**
  * Second pinned source: archetype data (Foundry's pf1 system ships none).

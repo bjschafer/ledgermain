@@ -80,7 +80,11 @@ import {
 import { transformFeat } from "./transform/feats.js";
 import { transformFocusedSchool } from "./transform/focusedSchools.js";
 import { buildContainerContents, packedInsideContainer, transformItem } from "./transform/items.js";
-import { resolveNamedFeatPrereqs, resolveRacePrereqs } from "./transform/prereqs.js";
+import {
+  resolveClassLevelPrereqs,
+  resolveNamedFeatPrereqs,
+  resolveRacePrereqs,
+} from "./transform/prereqs.js";
 import { transformPrestigeClassPack } from "./transform/prestigeClasses.js";
 import { transformRace } from "./transform/races.js";
 import { transformRacialTrait } from "./transform/racialTraits.js";
@@ -619,10 +623,11 @@ export function normalize(opts: NormalizeOptions): {
 
   // Second prereq pass: needs the full feat name list, so it only runs once
   // `feats` above is complete — see the doc comment on
-  // `resolveNamedFeatPrereqs`. The race pass is independent of it and needs
-  // the race-name set the same way.
+  // `resolveNamedFeatPrereqs`. The race and class-level passes are independent
+  // of it and need the race-name/class-name lists the same way.
   resolveNamedFeatPrereqs(feats);
   resolveRacePrereqs(feats, raceNames);
+  resolveClassLevelPrereqs(feats, classes);
 
   // --- traits: pf1-content community pack (Foundry's own system pack ships
   // none — traits aren't part of the base game data, see `@pf1/engine`

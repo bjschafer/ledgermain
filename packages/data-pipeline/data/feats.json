@@ -161,6 +161,17 @@
     "name": "Crane Riposte",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "DX6vy7YmF0UQVqOG",
@@ -524,6 +535,14 @@
     "name": "Sunblade",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "paladin",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ssv7sUnf79MPwyoi",
@@ -643,6 +662,17 @@
     "name": "Finishing Cascade",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +11 or monk level 11th; at least one combination feat.",
       "skills": []
@@ -980,6 +1010,17 @@
           "ability": "int",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
       ],
       "feats": [
         {
@@ -1404,6 +1445,14 @@
     "name": "Elemental Overload",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 15
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Elemental overflow class feature, kineticist level 15th.",
       "skills": []
@@ -2078,6 +2127,14 @@
     "name": "Greater Hunter's Bond",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "ranger",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "t536TZhHnuUWXjTu",
@@ -2101,6 +2158,17 @@
           "ability": "str",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
       ],
       "feats": [
         {
@@ -2450,6 +2518,21 @@
     "name": "Pummeling Bully",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "brawler",
+            "level": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "CYHloH6aEnfgdxAV",
@@ -3248,6 +3331,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -3764,6 +3858,21 @@
     "name": "Grabbing Drag",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "brawler",
+            "level": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "SfA1sbq09qa3S1GF",
@@ -4190,6 +4299,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -4261,6 +4381,17 @@
           "ability": "str",
           "min": 15
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
       ],
       "feats": [
         {
@@ -4587,6 +4718,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "P64smOQq9SrwBUI1",
@@ -4882,6 +5024,14 @@
           "ability": "con",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
       ],
       "feats": [
         {
@@ -5585,6 +5735,14 @@
     "name": "Critical Versatility",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Fighter level 11th, human.",
       "races": ["Human"],
@@ -6442,6 +6600,21 @@
     "name": "Counter Reflexes",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "brawler",
+            "level": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "S7OTt6BCTi8Lfi3G",
@@ -6490,6 +6663,17 @@
     "name": "Archon Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 2
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -6847,6 +7031,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -6982,6 +7177,17 @@
           "ability": "wis",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
       ],
       "feats": [
         {
@@ -7273,6 +7479,14 @@
     "name": "Advanced Armor Training",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Armor training class feature, fighter level 3rd.",
       "skills": []
@@ -7821,6 +8035,18 @@
           "min": 12
         }
       ],
+      "classLevels": [
+        [
+          {
+            "classTag": "slayer",
+            "level": 1
+          },
+          {
+            "classTag": "swashbuckler",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "jCxcObXJfdDrx4WS",
@@ -7927,6 +8153,17 @@
           "ability": "wis",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
       ],
       "feats": [
         {
@@ -8348,6 +8585,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -8908,6 +9156,17 @@
     "name": "Guarded Charge",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -9081,6 +9340,17 @@
     "name": "Poised Bearing",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or fighter level 4th, armor training class feature, proficiency with medium or heavy armor.",
       "skills": []
@@ -9094,6 +9364,24 @@
     "name": "Divine Expression",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "bard",
+            "level": 1
+          }
+        ],
+        [
+          {
+            "classTag": "cleric",
+            "level": 1
+          },
+          {
+            "classTag": "oracle",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Bard level 1st, cleric or oracle level 1st, worshiper of Shelyn.",
       "skills": []
@@ -9134,6 +9422,14 @@
     "name": "Musketeer's Reposition",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "gunslinger",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Exotic Weapon Proficiency (firearms), gunslinger level 6th, pistol-whip deed.",
       "skills": []
@@ -9204,6 +9500,14 @@
     "name": "Sunder Blessing",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "QaMwiDFQdDwycTUO",
@@ -9520,6 +9824,17 @@
     "name": "Feint Defender",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -9545,6 +9860,17 @@
     "name": "Snapping Turtle Shell",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "B58EUttFzN2TK7ls",
@@ -9649,6 +9975,17 @@
           "ability": "wis",
           "min": 15
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -10404,6 +10741,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -10552,6 +10900,17 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -11128,6 +11487,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -11713,6 +12083,14 @@
     "name": "Overwhelming Phantom",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "spiritualist",
+            "level": 15
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Phantom class feature, spiritualist level 15th.",
       "skills": []
@@ -12273,6 +12651,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -12360,6 +12749,14 @@
     "name": "Familiar Link",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "witch",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Coven hex or Coven-Touched, familiar or spirit animal class feature, witch level 1st.",
       "skills": []
@@ -13324,6 +13721,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "dn2KgHFQRbuoNRx0",
@@ -13856,6 +14264,17 @@
     "name": "Snapping Turtle Clutch",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "CMZZYIe6hkKIQsxB",
@@ -14035,6 +14454,14 @@
     "name": "Expanded Preparation",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "arcanist",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Arcanist level 1st.",
       "skills": []
@@ -14144,6 +14571,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 13
+          }
+        ]
       ],
       "feats": [
         {
@@ -14257,6 +14695,17 @@
     "name": "Ascetic Form",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "WONOffiRAPS2vErv",
@@ -14295,6 +14744,14 @@
     "name": "Entwining Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -14730,6 +15187,14 @@
     "name": "Kinetic Invocation",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Kineticist level 1st, elemental focus class feature.",
       "skills": []
@@ -15248,6 +15713,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -15397,6 +15873,17 @@
     "name": "Snapping Turtle Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 1
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -15534,6 +16021,18 @@
     "name": "Disciple of the Sword",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "cleric",
+            "level": 4
+          },
+          {
+            "classTag": "inquisitor",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Weapon Focus (longsword), cleric or inquisitor level 4th, worshiper of Iomedae.",
       "skills": []
@@ -15663,6 +16162,14 @@
     "name": "Blinding Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -16415,6 +16922,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Wis 13; base attack bonus +5 or monk level 5th.",
       "skills": []
@@ -16676,6 +17194,17 @@
     "name": "Crane Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 2
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "JreaiTHdyWFNj3Tb",
@@ -16850,6 +17379,17 @@
     "name": "Ironclad Reactions",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or fighter level 4th, armor training class feature, proficiency with medium armor.",
       "skills": []
@@ -17092,6 +17632,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 1
+          },
+          {
+            "classTag": "bard",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Cha 13; base attack bonus +1 or bard level 1st.",
       "skills": []
@@ -17198,6 +17749,14 @@
           "ability": "con",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Con 13, monk level 11, drunken ki class feature.",
@@ -17450,6 +18009,14 @@
     "name": "Improved Plane Shift",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "wizard",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Wizard level 9th.",
       "skills": []
@@ -17683,6 +18250,14 @@
     "name": "Stone to Flesh Savant",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "paladin",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Paladin level 12th, lay on hands class feature, mercy class feature.",
       "skills": []
@@ -18036,6 +18611,17 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
       ],
       "feats": [
         {
@@ -18557,6 +19143,14 @@
     "name": "Confusing Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -18570,6 +19164,17 @@
     "name": "Crane Wing",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "DX6vy7YmF0UQVqOG",
@@ -18772,6 +19377,14 @@
     "name": "Cloud Step",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "monk",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "kTIa2L1NyRDb3Vow",
@@ -18959,6 +19572,14 @@
     "name": "Signature Deed",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "gunslinger",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Grit class feature, gunslinger level 11th.",
       "skills": []
@@ -19120,6 +19741,17 @@
           "ability": "str",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
       ],
       "feats": [
         {
@@ -19479,6 +20111,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "WKIVfdosc5SqYzmP",
@@ -19683,6 +20326,17 @@
     "name": "Stumbling Bash",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "qYv70Ch9RQfi1LQQ",
@@ -19761,6 +20415,17 @@
           "ability": "str",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
       ],
       "feats": [
         {
@@ -20024,6 +20689,17 @@
     "name": "Shark Leap",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 10
+          },
+          {
+            "classTag": "monk",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -20066,6 +20742,14 @@
     "name": "Flexible Wizardry",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "wizard",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "KlE26ofz7uAkd0IJ",
@@ -20513,6 +21197,14 @@
     "name": "Martial Versatility",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Fighter level 4th, human.",
       "races": ["Human"],
@@ -20547,6 +21239,21 @@
     "name": "Jabbing Dancer",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "brawler",
+            "level": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "JreaiTHdyWFNj3Tb",
@@ -20644,6 +21351,14 @@
           "ability": "cha",
           "min": 15
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "sorcerer",
+            "level": 3
+          }
+        ]
       ],
       "feats": [
         {
@@ -20880,6 +21595,14 @@
     "name": "Implement Focus",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "occultist",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Occultist level 3rd.",
       "skills": []
@@ -20999,6 +21722,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -21732,6 +22466,14 @@
     "name": "Musketeer's Dodge",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "gunslinger",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Exotic Weapon Proficiency (firearms), gunslinger level 3rd, gunslinger's dodge deed.",
       "skills": []
@@ -21944,6 +22686,21 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "brawler",
+            "level": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 4
+          }
+        ]
       ],
       "feats": [
         {
@@ -22302,6 +23059,17 @@
     "name": "Armor Material Mastery",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "RHgM4cgHBEdnC8d4",
@@ -22762,6 +23530,14 @@
     "name": "Penetrating Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -22948,6 +23724,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "CGKJrAvv0HaDJfCD",
@@ -23031,6 +23818,14 @@
     "name": "Compounded Pain",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 13
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 13th, painful stare class feature.",
       "skills": []
@@ -23130,6 +23925,17 @@
     "name": "Defended Movement",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -23490,6 +24296,17 @@
     "name": "Cudgeler Sweep",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "pTPorNenRhXAtdYg",
@@ -23861,6 +24678,14 @@
           "min": 19
         }
       ],
+      "classLevels": [
+        [
+          {
+            "classTag": "rogue",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Dex 19, Stealth 10 ranks, rogue level 10th.",
       "skills": [
@@ -23928,6 +24753,14 @@
     "name": "Grand Master Performer",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "bard",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "6yGoL82RidBHmXPb",
@@ -24075,6 +24908,17 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Dex 13, base attack bonus +11 or fighter level 8th, armor training class feature, proficiency with light armor.",
@@ -24304,6 +25148,14 @@
     "name": "Pin Down",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -24603,6 +25455,17 @@
           "min": 17
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "bard",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -24872,6 +25735,18 @@
     "name": "Spirit Talker",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "shaman",
+            "level": 6
+          },
+          {
+            "classTag": "witch",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Hex class feature; shaman level 6th or witch level 6th.",
       "skills": []
@@ -24889,6 +25764,17 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -25795,6 +26681,17 @@
     "name": "Cunning Intuition",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "rogue",
+            "level": 13
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "Q1cY8r0Pvb66pMG0",
@@ -26089,6 +26986,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -26162,6 +27070,17 @@
           "ability": "wis",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
       ],
       "feats": [
         {
@@ -27038,6 +27957,14 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "classTag": "swashbuckler",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Dex 15, derring-do deed, swashbuckler level 6th.",
       "skills": []
@@ -27164,6 +28091,17 @@
     "name": "Archon Diversion",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "5JWZJ7jaLTpFXaDk",
@@ -27859,6 +28797,17 @@
     "name": "Diabolic Judgement",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -27898,6 +28847,17 @@
     "name": "Savage Leap",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "monk",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -27980,6 +28940,14 @@
     "name": "Split Hex",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "witch",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Witch level 10th.",
       "skills": []
@@ -28303,6 +29271,17 @@
     "name": "Shielded Stand",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "fighter",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -28473,6 +29452,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 7
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -28604,6 +29594,17 @@
     "name": "Cudgeler Takedown",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "pTPorNenRhXAtdYg",
@@ -28835,6 +29836,21 @@
     "name": "Grabbing Master",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "brawler",
+            "level": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "3FyjDvt86BYCzy9e",
@@ -29320,6 +30336,14 @@
     "name": "Manifold Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 3rd, painful stare class feature.",
       "skills": []
@@ -29714,6 +30738,17 @@
     "name": "Asura Sight",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "Pu84yvFrs9Ww58lT",
@@ -29883,6 +30918,17 @@
     "name": "Shield Material Expertise",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -29935,6 +30981,17 @@
     "name": "Diabolic Humiliation",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -30211,6 +31268,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 7
+          },
+          {
+            "classTag": "bard",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -30434,6 +31502,14 @@
     "name": "Powerful Shape",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "druid",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Wild shape class feature, druid level 8th.",
       "skills": []
@@ -30718,6 +31794,17 @@
     "name": "Sculpting the River",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "JreaiTHdyWFNj3Tb",
@@ -31416,6 +32503,14 @@
     "name": "Bleeding Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 5th, painful stare class feature.",
       "skills": []
@@ -31723,6 +32818,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -31742,6 +32848,17 @@
     "name": "Tiger Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -32384,6 +33501,17 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -33124,6 +34252,17 @@
           "min": 17
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "bnLLI4NPEl1jn4x6",
@@ -33555,6 +34694,17 @@
     "name": "Armor Material Expertise",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or fighter level 4th, armor training class feature.",
       "skills": []
@@ -33646,6 +34796,17 @@
           "ability": "int",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
       ],
       "feats": [
         {
@@ -33809,6 +34970,17 @@
     "name": "Shark Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -34224,6 +35396,17 @@
     "name": "Change of Heart",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or monk level 6th.",
       "skills": []
@@ -34399,6 +35582,21 @@
     "name": "Anticipate Dodge",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 7
+          },
+          {
+            "classTag": "brawler",
+            "level": 4
+          },
+          {
+            "classTag": "monk",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "JreaiTHdyWFNj3Tb",
@@ -34477,6 +35675,14 @@
     "name": "Advanced Ranger Trap",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "ranger",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Trap class feature, ranger level 5th.",
       "skills": []
@@ -34658,6 +35864,14 @@
     "name": "Advanced Weapon Training",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Fighter level 5th, weapon training class feature.",
       "skills": []
@@ -34785,6 +35999,17 @@
     "name": "Combat Rhythm",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or monk level 6th.",
       "skills": []
@@ -35736,6 +36961,17 @@
     "name": "Imposing Bearing",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7R0jl6uolQEiuLZ0",
@@ -35982,6 +37218,17 @@
     "name": "Dolphin Circle",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 10
+          },
+          {
+            "classTag": "monk",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "W5w7Az6CbDm6bgpE",
@@ -36528,6 +37775,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 5
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -37059,6 +38317,14 @@
     "name": "Excoriating Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 11th, painful stare class feature.",
       "skills": []
@@ -37453,6 +38719,14 @@
     "name": "Kinetic Crafting",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Kineticist level 3rd.",
       "skills": []
@@ -37591,6 +38865,21 @@
     "name": "Pummeling Charge",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "brawler",
+            "level": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -37780,6 +39069,14 @@
     "name": "Mobile Gathering",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Kineticist level 7th, kinetic blast class feature.",
       "skills": []
@@ -37887,6 +39184,17 @@
     "name": "Dramatic Slam",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "3cq9YbgcMrAXC76j",
@@ -38491,6 +39799,17 @@
     "name": "Horn of the Criosphinx",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +6 or monk level 6th.",
       "skills": []
@@ -38937,6 +40256,14 @@
     "name": "Intense Pain",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -39669,6 +40996,14 @@
     "name": "Channeling Scourge",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "inquisitor",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Channel energy class feature, inquisitor level 1st.",
       "skills": []
@@ -39742,6 +41077,17 @@
     "name": "Dolphin Dart",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "tFWADj9sdIRLjdOY",
@@ -40076,6 +41422,17 @@
     "name": "Unhindering Shield",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -40148,6 +41505,17 @@
     "name": "Ascetic Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 1
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Weapon Focus with the chosen melee weapon; base attack bonus +1 or monk level 1st.",
       "skills": []
@@ -40754,6 +42122,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "P64smOQq9SrwBUI1",
@@ -41109,6 +42488,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -41439,6 +42829,17 @@
     "name": "Combat Style Master",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -41992,6 +43393,14 @@
     "name": "Demoralizing Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 9th, painful stare class feature.",
       "skills": []
@@ -42029,6 +43438,17 @@
           "ability": "int",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
       ],
       "feats": [
         {
@@ -42230,6 +43650,14 @@
     "name": "Weapon Specialization",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "n250dFlbykAIAg5Z",
@@ -42294,6 +43722,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "hc7CRKHvhmKRzNKb",
@@ -42342,6 +43781,14 @@
     "name": "Lingering Breath",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "dragonDisciple",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Dragon disciple level 3rd.",
       "skills": []
@@ -42523,6 +43970,17 @@
     "name": "Greater Ironclad Reactions",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -42547,6 +44005,14 @@
     "name": "Efficient Focus Shift",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "occultist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Occultist level 7th.",
       "skills": []
@@ -42779,6 +44245,14 @@
     "name": "Greater School Familiar",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "wizard",
+            "level": 10
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "amlpvIlENbz6HGJf",
@@ -42836,6 +44310,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 13
+          }
+        ]
       ],
       "feats": [
         {
@@ -43155,6 +44640,18 @@
           "ability": "cha",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "ninja",
+            "level": 10
+          },
+          {
+            "classTag": "rogue",
+            "level": 10
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Cha 17, Disguise 17 ranks, master disguise master ninja trick or master of disguise advanced rogue talent, ninja level 10th or rogue level 10th.",
@@ -43669,6 +45166,17 @@
     "name": "Shielded Mage",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "fighter",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -44915,6 +46423,14 @@
     "name": "Shield Specialization",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -44991,6 +46507,17 @@
     "name": "Toppling Bash",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "qYv70Ch9RQfi1LQQ",
@@ -45589,6 +47116,14 @@
     "name": "Wild Speech",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "druid",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Druid level 6th, wild shape class feature.",
       "skills": []
@@ -46075,6 +47610,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "wO28WNmxZ2oML0cW",
@@ -46453,6 +47999,14 @@
     "name": "Elemental Ki",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Brawler's flurry or flurry of blows class feature, burn class feature, kinetic fist wild talent, kineticist level 4th.",
       "skills": []
@@ -47017,6 +48571,17 @@
     "name": "Archon Justice",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "LkerCbsZyctv0Nzs",
@@ -47106,6 +48671,14 @@
     "name": "Improved Flexible Wizardry",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "wizard",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "GD9xIfjHijOQuxNV",
@@ -47747,6 +49320,17 @@
     "name": "Tower Shield Specialist",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -47834,6 +49418,14 @@
           "ability": "dex",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 6
+          }
+        ]
       ],
       "feats": [
         {
@@ -48072,6 +49664,14 @@
     "name": "Extra Wild Talent",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Kineticist level 6th.",
       "skills": []
@@ -48481,6 +50081,14 @@
     "name": "Verbose Performer",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "bard",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "6yGoL82RidBHmXPb",
@@ -49533,6 +51141,17 @@
     "name": "Cerberus Crush",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 13
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "lF1Uu6GA4B9zITOw",
@@ -49879,6 +51498,14 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "rogue",
+            "level": 3
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Wis 13, rogue level 3rd, trap sense class feature.",
@@ -50241,6 +51868,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -50372,6 +52010,17 @@
     "name": "Chokehold",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -51196,6 +52845,17 @@
           "ability": "wis",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
       ],
       "feats": [
         {
@@ -53491,6 +55151,21 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "brawler",
+            "level": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "QmQVSgZBDBcECMRz",
@@ -54541,6 +56216,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "FkuLvwczla3jZ0eC",
@@ -55170,6 +56856,14 @@
     "name": "Venomous Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 11th, painful stare class feature.",
       "skills": []
@@ -55609,6 +57303,17 @@
           "ability": "wis",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
       ],
       "feats": [
         {
@@ -56285,6 +57990,14 @@
     "name": "Spider Step",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Acrobatics 6 ranks, Climb 6 ranks, monk level 6th.",
       "skills": [
@@ -56484,6 +58197,14 @@
     "name": "Musketeer's Sidestep",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "swashbuckler",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Dodging panache deed, swashbuckler level 3rd.",
       "skills": []
@@ -56793,6 +58514,14 @@
     "name": "Greater Shield Specialization",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "XRPuApgE1Ltz4YHN",
@@ -56887,6 +58616,14 @@
     "name": "Perturbing Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 5th, painful stare class feature.",
       "skills": []
@@ -56989,6 +58726,17 @@
     "name": "Tiger Claws",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -57134,6 +58882,14 @@
     "name": "Shifter's Rush",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "shifter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Wild shape class feature, shifter level 4th",
       "skills": []
@@ -57247,6 +59003,17 @@
     "name": "Cerberus Snare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "zQYrK8PPgFxyizpv",
@@ -58060,6 +59827,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "WKIVfdosc5SqYzmP",
@@ -58640,6 +60418,14 @@
     "name": "Silent Performer",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "bard",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "6yGoL82RidBHmXPb",
@@ -59297,6 +61083,14 @@
     "name": "Primal Kineticist",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Kineticist level 1st.",
       "skills": []
@@ -59633,6 +61427,17 @@
     "name": "Asura Spellrend",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 13
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "Nv6cuQ4hHts81U1E",
@@ -59678,6 +61483,17 @@
           "ability": "wis",
           "min": 15
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
       ],
       "feats": [
         {
@@ -59958,6 +61774,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 13
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -60060,6 +61887,17 @@
           "ability": "str",
           "min": 15
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
       ],
       "feats": [
         {
@@ -60332,6 +62170,18 @@
           "min": 17
         }
       ],
+      "classLevels": [
+        [
+          {
+            "classTag": "hunter",
+            "level": 16
+          },
+          {
+            "classTag": "warpriest",
+            "level": 16
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Wis 17, hunter or warpriest level 16th.",
       "skills": []
@@ -60544,6 +62394,14 @@
     "name": "Oblivating Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Allure bold stare improvement (Pathfinder RPG Occult Adventures 42), hypnotic stare class feature (Occult Adventures 39), Mesmerist level 5th.",
       "skills": []
@@ -60845,6 +62703,17 @@
     "name": "Diabolic Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 2
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -61118,6 +62987,14 @@
     "name": "Enduring Might",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "pM6imATNTHL4ZoB7",
@@ -62051,6 +63928,14 @@
     "name": "Gather Might",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "kineticist",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Gather power class feature, kineticist level 8th.",
       "skills": []
@@ -62589,6 +64474,14 @@
     "name": "Overpowering Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 11th, painful stare class feature.",
       "skills": []
@@ -62906,6 +64799,14 @@
     "name": "Ironbound Master",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "cleric",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Cleric level 7th, worshiper of Gorum.",
       "skills": []
@@ -63228,6 +65129,14 @@
     "name": "Disconcerting Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 5th, painful stare class feature.",
       "skills": []
@@ -63473,6 +65382,17 @@
           "ability": "dex",
           "min": 17
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "bab": 7
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
       ],
       "feats": [
         {
@@ -64035,6 +65955,17 @@
     "name": "Shield Material Mastery",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -64808,6 +66739,14 @@
           "ability": "cha",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Cha 13, Armor Adept or Weapon Adept, fighter level 4th.",
@@ -65781,6 +67720,14 @@
     "name": "Gruesome Slaughter",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "slayer",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "O0jbkTJcIji9BNiF",
@@ -65965,6 +67912,17 @@
     "name": "Secured Armor",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "fighter",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Base attack bonus +11 or fighter level 8th, armor training class feature, proficiency with medium or heavy armor.",
       "skills": []
@@ -66185,6 +68143,17 @@
     "name": "Ascetic Strike",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 7
+          },
+          {
+            "classTag": "monk",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "BQz1tSIvJDc4GJKV",
@@ -66209,6 +68178,14 @@
     "name": "Improved Hunter's Bond",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "ranger",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Hunter's bond (hunting companions) class feature, ranger level 9th.",
       "skills": []
@@ -66409,6 +68386,17 @@
     "name": "Dolphin Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 3
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -66857,6 +68845,17 @@
     "name": "Shield Brace",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "fighter",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -67141,6 +69140,17 @@
           "min": 18
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 16
+          },
+          {
+            "classTag": "brawler",
+            "level": 12
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "h9nHYLxXvIXBTmup",
@@ -67293,6 +69303,14 @@
     "name": "Fatiguing Stare",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "mesmerist",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [],
       "prereqText": "Mesmerist level 7th, painful stare class feature.",
       "skills": []
@@ -67469,6 +69487,17 @@
     "name": "Cushioning Shield",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "fighter",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "7mD4ZksvKFaorAfj",
@@ -68197,6 +70226,17 @@
           "min": 17
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 13
+          },
+          {
+            "classTag": "monk",
+            "level": 11
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -68769,6 +70809,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 1
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "NFxHebU1XhEs5WJh",
@@ -68995,6 +71046,14 @@
     "name": "Killing Flourish",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "slayer",
+            "level": 4
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "O0jbkTJcIji9BNiF",
@@ -69057,6 +71116,14 @@
           "ability": "int",
           "min": 13
         }
+      ],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 10
+          }
+        ]
       ],
       "feats": [],
       "prereqText": "Int 13, bravery +3 class feature, fighter level 10th.",
@@ -69407,6 +71474,17 @@
           "min": 13
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 5
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "1NiYcDLPZqYUT0Jc",
@@ -69500,6 +71578,17 @@
     "name": "Savage Slam",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 3
+          },
+          {
+            "classTag": "monk",
+            "level": 1
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "ZmQkRk93nbHxsQSt",
@@ -69764,6 +71853,14 @@
     "name": "Martial Mastery",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "fighter",
+            "level": 16
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "GVjFNXqADJ9ey0aN",
@@ -70509,6 +72606,17 @@
     "name": "Tiger Pounce",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 9
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -70957,6 +73065,14 @@
     "name": "Lightning Draw",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "classTag": "swashbuckler",
+            "level": 7
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "WKIVfdosc5SqYzmP",
@@ -71522,6 +73638,17 @@
     "name": "Shark Tear",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "2aTFNMs3pW6nUBlr",
@@ -72069,6 +74196,17 @@
           "min": 15
         }
       ],
+      "classLevels": [
+        [
+          {
+            "bab": 11
+          },
+          {
+            "classTag": "monk",
+            "level": 9
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "f6eUT8iA6W8aVJGP",
@@ -72124,6 +74262,21 @@
     "name": "Jabbing Master",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 12
+          },
+          {
+            "classTag": "brawler",
+            "level": 8
+          },
+          {
+            "classTag": "monk",
+            "level": 8
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "JreaiTHdyWFNj3Tb",
@@ -72476,6 +74629,17 @@
     "name": "Cerberus Style",
     "prerequisites": {
       "abilities": [],
+      "classLevels": [
+        [
+          {
+            "bab": 6
+          },
+          {
+            "classTag": "monk",
+            "level": 6
+          }
+        ]
+      ],
       "feats": [
         {
           "id": "Zeq6RWYv5otvg8q7",

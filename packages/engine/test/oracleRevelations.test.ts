@@ -23,7 +23,7 @@ import { loadRefData } from "@pf1/data-pipeline";
 
 import { collectModifiers } from "../src/collect.js";
 import {
-  ABILITY_SUBSTITUTIONS,
+  STAND_INS,
   collectGrantedFeatures,
   compute,
   featNameSlug,
@@ -140,7 +140,7 @@ const CHOICE_PROMOTED_REVELATION_IDS = [
 ];
 
 /**
- * Promoted via `ability-substitution.ts` instead of `changes[]`
+ * Promoted via `stand-ins.ts` instead of `changes[]`
  * (`hasAbilitySubstitution: true` — see `oracle-revelations.ts`'s doc
  * comment): a substitution swaps which ability feeds a term rather than
  * adding to one, so `changes` stays empty even though the revelation is
@@ -150,6 +150,8 @@ const SUBSTITUTION_PROMOTED_REVELATION_IDS = [
   "lore:sidestepSecret",
   "lunar:propheticArmor",
   "nature:naturesWhispers",
+  "lore:loreKeeper",
+  "intrigue:whisperedGlimpses",
 ];
 
 describe("ORACLE_REVELATIONS table", () => {
@@ -178,14 +180,14 @@ describe("ORACLE_REVELATIONS table", () => {
     }
   });
 
-  it("every ability-substitution-promoted revelation is displayOnly: false with empty changes[] and a registered substitution", () => {
+  it("every stand-in-promoted revelation is displayOnly: false with empty changes[] and a registered stand-in", () => {
     for (const id of SUBSTITUTION_PROMOTED_REVELATION_IDS) {
       const revelation = ORACLE_REVELATIONS[id];
       expect(revelation, id).toBeDefined();
       expect(revelation!.displayOnly, id).toBe(false);
       expect(revelation!.changes, id).toEqual([]);
       expect(revelation!.hasAbilitySubstitution, id).toBe(true);
-      expect(ABILITY_SUBSTITUTIONS[featNameSlug(revelation!.name)], id).toBeDefined();
+      expect(STAND_INS[featNameSlug(revelation!.name)], id).toBeDefined();
     }
   });
 
@@ -576,9 +578,9 @@ describe("promoted revelation: outer_rifts:telepathy", () => {
 
 /**
  * Ability-substitution-promoted revelations (`hasAbilitySubstitution: true`
- * — see `oracle-revelations.ts`'s doc comment and `ability-substitution.ts`'s
+ * — see `oracle-revelations.ts`'s doc comment and `stand-ins.ts`'s
  * registry). `substitutionDoc` builds a bare oracle with custom abilities and
- * gear, mirroring `abilitySubstitution.test.ts`'s `makeDoc` helper.
+ * gear, mirroring `standIns.test.ts`'s `makeDoc` helper.
  */
 function substitutionDoc(over: {
   mystery: string;

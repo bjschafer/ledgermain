@@ -48,7 +48,7 @@ import type {
   RefData,
 } from "@pf1/schema";
 
-import { type ActiveAbilitySubstitution, resolveSubstitution } from "./ability-substitution.js";
+import { type ActiveStandIn, resolveSubstitution } from "./stand-ins.js";
 import { forTarget, type CollectedModifier } from "./collect.js";
 import {
   eligibleCompositeBlasts,
@@ -155,7 +155,7 @@ export interface KineticBlastContext {
   sizeAttackMod: number;
   collected: CollectedModifier[];
   abilityMods: Readonly<Record<AbilityId, number>>;
-  substitutions: readonly ActiveAbilitySubstitution[];
+  substitutions: readonly ActiveStandIn[];
   /** Burn currently held, read from the Burn pool's `used` count by the caller. */
   currentBurn: number;
 }

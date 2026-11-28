@@ -50,11 +50,11 @@ import { resolveBonusKnownSpells, resolveCastingAdjustments } from "./casting-ec
 import { deriveSpellLikeAbilities } from "./spell-like-abilities/index.js";
 import {
   ABILITY_LABEL,
-  collectAbilitySubstitutions,
+  collectStandIns,
   resolveSubstitution,
-  type ActiveAbilitySubstitution,
+  type ActiveStandIn,
   type ResolvedAbility,
-} from "./ability-substitution.js";
+} from "./stand-ins.js";
 import { acBonusType, isDodgeBonusType } from "./ac-bonus-types.js";
 import { critThreatRange, isPiercingLightOrOneHandedWeapon } from "./crit-range.js";
 import { dexWeaponFeatSources } from "./dex-weapon-feats.js";
@@ -424,11 +424,9 @@ function computeAbilities(
 
 /**
  * `ability` is the save's ability term — normally the save's fixed ability
- * (Con/Dex/Wis for fort/ref/will), but Reflex's can be substituted (oracle
- * Sidestep Secret/Prophetic Armor: Cha instead of Dex — see
- * `ability-substitution.ts`). Fortitude/Will callers pass a `ResolvedAbility`
- * with no `substitution`, so the label falls back to the plain ability id
- * exactly as before.
+ * (Con/Dex/Wis for fort/ref/will), but Reflex's and Will's can be
+ * substituted (see `stand-ins.ts`). Fortitude callers pass a
+ * `ResolvedAbility` with no `substitution`, so the label is the plain ability.
  */
 function computeSave(
   which: "fort" | "ref" | "will",
@@ -524,7 +522,7 @@ const CMD_AC_TYPES: ReadonlySet<string> = new Set([
 /**
  * `acAbility` is the ability feeding AC's Dexterity line — normally Dex, but
  * an ability substitution (Student of War's Mind Over Metal) can replace it;
- * see `ability-substitution.ts`.
+ * see `stand-ins.ts`.
  *
  * The armor/load max-Dex cap still binds the substituted modifier. Mind Over
  * Metal says so explicitly — the armor's normal maximum Dexterity bonus still
@@ -1045,7 +1043,8 @@ function computeHp(
 function computeSkills(
   doc: CharacterDoc,
   refData: RefData,
-  abilities: Record<AbilityId, AbilityView>,
+  abilityMods: Readonly<Record<AbilityId, number>>,
+  standIns: readonly ActiveStandIn[],
   size: SizeId,
   collected: CollectedModifier[],
   encumbrance?: DerivedEncumbrance,
@@ -1178,8 +1177,13 @@ function computeSkills(
   const skills: Record<string, DerivedSkill> = {};
   for (const id of ids) {
     const baseId = skillBaseId(id);
-    const ability = SKILL_ABILITY[baseId] ?? "int";
-    const abilityModifier = abilities[ability].mod;
+    const resolvedAbility = resolveSubstitution(
+      `skill.${id}`,
+      SKILL_ABILITY[baseId] ?? "int",
+      abilityMods,
+      standIns,
+    );
+    const { ability, mod: abilityModifier } = resolvedAbility;
     const ranks = doc.build.skillRanks?.[id] ?? 0;
     const classSkill = classSkillSet.has(id) || classSkillSet.has(baseId);
     const classSkillBonus = classSkill && ranks >= 1 ? 3 : 0;
@@ -1206,6 +1210,9 @@ function computeSkills(
     skills[id] = {
       id,
       ability,
+      ...(resolvedAbility.substitution
+        ? { abilitySource: resolvedAbility.substitution.source }
+        : {}),
       ranks,
       abilityMod: abilityModifier,
       classSkillBonus,
@@ -1220,6 +1227,25 @@ function computeSkills(
       ],
       trainedOnly,
       usable,
+    };
+  }
+
+  // Skill-for-skill stand-ins (Versatile Performance) use the other skill's
+  // whole total, read before any stand-in rewrote it so two can't chain. The
+  // character CAN substitute, so the higher total shows.
+  const ownTotals = new Map(Object.values(skills).map((s) => [s.id, s.total]));
+  for (const s of standIns) {
+    if (s.kind !== "skill") continue;
+    const target = skills[s.skill];
+    const from = skills[s.from];
+    if (!target || !from?.usable) continue;
+    const replacing = ownTotals.get(s.from)!;
+    if (replacing <= target.total) continue;
+    skills[s.skill] = {
+      ...target,
+      total: replacing,
+      usable: true,
+      standIn: { skill: s.from, source: s.source, ownTotal: ownTotals.get(s.skill)! },
     };
   }
   return skills;
@@ -1442,7 +1468,7 @@ function computeWeaponAttacks(
   proficiencies: DerivedProficiencies,
   flatAttackPenaltyComponents: ModifierComponent[],
   abilityMods: Readonly<Record<AbilityId, number>>,
-  substitutions: readonly ActiveAbilitySubstitution[],
+  substitutions: readonly ActiveStandIn[],
   baseSize: SizeId,
   effectiveSize: SizeId,
   flurry: FlurryMode | undefined,
@@ -1461,7 +1487,7 @@ function computeWeaponAttacks(
     // gets one written for the other's.
     // Weapon Finesse and the grace feats (Dervish Dance) swap Dex in for Str
     // on this weapon's lines. They are per-weapon-TYPE substitutions, so they
-    // can't be registered in `ABILITY_SUBSTITUTIONS`; see
+    // can't be registered in `STAND_INS`; see
     // `dex-weapon-feats.ts`. A weapon already on "dex" needs no promotion;
     // one on "str" gets it, since a stored "str" is indistinguishable from
     // the default every picked weapon arrives with — the same "str doesn't
@@ -1577,7 +1603,7 @@ function computeWeaponAttacks(
     // "none" carries no ability at all, so there is nothing to substitute for.
     // Melee's Str/Dex term can be swapped by a registered ability
     // substitution (Guided, Zen Archer's Perfect Strike, ...); no ranged
-    // damage substitution is registered (`ability-substitution.ts` has no
+    // damage substitution is registered (`stand-ins.ts` has no
     // "damage.ranged" slot — nothing published needs one), so the ranged
     // cases read the modifier directly.
     const resolvedDamageAbility: ResolvedAbility | undefined =
@@ -1868,7 +1894,7 @@ function computeManeuvers(
   strMod: number,
   size: SizeId,
   abilityMods: Record<AbilityId, number>,
-  substitutions: readonly ActiveAbilitySubstitution[],
+  substitutions: readonly ActiveStandIn[],
   collected: CollectedModifier[],
 ): {
   cmb: number;
@@ -1897,8 +1923,8 @@ function computeManeuvers(
   // additive bonuses), so both route through `resolveSubstitution` — the size
   // rule sets `cmbBaseAbility` first, then the feat (if present) competes
   // against whichever ability that leaves in place, per
-  // `resolveSubstitution`'s highest-wins convention (see `ability-
-  // substitution.ts`'s doc comment). For a Tiny-or-smaller character (already
+  // `resolveSubstitution`'s highest-wins convention (see `stand-ins.ts`'s
+  // doc comment). For a Tiny-or-smaller character (already
   // on Dex) Agile Maneuvers is simply a no-op, matching RAW — there's nothing
   // left to substitute. CMD's own Str term is unaffected by either — neither
   // Agile Maneuvers nor the size rule targets the "cmd" slot, only "cmb".
@@ -2201,15 +2227,13 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
 
   const strMod = abilities.str.mod;
 
-  // Ability substitutions ("use Int in place of Dex for AC") — see
-  // `ability-substitution.ts`. Resolved once here and threaded into each term
-  // that can be substituted; a term with no matching substitution keeps the
-  // ability the rules give it, so this is a no-op for the overwhelming
-  // majority of characters.
+  // Stand-ins ("use Int in place of Dex for AC") — see `stand-ins.ts`.
+  // Resolved once here and threaded into each term that can be substituted;
+  // a term with no matching stand-in keeps the ability the rules give it.
   const abilityMods = Object.fromEntries(
     ABILITY_IDS.map((id) => [id, abilities[id].mod]),
   ) as Record<AbilityId, number>;
-  const substitutions = collectAbilitySubstitutions(doc, refData, rollData);
+  const substitutions = collectStandIns(doc, refData, rollData);
   const meleeAttackAbility = resolveSubstitution("attack.melee", "str", abilityMods, substitutions);
   const rangedAttackAbility = resolveSubstitution(
     "attack.ranged",
@@ -2218,10 +2242,8 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     substitutions,
   );
   const initAbility = resolveSubstitution("init", "dex", abilityMods, substitutions);
-  // Reflex's ability term is substitutable (oracle Sidestep Secret/Prophetic
-  // Armor: Cha instead of Dex) — Fortitude and Will have no registered
-  // substitution today, so they stay plain ability modifiers.
   const refAbility = resolveSubstitution("save.ref", "dex", abilityMods, substitutions);
+  const willAbility = resolveSubstitution("save.will", "wis", abilityMods, substitutions);
 
   // Saves
   const saves = {
@@ -2245,7 +2267,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
       "will",
       doc.identity.classes,
       refData,
-      { ability: "wis", mod: abilities.wis.mod },
+      willAbility,
       collected,
       fractionalBonuses,
     ),
@@ -2306,7 +2328,15 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
   const arcaneSpellFailure = computeArcaneSpellFailure(doc);
 
   // Skills
-  const skills = computeSkills(doc, refData, abilities, size, collected, encumbrance);
+  const skills = computeSkills(
+    doc,
+    refData,
+    abilityMods,
+    substitutions,
+    size,
+    collected,
+    encumbrance,
+  );
 
   // Per-weapon attack lines. `baseSize`/`size` (base race size vs. the
   // wielder's current EFFECTIVE size, covers both a relative "size" Change

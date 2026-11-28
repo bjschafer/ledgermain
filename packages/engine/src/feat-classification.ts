@@ -32,7 +32,7 @@
  *                        Change: a substitution replaces the modifier it
  *                        names rather than adding to it. Wired through
  *                        `dex-weapon-feats.ts` (per-weapon) or
- *                        `ability-substitution.ts` (whole-character), both of
+ *                        `stand-ins.ts` (whole-character), both of
  *                        which compute.ts reads directly.
  *  - "situational" — a REAL number, but scoped to a specific maneuver,
  *                        weapon, enemy/ally state, or action the static sheet

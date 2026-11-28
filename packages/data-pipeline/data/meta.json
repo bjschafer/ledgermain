@@ -90,7 +90,7 @@
     "druid-domains.json": "b52efabefe10ab5671184c5aa17dc9c26ee0e9471497f377c05e5379f7bdfe09",
     "eidolon-subtypes.json": "882ff35a3ae2c8a6d0e467ef2ab04d0e8c84739c6367dce90a51ea0550ea85c4",
     "elemental-school-spell-lists.json": "9759307d1406081717a891b09468ec927438c5cefd61c900973418337a0c5fa0",
-    "feats.json": "e1733120801c03b66da1954cdc4fa39b3505249942f8f287e24c119bea2d3857",
+    "feats.json": "340599ba456c7398596e78dc8256193b7c8704efff5291d0e63e770600884132",
     "focused-schools.json": "ad8fddb4d24dae447f77c804da61f521b819feced6fbe0f20a77e75357d6fa08",
     "hexes.json": "a17600fdd30d34ea500e2343e10c89ea46a463256dba6791a28c4704e32622b0",
     "inquisitions.json": "2dde076ba55ff002cc8984b4e1f2ca08cab3a63aef50262bcf1b3b67ec35b794",
@@ -134,7 +134,7 @@
     "witch-patrons.json": "1ea43879fe281f1a3141bdda5d4fe13455359222160f442f3f9ca26bce47bf12",
     "wizard-schools.json": "1d7d885bd74abbd5d9e6c7d082cd18f734b695ada76948d4616546c3bc31eb2f"
   },
-  "schemaVersion": 29,
+  "schemaVersion": 30,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
     "foundry": "ec07ea16b5d8bbb8586915d4eed050c9f0cdc45c",

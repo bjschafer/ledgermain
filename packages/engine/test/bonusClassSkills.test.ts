@@ -1,7 +1,7 @@
 /**
  * Player-chosen bonus class skills — `bonus-class-skills.ts`.
  *
- * Two layers, mirroring `abilitySubstitution.test.ts`:
+ * Two layers, mirroring `standIns.test.ts`:
  *   1. `collectBonusClassSkillGrants` / `chosenBonusClassSkills` directly,
  *      including the level-down truncation that makes stored picks safe to
  *      keep.
@@ -210,7 +210,7 @@ describe("bonus class skills through compute()", () => {
 describe("BONUS_CLASS_SKILL_GRANTS", () => {
   it("keys match a real feature name slug", () => {
     // The registry is keyed by name slug, so a renamed feature silently stops
-    // granting picks — assert the link the way the ability-substitution test
+    // granting picks — assert the link the way the stand-ins test
     // does for Mind Over Metal.
     const names = new Set(Object.values(ref.classFeatures).map((f) => f.name));
     expect(Object.keys(BONUS_CLASS_SKILL_GRANTS)).toContain("additional-skill");

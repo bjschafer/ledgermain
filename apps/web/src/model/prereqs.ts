@@ -4,10 +4,15 @@
  *
  * Policy (hybrid validation):
  *  - HARD-BLOCK only on STRUCTURED prerequisites we reliably parsed (ability
- *    minimums, BAB, caster level, character level, race, required feats, and
- *    "any one of these feats" groups).
+ *    minimums, BAB, caster level, character level, class levels, race,
+ *    required feats, and "any one of these feats" groups).
  *  - NEVER hard-block on free-text prose. When a feat's prereqs are only prose
  *    (`prereqText` with no structured signals), surface a SOFT WARNING instead.
+ *
+ * Ability scores, required feats and class levels are read through the
+ * engine's prerequisite stand-ins (`prereqStandIns`): a brawler counts as a
+ * fighter, a kinetic knight as having Combat Expertise. A check met only
+ * through one names it in `via`.
  *
  * a feat like Dodge (structured `Dex 13` ability minimum, ALSO present
  * verbatim in `prereqText`: "Dex 13.") showed a satisfied ✓ check AND a
@@ -25,8 +30,24 @@
  * soft warning never silently hides prose the structured layer didn't actually
  * check.
  */
-import type { AbilityId, CharacterDoc, DerivedSheet, Feat, RefData } from "@pf1/schema";
-import { featNameSlug, CASTER_KIND, casterLevelForClass, effectiveCasterLevel } from "@pf1/engine";
+import type {
+  AbilityId,
+  CharacterDoc,
+  ClassLevelPrereqAlternative,
+  DerivedSheet,
+  Feat,
+  RefData,
+} from "@pf1/schema";
+import {
+  featNameSlug,
+  CASTER_KIND,
+  casterLevelForClass,
+  classByTag,
+  effectiveCasterLevel,
+  isCombatFeat,
+  prereqStandIns,
+  type PrereqStandIns,
+} from "@pf1/engine";
 
 import { ABILITY_IDS, totalLevel } from "./doc.js";
 import { grantedFeats } from "./feats.js";
@@ -38,6 +59,8 @@ type CasterKind = "arcane" | "divine" | "psychic";
 export interface PrereqCheck {
   label: string;
   met: boolean;
+  /** The stand-ins that met this check, when the character's own build didn't. */
+  via?: string;
 }
 
 export interface PrereqResult {
@@ -95,6 +118,11 @@ export interface PrereqContext {
    * bypass. Never waives the soft/prose warning, only the hard block.
    */
   bypassBlockedSlugs?: ReadonlySet<string>;
+  /**
+   * What the character counts as having for prerequisites. Omitted for a
+   * companion or eidolon, which has no class levels and no stand-ins.
+   */
+  standIns?: PrereqStandIns;
 }
 
 /**
@@ -135,6 +163,7 @@ export function buildPrereqContext(
       : undefined,
     refData,
     bypassBlockedSlugs: combatStyleFeatSlugs(doc),
+    standIns: prereqStandIns(doc, refData),
   };
 }
 
@@ -177,6 +206,53 @@ const ABILITY_FRAGMENT_RE = /^(str|dex|con|int|wis|cha)\s+(\d+)$/i;
 const BAB_FRAGMENT_RE = /^(?:base attack bonus|bab)\s*\+?\s*(\d+)$/i;
 const CASTER_LEVEL_FRAGMENT_RE = /^caster level\s*\+?\s*(\d+)(?:st|nd|rd|th)?$/i;
 const CHARACTER_LEVEL_FRAGMENT_RE = /^character level\s*\+?\s*(\d+)(?:st|nd|rd|th)?$/i;
+const LEVEL_PART_RE = /^(.+?)\s+level\s*\+?\s*(\d+)(?:st|nd|rd|th)?$/i;
+
+/** Display name for a class tag, e.g. "monk" -> "Monk". */
+function className(refData: RefData, tag: string): string {
+  return classByTag(refData, tag)?.name ?? tag;
+}
+
+/** Label for one class-level requirement: "Fighter level 4", "BAB +6 or Monk level 5". */
+function classLevelLabel(refData: RefData, group: readonly ClassLevelPrereqAlternative[]): string {
+  return group
+    .map((alt) =>
+      "bab" in alt ? `BAB +${alt.bab}` : `${className(refData, alt.classTag)} level ${alt.level}`,
+    )
+    .join(" or ");
+}
+
+/**
+ * True when `fragment` is prose for (part of) a class-level group: every
+ * "or"-separated part names one of its alternatives. Covers "fighter level
+ * 4th", "cleric or inquisitor level 4th" (a bare class name shares the
+ * group's level), "base attack bonus +6 or monk level 5th", and each
+ * fragment of an Oxford-comma list ("brawler level 5th", "or monk level 5th").
+ */
+function classLevelFragmentMatches(
+  fragment: string,
+  group: readonly ClassLevelPrereqAlternative[],
+  refData: RefData,
+): boolean {
+  const names = new Map<string, number>();
+  const babs = new Set<number>();
+  for (const alt of group) {
+    if ("bab" in alt) babs.add(alt.bab);
+    else names.set(className(refData, alt.classTag).toLowerCase(), alt.level);
+  }
+  const parts = fragment
+    .trim()
+    .replace(/^or\s+/i, "")
+    .split(/\s+or\s+/i)
+    .map((s) => s.trim().toLowerCase());
+  return parts.every((part) => {
+    const bab = BAB_FRAGMENT_RE.exec(part);
+    if (bab) return babs.has(Number(bab[1]));
+    const level = LEVEL_PART_RE.exec(part);
+    if (level) return names.get(level[1]!) === Number(level[2]);
+    return names.has(part);
+  });
+}
 /**
  * Mirrors `CASTER_TYPE_FRAG_RE` in `packages/data-pipeline/src/transform/
  * prereqs.ts` — same phrasing, unanchored since a fragment can carry extra
@@ -235,9 +311,14 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     signals.push({ met, test: (frag) => raceFragmentMatches(frag, races) });
   }
 
+  const combat = isCombatFeat(feat);
+
   for (const a of p.abilities) {
-    const met = (ctx.abilityTotals[a.ability] ?? 0) >= a.min;
-    checks.push({ label: `${ABILITY_ABBR[a.ability]} ${a.min}`, met });
+    const own = ctx.abilityTotals[a.ability] ?? 0;
+    const score = ctx.standIns?.abilityScore(a.ability, ctx.abilityTotals, combat);
+    const met = (score?.value ?? own) >= a.min;
+    const via = own < a.min && met ? score?.via.join(", ") : undefined;
+    checks.push({ label: `${ABILITY_ABBR[a.ability]} ${a.min}`, met, ...(via ? { via } : {}) });
     signals.push({
       met,
       test: (frag) => {
@@ -300,10 +381,16 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     });
   }
 
+  // A feat the character only counts as having, for prerequisites (a
+  // charger's Natural Mount: Mounted Combat), names what grants it.
+  const virtualFeat = (id: string, name: string): string | undefined =>
+    ctx.standIns?.feats.get(featNameSlug(ctx.refData.feats[id]?.name ?? name));
+
   for (const ref of p.feats) {
     const name = ctx.refData.feats[ref.id]?.name ?? ref.name;
-    const met = ctx.selectedFeats.has(ref.id);
-    checks.push({ label: name, met });
+    const via = ctx.selectedFeats.has(ref.id) ? undefined : virtualFeat(ref.id, ref.name);
+    const met = ctx.selectedFeats.has(ref.id) || via !== undefined;
+    checks.push({ label: name, met, ...(via ? { via } : {}) });
     signals.push({
       met,
       test: (frag) => frag.toLowerCase() === name.trim().toLowerCase(),
@@ -318,8 +405,12 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
   for (const group of p.featsAnyOf ?? []) {
     const names = group.map((ref) => ctx.refData.feats[ref.id]?.name ?? ref.name);
     const label = names.join(" or ");
-    const met = group.some((ref) => ctx.selectedFeats.has(ref.id));
-    checks.push({ label, met });
+    const owned = group.some((ref) => ctx.selectedFeats.has(ref.id));
+    const via = owned
+      ? undefined
+      : group.map((ref) => virtualFeat(ref.id, ref.name)).find((v) => v !== undefined);
+    const met = owned || via !== undefined;
+    checks.push({ label, met, ...(via ? { via } : {}) });
     signals.push({
       met,
       test: (frag) => {
@@ -333,6 +424,34 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
         );
       },
     });
+  }
+
+  // Class levels count virtual levels (a brawler's Martial Training counts as
+  // fighter levels). Without stand-ins (a companion) only a BAB alternative
+  // can meet one.
+  for (const group of p.classLevels ?? []) {
+    let met = false;
+    let via: string | undefined;
+    for (const alt of group) {
+      if ("bab" in alt) {
+        if (ctx.bab >= alt.bab) {
+          met = true;
+          via = undefined;
+          break;
+        }
+        continue;
+      }
+      const level = ctx.standIns?.classLevel(alt.classTag, combat);
+      if (!level || level.value < alt.level) continue;
+      met = true;
+      if (level.own >= alt.level) {
+        via = undefined;
+        break;
+      }
+      via ??= level.via.join(", ");
+    }
+    checks.push({ label: classLevelLabel(ctx.refData, group), met, ...(via ? { via } : {}) });
+    signals.push({ met, test: (frag) => classLevelFragmentMatches(frag, group, ctx.refData) });
   }
 
   const structurallyBlocked = checks.some((c) => !c.met);

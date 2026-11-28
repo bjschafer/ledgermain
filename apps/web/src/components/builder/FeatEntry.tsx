@@ -194,6 +194,7 @@ export function PrereqChecklist({ res }: { res: PrereqResult }) {
       {res.checks.map((c, i) => (
         <span key={i} className={c.met ? "ck-met" : "ck-unmet"}>
           {c.met ? "✓" : "✗"} {c.label}
+          {c.via ? ` (via ${c.via})` : null}
         </span>
       ))}
       {res.softText ? (

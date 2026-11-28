@@ -1,4 +1,10 @@
-import type { AbilityId, Feat, FeatPrerequisites, FeatRef } from "@pf1/schema";
+import type {
+  AbilityId,
+  ClassLevelPrereqAlternative,
+  Feat,
+  FeatPrerequisites,
+  FeatRef,
+} from "@pf1/schema";
 
 import { resolveFoundryMarkup, stripHtml } from "../util/html.js";
 import { parseUuid } from "../util/uuid.js";
@@ -62,8 +68,9 @@ function extractFeatRefs(sectionHtml: string, resolveUuid: UuidResolver): FeatRe
 /*
  * ----------------------------------------------------------------------
  * Fragment/clause splitting shared by every structured extractor below
- * (abilities, BAB, caster level, character level, and the plain-text feat name
- * resolver in `resolveNamedFeatPrereqs`). Prereq prose is a semicolon-
+ * (abilities, BAB, caster level, character level, the plain-text feat name
+ * resolver in `resolveNamedFeatPrereqs`, and the class-level pass in
+ * `resolveClassLevelPrereqs`). Prereq prose is a semicolon-
  * and-comma-separated list, e.g. "Str 13; Dodge, Mobility; base attack bonus
  * +4" — each fragment is tested independently against one pattern, which is
  * what lets an unrecognized fragment ("proficient with weapon") sit right next
@@ -527,5 +534,133 @@ export function resolveNamedFeatPrereqs(feats: Feat[]): void {
       }
     }
     if (newRefs.length > 0) feat.prerequisites.feats = [...feat.prerequisites.feats, ...newRefs];
+  }
+}
+
+// A whole fragment (or whole "or" group) that is a class-name list plus one
+// shared level: "fighter level 4th", "cleric or inquisitor level 4th".
+const CLASS_LEVEL_FRAG_RE = /^(.+?)\s+level\s+(\d+)(?:st|nd|rd|th)?$/i;
+const BAB_ALTERNATIVE_RE = /^(?:base attack bonus|bab)\s*\+?\s*(\d+)$/i;
+
+/** Splits an "or" alternative list into its members: commas and the word "or"
+ * at paren depth 0 ("A, B, or C"). */
+function splitAlternatives(text: string): string[] {
+  const parts: string[] = [];
+  for (const commaPart of splitTopLevel(text, ",")) {
+    for (const orPart of splitTopLevelOnOr(commaPart)) {
+      const trimmed = orPart.trim();
+      if (trimmed) parts.push(trimmed);
+    }
+  }
+  return parts;
+}
+
+/** One alternative in an "or" group: a single class at a level, or a BAB floor. */
+function parseClassLevelAlternative(
+  text: string,
+  byName: ReadonlyMap<string, string>,
+): ClassLevelPrereqAlternative | null {
+  const bab = BAB_ALTERNATIVE_RE.exec(text);
+  if (bab) return { bab: Number(bab[1]) };
+  const m = CLASS_LEVEL_FRAG_RE.exec(text);
+  if (!m) return null;
+  const names = splitAlternatives(m[1]!);
+  if (names.length !== 1) return null;
+  const classTag = byName.get(names[0]!.toLowerCase());
+  return classTag ? { classTag, level: Number(m[2]) } : null;
+}
+
+/**
+ * Parses one "or" group (a single fragment, or several fragments reassembled
+ * from an Oxford-comma list) into class-level alternatives, or `null` when
+ * the group isn't cleanly just class levels and/or BAB floors. Two accepted
+ * shapes, tried in order:
+ *  - a shared level for a class-name list ("cleric or inquisitor level 4th");
+ *  - a list of self-contained alternatives ("brawler level 4th or fighter
+ *    level 4th", "base attack bonus +6 or monk level 5th", and the
+ *    "base attack bonus +9, brawler level 5th, or monk level 5th" form).
+ * A lone BAB fragment is not a group: it's already `prerequisites.bab`.
+ */
+function parseClassLevelGroup(
+  groupText: string,
+  byName: ReadonlyMap<string, string>,
+): ClassLevelPrereqAlternative[] | null {
+  const text = stripBenignOr(groupText).replace(OR_PREFIX_RE, "").trim().replace(/\.+$/, "").trim();
+  if (!text) return null;
+
+  const listForm = CLASS_LEVEL_FRAG_RE.exec(text);
+  if (listForm) {
+    const tags = splitAlternatives(listForm[1]!).map((name) => byName.get(name.toLowerCase()));
+    if (tags.every((tag): tag is string => tag !== undefined)) {
+      return tags.map((classTag) => ({ classTag, level: Number(listForm[2]) }));
+    }
+  }
+
+  const alternatives = splitAlternatives(text).map((part) =>
+    parseClassLevelAlternative(part, byName),
+  );
+  if (alternatives.length < 2 || alternatives.some((a) => a === null)) return null;
+  const parsed = alternatives as ClassLevelPrereqAlternative[];
+  return parsed.some((a) => "classTag" in a) ? parsed : null;
+}
+
+/**
+ * Second pass over the transformed feats, filling `prerequisites.classLevels`
+ * from each feat's prose ("fighter level 4th", "base attack bonus +6 or monk
+ * level 5th"). Needs the class-name list, which is why it's a pass rather
+ * than part of `parsePrerequisites`. Mutates `feats` in place.
+ *
+ * A class-level requirement hard-blocks, so every alternative in a group must
+ * parse as a class level or a BAB floor; a group mixing in anything else
+ * ("Acrobatic or slayer level 1st") is left to `prereqText` entirely.
+ * Unchained classes are skipped: the web layer treats `monkUnchained` as
+ * `monk` (and so on), so a `(Unchained)` display name would emit a tag the
+ * sheet's class-level count never satisfies.
+ */
+export function resolveClassLevelPrereqs(
+  feats: Feat[],
+  classes: Iterable<{ name: string; tag: string }>,
+): void {
+  const byName = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  for (const cls of classes) {
+    if (/\(unchained\)/i.test(cls.name)) continue;
+    const key = cls.name.trim().toLowerCase();
+    if (byName.has(key)) ambiguous.add(key);
+    else byName.set(key, cls.tag);
+  }
+  for (const key of ambiguous) byName.delete(key);
+
+  for (const feat of feats) {
+    const text = feat.prerequisites.prereqText;
+    if (!text) continue;
+    const groups: ClassLevelPrereqAlternative[][] = [];
+    const seen = new Set<string>();
+    const add = (parsed: ClassLevelPrereqAlternative[] | null): void => {
+      if (!parsed) return;
+      const key = JSON.stringify(parsed);
+      if (seen.has(key)) return;
+      seen.add(key);
+      groups.push(parsed);
+    };
+
+    for (const clause of splitClauses(text)) {
+      const alternativeGroups = orAlternativeGroups(clause);
+      const groupByMember = new Map<string, string[]>();
+      for (const group of alternativeGroups) {
+        for (const member of group) groupByMember.set(member, group);
+      }
+      const handledGroups = new Set<string[]>();
+      for (const fragment of splitFragments(clause)) {
+        const group = groupByMember.get(fragment);
+        if (!group) {
+          add(parseClassLevelGroup(fragment, byName));
+        } else if (!handledGroups.has(group)) {
+          handledGroups.add(group);
+          add(parseClassLevelGroup(group.join(", "), byName));
+        }
+      }
+    }
+    if (groups.length > 0) feat.prerequisites.classLevels = groups;
   }
 }

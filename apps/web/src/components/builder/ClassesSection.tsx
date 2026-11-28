@@ -40,6 +40,7 @@ import { FiendishBoonPicker } from "./FiendishBoonPicker.js";
 import { GunTrainingPicker } from "./GunTrainingPicker.js";
 import { HexPicker } from "./HexPicker.js";
 import { ImplementPicker } from "./ImplementPicker.js";
+import { VersatilePerformancePicker } from "./VersatilePerformancePicker.js";
 import { InvestigatorTalentPicker } from "./InvestigatorTalentPicker.js";
 import { KiPowerPicker } from "./KiPowerPicker.js";
 import { KineticistPicker } from "./KineticistPicker.js";
@@ -756,6 +757,9 @@ export function ClassesSection({ doc, sheet, refData, update }: BuilderProps) {
 
       {/* Gun Training firearm-type picks — gunslinger only, hidden for musket master/pistolero (category-wide, no choice). */}
       <GunTrainingPicker doc={doc} refData={refData} update={update} />
+
+      {/* Versatile Performance picks — bard/skald, hidden until 2nd level or if an archetype traded it away. */}
+      <VersatilePerformancePicker doc={doc} refData={refData} update={update} />
 
       <ClassFeaturesList sheet={sheet} refData={refData} doc={doc} update={update} />
     </Panel>

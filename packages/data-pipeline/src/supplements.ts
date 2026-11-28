@@ -3173,7 +3173,7 @@ const SHADOWDANCER_FEATURES: ClassFeature[] = [
  * Three features are more than prose:
  *   - **Mind Over Metal** is an ability *substitution* (Int in place of Dex for
  *     AC), not a bonus, so it can't be a `Change` — it is registered in the
- *     engine's `ability-substitution.ts` by name slug. Renaming this feature
+ *     engine's `stand-ins.ts` by name slug. Renaming this feature
  *     breaks that link; the engine test asserts the wiring end-to-end.
  *   - **Bonus Combat Feat** grants real feat slots via `bonusFeats`
  *     (1/2/3 at levels 2/5/8 = `floor((level + 1) / 3)`), rather than the

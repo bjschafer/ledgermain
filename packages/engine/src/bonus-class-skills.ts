@@ -28,7 +28,7 @@
  *
  * ## Keying by name slug
  *
- * Same rationale as `ability-substitution.ts` and `feat-effects.ts`: RefData
+ * Same rationale as `stand-ins.ts` and `feat-effects.ts`: RefData
  * ids are opaque Foundry UUIDs that can change between data versions, so the
  * stable, human-authorable key is the slugged canonical name.
  */

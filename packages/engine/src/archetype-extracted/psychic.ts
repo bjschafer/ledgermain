@@ -243,7 +243,7 @@ export const PSYCHIC_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Skewed Mentality",
     level: 2,
     bucket: "blocked",
-    note: "substitutes Charisma for Wisdom on Will saves — a substitution, not a bonus, so a Change (which only ever adds) can't express it; the engine's ability-substitution registry (ability-substitution.ts) has a save.ref slot but no save.will slot, and unlike that registry's benefit-only entries this one can also LOWER the save when Cha < Wis, so a max() reading isn't safe either — needs a new substitution slot (engine work), same posture as witch's Ancient Tradition",
+    note: "wired: Cha replaces Wis on Will saves through stand-ins.ts's save.will slot (mandatory, so it applies even when lower); not a Change",
   },
   "psychic:psychic-marauder:unreal-understanding:20": {
     archetypeId: "psychic:psychic-marauder",

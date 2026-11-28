@@ -40,14 +40,33 @@ export {
   isCasterTag,
 } from "./caster-level.js";
 export {
-  ABILITY_SUBSTITUTIONS,
-  collectAbilitySubstitutions,
+  collectStandIns,
+  isCombatFeat,
+  prereqStandIns,
   resolveSubstitution,
-  type AbilitySubstitutionDef,
-  type ActiveAbilitySubstitution,
+  STAND_INS,
+  type AbilityStandIn,
+  type ActiveStandIn,
+  type ClassLevelStandIn,
+  type FeatStandIn,
+  type PrereqAbilityStandIn,
+  type PrereqStandIns,
+  type PrereqValue,
   type ResolvedAbility,
+  type SkillStandIn,
+  type StandIn,
   type SubstitutionSlot,
-} from "./ability-substitution.js";
+} from "./stand-ins.js";
+export {
+  activeVersatilePerformanceGrant,
+  activeVersatilePerformances,
+  PERFORM_TYPES,
+  performTypeOf,
+  unlockedVersatilePerformances,
+  VERSATILE_PERFORMANCE_GRANTS,
+  type PerformType,
+  type VersatilePerformanceGrant,
+} from "./versatile-performance.js";
 export {
   BONUS_CLASS_SKILL_GRANTS,
   chosenBonusClassSkills,

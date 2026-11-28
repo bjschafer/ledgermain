@@ -313,7 +313,7 @@ export const INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Ceaseless Observation",
     level: 2,
     bucket: "subsystem",
-    note: "substitutes Intelligence for the normal ability score on four skills; no Change target expresses an ability-score substitution",
+    note: "wired: Int replaces each skill's usual ability on the four named skills through stand-ins.ts (mandatory); the gather-information Diplomacy clause stays prose",
   },
   "investigator:empiricist:master-intellect:20": {
     archetypeId: "investigator:empiricist",

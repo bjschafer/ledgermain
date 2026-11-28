@@ -8,7 +8,7 @@ import { typeSearch } from "./search.js";
  * ability substitution reaching the live sheet.
  *
  * The engine's own fixtures pin the arithmetic (see
- * `packages/engine/test/abilitySubstitution.test.ts` and
+ * `packages/engine/test/standIns.test.ts` and
  * `bonusClassSkills.test.ts`); what this adds is that
  * the class is reachable through the real builder, that its hybrid gate
  * behaves per-requirement rather than all-or-nothing, and that the substituted

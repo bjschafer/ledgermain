@@ -41,9 +41,9 @@
  * One `blocked` entry: Seducer's Otherworldly Allure substitutes Charisma
  * for Intelligence across every witch class feature (bonus spells, max
  * spell level, spells known, every spell/hex save DC) — a real,
- * unconditional effect, but `ability-substitution.ts`'s registry only covers
+ * unconditional effect, but `stand-ins.ts`'s registry only covers
  * a fixed set of derived slots (AC, initiative, attack/damage, CMB/CMD,
- * Reflex saves) and has no "casting ability" slot, while the witch's
+ * saves, skills) and has no "casting ability" slot, while the witch's
  * spellcasting formulas hardcode Intelligence rather than reading through a
  * swappable slot. Composing this correctly needs a new substitution slot
  * (engine work), not a table entry.
@@ -1193,7 +1193,7 @@ export const WITCH_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Otherworldly Allure",
     level: 0,
     bucket: "blocked",
-    note: "blocked: substitutes Charisma for Intelligence across EVERY witch class feature (bonus spells, max spell level, spells known, all spell/hex save DCs) — this engine's ability-substitution registry (ability-substitution.ts) only covers a fixed set of derived slots (AC, initiative, attack/damage, CMB/CMD, Reflex saves); it has no 'spellcasting ability' slot, and the witch's spell DC/bonus-spell/spells-known formulas hardcode Intelligence rather than reading through a swappable slot. Composing this correctly needs a new substitution slot (engine work), not a table entry.",
+    note: "blocked: substitutes Charisma for Intelligence across EVERY witch class feature (bonus spells, max spell level, spells known, all spell/hex save DCs) — this engine's stand-in registry (stand-ins.ts) only covers a fixed set of derived slots (AC, initiative, attack/damage, CMB/CMD, Reflex and Will saves, skills); it has no 'spellcasting ability' slot, and the witch's spell DC/bonus-spell/spells-known formulas hardcode Intelligence rather than reading through a swappable slot. Composing this correctly needs a new substitution slot (engine work), not a table entry.",
   },
   "witch:seducer:patron:0": {
     archetypeId: "witch:seducer",

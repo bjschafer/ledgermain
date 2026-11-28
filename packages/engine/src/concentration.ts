@@ -16,7 +16,7 @@
 
 import type { AbilityId, CharacterDoc, DerivedConcentration, RefData } from "@pf1/schema";
 
-import { ABILITY_LABEL } from "./ability-substitution.js";
+import { ABILITY_LABEL } from "./stand-ins.js";
 import {
   CASTING_ABILITY,
   EXTRACT_CASTER_TAGS,

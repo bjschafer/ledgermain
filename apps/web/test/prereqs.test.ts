@@ -384,3 +384,88 @@ describe("race prerequisites", () => {
     expect(res.checks.some((c) => c.label === "Half-Orc or Orc")).toBe(false);
   });
 });
+
+describe("prerequisite stand-ins: class levels, virtual feats, ability scores", () => {
+  function docWith(
+    classes: { tag: string; level: number }[],
+    over: { abilities?: Partial<Record<string, number>>; archetypes?: string[] } = {},
+  ) {
+    const base = createEmptyDoc("stand-in-prereq-test");
+    return {
+      ...base,
+      identity: { ...base.identity, classes },
+      abilities: { ...base.abilities, ...over.abilities },
+      build: { ...base.build, archetypes: over.archetypes ?? [] },
+    };
+  }
+  function contextFor(doc: ReturnType<typeof docWith>): PrereqContext {
+    return buildPrereqContext(doc, compute(doc, ref), ref);
+  }
+
+  it("Weapon Specialization's fighter level 4th is a structured check a rogue fails", () => {
+    const res = evaluatePrereqs(
+      featByName("Weapon Specialization"),
+      contextFor(docWith([{ tag: "rogue", level: 6 }])),
+    );
+    expect(res.checks.find((c) => c.label === "Fighter level 4")?.met).toBe(false);
+    expect(res.blocked).toBe(true);
+  });
+
+  it("a brawler's Martial Training (ACG) meets it, and names the source", () => {
+    const res = evaluatePrereqs(
+      featByName("Weapon Specialization"),
+      contextFor(docWith([{ tag: "brawler", level: 4 }])),
+    );
+    expect(res.checks.find((c) => c.label === "Fighter level 4")).toEqual({
+      label: "Fighter level 4",
+      met: true,
+      via: "Martial Training",
+    });
+    // The met class-level fragment drops out of the prose warning.
+    expect(res.softText).not.toContain("fighter level");
+  });
+
+  it("an Oxford-comma BAB-or-class group is met by its own class level", () => {
+    // Pummeling Bully: "base attack bonus +9, brawler level 5th, or monk level 5th."
+    const res = evaluatePrereqs(
+      featByName("Pummeling Bully"),
+      contextFor(docWith([{ tag: "brawler", level: 5 }])),
+    );
+    const check = res.checks.find((c) => c.label === "BAB +9 or Brawler level 5 or Monk level 5");
+    expect(check).toEqual({ label: "BAB +9 or Brawler level 5 or Monk level 5", met: true });
+    expect(res.softText ?? "").not.toMatch(/level 5th/);
+  });
+
+  it("Natural Mount (charger, APG) counts as Mounted Combat for Ride-By Attack", () => {
+    const res = evaluatePrereqs(
+      featByName("Ride-By Attack"),
+      contextFor(docWith([{ tag: "cavalier", level: 1 }], { archetypes: ["cavalier:charger"] })),
+    );
+    expect(res.checks.find((c) => c.label === "Mounted Combat")).toEqual({
+      label: "Mounted Combat",
+      met: true,
+      via: "Natural Mount",
+    });
+  });
+
+  it("Brawler's Cunning (ACG) lets Int 10 meet Combat Expertise's Int 13", () => {
+    const res = evaluatePrereqs(
+      featByName("Combat Expertise"),
+      contextFor(docWith([{ tag: "brawler", level: 1 }], { abilities: { int: 10 } })),
+    );
+    expect(res.blocked).toBe(false);
+    expect(res.checks[0]).toEqual({ label: "INT 13", met: true, via: "Brawler's Cunning" });
+  });
+
+  it("without stand-ins (a companion), only a BAB alternative can meet a class-level group", () => {
+    const res = evaluatePrereqs(featByName("Pummeling Bully"), ctx({ bab: 9 }));
+    expect(
+      res.checks.find((c) => c.label === "BAB +9 or Brawler level 5 or Monk level 5")?.met,
+    ).toBe(true);
+    expect(
+      evaluatePrereqs(featByName("Weapon Specialization"), ctx({ bab: 20 })).checks.find(
+        (c) => c.label === "Fighter level 4",
+      )?.met,
+    ).toBe(false);
+  });
+});

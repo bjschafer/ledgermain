@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-27-counts-as",
+    date: "2026-11-27",
+    title: "Abilities that count as something else",
+    note: "A bard or skald can pick Versatile Performance skills in the Classes section, and Bluff, Diplomacy and the rest show the Perform total when it's higher. Swaps like Lore Keeper's Charisma on Knowledge checks or a psychic marauder's Charisma on Will saves now change the number. Feat requirements count what you count as: a brawler's fighter and monk levels, a magus's fighter training, a charger's Mounted Combat, a swashbuckler's Charisma for Intelligence. Requirements like fighter level 4th are now checked rather than only warned about.",
+  },
+  {
     id: "2026-11-27-improved-familiar-catalog",
     date: "2026-11-27",
     title: "Every published improved familiar",

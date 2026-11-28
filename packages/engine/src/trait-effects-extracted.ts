@@ -1495,16 +1495,12 @@ export const TRAIT_PROMOTION_BLOCKERS: Readonly<Record<string, string>> = {
   "7rIYvovfydKLMJ52": "starting wealth is not a modeled target",
   // Coin Hoarder (Mindspin Mountains)
   lReYaGNTl1SEPczq: "starting wealth is not a modeled target",
-  // Cunning Liar (Any City)
-  unv2smjzMnDXHpcr: "ability-substitution mechanic, not an additive bonus",
   // Distance Aptitude
   "6ZGdu6NbIl8nuRcc":
     "Unconditional caster level bonus (spell/SLA range); caster level has no target.",
   // Dockside Brawler (Skull and Shackles)
   BvOs10q0JnObynEk:
     "weapon-specific damage bonus (brass knuckles/improvised weapons only), no per-weapon target",
-  // Empathic Diplomat (Qadira, Osirion)
-  OBuaWV4mNvcYfOkr: "ability-substitution mechanic, not an additive bonus",
   // Enduring Spellcraft (Human; Azlanti)
   VWCiAgcpksSqAgHm: "unconditional caster level bonus has no modelable target",
   // Exalted of the Society (Cleric, Pathfinder Society)

@@ -1318,6 +1318,14 @@ export interface CharacterDoc {
      */
     gunTrainingPicks?: Partial<Record<string, string[]>>;
     /**
+     * Versatile Performance picks (`@pf1/engine` `versatile-performance.ts`),
+     * keyed by class tag, in unlock order. Each entry is one of the
+     * character's own Perform instance ids (`"prf.sing"`); its type is read
+     * off the instance label. Picks beyond the unlocked count are ignored, not
+     * truncated, same as `gunTrainingPicks`. Optional/back-compat.
+     */
+    versatilePerformance?: Partial<Record<string, string[]>>;
+    /**
      * Rogue's Edge (UC) skill unlock picks, in grant order — index 0 = the
      * skill chosen at 5th level, index 1 = 10th, index 2 = 15th, index 3 =
      * 20th (PF1 Unchained RAW: "at 5th level, and every 5 levels thereafter,
@@ -4415,7 +4423,10 @@ export interface HitPoints {
 
 export interface DerivedSkill {
   id: SkillId;
+  /** The ability feeding `abilityMod`: the skill's own, unless a substitution won. */
   ability: AbilityId;
+  /** The feature that substituted `ability`, when one did ("Lore Keeper"). */
+  abilitySource?: string;
   ranks: number;
   abilityMod: number;
   /** +3 when this is a class skill with at least one rank. */
@@ -4432,8 +4443,14 @@ export interface DerivedSkill {
   trainedOnly: boolean;
   /**
    * True when the skill can actually be attempted: either it is not
-   * trained-only, or the character has at least one rank invested.
-   * Equivalent to `ranks > 0 || !trainedOnly`.
+   * trained-only, or the character has at least one rank invested, or
+   * another skill is standing in for it (`standIn`).
    */
   usable: boolean;
+  /**
+   * Set when another skill's total replaces this one (Versatile Performance:
+   * Perform (sing) for Bluff). `total` is then the stand-in's total;
+   * `ownTotal` is what this skill's own breakdown above adds up to.
+   */
+  standIn?: { skill: SkillId; source: string; ownTotal: number };
 }

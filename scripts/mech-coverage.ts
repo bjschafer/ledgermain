@@ -237,7 +237,7 @@ interface Audited {
  * progressions (`bonusSpells` -> spells-known), the medium's
  * `spiritBonusTargets` and occultist `appliesAsChange` resonant powers
  * (both expanded in `collect.ts`), and `hasAbilitySubstitution`
- * (`ability-substitution.ts`). Those count as wired too.
+ * (`stand-ins.ts`). Those count as wired too.
  *
  * A def's `spendToggle` field (the ki/arcane/grit/panache/sacred-weapon/
  * mental-focus pool-spend toggles — `MonkKiPowerDef`/`NinjaTrickDef`/

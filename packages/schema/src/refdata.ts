@@ -774,6 +774,16 @@ export interface FeatPrerequisites {
    * the feat has no parsed racial requirement.
    */
   races?: string[];
+  /**
+   * Class-level requirements ("fighter level 4th", "cleric or inquisitor
+   * level 4th", "base attack bonus +6 or monk level 5th"). Each inner array is
+   * one requirement met by ANY one of its alternatives; every inner array must
+   * be met. An alternative is a minimum level in one class, by `Class.tag`, or
+   * a BAB minimum when the prose offers one in the same "or" group. A
+   * fragment that mixes in anything else stays prose. Optional/omitted when
+   * empty.
+   */
+  classLevels?: ClassLevelPrereqAlternative[][];
   /** The full prerequisite text, verbatim (HTML stripped). */
   prereqText?: string;
 }
@@ -783,6 +793,9 @@ export interface FeatRef {
   name: string;
   uuid: string;
 }
+
+/** One way to meet a {@link FeatPrerequisites.classLevels} requirement. */
+export type ClassLevelPrereqAlternative = { classTag: string; level: number } | { bab: number };
 
 /* ------------------------------------------------------------------ spells -- */
 

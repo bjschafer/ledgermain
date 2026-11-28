@@ -375,7 +375,7 @@ export interface ComputedAbilityDCs {
  * multiclass witch/shaman's `abilityDC.hex` modifier raises BOTH hex DCs.
  *
  * Call with the FINAL pass's `abilities`/`collected`/`rollData` (post
- * ability-substitution, post buff/condition-agnostic static collect) — same
+ * stand-ins, post buff/condition-agnostic static collect) — same
  * inputs `compute.ts` already has in hand by the time saves/cmb/cmd are
  * computed, so DCs reflect belt-of-intellect-style ability changes exactly
  * like the rest of the sheet.

@@ -2,7 +2,7 @@
  * Hand-computed fixture tests for the Agile Maneuvers feat (APG p.150: "you
  * can use your Dexterity modifier instead of your Strength modifier when
  * calculating your Combat Maneuver Bonus"). Modeled as an ability
- * SUBSTITUTION (`ability-substitution.ts`'s "cmb" slot), the same mechanism
+ * SUBSTITUTION (`stand-ins.ts`'s "cmb" slot), the same mechanism
  * already used for Mind Over Metal — not a `Change`, since it swaps which
  * ability feeds CMB rather than adding to it.
  */
