@@ -40,27 +40,27 @@ function archetypeId(name: string): string {
 }
 
 // The archetypes MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION covers (its own
-// archetypeId values): all 39 vendored magus archetypes, including the 8
-// "-arcana"/race-restricted archetypes (Greensting Slayer, Hexbreaker,
-// Hexcrafter, Jistkan Artificer, Kapenia Dancer's own arcana lists, plus
-// Spellblade's arcana list and Suli/Tiefling's race-restricted arcana).
+// archetypeId values): all 33 vendored magus archetypes, including the
+// race-restricted Suli/Tiefling entries. Archetype-exclusive arcana lists are
+// no longer archetypes of their own (they are folded into
+// `RefData.magusArcana` with an `archetypes` restriction).
 const AUDITED_MAGUS_ARCHETYPE_IDS = new Set(
   Object.values(MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION).map((e) => e.archetypeId),
 );
 
 describe("MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
   it("covers every feature of every vendored magus archetype exactly once", () => {
-    expect(AUDITED_MAGUS_ARCHETYPE_IDS.size).toBe(39);
+    expect(AUDITED_MAGUS_ARCHETYPE_IDS.size).toBe(33);
     const magusFeatureIds = Object.values(ref.archetypeFeatures)
       .filter(
         (f) => f.archetypeId.startsWith("magus:") && AUDITED_MAGUS_ARCHETYPE_IDS.has(f.archetypeId),
       )
       .map((f) => f.id);
-    expect(magusFeatureIds.length).toBe(170);
+    expect(magusFeatureIds.length).toBe(155);
     for (const id of magusFeatureIds) {
       expect(MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION[id]).toBeDefined();
     }
-    expect(Object.keys(MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(170);
+    expect(Object.keys(MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(155);
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry", () => {
@@ -222,20 +222,13 @@ describe("resolveArchetypeFeatureEffect: resolves through magus's tables when ex
   });
 });
 
-describe("Magus arcana sub-archetypes: every pick is subsystem (arcana list, deferred)", () => {
-  it("Suli/Tiefling/the -arcana archetypeIds exist in the vendored data", () => {
+describe("Magus race-restricted arcana archetypes: every pick is subsystem", () => {
+  it("Suli/Tiefling archetypes exist in the vendored data", () => {
     expect(archetypeId("Suli")).toBe("magus:suli");
     expect(archetypeId("Tiefling")).toBe("magus:tiefling");
   });
 
-  it("none of the covered arcana picks cleared the numeric bar", () => {
-    const arcanaEntries = Object.values(MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION).filter((e) =>
-      e.archetypeId.includes("-arcana"),
-    );
-    expect(arcanaEntries.length).toBe(15);
-    for (const entry of arcanaEntries) {
-      expect(entry.bucket).toBe("subsystem");
-    }
+  it("none of their arcana picks cleared the numeric bar", () => {
     expect(
       MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION["magus:suli:energy-resistance-boost:1"]?.bucket,
     ).toBe("subsystem");

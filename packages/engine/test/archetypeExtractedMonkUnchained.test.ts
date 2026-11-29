@@ -43,14 +43,14 @@ describe("MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const monkUnchainedFeatureIds = Object.values(ref.archetypeFeatures)
       .filter((f) => f.archetypeId.startsWith("monkUnchained:"))
       .map((f) => f.id);
-    expect(monkUnchainedFeatureIds.length).toBe(69);
+    expect(monkUnchainedFeatureIds.length).toBe(63);
     for (const id of monkUnchainedFeatureIds) {
       expect(
         MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION[id],
         `missing classification for ${id}`,
       ).toBeDefined();
     }
-    expect(Object.keys(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(69);
+    expect(Object.keys(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(63);
   });
 
   it("every classified id actually starts with the monkUnchained: tag", () => {
@@ -59,12 +59,12 @@ describe("MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     }
   });
 
-  it("bucket counts match the classification: 3 numeric, 5 situational, 1 blocked, 60 subsystem", () => {
+  it("bucket counts match the classification: 3 numeric, 4 situational, 1 blocked, 55 subsystem", () => {
     const counts = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
     }
-    expect(counts).toEqual({ numeric: 3, situational: 5, subsystem: 60, blocked: 1 });
+    expect(counts).toEqual({ numeric: 3, situational: 4, subsystem: 55, blocked: 1 });
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
@@ -193,7 +193,7 @@ describe("resolveArchetypeFeatureEffect: resolves through this class's tables wh
     ).toBeUndefined();
     expect(
       resolveArchetypeFeatureEffect(
-        "monkUnchained:invested-regent:hellcat-fury:1",
+        "monkUnchained:invested-regent:investiture:1",
         {},
         MONK_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED,
       ),

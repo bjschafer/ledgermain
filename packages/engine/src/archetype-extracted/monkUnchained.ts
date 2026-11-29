@@ -1,5 +1,5 @@
 /**
- * Unchained Monk's slice of the pipeline, covering all 69 vendored
+ * Unchained Monk's slice of the pipeline, covering all 63 vendored
  * `monkUnchained:*` archetype features across 14 archetypes. Per the
  * per-class file convention (`./index.ts`'s doc comment), this file owns BOTH
  * of this class's pipeline artifacts —
@@ -10,11 +10,11 @@
  *
  * ── Overlap with chained monk's prose (verified, not assumed) ─────────────
  *
- * All 69 `monkUnchained:<archetype>:<feature>:<level>` descriptions were
+ * All 63 `monkUnchained:<archetype>:<feature>:<level>` descriptions were
  * diffed against the corresponding `monk:<archetype>:<feature>:<level>` id
  * (normalizing one vendored slug typo, `disciple-of-wholness` vs.
  * `disciple-of-wholeness`) — the same method `./barbarianUnchained.ts` used
- * against chained barbarian. Result: 66 of 69 are byte-identical (same
+ * against chained barbarian. Result: 60 of 63 are byte-identical (same
  * `name`/`level`/full HTML `description`); the vendored data stamps one prose
  * source under both class tags for archetypes that work with either chassis.
  * The 3 exceptions are all in Disciple of Wholeness (`greater-hone-body:11`,
@@ -26,9 +26,9 @@
  * wording difference has zero effect on this classification's buckets.
  *
  * `./monk.ts` (chained monk's own file) classifies EVERY feature of all 56
- * vendored `monk:*` archetypes (328 features) — see that file's header. All
- * 14 of this class's archetypes have a chained-monk counterpart there, and 65
- * of this file's 69 ids have a same-key `monk:` twin; 62 of those 65 reuse
+ * vendored `monk:*` archetypes (323 features) — see that file's header. All
+ * 14 of this class's archetypes have a chained-monk counterpart there, and 59
+ * of this file's 63 ids have a same-key `monk:` twin; 56 of those 59 reuse
  * `./monk.ts`'s bucket (re-verified against the identical text pulled above,
  * not blind-copied), while 3 differ:
  * `brazen-disciple:genie-apotheosis:20` (`subsystem` here, `numeric` in
@@ -85,8 +85,8 @@
  * progressions ride engine hand tables, and altering them is blocked.
  *
  * Every other numeric-looking scaling number in this class's kit (Chakra
- * Mastery's/Invested Regent's/Vested Power's own new resource pools; Hellcat
- * Fury's crit-triggered bleed; every ki-spend activated ability) is either a
+ * Mastery's/Invested Regent's/Vested Power's own new resource pools; every
+ * ki-spend activated ability) is either a
  * brand-new, entirely unmodeled resource this engine tracks nowhere (not a
  * vendored `uses.maxFormula` override, so no double-count risk either — just
  * nothing to hang a number on) or gated on a live combat/resource-spend event
@@ -231,34 +231,6 @@ export const MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
   },
 
   // ── monkUnchained:invested-regent ──
-  "monkUnchained:invested-regent:bonus-feat:1": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Bonus feat",
-    level: 1,
-    bucket: "subsystem",
-    note: "modifies the CONTENTS of the monk bonus-feat list, not its count/schedule — no Change-shaped number",
-  },
-  "monkUnchained:invested-regent:crucible-of-pain:3": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Crucible of Pain",
-    level: 3,
-    bucket: "subsystem",
-    note: "DR scoped to nonlethal damage specifically — this engine's dr target reduces damage generically with no notion of 'only vs. nonlethal', so applying it via the generic dr target would incorrectly also reduce lethal damage; no safe Change-shaped target exists for this exact scoping",
-  },
-  "monkUnchained:invested-regent:hellcat-fury:1": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Hellcat Fury",
-    level: 1,
-    bucket: "situational",
-    note: "real, precisely-scaling bleed damage (1d4 up to 1d12), but only triggers on a confirmed critical hit with a slashing unarmed strike — a specific combat event the static sheet can't condition on; also dice-based, which this app doesn't model as a flat number regardless",
-  },
-  "monkUnchained:invested-regent:hellcat-ki:4": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Hellcat Ki",
-    level: 4,
-    bucket: "subsystem",
-    note: "Ki Pool (unchanged progression, rides the generic resource-pool pipeline for free) plus several activated, resource-gated senses/resistances layered on top — no additional baseline number",
-  },
   "monkUnchained:invested-regent:investiture:1": {
     archetypeId: "monkUnchained:invested-regent",
     name: "Investiture",
@@ -266,26 +238,12 @@ export const MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     bucket: "subsystem",
     note: "grants a brand-new, entirely unmodeled investiture-point resource pool (size 1/2 monk level + Cha mod, not the class's Ki Pool) that can be spent for an activated, swift-action sacred save bonus — resource-gated activation, not an always-on number",
   },
-  "monkUnchained:invested-regent:torture-training:2": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Torture Training",
-    level: 2,
-    bucket: "subsystem",
-    note: "grants a second saving throw against certain conditions — no Change-shaped target for 're-roll a failed save'",
-  },
   "monkUnchained:invested-regent:vested-power:2": {
     archetypeId: "monkUnchained:invested-regent",
     name: "Vested Power",
     level: 2,
     bucket: "subsystem",
     note: "lets a bonus-feat slot be spent on a vested power (a named pick-list) instead of a feat — a choice-menu swap, no Change-shaped number",
-  },
-  "monkUnchained:invested-regent:weapon-and-armor-proficiency:1": {
-    archetypeId: "monkUnchained:invested-regent",
-    name: "Weapon and Armor Proficiency",
-    level: 1,
-    bucket: "subsystem",
-    note: "proficiency change plus a flurry-of-blows weapon addition — no Change-shaped target",
   },
 
   // ── monkUnchained:lifting-hand ──

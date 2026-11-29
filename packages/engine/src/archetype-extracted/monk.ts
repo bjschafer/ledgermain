@@ -10,23 +10,22 @@
  * ── MONK_ARCHETYPE_FEATURE_CLASSIFICATION ─────────────────────────────────
  *
  * Classification: EVERY feature of EVERY vendored monk archetype (56
- * archetypes, 328 features), individually hand-read and bucketed as
+ * archetypes, 323 features), individually hand-read and bucketed as
  * `numeric` / `situational` / `subsystem` / `blocked` (see `./fighter.ts`'s
- * rubric for the full bucket definitions). 28 numeric, 36
- * situational, 259 subsystem, 5 blocked.
+ * rubric for the full bucket definitions). 28 numeric, 34
+ * situational, 256 subsystem, 5 blocked.
  *
  * A handful of archetype ids are byte-identical (or near-identical) twins of
  * another archetype already classified in this file, stamped separately by
  * two different vendored sources for the same published content: Ironskin
- * Monk / Maneuver Master, Nimble Guardian / Nornkith, Hellcat / (the original)
- * Invested Regent content, Elemental Monk / Harrow Warden, Black Asp /
- * (the original) Brazen Disciple content, and Master of Many Styles / Martial
- * Artist (every Master of Many Styles feature in this data slice is a
- * curly-quote-only variant of a Martial Artist feature's prose, not the
- * genuine Ultimate Combat Master of Many Styles kit). Each twin gets its own
- * classification entry (and, where numeric, its own extracted entry —
- * `resolveArchetypeFeatureEffect` looks up by exact feature id, so a twin
- * under a different id resolves to nothing without one) rather than being
+ * Monk / Maneuver Master, Nimble Guardian / Nornkith, Elemental Monk / Harrow
+ * Warden, Black Asp / (the original) Brazen Disciple content, and Master of
+ * Many Styles / Martial Artist (every Master of Many Styles feature in this
+ * data slice is a curly-quote-only variant of a Martial Artist feature's
+ * prose, not the genuine Ultimate Combat Master of Many Styles kit). Each twin
+ * gets its own classification entry (and, where numeric, its own extracted
+ * entry — `resolveArchetypeFeatureEffect` looks up by exact feature id, so a
+ * twin under a different id resolves to nothing without one) rather than being
  * skipped, even where the judgment matches its sibling exactly.
  *
  * Monk's kit still skews heavily toward ki-spend activated abilities,
@@ -244,48 +243,6 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     bucket: "subsystem",
     note: "activated ki-spend plane shift for a group — resource-gated ability, no baseline number",
   },
-  "monk:invested-regent:bonus-feat:1": {
-    archetypeId: "monk:invested-regent",
-    name: "Bonus Feat",
-    level: 1,
-    bucket: "subsystem",
-    note: "modifies the CONTENTS of the monk bonus-feat list, not its count/schedule — no Change-shaped number",
-  },
-  "monk:invested-regent:hellcat-fury:1": {
-    archetypeId: "monk:invested-regent",
-    name: "Hellcat Fury",
-    level: 1,
-    bucket: "situational",
-    note: "real, precisely-scaling bleed damage (1d4 up to 1d12), but only triggers on a confirmed critical hit with a slashing unarmed strike — a specific combat event the static sheet can't condition on, same bar as fighter's crit-triggered entries; also dice-based, which this app doesn't model as a flat number regardless",
-  },
-  "monk:invested-regent:weapon-and-armor-proficiency:1": {
-    archetypeId: "monk:invested-regent",
-    name: "Weapon and Armor Proficiency",
-    level: 1,
-    bucket: "subsystem",
-    note: "proficiency change — no Change-shaped target",
-  },
-  "monk:invested-regent:torture-training:2": {
-    archetypeId: "monk:invested-regent",
-    name: "Torture Training",
-    level: 2,
-    bucket: "subsystem",
-    note: "grants a second saving throw against certain conditions — no Change-shaped target for 're-roll a failed save'",
-  },
-  "monk:invested-regent:crucible-of-pain:3": {
-    archetypeId: "monk:invested-regent",
-    name: "Crucible of Pain",
-    level: 3,
-    bucket: "subsystem",
-    note: "DR scoped to nonlethal damage specifically — this engine's dr target reduces damage from weapon/natural-attack sources generically with no notion of 'only vs. nonlethal', so applying it via the generic dr target would incorrectly also reduce lethal damage; no safe Change-shaped target exists for this exact scoping",
-  },
-  "monk:invested-regent:hellcat-ki:4": {
-    archetypeId: "monk:invested-regent",
-    name: "Hellcat Ki",
-    level: 4,
-    bucket: "subsystem",
-    note: "Ki Pool (unchanged progression, rides the generic resource-pool pipeline for free) plus several activated, resource-gated senses/resistances layered on top — no additional baseline number",
-  },
   "monk:maneuver-master:bonus-feat:1": {
     archetypeId: "monk:maneuver-master",
     name: "Bonus Feat",
@@ -426,33 +383,40 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     bucket: "subsystem",
     note: "upgrades the (unmodeled) defensive roll ability's damage-negation outcome — no Change-shaped number",
   },
-  "monk:monk-of-the-empty-hand:claws:1": {
+  "monk:monk-of-the-empty-hand:bonus-feat:6": {
     archetypeId: "monk:monk-of-the-empty-hand",
-    name: "Claws",
+    name: "Bonus Feat",
+    level: 6,
+    bucket: "subsystem",
+    note: "modifies the CONTENTS of the monk bonus-feat list (adds Improved Dirty Trick, Improved Steal, Improvised Weapon Mastery), not its count/schedule — no Change-shaped number",
+  },
+  "monk:monk-of-the-empty-hand:flurry-of-blows:1": {
+    archetypeId: "monk:monk-of-the-empty-hand",
+    name: "Flurry of Blows",
     level: 1,
     bucket: "subsystem",
-    note: "replaces unarmed strike with the shifter's claws natural attack — the monk's unarmed-strike-die progression is a hardcoded tables.ts table with no per-archetype override mechanism, same posture as every other archetype altering that progression",
+    note: "alters which attacks flurry of blows can use (unarmed strikes or improvised weapons only) — no Change target; the weapon list is hand-tabled in flurry.ts",
   },
-  "monk:monk-of-the-empty-hand:rebuking-strike:1": {
+  "monk:monk-of-the-empty-hand:ki-pool:4": {
     archetypeId: "monk:monk-of-the-empty-hand",
-    name: "Rebuking Strike",
-    level: 1,
-    bucket: "situational",
-    note: "real, scaling knockback distance and a Fortitude DC, but only triggers on a successful claw-attack hit — a specific combat event, and there is no engine target for a forced-movement effect regardless",
-  },
-  "monk:monk-of-the-empty-hand:weapon-and-armor-proficiency:1": {
-    archetypeId: "monk:monk-of-the-empty-hand",
-    name: "Weapon and Armor Proficiency",
-    level: 1,
+    name: "Ki Pool",
+    level: 4,
     bucket: "subsystem",
-    note: "proficiency change — no Change-shaped target",
+    note: "adds an activated ki-spend range-increment/damage option to the existing pool — resource-gated, no baseline number",
   },
-  "monk:monk-of-the-empty-hand:wild-flurry:1": {
+  "monk:monk-of-the-empty-hand:ki-weapons:5": {
     archetypeId: "monk:monk-of-the-empty-hand",
-    name: "Wild Flurry",
-    level: 1,
+    name: "Ki Weapons",
+    level: 5,
     bucket: "subsystem",
-    note: "alters which attacks flurry of blows can use — no Change target; the weapon list is hand-tabled in flurry.ts, same posture as Claws above",
+    note: "activated ki-spend damage/enhancement options (unarmed strike damage, weapon abilities) — resource-gated, no baseline number; replaces purity of body and diamond body, whose immunities the pairing suppresses",
+  },
+  "monk:monk-of-the-empty-hand:versatile-improvisation:3": {
+    archetypeId: "monk:monk-of-the-empty-hand",
+    name: "Versatile Improvisation",
+    level: 3,
+    bucket: "subsystem",
+    note: "swift-action damage-type change for an improvised weapon — no Change target for damage type; replaces still mind",
   },
   "monk:monk-of-the-seven-forms:elemental-fist:1": {
     archetypeId: "monk:monk-of-the-seven-forms",
@@ -816,7 +780,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Bonus Feat",
     level: 0,
     bucket: "subsystem",
-    note: "duplicate of invested-regent's already-classified Bonus Feat — modifies the LIST, not the count/schedule",
+    note: "modifies the LIST of bonus feats, not the count/schedule — no Change-shaped number",
   },
   "monk:hellcat:class-skills:0": {
     archetypeId: "monk:hellcat",
@@ -830,28 +794,28 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Crucible of Pain",
     level: 3,
     bucket: "subsystem",
-    note: "duplicate of invested-regent's already-classified Crucible of Pain — DR scoped to nonlethal damage specifically, which this engine's generic dr target can't express without also reducing lethal damage",
+    note: "DR scoped to nonlethal damage specifically, which this engine's generic dr target can't express without also reducing lethal damage",
   },
   "monk:hellcat:hellcat-fury:1": {
     archetypeId: "monk:hellcat",
     name: "Hellcat Fury",
     level: 1,
     bucket: "situational",
-    note: "duplicate of invested-regent's already-classified Hellcat Fury — real number (scaling bleed damage), but triggers only on a confirmed critical hit with a slashing unarmed strike — a specific combat event the static sheet can't condition on; also dice-based",
+    note: "real number (scaling bleed damage), but triggers only on a confirmed critical hit with a slashing unarmed strike — a specific combat event the static sheet can't condition on; also dice-based",
   },
   "monk:hellcat:hellcat-ki:4": {
     archetypeId: "monk:hellcat",
     name: "Hellcat Ki",
     level: 4,
     bucket: "subsystem",
-    note: "duplicate of invested-regent's already-classified Hellcat Ki — unchanged Ki Pool baseline plus several bundled activated senses/resistances, no additional baseline number",
+    note: "unchanged Ki Pool baseline plus several bundled activated senses/resistances, no additional baseline number",
   },
   "monk:hellcat:torture-training:2": {
     archetypeId: "monk:hellcat",
     name: "Torture Training",
     level: 2,
     bucket: "subsystem",
-    note: "duplicate of invested-regent's already-classified Torture Training — grants a second saving throw, no Change-shaped target for 're-roll a failed save'",
+    note: "grants a second saving throw, no Change-shaped target for 're-roll a failed save'",
   },
   "monk:hellcat:weapon-proficiency:0": {
     archetypeId: "monk:hellcat",

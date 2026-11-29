@@ -8485,42 +8485,6 @@
     ],
     "uuid": "archetype:magus:magic-warrior"
   },
-  "magus:magus-greensting-slayer-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-greensting-slayer-arcana",
-    "name": "Magus Greensting Slayer Arcana",
-    "uuid": "archetype:magus:magus-greensting-slayer-arcana"
-  },
-  "magus:magus-hexbreaker-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-hexbreaker-arcana",
-    "name": "Magus Hexbreaker Arcana",
-    "uuid": "archetype:magus:magus-hexbreaker-arcana"
-  },
-  "magus:magus-hexcrafter-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-hexcrafter-arcana",
-    "name": "Magus Hexcrafter Arcana",
-    "uuid": "archetype:magus:magus-hexcrafter-arcana"
-  },
-  "magus:magus-jistkan-artificer-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-jistkan-artificer-arcana",
-    "name": "Magus Jistkan Artificer Arcana",
-    "uuid": "archetype:magus:magus-jistkan-artificer-arcana"
-  },
-  "magus:magus-kapenia-dancer-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-kapenia-dancer-arcana",
-    "name": "Magus Kapenia Dancer Arcana",
-    "uuid": "archetype:magus:magus-kapenia-dancer-arcana"
-  },
-  "magus:magus-spellblade-arcana": {
-    "classTag": "magus",
-    "id": "magus:magus-spellblade-arcana",
-    "name": "Magus Spellblade Arcana",
-    "uuid": "archetype:magus:magus-spellblade-arcana"
-  },
   "magus:mindblade": {
     "classTag": "magus",
     "description": "<p>A mindblade blends psychic talent and martial skill to lethal effect. By forming weapons with her mind, she always has the right tool for any situation.</p><p></p>",

@@ -3,8 +3,8 @@
   "counts": {
     "alchemistDiscoveries": 168,
     "arcanistExploits": 73,
-    "archetypeFeatures": 6013,
-    "archetypes": 1425,
+    "archetypeFeatures": 5987,
+    "archetypes": 1419,
     "armors": 62,
     "blessings": 42,
     "bloodlineSpellLists": 51,
@@ -27,7 +27,7 @@
     "itemAbilities": 181,
     "items": 4904,
     "kineticWildTalents": 278,
-    "magusArcana": 64,
+    "magusArcana": 78,
     "mediumSpirits": 40,
     "mesmeristBoldStares": 24,
     "mesmeristTricks": 44,
@@ -74,8 +74,8 @@
   "hashes": {
     "alchemist-discoveries.json": "9a8883ccd6b65fc33646f34466481f4241a9aee7baf9157d1a53bc200ea0feb0",
     "arcanist-exploits.json": "10424852ff90d5ffa9865e4ec1036b386c5564ef3153f505807551572394bbc2",
-    "archetype-features.json": "cfc4843fb26b462f0a92e87210fdf9fe1d8cdf3a1ea79119765bd71a0a15cc98",
-    "archetypes.json": "749c70262f9a610f65fc91f9855674c93a7559f1f3f7575fac1c20287c54b8b0",
+    "archetype-features.json": "e19c48c422fd9b8d55179df0998cc9773b9b76612ee4482fd7b85c8278c65661",
+    "archetypes.json": "7d23d30a334e880e0a4813d12014e1a2a6bd6a646a8d20b26c4cbd2fa2e89232",
     "armors.json": "ed7612e0cefb17fdacc8b8ed3f462cd43d1b5e4ebd90a53fcd1f7d37f58aca29",
     "blessings.json": "f7c0f54df5488e5478111a9add0fe7e037cc2e869bab214183c4b47b5d55a491",
     "bloodline-spell-lists.json": "3c0e5a2c4f90d3760fb8520ddca198172c47cff5ce77a1f6a00e97980c1afaea",
@@ -98,7 +98,7 @@
     "item-abilities.json": "ff831b81271df2fde97440e56513209289d1284ebdd666f3f7888673a8d66d76",
     "items.json": "c9bce4e9fe97c4c86261d2d77f44be49a5a0ef7bfc01a6142f2834fcd203d099",
     "kinetic-wild-talents.json": "429fb529d17230a59a6ed8ee2d2fd49f645aa05592aa6314bf8fd0a832ea5dd2",
-    "magus-arcana.json": "aaf140cdd8db9312130212c0253a03147d9c96a05d0acbe1eccf5c5ee51d34ef",
+    "magus-arcana.json": "86fc9ece553286f37f4362ad9b2f9ab62ef493f325c1b2695974f8867348849a",
     "medium-spirits.json": "795c7a7a1cba983595818782dcc22dfb0eb79455d4384192e27a83457d519a6c",
     "mesmerist-bold-stares.json": "17a08cd8df1390a82a6bc4ec75695b162a8c020ec7cad733e6404cfede95feb8",
     "mesmerist-tricks.json": "a2ba05d87ee625ca0bff0503c1706738960d3e8da7aceaa10035db62f2a03752",
@@ -134,7 +134,7 @@
     "witch-patrons.json": "1ea43879fe281f1a3141bdda5d4fe13455359222160f442f3f9ca26bce47bf12",
     "wizard-schools.json": "1d7d885bd74abbd5d9e6c7d082cd18f734b695ada76948d4616546c3bc31eb2f"
   },
-  "schemaVersion": 30,
+  "schemaVersion": 31,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
     "foundry": "ec07ea16b5d8bbb8586915d4eed050c9f0cdc45c",

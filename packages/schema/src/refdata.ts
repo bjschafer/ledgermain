@@ -1283,10 +1283,18 @@ export interface ShamanHex extends RefEntity {
  * for the hand-verified subset remain in `@pf1/engine` `magus-arcana.ts`'s
  * `MAGUS_ARCANA` table, authoritative on any name collision with an entry
  * here (see that file's `mergedMagusArcanaCatalog`).
+ *
+ * A handful of archetypes publish their own exclusive arcana lists (Hexbreaker,
+ * Hexcrafter, Jistkan Artificer, Kapenia Dancer, Spellblade). Those entries
+ * come from the archetype pack's `pf-arch-features` docs rather than this
+ * dataset, and carry {@link archetypes} so the picker only offers them to a
+ * character with the matching archetype.
  */
 export interface MagusArcana extends RefEntity {
   /** Ability-type suffix, parsed from the description's own leading `**Name (Ex/Su/Sp):**` header — see the interface doc comment. */
   nameSuffix?: string;
+  /** Archetype ids (`magus:<slug>`) that may select this arcana; absent for the general catalog. */
+  archetypes?: string[];
 }
 
 /* ------------------------------------------------------- rogue-family talents -- */

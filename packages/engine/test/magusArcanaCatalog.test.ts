@@ -42,10 +42,29 @@ describe("mergedMagusArcanaCatalog", () => {
     expect(matched).toBe(64);
   });
 
-  it("no vendored-only arcana remain — the fallback path only exists for a future data bump", () => {
-    // Full hand-table parity.
-    for (const entry of merged) {
-      expect(MAGUS_ARCANA[entry.id], entry.id).toBeDefined();
+  it("the only vendored-only arcana are the 14 archetype-exclusive entries, each restricted to a real magus archetype", () => {
+    const vendoredOnly = merged.filter((e) => MAGUS_ARCANA[e.id] === undefined);
+    expect(vendoredOnly.map((e) => e.id).sort()).toEqual([
+      "accursed_strike",
+      "break_spell",
+      "elasticity",
+      "flurrying_arm",
+      "improved_remove_curse",
+      "kapenia_curse",
+      "pool_sourced_athame",
+      "sharpened_arm",
+      "shielding_arm",
+      "spellblade_parry",
+      "spirit_fingers",
+      "spirit_step",
+      "throw_athame",
+      "wracking_dispel",
+    ]);
+    for (const entry of vendoredOnly) {
+      expect(entry.displayOnly).toBe(true);
+      expect(entry.archetypes).toHaveLength(1);
+      expect(ref.archetypes[entry.archetypes![0]!], entry.id).toBeDefined();
+      expect(entry.description).toBeTruthy();
     }
   });
 
@@ -113,5 +132,11 @@ describe("a vendored-only pick surfaces on the sheet like any other arcana", () 
     const doc = makeDoc(["arcane_scent"]);
     const sheet = compute(doc, ref);
     expect(sheet.classFeatures.map((f) => f.name)).toContain("Arcane Scent");
+  });
+
+  it("an archetype-exclusive folded arcana resolves and displays the same way", () => {
+    const doc = makeDoc(["flurrying_arm"]);
+    const sheet = compute(doc, ref);
+    expect(sheet.classFeatures.map((f) => f.name)).toContain("Flurrying Arm");
   });
 });

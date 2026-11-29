@@ -948,7 +948,11 @@ export function normalize(opts: NormalizeOptions): {
   const legacyArchetypeFeatureLevels = loadLegacyArchetypeFeatureLevels(
     opts.legacyArchetypeFeaturesJsonPath,
   );
-  const { archetypes, archetypeFeatures } = transformArchetypePack(
+  const {
+    archetypes,
+    archetypeFeatures,
+    magusArcana: archetypeMagusArcana,
+  } = transformArchetypePack(
     opts.archetypesDir,
     opts.archFeaturesDir,
     classesByTag,
@@ -980,6 +984,21 @@ export function normalize(opts: NormalizeOptions): {
     join(opts.pfDataJsonDir, "class_ability_magus_arcana.json"),
   );
   const magusArcana: MagusArcana[] = transformMagusArcana(magusArcanaDict);
+  for (const arcana of archetypeMagusArcana) {
+    const archetypeId = arcana.archetypes?.[0];
+    if (archetypeId === undefined || !archetypes.some((a) => a.id === archetypeId)) {
+      throw new Error(
+        `[normalize] folded magus arcana "${arcana.id}" points at missing archetype ` +
+          `"${archetypeId}" — the archetype doc moved or was dropped`,
+      );
+    }
+    if (magusArcana.some((a) => a.id === arcana.id)) {
+      throw new Error(
+        `[normalize] archetype-exclusive magus arcana "${arcana.id}" collides with the Pf Data 1e catalog — rename the folded entry`,
+      );
+    }
+    magusArcana.push(arcana);
+  }
 
   // --- rogue-family talent catalogs (fourth-party dataset) -
   const rogueTalentDict = readPfDataDictionary(

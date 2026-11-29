@@ -7,6 +7,7 @@ import {
   chosenMagusArcanaCount,
   expectedMagusArcanaCount,
   hasMagusArcana,
+  magusArcanaAvailable,
   magusArcanaNeedWarning,
   magusLevel,
   toggleMagusArcana,
@@ -23,6 +24,7 @@ function idByName(name: string): string {
 function makeDoc(over: {
   classes?: { tag: string; level: number }[];
   feats?: string[];
+  archetypes?: string[];
   magusArcana?: string[];
 }): CharacterDoc {
   return {
@@ -39,6 +41,7 @@ function makeDoc(over: {
       classFeatureChoices: [],
       spells: { known: [] },
       gear: [],
+      archetypes: over.archetypes ?? [],
       magusArcana: over.magusArcana,
     },
     live: {
@@ -49,6 +52,33 @@ function makeDoc(over: {
     },
   };
 }
+
+describe("model/magusArcana: archetype-restricted availability", () => {
+  const flurryingArm = ref.magusArcana.flurrying_arm!;
+
+  it("general arcana are always available", () => {
+    expect(magusArcanaAvailable(makeDoc({}), ref.magusArcana.familiar!)).toBe(true);
+  });
+
+  it("an archetype-exclusive arcana is hidden without its archetype", () => {
+    expect(magusArcanaAvailable(makeDoc({}), flurryingArm)).toBe(false);
+    expect(magusArcanaAvailable(makeDoc({ archetypes: ["magus:hexcrafter"] }), flurryingArm)).toBe(
+      false,
+    );
+  });
+
+  it("an archetype-exclusive arcana is offered with its archetype", () => {
+    expect(
+      magusArcanaAvailable(makeDoc({ archetypes: ["magus:jistkan-artificer"] }), flurryingArm),
+    ).toBe(true);
+  });
+
+  it("an already-picked arcana stays visible so it can be removed after an archetype change", () => {
+    expect(magusArcanaAvailable(makeDoc({ magusArcana: ["flurrying_arm"] }), flurryingArm)).toBe(
+      true,
+    );
+  });
+});
 
 describe("model/magusArcana: toggleMagusArcana", () => {
   it("adds an arcana id not yet present", () => {

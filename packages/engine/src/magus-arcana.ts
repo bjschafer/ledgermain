@@ -912,7 +912,8 @@ export const MAGUS_ARCANA_IDS: readonly string[] = ARCANA_LIST.map((a) => a.id);
 /* -------------------------------------------------- vendored catalog overlay -- */
 /*
  * `RefData.magusArcana` (see that type's doc comment) is the FULL published
- * magus-arcana catalog (~64 entries after junk filtering), prose only. The
+ * magus-arcana catalog (64 Pf Data 1e entries after junk filtering, plus 14
+ * archetype-exclusive arcana folded from the archetype pack), prose only. The
  * hand-verified table above stays authoritative for MECHANICS — this section
  * only merges the two for BROWSING (the picker) and for resolving a picked id
  * back to a definition (`collect.ts`/ `archetypes.ts`), mirroring
@@ -925,8 +926,8 @@ export const MAGUS_ARCANA_IDS: readonly string[] = ARCANA_LIST.map((a) => a.id);
  * Data 1e slice): all 64 matched a vendored entry by normalized name, with NO
  * naming drift, so `ARCANA_NAME_ALIASES` is empty (kept for a future
  * hand-authored addition that DOES drift). No vendored-catalog-internal name
- * collisions either — every one of the 64 vendored arcana has a unique
- * normalized name.
+ * collisions either — every one of the 64 Pf Data 1e arcana has a unique
+ * normalized name, and the 14 folded entries' names are unique against both.
  */
 
 /** Alias map for a hand-authored id whose vendored-catalog counterpart uses a different name — see the collision check above. Empty (no drift found); kept for a future addition. */
@@ -959,6 +960,8 @@ export interface MergedMagusArcanaEntry extends MagusArcanaDef {
   description?: string;
   /** Vendored source-book attribution, when known. */
   sources?: SourceRef[];
+  /** Archetype ids that may select this arcana; absent for the general catalog. */
+  archetypes?: string[];
 }
 
 function vendoredArcanaToDef(entry: MagusArcana): MergedMagusArcanaEntry {
@@ -978,6 +981,7 @@ function vendoredArcanaToDef(entry: MagusArcana): MergedMagusArcanaEntry {
     displayOnly: true,
     description: entry.description,
     sources: entry.sources,
+    archetypes: entry.archetypes,
   };
 }
 
@@ -1025,6 +1029,7 @@ export function mergedMagusArcanaCatalog(refData: RefData): MergedMagusArcanaEnt
         nameSuffix: v.nameSuffix,
         description: v.description,
         sources: v.sources,
+        archetypes: v.archetypes,
       });
     } else {
       merged.push(vendoredArcanaToDef(v));

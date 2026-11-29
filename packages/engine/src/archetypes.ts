@@ -327,6 +327,12 @@ const MISPAIRED_TARGET_REMAP: ReadonlyMap<string, string | null> = new Map([
   // `ARCHETYPE_TIER_REPLACEMENTS` entry — one feat slot stays over-granted
   // for this archetype until the vendored prose gains the sentence.
   ["fighter:child-of-acavna-and-amaznen:lore-of-acavna-and-amaznen:2", null],
+  // Invested Regent's Vested Power (2nd) trades a bonus-feat slot, not a base
+  // class feature; the level-only fallback paired it to Evasion (the monk's
+  // sole 2nd-level grant), which the archetype never touches. Mirrored on both
+  // chassis.
+  ["monk:invested-regent:vested-power:2", null],
+  ["monkUnchained:invested-regent:vested-power:2", null],
 ]);
 
 /**
@@ -403,6 +409,14 @@ const ADDITIONAL_SWAP_TARGETS: ReadonlyMap<string, readonly string[]> = new Map(
   [
     "magus:myrmidarch:armor-training:8",
     ["Compendium.pf1.class-abilities.Item.nWDMATASYzzAShr6"], // Greater Spell Combat
+  ],
+  // monk:monk-of-the-empty-hand's Ki Weapons (5th) "replaces purity of body
+  // and diamond body"; the prose-recovered feature pairs its primary target
+  // (Purity of Body) and this adds the second, so both immunities stop
+  // applying — exactly what the archetype trades away.
+  [
+    "monk:monk-of-the-empty-hand:ki-weapons:5",
+    ["Compendium.pf1.class-abilities.Item.nRffrQSKTqjeBAO5"], // Diamond Body
   ],
 ]);
 

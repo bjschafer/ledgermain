@@ -38,6 +38,22 @@ export function toggleMagusArcana(doc: CharacterDoc, arcanaId: string): Characte
   return { ...doc, build: { ...doc.build, magusArcana } };
 }
 
+/**
+ * Whether the picker should offer this arcana. General entries are always
+ * available; an archetype-exclusive one only while the character has one of
+ * its `archetypes`, plus an already-picked entry so removing it stays
+ * possible after an archetype change.
+ */
+export function magusArcanaAvailable(
+  doc: CharacterDoc,
+  arcana: { id: string; archetypes?: readonly string[] },
+): boolean {
+  if (arcana.archetypes === undefined || arcana.archetypes.length === 0) return true;
+  if ((doc.build.magusArcana ?? []).includes(arcana.id)) return true;
+  const chosen = doc.build.archetypes ?? [];
+  return arcana.archetypes.some((id) => chosen.includes(id));
+}
+
 /** The number of arcana currently chosen. */
 export function chosenMagusArcanaCount(doc: CharacterDoc): number {
   return (doc.build.magusArcana ?? []).length;

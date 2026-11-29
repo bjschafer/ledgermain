@@ -6,6 +6,7 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 import {
   chosenMagusArcanaCount,
   expectedMagusArcanaCount,
+  magusArcanaAvailable,
   magusArcanaNeedWarning,
   magusLevel,
   toggleMagusArcana,
@@ -39,6 +40,9 @@ interface MagusArcanaPickerProps {
  * Browses the FULL published magus-arcana catalog (`mergedMagusArcanaCatalog`
  * — every vendored entry, overlaid with the 20-entry hand-verified base
  * Ultimate Magic table on a name match), not just the hand-verified slice.
+ * Archetype-exclusive arcana (Hexbreaker, Hexcrafter, Jistkan Artificer,
+ * Kapenia Dancer, Spellblade) only appear while that archetype is selected —
+ * see `model/magusArcana.ts`'s `magusArcanaAvailable`.
  * Every entry is display-only (see `@pf1/engine` `magus-arcana.ts`'s doc
  * comment), so the "M" badge convention (`RagePowerPicker`'s) never lights
  * up; it stays for a future promoted entry.
@@ -62,13 +66,14 @@ export function MagusArcanaPicker({ doc, refData, update }: MagusArcanaPickerPro
   const arcana = useMemo(() => {
     const q = query.trim().toLowerCase();
     return catalog
+      .filter((a) => magusArcanaAvailable(doc, a))
       .filter((a) => !q || a.name.toLowerCase().includes(q))
       .sort((a, b) => {
         const sa = selected.has(a.id) ? 0 : 1;
         const sb = selected.has(b.id) ? 0 : 1;
         return sa - sb || a.minLevel - b.minLevel || a.name.localeCompare(b.name);
       });
-  }, [catalog, query, selected]);
+  }, [catalog, doc, query, selected]);
 
   const chosen = chosenMagusArcanaCount(doc);
   const expected = expectedMagusArcanaCount(doc, refData);
@@ -110,8 +115,9 @@ export function MagusArcanaPicker({ doc, refData, update }: MagusArcanaPickerPro
           <p className="hint magus-arcana-picker-hint">
             Pick arcana as you level (3rd, 6th, 9th, …; +1 per Extra Arcana feat). Browses the full
             published catalog; entries marked <span className="badge-modeled">M</span> carry a real,
-            live mechanical effect, the rest are prose-only. Free-choice: never blocks past the
-            expected count; a "Requires magus Nth" note is a soft reminder, not a hard gate.
+            live mechanical effect, the rest are prose-only. Archetype-exclusive arcana appear only
+            while that archetype is selected. Free-choice: never blocks past the expected count; a
+            "Requires magus Nth" note is a soft reminder, not a hard gate.
           </p>
           <PickFold noun="arcana" catalog={catalog} selected={selected} owed={chosen < expected}>
             <input

@@ -7,7 +7,12 @@ import {
   MONK_ARCHETYPE_EFFECTS_EXTRACTED,
   MONK_ARCHETYPE_FEATURE_CLASSIFICATION,
 } from "../src/archetype-extracted/monk.js";
-import { ARCHETYPE_FEATURE_EFFECTS, compute, resolveArchetypeFeatureEffect } from "../src/index.js";
+import {
+  activeArchetypeSwaps,
+  ARCHETYPE_FEATURE_EFFECTS,
+  compute,
+  resolveArchetypeFeatureEffect,
+} from "../src/index.js";
 
 /**
  * Fixture tests for `archetype-extracted/monk.ts`. Covers the classification
@@ -102,15 +107,15 @@ describe("Monk archetype classification: full coverage of every vendored feature
     expect(classifiedIds.sort()).toEqual(vendoredIds.sort());
   });
 
-  it("covers all 56 vendored monk archetypes across 328 features", () => {
+  it("covers all 56 vendored monk archetypes across 323 features", () => {
     const archetypeIds = new Set(
       Object.values(MONK_ARCHETYPE_FEATURE_CLASSIFICATION).map((e) => e.archetypeId),
     );
     expect(archetypeIds.size).toBe(56);
-    expect(Object.keys(MONK_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(328);
+    expect(Object.keys(MONK_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(323);
   });
 
-  it("bucket counts (28 numeric, 36 situational, 259 subsystem, 5 blocked)", () => {
+  it("bucket counts (28 numeric, 34 situational, 256 subsystem, 5 blocked)", () => {
     const counts: Record<"numeric" | "situational" | "subsystem" | "blocked", number> = {
       numeric: 0,
       situational: 0,
@@ -122,7 +127,7 @@ describe("Monk archetype classification: full coverage of every vendored feature
     }
     // Karmic Monk's Balanced Mind is numeric because SAVE_CATEGORIES has an
     // alignment axis.
-    expect(counts).toEqual({ numeric: 28, situational: 36, subsystem: 259, blocked: 5 });
+    expect(counts).toEqual({ numeric: 28, situational: 34, subsystem: 256, blocked: 5 });
   });
 
   it("every numeric-bucketed feature resolves to a real effect (hand-verified or extracted)", () => {
@@ -599,5 +604,41 @@ describe("Monk of the Four Winds: Aspect of the {Carp,Ki-Rin,Monkey,Owl,Oni,Tige
     expect(sheet.speeds.swim ?? 0).toBe(0);
     expect(sheet.speeds.climb ?? 0).toBe(0);
     expect(sheet.speeds.fly ?? 0).toBe(0);
+  });
+});
+
+describe("Monk of the Empty Hand / Invested Regent: prose-recovered pairings drive real swaps", () => {
+  const STILL_MIND = "Compendium.pf1.class-abilities.Item.8VUae7CIgCidvSfg";
+  const PURITY_OF_BODY = "Compendium.pf1.class-abilities.Item.82G7gl4C1AvtSHI4";
+  const DIAMOND_BODY = "Compendium.pf1.class-abilities.Item.nRffrQSKTqjeBAO5";
+  const EVASION = "Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak";
+
+  function swapsAt(archetypeName: string, level: number) {
+    const id = archetypeId(archetypeName, "monk");
+    return activeArchetypeSwaps(
+      makeDoc({ classes: [{ tag: "monk", level }], archetypes: [id] }),
+      ref,
+    );
+  }
+
+  it("Versatile Improvisation replaces still mind from 3rd level", () => {
+    expect(swapsAt("Monk of the Empty Hand", 3).get(STILL_MIND)).toBe("Versatile Improvisation");
+  });
+
+  it("Ki Weapons replaces purity of body and diamond body from 5th level", () => {
+    const swaps = swapsAt("Monk of the Empty Hand", 5);
+    expect(swaps.get(PURITY_OF_BODY)).toBe("Ki Weapons");
+    expect(swaps.get(DIAMOND_BODY)).toBe("Ki Weapons");
+  });
+
+  it("neither swap fires below its feature's level", () => {
+    const swaps = swapsAt("Monk of the Empty Hand", 2);
+    expect(swaps.has(STILL_MIND)).toBe(false);
+    expect(swaps.has(PURITY_OF_BODY)).toBe(false);
+    expect(swaps.has(DIAMOND_BODY)).toBe(false);
+  });
+
+  it("Invested Regent's Vested Power does not claim Evasion", () => {
+    expect(swapsAt("Invested Regent", 2).has(EVASION)).toBe(false);
   });
 });

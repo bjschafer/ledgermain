@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 
-import type { Archetype, ArchetypeFeature, Class } from "@pf1/schema";
+import type { Archetype, ArchetypeFeature, Class, MagusArcana } from "@pf1/schema";
 
 import { isFolderDoc, readPack, type RawDoc } from "../util/packs.js";
 import {
@@ -10,6 +10,7 @@ import {
   slug,
   type UuidResolver,
 } from "./common.js";
+import { archetypeMagusArcana, ARCHETYPE_ARCANA_FEATURE_IDS } from "./magusArcana.js";
 
 /**
  * Reads the legacy `archetype-features.json` (if any — absent on a
@@ -245,6 +246,30 @@ const MISLINKED_SUPPLEMENTS = new Set<string>([
   "lxH6abiAZBEffNrT:oG5TWEejQaHiHL6t", // Shingle Stride
   "lxH6abiAZBEffNrT:PLyFr49ZjT4DIVVF", // Alley Ghost
   "lxH6abiAZBEffNrT:uio7FIXrXryhg5Pw", // Master Climber
+  // Monk (Monk of the Empty Hand): all four linked features are verbatim
+  // Menhir Guardian copies (their prose says "a menhir guardian ...", and
+  // Menhir Guardian links its own separate docs for the same abilities). The
+  // archetype's real kit is described inline in its own prose and recovered
+  // by `PROSE_RECOVERED_FEATURES` below.
+  "90FDuInRx2SvwViH:BCbsOrBy8CU9lMom", // Wild Flurry
+  "90FDuInRx2SvwViH:f21zaWZBcEytYaHf", // Rebuking Strike
+  "90FDuInRx2SvwViH:NBbXVoQ3uYWnGxKr", // Claws
+  "90FDuInRx2SvwViH:so3v3Zu02YgZimMk", // Weapon and Armor Proficiency
+  // Monk (Invested Regent), chained and Unchained: six of its eight links are
+  // verbatim Hellcat copies (their prose says "hellcat"), leaving only its own
+  // Investiture and Vested Power. The same six are mislinked on both docs.
+  "2KGuH00K1JyspHZe:FZoP4735528cKr6N", // Bonus Feat (hellcat)
+  "2KGuH00K1JyspHZe:XPcmX5XSY0JMTS1i", // Weapon and Armor Proficiency (hellcat)
+  "2KGuH00K1JyspHZe:zKhjyjTZs1Z3llst", // Hellcat Fury
+  "2KGuH00K1JyspHZe:M5DBsO7XUJ8qrmPV", // Torture Training (hellcat)
+  "2KGuH00K1JyspHZe:jcswGMzGVsRF3Utp", // Crucible of Pain (hellcat)
+  "2KGuH00K1JyspHZe:dRBQStzy6n0smgag", // Hellcat Ki
+  "Wr246R7u5E25dngm:FZoP4735528cKr6N", // Bonus Feat (hellcat)
+  "Wr246R7u5E25dngm:XPcmX5XSY0JMTS1i", // Weapon and Armor Proficiency (hellcat)
+  "Wr246R7u5E25dngm:zKhjyjTZs1Z3llst", // Hellcat Fury
+  "Wr246R7u5E25dngm:M5DBsO7XUJ8qrmPV", // Torture Training (hellcat)
+  "Wr246R7u5E25dngm:jcswGMzGVsRF3Utp", // Crucible of Pain (hellcat)
+  "Wr246R7u5E25dngm:dRBQStzy6n0smgag", // Hellcat Ki
 ]);
 
 /** One hand-authored `links.supplements` entry, with a name to verify on apply. */
@@ -275,6 +300,78 @@ const UNLINKED_SUPPLEMENTS: Record<string, UnlinkedSupplement[]> = {
     { featureId: "rO0zEswBqBJieKmQ", featureName: "Sand Blast (Psammokinetic)", level: 1 },
     { featureId: "qG4JGsgUO4dmbUeZ", featureName: "Sirocco Blast (Psammokinetic)", level: 1 },
   ],
+};
+
+/** One feature an archetype's own prose describes but the pack files no separate `pf-arch-features` doc for. */
+interface ProseRecoveredFeature {
+  /** Display name; the paragraph must introduce it with this exact text. */
+  name: string;
+  /** Grant level, from the paragraph's own "At Nth level" sentence. */
+  level: number;
+  /** Literal HTML/text that opens the feature's paragraph — the drift anchor. */
+  start: string;
+  /** Literal text that opens the next feature's paragraph; omitted for the last. */
+  end?: string;
+  /** Base-class features the paragraph says it replaces, verbatim and in printed order. */
+  replaces?: readonly string[];
+  abilityType?: "ex" | "su" | "sp";
+}
+
+/**
+ * Features recovered from an archetype's OWN prose, for archetypes the pack
+ * links only to another archetype's duplicate feature docs. The monk of the
+ * empty hand links four verbatim Menhir Guardian copies (dropped via
+ * `MISLINKED_SUPPLEMENTS`), while its real kit is described inline in its
+ * archetype description (Ultimate Combat p. 59). Keyed by archetype doc
+ * `_id`; the name, id, and every prose anchor are verified on apply, so a
+ * rewritten archetype description fails the build instead of silently
+ * emitting stale or empty features.
+ */
+const PROSE_RECOVERED_FEATURES: Record<
+  string,
+  { archetypeName: string; archetypeId: string; entries: readonly ProseRecoveredFeature[] }
+> = {
+  "90FDuInRx2SvwViH": {
+    archetypeName: "Monk (Monk of the Empty Hand)",
+    archetypeId: "monk:monk-of-the-empty-hand",
+    entries: [
+      {
+        name: "Flurry of Blows",
+        level: 1,
+        start: "<strong>Flurry of Blows (Ex)</strong>",
+        end: "<strong>Bonus Feat</strong>",
+        abilityType: "ex",
+      },
+      {
+        name: "Bonus Feat",
+        level: 6,
+        start: "<strong>Bonus Feat</strong>",
+        end: "Versatile Improvisation (Ex)",
+      },
+      {
+        name: "Versatile Improvisation",
+        level: 3,
+        start: "Versatile Improvisation (Ex)",
+        end: "Ki Pool (Su)",
+        replaces: ["still mind"],
+        abilityType: "ex",
+      },
+      {
+        name: "Ki Pool",
+        level: 4,
+        start: "Ki Pool (Su)",
+        end: "<strong>Ki Weapons (Su)</strong>",
+        abilityType: "su",
+      },
+      {
+        name: "Ki Weapons",
+        level: 5,
+        start: "<strong>Ki Weapons (Su)</strong>",
+        replaces: ["purity of body", "diamond body"],
+        abilityType: "su",
+      },
+    ],
+  },
 };
 
 /**
@@ -323,6 +420,9 @@ function verifyHandAuthoredTables(
   }
   for (const [featId, name] of Object.entries(NON_ARCHETYPE_FEATURES)) {
     check(featById.get(featId), featId, name, "feature");
+  }
+  for (const [archId, spec] of Object.entries(PROSE_RECOVERED_FEATURES)) {
+    check(archById.get(archId), archId, spec.archetypeName, "archetype");
   }
   for (const key of MISLINKED_SUPPLEMENTS) {
     const [archId, featId] = key.split(":");
@@ -716,6 +816,113 @@ function tagsOf(doc: RawDoc): string[] {
   return Array.isArray(t) ? t.filter((v): v is string => typeof v === "string") : [];
 }
 
+/** Strip a prose slice's own header punctuation and trailing block separators. */
+function cleanProseBody(raw: string): string {
+  return raw
+    .replace(/^[\s:]+/, "")
+    .replace(/(?:\s*<\/?(?:p|br)\s*\/?>)+$/i, "")
+    .trim();
+}
+
+/** Resolve a prose-recovered feature's "replaces X" to the base class's own grant uuid. */
+function pairProseBaseFeature(
+  pairing: PairingContext,
+  baseName: string,
+  featureId: string,
+): string {
+  const grants = pairing.byName.get(singularizePhrase(baseName.toLowerCase()));
+  if (grants === undefined || grants.length !== 1) {
+    throw new Error(
+      `[archetypes] prose-recovered feature ${featureId} cannot pair to base feature ` +
+        `"${baseName}" — the class no longer grants exactly one`,
+    );
+  }
+  return grants[0]!.uuid;
+}
+
+/**
+ * Emit `PROSE_RECOVERED_FEATURES` entries for one archetype doc, with the
+ * same id/uuid convention as every vendored feature. Every anchor is checked
+ * against the live description; a moved paragraph throws instead of silently
+ * producing an empty or wrong feature.
+ */
+function recoverProseFeatures(
+  doc: RawDoc,
+  archetypeId: string,
+  classTag: string,
+  description: string | undefined,
+  sources: ArchetypeFeature["sources"],
+  pairing: PairingContext,
+): ArchetypeFeature[] {
+  const spec = PROSE_RECOVERED_FEATURES[doc._id];
+  if (spec === undefined) return [];
+  if (doc.name !== spec.archetypeName) {
+    throw new Error(
+      `[archetypes] archetype ${doc._id} is named "${doc.name}" upstream, not ` +
+        `"${spec.archetypeName}" — the prose-recovered table points at the wrong doc`,
+    );
+  }
+  if (spec.archetypeId !== archetypeId) return [];
+  if (description === undefined) {
+    throw new Error(
+      `[archetypes] archetype ${doc._id} has no description to recover features from`,
+    );
+  }
+  return spec.entries.map((entry) => {
+    const at = description.indexOf(entry.start);
+    if (at === -1) {
+      throw new Error(
+        `[archetypes] prose-recovered feature "${entry.name}" (${doc._id}) no longer opens with ` +
+          `"${entry.start}" — re-read the archetype's own description`,
+      );
+    }
+    if (description.indexOf(entry.start, at + 1) !== -1) {
+      throw new Error(
+        `[archetypes] prose-recovered feature "${entry.name}" (${doc._id}) has a non-unique ` +
+          `anchor "${entry.start}" — the description now mentions it twice`,
+      );
+    }
+    const bodyStart = at + entry.start.length;
+    const end =
+      entry.end === undefined ? description.length : description.indexOf(entry.end, bodyStart);
+    if (end === -1) {
+      throw new Error(
+        `[archetypes] prose-recovered feature "${entry.name}" (${doc._id}) no longer ends before ` +
+          `"${entry.end}" — re-read the archetype's own description`,
+      );
+    }
+    const body = cleanProseBody(description.slice(bodyStart, end));
+    if (body === "") {
+      throw new Error(`[archetypes] prose-recovered feature "${entry.name}" (${doc._id}) is empty`);
+    }
+    if (entry.replaces !== undefined) {
+      const sentence = `replaces ${entry.replaces.join(" and ")}`;
+      if (!body.toLowerCase().includes(sentence)) {
+        throw new Error(
+          `[archetypes] prose-recovered feature "${entry.name}" (${doc._id}) no longer says ` +
+            `"${sentence}" — re-verify what it replaces before re-pairing`,
+        );
+      }
+    }
+    const id = `${archetypeId}:${slug(entry.name)}:${entry.level}`;
+    const primary = entry.replaces?.[0];
+    return {
+      id,
+      uuid: `archetype-feature:${id}`,
+      name: entry.name,
+      archetypeId,
+      classTag,
+      level: entry.level,
+      description: `<p>${body}</p>`,
+      ...(sources !== undefined ? { sources } : {}),
+      ...(primary !== undefined
+        ? { pairedBaseFeatureUuid: pairProseBaseFeature(pairing, primary, id) }
+        : {}),
+      ...(entry.abilityType !== undefined ? { abilityType: entry.abilityType } : {}),
+    };
+  });
+}
+
 function classesOf(doc: RawDoc): string[] {
   const sys = (doc.system ?? {}) as Record<string, unknown>;
   const assoc = sys.associations as Record<string, unknown> | undefined;
@@ -752,7 +959,7 @@ export function transformArchetypePack(
   classesByTag: ReadonlyMap<string, Class>,
   legacyFeatureLevels: ReadonlyMap<string, number>,
   resolveUuid: UuidResolver,
-): { archetypes: Archetype[]; archetypeFeatures: ArchetypeFeature[] } {
+): { archetypes: Archetype[]; archetypeFeatures: ArchetypeFeature[]; magusArcana: MagusArcana[] } {
   const archPack = readPack(archetypesDir);
   const featPack = readPack(archFeaturesDir).filter((pf) => !isFolderDoc(pf.doc));
   const featById = new Map(featPack.map((pf) => [pf.doc._id, pf.doc]));
@@ -768,10 +975,15 @@ export function transformArchetypePack(
 
   const archetypes: Archetype[] = [];
   const archetypeFeatures: ArchetypeFeature[] = [];
+  const magusArcana: MagusArcana[] = [];
   /** `${classTag}:${archetypeSlug}` for every archetype we emit — guards the orphan pass below from re-creating one that already exists. */
   const claimedKeys = new Set<string>();
   /** Feature ids already attached to some archetype via `links.supplements` — excluded from the orphan grouping below. */
   const consumedFeatureIds = new Set<string>();
+  // Archetype-exclusive magus arcana are catalog entries, not class features —
+  // keep their docs out of both tag-based recovery paths, which would
+  // otherwise mint a phantom `magus:magus-<archetype>-arcana` archetype.
+  for (const id of ARCHETYPE_ARCANA_FEATURE_IDS) consumedFeatureIds.add(id);
 
   for (const pf of archPack) {
     if (isFolderDoc(pf.doc)) continue;
@@ -835,6 +1047,13 @@ export function transformArchetypePack(
           ),
         );
       }
+
+      archetypeFeatures.push(
+        ...recoverProseFeatures(doc, archetypeId, classTag, description, sources, pairing),
+      );
+      magusArcana.push(
+        ...archetypeMagusArcana(doc._id, archetypeId, sources, featById, resolveUuid),
+      );
 
       // Inline-prose archetype (no vendored links.supplements) — recover
       // features by matching pf-arch-features items tagged with this
@@ -923,7 +1142,7 @@ export function transformArchetypePack(
     }
   }
 
-  return { archetypes, archetypeFeatures };
+  return { archetypes, archetypeFeatures, magusArcana };
 }
 
 /**

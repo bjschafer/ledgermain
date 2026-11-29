@@ -1,6 +1,6 @@
 /**
  * Magus's slice of the pipeline. Every vendored archetype feature for the
- * class (39 magus archetypes, 170 features) is read in full and bucketed as
+ * class (33 magus archetypes, 155 features) is read in full and bucketed as
  * `numeric` / `situational` / `subsystem` / `blocked`, and the `numeric` ones
  * get a real `Change`-shaped extraction, following the methodology in
  * `./fighter.ts`. Per the per-class file convention (`index.ts`'s doc
@@ -21,10 +21,10 @@
  *    choice-list of weapon/armor/shield abilities, or an activated
  *    conversion of pool points into some other effect) is `subsystem` — no
  *    baseline number to model, it's a spend-option list.
- * 2. **Magus Arcana** (3rd level and every 3 levels thereafter) are entirely
- *    deferred in this engine — no schema field, no picker, no per-arcana
- *    Change modeling exists at all. Any feature that adds/restricts/swaps
- *    arcana is `subsystem`.
+ * 2. **Magus Arcana** (3rd level and every 3 levels thereafter) are
+ *    prose-only picks: the schema field and builder picker exist, but no
+ *    per-arcana Change modeling beyond the hand-authored display-only table,
+ *    so any feature that adds/restricts/swaps arcana is `subsystem`.
  * 3. **Spell Combat** and **Spellstrike** (and their Improved/Greater/etc.
  *    upgrades, plus Counterstrike) are prose-only display features — no
  *    numeric Change models any of them today. Any archetype modifying one is
@@ -36,7 +36,7 @@
  * Every `numeric` and `blocked` entry below carries its own reasoning either
  * inline (classification `note`) or in `MAGUS_ARCHETYPE_EFFECTS_EXTRACTED`'s
  * `provenance`. The `situational`/`subsystem` split for the bulk came from
- * reading every one of the 170 features individually (small enough to read
+ * reading every one of the 155 features individually (small enough to read
  * exhaustively) rather than by heuristic — see each entry's `note` for the
  * specific reason it didn't clear the `numeric` bar.
  */
@@ -696,123 +696,6 @@ export const MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     note: "real +2 save bonus, but scoped to a specific spell subschool (divination/scrying) — saving throws aren't modeled per-school, only fort/ref/will as a whole, so applying it would over-apply to all Will saves",
   },
 
-  // ── magus:magus-greensting-slayer-arcana ── (Greensting Slayer's own arcana list, deferred — class note 2)
-  "magus:magus-greensting-slayer-arcana:dark-shifter:6": {
-    archetypeId: "magus:magus-greensting-slayer-arcana",
-    name: "Dark Shifter",
-    level: 6,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent, moves an ongoing darkness-descriptor spell effect to a new target) — arcana list, deferred (class note 2)",
-  },
-
-  // ── magus:magus-hexbreaker-arcana ── (Hexbreaker's own arcana list, deferred — class note 2)
-  "magus:magus-hexbreaker-arcana:improved-remove-curse:1": {
-    archetypeId: "magus:magus-hexbreaker-arcana",
-    name: "Improved Remove Curse",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent caster-level-check bonus on remove curse/break enchantment) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-hexbreaker-arcana:wracking-dispel:1": {
-    archetypeId: "magus:magus-hexbreaker-arcana",
-    name: "Wracking Dispel",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent damage rider on a successful dispel, with its own save DC) — arcana list, deferred (class note 2)",
-  },
-
-  // ── magus:magus-hexcrafter-arcana ── (Hexcrafter's own arcana list, deferred — class note 2)
-  "magus:magus-hexcrafter-arcana:accursed-strike:1": {
-    archetypeId: "magus:magus-hexcrafter-arcana",
-    name: "Accursed Strike",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (lets curse-descriptor spells be delivered via spellstrike) — arcana list, deferred (class note 2); spellstrike itself is prose-only (class note 3)",
-  },
-
-  // ── magus:magus-jistkan-artificer-arcana ── (Jistkan Artificer's own arcana list, deferred — class note 2)
-  "magus:magus-jistkan-artificer-arcana:sharpened-arm:1": {
-    archetypeId: "magus:magus-jistkan-artificer-arcana",
-    name: "Sharpened Arm",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (reworks the golem arm's damage type/crit range, adds arcane pool weapon abilities) — arcana list, deferred (class note 2); also golem-arm/unarmed-strike subsystem, no engine target for natural-attack damage",
-  },
-  "magus:magus-jistkan-artificer-arcana:shielding-arm:1": {
-    archetypeId: "magus:magus-jistkan-artificer-arcana",
-    name: "Shielding Arm",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (shield AC bonus equal to the golem arm's own enhancement bonus) — arcana list, deferred (class note 2); also a dynamic per-item value with no formula input",
-  },
-  "magus:magus-jistkan-artificer-arcana:flurrying-arm:11": {
-    archetypeId: "magus:magus-jistkan-artificer-arcana",
-    name: "Flurrying Arm",
-    level: 11,
-    bucket: "subsystem",
-    note: "magus arcana pick (grants monk flurry of blows on the golem arm) — arcana list, deferred (class note 2); no engine target for extra unarmed attacks either way",
-  },
-  "magus:magus-jistkan-artificer-arcana:break-spell:13": {
-    archetypeId: "magus:magus-jistkan-artificer-arcana",
-    name: "Break Spell",
-    level: 13,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent attack of opportunity to negate a targeted ranged spell attack) — arcana list, deferred (class note 2)",
-  },
-
-  // ── magus:magus-kapenia-dancer-arcana ── (Kapenia Dancer's own arcana list, deferred — class note 2)
-  "magus:magus-kapenia-dancer-arcana:elasticity:1": {
-    archetypeId: "magus:magus-kapenia-dancer-arcana",
-    name: "Elasticity",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent reach on a bladed scarf for a turn) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-kapenia-dancer-arcana:spirit-fingers:1": {
-    archetypeId: "magus:magus-kapenia-dancer-arcana",
-    name: "Spirit Fingers",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent steal-maneuver attempt on a melee hit) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-kapenia-dancer-arcana:kapenia-curse:9": {
-    archetypeId: "magus:magus-kapenia-dancer-arcana",
-    name: "Kapenia Curse",
-    level: 9,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent ability-damage rider on a bladed-scarf critical hit) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-kapenia-dancer-arcana:spirit-step:12": {
-    archetypeId: "magus:magus-kapenia-dancer-arcana",
-    name: "Spirit Step",
-    level: 12,
-    bucket: "subsystem",
-    note: "magus arcana pick (arcane-pool-spent teleport on a bladed-scarf critical hit) — arcana list, deferred (class note 2)",
-  },
-
-  // ── magus:magus-spellblade-arcana ── (Spellblade's own arcana list, deferred — class note 2)
-  "magus:magus-spellblade-arcana:pool-sourced-athame:1": {
-    archetypeId: "magus:magus-spellblade-arcana",
-    name: "Pool-Sourced Athame",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (lets arcane pool points create the force athame instead of a sacrificed spell) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-spellblade-arcana:spellblade-parry:1": {
-    archetypeId: "magus:magus-spellblade-arcana",
-    name: "Spellblade Parry",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (immediate-action deflection AC bonus scaled to the sacrificed spell's level, ending the athame early) — arcana list, deferred (class note 2)",
-  },
-  "magus:magus-spellblade-arcana:throw-athame:1": {
-    archetypeId: "magus:magus-spellblade-arcana",
-    name: "Throw Athame",
-    level: 1,
-    bucket: "subsystem",
-    note: "magus arcana pick (thrown-weapon use of the force athame, with an arcane-pool-spent damage boost) — arcana list, deferred (class note 2)",
-  },
-
   // ── magus:mindblade ──
   "magus:mindblade:dual-manifest:13": {
     archetypeId: "magus:mindblade",
@@ -1333,7 +1216,7 @@ export const MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
  * `ARCHETYPE_FEATURE_EFFECTS` (the hand-verified table) — every entry here
  * additionally carries `confidence`/`provenance` so a reviewer (or the UI)
  * can never confuse "a human read the rulebook and checked this" with "a
- * machine inferred this from prose." Only 8 of magus's 170 features cleared
+ * machine inferred this from prose." Only 8 of magus's 155 features cleared
  * the `numeric` bar (see `MAGUS_ARCHETYPE_FEATURE_CLASSIFICATION` above for
  * the full per-feature classification) — magus's kit leans heavily on
  * arcane-pool spend-options, magus arcana, and prose-only spell-combat/
