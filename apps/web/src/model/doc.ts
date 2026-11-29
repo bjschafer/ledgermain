@@ -21,6 +21,7 @@ import type {
 } from "@pf1/schema";
 
 import {
+  availableAdvancementPickLevels,
   archetypeFeaturesOf,
   type BrawlerStrikeAlignment,
   classByTag,
@@ -899,7 +900,13 @@ export function removeClass(doc: CharacterDoc, tag: string): CharacterDoc {
   // posture `setRace`'s racialTraits cleanup and `setFavoredClass`'s
   // favoredClass2 cleanup use elsewhere in this file.
   const advancement = doc.build.castingAdvancement;
-  if (!advancement) return { ...doc, identity };
+  const picks = doc.build.castingAdvancementPicks;
+  let build = doc.build;
+  if (picks && tag in picks) {
+    const { [tag]: _dropped, ...rest } = picks;
+    build = { ...build, castingAdvancementPicks: rest };
+  }
+  if (!advancement) return { ...doc, identity, build };
 
   let changed = tag in advancement;
   const nextAdvancement: Record<string, (string | null)[]> = {};
@@ -909,8 +916,8 @@ export function removeClass(doc: CharacterDoc, tag: string): CharacterDoc {
     if (nextSlots.some((t, i) => t !== slots[i])) changed = true;
     nextAdvancement[prestigeTag] = nextSlots;
   }
-  if (!changed) return { ...doc, identity };
-  return { ...doc, identity, build: { ...doc.build, castingAdvancement: nextAdvancement } };
+  if (!changed) return { ...doc, identity, build };
+  return { ...doc, identity, build: { ...build, castingAdvancement: nextAdvancement } };
 }
 
 /**
@@ -952,6 +959,41 @@ export function setCastingAdvancementTarget(
     build: {
       ...doc.build,
       castingAdvancement: { ...doc.build.castingAdvancement, [prestigeTag]: nextSlots },
+    },
+  };
+}
+
+/**
+ * Record (or clear, with `level: null`) the prestige-class level at which a
+ * `pick` casting-advancement slot's option was taken. Ignored unless `level`
+ * is one of `availableAdvancementPickLevels`, the same check
+ * `castingAdvancementBonus` applies at read time.
+ */
+export function setCastingAdvancementPick(
+  doc: CharacterDoc,
+  refData: RefData,
+  prestigeTag: string,
+  slotIndex: number,
+  level: number | null,
+): CharacterDoc {
+  const slots = classByTag(refData, prestigeTag)?.castingAdvancement;
+  if (!slots?.[slotIndex]?.pick) return doc;
+  if (
+    level !== null &&
+    !availableAdvancementPickLevels(doc, refData, prestigeTag, slotIndex).includes(level)
+  ) {
+    return doc;
+  }
+
+  const nextPicks = [...(doc.build.castingAdvancementPicks?.[prestigeTag] ?? [])];
+  while (nextPicks.length < slots.length) nextPicks.push(null);
+  nextPicks[slotIndex] = level;
+
+  return {
+    ...doc,
+    build: {
+      ...doc.build,
+      castingAdvancementPicks: { ...doc.build.castingAdvancementPicks, [prestigeTag]: nextPicks },
     },
   };
 }

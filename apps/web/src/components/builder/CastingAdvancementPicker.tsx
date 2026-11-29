@@ -2,8 +2,13 @@ import { useMemo } from "react";
 
 import type { CharacterDoc, Class, RefData } from "@pf1/schema";
 
-import { eligibleAdvancementTargets, classByTag } from "@pf1/engine";
-import { setCastingAdvancementTarget } from "../../model/doc.js";
+import {
+  availableAdvancementPickLevels,
+  classByTag,
+  eligibleAdvancementTargets,
+} from "@pf1/engine";
+import { setCastingAdvancementPick, setCastingAdvancementTarget } from "../../model/doc.js";
+import { ordinal } from "../../model/names.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
 
@@ -15,15 +20,17 @@ interface CastingAdvancementPickerProps {
   update: Updater;
 }
 
-const SLOT_LABEL: Record<"arcane" | "divine" | "any", string> = {
+const SLOT_LABEL: Record<Slot["kind"], string> = {
   arcane: "Advances arcane casting",
   divine: "Advances divine casting",
+  psychic: "Advances psychic casting",
   any: "Advances spellcasting (any type)",
 };
 
-const SLOT_EMPTY_HINT: Record<"arcane" | "divine" | "any", string> = {
+const SLOT_EMPTY_HINT: Record<Slot["kind"], string> = {
   arcane: "requires an arcane casting class in this build",
   divine: "requires a divine casting class in this build",
+  psychic: "requires a psychic casting class in this build",
   any: "requires a spellcasting class in this build",
 };
 
@@ -47,8 +54,10 @@ type Slot = NonNullable<Class["castingAdvancement"]>[number];
  * alchemist is not arcane at all.
  */
 function slotLabel(refData: RefData, slot: Slot): string {
-  if (!slot.classTags) return SLOT_LABEL[slot.kind];
-  return `Advances ${namedClassList(refData, slot.classTags)} casting`;
+  const advances = slot.classTags
+    ? `Advances ${namedClassList(refData, slot.classTags)} casting`
+    : SLOT_LABEL[slot.kind];
+  return slot.option ? `${slot.option}: ${advances}` : advances;
 }
 
 function slotEmptyHint(refData: RefData, slot: Slot): string {
@@ -116,6 +125,10 @@ export function CastingAdvancementPicker({ doc, refData, update }: CastingAdvanc
               {entry.slots.map((slot, i) => {
                 const options = eligibleAdvancementTargets(doc, refData, entry.tag, i);
                 const chosen = doc.build.castingAdvancement?.[entry.tag]?.[i] ?? "";
+                const pickLevels = slot.pick
+                  ? availableAdvancementPickLevels(doc, refData, entry.tag, i)
+                  : [];
+                const pickedAt = doc.build.castingAdvancementPicks?.[entry.tag]?.[i] ?? null;
                 return (
                   <div className="casting-advancement-slot" key={i}>
                     <label className="feat-choice-label">
@@ -149,6 +162,33 @@ export function CastingAdvancementPicker({ doc, refData, update }: CastingAdvanc
                         </select>
                       )}
                     </label>
+                    {slot.pick && options.length > 0 && (
+                      <label className="feat-choice-label">
+                        {"Taken\u00a0at:"}
+                        <select
+                          className="feat-choice-select"
+                          value={pickedAt !== null && pickLevels.includes(pickedAt) ? pickedAt : ""}
+                          onChange={(e) =>
+                            update((d) =>
+                              setCastingAdvancementPick(
+                                d,
+                                refData,
+                                entry.tag,
+                                i,
+                                e.target.value ? Number(e.target.value) : null,
+                              ),
+                            )
+                          }
+                        >
+                          <option value="">(not taken)</option>
+                          {pickLevels.map((level) => (
+                            <option key={level} value={level}>
+                              {ordinal(level)} level
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
                   </div>
                 );
               })}

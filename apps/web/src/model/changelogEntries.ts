@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-prestige-option-casting",
+    date: "2026-11-29",
+    title: "Prestige options that advance spellcasting",
+    note: "Seven prestige classes that advance spellcasting through an option now add spells per day and caster level once you set it in Casting Advancement: a living monolith's ib stone, a gray corsair's gray focus, a mortal usher's Mortal Talents class, and the level you took an Aspis agent's Master Caster, a field agent's Greater Casting, a noble scion's Dilettante Scholar, or a Westcrown devil's psychic Council's Secret.",
+  },
+  {
     id: "2026-11-29-crane-wing-riposte",
     date: "2026-11-29",
     title: "Crane Wing and Crane Riposte apply while fighting defensively",

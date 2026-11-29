@@ -51,12 +51,15 @@ describe("vendored prestige catalog size", () => {
     }
   });
 
-  it("reads casting advancement off the published table for 55 classes", () => {
+  it("reads casting advancement off the published table for 55 classes, and 7 more from an option", () => {
     // Every advancing class the source's own "Spells Per Day" column can be
-    // read from. A class absent here has no such column (a non-caster
+    // read from, plus the classes whose advancement comes only through a
+    // class option. A class absent here has no such column (a non-caster
     // prestige class) or prints its own spell progression instead.
     const vendored = allPrestige().filter((c) => !HAND_AUTHORED_NAMES.has(c.name));
-    expect(vendored.filter((c) => c.castingAdvancement).length).toBe(55);
+    const advancing = vendored.filter((c) => c.castingAdvancement);
+    expect(advancing.filter((c) => !c.castingAdvancement![0]!.option).length).toBe(55);
+    expect(advancing.filter((c) => c.castingAdvancement![0]!.option).length).toBe(7);
   });
 
   it("Soul Warden advances a spellcasting class at every level 1-10", () => {

@@ -283,7 +283,7 @@ type AdvancementSlot = NonNullable<Class["castingAdvancement"]>[number];
  * `CASTER_KIND` (see that table's doc comment). `isCasterTag` still gates it,
  * so a slot can never advance a class the sheet computes no spellcasting for.
  *
- * Otherwise `"arcane"`/`"divine"` slots require an exact `CASTER_KIND` match.
+ * Otherwise `"arcane"`/`"divine"`/`"psychic"` slots require an exact `CASTER_KIND` match.
  * An `"any"` slot (RAW: "+1 level of existing spellcasting class", no kind
  * restriction in the printed text — e.g. Loremaster) accepts arcane, divine,
  * OR psychic: psychic casters postdate the classes that print `"any"` slots,
@@ -315,7 +315,10 @@ function classDefByTag(refData: RefData, tag: string) {
  * made), a target of the wrong kind for its slot (garbage written directly to
  * the doc, or a kind that changed after a `refData` update), or a target not
  * on `identity.classes` at all all contribute exactly 0 — invalid/stale
- * stored state must never inflate a character's numbers.
+ * stored state must never inflate a character's numbers. A `pick` slot adds
+ * 1 only while its stored pick level is one of its `levels`, at or below the
+ * prestige class's level, and not already claimed by an earlier pick slot of
+ * the same class.
  */
 export function castingAdvancementBonus(
   doc: CharacterDoc,
@@ -332,13 +335,45 @@ export function castingAdvancementBonus(
     if (!slots) continue;
     const chosen = doc.build.castingAdvancement?.[prestige.tag];
     if (!chosen) continue;
+    const picks = doc.build.castingAdvancementPicks?.[prestige.tag];
     slots.forEach((slot, i) => {
       if (chosen[i] !== targetTag) return;
       if (!slotAccepts(slot, targetTag)) return;
-      bonus += slot.levels.filter((level) => level <= prestige.level).length;
+      if (!slot.pick) {
+        bonus += slot.levels.filter((level) => level <= prestige.level).length;
+        return;
+      }
+      const at = picks?.[i];
+      if (at == null || at > prestige.level || !slot.levels.includes(at)) return;
+      const claimedEarlier = slots.some((other, j) => j < i && other.pick && picks?.[j] === at);
+      if (!claimedEarlier) bonus += 1;
     });
   }
   return bonus;
+}
+
+/**
+ * The levels `prestigeTag`'s pick slot `slotIndex` may record its option at:
+ * its listed `levels` the prestige class has reached, minus any level another
+ * of the class's pick slots already holds. Empty for a non-pick slot.
+ */
+export function availableAdvancementPickLevels(
+  doc: CharacterDoc,
+  refData: RefData,
+  prestigeTag: string,
+  slotIndex: number,
+): number[] {
+  const slots = classDefByTag(refData, prestigeTag)?.castingAdvancement;
+  const slot = slots?.[slotIndex];
+  if (!slots || !slot?.pick) return [];
+  const level = doc.identity.classes.find((c) => c.tag === prestigeTag)?.level ?? 0;
+  const picks = doc.build.castingAdvancementPicks?.[prestigeTag];
+  const taken = new Set(
+    slots.flatMap((other, j) =>
+      j !== slotIndex && other.pick && picks?.[j] != null ? [picks[j]] : [],
+    ),
+  );
+  return slot.levels.filter((l) => l <= level && !taken.has(l));
 }
 
 /**

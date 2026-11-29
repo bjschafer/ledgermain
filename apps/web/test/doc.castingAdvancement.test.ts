@@ -11,6 +11,7 @@ import {
   addClass,
   createEmptyDoc,
   removeClass,
+  setCastingAdvancementPick,
   setCastingAdvancementTarget,
   setClassLevel,
 } from "../src/model/doc.js";
@@ -126,5 +127,34 @@ describe("removeClass() casting-advancement cleanup", () => {
   it("leaves build.castingAdvancement untouched (absent) when there was nothing to clean up", () => {
     const doc = classed([{ tag: "fighter", level: 5 }]);
     expect(removeClass(doc, "fighter").build.castingAdvancement).toBeUndefined();
+  });
+});
+
+describe("setCastingAdvancementPick()", () => {
+  const aspis = classed([
+    { tag: "bard", level: 7 },
+    { tag: "aspisAgent", level: 4 },
+  ]);
+
+  it("stores a reached pick level and refuses one the class hasn't reached or another slot holds", () => {
+    let doc = setCastingAdvancementPick(aspis, ref, "aspisAgent", 1, 4);
+    expect(doc.build.castingAdvancementPicks).toEqual({ aspisAgent: [null, 4] });
+    expect(setCastingAdvancementPick(doc, ref, "aspisAgent", 0, 6)).toBe(doc);
+    expect(setCastingAdvancementPick(doc, ref, "aspisAgent", 0, 4)).toBe(doc);
+    doc = setCastingAdvancementPick(doc, ref, "aspisAgent", 1, null);
+    expect(doc.build.castingAdvancementPicks).toEqual({ aspisAgent: [null, null] });
+  });
+
+  it("is a no-op on a slot that isn't a pick", () => {
+    const doc = classed([
+      { tag: "cleric", level: 5 },
+      { tag: "livingMonolith", level: 3 },
+    ]);
+    expect(setCastingAdvancementPick(doc, ref, "livingMonolith", 0, 2)).toBe(doc);
+  });
+
+  it("removing the prestige class drops its pick levels", () => {
+    const doc = setCastingAdvancementPick(aspis, ref, "aspisAgent", 0, 2);
+    expect(removeClass(doc, "aspisAgent").build.castingAdvancementPicks).toEqual({});
   });
 });

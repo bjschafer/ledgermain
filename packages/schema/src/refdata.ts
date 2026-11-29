@@ -370,7 +370,7 @@ export interface Class extends RefEntity {
    */
   castingAdvancement?: {
     /** Which kind of existing casting class a slot may target. */
-    kind: "arcane" | "divine" | "any";
+    kind: "arcane" | "divine" | "psychic" | "any";
     /** The prestige-class levels (1-based) at which this slot advances its target. */
     levels: number[];
     /**
@@ -383,6 +383,20 @@ export interface Class extends RefEntity {
      * no `kind` slot may target.
      */
     classTags?: string[];
+    /**
+     * The class option this advancement comes through, as printed ("Ib
+     * stone", "Master Caster agency secret"), for a class whose level table
+     * has no spells-per-day column. Absent for a table column.
+     */
+    option?: string;
+    /**
+     * The option is a pick taken at one of `levels`, not a standing choice:
+     * the slot advances its target once, at the level stored in
+     * `CharacterDoc.build.castingAdvancementPicks`, rather than at every
+     * listed level. A class's pick slots never share a level, since each
+     * listed level grants one pick.
+     */
+    pick?: true;
   }[];
   /**
    * Structured entry requirements (prestige classes). Hybrid prereq model

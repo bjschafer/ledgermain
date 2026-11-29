@@ -28,6 +28,7 @@ export {
   computeConcentration,
 } from "./concentration.js";
 export {
+  availableAdvancementPickLevels,
   CASTER_KIND,
   CASTING_ABILITY,
   EXTRACT_CASTER_TAGS,

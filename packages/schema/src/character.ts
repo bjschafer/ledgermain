@@ -1495,6 +1495,13 @@ export interface CharacterDoc {
      */
     castingAdvancement?: Record<string, (string | null)[]>;
     /**
+     * For casting-advancement slots with `pick: true`: the prestige-class
+     * level at which the option was taken, keyed and indexed like
+     * `castingAdvancement`; null (or absent) while not taken. Entries for
+     * non-pick slots are ignored.
+     */
+    castingAdvancementPicks?: Record<string, (number | null)[]>;
+    /**
      * User-authored homebrew reference entities. The server is a
      * dumb blob store, so homebrew content lives inside the doc itself
      * rather than a separate store: it travels for free through

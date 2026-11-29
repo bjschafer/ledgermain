@@ -163,6 +163,61 @@ function extractCastingAdvancement(html: string | undefined): Slot[] | undefined
   return undefined;
 }
 
+const EVEN_LEVELS = [2, 4, 6, 8, 10];
+
+/**
+ * Classes whose spellcasting advances only through a class option, so their
+ * level table carries no spells-per-day column for `extractCastingAdvancement`
+ * to read. Transcribed from each option's own prose. A standing choice (made
+ * once, then every listed level advances) is a plain slot labelled with the
+ * option; a pick taken at one of several levels gets one `pick` slot per
+ * allowed pick. Westcrown Devil's psychic level may be taken once, again from
+ * 6th, and a third time at 10th, hence its narrowing slots.
+ */
+const OPTION_ADVANCEMENT: Readonly<Record<string, readonly Slot[]>> = {
+  "Aspis Agent": [1, 2].map(() => ({
+    kind: "any" as const,
+    classTags: ["bard", "inquisitor", "mesmerist"],
+    levels: EVEN_LEVELS,
+    option: "Master Caster agency secret",
+    pick: true as const,
+  })),
+  "Gray Corsair": [
+    {
+      kind: "any",
+      classTags: [
+        "bard",
+        "cleric",
+        "inquisitor",
+        "magus",
+        "mesmerist",
+        "psychic",
+        "sorcerer",
+        "wizard",
+      ],
+      levels: EVEN_LEVELS,
+      option: "Gray focus",
+    },
+  ],
+  "Living Monolith": [{ kind: "any", levels: [2, 3, 4, 5, 6, 7, 8, 9, 10], option: "Ib stone" }],
+  "Mortal Usher": [{ kind: "any", levels: EVEN_LEVELS, option: "Mortal Talents" }],
+  "Noble Scion": [1, 2].map(() => ({
+    kind: "any" as const,
+    levels: [5, 9],
+    option: "Dilettante Scholar study",
+    pick: true as const,
+  })),
+  "Pathfinder Field Agent": [
+    { kind: "any", levels: [1, 3, 6, 9], option: "Greater Casting training", pick: true },
+  ],
+  "Westcrown Devil": [EVEN_LEVELS, [6, 8, 10], [10]].map((levels) => ({
+    kind: "psychic" as const,
+    levels,
+    option: "Council's Secret",
+    pick: true as const,
+  })),
+};
+
 export function transformPrestigeClassPack(
   classesDir: string,
   featuresDir: string,
@@ -174,6 +229,12 @@ export function transformPrestigeClassPack(
   const classDocs = readPack(classesDir)
     .map((pf) => pf.doc)
     .filter((doc) => doc.type === "class" && !excludeNames.has(doc.name));
+
+  for (const name of Object.keys(OPTION_ADVANCEMENT)) {
+    if (!classDocs.some((doc) => doc.name === name)) {
+      throw new Error(`OPTION_ADVANCEMENT names "${name}", which the prestige pack no longer has`);
+    }
+  }
 
   const featureDocsByClassName = new Map<string, RawDoc[]>();
   for (const pf of readPack(featuresDir)) {
@@ -216,7 +277,12 @@ export function transformPrestigeClassPack(
     if (requirements) cls.prereqs = { prereqText: requirements };
 
     const advancement = extractCastingAdvancement(cls.description);
+    const optionAdvancement = OPTION_ADVANCEMENT[doc.name];
+    if (advancement && optionAdvancement) {
+      throw new Error(`${doc.name}: level table already advances casting; drop its option entry`);
+    }
     if (advancement) cls.castingAdvancement = advancement;
+    else if (optionAdvancement) cls.castingAdvancement = optionAdvancement.map((s) => ({ ...s }));
 
     assertNoCollision(existingClasses, cls);
     existingClasses.push(cls);

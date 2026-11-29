@@ -51,7 +51,7 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
   },
   {
     category: "Prestige class spellcasting",
-    note: "A prestige class that advances spellcasting only through an option it picks, like a Pathfinder field agent's Greater Casting or a living monolith's ib stone, adds no spells per day or caster level: apply them yourself.",
+    note: "A mortal usher's Mortal Talents adds only the chosen class's spellcasting: its other class features are yours to apply.",
   },
   {
     category: "Familiars",
