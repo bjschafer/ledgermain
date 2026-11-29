@@ -23,9 +23,10 @@
  *     does NOT bypass hardness, unlike the real metal.
  *  3. **Alignment weapon abilities.** Holy/unholy/axiomatic/anarchic make the
  *     weapon good/evil/lawful/chaotic respectively.
- *  4. **Unarmed-strike class features.** Monk ki strike and the brawler's
- *     Brawler's Strike, both of which upgrade on a level schedule and apply
- *     only to an unarmed strike, never to a held weapon.
+ *  4. **Class-feature bypasses.** Monk ki strike and the brawler's Brawler's
+ *     Strike, both of which upgrade on a level schedule and apply to an
+ *     unarmed strike. A sohei's Weapon Training extends ki strike to weapons
+ *     in his trained groups.
  *
  * Each qualifier appears once with every source that grants it, since the
  * useful question at the table is "does this hit through DR 10/cold iron",
@@ -39,7 +40,8 @@ import type { CharacterDoc, RefData, WeaponDrBypass, WeaponInstance } from "@pf1
 
 import { activeArchetypeSwaps } from "./archetypes.js";
 import { normalizeQualifier } from "./damage-types.js";
-import { isUnarmedStrikeWeapon } from "./weapon-groups.js";
+import { soheiTrainedGroups } from "./sohei.js";
+import { isUnarmedStrikeWeapon, normalizeWeaponGroup } from "./weapon-groups.js";
 import { classByTag } from "./refdata-index.js";
 
 /**
@@ -225,6 +227,44 @@ function unarmedStrikeBypasses(doc: CharacterDoc, refData: RefData): BypassContr
   return out;
 }
 
+/**
+ * Bypasses a sohei's ki strike lends to a held weapon: "A sohei may use flurry
+ * of blows and ki strike with any weapon in which he has weapon training"
+ * (Ultimate Combat p. 60). Same tiers and ki-pool condition as the unarmed
+ * version; the archetype itself never trades ki strike away.
+ */
+function soheiWeaponBypasses(
+  doc: CharacterDoc,
+  refData: RefData,
+  w: WeaponInstance,
+): BypassContribution[] {
+  if (isUnarmedStrikeWeapon(w)) return [];
+  const monk = doc.identity.classes.find((c) => c.tag === "monk");
+  if (!monk || monk.level <= 0) return [];
+  if (!(doc.build.archetypes ?? []).includes("monk:sohei")) return [];
+  const trained = soheiTrainedGroups(monk.level, doc.build.soheiWeaponTrainingGroups);
+  if (trained.length === 0) return [];
+  const groups = new Set((w.weaponGroups ?? []).map(normalizeWeaponGroup));
+  if (!trained.some((g) => groups.has(g))) return [];
+  const entry = UNARMED_STRIKE_FEATURES.monk;
+  if (!entry) return [];
+  if (unarmedFeatureReplaced(doc, refData, "monk", entry.feature)) return [];
+
+  const out: BypassContribution[] = [];
+  for (const tier of entry.tiers) {
+    if (monk.level < tier.level) continue;
+    for (const qualifier of tier.qualifiers) {
+      out.push({
+        qualifier,
+        source: `${entry.className} ${tier.level} (sohei weapon training)`,
+        ...(tier.hardness ? { hardness: true } : {}),
+        ...(entry.condition ? { condition: entry.condition } : {}),
+      });
+    }
+  }
+  return out;
+}
+
 /** Bypasses from the weapon itself: material, enhancement bonus, alignment abilities. */
 function weaponItemBypasses(w: WeaponInstance): BypassContribution[] {
   const out: BypassContribution[] = [];
@@ -279,7 +319,9 @@ export function weaponDrBypasses(
 ): WeaponDrBypass[] {
   const contributions = [
     ...weaponItemBypasses(w),
-    ...(isUnarmedStrikeWeapon(w) ? unarmedStrikeBypasses(doc, refData) : []),
+    ...(isUnarmedStrikeWeapon(w)
+      ? unarmedStrikeBypasses(doc, refData)
+      : soheiWeaponBypasses(doc, refData, w)),
   ];
 
   const merged = new Map<string, WeaponDrBypass>();

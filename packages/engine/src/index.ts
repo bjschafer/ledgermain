@@ -1195,6 +1195,12 @@ export {
   type WeaponGroup,
 } from "./weapon-groups.js";
 export {
+  SOHEI_WEAPON_GROUPS,
+  SOHEI_WEAPON_TRAINING_LEVELS,
+  soheiTrainedGroups,
+  soheiWeaponTrainingBonus,
+} from "./sohei.js";
+export {
   CHAINED_FLURRY_BAB_TIER,
   flurryClass,
   flurryMode,

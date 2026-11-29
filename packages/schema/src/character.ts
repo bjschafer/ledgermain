@@ -870,6 +870,22 @@ export interface CharacterDoc {
      */
     weaponTrainingGroups?: string[];
     /**
+     * Sohei's Weapon Training group picks, in grant order — index 0 = the
+     * group chosen at 6th level, index 1 = 12th, index 2 = 18th (Ultimate
+     * Combat p. 60; `["polearms"]` alone means only the 6th-level pick has
+     * been made yet). Each entry should be one of `@pf1/engine`'s
+     * `SOHEI_WEAPON_GROUPS` slugs — bows, crossbows, monk (monk weapons),
+     * polearms, spears, thrown (free-choice, not hard-validated, same soft
+     * posture as `weaponTrainingGroups`). `collect.ts` turns each pick into
+     * `attack.weapon.<group>`/`damage.weapon.<group>` changes matching a
+     * weapon's vendored `weaponGroups`, at the fighter progression: +1 at the
+     * grant level, +1 more for every later pick. The same trained groups also
+     * extend flurry of blows and ki strike to those weapons. Ignored for any
+     * class other than a chained monk with the `monk:sohei` archetype.
+     * Empty/undefined for non-sohei or a sohei who hasn't made any picks yet.
+     */
+    soheiWeaponTrainingGroups?: string[];
+    /**
      * Psychic discipline tag (key into `@pf1/engine` `PSYCHIC_DISCIPLINES` —
      * Occult Adventures), chosen at L1 and never changed thereafter (PF1
      * RAW). Free-choice, same soft posture as `oracleMystery`/

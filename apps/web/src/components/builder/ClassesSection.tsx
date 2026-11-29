@@ -71,6 +71,7 @@ import { RogueTalentPicker } from "./RogueTalentPicker.js";
 import { SchoolPicker } from "./SchoolPicker.js";
 import { SearchMiss } from "./SearchMiss.js";
 import { ShamanHexPicker } from "./ShamanHexPicker.js";
+import { SoheiWeaponTrainingPicker } from "./SoheiWeaponTrainingPicker.js";
 import { SpiritPicker } from "./SpiritPicker.js";
 import { StyleStrikePicker } from "./StyleStrikePicker.js";
 import type { BuilderProps } from "./types.js";
@@ -754,6 +755,9 @@ export function ClassesSection({ doc, sheet, refData, update }: BuilderProps) {
 
       {/* Weapon Training group picks — fighter only, hidden once L5 or if an archetype replaced it. */}
       <WeaponTrainingPicker doc={doc} update={update} />
+
+      {/* Sohei Weapon Training group picks — chained monk with the sohei archetype, from 6th level. */}
+      <SoheiWeaponTrainingPicker doc={doc} update={update} />
 
       {/* Gun Training firearm-type picks — gunslinger only, hidden for musket master/pistolero (category-wide, no choice). */}
       <GunTrainingPicker doc={doc} refData={refData} update={update} />

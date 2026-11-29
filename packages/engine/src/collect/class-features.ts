@@ -19,6 +19,7 @@ import {
   GRANTED_POWER_CHOICES,
 } from "../granted-power-effects/index.js";
 import { type RollData } from "../formula.js";
+import { soheiTrainedGroups, soheiWeaponTrainingBonus } from "../sohei.js";
 import { weaponTrainingBonus } from "../tables.js";
 import { normalizeWeaponGroup, WEAPON_TRAINING_BONUS_TYPE } from "../weapon-groups.js";
 import { classByTag, domainByTag, subdomainByTag } from "../refdata-index.js";
@@ -166,6 +167,35 @@ export function collectGrantedClassFeatures(ctx: CollectContext): void {
             target,
             WEAPON_TRAINING_BONUS_TYPE,
             "Weapon Training",
+            sourceId,
+            out,
+          );
+        }
+      });
+    }
+
+    // --- Sohei Weapon Training group picks ----------------------
+    // Ultimate Combat p. 60: at 6th level a sohei gains fighter-style weapon
+    // training in one of six groups, and another at 12th and 18th; every
+    // later pick raises each earlier group's bonus by +1. Same targets and
+    // bonus type as the fighter block above, so Gloves of Dueling and
+    // overlapping-group stacking resolve identically.
+    if (cls.tag === "monk" && (doc.build.archetypes ?? []).includes("monk:sohei")) {
+      const trained = soheiTrainedGroups(cls.level, doc.build.soheiWeaponTrainingGroups);
+      (doc.build.soheiWeaponTrainingGroups ?? []).forEach((rawGroup, tierIndex) => {
+        if (!rawGroup) return;
+        const group = normalizeWeaponGroup(rawGroup);
+        if (!trained.includes(group)) return;
+        const bonus = soheiWeaponTrainingBonus(cls.level, tierIndex);
+        if (bonus <= 0) return;
+        const sourceId = `sohei-weapon-training-${tierIndex}`;
+        for (const stat of ["attack", "damage", "cmb", "cmd"]) {
+          evalChange(
+            String(bonus),
+            featureRollData,
+            `${stat}.weapon.${group}`,
+            WEAPON_TRAINING_BONUS_TYPE,
+            "Weapon Training (sohei)",
             sourceId,
             out,
           );

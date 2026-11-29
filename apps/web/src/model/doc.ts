@@ -577,6 +577,35 @@ export function setWeaponTrainingGroup(
 }
 
 /**
+ * Set (or clear) a sohei's Weapon Training group pick for tier `tierIndex`
+ * (0 = 6th level, 1 = 12th, 2 = 18th — see
+ * `build.soheiWeaponTrainingGroups`'s doc comment). Pass `null` (or a blank/
+ * whitespace string) to clear that tier. Same free-choice, minimal-array shape
+ * as `setWeaponTrainingGroup`; the picker only offers the six groups
+ * `@pf1/engine`'s `SOHEI_WEAPON_GROUPS` lists, and out-of-range `tierIndex`
+ * (outside 0–2) is a no-op.
+ */
+export function setSoheiWeaponTrainingGroup(
+  doc: CharacterDoc,
+  tierIndex: number,
+  group: string | null,
+): CharacterDoc {
+  if (tierIndex < 0 || tierIndex > 2) return doc;
+  const current = [...(doc.build.soheiWeaponTrainingGroups ?? [])];
+  while (current.length <= tierIndex) current.push("");
+  const trimmed = typeof group === "string" ? group.trim() : "";
+  current[tierIndex] = trimmed;
+  while (current.length > 0 && !current[current.length - 1]) current.pop();
+  return {
+    ...doc,
+    build: {
+      ...doc.build,
+      soheiWeaponTrainingGroups: current.length > 0 ? current : undefined,
+    },
+  };
+}
+
+/**
  * Set the wizard's specialization school (or `"uni"` for Universalist), or an
  * `ElementalSchoolTag`. Pass `null` to clear the choice entirely (back-compat
  * "unset" state, treated identically to Universalist by the model layer).
