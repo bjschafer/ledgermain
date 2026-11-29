@@ -87,11 +87,10 @@
  *    double-counting the level the table already reads directly.
  *  - No other monk archetype touches AC Bonus (MNK), Fast Movement, or Flurry
  *    of Blows' own numeric progression in an ambiguous/unpaired way (several
- *    archetypes alter flurry/unarmed-strike-die eligibility, but those
- *    progressions are hardcoded `tables.ts` lookups with no per-archetype
- *    override hook at all today, and there is no vendored `Change` on the
- *    base feature for them to ambiguously displace — `subsystem`, not
- *    `blocked`).
+ *    archetypes alter flurry/unarmed-strike-die eligibility, but those are
+ *    hand-tabled in `flurry.ts` and `tables.ts`, and there is no vendored
+ *    `Change` on the base feature for them to ambiguously displace —
+ *    `subsystem`, not `blocked`).
  *
  * **Suspected vendored-data bugs found (not fixed here — flagged in the
  * relevant entries' notes too):**
@@ -453,7 +452,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Wild Flurry",
     level: 1,
     bucket: "subsystem",
-    note: "alters which attacks flurry of blows can use — flurry's own progression is a hardcoded tables.ts table with no per-archetype override mechanism, same posture as Claws above",
+    note: "alters which attacks flurry of blows can use — no Change target; the weapon list is hand-tabled in flurry.ts, same posture as Claws above",
   },
   "monk:monk-of-the-seven-forms:elemental-fist:1": {
     archetypeId: "monk:monk-of-the-seven-forms",
@@ -649,7 +648,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Flurry of Blows",
     level: 0,
     bucket: "subsystem",
-    note: "restricts flurry of blows to thrown weapons — alters an existing hardcoded progression, no Change target",
+    note: "restricts flurry of blows to thrown weapons — no Change target; the weapon list is hand-tabled in flurry.ts",
   },
   "monk:far-strike-monk:invisible-blade:3": {
     archetypeId: "monk:far-strike-monk",
@@ -1230,7 +1229,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Wild Flurry",
     level: 0,
     bucket: "subsystem",
-    note: "alters the monk's unarmed-strike-die/flurry-of-blows progression — a hardcoded tables.ts lookup with no per-archetype override mechanism",
+    note: "alters which attacks flurry of blows can use — no Change target; the weapon list is hand-tabled in flurry.ts",
   },
   "monk:monk-of-the-four-winds:aspect-of-the-carp:1": {
     archetypeId: "monk:monk-of-the-four-winds",
@@ -2042,7 +2041,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Graceful Grappler",
     level: 0,
     bucket: "subsystem",
-    note: "uses monk level instead of BAB for grapple CMB/CMD — a calculation-basis swap, no additive Change; also replaces flurry of blows, alters the monk's unarmed-strike-die/flurry-of-blows progression — a hardcoded tables.ts lookup with no per-archetype override mechanism",
+    note: "uses monk level instead of BAB for grapple CMB/CMD — a calculation-basis swap, no additive Change; also replaces flurry of blows, hand-tabled in flurry.ts",
   },
   "monk:tetori:inescapable-grasp:9": {
     archetypeId: "monk:tetori",
@@ -2371,7 +2370,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Flurry of Blows",
     level: 1,
     bucket: "subsystem",
-    note: "restricts flurry of blows to bows — alters the monk's unarmed-strike-die/flurry-of-blows progression — a hardcoded tables.ts lookup with no per-archetype override mechanism",
+    note: "restricts flurry of blows to bows — no Change target; the weapon list is hand-tabled in flurry.ts",
   },
   "monk:zen-archer:ki-arrows:5": {
     archetypeId: "monk:zen-archer",

@@ -1201,6 +1201,8 @@ export {
   flurrySequence,
   isFlurryWeapon,
   type FlurryMode,
+  type FlurrySource,
+  type FlurryWeapons,
   type FlurryStyle,
 } from "./flurry.js";
 export {

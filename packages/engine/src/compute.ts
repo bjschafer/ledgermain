@@ -109,6 +109,7 @@ import {
   flurryMode,
   flurrySequence,
   isFlurryWeapon,
+  type FlurryWeapons,
 } from "./flurry.js";
 import { gunTrainingMatches } from "./gun-training.js";
 import {
@@ -1506,7 +1507,7 @@ function computeWeaponAttacks(
   substitutions: readonly ActiveStandIn[],
   baseSize: SizeId,
   effectiveSize: SizeId,
-  flurry: FlurryMode | undefined,
+  flurry: { mode: FlurryMode; weapons: FlurryWeapons } | undefined,
 ): ResolvedWeaponAttack[] {
   const flatAttackPenalty = flatAttackPenaltyComponents.reduce((s, c) => s + c.value, 0);
   const weapons = doc.build.weapons ?? [];
@@ -1738,10 +1739,12 @@ function computeWeaponAttacks(
     // off entirely for the plain steel weapon that bypasses nothing.
     const drBypass = weaponDrBypasses(doc, refData, w);
     if (drBypass.length > 0) result.drBypass = drBypass;
-    // The flurry line, for the unarmed strikes and monk weapons a flurry may
-    // be made with. Not `iteratives` plus something: the chained monk's
-    // sequence comes off a different base attack bonus entirely.
-    if (flurry && isFlurryWeapon(w)) result.flurry = flurrySequence(flurry, attackTotal);
+    // The flurry line, for the weapons the character's flurry may be made
+    // with. Not `iteratives` plus something: the chained monk's sequence
+    // comes off a different base attack bonus entirely.
+    if (flurry && isFlurryWeapon(w, flurry.weapons)) {
+      result.flurry = flurrySequence(flurry.mode, attackTotal);
+    }
     if (appliesAbilityDamage) {
       result.damageAbilityMod = damageAbilityMod;
       // Ranged ability damage is never damageMultiplier-scaled (see
@@ -1872,14 +1875,14 @@ function computeBab(
   doc: CharacterDoc,
   refData: RefData,
   fractionalBonuses: boolean,
-): { bab: number; flurry: FlurryMode | undefined } {
+): { bab: number; flurry: { mode: FlurryMode; weapons: FlurryWeapons } | undefined } {
   // The chained monk flurries at "a base attack bonus equal to her monk
   // level", which is her BAB recomputed with the monk levels counting at the
   // full tier — collected alongside the real tiers rather than patched
   // arithmetically afterwards, so fractional base bonuses stay consistent
-  // between the two. The unchained monk needs no substitution (already full
-  // BAB), so his flurry tiers are the real ones.
-  const monk = flurryClass(doc.identity.classes);
+  // between the two. Every other flurrying class (the unchained monk, already
+  // full BAB; a sacred fist) flurries off the real tiers.
+  const source = flurryClass(doc.identity.classes, doc.build.archetypes ?? []);
   const babTiers: { tier: BabTier; level: number }[] = [];
   const flurryBabTiers: { tier: BabTier; level: number }[] = [];
   for (const cls of doc.identity.classes) {
@@ -1897,7 +1900,7 @@ function computeBab(
       cls.tag === "vigilante" && doc.build.vigilanteSpecialization === "avenger" ? "high" : def.bab;
     babTiers.push({ tier, level: cls.level });
     flurryBabTiers.push({
-      tier: monk?.style === "chained" && cls.tag === monk.tag ? CHAINED_FLURRY_BAB_TIER : tier,
+      tier: source?.levelAsBab && cls.tag === source.tag ? CHAINED_FLURRY_BAB_TIER : tier,
       level: cls.level,
     });
   }
@@ -1909,15 +1912,16 @@ function computeBab(
   // the per-class fractions are summed and rounded down once instead of each
   // class rounding down on its own.
   const bab = sumBab(babTiers);
-  const flurry = monk
+  const mode = source
     ? flurryMode({
-        style: monk.style,
-        level: monk.level,
+        style: source.style,
+        level: source.level,
         bab,
         flurryBab: sumBab(flurryBabTiers),
+        restriction: source.weapons.restriction,
       })
     : undefined;
-  return { bab, flurry };
+  return { bab, flurry: source && mode ? { mode, weapons: source.weapons } : undefined };
 }
 
 /**
@@ -2578,7 +2582,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     initiative,
     attack,
     attacks,
-    ...(flurry ? { flurry } : {}),
+    ...(flurry ? { flurry: flurry.mode } : {}),
     ...(naturalAttacks ? { naturalAttacks } : {}),
     kineticBlasts,
     hp,

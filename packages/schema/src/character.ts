@@ -3269,11 +3269,11 @@ export interface DerivedSheet {
   /** Per-weapon attack + damage lines derived from build.weapons. */
   attacks: ResolvedWeaponAttack[];
   /**
-   * The character's Flurry of Blows, when they have monk levels. Unlike
-   * two-weapon fighting (a per-round grip choice the engine never emits),
-   * flurry is a property of the character, so it is resolved here and the
-   * qualifying entries of `attacks` carry their own `flurry` sequence.
-   * A saved roll only stores whether that bookmark is the flurry one.
+   * The character's Flurry of Blows, when a class or archetype grants one.
+   * Unlike two-weapon fighting (a per-round grip choice the engine never
+   * emits), flurry is a property of the character, so it is resolved here and
+   * the qualifying entries of `attacks` carry their own `flurry` sequence. A
+   * saved roll only stores whether that bookmark is the flurry one.
    */
   flurry?: FlurryMode;
   /**
@@ -4202,16 +4202,16 @@ export type FlurryStyle = "chained" | "unchained";
  * A character's Flurry of Blows, resolved to everything needed to restate any
  * qualifying weapon's attack line as a flurry (`@pf1/engine`'s `flurry.ts`
  * owns the rules; see its module comment for how the two monks differ).
- * Present on `DerivedSheet.flurry` only for a character with monk levels.
+ * Present on `DerivedSheet.flurry` only for a character with a flurry.
  */
 export interface FlurryMode {
   style: FlurryStyle;
-  /** Monk class level granting the flurry. */
+  /** Level of the class granting the flurry (monk, or a sacred fist's warpriest). */
   level: number;
   /**
    * The base attack bonus the flurry's own iterative steps come off: the
    * character's BAB recomputed with monk levels counting at full for the
-   * chained monk, their true BAB for the unchained one.
+   * chained monk, their true BAB for everyone else.
    */
   bab: number;
   /**

@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-flurry-archetypes",
+    date: "2026-11-29",
+    title: "Your flurry follows your archetype",
+    note: "The flurry sequence sits on the weapons your archetype flurries with: a zen archer's bow, a far strike monk's thrown weapons, a hellcat's light mace, and a menhir guardian's weapon list. A monk of the empty hand keeps it on unarmed strikes only. A sacred fist warpriest gets a flurry line, with the extra attacks at his warpriest level but his real base attack bonus. Archetypes that give up flurry of blows, like the tetori, sensei, and master of many styles, drop the line.",
+  },
+  {
     id: "2026-11-29-weapon-training-maneuvers",
     date: "2026-11-29",
     title: "Weapon training counts on maneuvers with your trained weapons",

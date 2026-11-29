@@ -196,11 +196,11 @@ export interface ResolvedSavedRoll {
  * roll can't be a flurry.
  *
  * A weapon source qualifies only when that weapon does (the engine puts a
- * `flurry` line on the unarmed strikes and monk weapons a flurry may be made
- * with, and on nothing else). The generic melee and custom sources are offered
- * on the player's judgement, the same way every other saved-roll mode is; the
- * generic ranged one is not, since a flurry off the ranged attack bonus would
- * need a monk weapon the roll never names.
+ * `flurry` line on the weapons the character's flurry may be made with, and on
+ * nothing else). The generic melee and custom sources are offered on the
+ * player's judgement, the same way every other saved-roll mode is; the generic
+ * ranged one is not, since a flurry off the ranged attack bonus would need a
+ * flurry weapon the roll never names.
  */
 export function flurryForSource(
   source: SavedRollSource,

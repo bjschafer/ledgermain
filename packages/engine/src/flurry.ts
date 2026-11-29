@@ -30,33 +30,139 @@
 
 import type { BabTier, FlurryMode, FlurryStyle } from "@pf1/schema";
 
-import { UNARMED_STRIKE_GROUP, normalizeWeaponGroup } from "./weapon-groups.js";
+import { isUnarmedStrikeWeapon, normalizeWeaponGroup } from "./weapon-groups.js";
 
 /** The chained monk's flat penalty on every flurry attack, at every level. */
 const CHAINED_FLURRY_PENALTY = -2;
 
+/** What a character's flurry may be made with. */
+export interface FlurryWeapons {
+  /** Unarmed strikes qualify. */
+  unarmed: boolean;
+  /** Vendored weapon groups (normalized slugs) whose every weapon qualifies. */
+  groups: readonly string[];
+  /** Single weapons, by their normalized `WeaponInstance.group` tag ("light-mace"). */
+  weapons?: readonly string[];
+  /** Only a ranged weapon entry qualifies: a thrown dagger, not the same dagger in melee. */
+  rangedOnly?: boolean;
+  /** At-table reminder of the whole list, including what the sheet can't recognize. */
+  restriction: string;
+}
+
+const MONK_WEAPONS: FlurryWeapons = {
+  unarmed: true,
+  groups: ["monk"],
+  restriction: "unarmed strikes or monk weapons only",
+};
+
+interface FlurryGrant {
+  style: FlurryStyle;
+  /** The chained monk's "base attack bonus is equal to her monk level". */
+  levelAsBab: boolean;
+}
+
 /** Class tags that grant Flurry of Blows, and which of the two features they grant. */
-const FLURRY_CLASSES: Readonly<Record<string, FlurryStyle>> = {
-  monk: "chained",
-  monkUnchained: "unchained",
+const FLURRY_CLASSES: Readonly<Record<string, FlurryGrant>> = {
+  monk: { style: "chained", levelAsBab: true },
+  monkUnchained: { style: "unchained", levelAsBab: false },
 };
 
 /**
- * Which class drives a character's flurry, or `undefined` for a character with
- * no monk levels. A character holding levels in both monks (an illegal build,
- * but nothing stops a player from typing one) flurries off whichever has more
+ * Archetypes granting the (chained) monk's Flurry of Blows to a class without
+ * one, at that class's level. Sacred fist (Advanced Class Guide): "the sacred
+ * fist's attack bonus from warpriest levels does not count as his warpriest
+ * level", so the extra attacks and penalty apply but BAB stays the real one.
+ */
+const FLURRY_GRANTING_ARCHETYPES: Readonly<Record<string, FlurryGrant>> = {
+  "warpriest:sacred-fist": { style: "chained", levelAsBab: false },
+};
+
+/** Archetypes whose rules text says "This ability replaces flurry of blows." */
+const FLURRY_REPLACING_ARCHETYPES: ReadonlySet<string> = new Set([
+  // Flurry of Maneuvers adds combat maneuvers, not attacks.
+  "monk:maneuver-master",
+  "monk:master-of-many-styles",
+  "monk:sensei",
+  "monk:tetori",
+  "monk:water-dancer",
+]);
+
+/** Archetypes that change what a flurry may be made with. */
+const FLURRY_WEAPON_ARCHETYPES: Readonly<Record<string, FlurryWeapons>> = {
+  // "only when using a bow ... He may not make a flurry of blows with his
+  // unarmed attacks or any other weapons."
+  "monk:zen-archer": {
+    unarmed: false,
+    groups: ["bows"],
+    restriction: "bows only, without Rapid Shot or Manyshot",
+  },
+  // "as long as he's attacking with thrown weapons. He can't make a flurry of
+  // blows with his unarmed attacks or any other weapons."
+  "monk:far-strike-monk": {
+    unarmed: false,
+    groups: ["thrown"],
+    rangedOnly: true,
+    restriction: "thrown weapons only, without Rapid Shot",
+  },
+  // Improvised weapons have no catalog entry to recognize, so only the
+  // unarmed strike carries a line; monk weapons are excluded outright.
+  "monk:monk-of-the-empty-hand": {
+    unarmed: true,
+    groups: [],
+    restriction: "unarmed strikes or improvised weapons only",
+  },
+  "monk:hellcat": {
+    ...MONK_WEAPONS,
+    weapons: ["light-mace"],
+    restriction: "unarmed strikes, monk weapons, or a light mace",
+  },
+  // Wild Flurry: shifter claws (which replace unarmed strike) or the
+  // archetype's own proficiency list.
+  "monk:menhir-guardian": {
+    unarmed: false,
+    groups: [],
+    weapons: ["club", "dagger", "dart", "quarterstaff", "sickle", "shortspear", "sling", "spear"],
+    restriction:
+      "shifter claws, club, dagger, dart, quarterstaff, sickle, shortspear, sling, or spear",
+  },
+};
+
+/** The class driving a character's flurry, and what it flurries with. */
+export interface FlurrySource {
+  tag: string;
+  style: FlurryStyle;
+  level: number;
+  /** This class's levels count at {@link CHAINED_FLURRY_BAB_TIER} for the flurry. */
+  levelAsBab: boolean;
+  weapons: FlurryWeapons;
+}
+
+/**
+ * Which class drives a character's flurry, or `undefined` for a character
+ * with none: no monk levels, no archetype granting one, or an archetype that
+ * replaced it. `archetypeIds` are `build.archetypes`, each `<classTag>:<slug>`.
+ * A character with two flurrying classes (two monks, or a monk/sacred fist,
+ * neither of which stacks with the other) flurries off whichever has more
  * levels, unchained winning a tie.
  */
 export function flurryClass(
   classes: readonly { tag: string; level: number }[],
-): { tag: string; style: FlurryStyle; level: number } | undefined {
-  const candidates = classes
-    .map((c) => ({ tag: c.tag, style: FLURRY_CLASSES[c.tag], level: c.level }))
-    .filter((c): c is { tag: string; style: FlurryStyle; level: number } => {
-      return c.style !== undefined && c.level > 0;
-    })
-    .sort((a, b) => b.level - a.level || (a.style === "unchained" ? -1 : 1));
-  return candidates[0];
+  archetypeIds: readonly string[],
+): FlurrySource | undefined {
+  const candidates: FlurrySource[] = [];
+  for (const c of classes) {
+    if (c.level <= 0) continue;
+    const own = archetypeIds.filter((id) => id.startsWith(`${c.tag}:`));
+    if (own.some((id) => FLURRY_REPLACING_ARCHETYPES.has(id))) continue;
+    const grant =
+      FLURRY_CLASSES[c.tag] ??
+      own.map((id) => FLURRY_GRANTING_ARCHETYPES[id]).find((g) => g !== undefined);
+    if (!grant) continue;
+    const weapons =
+      own.map((id) => FLURRY_WEAPON_ARCHETYPES[id]).find((w) => w !== undefined) ?? MONK_WEAPONS;
+    candidates.push({ tag: c.tag, level: c.level, ...grant, weapons });
+  }
+  return candidates.sort((a, b) => b.level - a.level || (a.style === "unchained" ? -1 : 1))[0];
 }
 
 /**
@@ -76,20 +182,22 @@ export function flurryClass(
 export const CHAINED_FLURRY_BAB_TIER: BabTier = "high";
 
 /**
- * Resolve a character's flurry, or `undefined` when they have no monk levels.
+ * Resolve a character's flurry, or `undefined` at level 0.
  *
- * `flurryBab` is the character's base attack bonus recomputed with monk levels
- * at {@link CHAINED_FLURRY_BAB_TIER} (chained) — pass their true `bab` for the
- * unchained monk, whose flurry needs no substitution.
+ * `flurryBab` is the character's base attack bonus recomputed with the
+ * flurrying class's levels at {@link CHAINED_FLURRY_BAB_TIER} when
+ * {@link FlurrySource.levelAsBab} — pass their true `bab` otherwise.
  */
 export function flurryMode(opts: {
   style: FlurryStyle;
   level: number;
   bab: number;
   flurryBab: number;
+  restriction?: string;
 }): FlurryMode | undefined {
   const { style, level, bab } = opts;
   if (level <= 0) return undefined;
+  const restriction = opts.restriction ?? MONK_WEAPONS.restriction;
   if (style === "unchained") {
     return {
       style,
@@ -99,7 +207,7 @@ export function flurryMode(opts: {
       penalty: 0,
       extraAttacks: level >= 11 ? 2 : 1,
       source: "flurry of blows",
-      restriction: "unarmed strikes or monk weapons only",
+      restriction,
     };
   }
   return {
@@ -110,7 +218,7 @@ export function flurryMode(opts: {
     penalty: CHAINED_FLURRY_PENALTY,
     extraAttacks: level >= 15 ? 3 : level >= 8 ? 2 : 1,
     source: "flurry of blows",
-    restriction: "unarmed strikes or monk weapons only",
+    restriction,
   };
 }
 
@@ -144,16 +252,13 @@ export function flurrySequence(mode: FlurryMode, attackTotal: number): number[] 
   return base.flatMap((bonus, i) => (i < duplicated ? [bonus, bonus] : [bonus]));
 }
 
-/**
- * True when a weapon can be used in a flurry: an unarmed strike, or a weapon
- * in the vendored `monk` weapon group (sai, nunchaku, quarterstaff, ...).
- *
- * Archetypes that trade the weapon list wholesale (a zen archer flurries with
- * a bow, a far strike monk with thrown weapons) aren't recognized here — see
- * `archetype-extracted/monk.ts`, where both are booked as subsystem grants.
- */
-export function isFlurryWeapon(w: { group?: string; weaponGroups?: readonly string[] }): boolean {
-  const group = (w.group ?? "").trim().toLowerCase();
-  if (group === UNARMED_STRIKE_GROUP) return true;
-  return (w.weaponGroups ?? []).some((g) => normalizeWeaponGroup(g) === "monk");
+/** True when weapon `w` is on the flurry list `weapons` ({@link FlurrySource.weapons}). */
+export function isFlurryWeapon(
+  w: { group?: string; weaponGroups?: readonly string[]; category?: "melee" | "ranged" },
+  weapons: FlurryWeapons,
+): boolean {
+  if (isUnarmedStrikeWeapon(w)) return weapons.unarmed;
+  if (weapons.rangedOnly && w.category !== "ranged") return false;
+  if (weapons.weapons?.includes(normalizeWeaponGroup(w.group ?? ""))) return true;
+  return (w.weaponGroups ?? []).some((g) => weapons.groups.includes(normalizeWeaponGroup(g)));
 }

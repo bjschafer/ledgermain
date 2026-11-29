@@ -663,11 +663,10 @@ export function Sheet({
                       resetKey={doc.id}
                     />
                   </div>
-                  {/* A monk's flurry with this weapon: its own sequence, not
-                      the iteratives above with something added, so it gets a
+                  {/* A flurry with this weapon: its own sequence, not the
+                      iteratives above with something added, so it gets a
                       line of its own rather than a fourth seal. Only on the
-                      unarmed strikes and monk weapons a flurry may be made
-                      with. */}
+                      weapons the character's flurry may be made with. */}
                   {atk.flurry ? (
                     <div className="weapon-attack-flurry">
                       <span className="weapon-attack-bypass-label">Flurry</span>

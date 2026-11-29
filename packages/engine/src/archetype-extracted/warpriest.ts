@@ -57,8 +57,8 @@
  * 6. **Sneak attack** and **flurry of blows** grants (Cult Leader, Mantis
  *    Zealot, Sacred Fist) have no Change target in this engine (sneak attack
  *    dice are hardcoded per-class in `tables.ts`, not vendored-Change-driven;
- *    flurry's extra-attack mechanic has no target at all) — `subsystem`,
- *    matching `./magus.ts`'s unarmed-strike-damage precedent.
+ *    the flurry grant is hand-tabled in `flurry.ts`) — `subsystem`, matching
+ *    `./magus.ts`'s unarmed-strike-damage precedent.
  * 7. **AC Bonus** (Sacred Fist, replacing Channel Energy) is a near-verbatim
  *    restatement of the vendored Monk "AC Bonus (MNK)" class feature
  *    (`4zVndIJ8NMWWzl1T`), which itself carries a real `changes[]` gated on
@@ -553,7 +553,7 @@ export const WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Flurry of Blows",
     level: 1,
     bucket: "subsystem",
-    note: "grants monk flurry of blows, replacing sacred weapon (which carries no vendored changes to begin with, class note 2) — flurry's extra-attack mechanic has no Change target (class note 6)",
+    note: "grants monk flurry of blows, replacing sacred weapon (which carries no vendored changes to begin with, class note 2) — no Change target; the grant is hand-tabled in flurry.ts (class note 6)",
   },
   "warpriest:sacred-fist:ki-pool:7": {
     archetypeId: "warpriest:sacred-fist",

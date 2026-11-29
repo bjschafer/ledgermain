@@ -75,7 +75,23 @@ describe("flurrySequence — the printed unchained-monk flurry column", () => {
 
 describe("flurryMode", () => {
   it("no monk levels, no flurry", () => {
-    expect(flurryClass([{ tag: "fighter", level: 20 }])).toBeUndefined();
+    expect(flurryClass([{ tag: "fighter", level: 20 }], [])).toBeUndefined();
+  });
+
+  it("an archetype that replaces flurry of blows leaves none", () => {
+    // Tetori, Graceful Grappler: "This ability replaces flurry of blows."
+    expect(flurryClass([{ tag: "monk", level: 5 }], ["monk:tetori"])).toBeUndefined();
+  });
+
+  it("another class's archetype doesn't touch the monk's flurry", () => {
+    const source = flurryClass(
+      [
+        { tag: "monk", level: 5 },
+        { tag: "fighter", level: 1 },
+      ],
+      ["fighter:archer"],
+    );
+    expect(source?.tag).toBe("monk");
   });
 
   it("the chained monk's substitution is a delta off her true BAB", () => {
@@ -104,16 +120,44 @@ describe("flurryMode", () => {
 });
 
 describe("isFlurryWeapon", () => {
-  it("an unarmed strike qualifies", () => {
-    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP })).toBe(true);
+  const monk = flurryClass([{ tag: "monk", level: 1 }], [])!.weapons;
+  const weaponsOf = (archetype: string) =>
+    flurryClass([{ tag: "monk", level: 1 }], [archetype])!.weapons;
+
+  it("a monk flurries with an unarmed strike or a monk-group weapon, not a longsword", () => {
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, monk)).toBe(true);
+    expect(isFlurryWeapon({ group: "sai", weaponGroups: ["monk"] }, monk)).toBe(true);
+    expect(isFlurryWeapon({ group: "longsword", weaponGroups: ["bladesHeavy"] }, monk)).toBe(false);
   });
 
-  it("a monk-group weapon qualifies", () => {
-    expect(isFlurryWeapon({ group: "sai", weaponGroups: ["monk"] })).toBe(true);
+  it("a zen archer flurries with a bow and nothing else (Ultimate Combat)", () => {
+    const zen = weaponsOf("monk:zen-archer");
+    expect(
+      isFlurryWeapon({ group: "longbow", weaponGroups: ["bows"], category: "ranged" }, zen),
+    ).toBe(true);
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, zen)).toBe(false);
+    expect(isFlurryWeapon({ group: "sai", weaponGroups: ["monk"] }, zen)).toBe(false);
   });
 
-  it("a longsword does not", () => {
-    expect(isFlurryWeapon({ group: "longsword", weaponGroups: ["bladesHeavy"] })).toBe(false);
+  it("a far strike monk flurries only with a weapon he throws", () => {
+    const farStrike = weaponsOf("monk:far-strike-monk");
+    const dagger = { group: "dagger", weaponGroups: ["bladesLight", "thrown"] };
+    expect(isFlurryWeapon({ ...dagger, category: "ranged" }, farStrike)).toBe(true);
+    expect(isFlurryWeapon({ ...dagger, category: "melee" }, farStrike)).toBe(false);
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, farStrike)).toBe(false);
+  });
+
+  it("a hellcat adds the light mace to the monk's list, however it was typed", () => {
+    const hellcat = weaponsOf("monk:hellcat");
+    expect(isFlurryWeapon({ group: "light-mace", weaponGroups: ["hammers"] }, hellcat)).toBe(true);
+    expect(isFlurryWeapon({ group: "Light Mace" }, hellcat)).toBe(true);
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, hellcat)).toBe(true);
+  });
+
+  it("a monk of the empty hand can't flurry with monk weapons", () => {
+    const emptyHand = weaponsOf("monk:monk-of-the-empty-hand");
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, emptyHand)).toBe(true);
+    expect(isFlurryWeapon({ group: "sai", weaponGroups: ["monk"] }, emptyHand)).toBe(false);
   });
 });
 
@@ -122,6 +166,7 @@ describe("isFlurryWeapon", () => {
 function makeDoc(
   classes: CharacterDoc["identity"]["classes"],
   weapons: NonNullable<CharacterDoc["build"]["weapons"]>,
+  archetypes: string[] = [],
 ): CharacterDoc {
   return {
     schemaVersion: 1,
@@ -138,6 +183,7 @@ function makeDoc(
       spells: { known: [] },
       gear: [],
       weapons,
+      archetypes,
     },
     live: {
       hp: { current: 0, temp: 0, nonlethal: 0 },
@@ -239,6 +285,71 @@ describe("compute() — a multiclass chained monk", () => {
     const unarmed = sheet.attacks.find((a) => a.name === "Unarmed Strike")!;
     expect(unarmed.attack.iteratives).toEqual([10, 5]);
     expect(unarmed.flurry).toEqual([10, 10, 5]);
+  });
+});
+
+describe("compute() — a level 8 zen archer's flurry line", () => {
+  // Dex 16 (+3), BAB 6. Longbow +9/+4 normally; the flurry runs off monk level
+  // 8 as BAB at -2: +9/+9/+4/+4. The unarmed strike carries none.
+  const LONGBOW = {
+    name: "Longbow",
+    group: "longbow",
+    weaponGroups: ["bows"],
+    category: "ranged" as const,
+    attackAbility: "dex" as const,
+    damageDice: "1d8",
+  };
+  const sheet = compute(
+    makeDoc([{ tag: "monk", level: 8 }], [UNARMED, LONGBOW], ["monk:zen-archer"]),
+    ref,
+  );
+
+  it("the bow carries the flurry sequence", () => {
+    const bow = sheet.attacks.find((a) => a.name === "Longbow")!;
+    expect(bow.attack.iteratives).toEqual([9, 4]);
+    expect(bow.flurry).toEqual([9, 9, 4, 4]);
+  });
+
+  it("the unarmed strike does not, and the reminder names the bow", () => {
+    expect(sheet.attacks.find((a) => a.name === "Unarmed Strike")!.flurry).toBeUndefined();
+    expect(sheet.flurry?.restriction).toBe("bows only, without Rapid Shot or Manyshot");
+  });
+});
+
+describe("compute() — a level 8 sacred fist warpriest's flurry line", () => {
+  // Sacred fist (Advanced Class Guide): flurry as a monk of his warpriest
+  // level, but "the sacred fist's attack bonus from warpriest levels does not
+  // count as his warpriest level". Str 14 (+2), BAB 6 (medium): normal +8/+3,
+  // flurry at the real BAB with -2 and two extra attacks at 8th: +6/+6/+1/+1.
+  const sheet = compute(
+    makeDoc([{ tag: "warpriest", level: 8 }], [UNARMED], ["warpriest:sacred-fist"]),
+    ref,
+  );
+
+  it("flurries at warpriest level with no BAB substitution", () => {
+    expect(sheet.flurry?.level).toBe(8);
+    expect(sheet.flurry?.babDelta).toBe(0);
+    expect(sheet.flurry?.extraAttacks).toBe(2);
+  });
+
+  it("normal +8/+3, flurry +6/+6/+1/+1", () => {
+    const unarmed = sheet.attacks.find((a) => a.name === "Unarmed Strike")!;
+    expect(unarmed.attack.iteratives).toEqual([8, 3]);
+    expect(unarmed.flurry).toEqual([6, 6, 1, 1]);
+  });
+
+  it("a warpriest without the archetype has no flurry", () => {
+    expect(
+      compute(makeDoc([{ tag: "warpriest", level: 8 }], [UNARMED]), ref).flurry,
+    ).toBeUndefined();
+  });
+});
+
+describe("compute() — a sensei", () => {
+  it("has no flurry: Advice replaces it", () => {
+    const sheet = compute(makeDoc([{ tag: "monk", level: 5 }], [UNARMED], ["monk:sensei"]), ref);
+    expect(sheet.flurry).toBeUndefined();
+    expect(sheet.attacks[0]!.flurry).toBeUndefined();
   });
 });
 

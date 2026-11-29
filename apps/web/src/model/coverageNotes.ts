@@ -63,7 +63,7 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
   },
   {
     category: "Monk flurry weapon lists",
-    note: "An archetype that trades what a flurry may be swung with is not reflected in the flurry line: a zen archer's bow, a far strike monk's thrown weapons, and a sacred fist warpriest's fists carry no flurry sequence of their own.",
+    note: "A sohei's weapon training weapons, a menhir guardian's claws, and improvised weapons carry no flurry sequence of their own.",
   },
   {
     category: "Crane Riposte and Crane Wing",
