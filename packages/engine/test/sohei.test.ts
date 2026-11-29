@@ -14,7 +14,7 @@
 
 import { describe, expect, it } from "bun:test";
 
-import type { CharacterDoc, WeaponInstance } from "@pf1/schema";
+import type { CharacterDoc, ItemInstance, WeaponInstance } from "@pf1/schema";
 import { loadRefData } from "@pf1/data-pipeline";
 
 import {
@@ -37,6 +37,7 @@ function makeDoc(over: {
   soheiWeaponTrainingGroups?: string[];
   archetypes?: string[];
   weapons: WeaponInstance[];
+  gear?: ItemInstance[];
 }): CharacterDoc {
   return {
     schemaVersion: 1,
@@ -55,7 +56,7 @@ function makeDoc(over: {
       skillRanks: {},
       classFeatureChoices: [],
       spells: { known: [] },
-      gear: [],
+      gear: over.gear ?? [],
       weapons: over.weapons,
       archetypes: over.archetypes ?? ["monk:sohei"],
       soheiWeaponTrainingGroups: over.soheiWeaponTrainingGroups,
@@ -100,6 +101,20 @@ const longsword: WeaponInstance = {
   category: "melee",
   weaponGroups: ["bladesHeavy"],
 };
+
+const trident: WeaponInstance = {
+  name: "Trident",
+  attackAbility: "str",
+  damageDice: "1d8",
+  category: "melee",
+  weaponGroups: ["spears", "thrown"],
+};
+
+function itemId(name: string): string {
+  const entry = Object.entries(ref.items).find(([, it]) => it.name === name);
+  if (!entry) throw new Error(`item not found: ${name}`);
+  return entry[0];
+}
 
 describe("soheiTrainedGroups", () => {
   it("unlocks one group per six levels after 6th: 6th, 12th, 18th", () => {
@@ -183,6 +198,46 @@ describe("Sohei Weapon Training on attacks", () => {
     expect(sheet.attacks[1]!.damageBonus.total).toBe(1);
     expect(sheet.attacks[0]!.attack.total - baseSheet.attacks[0]!.attack.total).toBe(2);
     expect(sheet.attacks[1]!.attack.total - baseSheet.attacks[1]!.attack.total).toBe(1);
+  });
+
+  // Gloves of Dueling (Ultimate Equipment p. 236): "her weapon training bonus
+  // increases by +2." Keyed off WEAPON_TRAINING_BONUS_TYPE, so it raises the
+  // sohei's trained groups exactly as it raises the fighter's.
+  it("Gloves of Dueling raise a trained group's attack and damage by 2", () => {
+    const base = makeDoc({ monkLevel: 12, weapons: [glaive] });
+    const doc = makeDoc({
+      monkLevel: 12,
+      soheiWeaponTrainingGroups: ["polearms"],
+      weapons: [glaive],
+      gear: [{ equipped: true, itemId: itemId("Gloves of Dueling") }],
+    });
+    const baseSheet = compute(base, ref);
+    const sheet = compute(doc, ref);
+    // polearms +2 at 12th, gloves +2.
+    expect(sheet.attacks[0]!.attack.total - baseSheet.attacks[0]!.attack.total).toBe(4);
+    expect(sheet.attacks[0]!.damageBonus.total - baseSheet.attacks[0]!.damageBonus.total).toBe(4);
+  });
+
+  // CRB p. 56: "Bonuses granted from overlapping groups do not stack. Take the
+  // highest bonus granted for a weapon if it resides in two or more groups."
+  it("a weapon in two trained groups takes the higher bonus", () => {
+    const base = makeDoc({ monkLevel: 12, weapons: [trident] });
+    const doc = makeDoc({
+      monkLevel: 12,
+      soheiWeaponTrainingGroups: ["spears", "thrown"],
+      weapons: [trident],
+    });
+    const baseSheet = compute(base, ref);
+    const sheet = compute(doc, ref);
+    // spears (6th-level pick) +2, thrown (12th-level pick) +1.
+    expect(sheet.attacks[0]!.attack.total - baseSheet.attacks[0]!.attack.total).toBe(2);
+    const training = sheet.attacks[0]!.attack.components.filter(
+      (c) => c.source === "Weapon Training (sohei)",
+    );
+    expect(training.map((c) => [c.value, c.applied])).toEqual([
+      [2, true],
+      [1, false],
+    ]);
   });
 
   it("monk 18 with three picks: +3, +2, +1 in pick order", () => {
