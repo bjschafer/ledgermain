@@ -127,6 +127,8 @@ const ARMOR_PROF_MEDIUM_SLUG = "armor-proficiency-medium";
 const ARMOR_PROF_HEAVY_SLUG = "armor-proficiency-heavy";
 const SHIELD_PROF_SLUG = "shield-proficiency";
 const TOWER_SHIELD_PROF_SLUG = "tower-shield-proficiency";
+const CATCH_OFF_GUARD_SLUG = "catch-off-guard";
+const THROW_ANYTHING_SLUG = "throw-anything";
 
 /** Every resolved feat instance — the primary `build.feats` entries, plus any `extraFeats` instances. */
 function collectFeatInstances(
@@ -389,6 +391,21 @@ export function isWeaponProficient(
     (s): s is string => !!s,
   );
   return candidateSlugs.some((slug) => prof.weapons.some((w) => w.weaponSlug === slug));
+}
+
+/**
+ * True if the character's feats waive the improvised-weapon attack penalty
+ * (CRB p. 144) for `category`: Catch Off-Guard covers a melee improvised
+ * weapon, Throw Anything a ranged one. The wielder is still non-proficient by
+ * the rule's definition — the feat removes the penalty, not the condition.
+ */
+export function waivesImprovisedWeaponPenalty(
+  doc: CharacterDoc,
+  refData: RefData,
+  category: "melee" | "ranged",
+): boolean {
+  const slug = category === "melee" ? CATCH_OFF_GUARD_SLUG : THROW_ANYTHING_SLUG;
+  return collectFeatInstances(doc, refData).some(({ feat }) => featNameSlug(feat.name) === slug);
 }
 
 /**

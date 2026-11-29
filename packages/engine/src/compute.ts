@@ -98,6 +98,7 @@ import {
   isArmorTypeProficient,
   isShieldTierProficient,
   isWeaponProficient,
+  waivesImprovisedWeaponPenalty,
 } from "./proficiency.js";
 import { hasSlowAndSteady } from "./racial-traits.js";
 import { abilityMod, buildRollData, totalLevel, type AbilityView } from "./rolldata.js";
@@ -1452,8 +1453,9 @@ function towerShieldAttackComponents(doc: CharacterDoc): ModifierComponent[] {
  *              "thrown" in its weaponGroups (see isThrownAttack below)
  *            + per-group changes (e.g. `attack.weapon.longsword` from Weapon Focus,
  *              or `attack.weapon.bows` from a semantic weapon-group bonus)
- *            + -4 if non-proficient with the weapon, + non-proficient worn
- *              armor/shield's ACP (see {@link
+ *            + -4 if non-proficient with the weapon, or if it is improvised
+ *              and not waived by Catch Off-Guard / Throw Anything (CRB p. 144)
+ *            + non-proficient worn armor/shield's ACP (see {@link
  *              nonProficientArmorAttackComponents}) + tower shield's flat -2
  *              (CRB p.153, see {@link towerShieldAttackComponents})
  *
@@ -1557,11 +1559,26 @@ function computeWeaponAttacks(
       (category === "melee" || isThrownAttack) && isPiercingLightOrOneHandedWeapon(w, refData)
         ? [...groupKeys, PIERCING_LIGHT_OR_ONE_HANDED_KEY]
         : groupKeys;
-    const weaponProficient = isWeaponProficient(proficiencies, w);
-    const weaponProfPenalty = weaponProficient ? 0 : -4;
-    const weaponProfComponents: ModifierComponent[] = weaponProficient
-      ? []
-      : [synthetic(`${w.name} (non-proficient)`, "penalty", -4)];
+    // An improvised weapon is non-proficient by definition (CRB p. 144), so the
+    // flag replaces the normal proficiency check rather than adding to it.
+    // Catch Off-Guard (melee) or Throw Anything (ranged) waives the penalty.
+    const weaponProfPenalty = w.improvised
+      ? waivesImprovisedWeaponPenalty(doc, refData, category)
+        ? 0
+        : -4
+      : isWeaponProficient(proficiencies, w)
+        ? 0
+        : -4;
+    const weaponProfComponents: ModifierComponent[] =
+      weaponProfPenalty === 0
+        ? []
+        : [
+            synthetic(
+              `${w.name} (${w.improvised ? "improvised weapon" : "non-proficient"})`,
+              "penalty",
+              weaponProfPenalty,
+            ),
+          ];
 
     // General attack changes + per-group feat bonuses (e.g. Weapon Focus via
     // "attack.weapon.<group>", or a semantic weapon-group bonus via "attack.weapon.bows").

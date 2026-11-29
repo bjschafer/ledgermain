@@ -188,6 +188,15 @@ describe("replaceWeapon()", () => {
     expect(d.build.weapons![0]).toEqual(SHORTBOW);
   });
 
+  it("carries the improvised-weapon flag, and clears it when the edit form omits it", () => {
+    let d = addWeapon(doc(), LONGSWORD);
+    d = replaceWeapon(d, 0, { ...LONGSWORD, improvised: true });
+    expect(d.build.weapons![0]!.improvised).toBe(true);
+    // The edit form deletes the field when the toggle is off (doc minimalism).
+    d = replaceWeapon(d, 0, { ...LONGSWORD });
+    expect(d.build.weapons![0]!.improvised).toBeUndefined();
+  });
+
   it("regression: reverting enhancement back to 0 actually clears it (the edit-form bug)", () => {
     // The edit form omits `enhancement` from its saved object once it's 0
     // (doc minimalism). updateWeapon's merge-patch semantics would then

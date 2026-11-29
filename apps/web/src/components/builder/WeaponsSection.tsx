@@ -164,6 +164,7 @@ function WeaponForm({
     if (!weapon.abilities) delete weapon.abilities;
     if (!weapon.abilityInfo) delete weapon.abilityInfo;
     if (!weapon.proficiency) delete weapon.proficiency;
+    if (!weapon.improvised) delete weapon.improvised;
     if (!weapon.masterwork || (weapon.enhancement ?? 0) > 0) delete weapon.masterwork;
     if (!weapon.weight) delete weapon.weight;
     if (!weapon.rangeIncrement) delete weapon.rangeIncrement;
@@ -264,6 +265,21 @@ function WeaponForm({
               </option>
             ))}
           </select>
+        </label>
+        <label className="field">
+          <span>Improvised weapon</span>
+          <button
+            type="button"
+            className="field-toggle"
+            aria-pressed={!!form.improvised}
+            onClick={() => field("improvised", !form.improvised)}
+          >
+            {form.improvised ? "Yes" : "No"}
+          </button>
+          <small>
+            Objects not made as weapons take a -4 attack penalty unless Catch Off-Guard (melee) or
+            Throw Anything (ranged) covers them.
+          </small>
         </label>
         <label className="field">
           <span>Attack ability</span>
@@ -472,6 +488,7 @@ function weaponMeta(w: WeaponInstance, size: SizeId): string {
   const parts: string[] = [];
   if (w.proficiency) parts.push(w.proficiency);
   parts.push(w.category ?? "melee");
+  if (w.improvised) parts.push("improvised weapon");
   parts.push(`${w.attackAbility.toUpperCase()} to hit`);
   if (w.masterwork && (w.enhancement ?? 0) === 0) parts.push("masterwork");
   if (w.strRating !== undefined) parts.push(`composite +${w.strRating}`);

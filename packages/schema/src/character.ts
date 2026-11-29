@@ -3151,6 +3151,15 @@ export interface WeaponInstance {
    */
   proficiency?: "simple" | "martial" | "exotic";
   /**
+   * The player is using this entry as an improvised weapon (CRB p. 144):
+   * non-proficient by definition, so the engine charges the flat -4 attack
+   * penalty regardless of `proficiency` — waived by Catch Off-Guard on a melee
+   * entry or Throw Anything on a ranged one. Omitted = an ordinary weapon.
+   * Also how a flurry list that accepts improvised weapons (monk of the empty
+   * hand) recognizes the entry.
+   */
+  improvised?: boolean;
+  /**
    * Range increment in feet, snapshotted from `WeaponRef.rangeIncrement` at
    * pick-time, or entered directly for a hand-authored custom ranged weapon.
    * Meaningful only for `category: "ranged"`. Feeds `ResolvedWeaponAttack
