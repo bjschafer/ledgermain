@@ -4240,12 +4240,15 @@ export type FlurryStyle = "chained" | "unchained";
  */
 export interface FlurryMode {
   style: FlurryStyle;
-  /** Level of the class granting the flurry (monk, or a sacred fist's warpriest). */
+  /**
+   * Flurry level: the granting class's levels (monk, a sacred fist's
+   * warpriest, ...) plus prestige levels that stack with them.
+   */
   level: number;
   /**
    * The base attack bonus the flurry's own iterative steps come off: the
-   * character's BAB recomputed with monk levels counting at full for the
-   * chained monk, their true BAB for everyone else.
+   * character's BAB recomputed with the granting class's levels counting at
+   * full when it flurries "as a monk", their true BAB otherwise.
    */
   bab: number;
   /**

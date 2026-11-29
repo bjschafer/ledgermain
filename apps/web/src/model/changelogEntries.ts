@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-sohei-improvised-more-flurries",
+    date: "2026-11-29",
+    title: "Sohei weapon training, improvised weapons, and more ways to flurry",
+    note: "A sohei picks his weapon training groups in the builder: they add to attacks, damage, and maneuvers, and he can flurry and ki strike with those weapons. Mark a weapon as improvised to take the -4 penalty unless a feat or class feature like Catch Off-Guard or Throw Anything waives it; a monk of the empty hand flurries with it. A menhir guardian's claws show as natural attacks with a flurry line. An elemental ascetic flurries with kinetic fist, a Jistkan artificer with Flurrying Arm, and Champion of Irori and Student of Perfection levels count toward flurry. Magus archetypes with their own arcana pick them in the arcana picker. The monk of the empty hand and invested regent show their own features.",
+  },
+  {
     id: "2026-11-29-flurry-archetypes",
     date: "2026-11-29",
     title: "Your flurry follows your archetype",

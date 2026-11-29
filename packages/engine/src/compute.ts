@@ -1900,7 +1900,7 @@ function computeBab(
   // arithmetically afterwards, so fractional base bonuses stay consistent
   // between the two. Every other flurrying class (the unchained monk, already
   // full BAB; a sacred fist) flurries off the real tiers.
-  const source = flurryClass(doc.identity.classes, doc.build.archetypes ?? []);
+  const source = flurryClass(doc.identity.classes, doc.build);
   const babTiers: { tier: BabTier; level: number }[] = [];
   const flurryBabTiers: { tier: BabTier; level: number }[] = [];
   for (const cls of doc.identity.classes) {
@@ -1937,6 +1937,9 @@ function computeBab(
         bab,
         flurryBab: sumBab(flurryBabTiers),
         restriction: source.weapons.restriction,
+        ...(source.maxExtraAttacks !== undefined
+          ? { maxExtraAttacks: source.maxExtraAttacks }
+          : {}),
       })
     : undefined;
   return { bab, flurry: source && mode ? { mode, weapons: source.weapons } : undefined };

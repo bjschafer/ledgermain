@@ -55,7 +55,8 @@ import {
 } from "./tables.js";
 import type { AbilityView } from "./rolldata.js";
 import { resolveSaveDCText, saveDCContext } from "./feature-save-dc.js";
-import { brawlersFlurryLabel } from "./two-weapon-fighting.js";
+import { brawlersFlurryLabel, brawlersFlurryLevel } from "./two-weapon-fighting.js";
+import { flurryClass } from "./flurry.js";
 import { archetypeFeaturesOf, classByTag, classFeatureByTag } from "./refdata-index.js";
 
 import {
@@ -641,6 +642,10 @@ export function resolveClassFeatures(
   familyDCs?: Readonly<Record<string, number>>,
 ): ResolvedClassFeatures {
   const replacedByUuid = activeArchetypeSwaps(doc, refData);
+  // Prestige levels that stack for flurry move the summary lines too.
+  const flurry = flurryClass(doc.identity.classes, doc.build);
+  const flurryLevel = (tag: string, classLevel: number): number =>
+    flurry?.tag === tag ? flurry.level : classLevel;
   const activeArchetypes: DerivedArchetype[] = [];
 
   for (const archetypeId of doc.build.archetypes ?? []) {
@@ -754,7 +759,7 @@ export function resolveClassFeatures(
     } else if (detail === undefined && classTag === "monk" && grant.name === "Unarmed Strike") {
       detail = unarmedDamageDie(classLevel, baseSize).dieLabel;
     } else if (detail === undefined && classTag === "monk" && grant.name === "Flurry of Blows") {
-      detail = flurryOfBlowsLabel(classLevel);
+      detail = flurryOfBlowsLabel(flurryLevel("monk", classLevel));
     } else if (
       detail === undefined &&
       classTag === "brawler" &&
@@ -768,7 +773,7 @@ export function resolveClassFeatures(
       classTag === "brawler" &&
       grant.name === "Brawler's Flurry"
     ) {
-      detail = brawlersFlurryLabel(classLevel);
+      detail = brawlersFlurryLabel(brawlersFlurryLevel(doc.identity.classes));
     } else if (
       detail === undefined &&
       classTag === "barbarian" &&
@@ -796,7 +801,7 @@ export function resolveClassFeatures(
       classTag === "monkUnchained" &&
       grant.name === "Flurry of Blows (UC)"
     ) {
-      detail = flurryOfBlowsUnchainedLabel(classLevel);
+      detail = flurryOfBlowsUnchainedLabel(flurryLevel("monkUnchained", classLevel));
     } else if (
       detail === undefined &&
       classTag === "rogueUnchained" &&

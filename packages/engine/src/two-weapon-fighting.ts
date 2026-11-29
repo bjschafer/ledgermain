@@ -160,6 +160,19 @@ export function brawlersFlurry(brawlerLevel: number): GrantedTwfChain | undefine
 }
 
 /**
+ * Brawler levels for Brawler's Flurry, plus Student of Perfection levels once
+ * the brawler has it. Martial Artist: "If a student of perfection has
+ * brawler's flurry ... from previous levels, his class levels in this
+ * prestige class stack with those levels when determining the effects of
+ * these abilities."
+ */
+export function brawlersFlurryLevel(classes: readonly { tag: string; level: number }[]): number {
+  const brawler = classes.find((c) => c.tag === "brawler")?.level ?? 0;
+  if (brawler < 2) return brawler;
+  return brawler + (classes.find((c) => c.tag === "studentOfPerfection")?.level ?? 0);
+}
+
+/**
  * One-line summary of what {@link brawlersFlurry} is currently worth, for the
  * Class Features panel. Empty below 2nd level.
  */

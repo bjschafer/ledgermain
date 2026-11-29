@@ -62,10 +62,6 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     note: 'The nine "unique" patrons are shown but not applied: the hex one grants, the theme you pick under it, and the spells it swaps in are yours to apply by hand.',
   },
   {
-    category: "Monk flurry weapon lists",
-    note: "A sohei's weapon training weapons, a menhir guardian's claws, and improvised weapons carry no flurry sequence of their own.",
-  },
-  {
     category: "Crane Riposte and Crane Wing",
     note: "Neither shows up as a stance toggle, so Crane Riposte's smaller attack penalty and Crane Wing's dodge bonus against melee while Fighting Defensively stay rules text.",
   },

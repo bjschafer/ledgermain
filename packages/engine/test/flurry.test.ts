@@ -23,6 +23,7 @@ import {
   flurryClass,
   flurryMode,
   flurrySequence,
+  isFlurryNaturalAttack,
   isFlurryWeapon,
 } from "../src/index.js";
 
@@ -75,12 +76,14 @@ describe("flurrySequence — the printed unchained-monk flurry column", () => {
 
 describe("flurryMode", () => {
   it("no monk levels, no flurry", () => {
-    expect(flurryClass([{ tag: "fighter", level: 20 }], [])).toBeUndefined();
+    expect(flurryClass([{ tag: "fighter", level: 20 }], {})).toBeUndefined();
   });
 
   it("an archetype that replaces flurry of blows leaves none", () => {
     // Tetori, Graceful Grappler: "This ability replaces flurry of blows."
-    expect(flurryClass([{ tag: "monk", level: 5 }], ["monk:tetori"])).toBeUndefined();
+    expect(
+      flurryClass([{ tag: "monk", level: 5 }], { archetypes: ["monk:tetori"] }),
+    ).toBeUndefined();
   });
 
   it("another class's archetype doesn't touch the monk's flurry", () => {
@@ -89,9 +92,54 @@ describe("flurryMode", () => {
         { tag: "monk", level: 5 },
         { tag: "fighter", level: 1 },
       ],
-      ["fighter:archer"],
+      { archetypes: ["fighter:archer"] },
     );
     expect(source?.tag).toBe("monk");
+  });
+
+  it("a Champion of Irori's levels stack with monk levels for flurry", () => {
+    const source = flurryClass(
+      [
+        { tag: "monk", level: 10 },
+        { tag: "championOfIrori", level: 5 },
+      ],
+      {},
+    );
+    expect(source?.level).toBe(15);
+  });
+
+  it("a Champion of Irori's levels don't stack with a sacred fist's flurry", () => {
+    const source = flurryClass(
+      [
+        { tag: "warpriest", level: 6 },
+        { tag: "championOfIrori", level: 3 },
+      ],
+      { archetypes: ["warpriest:sacred-fist"] },
+    );
+    expect(source?.level).toBe(6);
+  });
+
+  it("a Student of Perfection's levels stack with any flurry already held", () => {
+    const source = flurryClass(
+      [
+        { tag: "warpriest", level: 6 },
+        { tag: "studentOfPerfection", level: 3 },
+      ],
+      { archetypes: ["warpriest:sacred-fist"] },
+    );
+    expect(source?.level).toBe(9);
+    expect(flurryClass([{ tag: "studentOfPerfection", level: 3 }], {})).toBeUndefined();
+  });
+
+  it("Flurrying Arm caps a Jistkan artificer at one extra attack", () => {
+    const mode = flurryMode({
+      style: "chained",
+      level: 15,
+      bab: 11,
+      flurryBab: 15,
+      maxExtraAttacks: 1,
+    })!;
+    expect(mode.extraAttacks).toBe(1);
   });
 
   it("the chained monk's substitution is a delta off her true BAB", () => {
@@ -120,9 +168,9 @@ describe("flurryMode", () => {
 });
 
 describe("isFlurryWeapon", () => {
-  const monk = flurryClass([{ tag: "monk", level: 1 }], [])!.weapons;
+  const monk = flurryClass([{ tag: "monk", level: 1 }], {})!.weapons;
   const weaponsOf = (archetype: string) =>
-    flurryClass([{ tag: "monk", level: 1 }], [archetype])!.weapons;
+    flurryClass([{ tag: "monk", level: 1 }], { archetypes: [archetype] })!.weapons;
 
   it("a monk flurries with an unarmed strike or a monk-group weapon, not a longsword", () => {
     expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, monk)).toBe(true);
@@ -159,6 +207,33 @@ describe("isFlurryWeapon", () => {
     expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, emptyHand)).toBe(true);
     expect(isFlurryWeapon({ group: "sai", weaponGroups: ["monk"] }, emptyHand)).toBe(false);
   });
+
+  it("a monk of the empty hand flurries with an entry marked improvised", () => {
+    const emptyHand = weaponsOf("monk:monk-of-the-empty-hand");
+    expect(isFlurryWeapon({ group: "club", improvised: true }, emptyHand)).toBe(true);
+    expect(isFlurryWeapon({ group: "club", improvised: true }, monk)).toBe(false);
+  });
+
+  it("only a menhir guardian's claws count among natural attacks", () => {
+    expect(isFlurryNaturalAttack("Claw", weaponsOf("monk:menhir-guardian"))).toBe(true);
+    expect(isFlurryNaturalAttack("Bite", weaponsOf("monk:menhir-guardian"))).toBe(false);
+    expect(isFlurryNaturalAttack("Claw", monk)).toBe(false);
+  });
+
+  it("a sohei adds the groups he has weapon training in, once each pick arrives", () => {
+    const sohei = (level: number) =>
+      flurryClass([{ tag: "monk", level }], {
+        archetypes: ["monk:sohei"],
+        soheiWeaponTrainingGroups: ["polearms", "bows"],
+      })!.weapons;
+    const glaive = { group: "glaive", weaponGroups: ["polearms"] };
+    const longbow = { group: "longbow", weaponGroups: ["bows"], category: "ranged" as const };
+    expect(isFlurryWeapon(glaive, sohei(5))).toBe(false);
+    expect(isFlurryWeapon(glaive, sohei(6))).toBe(true);
+    expect(isFlurryWeapon(longbow, sohei(11))).toBe(false);
+    expect(isFlurryWeapon(longbow, sohei(12))).toBe(true);
+    expect(isFlurryWeapon({ group: UNARMED_STRIKE_GROUP }, sohei(12))).toBe(true);
+  });
 });
 
 /* ------------------------------------------------- through compute() ----- */
@@ -167,6 +242,7 @@ function makeDoc(
   classes: CharacterDoc["identity"]["classes"],
   weapons: NonNullable<CharacterDoc["build"]["weapons"]>,
   archetypes: string[] = [],
+  extra: Partial<CharacterDoc["build"]> = {},
 ): CharacterDoc {
   return {
     schemaVersion: 1,
@@ -184,6 +260,7 @@ function makeDoc(
       gear: [],
       weapons,
       archetypes,
+      ...extra,
     },
     live: {
       hp: { current: 0, temp: 0, nonlethal: 0 },
@@ -350,6 +427,91 @@ describe("compute() — a sensei", () => {
     const sheet = compute(makeDoc([{ tag: "monk", level: 5 }], [UNARMED], ["monk:sensei"]), ref);
     expect(sheet.flurry).toBeUndefined();
     expect(sheet.attacks[0]!.flurry).toBeUndefined();
+  });
+});
+
+describe("compute() — a monk 10 / Champion of Irori 5", () => {
+  // Martial Artist stacks the levels: flurry as a monk of 15th, three extra
+  // attacks. True BAB 7 (monk, medium) + 5 (champion, full) = 12; flurry BAB
+  // 10 + 5 = 15. Str 14 (+2): normal +14/+9/+4, flurry +15/+15/+10/+10/+5/+5.
+  const sheet = compute(
+    makeDoc(
+      [
+        { tag: "monk", level: 10 },
+        { tag: "championOfIrori", level: 5 },
+      ],
+      [UNARMED],
+    ),
+    ref,
+  );
+
+  it("flurries at 15th level", () => {
+    expect(sheet.flurry?.level).toBe(15);
+    expect(sheet.flurry?.extraAttacks).toBe(3);
+  });
+
+  it("normal +14/+9/+4, flurry +15/+15/+10/+10/+5/+5", () => {
+    const unarmed = sheet.attacks[0]!;
+    expect(unarmed.attack.iteratives).toEqual([14, 9, 4]);
+    expect(unarmed.flurry).toEqual([15, 15, 10, 10, 5, 5]);
+  });
+
+  it("the class feature summary reads the stacked level", () => {
+    const feature = sheet.classFeatures.find((f) => f.name === "Flurry of Blows");
+    expect(feature?.detail).toStartWith("+13/+13/+8/+8/+3/+3");
+  });
+});
+
+describe("compute() — a level 8 elemental ascetic kineticist", () => {
+  // Elemental Flurry: a monk's flurry at kineticist level, fists only. BAB 6
+  // (medium), flurry BAB 8, Str 14 (+2): unarmed +8/+3, flurry +8/+8/+3/+3.
+  const SAI = {
+    name: "Sai",
+    group: "sai",
+    weaponGroups: ["monk"],
+    category: "melee" as const,
+    attackAbility: "str" as const,
+    damageDice: "1d4",
+  };
+  const sheet = compute(
+    makeDoc([{ tag: "kineticist", level: 8 }], [UNARMED, SAI], ["kineticist:elemental-ascetic"]),
+    ref,
+  );
+
+  it("the unarmed strike carries the flurry, the sai doesn't", () => {
+    expect(sheet.attacks.find((a) => a.name === "Unarmed Strike")!.flurry).toEqual([8, 8, 3, 3]);
+    expect(sheet.attacks.find((a) => a.name === "Sai")!.flurry).toBeUndefined();
+  });
+});
+
+describe("compute() — a level 11 Jistkan artificer with Flurrying Arm", () => {
+  // Class level as monk level, one extra attack. BAB 8 (medium), flurry BAB
+  // 11, Str 14 (+2): normal +10/+5, flurry +11/+11/+6/+1.
+  const doc = makeDoc([{ tag: "magus", level: 11 }], [UNARMED], ["magus:jistkan-artificer"], {
+    magusArcana: ["flurrying_arm"],
+  });
+
+  it("one extra attack off class level as base attack bonus", () => {
+    const unarmed = compute(doc, ref).attacks[0]!;
+    expect(unarmed.attack.iteratives).toEqual([10, 5]);
+    expect(unarmed.flurry).toEqual([11, 11, 6, 1]);
+  });
+
+  it("no arcana, no flurry", () => {
+    const without = makeDoc([{ tag: "magus", level: 11 }], [UNARMED], ["magus:jistkan-artificer"]);
+    expect(compute(without, ref).flurry).toBeUndefined();
+  });
+});
+
+describe("compute() — a level 7 menhir guardian's claws", () => {
+  // Claws: shifter claws at monk level. BAB 5, Str 14 (+2): claw +7; flurry
+  // BAB 7 at -2: +7/+7/+2.
+  const sheet = compute(makeDoc([{ tag: "monk", level: 7 }], [], ["monk:menhir-guardian"]), ref);
+
+  it("the claw line carries the flurry sequence", () => {
+    const claw = sheet.naturalAttacks?.find((a) => a.name === "Claw");
+    expect(claw?.attackBonus).toBe(7);
+    expect(claw?.flurry).toEqual([7, 7, 2]);
   });
 });
 
