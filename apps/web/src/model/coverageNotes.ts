@@ -61,8 +61,4 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     category: "Witch patrons",
     note: 'The nine "unique" patrons are shown but not applied: the hex one grants, the theme you pick under it, and the spells it swaps in are yours to apply by hand.',
   },
-  {
-    category: "Crane Riposte and Crane Wing",
-    note: "Neither shows up as a stance toggle, so Crane Riposte's smaller attack penalty and Crane Wing's dodge bonus against melee while Fighting Defensively stay rules text.",
-  },
 ];

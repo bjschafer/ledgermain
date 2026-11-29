@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-crane-wing-riposte",
+    date: "2026-11-29",
+    title: "Crane Wing and Crane Riposte apply while fighting defensively",
+    note: "With Crane Wing, Fighting Defensively shows a second Armor Class against melee attacks, 4 higher. Crane Riposte cuts the attack penalty to -1. Crane Style's smaller attack penalty now applies whenever you fight defensively, even outside the stance; its extra point of dodge Armor Class still needs the stance.",
+  },
+  {
     id: "2026-11-29-sohei-improvised-more-flurries",
     date: "2026-11-29",
     title: "Sohei weapon training, improvised weapons, and more ways to flurry",

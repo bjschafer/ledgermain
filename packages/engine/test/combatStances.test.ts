@@ -35,11 +35,14 @@ function makeDoc({
   acrobatics = 0,
   craneStyle = false,
   craneStyleActive = false,
+  extraFeats = [],
 }: {
   stance?: CombatStanceId;
   acrobatics?: number;
   craneStyle?: boolean;
   craneStyleActive?: boolean;
+  /** Feat names owned alongside Crane Style. */
+  extraFeats?: string[];
 } = {}): CharacterDoc {
   return {
     schemaVersion: 1,
@@ -54,7 +57,10 @@ function makeDoc({
     },
     abilities: { str: 16, dex: 14, con: 12, int: 10, wis: 10, cha: 10 },
     build: {
-      feats: craneStyle ? [idByName("feats", "Crane Style")] : [],
+      feats: [
+        ...(craneStyle ? [idByName("feats", "Crane Style")] : []),
+        ...extraFeats.map((name) => idByName("feats", name)),
+      ],
       skillRanks: acrobatics > 0 ? { acr: acrobatics } : {},
       classFeatureChoices: [],
       spells: { known: [] },
@@ -181,14 +187,67 @@ describe("combat stances", () => {
     ).toBe(false);
   });
 
-  it("owning Crane Style does not apply its stance-gated modifiers until the style is active", () => {
+  it("owning Crane Style reduces the Fighting Defensively penalty but holds its dodge AC until the style is active", () => {
+    // The -2 penalty sentence carries no "while using this style"; the +1
+    // dodge AC sentence does.
     const { sheet, baseline } = stanceDelta({
       stance: "combatStance:fightingDefensively",
       craneStyle: true,
     });
-    expect(sheet.attack.melee.total - baseline.attack.melee.total).toBe(-4);
+    expect(sheet.attack.melee.total - baseline.attack.melee.total).toBe(-2);
     expect(sheet.ac.normal - baseline.ac.normal).toBe(2);
     expect(sheet.ac.components.some((component) => component.source === "Crane Style")).toBe(false);
+  });
+
+  it("Crane Wing adds +4 dodge AC against melee only while Fighting Defensively", () => {
+    // Ultimate Combat p. 93: +2 dodge from the action (no Acrobatics ranks),
+    // and the +4 only against melee attacks, so the headline stays at +2 and
+    // the melee line reads 4 higher.
+    const { sheet, baseline } = stanceDelta({
+      stance: "combatStance:fightingDefensively",
+      craneStyle: true,
+      extraFeats: ["Crane Wing"],
+    });
+    expect(sheet.ac.normal - baseline.ac.normal).toBe(2);
+    expect(sheet.ac.conditionals).toEqual([
+      { total: sheet.ac.normal + 4, categories: ["melee"], labels: ["melee"] },
+    ]);
+    expect(baseline.ac.conditionals).toBeUndefined();
+
+    const totalDefense = compute(
+      makeDoc({
+        stance: "combatStance:totalDefense",
+        craneStyle: true,
+        extraFeats: ["Crane Wing"],
+      }),
+      ref,
+    );
+    expect(totalDefense.ac.conditionals).toBeUndefined();
+  });
+
+  it("Crane Riposte takes the Fighting Defensively penalty to -1, stacking on an active Crane Style", () => {
+    // -4 for the action, +2 from Crane Style, +1 from Crane Riposte. AC: +3
+    // from the action with 3 Acrobatics ranks, +1 from the active style; Crane
+    // Wing's +4 rides the melee line.
+    const { sheet, baseline } = stanceDelta({
+      stance: "combatStance:fightingDefensively",
+      acrobatics: 3,
+      craneStyle: true,
+      craneStyleActive: true,
+      extraFeats: ["Crane Wing", "Crane Riposte"],
+    });
+    expect(sheet.attack.melee.total - baseline.attack.melee.total).toBe(-1);
+    expect(sheet.attack.ranged.total - baseline.attack.ranged.total).toBe(-1);
+    expect(sheet.attack.melee.components).toContainEqual(
+      expect.objectContaining({ source: "Crane Riposte", value: 1, applied: true }),
+    );
+    expect(sheet.ac.normal - baseline.ac.normal).toBe(4);
+    expect(sheet.ac.conditionals).toEqual([
+      { total: sheet.ac.normal + 4, categories: ["melee"], labels: ["melee"] },
+    ]);
+    expect(
+      baseline.attack.melee.components.some((component) => component.source === "Crane Riposte"),
+    ).toBe(false);
   });
 
   it("pins every reference buff id to the name it carries upstream", () => {

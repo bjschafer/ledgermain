@@ -184,6 +184,7 @@ describe("ac-category vocabulary", () => {
       "traps",
       "aoo",
       "charge",
+      "melee",
       "incorporeal",
       "rays",
       "giants",
@@ -197,6 +198,7 @@ describe("ac-category vocabulary", () => {
     expect(AC_CATEGORIES.traps?.label).toBe("traps");
     expect(AC_CATEGORIES.aoo?.label).toBe("AoOs");
     expect(AC_CATEGORIES.charge?.label).toBe("charging foes");
+    expect(AC_CATEGORIES.melee?.label).toBe("melee");
     expect(AC_CATEGORIES.giants?.label).toBe("giants");
     expect(AC_CATEGORIES.aberrations?.label).toBe("aberrations");
     expect(AC_CATEGORIES.animals?.label).toBe("animals");

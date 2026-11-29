@@ -38,6 +38,7 @@ export const AC_CATEGORIES: Readonly<Record<string, AcCategory>> = {
   traps: { label: "traps" },
   aoo: { label: "AoOs" },
   charge: { label: "charging foes" },
+  melee: { label: "melee" },
 
   // Touch-attack shapes: the bonus only ever applies against a touch attack,
   // so its line hangs off touch AC.

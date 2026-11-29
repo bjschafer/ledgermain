@@ -226,24 +226,31 @@ function greaterManeuver(key: string): FeatChange[] {
 }
 
 /**
- * A style feat's benefit gate. Every style feat's stance is a swift action the
- * player declares, so its numbers hang off the `combatStyle:<slug>` toggle the
- * Stances panel writes and NOTHING applies from owning the feat alone.
- *
- * `stances`, when given, narrows the benefit further to those combat actions,
- * naming both the dedicated toggle tag and the vendored reference buff the
- * pinned data still ships for the same action, so an older saved buff gates
- * the same way.
+ * A benefit that applies only during one of the named combat actions, naming
+ * both the dedicated toggle tag and the vendored reference buff the pinned
+ * data still ships for the same action, so an older saved buff gates the same
+ * way. `stances` must be non-empty: an empty gate would match nothing.
  */
-function styleGate(slug: string, stances: readonly CombatStanceId[] = []): BuffGate {
+function stanceGate(stances: readonly CombatStanceId[]): BuffGate {
   const referenceBuffIds: Partial<Record<CombatStanceId, string>> =
     COMBAT_STANCE_REFERENCE_BUFF_IDS;
   const buffIds = stances
     .map((id) => referenceBuffIds[id])
     .filter((id): id is string => id !== undefined);
+  return { ...(buffIds.length > 0 ? { buffIds } : {}), effectTags: [...stances] };
+}
+
+/**
+ * A style feat's benefit gate. Every style feat's stance is a swift action the
+ * player declares, so its numbers hang off the `combatStyle:<slug>` toggle the
+ * Stances panel writes and NOTHING applies from owning the feat alone.
+ *
+ * `stances`, when given, narrows the benefit further to those combat actions
+ * (see {@link stanceGate}).
+ */
+function styleGate(slug: string, stances: readonly CombatStanceId[] = []): BuffGate {
   return {
-    ...(buffIds.length > 0 ? { buffIds } : {}),
-    ...(stances.length > 0 ? { effectTags: [...stances] } : {}),
+    ...(stances.length > 0 ? stanceGate(stances) : {}),
     requiredEffectTags: [combatStyleEffectTag(slug)],
   };
 }
@@ -265,7 +272,9 @@ function styleEffect(
  * clause prefixed "while using this style" belongs here, because only those
  * are stance-gated. An unprefixed benefit sentence in a style feat applies
  * unconditionally and belongs in that unconditional table instead (Snake
- * Style's Sense Motive bonus, Monkey Style's Acrobatics bonus).
+ * Style's Sense Motive bonus, Monkey Style's Acrobatics bonus), unless it
+ * names a combat action of its own, in which case it gates on that action
+ * alone (Crane Style's fighting-defensively penalty).
  *
  * A style whose stance benefit carries a SECOND condition the sheet can't see
  * is left out rather than over-applied: Deadhand Style and Djinni Style both
@@ -288,9 +297,10 @@ const STYLE_FEAT_EFFECTS: Readonly<Record<string, StaticFeatEntry>> = {
     { target: "ac", type: "untyped", formula: "-2" },
   ]),
 
-  // Crane Style (Ultimate Combat p. 93): while fighting defensively, reduce
-  // the attack penalty from -4 to -2; while fighting defensively or using
-  // total defense, gain another +1 dodge AC.
+  // Crane Style (Ultimate Combat p. 93): "You take only a -2 penalty on attack
+  // rolls for fighting defensively" carries no "while using this style", so it
+  // applies whenever you fight defensively. The extra +1 dodge AC needs the
+  // stance AND fighting defensively or total defense.
   "crane-style": {
     type: "static",
     changes: [
@@ -298,7 +308,7 @@ const STYLE_FEAT_EFFECTS: Readonly<Record<string, StaticFeatEntry>> = {
         target: "attack",
         type: "untyped",
         formula: "2",
-        activeWhenBuff: styleGate("crane-style", ["combatStance:fightingDefensively"]),
+        activeWhenBuff: stanceGate(["combatStance:fightingDefensively"]),
       },
       {
         target: "ac",
@@ -408,6 +418,40 @@ export const FEAT_EFFECTS: Readonly<Record<string, FeatEntry>> = {
   // ── Static feats ───────────────────────────────────────────────────────────
 
   ...STYLE_FEAT_EFFECTS,
+
+  // Crane Wing (Ultimate Combat p. 93): "When fighting defensively with at
+  // least one hand free, you gain a +4 dodge bonus to AC against melee
+  // attacks." No style requirement in the text. Entering the action is the
+  // player's declaration of the free hand. Losing the bonus after a near miss
+  // and the total-defense deflection are table calls.
+  "crane-wing": {
+    type: "static",
+    changes: [
+      {
+        target: "ac",
+        type: "dodge",
+        formula: "4",
+        acCategories: ["melee"],
+        activeWhenBuff: stanceGate(["combatStance:fightingDefensively"]),
+      },
+    ],
+  },
+
+  // Crane Riposte (Ultimate Combat p. 93): "You take only a -1 penalty on
+  // attack rolls for fighting defensively." Crane Style is a hard
+  // prerequisite and its own entry already takes the -4 to -2, so this is the
+  // last point back.
+  "crane-riposte": {
+    type: "static",
+    changes: [
+      {
+        target: "attack",
+        type: "untyped",
+        formula: "1",
+        activeWhenBuff: stanceGate(["combatStance:fightingDefensively"]),
+      },
+    ],
+  },
 
   // Toughness: +3 HP; +1 per HD beyond 3 (PF1 CRB p. 135).
   // Formula: max(3, @attributes.hd.total) → 3 at HD ≤ 3, then equals HD thereafter.
