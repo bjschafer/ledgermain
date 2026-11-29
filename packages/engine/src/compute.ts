@@ -108,6 +108,7 @@ import {
   flurryClass,
   flurryMode,
   flurrySequence,
+  isFlurryNaturalAttack,
   isFlurryWeapon,
   type FlurryWeapons,
 } from "./flurry.js";
@@ -2499,6 +2500,16 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     collected,
     flatAttackPenaltyComponents,
   );
+  // A natural attack the character's flurry may be made with (Wild Flurry's
+  // shifter claws) carries its own sequence, the same way a qualifying
+  // weapon's line does.
+  if (flurry) {
+    for (const line of naturalAttacks ?? []) {
+      if (isFlurryNaturalAttack(line.name, flurry.weapons)) {
+        line.flurry = flurrySequence(flurry.mode, line.attackBonus);
+      }
+    }
+  }
 
   // Kinetic blast lines (Occult Adventures) — every simple blast known plus
   // every composite qualified for, resolved with the live Elemental Overflow

@@ -306,6 +306,61 @@ describe("Claws of the Hag (bloodrager archetype Hag-Riven) and Terrible Slam (R
   });
 });
 
+describe("Claws (monk archetype Menhir Guardian: shifter claws at monk level)", () => {
+  const menhirGuardian = archetypeId("Menhir Guardian", "monk");
+
+  function sheetFor(monkLevel: number, withArchetype = true) {
+    return compute(
+      baseDoc({
+        identity: { name: "Test", race: HUMAN, classes: [{ tag: "monk", level: monkLevel }] },
+        build: {
+          feats: [],
+          skillRanks: {},
+          classFeatureChoices: [],
+          spells: { known: [] },
+          gear: [],
+          ...(withArchetype ? { archetypes: [menhirGuardian] } : {}),
+        },
+      }),
+      ref,
+    );
+  }
+
+  it("a monk 7 menhir guardian has two primary 1d6 claws", () => {
+    const sheet = sheetFor(7);
+    expect(sheet.naturalAttacks).toHaveLength(1);
+    const claw = sheet.naturalAttacks![0]!;
+    expect(claw.name).toBe("Claw");
+    expect(claw.count).toBe(2);
+    expect(claw.kind).toBe("primary");
+    expect(claw.damageDice).toBe("1d6");
+    // monk 7 BAB 5 + Str 3.
+    expect(claw.attackBonus).toBe(8);
+    expect(claw.damageBonus).toBe(3);
+  });
+
+  it("steps the claw dice on monk level as shifter level", () => {
+    const dice = (level: number) => sheetFor(level).naturalAttacks![0]!.damageDice;
+    expect(dice(6)).toBe("1d4");
+    expect(dice(7)).toBe("1d6");
+    expect(dice(11)).toBe("1d8");
+    expect(dice(13)).toBe("1d10");
+  });
+
+  it("Wild Flurry puts the claws on the monk's flurry sequence", () => {
+    // Chained monk 7 flurry: monk level 7 - 2 = +5, + Str 3 = +8, with the
+    // monk-level iteratives (+5/+0) and the extra attack duplicating the top
+    // one: +8/+8/+3. Printed monk table L7 is +5/+5/+0.
+    expect(sheetFor(7).naturalAttacks![0]!.flurry).toEqual([8, 8, 3]);
+    // Monk 1: -1/-1 on the printed table, + Str 3 = +2/+2.
+    expect(sheetFor(1).naturalAttacks![0]!.flurry).toEqual([2, 2]);
+  });
+
+  it("does nothing for a plain monk", () => {
+    expect(sheetFor(7, false).naturalAttacks).toBeUndefined();
+  });
+});
+
 describe("Storm Caller: Storm's Wings (archetype-extracted flySpeed, not a natural attack)", () => {
   const stormCaller = archetypeId("Storm Caller", "summoner");
 

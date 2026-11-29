@@ -780,6 +780,22 @@ export function Sheet({
                       }}
                     />
                   </div>
+                  {/* A flurry with this natural attack (a menhir guardian's
+                      shifter claws under Wild Flurry): its own sequence, same
+                      line a qualifying weapon gets. */}
+                  {atk.flurry ? (
+                    <div className="weapon-attack-flurry">
+                      <span className="weapon-attack-bypass-label">Flurry</span>
+                      <span className="weapon-attack-flurry-seq">
+                        {signedSequence(atk.flurry[0]!, atk.flurry)}
+                      </span>
+                      <CopyButton
+                        className="copy-btn--row"
+                        text={d20Formula(atk.flurry)}
+                        label={`${atk.name} flurry`}
+                      />
+                    </div>
+                  ) : null}
                 </div>
               );
             })}

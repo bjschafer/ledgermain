@@ -147,6 +147,7 @@ describe("buildPrintSheet — natural attacks", () => {
           damageDice: "1d4",
           damageBonus: 2,
           damageComponents: [],
+          flurry: [4, 4, -1],
         },
         {
           name: "Bite",
@@ -167,6 +168,7 @@ describe("buildPrintSheet — natural attacks", () => {
     expect(claw?.attack).toBe("+4");
     expect(claw?.damage).toBe("1d4+2");
     expect(claw?.crit).toBeUndefined();
+    expect(claw?.flurry).toBe("+4/+4/-1");
 
     const bite = data.attacks.find((a) => a.name === "Bite (secondary)");
     expect(bite?.attack).toBe("-1");

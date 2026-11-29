@@ -543,6 +543,7 @@ export function buildPrintSheet(
           name: suffix ? `${naturalAttackName(atk)} ${suffix}` : naturalAttackName(atk),
           attack: signed(atk.attackBonus),
           damage: naturalAttackDamageLabel(atk),
+          ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
           ...(noteLine ? { sub: noteLine } : {}),
         };
       }),

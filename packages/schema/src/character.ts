@@ -3682,6 +3682,15 @@ export interface DerivedNaturalAttack {
   /** Str-scaled damage addend (full, half, or ×1.5 per `natural-attacks.ts`) plus the damage/ndamage stack total. */
   damageBonus: number;
   damageComponents: ModifierComponent[];
+  /**
+   * This natural attack's Flurry of Blows sequence, highest first — present
+   * only when the character has a flurry (`DerivedSheet.flurry`) AND this
+   * line qualifies for it (a menhir guardian's shifter claws under Wild
+   * Flurry). Already carries the chained monk's base-attack-bonus
+   * substitution and -2 penalty, so it is not `attackBonus` with something
+   * added.
+   */
+  flurry?: number[];
   /** Display-only reminders from the granting def(s). */
   notes?: string[];
 }

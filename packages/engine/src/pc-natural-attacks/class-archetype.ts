@@ -49,40 +49,49 @@ import { WHILE_RAGING } from "../rage-powers.js";
  */
 const MUTAGEN_BUFF_IDS = ["a3P821aUxxJbSpVV", "bleCnwZmMAOu4nE4", "L6gBfTUHFJMiY9Uj"] as const;
 
+/**
+ * Shifter Claws (base shifter class feature, 1st level, vendored id
+ * fi5PsRq1XW7MStPM): "At will... a shifter in her natural form can extend
+ * her claws as a swift action to use as a weapon... The claws on each hand
+ * can be used as a primary natural attack, dealing 1d4 points of piercing
+ * and slashing damage (1d3 if Small)." No activated stance to gate on (the
+ * swift action just readies the claws, same posture this table treats
+ * Shifter Claws' "usable at will" as always-on). Damage rises with level:
+ * "At 7th level, her claw damage increases to 1d6... At 11th level...
+ * 1d8... At 13th level... 1d10." (aonprd.com, class-features.json
+ * fi5PsRq1XW7MStPM.) Two riders have no target this table can express and
+ * stay note-only: 3rd level bypasses DR/cold iron, DR/magic, and DR/silver;
+ * 17th level raises the critical multiplier to x3 (no die-size change);
+ * 19th level adds DR/adamantine and DR/— bypass. If the adaptive-shifter
+ * archetype's Adaptive Claws swaps the attack form (bite/gore/tail slap
+ * instead of claws), this base grant still fires as the default —
+ * Adaptive Claws itself stays unwired (a player choice with no stored pick
+ * field; see `archetype-extracted/shifter.ts`).
+ *
+ * Shared with the menhir guardian's Claws below: that archetype feature
+ * grants this exact class feature, so one def serves both. The resolver's
+ * per-def dedupe keeps a shifter/menhir-guardian multiclass to a single claw
+ * line rather than stacking two pairs.
+ */
+const SHIFTER_CLAWS: readonly PcNaturalAttackDef[] = [
+  {
+    slug: "claws",
+    attacks: [
+      {
+        name: "Claw",
+        count: 2,
+        mediumDice: (classLevel) =>
+          classLevel >= 13 ? "1d10" : classLevel >= 11 ? "1d8" : classLevel >= 7 ? "1d6" : "1d4",
+      },
+    ],
+    note: "Ignores DR/cold iron, DR/magic, and DR/silver at 3rd level; critical multiplier rises to x3 at 17th; ignores DR/adamantine and DR/- at 19th.",
+  },
+];
+
 export const CLASS_FEATURE_NATURAL_ATTACKS: Readonly<
   Record<string, readonly PcNaturalAttackDef[]>
 > = {
-  // Shifter Claws (base shifter class feature, 1st level, vendored id
-  // fi5PsRq1XW7MStPM): "At will... a shifter in her natural form can extend
-  // her claws as a swift action to use as a weapon... The claws on each hand
-  // can be used as a primary natural attack, dealing 1d4 points of piercing
-  // and slashing damage (1d3 if Small)." No activated stance to gate on (the
-  // swift action just readies the claws, same posture this table treats
-  // Shifter Claws' "usable at will" as always-on). Damage rises with level:
-  // "At 7th level, her claw damage increases to 1d6... At 11th level...
-  // 1d8... At 13th level... 1d10." (aonprd.com, class-features.json
-  // fi5PsRq1XW7MStPM.) Two riders have no target this table can express and
-  // stay note-only: 3rd level bypasses DR/cold iron, DR/magic, and DR/silver;
-  // 17th level raises the critical multiplier to x3 (no die-size change);
-  // 19th level adds DR/adamantine and DR/— bypass. If the adaptive-shifter
-  // archetype's Adaptive Claws swaps the attack form (bite/gore/tail slap
-  // instead of claws), this base grant still fires as the default —
-  // Adaptive Claws itself stays unwired (a player choice with no stored pick
-  // field; see `archetype-extracted/shifter.ts`).
-  fi5PsRq1XW7MStPM: [
-    {
-      slug: "claws",
-      attacks: [
-        {
-          name: "Claw",
-          count: 2,
-          mediumDice: (classLevel) =>
-            classLevel >= 13 ? "1d10" : classLevel >= 11 ? "1d8" : classLevel >= 7 ? "1d6" : "1d4",
-        },
-      ],
-      note: "Ignores DR/cold iron, DR/magic, and DR/silver at 3rd level; critical multiplier rises to x3 at 17th; ignores DR/adamantine and DR/- at 19th.",
-    },
-  ],
+  fi5PsRq1XW7MStPM: SHIFTER_CLAWS,
 
   // Dragon Bite (dragon disciple prestige class feature, 2nd level, vendored
   // id prestige:dragon-disciple:dragon-bite): "a dragon disciple gains a
@@ -282,4 +291,16 @@ export const ARCHETYPE_FEATURE_NATURAL_ATTACKS: Readonly<
       note: "Ignores 5 points of an object's hardness at 1st level, rising to 10 at 5th, 15 at 10th, and 20 at 15th.",
     },
   ],
+
+  // Claws (monk archetype "Menhir Guardian", replaces unarmed strike and
+  // alters ki pool — vendored id monk:menhir-guardian:claws:0): "A menhir
+  // guardian learns to draw upon natural forces to subtly change his body. He
+  // gains the shifter's shifter claws class feature and treats his monk level
+  // as his shifter level for the purposes of this ability." (Ultimate
+  // Wilderness p.64, aonprd.com Monk Archetypes.) The grant and its
+  // level-scaled dice are Shifter Claws' own, so it shares that def — the
+  // resolver hands it this class's level, the monk's, which is exactly the
+  // level the text substitutes for shifter level. Wild Flurry, which lets
+  // those claws flurry, is keyed in `flurry.ts`.
+  "monk:menhir-guardian:claws:0": SHIFTER_CLAWS,
 };
