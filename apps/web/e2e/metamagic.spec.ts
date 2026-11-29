@@ -235,6 +235,8 @@ test("extending a spontaneous cast spends the higher slot until Magical Lineage 
   const row = spellRow(level1, page, "Mage Armor");
   const cast = row.getByRole("button", { name: "Cast", exact: true });
   await expect(cast).toHaveAttribute("title", "Cast Mage Armor (spend 1 level-1 slot)");
+  const castingTime = row.locator(".spell-strip .spell-chip").first();
+  await expect(castingTime).toHaveText("Standard action");
 
   await row.locator("details.prep-metamagic > summary").click();
   await row.getByRole("button", { name: "Extend Spell +1" }).click();
@@ -242,6 +244,8 @@ test("extending a spontaneous cast spends the higher slot until Magical Lineage 
     "title",
     "Cast Mage Armor with metamagic (spend 1 level-2 slot)",
   );
+  // Metamagic added as a sorcerer casts makes a standard action a full-round one.
+  await expect(castingTime).toHaveText("Full-round action");
 
   // Casting spends a level-2 slot and leaves the level-1 pool untouched.
   await cast.click();

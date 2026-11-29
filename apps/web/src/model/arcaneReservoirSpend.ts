@@ -10,7 +10,10 @@ import type { CharacterDoc } from "@pf1/schema";
 import { removeBuff } from "./buffs.js";
 import { spendPool, syncDerivedPools } from "./resources.js";
 
-function reservoirPool(pools: readonly DerivedResourcePool[]): DerivedResourcePool | undefined {
+/** The arcanist's Arcane Reservoir among the derived pools. */
+export function arcaneReservoirPool(
+  pools: readonly DerivedResourcePool[],
+): DerivedResourcePool | undefined {
   return pools.find((p) => p.tableOptions?.some((o) => o.id === ARCANE_RESERVOIR_SPELL_DC_ID));
 }
 
@@ -31,7 +34,7 @@ export function payArmedReservoirDc(
 ): CharacterDoc {
   const armed = doc.live.activeBuffs.find((b) => b.effectTag === ARCANE_RESERVOIR_SPELL_DC_ID);
   if (!armed) return doc;
-  const pool = reservoirPool(pools);
+  const pool = arcaneReservoirPool(pools);
   const paid = pool ? spendPool(syncDerivedPools(doc, [pool]), pool, 1) : doc;
   return removeBuff(paid, armed.instanceId);
 }

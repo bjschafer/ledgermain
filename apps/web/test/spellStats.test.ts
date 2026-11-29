@@ -17,6 +17,7 @@ import {
   formatSpellComponents,
   formatSpellDuration,
   formatSpellRange,
+  spellCastingTime,
   spellDamageParts,
 } from "../src/model/spellStats.js";
 
@@ -95,6 +96,59 @@ describe("formatCastingTime", () => {
     // rides along on the direct hit) before the direct attack ("standard"),
     // so the primary action isn't simply first in the array.
     expect(formatCastingTime(spellByName("Molten Orb"))).toBe("Standard action");
+  });
+});
+
+// CRB "Spontaneous Casters and Metamagic Feats": "If the spell's normal
+// casting time is a standard action, casting a metamagic version is a
+// full-round action for a sorcerer or bard ... The only exception is for
+// spells modified by the Quicken Spell metamagic feat, which can be cast as a
+// swift action. For a spell with a longer casting time, it takes an extra
+// full-round action to cast the spell."
+describe("spellCastingTime", () => {
+  const empower = [{ slug: "empower-spell" }];
+  const castTime = { waived: new Set<string>() };
+
+  it("turns a standard action into a full-round action for metamagic added as you cast", () => {
+    const cast = spellCastingTime(spellByName("Magic Missile"), empower, castTime)!;
+    expect(cast.text).toBe("Full-round action");
+    expect(cast.note).toContain("normally standard action");
+  });
+
+  it("leaves a prepared metamagic spell's casting time alone", () => {
+    expect(spellCastingTime(spellByName("Magic Missile"), empower)).toEqual({
+      text: "Standard action",
+      note: null,
+    });
+  });
+
+  it("adds one full round to a longer cast, however many feats are applied", () => {
+    const both = [...empower, { slug: "extend-spell" }];
+    expect(spellCastingTime(spellByName("Regenerate"), both, castTime)!.text).toBe("4 full rounds");
+    expect(spellCastingTime(spellByName("Summon Monster I"), both, castTime)!.text).toBe(
+      "1 round plus 1 full round",
+    );
+  });
+
+  it("keeps the casting time when every applied feat is waived, not when one is left", () => {
+    const both = [...empower, { slug: "extend-spell" }];
+    const waived = { waived: new Set(["empower-spell"]) };
+    expect(spellCastingTime(spellByName("Magic Missile"), empower, waived)!.text).toBe(
+      "Standard action",
+    );
+    expect(spellCastingTime(spellByName("Magic Missile"), both, waived)!.text).toBe(
+      "Full-round action",
+    );
+  });
+
+  it("makes a quickened spell a swift action, spontaneous or not", () => {
+    const quicken = [{ slug: "quicken-spell" }, ...empower];
+    expect(spellCastingTime(spellByName("Magic Missile"), quicken, castTime)!.text).toBe(
+      "Swift action",
+    );
+    expect(spellCastingTime(spellByName("Magic Missile"), quicken)!.text).toBe("Swift action");
+    // Longer than one full round can't be quickened.
+    expect(spellCastingTime(spellByName("Regenerate"), quicken)!.text).toBe("3 full rounds");
   });
 });
 

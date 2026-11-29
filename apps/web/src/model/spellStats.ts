@@ -5,7 +5,7 @@ import {
   tryEvaluateFormula,
   type MetamagicSpellEffects,
 } from "@pf1/engine";
-import type { Spell, SpellAction } from "@pf1/schema";
+import type { AppliedMetamagic, Spell, SpellAction } from "@pf1/schema";
 
 /**
  * Display-formatting for a spell's at-the-table facts — range, area/target,
@@ -277,22 +277,97 @@ const ACTIVATION_UNIT: Record<string, [singular: string, plural: string]> = {
 };
 
 /**
- * Human casting time for the spell's primary action, e.g. `"Standard action"`,
- * `"3 full rounds"`, `"10 minutes"`. `null` when the data carries no
- * activation (shouldn't happen for a vendored spell, but every action here
- * tolerates missing fields).
+ * Casting times shorter than a full-round action. Quicken Spell can replace
+ * these (and a 1-full-round cast); RAW it can't touch anything longer. A
+ * spontaneous caster's metamagic turns all of them into a full-round action:
+ * the rules state that for a standard action and are silent on the faster
+ * ones, so they get the same treatment rather than staying instant.
  */
-export function formatCastingTime(spell: Spell): string | null {
-  const activation = firstActionWith(spell, (a) => a.activation);
-  if (!activation?.type) return null;
-  const { type, cost } = activation;
+const UNDER_FULL_ROUND: Record<string, true> = {
+  standard: true,
+  move: true,
+  swift: true,
+  immediate: true,
+  free: true,
+  attack: true,
+};
 
+const QUICKEN_SLUG = "quicken-spell";
+
+/**
+ * Metamagic added as the spell is cast rather than prepared (every
+ * spontaneous caster, and the arcanist's cast-time metamagic), which RAW
+ * lengthens the casting time. `waived` holds the applied feats an ability
+ * (Metamagic Adept, Metamixing, ...) lets this cast add without that.
+ */
+export interface CastTimeMetamagic {
+  waived: ReadonlySet<string>;
+}
+
+export interface SpellCastingTime {
+  /** What this casting takes. */
+  text: string;
+  /** Why `text` differs from the spell's own casting time; null when it doesn't. */
+  note: string | null;
+}
+
+function activationText(type: string, cost: number | undefined): string {
   const labels = ACTIVATION_UNIT[type];
   if (labels) {
     const n = cost ?? 1;
     return `${n} ${n === 1 ? labels[0] : labels[1]}`;
   }
   return ACTIVATION_LABEL[type] ?? type;
+}
+
+/**
+ * The casting time of the spell's primary action with `metamagic` on it.
+ * Quicken Spell makes a full round or less a swift action for any caster.
+ * Otherwise only `castTime` metamagic changes it: a cast shorter than a
+ * full-round action becomes one, and a longer cast takes one extra full
+ * round (once, however many feats are applied), unless every applied feat
+ * is in `castTime.waived`.
+ */
+export function spellCastingTime(
+  spell: Spell,
+  metamagic: readonly AppliedMetamagic[] = [],
+  castTime?: CastTimeMetamagic,
+): SpellCastingTime | null {
+  const activation = firstActionWith(spell, (a) => a.activation);
+  if (!activation?.type) return null;
+  const { type, cost } = activation;
+  const base = activationText(type, cost);
+  if (metamagic.length === 0) return { text: base, note: null };
+
+  const fullRounds = type === "full" ? (cost ?? 1) : 0;
+  const underFullRound = UNDER_FULL_ROUND[type] === true;
+  const normally = `normally ${base.toLowerCase()}`;
+  if ((underFullRound || fullRounds === 1) && metamagic.some((m) => m.slug === QUICKEN_SLUG)) {
+    return {
+      text: ACTIVATION_LABEL.swift!,
+      note: type === "swift" ? null : `Quickened, ${normally}`,
+    };
+  }
+  if (!castTime) return { text: base, note: null };
+  if (metamagic.every((m) => castTime.waived.has(m.slug))) {
+    return { text: base, note: "Metamagic added as you cast, with no extra casting time" };
+  }
+  const text = underFullRound
+    ? "Full-round action"
+    : fullRounds > 0
+      ? `${fullRounds + 1} full rounds`
+      : `${base} plus 1 full round`;
+  return { text, note: `Metamagic added as you cast takes longer, ${normally}` };
+}
+
+/**
+ * Human casting time for the spell's primary action, e.g. `"Standard action"`,
+ * `"3 full rounds"`, `"10 minutes"`. `null` when the data carries no
+ * activation (shouldn't happen for a vendored spell, but every action here
+ * tolerates missing fields).
+ */
+export function formatCastingTime(spell: Spell): string | null {
+  return spellCastingTime(spell)?.text ?? null;
 }
 
 /** Component shorthand, e.g. `"V, S, M"`. `null` when the spell lists none. */

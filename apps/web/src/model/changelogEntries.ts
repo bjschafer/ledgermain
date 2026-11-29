@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-28-spontaneous-metamagic-casting-time",
+    date: "2026-11-28",
+    title: "Metamagic you add as you cast shows its longer casting time",
+    note: "When a sorcerer, bard, oracle, arcanist, or other caster adds metamagic as they cast, the spell's casting time now reads what the cast really takes: a standard action becomes a full-round action, and a longer cast gains an extra full round. A quickened spell reads as a swift action. Abilities that skip the extra time are now buttons on the spell's Metamagic panel: Metamagic Adept, the arcanist's Metamixing, and the magician bard's Metamagic Mastery spend their use, point, or round as you cast, and Arcane Apotheosis keeps every casting time as it is.",
+  },
+  {
     id: "2026-11-28-affliction-picker",
     date: "2026-11-28",
     title: "Faster ability damage at the table",

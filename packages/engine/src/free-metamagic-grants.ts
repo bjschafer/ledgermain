@@ -16,9 +16,9 @@
  *     `oracle-revelations.ts`), so `deriveResourcePools` grows a one-use
  *     daily pool per selected entry off this table.
  *
- * Only the SLOT is waived, exactly as for the two abilities in
- * `apps/web/src/model/freeMetamagic.ts`: nothing here touches the save DC,
- * and Heighten is not on any of these feat lists anyway.
+ * Only the slot and the spontaneous casting-time increase are waived, as for
+ * the abilities in `apps/web/src/model/freeMetamagic.ts`: nothing here touches
+ * the save DC, and Heighten is not on any of these feat lists anyway.
  */
 
 import type { CharacterDoc } from "@pf1/schema";

@@ -226,7 +226,7 @@ export const SHARD_C_VARIANTS: ArchetypePerformanceVariant[] = [
           MAINTAIN_NOTE,
           {
             target: "allChecks",
-            text: "Apply a metamagic feat to a spell you're about to cast without increasing its casting time, at the cost of a higher level spell slot; this performance ends immediately after. Not modeled: apply the metamagic effect manually.",
+            text: "Apply a metamagic feat to a spell you're about to cast without increasing its casting time, at the cost of a higher level spell slot; this performance ends immediately after. Arm it from the spell's Metamagic panel, which spends the round as you cast.",
           },
         ],
       },

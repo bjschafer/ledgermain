@@ -23,6 +23,7 @@ import { loadRefData } from "@pf1/data-pipeline";
 import { deriveResourcePools } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
+import { toggleArcanistExploit } from "../src/model/arcanistExploits.js";
 import {
   addClass,
   createEmptyDoc,
@@ -30,6 +31,7 @@ import {
   setClassLevel,
   setClericDomains,
   setOracleMystery,
+  setSorcererBloodline,
   setWizardSchool,
   toggleFeat,
 } from "../src/model/doc.js";
@@ -37,6 +39,7 @@ import { toggleMagusArcana } from "../src/model/magusArcana.js";
 import { toggleOracleRevelation } from "../src/model/oracleRevelations.js";
 import { togglePsychicAmplification } from "../src/model/psychicAmplifications.js";
 import {
+  castingTimeWaivedAtWill,
   type FreeMetamagicOffer,
   domainSecretDefsFor,
   domainSecretMetamagicFor,
@@ -61,7 +64,7 @@ import { metamagicEffectiveIncrease } from "../src/model/metamagic.js";
 function planOf(...offers: FreeMetamagicOffer[]): FreeMetamagicPlan {
   const waived = new Set<string>();
   for (const o of offers) for (const slug of o.waived) waived.add(slug);
-  return { offers, waived };
+  return { offers, waived, castingTimeWaived: new Set() };
 }
 
 const ref = loadRefData();
@@ -488,6 +491,127 @@ describe("named-feat free applications", () => {
     });
     expect(blocked.blocked).toContain("level 7");
     expect(blocked.engaged).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Casting-time waivers: the higher slot is still spent, only the extra time
+// a spontaneous cast takes for metamagic is waived.
+//   - Metamagic Adept (APG, sorcerer Arcane bloodline, 3rd): "apply any one
+//     metamagic feat she knows to a spell she is about to cast without
+//     increasing the casting time. She must still expend a higher-level spell
+//     slot ... once per day at 3rd level and one additional time per day for
+//     every four sorcerer levels she possesses beyond 3rd".
+//   - Arcane Apotheosis (APG, Arcane bloodline, 20th): "you can add any
+//     metamagic feats that you know to your spells without increasing their
+//     casting time, although you must still expend higher-level spell slots."
+//   - Metamixing (ACG, arcanist exploit): "expend 1 point from her arcane
+//     reservoir to add a metamagic feat that she knows to a spell as she
+//     casts it without affecting the casting time."
+//   - Magician Metamagic Mastery (APG, bard archetype, 14th): "use
+//     performance to apply a metamagic feat to a spell he is about to cast
+//     without increasing the casting time ... This causes the performance to
+//     immediately end."
+// ---------------------------------------------------------------------------
+
+describe("casting-time waivers", () => {
+  function sourcesFor(doc: CharacterDoc, casterTag: string): FreeMetamagicSource[] {
+    return freeMetamagicSources(doc, ref, casterTag, deriveResourcePools(doc, ref));
+  }
+
+  function arcaneSorcerer(level: number): CharacterDoc {
+    const doc = setClassLevel(addClass(createEmptyDoc("t"), "sorcerer"), "sorcerer", level);
+    return toggleFeat(setSorcererBloodline(doc, "Arcane"), featId("Empower Spell"));
+  }
+
+  it("finds Metamagic Adept for an Arcane sorcerer from 3rd level", () => {
+    expect(sourcesFor(arcaneSorcerer(2), "sorcerer")).toEqual([]);
+    const adept = sourcesFor(arcaneSorcerer(3), "sorcerer")[0]!;
+    expect(adept.label).toBe("Metamagic Adept");
+    expect(adept.waivesSlot).toBe(false);
+    expect(adept.waivesCastingTime).toBe(true);
+    expect(adept.pool.max).toBe(1); // 1/day at 3rd
+    expect(sourcesFor(arcaneSorcerer(11), "sorcerer")[0]!.pool.max).toBe(3); // +1 per 4 beyond 3rd
+  });
+
+  it("Metamagic Adept waives the casting time but still spends the higher slot", () => {
+    const doc = arcaneSorcerer(7);
+    const adept = sourcesFor(doc, "sorcerer")[0]!;
+    const applied = [{ slug: "empower-spell" }];
+    const plan = freeMetamagicPlan({
+      doc,
+      sources: [adept],
+      baseLevel: 1,
+      applied,
+      maxSlotLevel: 3,
+      armedIds: new Set([adept.id]),
+    });
+    expect(plan.offers[0]!.engaged).toBe(true);
+    expect(plan.offers[0]!.cost).toBe(1);
+    expect([...plan.castingTimeWaived]).toEqual(["empower-spell"]);
+    expect(plan.waived.size).toBe(0);
+    // Empowered 1st still needs a 3rd-level slot.
+    expect(paidMetamagicSlotIncrease(applied, 0, plan)).toBe(2);
+    expect(freeMetamagicSpendMessage(plan)).toBe("Spent 1 use of Metamagic Adept");
+  });
+
+  it("Arcane Apotheosis waives the casting time at will and retires Metamagic Adept", () => {
+    expect(castingTimeWaivedAtWill(arcaneSorcerer(19), ref, "sorcerer")).toBe(false);
+    const doc = arcaneSorcerer(20);
+    expect(castingTimeWaivedAtWill(doc, ref, "sorcerer")).toBe(true);
+    expect(sourcesFor(doc, "sorcerer")).toEqual([]);
+    const applied = [{ slug: "empower-spell" }, { slug: "extend-spell" }];
+    const plan = freeMetamagicPlan({
+      doc,
+      sources: [],
+      baseLevel: 3,
+      applied,
+      maxSlotLevel: 9,
+      armedIds: new Set(),
+      castingTimeAlwaysWaived: true,
+    });
+    expect([...plan.castingTimeWaived].sort()).toEqual(["empower-spell", "extend-spell"]);
+    expect(paidMetamagicSlotIncrease(applied, 0, plan)).toBe(3);
+  });
+
+  it("finds Metamixing for an arcanist with the exploit, spending a reservoir point", () => {
+    const arcanist = setClassLevel(addClass(createEmptyDoc("t"), "arcanist"), "arcanist", 5);
+    expect(sourcesFor(arcanist, "arcanist")).toEqual([]);
+    const source = sourcesFor(toggleArcanistExploit(arcanist, "metamixing"), "arcanist")[0]!;
+    expect(source.label).toBe("Metamixing");
+    expect(source.unit).toBe("point");
+    expect(source.waivesSlot).toBe(false);
+    expect(source.costFor(3, 4)).toBe(1);
+  });
+
+  it("finds the magician's Metamagic Mastery from bard 14, spending a performance round", () => {
+    const bard = (level: number) =>
+      setArchetypes(
+        setClassLevel(addClass(createEmptyDoc("t"), "bard"), "bard", level),
+        ["bard:magician"],
+        ref,
+      );
+    expect(sourcesFor(bard(13), "bard")).toEqual([]);
+    const source = sourcesFor(bard(14), "bard")[0]!;
+    expect(source.label).toBe("Metamagic Mastery");
+    expect(source.unit).toBe("round");
+    expect(source.waivesCastingTime).toBe(true);
+    expect(source.costFor(6, 4)).toBe(1);
+  });
+
+  it("Meta-Rage spares the slot but not the casting time", () => {
+    const doc = metamagicRager(5, "Empower Spell");
+    const source = sourceFor(doc, "bloodrager")!;
+    const plan = freeMetamagicPlan({
+      doc,
+      sources: [source],
+      baseLevel: 1,
+      applied: [{ slug: "empower-spell" }],
+      maxSlotLevel: 2,
+      armedIds: new Set([source.id]),
+    });
+    expect([...plan.waived]).toEqual(["empower-spell"]);
+    expect(plan.castingTimeWaived.size).toBe(0);
   });
 });
 

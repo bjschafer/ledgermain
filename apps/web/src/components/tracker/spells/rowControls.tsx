@@ -84,9 +84,6 @@ export function freeMetamagicCastTitle(
     .join(" and ")} (spend ${[...(slotClause ? [slotClause] : []), ...spends].join(" and ")})`;
 }
 
-/** No free-application source names extra feats on this panel (the arcanist's Metamixing waives no slot). */
-export const NO_GRANTED_METAMAGIC: ReadonlyMap<string, FreeMetamagicSource> = new Map();
-
 /** One attachable metamagic chip on a spell row. */
 export interface MetamagicChip {
   def: MetamagicDef;
@@ -143,7 +140,9 @@ export function metamagicChips(
  * allows, e.g. Meta-Rage empowering a spell the bloodrager has no higher slot
  * for) and ignore `discount` (no double-dip: with no higher slot consumed
  * there is nothing for the trait to reduce). Domain Secret's permanent feats
- * are free with nothing to arm.
+ * are free with nothing to arm. A source that waives only the casting time
+ * (Metamagic Adept, Metamixing) reads "No added time via"; arming it leaves
+ * every slot cap alone.
  */
 export function MetamagicControl({
   chips,
@@ -176,10 +175,12 @@ export function MetamagicControl({
   // Slot level once the discount is taken off a total increase (floor: the
   // spell's own level — the total increase never goes below 0).
   const slotFor = (increase: number) => baseLevel + Math.max(0, increase - discount.amount);
-  // The armed source that would cover a given feat, if any — an armed source
-  // with no named feat list covers whatever single feat the cast applies.
+  // The armed slot waiver that would cover a given feat, if any — an armed
+  // source with no named feat list covers whatever single feat the cast applies.
   const armedFor = (slug: string): FreeMetamagicSource | undefined =>
-    plan.offers.find((o) => o.armed && (o.source.featSlugs?.has(slug) ?? true))?.source;
+    plan.offers.find(
+      (o) => o.armed && o.source.waivesSlot && (o.source.featSlugs?.has(slug) ?? true),
+    )?.source;
   const visibleOffers = plan.offers.filter((o) => o.remaining > 0 || o.armed);
 
   return (
@@ -202,7 +203,7 @@ export function MetamagicControl({
             title={offer.source.note}
             onClick={() => onToggleFree?.(offer.source.id)}
           >
-            Free via {offer.source.label}
+            {offer.source.waivesSlot ? "Free" : "No added time"} via {offer.source.label}
             {offer.cost !== null && ` (${offer.cost} ${pluralUnit(offer.source, offer.cost)})`}
           </button>
           <span className="hint mm-free-remaining">
@@ -215,7 +216,9 @@ export function MetamagicControl({
                 ? `Pick ${[...offer.source.featSlugs]
                     .map((s) => metamagicDef(s)?.name ?? s)
                     .join(" or ")} below to apply it free.`
-                : "Pick one metamagic feat below to apply it free."}
+                : offer.source.waivesSlot
+                  ? "Pick one metamagic feat below to apply it free."
+                  : "Pick one metamagic feat below to cast it with no added time."}
             </p>
           )}
         </div>

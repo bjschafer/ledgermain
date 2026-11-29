@@ -18,12 +18,20 @@ import {
   unprepareSpell,
 } from "../../../model/preparedSpells.js";
 import { payArmedReservoirDc, reservoirDcArmed } from "../../../model/arcaneReservoirSpend.js";
-import { domainSecretMetamagicFor } from "../../../model/freeMetamagic.js";
+import {
+  domainSecretMetamagicFor,
+  freeMetamagicPlan,
+  freeMetamagicSources,
+  freeMetamagicSpendMessage,
+  grantedMetamagicSlugs,
+  paidMetamagicSlotIncrease,
+  spendFreeMetamagic,
+  type FreeMetamagicPlan,
+} from "../../../model/freeMetamagic.js";
 import {
   metamagicDiscountFor,
   metamagicDiscountSources,
   metamagicEffectiveIncrease,
-  metamagicSlotIncrease,
   ownedMetamagic,
   setMetamagicLevels,
   toggleMetamagic,
@@ -53,9 +61,9 @@ import { SparklesIcon } from "../../icons.js";
 import { SpellDetail } from "../../SpellDetail.js";
 import {
   ApplyBuffButton,
+  freeMetamagicCastTitle,
   MetamagicControl,
   metamagicChips,
-  NO_GRANTED_METAMAGIC,
 } from "./rowControls.js";
 
 /**
@@ -106,9 +114,10 @@ export function HybridView({
     () => deriveResourcePools(doc, refData, sheet.abilities, sheet.abilityDCs),
     [doc, refData, sheet],
   );
-  // A cast also pays for an armed reservoir DC spend, in the same step, so one
-  // log line and one undo cover both.
-  const castSlot = (d: CharacterDoc, castLevel: number): CharacterDoc => {
+  // A cast also pays for an armed reservoir DC spend and any engaged free
+  // metamagic (Metamixing), in the same step, so one log line and one undo
+  // cover all of it.
+  const castSlot = (d: CharacterDoc, castLevel: number, plan: FreeMetamagicPlan): CharacterDoc => {
     const cast = castSpontaneousSlot(
       d,
       model,
@@ -119,7 +128,7 @@ export function HybridView({
       earlyBonusSpells,
       slotDeltas,
     );
-    return cast === d ? d : payArmedReservoirDc(cast, pools);
+    return cast === d ? d : spendFreeMetamagic(payArmedReservoirDc(cast, pools), pools, plan);
   };
   const reservoirNote = reservoirDcArmed(doc) ? ", plus 1 arcane reservoir point for the DC" : "";
 
@@ -176,6 +185,13 @@ export function HybridView({
       ...prev,
       [spellId]: setMetamagicLevels(prev[spellId] ?? [], slug, n),
     }));
+  const freeSources = useMemo(
+    () => freeMetamagicSources(doc, refData, casterTag, pools),
+    [doc, refData, casterTag, pools],
+  );
+  const grantedSlugs = useMemo(() => grantedMetamagicSlugs(freeSources), [freeSources]);
+  // Armed sources, keyed `<spell id>:<source id>`.
+  const [freeArmed, setFreeArmed] = useState<Record<string, boolean>>({});
 
   const cantripList = useMemo(
     () => (model.grantsAllCantrips ? grantedCantrips(refData, casterTag) : []),
@@ -385,7 +401,20 @@ export function HybridView({
                         const spellData = refData.spells[sp.id];
                         const applied = castMetamagic[sp.id] ?? [];
                         const discount = metamagicDiscountFor(discountSources, sp.id);
-                        const castLevel = level + metamagicSlotIncrease(applied, discount.amount);
+                        const freePlan = freeMetamagicPlan({
+                          doc,
+                          sources: freeSources,
+                          baseLevel: level,
+                          applied,
+                          maxSlotLevel,
+                          armedIds: new Set(
+                            freeSources
+                              .filter((s) => freeArmed[`${sp.id}:${s.id}`])
+                              .map((s) => s.id),
+                          ),
+                        });
+                        const castLevel =
+                          level + paidMetamagicSlotIncrease(applied, discount.amount, freePlan);
                         const effectiveLevel = level + metamagicEffectiveIncrease(applied);
                         const castRemaining = castStatusByLevel.get(castLevel)?.remaining ?? 0;
                         const castExhausted = castRemaining <= 0;
@@ -401,14 +430,20 @@ export function HybridView({
                                   abilityMod={abilityMod}
                                   casterLevel={casterLevel}
                                   metamagic={applied}
+                                  castTime={{ waived: freePlan.castingTimeWaived }}
                                 />
                               )}
                               <MetamagicControl
-                                chips={metamagicChips(owned, NO_GRANTED_METAMAGIC, [])}
+                                chips={metamagicChips(owned, grantedSlugs, [])}
                                 applied={applied}
                                 baseLevel={level}
                                 maxSlotLevel={maxSlotLevel}
                                 discount={discount}
+                                plan={freePlan}
+                                onToggleFree={(sourceId) => {
+                                  const key = `${sp.id}:${sourceId}`;
+                                  setFreeArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
+                                }}
                                 onToggle={(slug) => toggleCastMM(sp.id, slug)}
                                 onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
                               />
@@ -421,19 +456,26 @@ export function HybridView({
                                 update={update}
                                 casterLevel={casterLevel}
                                 castExhausted={castExhausted}
-                                onCast={(d) => castSlot(d, castLevel)}
+                                onCast={(d) => castSlot(d, castLevel, freePlan)}
                               />
                             )}
                             <TipButton
                               className="pick-btn remove prep-cast"
                               disabled={castExhausted}
                               disabledReason={`No level-${castLevel} slots remaining`}
-                              title={
+                              title={freeMetamagicCastTitle(
+                                sp.name,
+                                freePlan,
                                 castLevel === level
                                   ? `Cast ${sp.name} (spend 1 level-${level} slot${reservoirNote})`
-                                  : `Cast ${sp.name} with metamagic (spend 1 level-${castLevel} slot${reservoirNote})`
-                              }
-                              onClick={() => update((d) => castSlot(d, castLevel))}
+                                  : `Cast ${sp.name} with metamagic (spend 1 level-${castLevel} slot${reservoirNote})`,
+                                `1 level-${castLevel} slot${reservoirNote}`,
+                              )}
+                              onClick={() => {
+                                const msg = freeMetamagicSpendMessage(freePlan);
+                                update((d) => castSlot(d, castLevel, freePlan));
+                                if (msg) showToast({ message: msg });
+                              }}
                             >
                               Cast
                             </TipButton>

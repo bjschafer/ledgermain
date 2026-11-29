@@ -26,6 +26,15 @@
  *     `FREE_METAMAGIC_GRANTS` (magus metamagic arcana, Guiding Star), each
  *     backed by a one-use daily pool derived from the selection itself.
  *
+ * CASTING-TIME waivers ride the same machinery. Metamagic a caster adds as
+ * the spell is cast lengthens the cast, and some abilities waive only that,
+ * still spending the higher slot: the Arcane bloodline's Metamagic Adept, the
+ * arcanist's Metamixing exploit, and the magician bard's Metamagic Mastery
+ * performance. Arcane Apotheosis waives it at will with no pool
+ * ({@link castingTimeWaivedAtWill}). Each source says which of the two costs
+ * it waives (`waivesSlot`, `waivesCastingTime`): Meta-Rage is the one slot
+ * waiver that leaves the casting time alone.
+ *
  * PERMANENT applications have no pool at all: the theologian cleric's Domain
  * Secret picks one domain spell and one of nine named metamagic feats, and
  * that spell is modified from then on. Modeled as a per-spell waiver
@@ -33,7 +42,8 @@
  * ({@link domainSecretMetamagicFor}), so the feat shows on the row and its
  * levels never reach the slot math.
  *
- * Slot honesty stays intact throughout: only the SLOT cost is waived.
+ * Slot honesty stays intact throughout: only the slot cost and casting time
+ * are waived.
  * Heighten's effective-level (DC) bump is driven by the player-chosen levels
  * exactly as in the paid path (`metamagicEffectiveIncrease`), and every other
  * feat's DC stays at the base level.
@@ -49,6 +59,7 @@
 
 import {
   characterFreeMetamagicGrants,
+  collectGrantedFeatures,
   freeMetamagicGrantPoolId,
   metamagicDef,
   type DerivedResourcePool,
@@ -56,6 +67,7 @@ import {
 } from "@pf1/engine";
 import type { AppliedMetamagic, CharacterDoc, RefData } from "@pf1/schema";
 
+import { arcaneReservoirPool } from "./arcaneReservoirSpend.js";
 import { appliedMetamagicIncrease, metamagicSlotIncrease } from "./metamagic.js";
 import { drainResource, syncDerivedPools } from "./resources.js";
 
@@ -77,6 +89,10 @@ export interface FreeMetamagicSource {
    * stay permissive.
    */
   capsAtMaxSlot: boolean;
+  /** Engaging it drops the covered feat's slot increase. */
+  waivesSlot: boolean;
+  /** Engaging it drops the covered feat's casting-time increase. */
+  waivesCastingTime: boolean;
   /** Pool units one cast costs, for a single feat adding `increase` levels to a base-`baseLevel` spell. */
   costFor(baseLevel: number, increase: number): number;
   /**
@@ -94,6 +110,28 @@ export interface FreeMetamagicSource {
 const METAMAGIC_MASTERY_TAG = "metamagicMastery";
 const BLOODRAGE_TAG = "bloodrage";
 const PHRENIC_POOL_TAG = "phrenicPool";
+const BARDIC_PERFORMANCE_TAG = "bardicPerformance";
+
+/** Sorcerer bloodline power grant ids, matched across wildblooded mutations of the Arcane bloodline. */
+const METAMAGIC_ADEPT_ID = /^bloodline:[^:]+:metamagicAdept$/;
+const ARCANE_APOTHEOSIS_ID = /^bloodline:[^:]+:arcaneApotheosis$/;
+
+/**
+ * Arcane Apotheosis (sorcerer Arcane bloodline, 20th): "you can add any
+ * metamagic feats that you know to your spells without increasing their
+ * casting time, although you must still expend higher-level spell slots."
+ * At will, so no pool and nothing to arm.
+ */
+export function castingTimeWaivedAtWill(
+  doc: CharacterDoc,
+  refData: RefData,
+  casterTag: string,
+): boolean {
+  if (casterTag !== "sorcerer") return false;
+  return collectGrantedFeatures(doc, refData).some(
+    (g) => g.classTag === "sorcerer" && ARCANE_APOTHEOSIS_ID.test(g.grant.featureId),
+  );
+}
 
 function poolByFeatureTag(
   refData: RefData,
@@ -131,6 +169,8 @@ export function freeMetamagicSources(
         capsAtMaxSlot: true,
         // CRB: one daily use, plus one more per level above 1 the feat adds.
         costFor: (_baseLevel, increase) => Math.max(1, increase),
+        waivesSlot: true,
+        waivesCastingTime: true,
         note: "Apply one metamagic feat you know to a spell as you cast it, at no change to its level or casting time. Costs 1 use, plus 1 more for each slot level above 1 the feat would add.",
       });
     }
@@ -147,6 +187,8 @@ export function freeMetamagicSources(
           pool,
           unit: "round",
           capsAtMaxSlot: false,
+          waivesSlot: true,
+          waivesCastingTime: false,
           // ACG: rounds equal to twice the spell's would-be adjusted level, min 2.
           costFor: (baseLevel, increase) => Math.max(2, 2 * (baseLevel + increase)),
           note: "Apply one metamagic feat you know to a bloodrager spell without raising the slot it spends. The casting time still increases as normal. Costs bloodrage rounds equal to twice the spell's adjusted level, minimum 2.",
@@ -164,12 +206,78 @@ export function freeMetamagicSources(
         pool,
         unit: "point",
         capsAtMaxSlot: true,
+        waivesSlot: true,
+        waivesCastingTime: true,
         // OA: "double the number of levels by which the feat normally
         // increases a spell's level (minimum 2 points)".
         costFor: (_baseLevel, increase) => Math.max(2, 2 * increase),
         featSlugs: new Set(slugs),
         note: `Apply ${slugs.map((s) => metamagicDef(s)?.name ?? s).join(" or ")} to this spell without raising its level or casting time, for 2 phrenic pool points per level the feat would have added (minimum 2).`,
       });
+    }
+  }
+  // Metamagic Adept (APG, Arcane bloodline, 3rd): "apply any one metamagic
+  // feat she knows to a spell she is about to cast without increasing the
+  // casting time. She must still expend a higher-level spell slot." Arcane
+  // Apotheosis makes it moot, so it isn't offered alongside.
+  if (casterTag === "sorcerer" && !castingTimeWaivedAtWill(doc, refData, casterTag)) {
+    const pool = derived.find((p) => p.classTag === "sorcerer" && METAMAGIC_ADEPT_ID.test(p.id));
+    if (pool) {
+      out.push({
+        id: "metamagic-adept",
+        label: "Metamagic Adept",
+        pool,
+        unit: "use",
+        capsAtMaxSlot: false,
+        waivesSlot: false,
+        waivesCastingTime: true,
+        costFor: () => 1,
+        note: "Apply one metamagic feat you know as you cast, with no extra casting time. You still spend the higher-level slot. Costs 1 use.",
+      });
+    }
+  }
+  // Metamixing (ACG, arcanist exploit): "expend 1 point from her arcane
+  // reservoir to add a metamagic feat that she knows to a spell as she casts
+  // it without affecting the casting time."
+  if (casterTag === "arcanist" && (doc.build.arcanistExploits ?? []).includes("metamixing")) {
+    const pool = arcaneReservoirPool(derived);
+    if (pool) {
+      out.push({
+        id: "metamixing",
+        label: "Metamixing",
+        pool,
+        unit: "point",
+        capsAtMaxSlot: false,
+        waivesSlot: false,
+        waivesCastingTime: true,
+        costFor: () => 1,
+        note: "Add one metamagic feat you know as you cast, with no extra casting time. You still spend the higher-level slot. Costs 1 arcane reservoir point.",
+      });
+    }
+  }
+  // Magician Metamagic Mastery (APG, bard archetype, 14th): "use performance
+  // to apply a metamagic feat to a spell he is about to cast without
+  // increasing the casting time. The bard must still expend a higher-level
+  // slot ... This causes the performance to immediately end." Starting a
+  // performance spends its first round, and it ends there.
+  if (casterTag === "bard") {
+    const classLevel = doc.identity.classes.find((c) => c.tag === "bard")?.level ?? 0;
+    const hasArchetype = (doc.build.archetypes ?? []).includes("bard:magician");
+    if (classLevel >= 14 && hasArchetype) {
+      const pool = poolByFeatureTag(refData, derived, BARDIC_PERFORMANCE_TAG, "bard");
+      if (pool) {
+        out.push({
+          id: "magician-metamagic-mastery",
+          label: "Metamagic Mastery",
+          pool,
+          unit: "round",
+          capsAtMaxSlot: false,
+          waivesSlot: false,
+          waivesCastingTime: true,
+          costFor: () => 1,
+          note: "Start a performance that applies one metamagic feat as you cast, with no extra casting time, and ends at once. You still spend the higher-level slot. Costs 1 round of bardic performance.",
+        });
+      }
     }
   }
   for (const grant of characterFreeMetamagicGrants(doc)) {
@@ -183,6 +291,8 @@ export function freeMetamagicSources(
       pool,
       unit: "use",
       capsAtMaxSlot: false,
+      waivesSlot: true,
+      waivesCastingTime: true,
       // Every grant is a flat once-a-day application, whatever the feat adds.
       costFor: () => 1,
       featSlugs: new Set(grant.featSlugs),
@@ -202,8 +312,9 @@ export function freeMetamagicRemaining(doc: CharacterDoc, source: FreeMetamagicS
  * One spell row's free-application state for a single source, resolved for the
  * UI. `armed` is the player's transient "cast this one free" toggle;
  * `engaged` is armed AND currently valid, and is the only flag that changes
- * any number: the covered feat's slot increase drops out of the cast and the
- * pool is spent on the cast click.
+ * any number: the covered feat's slot increase and/or casting-time increase
+ * (per the source) drops out of the cast and the pool is spent on the cast
+ * click.
  */
 export interface FreeMetamagicOffer {
   source: FreeMetamagicSource;
@@ -215,20 +326,21 @@ export interface FreeMetamagicOffer {
   cost: number | null;
   /** Why the free application cannot take effect (independent of `armed`). */
   blocked?: string;
-  /** Armed and valid: waive `waived`'s slot increase, spend the pool on cast. */
+  /** Armed and valid: waive `waived`'s costs, spend the pool on cast. */
   engaged: boolean;
-  /** The applied slug this offer waives when engaged; empty otherwise. */
+  /** The applied slug this offer covers when engaged; empty otherwise. */
   waived: readonly string[];
 }
 
 /**
  * Resolve a row's offer against one source. Arming with no covered feat
- * applied is allowed (it relaxes the chip cap so the player can pick a feat
- * the paid path couldn't afford) but engages nothing until exactly one is —
- * every modeled ability applies "any ONE metamagic feat".
+ * applied is allowed (for a slot waiver it relaxes the chip cap so the player
+ * can pick a feat the paid path couldn't afford) but engages nothing until
+ * exactly one is — every modeled ability applies "any ONE metamagic feat".
  *
- * `alreadyWaived` are slugs an earlier engaged offer on the same row already
- * covers, so two sources never both charge for the same feat.
+ * `alreadyWaived` are slugs earlier sources on the same row already cover
+ * for everything this source would waive, so two sources never both charge
+ * for the same feat.
  */
 export function freeMetamagicOffer(opts: {
   doc: CharacterDoc;
@@ -282,16 +394,24 @@ export interface FreeMetamagicPlan {
   offers: FreeMetamagicOffer[];
   /** Slugs whose slot increase drops out of the cast (engaged offers + Domain Secret). */
   waived: ReadonlySet<string>;
+  /** Slugs added as the spell is cast without lengthening it (see `CastTimeMetamagic`). */
+  castingTimeWaived: ReadonlySet<string>;
 }
 
 /** An empty plan, so a row with no free applications shares one stable shape. */
-export const NO_FREE_METAMAGIC: FreeMetamagicPlan = { offers: [], waived: new Set() };
+export const NO_FREE_METAMAGIC: FreeMetamagicPlan = {
+  offers: [],
+  waived: new Set(),
+  castingTimeWaived: new Set(),
+};
 
 /**
  * Resolve every source for one row in order, threading each engaged offer's
- * waiver into the next so two abilities never pay for the same feat.
- * `permanentlyWaived` seeds the set with the spell's Domain Secret feats,
- * which cost nothing and are never armed.
+ * waivers into the next so two abilities never pay for the same feat.
+ * `permanentlyWaived` seeds both sets with the spell's Domain Secret feats,
+ * which cost nothing and are never armed; `castingTimeAlwaysWaived` (Arcane
+ * Apotheosis, see {@link castingTimeWaivedAtWill}) seeds the casting-time set
+ * with every applied feat.
  */
 export function freeMetamagicPlan(opts: {
   doc: CharacterDoc;
@@ -301,11 +421,33 @@ export function freeMetamagicPlan(opts: {
   maxSlotLevel: number;
   armedIds: ReadonlySet<string>;
   permanentlyWaived?: ReadonlySet<string>;
+  castingTimeAlwaysWaived?: boolean;
 }): FreeMetamagicPlan {
-  const { doc, sources, baseLevel, applied, maxSlotLevel, armedIds, permanentlyWaived } = opts;
+  const {
+    doc,
+    sources,
+    baseLevel,
+    applied,
+    maxSlotLevel,
+    armedIds,
+    permanentlyWaived,
+    castingTimeAlwaysWaived,
+  } = opts;
   const waived = new Set<string>(permanentlyWaived ?? []);
+  const castingTimeWaived = new Set<string>(
+    castingTimeAlwaysWaived ? applied.map((a) => a.slug) : (permanentlyWaived ?? []),
+  );
   const offers: FreeMetamagicOffer[] = [];
   for (const source of sources) {
+    const alreadyWaived = new Set(
+      applied
+        .map((a) => a.slug)
+        .filter(
+          (slug) =>
+            (!source.waivesSlot || waived.has(slug)) &&
+            (!source.waivesCastingTime || castingTimeWaived.has(slug)),
+        ),
+    );
     const offer = freeMetamagicOffer({
       doc,
       source,
@@ -313,12 +455,15 @@ export function freeMetamagicPlan(opts: {
       applied,
       maxSlotLevel,
       armed: armedIds.has(source.id),
-      alreadyWaived: waived,
+      alreadyWaived,
     });
-    for (const slug of offer.waived) waived.add(slug);
+    for (const slug of offer.waived) {
+      if (source.waivesSlot) waived.add(slug);
+      if (source.waivesCastingTime) castingTimeWaived.add(slug);
+    }
     offers.push(offer);
   }
-  return { offers, waived };
+  return { offers, waived, castingTimeWaived };
 }
 
 /** "use" / "uses" / "round" / "rounds" for a count. */

@@ -14,11 +14,13 @@ import { spellDCAdjustment, srCheckBonus, srCheckDetail } from "../model/spellDC
 import { detectSummonSpell, summonHelperHref } from "../model/summonLink.js";
 import { useSpellBonuses } from "../state/spellBonuses.js";
 import {
-  formatCastingTime,
+  type CastTimeMetamagic,
   formatSpellCoverage,
   formatSpellComponents,
   formatSpellDuration,
   formatSpellRange,
+  type SpellCastingTime,
+  spellCastingTime,
   spellDamageParts,
 } from "../model/spellStats.js";
 
@@ -78,6 +80,11 @@ function damageLabel(part: { text: string; types: string[]; count?: number }): s
  * text on hover, so a feat whose benefit the sheet can't compute is visible
  * rather than silently dropped.
  *
+ * `castTime` marks metamagic added as the spell is cast (the spontaneous and
+ * hybrid panels): the casting time then lengthens, unless an ability waives
+ * it for the feats in `castTime.waived`. Quicken Spell's swift action shows
+ * either way.
+ *
  * The sheet's Spell Focus / Spell Penetration-family bonuses come from
  * `useSpellBonuses` (see `state/spellBonuses.tsx` for why a context): the DC
  * chip silently folds the matching school bonus in (the details Save row
@@ -91,6 +98,7 @@ export function SpellDetail({
   casterLevel,
   slotLevel,
   metamagic,
+  castTime,
 }: {
   spell: Spell;
   spellLevel: number;
@@ -98,6 +106,7 @@ export function SpellDetail({
   casterLevel: number;
   slotLevel?: number;
   metamagic?: AppliedMetamagic[];
+  castTime?: CastTimeMetamagic;
 }) {
   const { spellDCs, clChecks, summonFeats } = useSpellBonuses();
   const save = spellSave(spell);
@@ -116,7 +125,7 @@ export function SpellDetail({
   );
   const applied = useMemo(() => resolveAppliedMetamagic(metamagic), [metamagic]);
 
-  const castingTime = formatCastingTime(spell);
+  const castingTime = spellCastingTime(spell, metamagic, castTime);
   const range = formatSpellRange(spell, casterLevel, fx);
   const damage = spellDamageParts(spell, casterLevel, fx);
   const summonSpell = detectSummonSpell(spell.name);
@@ -141,7 +150,11 @@ export function SpellDetail({
     <>
       {hasStrip && (
         <div className="spell-strip">
-          {castingTime && <span className="spell-chip">{castingTime}</span>}
+          {castingTime && (
+            <span className="spell-chip" title={castingTime.note ?? undefined}>
+              {castingTime.text}
+            </span>
+          )}
           {range && <span className="spell-chip">{range}</span>}
           {dc !== null && (
             <span className="spell-chip is-save" title={save!.description}>
@@ -215,7 +228,7 @@ function SpellDetailBody({
   spell: Spell;
   spellLevel: number;
   casterLevel: number;
-  castingTime: string | null;
+  castingTime: SpellCastingTime | null;
   range: string | null;
   damage: ReturnType<typeof spellDamageParts>;
   dc: number | null;
@@ -237,7 +250,10 @@ function SpellDetailBody({
       {castingTime && (
         <div className="spell-detail-row">
           <span className="spell-detail-label">Casting Time</span>
-          <span className="spell-detail-value">{castingTime}</span>
+          <span className="spell-detail-value">
+            {castingTime.text}
+            {castingTime.note && <span className="spell-detail-fine">{castingTime.note}</span>}
+          </span>
         </div>
       )}
       {range && (

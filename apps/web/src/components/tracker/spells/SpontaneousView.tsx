@@ -11,6 +11,7 @@ import type { AppliedMetamagic, CharacterDoc } from "@pf1/schema";
 
 import { spellLevelMap } from "../../../model/preparedSpells.js";
 import {
+  castingTimeWaivedAtWill,
   freeMetamagicPlan,
   freeMetamagicSources,
   freeMetamagicSpendMessage,
@@ -125,9 +126,9 @@ export function SpontaneousView({
   const [castMetamagic, setCastMetamagic] = useState<Record<string, AppliedMetamagic[]>>({});
   const maxSlotLevel = status.length > 0 ? status[status.length - 1]!.level : 0;
   const remainingByLevel = new Map(status.map((s) => [s.level, s.remaining]));
-  // Resource-spend free metamagic (Meta-Rage here): a transient per-spell
-  // "cast this one free" arm, spending the backing pool on the Cast click —
-  // see `model/freeMetamagic.ts`.
+  // Resource-spend free metamagic (Meta-Rage, Metamagic Adept, ...): a
+  // transient per-spell "cast this one free" arm, spending the backing pool on
+  // the Cast click — see `model/freeMetamagic.ts`.
   const derivedPools = useMemo(
     () => deriveResourcePools(doc, refData, sheet.abilities, sheet.abilityDCs),
     [doc, refData, sheet.abilities, sheet.abilityDCs],
@@ -137,6 +138,10 @@ export function SpontaneousView({
     [doc, refData, casterTag, derivedPools],
   );
   const grantedSlugs = useMemo(() => grantedMetamagicSlugs(freeSources), [freeSources]);
+  const castingTimeAlwaysWaived = useMemo(
+    () => castingTimeWaivedAtWill(doc, refData, casterTag),
+    [doc, refData, casterTag],
+  );
   // Armed sources, keyed `<spell id>:<source id>` — a magus can hold several
   // one-a-day arcana at once, each its own chip on the row.
   const [freeArmed, setFreeArmed] = useState<Record<string, boolean>>({});
@@ -311,6 +316,7 @@ export function SpontaneousView({
                       armedIds: new Set(
                         freeSources.filter((s) => freeArmed[`${sp.id}:${s.id}`]).map((s) => s.id),
                       ),
+                      castingTimeAlwaysWaived,
                     });
                     const castLevel =
                       level + paidMetamagicSlotIncrease(applied, discount.amount, freePlan);
@@ -352,6 +358,7 @@ export function SpontaneousView({
                               abilityMod={abilityMod}
                               casterLevel={casterLevel}
                               metamagic={applied}
+                              castTime={{ waived: freePlan.castingTimeWaived }}
                             />
                           )}
                           <MetamagicControl
