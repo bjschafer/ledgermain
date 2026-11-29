@@ -126,6 +126,10 @@ const APPLIED_TARGETS = new Set<string>([
  *   and its archetype reflavors, keyed by the weapon's vendored, normalized
  *   `.weaponGroups` — see `weapon-groups.ts`'s
  *   `normalizeWeaponGroup`/`WEAPON_GROUPS`) in computeWeaponAttacks.
+ * - `cmb.weapon.<group>` / `cmd.weapon.<group>` — a maneuver made with a
+ *   weapon of that group, and CMD against an attempt to disarm or sunder one
+ *   (Weapon Training), keyed like `attack.weapon.<group>`. This engine's own
+ *   convention.
  * - `dr.<bypass>` / `eres.<energy>` / `imm.<damageType>` /
  *   `immEffect.<effect>` — qualified DR, energy resistance, damage-type
  *   immunity, and immunity to something that isn't damage (computeDefenses).
@@ -148,6 +152,8 @@ const APPLIED_TARGET_PREFIXES = [
   "skill.",
   "attack.weapon.",
   "damage.weapon.",
+  "cmb.weapon.",
+  "cmd.weapon.",
   "dr.",
   "eres.",
   "imm.",

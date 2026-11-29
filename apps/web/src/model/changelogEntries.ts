@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-weapon-training-maneuvers",
+    date: "2026-11-29",
+    title: "Weapon training counts on maneuvers with your trained weapons",
+    note: "A fighter's weapon training bonus now adds to combat maneuvers made with a weapon from a trained group, and to CMD against attempts to disarm or sunder that weapon. Each trained weapon's attack line shows a Maneuvers row with its own CMB and its CMD against disarm and sunder.",
+  },
+  {
     id: "2026-11-28-spontaneous-metamagic-casting-time",
     date: "2026-11-28",
     title: "Metamagic you add as you cast shows its longer casting time",

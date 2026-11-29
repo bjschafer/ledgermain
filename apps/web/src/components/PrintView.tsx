@@ -245,6 +245,9 @@ export function PrintView({
                       {atk.bypass ? (
                         <span className="print-attack-bypass">Bypasses DR: {atk.bypass}</span>
                       ) : null}
+                      {atk.maneuvers ? (
+                        <span className="print-attack-bypass">{atk.maneuvers}</span>
+                      ) : null}
                     </td>
                     <td className="num">
                       {atk.attack}

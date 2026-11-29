@@ -39,6 +39,7 @@ import type {
   SaveTier,
   SizeId,
   WeaponInstance,
+  WeaponManeuvers,
   WornArmor,
 } from "@pf1/schema";
 import { ABILITY_IDS } from "@pf1/schema";
@@ -75,7 +76,7 @@ import { computeKineticBlasts } from "./kinetic-blast.js";
 import { KINETICIST_ELEMENTS } from "./kineticist-elements.js";
 import { ORACLE_MYSTERIES } from "./oracle-mysteries.js";
 import { resolveSave } from "./save-categories.js";
-import { maneuverConditionalTotals } from "./maneuver-categories.js";
+import { maneuverCategoryLabel, maneuverConditionalTotals } from "./maneuver-categories.js";
 import { acConditionalTotals, type ScopedAcModifier } from "./ac-categories.js";
 import { computeSenses } from "./senses.js";
 import {
@@ -1886,6 +1887,19 @@ function computeBab(
 }
 
 /**
+ * What a CMB/CMD total is built from, kept so a weapon's own maneuver lines
+ * can be re-stacked against the same modifiers as the headline ones.
+ */
+interface ManeuverBasis {
+  cmbFloor: number;
+  cmbUnconditional: CollectedModifier[];
+  cmbScoped: CollectedModifier[];
+  cmdFloor: number;
+  cmdUnconditional: CollectedModifier[];
+  cmdScoped: CollectedModifier[];
+}
+
+/**
  * Combat maneuver bonus, combat maneuver defense, and flat-footed CMD, with
  * the per-maneuver conditional lines a `Change.maneuverCategories` scope earns.
  */
@@ -1902,6 +1916,7 @@ function computeManeuvers(
   cmdFlatFooted: number;
   cmbConditionals: ConditionalTotal[];
   cmdConditionals: ConditionalTotal[];
+  basis: ManeuverBasis;
 } {
   const sizeSpecial = specialSizeMod(size);
   // A maneuver-scoped modifier (Change.maneuverCategories — "+2 on attempts
@@ -1931,12 +1946,9 @@ function computeManeuvers(
   const cmbBaseAbility = SIZE_LADDER.indexOf(size) <= SIZE_LADDER.indexOf("tiny") ? "dex" : "str";
   const cmbAbility = resolveSubstitution("cmb", cmbBaseAbility, abilityMods, substitutions);
   const cmbAbilityMod = cmbAbility.mod;
-  const cmb = bab + cmbAbilityMod + sizeSpecial + cmbStack.total;
-  const cmbConditionals = maneuverConditionalTotals(
-    bab + cmbAbilityMod + sizeSpecial,
-    cmbUnconditional,
-    cmbScoped,
-  );
+  const cmbFloor = bab + cmbAbilityMod + sizeSpecial;
+  const cmb = cmbFloor + cmbStack.total;
+  const cmbConditionals = maneuverConditionalTotals(cmbFloor, cmbUnconditional, cmbScoped);
 
   // CMD = 10 + BAB + Str + Dex + special size mod, auto-including any of the
   // eight RAW-named AC bonus types (CMD_AC_TYPES above), any "ac" PENALTY
@@ -1986,9 +1998,10 @@ function computeManeuvers(
   // above) — unlike "ac", nothing sets a non-Dex base here, since CMD has no
   // size-based substitution equivalent to CMB's Tiny-or-smaller rule.
   const cmdDexAbility = resolveSubstitution("cmd", "dex", abilityMods, substitutions);
-  const cmd = 10 + bab + strMod + cmdDexAbility.mod + sizeSpecial + cmdStack.total;
+  const cmdFloor = 10 + bab + strMod + cmdDexAbility.mod + sizeSpecial;
+  const cmd = cmdFloor + cmdStack.total;
   const cmdConditionals = maneuverConditionalTotals(
-    10 + bab + strMod + cmdDexAbility.mod + sizeSpecial,
+    cmdFloor,
     cmdUnconditionalMods,
     explicitCmdScoped,
   );
@@ -2012,7 +2025,78 @@ function computeManeuvers(
   const flatFootedCmdStack = resolveStack(flatFootedCmdMods);
   const cmdFlatFooted =
     10 + bab + strMod + flatFootedDexMod + sizeSpecial + flatFootedCmdStack.total;
-  return { cmb, cmd, cmdFlatFooted, cmbConditionals, cmdConditionals };
+  return {
+    cmb,
+    cmd,
+    cmdFlatFooted,
+    cmbConditionals,
+    cmdConditionals,
+    basis: {
+      cmbFloor,
+      cmbUnconditional,
+      cmbScoped,
+      cmdFloor,
+      cmdUnconditional: cmdUnconditionalMods,
+      cmdScoped: explicitCmdScoped,
+    },
+  };
+}
+
+/** The maneuvers that can target a weapon rather than its wielder. */
+const WEAPON_TARGETED_MANEUVERS = ["disarm", "sunder"] as const;
+
+/**
+ * A weapon's own maneuver totals, when a `cmb.weapon.<group>` or
+ * `cmd.weapon.<group>` bonus matches one of its group keys: CMB for a
+ * maneuver made with it, and CMD against an attempt to disarm or sunder it.
+ * A `cmd.weapon.<group>` bonus only ever applies to those two maneuvers, so
+ * it needs no `maneuverCategories` of its own.
+ */
+function weaponManeuvers(
+  basis: ManeuverBasis,
+  groupKeys: readonly string[],
+  collected: CollectedModifier[],
+): WeaponManeuvers | undefined {
+  const cmbMods = groupKeys.flatMap((g) => forTarget(collected, `cmb.weapon.${g}`));
+  const cmdMods = groupKeys.flatMap((g) => forTarget(collected, `cmd.weapon.${g}`));
+  if (cmbMods.length === 0 && cmdMods.length === 0) return undefined;
+
+  const cmbUnconditional = [
+    ...basis.cmbUnconditional,
+    ...cmbMods.filter((m) => (m.maneuverCategories?.length ?? 0) === 0),
+  ];
+  const cmbScoped = [
+    ...basis.cmbScoped,
+    ...cmbMods.filter((m) => (m.maneuverCategories?.length ?? 0) > 0),
+  ];
+  const cmb = basis.cmbFloor + resolveStack(cmbUnconditional).total;
+  const cmbConditionals = maneuverConditionalTotals(basis.cmbFloor, cmbUnconditional, cmbScoped);
+
+  // Re-stacked from scratch per maneuver, like `maneuverConditionalTotals`,
+  // but every one of the two gets a line: this is the weapon's own CMD for
+  // them, not a delta from the headline.
+  const byTotal = new Map<number, string[]>();
+  for (const key of WEAPON_TARGETED_MANEUVERS) {
+    const total =
+      basis.cmdFloor +
+      resolveStack([
+        ...basis.cmdUnconditional,
+        ...basis.cmdScoped.filter((m) => m.maneuverCategories?.includes(key)),
+        ...cmdMods,
+      ]).total;
+    const bucket = byTotal.get(total);
+    if (bucket) bucket.push(key);
+    else byTotal.set(total, [key]);
+  }
+  const cmd = [...byTotal.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([total, categories]) => ({
+      total,
+      categories,
+      labels: categories.map(maneuverCategoryLabel),
+    }));
+
+  return { cmb, ...(cmbConditionals.length > 0 ? { cmbConditionals } : {}), cmd };
 }
 
 /**
@@ -2300,7 +2384,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
   const ac = computeAc(doc, size, acAbility, collected, encumbrance);
 
   // CMB / CMD
-  const { cmb, cmd, cmdFlatFooted, cmbConditionals, cmdConditionals } = computeManeuvers(
+  const { cmb, cmd, cmdFlatFooted, cmbConditionals, cmdConditionals, basis } = computeManeuvers(
     bab,
     strMod,
     size,
@@ -2357,6 +2441,11 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     size,
     flurry,
   );
+  // `attacks` is `build.weapons` mapped one-to-one.
+  (doc.build.weapons ?? []).forEach((w, i) => {
+    const maneuvers = weaponManeuvers(basis, weaponGroupKeys(w), collected);
+    if (maneuvers) attacks[i]!.maneuvers = maneuvers;
+  });
 
   // The PC's own body's natural attacks (bite, claws, ...) from a racial
   // trait/class feature/archetype feature/feat grant — see

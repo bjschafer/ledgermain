@@ -6821,6 +6821,14 @@ input[type="text"].saved-roll-name:focus {
   color: var(--muted);
 }
 
+/* A weapon's own CMB/CMD line, on the flurry row's shape. Prose with numbers
+   in it, so it keeps the label's size rather than the sequence's weight. */
+.weapon-attack-maneuvers {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
 /* DR qualifiers this weapon overcomes, under its stat row. Only rendered for a
    weapon that overcomes something, so the common case costs no vertical space. */
 .weapon-attack-bypass {

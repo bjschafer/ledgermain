@@ -7,7 +7,11 @@ import { describe, expect, it } from "bun:test";
 
 import type { ResolvedWeaponAttack } from "@pf1/schema";
 
-import { misfireRangeLabel, weaponAttackSubLine } from "../src/model/weaponAttackDisplay.js";
+import {
+  misfireRangeLabel,
+  weaponAttackSubLine,
+  weaponManeuverLine,
+} from "../src/model/weaponAttackDisplay.js";
 
 function attack(overrides: Partial<ResolvedWeaponAttack> = {}): ResolvedWeaponAttack {
   return {
@@ -66,5 +70,27 @@ describe("weaponAttackSubLine()", () => {
   it("only shows the firearm fields that are actually present", () => {
     const line = weaponAttackSubLine(attack({ category: "ranged", firearm: { capacity: 6 } }));
     expect(line).toBe("Capacity 6");
+  });
+});
+
+describe("weaponManeuverLine()", () => {
+  it("is null without weapon-scoped maneuvers", () => {
+    expect(weaponManeuverLine(attack())).toBeNull();
+  });
+
+  it("reads CMB with its scoped totals, then one CMD per distinct total", () => {
+    const line = weaponManeuverLine(
+      attack({
+        maneuvers: {
+          cmb: 11,
+          cmbConditionals: [{ total: 13, categories: ["trip"], labels: ["trip"] }],
+          cmd: [
+            { total: 25, categories: ["disarm"], labels: ["disarm"] },
+            { total: 21, categories: ["sunder"], labels: ["sunder"] },
+          ],
+        },
+      }),
+    );
+    expect(line).toBe("CMB +11 (+13 trip) · CMD 25 vs. disarm · CMD 21 vs. sunder");
   });
 });

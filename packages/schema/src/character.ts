@@ -4173,6 +4173,26 @@ export interface ResolvedWeaponAttack {
      */
     touchRangeFt?: number;
   };
+  /**
+   * Combat maneuvers made with this weapon, and attempts to disarm or sunder
+   * it, when a bonus scoped to its weapon group (a fighter's weapon training)
+   * moves them off the sheet's own `cmb`/`cmd`. Omitted when none applies.
+   */
+  maneuvers?: WeaponManeuvers;
+}
+
+/** A weapon's own combat maneuver totals: see `ResolvedWeaponAttack.maneuvers`. */
+export interface WeaponManeuvers {
+  /** CMB for a combat maneuver made with this weapon (disarm, sunder, trip). */
+  cmb: number;
+  /** `DerivedSheet.cmbConditionals` restated for a maneuver made with this weapon. */
+  cmbConditionals?: ConditionalTotal[];
+  /**
+   * CMD against an attempt to disarm or sunder this weapon, one entry per
+   * distinct total, highest first. Covers only those two maneuvers; every
+   * other maneuver reads the sheet's own `cmd`/`cmdConditionals`.
+   */
+  cmd: ConditionalTotal[];
 }
 
 /** Which of the two Flurry of Blows class features a character has. */

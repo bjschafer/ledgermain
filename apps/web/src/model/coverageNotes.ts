@@ -62,10 +62,6 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     note: 'The nine "unique" patrons are shown but not applied: the hex one grants, the theme you pick under it, and the spells it swaps in are yours to apply by hand.',
   },
   {
-    category: "Weapon training maneuvers",
-    note: "A fighter's weapon training bonus on combat maneuvers made with a trained weapon is not added to CMB: apply it at the table. Its CMD bonus against disarm and sunder shows the best trained group's bonus, whatever weapon is in hand.",
-  },
-  {
     category: "Monk flurry weapon lists",
     note: "An archetype that trades what a flurry may be swung with is not reflected in the flurry line: a zen archer's bow, a far strike monk's thrown weapons, and a sacred fist warpriest's fists carry no flurry sequence of their own.",
   },

@@ -50,7 +50,7 @@ import {
   spellSlotsByLevel,
   storedClassTag,
 } from "./spellcasting.js";
-import { weaponAttackSubLine } from "./weaponAttackDisplay.js";
+import { weaponAttackSubLine, weaponManeuverLine } from "./weaponAttackDisplay.js";
 
 export interface PrintHeader {
   name: string;
@@ -110,6 +110,8 @@ export interface PrintAttack {
    * sequence, not an annotation on the normal one.
    */
   flurry?: string;
+  /** This weapon's own maneuver totals, from `weaponManeuverLine`. */
+  maneuvers?: string;
 }
 
 export interface PrintSkill {
@@ -497,6 +499,7 @@ export function buildPrintSheet(
         const dmgStr =
           [atk.damageDice, bonusStr].filter(Boolean).join("") || signed(atk.damageBonus.total);
         const sub = weaponAttackSubLine(atk);
+        const maneuvers = weaponManeuverLine(atk);
         return {
           name: atk.name,
           attack: signedSequence(atk.attack.total, atk.attack.iteratives),
@@ -505,6 +508,7 @@ export function buildPrintSheet(
           ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
           ...(atk.drBypass?.length ? { bypass: bypassLine(atk.drBypass) } : {}),
           ...(sub ? { sub } : {}),
+          ...(maneuvers ? { maneuvers } : {}),
         };
       }),
       // Blasts share the weapon table rather than getting a section of their

@@ -47,7 +47,7 @@ import { senseChipLabel, senseTip } from "../model/sensesDisplay.js";
 import { skillBreakdownComponents } from "../model/skillBreakdown.js";
 import { groupSituationalNotes } from "../model/situationalNotes.js";
 import { sheetSkillView } from "../model/sheetSkills.js";
-import { weaponAttackSubLine } from "../model/weaponAttackDisplay.js";
+import { weaponAttackSubLine, weaponManeuverLine } from "../model/weaponAttackDisplay.js";
 import { AbilityDcList } from "./AbilityDcList.js";
 import { CopyButton } from "./CopyButton.js";
 import { HomebrewBadge } from "./HomebrewBadge.js";
@@ -616,6 +616,7 @@ export function Sheet({
               // the attacks array lines up index-for-index with `sheet.attacks`.
               const baseAtk = baseline.attacks[i];
               const subLine = weaponAttackSubLine(atk);
+              const maneuverLine = weaponManeuverLine(atk);
               return (
                 <div key={i} className="weapon-attack-row">
                   <span className="weapon-attack-name">
@@ -678,6 +679,15 @@ export function Sheet({
                         text={d20Formula(atk.flurry)}
                         label={`${atk.name} flurry`}
                       />
+                    </div>
+                  ) : null}
+                  {/* Maneuvers made with this weapon, and its CMD against
+                      disarm and sunder, when weapon training moves them off
+                      the CMB and CMD seals. */}
+                  {maneuverLine ? (
+                    <div className="weapon-attack-flurry">
+                      <span className="weapon-attack-bypass-label">Maneuvers</span>
+                      <span className="weapon-attack-maneuvers">{maneuverLine}</span>
                     </div>
                   ) : null}
                   {/* Why the threat range is wider than the weapon's own —

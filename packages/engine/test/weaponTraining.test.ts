@@ -35,6 +35,7 @@ function makeDoc(over: {
   archetypes?: string[];
   weapons: WeaponInstance[];
   gear?: ItemInstance[];
+  feats?: string[];
 }): CharacterDoc {
   return {
     schemaVersion: 1,
@@ -49,7 +50,7 @@ function makeDoc(over: {
     },
     abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     build: {
-      feats: [],
+      feats: over.feats ?? [],
       skillRanks: {},
       classFeatureChoices: [],
       spells: { known: [] },
@@ -192,32 +193,79 @@ function itemId(name: string): string {
   return entry[0];
 }
 
-function disarmCmd(doc: CharacterDoc): number | undefined {
-  return compute(doc, ref).cmdConditionals?.find((c) => c.categories.includes("disarm"))?.total;
+function featId(name: string): string {
+  const entry = Object.entries(ref.feats).find(([, f]) => f.name === name);
+  if (!entry) throw new Error(`feat not found: ${name}`);
+  return entry[0];
 }
 
-// CRB p. 56: the weapon training bonus "also applies to the fighter's Combat
-// Maneuver Defense when defending against disarm and sunder attempts made
-// against weapons from this group".
-describe("Weapon Training CMD vs disarm and sunder", () => {
-  it("carries the best picked tier: +2 at L9 with bows (+2) and hammers (+1)", () => {
-    const doc = makeDoc({
-      fighterLevel: 9,
-      weaponTrainingGroups: ["bows", "hammers"],
-      weapons: [longbow, warhammer],
-    });
-    const sheet = compute(doc, ref);
-    // 10 + BAB 9, no Str/Dex: headline CMD is untouched.
-    expect(sheet.cmd).toBe(19);
-    const line = sheet.cmdConditionals?.find((c) => c.categories.includes("disarm"));
-    expect(line?.total).toBe(21);
-    expect(line?.categories).toEqual(["disarm", "sunder"]);
+const longsword: WeaponInstance = {
+  name: "Longsword",
+  attackAbility: "str",
+  damageDice: "1d8",
+  category: "melee",
+  weaponGroups: ["bladesHeavy"],
+};
+
+// CRB p. 56: "A fighter also adds this bonus to any combat maneuver checks
+// made with weapons from this group. This bonus also applies to the fighter's
+// Combat Maneuver Defense when defending against disarm and sunder attempts
+// made against weapons from this group." Fighter 9, all abilities 10: BAB 9,
+// so CMB 9 and CMD 19.
+describe("Weapon Training on combat maneuvers", () => {
+  const doc = makeDoc({
+    fighterLevel: 9,
+    weaponTrainingGroups: ["bows", "hammers"],
+    weapons: [longbow, warhammer, longsword],
   });
 
-  it("no line before weapon training unlocks", () => {
-    expect(
-      disarmCmd(makeDoc({ fighterLevel: 4, weaponTrainingGroups: ["bows"], weapons: [longbow] })),
-    ).toBeUndefined();
+  it("each trained weapon carries its own tier on CMB and CMD vs disarm/sunder", () => {
+    const sheet = compute(doc, ref);
+    // bows +2: CMB 9 + 2, CMD 19 + 2
+    expect(sheet.attacks[0]!.maneuvers).toEqual({
+      cmb: 11,
+      cmd: [{ total: 21, categories: ["disarm", "sunder"], labels: ["disarm", "sunder"] }],
+    });
+    // hammers +1
+    expect(sheet.attacks[1]!.maneuvers).toEqual({
+      cmb: 10,
+      cmd: [{ total: 20, categories: ["disarm", "sunder"], labels: ["disarm", "sunder"] }],
+    });
+  });
+
+  it("an untrained weapon and the headline CMB/CMD are untouched", () => {
+    const sheet = compute(doc, ref);
+    expect(sheet.attacks[2]!.maneuvers).toBeUndefined();
+    expect(sheet.cmb).toBe(9);
+    expect(sheet.cmd).toBe(19);
+    expect(sheet.cmbConditionals).toBeUndefined();
+    expect(sheet.cmdConditionals).toBeUndefined();
+  });
+
+  it("maneuver-scoped bonuses restate on top of the weapon's CMB", () => {
+    // Improved Trip (CRB p. 131): +2 on checks to trip, +2 CMD vs trip.
+    const sheet = compute(
+      makeDoc({
+        fighterLevel: 9,
+        weaponTrainingGroups: ["hammers"],
+        weapons: [warhammer],
+        feats: [featId("Improved Trip")],
+      }),
+      ref,
+    );
+    // hammers +2 at L9 as the only pick: trip with the warhammer is 9 + 2 + 2.
+    expect(sheet.attacks[0]!.maneuvers?.cmb).toBe(11);
+    expect(sheet.attacks[0]!.maneuvers?.cmbConditionals).toEqual([
+      { total: 13, categories: ["trip"], labels: ["trip"] },
+    ]);
+  });
+
+  it("nothing before weapon training unlocks", () => {
+    const sheet = compute(
+      makeDoc({ fighterLevel: 4, weaponTrainingGroups: ["bows"], weapons: [longbow] }),
+      ref,
+    );
+    expect(sheet.attacks[0]!.maneuvers).toBeUndefined();
   });
 });
 
@@ -255,8 +303,13 @@ describe("Gloves of Dueling", () => {
       weapons: [longbow, warhammer],
       gear: [gloves],
     });
-    expect(compute(doc, ref).cmd).toBe(19);
-    expect(disarmCmd(doc)).toBe(27);
+    const sheet = compute(doc, ref);
+    expect(sheet.cmd).toBe(19);
+    expect(sheet.attacks[0]!.maneuvers?.cmd[0]?.total).toBe(27);
+    // hammers: 19 + WT 1 + 2 + 4
+    expect(sheet.attacks[1]!.maneuvers?.cmd[0]?.total).toBe(26);
+    // The raise reaches CMB too: 9 + WT 2 + 2.
+    expect(sheet.attacks[0]!.maneuvers?.cmb).toBe(13);
   });
 
   it("without weapon training only the +4 CMD applies", () => {
@@ -264,6 +317,9 @@ describe("Gloves of Dueling", () => {
     const doc = makeDoc({ fighterLevel: 4, weapons: [longbow], gear: [gloves] });
     const sheet = compute(doc, ref);
     expect(sheet.attacks[0]!.attack.total).toBe(compute(base, ref).attacks[0]!.attack.total);
-    expect(disarmCmd(doc)).toBe(sheet.cmd + 4);
+    expect(sheet.attacks[0]!.maneuvers).toBeUndefined();
+    expect(sheet.cmdConditionals?.find((c) => c.categories.includes("disarm"))?.total).toBe(
+      sheet.cmd + 4,
+    );
   });
 });
