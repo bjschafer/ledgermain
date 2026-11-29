@@ -127,8 +127,106 @@ const ARMOR_PROF_MEDIUM_SLUG = "armor-proficiency-medium";
 const ARMOR_PROF_HEAVY_SLUG = "armor-proficiency-heavy";
 const SHIELD_PROF_SLUG = "shield-proficiency";
 const TOWER_SHIELD_PROF_SLUG = "tower-shield-proficiency";
-const CATCH_OFF_GUARD_SLUG = "catch-off-guard";
-const THROW_ANYTHING_SLUG = "throw-anything";
+
+/**
+ * Feats that waive the improvised-weapon attack penalty (CRB p. 144), with the
+ * categories each covers: Catch Off-Guard melee, Throw Anything ranged,
+ * Improvised Weapon Mastery and Improvisational Focus both.
+ */
+const IMPROVISED_WEAPON_WAIVER_FEATS: Readonly<Record<string, "melee" | "ranged" | "all">> = {
+  "catch-off-guard": "melee",
+  "throw-anything": "ranged",
+  "improvised-weapon-mastery": "all",
+  "improvisational-focus": "all",
+};
+
+/** Halfling alternate racial trait Resourceful: "do not take any penalties for using improvised weapons." */
+const RESOURCEFUL_RACIAL_TRAIT_ID = "tf7HYWI0ohY5oSpe";
+
+/**
+ * A class or archetype feature whose own text waives the improvised-weapon
+ * attack penalty, including features that hand over one of the waiving feats
+ * as a bonus feat. `minLevel` is a level in `classTag`; `archetypeId` must be
+ * selected when present. Scope follows the feature's wording.
+ */
+interface ImprovisedWeaponWaiver {
+  classTag: string;
+  archetypeId?: string;
+  minLevel: number;
+  scope: "melee" | "ranged" | "all";
+}
+
+const IMPROVISED_WEAPON_CLASS_WAIVERS: readonly ImprovisedWeaponWaiver[] = [
+  // Breaker barbarian, Battle Scavenger: "suffers no penalty on attack rolls
+  // when using an improvised weapon or a weapon with the broken condition."
+  // The broken-weapon half has no flag of its own.
+  { classTag: "barbarian", archetypeId: "barbarian:breaker", minLevel: 3, scope: "all" },
+  {
+    classTag: "barbarianUnchained",
+    archetypeId: "barbarianUnchained:breaker",
+    minLevel: 3,
+    scope: "all",
+  },
+  // Feral gnasher: Throw Anything at 2nd, Improvised Weapon Mastery at 5th.
+  { classTag: "barbarian", archetypeId: "barbarian:feral-gnasher", minLevel: 2, scope: "ranged" },
+  { classTag: "barbarian", archetypeId: "barbarian:feral-gnasher", minLevel: 5, scope: "all" },
+  {
+    classTag: "barbarianUnchained",
+    archetypeId: "barbarianUnchained:feral-gnasher",
+    minLevel: 2,
+    scope: "ranged",
+  },
+  {
+    classTag: "barbarianUnchained",
+    archetypeId: "barbarianUnchained:feral-gnasher",
+    minLevel: 5,
+    scope: "all",
+  },
+  // Wildborn: "gains Improved Unarmed Strike and Catch Off-Guard as bonus
+  // feats at 1st level."
+  { classTag: "barbarian", archetypeId: "barbarian:wildborn", minLevel: 1, scope: "melee" },
+  {
+    classTag: "barbarianUnchained",
+    archetypeId: "barbarianUnchained:wildborn",
+    minLevel: 1,
+    scope: "melee",
+  },
+  // Cad fighter 3: "gains the Catch Off-Guard feat."
+  { classTag: "fighter", archetypeId: "fighter:cad", minLevel: 3, scope: "melee" },
+  // Okeno liberator 4: "gains Catch Off-Guard as a bonus feat."
+  { classTag: "rogue", archetypeId: "rogue:okeno-liberator", minLevel: 4, scope: "melee" },
+  {
+    classTag: "rogueUnchained",
+    archetypeId: "rogueUnchained:okeno-liberator",
+    minLevel: 4,
+    scope: "melee",
+  },
+  // Makeshift scrapper 1: "gains Catch Off-Guard and Throw Anything as bonus
+  // feats."
+  { classTag: "rogue", archetypeId: "rogue:makeshift-scrapper", minLevel: 1, scope: "all" },
+  {
+    classTag: "rogueUnchained",
+    archetypeId: "rogueUnchained:makeshift-scrapper",
+    minLevel: 1,
+    scope: "all",
+  },
+  // Vigilante (Brute) 8, Total Destruction: "gains Throw Anything as a bonus feat."
+  { classTag: "vigilante", archetypeId: "vigilante:brute", minLevel: 8, scope: "ranged" },
+  // Extemporaneous channeler 1: "does not incur any penalties for using an
+  // improvised weapon."
+  {
+    classTag: "occultist",
+    archetypeId: "occultist:extemporaneous-channeler",
+    minLevel: 1,
+    scope: "all",
+  },
+  // Nature warden 5, Survivalist: "suffers no penalty for using an improvised
+  // weapon or improvised tool."
+  { classTag: "natureWarden", minLevel: 5, scope: "all" },
+  // Low templar 1, Dirty Fighting: "never takes a non-proficiency penalty on
+  // attack rolls with improvised weapons."
+  { classTag: "lowTemplar", minLevel: 1, scope: "all" },
+];
 
 /** Every resolved feat instance — the primary `build.feats` entries, plus any `extraFeats` instances. */
 function collectFeatInstances(
@@ -394,18 +492,37 @@ export function isWeaponProficient(
 }
 
 /**
- * True if the character's feats waive the improvised-weapon attack penalty
- * (CRB p. 144) for `category`: Catch Off-Guard covers a melee improvised
- * weapon, Throw Anything a ranged one. The wielder is still non-proficient by
- * the rule's definition — the feat removes the penalty, not the condition.
+ * True if something on the character waives the improvised-weapon attack
+ * penalty (CRB p. 144) for `category`: a feat in
+ * {@link IMPROVISED_WEAPON_WAIVER_FEATS}, the halfling Resourceful racial
+ * trait, or a class/archetype feature in
+ * {@link IMPROVISED_WEAPON_CLASS_WAIVERS}. The wielder is still non-proficient
+ * by the rule's definition — these remove the penalty, not the condition.
  */
 export function waivesImprovisedWeaponPenalty(
   doc: CharacterDoc,
   refData: RefData,
   category: "melee" | "ranged",
 ): boolean {
-  const slug = category === "melee" ? CATCH_OFF_GUARD_SLUG : THROW_ANYTHING_SLUG;
-  return collectFeatInstances(doc, refData).some(({ feat }) => featNameSlug(feat.name) === slug);
+  for (const { feat } of collectFeatInstances(doc, refData)) {
+    const scope = IMPROVISED_WEAPON_WAIVER_FEATS[featNameSlug(feat.name)];
+    if (scope === "all" || scope === category) return true;
+  }
+
+  const raceName = refData.races[doc.identity.race]?.name;
+  for (const id of doc.build.vendoredRacialTraits ?? []) {
+    if (id !== RESOURCEFUL_RACIAL_TRAIT_ID) continue;
+    if (raceName && refData.racialTraits[id]?.race.includes(raceName)) return true;
+  }
+
+  const archetypes = doc.build.archetypes ?? [];
+  for (const waiver of IMPROVISED_WEAPON_CLASS_WAIVERS) {
+    if (waiver.scope !== "all" && waiver.scope !== category) continue;
+    if (waiver.archetypeId && !archetypes.includes(waiver.archetypeId)) continue;
+    const level = doc.identity.classes.find((c) => c.tag === waiver.classTag)?.level ?? 0;
+    if (level >= waiver.minLevel) return true;
+  }
+  return false;
 }
 
 /**

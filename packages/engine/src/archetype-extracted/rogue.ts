@@ -1021,7 +1021,7 @@ export const ROGUE_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Improvised Weapons",
     level: 1,
     bucket: "subsystem",
-    note: "grants Catch Off-Guard + Throw Anything as bonus feats",
+    note: "grants Catch Off-Guard + Throw Anything, wired as the all-category improvised-weapon waiver",
   },
   "rogue:makeshift-scrapper:weapon-and-armor-proficiency:1": {
     archetypeId: "rogue:makeshift-scrapper",
@@ -1150,7 +1150,7 @@ export const ROGUE_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Catch Off-Guard",
     level: 4,
     bucket: "subsystem",
-    note: "grants Catch Off-Guard as a bonus feat",
+    note: "grants Catch Off-Guard, wired as the melee improvised-weapon waiver",
   },
 
   // ── Phantom Thief ──────────────────────────────────────────────────────

@@ -400,7 +400,7 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Catch Off-Guard",
     level: 3,
     bucket: "subsystem",
-    note: "grants a named feat, no independent number",
+    note: "grants Catch Off-Guard, wired as the melee improvised-weapon waiver",
   },
   "fighter:cad:payback:5": {
     archetypeId: "fighter:cad",

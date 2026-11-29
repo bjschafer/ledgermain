@@ -252,7 +252,7 @@ export const OCCULTIST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Improvisational Combatant",
     level: 1,
     bucket: "subsystem",
-    note: "removes improvised-weapon penalties and grants feat-equivalent prerequisite credit — prerequisite credit is a stand-in, but the archetype's own penalty waiver isn't wired to the per-weapon improvised flag",
+    note: "removes improvised-weapon penalties and grants feat-equivalent prerequisite credit — the penalty waiver is wired in proficiency.ts for both categories; the prerequisite credit is a stand-in",
   },
   "occultist:extemporaneous-channeler:improvised-spell:8": {
     archetypeId: "occultist:extemporaneous-channeler",

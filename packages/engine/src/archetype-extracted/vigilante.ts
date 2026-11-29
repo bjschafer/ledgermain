@@ -343,9 +343,9 @@ export const VIGILANTE_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     level: 8,
     bucket: "situational",
     note:
-      "real thrown-object/creature damage (with a scaling Reflex-save DC at 16th), but an activated " +
-      "standard-action ability gated on being in his vigilante identity — action- and identity-" +
-      "scoped (class note 4)",
+      "The Throw Anything grant is wired as the ranged improvised-weapon waiver; the " +
+      "thrown-object/creature damage is an activated standard-action ability gated on vigilante " +
+      "identity — action- and identity-scoped (class note 4)",
   },
 
   // ── vigilante:cabalist ──

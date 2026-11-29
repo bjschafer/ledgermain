@@ -28,6 +28,8 @@ function featId(name: string): string {
 
 const CATCH_OFF_GUARD = featId("Catch Off-Guard");
 const THROW_ANYTHING = featId("Throw Anything");
+const HALFLING = raceId("Halfling");
+const RESOURCEFUL_TRAIT = "tf7HYWI0ohY5oSpe";
 
 const FIGHTER = [{ tag: "fighter", level: 1 }];
 const WIZARD = [{ tag: "wizard", level: 1 }];
@@ -51,8 +53,11 @@ const SHORTBOW: WeaponInstance = {
 
 /** Compute one fixture character and return its single weapon's attack stat. */
 function attackFor(over: {
+  race?: string;
   classes?: { tag: string; level: number }[];
+  archetypes?: string[];
   feats?: string[];
+  vendoredRacialTraits?: string[];
   weapons?: WeaponInstance[];
 }) {
   const doc: CharacterDoc = {
@@ -63,12 +68,14 @@ function attackFor(over: {
     updatedAt: "2026-01-01T00:00:00.000Z",
     identity: {
       name: "Test",
-      race: raceId("Human"),
+      race: over.race ?? raceId("Human"),
       classes: over.classes ?? [],
     },
     abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     build: {
       feats: over.feats ?? [],
+      archetypes: over.archetypes,
+      vendoredRacialTraits: over.vendoredRacialTraits,
       skillRanks: {},
       classFeatureChoices: [],
       spells: { known: [] },
@@ -191,5 +198,230 @@ describe("improvised weapon attack penalty (CRB p. 144)", () => {
     });
     expect(attack.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
     expect(attack.total).toBe(-4);
+  });
+});
+
+describe("class and archetype waivers for improvised weapons", () => {
+  it("Battle Scavenger (breaker) waives both categories from 3rd level", () => {
+    for (const [classTag, archetypeId] of [
+      ["barbarian", "barbarian:breaker"],
+      ["barbarianUnchained", "barbarianUnchained:breaker"],
+    ] as const) {
+      const melee = attackFor({
+        classes: [{ tag: classTag, level: 3 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      const ranged = attackFor({
+        classes: [{ tag: classTag, level: 3 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...SHORTBOW, improvised: true }],
+      });
+      expect(ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      // Below the feature level, and without the archetype, the penalty stays.
+      for (const doc of [
+        { classes: [{ tag: classTag, level: 2 }], archetypes: [archetypeId] },
+        { classes: [{ tag: classTag, level: 3 }] },
+      ]) {
+        const penalized = attackFor({ ...doc, weapons: [{ ...LONGSWORD, improvised: true }] });
+        expect(penalized.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+      }
+    }
+  });
+
+  it("Feral gnasher's Throw Anything covers ranged from 2nd, Mastery both from 5th", () => {
+    for (const [classTag, archetypeId] of [
+      ["barbarian", "barbarian:feral-gnasher"],
+      ["barbarianUnchained", "barbarianUnchained:feral-gnasher"],
+    ] as const) {
+      const at2Ranged = attackFor({
+        classes: [{ tag: classTag, level: 2 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...SHORTBOW, improvised: true }],
+      });
+      expect(at2Ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      const at2Melee = attackFor({
+        classes: [{ tag: classTag, level: 2 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(at2Melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+      const at5Melee = attackFor({
+        classes: [{ tag: classTag, level: 5 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(at5Melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    }
+  });
+
+  it("Wildborn's Catch Off-Guard covers melee from 1st", () => {
+    for (const [classTag, archetypeId] of [
+      ["barbarian", "barbarian:wildborn"],
+      ["barbarianUnchained", "barbarianUnchained:wildborn"],
+    ] as const) {
+      const melee = attackFor({
+        classes: [{ tag: classTag, level: 1 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      const ranged = attackFor({
+        classes: [{ tag: classTag, level: 1 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...SHORTBOW, improvised: true }],
+      });
+      expect(ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+    }
+  });
+
+  it("Cad fighter's Catch Off-Guard covers melee from 3rd", () => {
+    const melee = attackFor({
+      classes: [{ tag: "fighter", level: 3 }],
+      archetypes: ["fighter:cad"],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    const below = attackFor({
+      classes: [{ tag: "fighter", level: 2 }],
+      archetypes: ["fighter:cad"],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(below.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+  });
+
+  it("Okeno liberator's Catch Off-Guard covers melee from 4th", () => {
+    for (const [classTag, archetypeId] of [
+      ["rogue", "rogue:okeno-liberator"],
+      ["rogueUnchained", "rogueUnchained:okeno-liberator"],
+    ] as const) {
+      const melee = attackFor({
+        classes: [{ tag: classTag, level: 4 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      const below = attackFor({
+        classes: [{ tag: classTag, level: 3 }],
+        archetypes: [archetypeId],
+        weapons: [{ ...LONGSWORD, improvised: true }],
+      });
+      expect(below.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+    }
+  });
+
+  it("Makeshift scrapper's two feats cover both categories from 1st", () => {
+    for (const [classTag, archetypeId] of [
+      ["rogue", "rogue:makeshift-scrapper"],
+      ["rogueUnchained", "rogueUnchained:makeshift-scrapper"],
+    ] as const) {
+      for (const weapon of [
+        { ...LONGSWORD, improvised: true },
+        { ...SHORTBOW, improvised: true },
+      ]) {
+        const attack = attackFor({
+          classes: [{ tag: classTag, level: 1 }],
+          archetypes: [archetypeId],
+          weapons: [weapon],
+        });
+        expect(attack.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      }
+    }
+  });
+
+  it("Vigilante brute's Throw Anything covers ranged from 8th", () => {
+    const ranged = attackFor({
+      classes: [{ tag: "vigilante", level: 8 }],
+      archetypes: ["vigilante:brute"],
+      weapons: [{ ...SHORTBOW, improvised: true }],
+    });
+    expect(ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    const below = attackFor({
+      classes: [{ tag: "vigilante", level: 7 }],
+      archetypes: ["vigilante:brute"],
+      weapons: [{ ...SHORTBOW, improvised: true }],
+    });
+    expect(below.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+  });
+
+  it("Extemporaneous channeler waives both categories from 1st", () => {
+    for (const weapon of [
+      { ...LONGSWORD, improvised: true },
+      { ...SHORTBOW, improvised: true },
+    ]) {
+      const attack = attackFor({
+        classes: [{ tag: "occultist", level: 1 }],
+        archetypes: ["occultist:extemporaneous-channeler"],
+        weapons: [weapon],
+      });
+      expect(attack.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    }
+  });
+
+  it("Nature warden's Survivalist waives both categories from 5th", () => {
+    const melee = attackFor({
+      classes: [{ tag: "natureWarden", level: 5 }],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    const below = attackFor({
+      classes: [{ tag: "natureWarden", level: 4 }],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(below.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+  });
+
+  it("Low templar's Dirty Fighting waives both categories at 1st", () => {
+    const ranged = attackFor({
+      classes: [{ tag: "lowTemplar", level: 1 }],
+      weapons: [{ ...SHORTBOW, improvised: true }],
+    });
+    expect(ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+  });
+
+  it("Halfling Resourceful waives both categories, but only for a halfling", () => {
+    for (const weapon of [
+      { ...LONGSWORD, improvised: true },
+      { ...SHORTBOW, improvised: true },
+    ]) {
+      const halfling = attackFor({
+        race: HALFLING,
+        vendoredRacialTraits: [RESOURCEFUL_TRAIT],
+        weapons: [weapon],
+      });
+      expect(halfling.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    }
+    // A stale trait id on another race gets nothing.
+    const human = attackFor({
+      vendoredRacialTraits: [RESOURCEFUL_TRAIT],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(human.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
+  });
+
+  it("Improvised Weapon Mastery and Improvisational Focus waive both categories", () => {
+    for (const name of ["Improvised Weapon Mastery", "Improvisational Focus"]) {
+      for (const weapon of [
+        { ...LONGSWORD, improvised: true },
+        { ...SHORTBOW, improvised: true },
+      ]) {
+        const attack = attackFor({ feats: [featId(name)], weapons: [weapon] });
+        expect(attack.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+      }
+    }
+  });
+
+  it("an alchemist's class-granted Throw Anything waives ranged improvised weapons", () => {
+    const ranged = attackFor({
+      classes: [{ tag: "alchemist", level: 1 }],
+      weapons: [{ ...SHORTBOW, improvised: true }],
+    });
+    expect(ranged.components.some((c) => c.source.includes("improvised weapon"))).toBe(false);
+    const melee = attackFor({
+      classes: [{ tag: "alchemist", level: 1 }],
+      weapons: [{ ...LONGSWORD, improvised: true }],
+    });
+    expect(melee.components.some((c) => c.source.includes("improvised weapon"))).toBe(true);
   });
 });

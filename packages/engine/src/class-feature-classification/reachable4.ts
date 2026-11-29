@@ -164,7 +164,7 @@ export const CLASS_FEATURE_CLASSIFICATION_REACHABLE_4: Readonly<
     id: "hoQt3MeCK99cFfhO",
     name: "Dirty Fighting",
     bucket: "numeric",
-    note: "The +2 bonus on all combat maneuver checks is unconditional. The improvised-weapon proficiency waiver and the crit-table swap option are rules exceptions this table can't express.",
+    note: "The +2 bonus on all combat maneuver checks is unconditional; the improvised-weapon waiver is wired in proficiency.ts. The crit-table swap option is a rules exception this table can't express.",
   },
   pqWmGx4Q29QZvoic: {
     id: "pqWmGx4Q29QZvoic",

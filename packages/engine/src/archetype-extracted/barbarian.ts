@@ -174,7 +174,7 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Battle Scavenger (+1)",
     level: 3,
     bucket: "situational",
-    note: "no attack penalty + damage bonus scoped to improvised/broken weapons specifically — weapon-condition scoped, not a real weapon-group",
+    note: "improvised-weapon no-penalty half is wired from 3rd; broken weapons have no flag of their own, and the damage bonus is weapon-condition scoped, not a real weapon-group",
   },
   "barbarian:breaker:destructive:1": {
     archetypeId: "barbarian:breaker",
@@ -425,7 +425,7 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Impromptu Armament (Ex)",
     level: 2,
     bucket: "subsystem",
-    note: "bonus feat + rage-power swap — feat/choice grants, no number",
+    note: "Throw Anything grant is wired as the ranged improvised-weapon waiver; free object pickup and the Catch Off-Guard rage-power swap are action/choice rules with no number",
   },
   "barbarian:feral-gnasher:improved-lockjaw:6": {
     archetypeId: "barbarian:feral-gnasher",
@@ -439,7 +439,7 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Improvised Weapon Mastery (Ex)",
     level: 5,
     bucket: "subsystem",
-    note: "bonus feat grant — no number; the archetype data source repoint moved this from 2nd to 5th level (upstream data drift, not a rules change)",
+    note: "Improvised Weapon Mastery grant is wired as the all-category improvised-weapon waiver; the archetype data source repoint moved this from 2nd to 5th level (upstream data drift, not a rules change)",
   },
   "barbarian:feral-gnasher:lockjaw:3": {
     archetypeId: "barbarian:feral-gnasher",
@@ -1235,7 +1235,7 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Weapon and Armor Proficiency",
     level: 1,
     bucket: "subsystem",
-    note: "proficiency + two bonus feats grant — no numeric target",
+    note: "Catch Off-Guard grant is wired as the melee improvised-weapon waiver; the proficiency swap and Improved Unarmed Strike grant aren't modeled",
   },
   "barbarian:breaker:feral-transformation:4": {
     archetypeId: "barbarian:breaker",
