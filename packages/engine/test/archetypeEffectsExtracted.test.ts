@@ -554,6 +554,99 @@ describe("Weapon Training reflavors, reclassified after the weapon-group-targeti
   });
 });
 
+// CRB p. 56: weapon training also applies to "any combat maneuver checks made
+// with weapons from his group" and to CMD "against disarm and sunder attempts
+// made against weapons from this group"; "Bonuses granted from overlapping
+// groups do not stack."
+describe("Archetype weapon training: maneuvers, item raises, overlapping groups", () => {
+  const spear: NonNullable<CharacterDoc["build"]["weapons"]>[number] = {
+    name: "Spear",
+    attackAbility: "str",
+    category: "melee",
+    weaponGroups: ["spears"],
+  };
+  const hammer: NonNullable<CharacterDoc["build"]["weapons"]>[number] = {
+    name: "Warhammer",
+    attackAbility: "str",
+    category: "melee",
+    weaponGroups: ["hammers"],
+  };
+  const bow: NonNullable<CharacterDoc["build"]["weapons"]>[number] = {
+    name: "Longbow",
+    attackAbility: "dex",
+    category: "ranged",
+    weaponGroups: ["bows"],
+  };
+  const tigerFork: NonNullable<CharacterDoc["build"]["weapons"]>[number] = {
+    name: "Tiger Fork",
+    attackAbility: "str",
+    category: "melee",
+    weaponGroups: ["polearms", "spears"],
+  };
+  const glovesId = Object.entries(ref.items).find(([, it]) => it.name === "Gloves of Dueling")![0];
+
+  it("Dragoon: maneuvers follow the attack figure (+2 at L9), not the damage one (+4)", () => {
+    const sheet = compute(
+      makeDoc({
+        classes: [{ tag: "fighter", level: 9 }],
+        archetypes: [archetypeId("Dragoon")],
+        weapons: [spear],
+      }),
+      ref,
+    );
+    expect(sheet.attacks[0]!.maneuvers?.cmb).toBe(sheet.cmb + 2);
+    expect(sheet.attacks[0]!.maneuvers?.cmd[0]?.total).toBe(sheet.cmd + 2);
+  });
+
+  it("Foehammer with Gloves of Dueling: the gloves' +2 raises the archetype's bonus too", () => {
+    const base = compute(
+      makeDoc({ classes: [{ tag: "fighter", level: 5 }], weapons: [hammer] }),
+      ref,
+    );
+    const sheet = compute(
+      makeDoc({
+        classes: [{ tag: "fighter", level: 5 }],
+        archetypes: [archetypeId("Foehammer")],
+        weapons: [hammer],
+        gear: [{ equipped: true, itemId: glovesId }],
+      }),
+      ref,
+    );
+    // +1 weapon training, +2 gloves
+    expect(sheet.attacks[0]!.attack.total - base.attacks[0]!.attack.total).toBe(3);
+    expect(sheet.attacks[0]!.maneuvers?.cmb).toBe(sheet.cmb + 3);
+  });
+
+  it("Archer's Expert Archer replaces weapon training: no maneuver rider", () => {
+    const sheet = compute(
+      makeDoc({
+        classes: [{ tag: "fighter", level: 5 }],
+        archetypes: [archetypeId("Archer")],
+        weapons: [bow],
+      }),
+      ref,
+    );
+    expect(sheet.attacks[0]!.maneuvers).toBeUndefined();
+  });
+
+  it("Polearm Master: a Tiger Fork (spears and polearms) gets the +1 once", () => {
+    const base = compute(
+      makeDoc({ classes: [{ tag: "fighter", level: 5 }], weapons: [tigerFork] }),
+      ref,
+    );
+    const sheet = compute(
+      makeDoc({
+        classes: [{ tag: "fighter", level: 5 }],
+        archetypes: [archetypeId("Polearm Master")],
+        weapons: [tigerFork],
+      }),
+      ref,
+    );
+    expect(sheet.attacks[0]!.attack.total - base.attacks[0]!.attack.total).toBe(1);
+    expect(sheet.attacks[0]!.damageBonus.total - base.attacks[0]!.damageBonus.total).toBe(1);
+  });
+});
+
 describe("resolveArchetypeFeatureEffect precedence (issue #45)", () => {
   it("hand-verified wins over extracted when the same id is present in both tables", () => {
     const id = "test:synthetic-overlap:feature:1";

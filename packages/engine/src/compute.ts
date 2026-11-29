@@ -102,7 +102,7 @@ import {
 import { hasSlowAndSteady } from "./racial-traits.js";
 import { abilityMod, buildRollData, totalLevel, type AbilityView } from "./rolldata.js";
 import { resolveStack, synthetic, toComponents, type TypedModifier } from "./stacking.js";
-import { normalizeWeaponGroup } from "./weapon-groups.js";
+import { normalizeWeaponGroup, WEAPON_TRAINING_BONUS_TYPE } from "./weapon-groups.js";
 import {
   CHAINED_FLURRY_BAB_TIER,
   flurryClass,
@@ -1297,6 +1297,40 @@ function weaponGroupKeys(w: Pick<WeaponInstance, "group" | "weaponGroups">): str
 }
 
 /**
+ * The `<stat>.weapon.<group>` modifiers reaching a weapon through any of its
+ * group keys. One source reaching it through two groups (Polearm Master's
+ * spears-and-polearms bonus on a Tiger Fork) applies once, through the group
+ * that gives it most. Weapon training bonuses share
+ * `WEAPON_TRAINING_BONUS_TYPE`, so stacking keeps only the highest; when one
+ * applies, an item's raise to the weapon training bonus (Gloves of
+ * Dueling's `weaponTraining` change) joins once.
+ */
+function weaponGroupModifiers(
+  collected: CollectedModifier[],
+  stat: "attack" | "damage" | "cmb" | "cmd",
+  keys: readonly string[],
+): CollectedModifier[] {
+  const bestBySource = new Map<string, { total: number; mods: CollectedModifier[] }>();
+  for (const key of keys) {
+    const bySource = new Map<string, CollectedModifier[]>();
+    for (const m of forTarget(collected, `${stat}.weapon.${key}`)) {
+      const source = m.sourceId ?? m.source;
+      const list = bySource.get(source);
+      if (list) list.push(m);
+      else bySource.set(source, [m]);
+    }
+    for (const [source, mods] of bySource) {
+      const total = mods.reduce((sum, m) => sum + m.value, 0);
+      const best = bestBySource.get(source);
+      if (!best || total > best.total) bestBySource.set(source, { total, mods });
+    }
+  }
+  const mods = [...bestBySource.values()].flatMap((b) => b.mods);
+  const trained = mods.some((m) => m.type === WEAPON_TRAINING_BONUS_TYPE && m.value > 0);
+  return trained ? [...mods, ...forTarget(collected, "weaponTraining")] : mods;
+}
+
+/**
  * The Strength modifier a ranged weapon adds to damage (CRB p. 144): all of
  * it for a thrown weapon or a sling (which upstream groups with thrown
  * weapons), up to the Strength rating for a composite bow, only a penalty
@@ -1539,7 +1573,7 @@ function computeWeaponAttacks(
             ...forTarget(collected, "rattack"),
             ...(isThrownAttack ? forTarget(collected, "tattack") : []),
           ]),
-      ...groupKeys.flatMap((g) => forTarget(collected, `attack.weapon.${g}`)),
+      ...weaponGroupModifiers(collected, "attack", groupKeys),
     ]);
     // A composite bow drawn by someone weaker than its rating (CRB p. 147).
     const compositePenalty =
@@ -1647,7 +1681,7 @@ function computeWeaponAttacks(
             ...forTarget(collected, "rwdamage"),
             ...(isThrownAttack ? forTarget(collected, "twdamage") : []),
           ]),
-      ...damageKeys.flatMap((g) => forTarget(collected, `damage.weapon.${g}`)),
+      ...weaponGroupModifiers(collected, "damage", damageKeys),
     ]);
     const damageTotal = abilityDamage + enh + weaponDamageStack.total;
 
@@ -2057,8 +2091,8 @@ function weaponManeuvers(
   groupKeys: readonly string[],
   collected: CollectedModifier[],
 ): WeaponManeuvers | undefined {
-  const cmbMods = groupKeys.flatMap((g) => forTarget(collected, `cmb.weapon.${g}`));
-  const cmdMods = groupKeys.flatMap((g) => forTarget(collected, `cmd.weapon.${g}`));
+  const cmbMods = weaponGroupModifiers(collected, "cmb", groupKeys);
+  const cmdMods = weaponGroupModifiers(collected, "cmd", groupKeys);
   if (cmbMods.length === 0 && cmdMods.length === 0) return undefined;
 
   const cmbUnconditional = [

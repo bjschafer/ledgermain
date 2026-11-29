@@ -70,6 +70,7 @@
 
 import {
   c,
+  weaponTraining,
   type ArchetypeFeatureClassificationEntry,
   type ExtractedArchetypeFeatureEffect,
 } from "./types.js";
@@ -1700,16 +1701,11 @@ export const CAVALIER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       ],
     },
     choiceChanges: {
-      polearms: [
-        c("1 + floor((@class.unlevel - 5) / 4)", "attack.weapon.polearms"),
-        c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.polearms"),
-      ],
-      spears: [
-        c("1 + floor((@class.unlevel - 5) / 4)", "attack.weapon.spears"),
-        c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.spears"),
-      ],
+      polearms: weaponTraining("1 + floor((@class.unlevel - 5) / 4)", "polearms"),
+      spears: weaponTraining("1 + floor((@class.unlevel - 5) / 4)", "spears"),
     },
-    detail: (level) => `+${1 + Math.floor((level - 5) / 4)} attack/damage (chosen weapon group)`,
+    detail: (level) =>
+      `+${1 + Math.floor((level - 5) / 4)} attack/damage/maneuvers (chosen weapon group)`,
     confidence: "high",
     provenance:
       "At 5th level, a disciple of the pike gains weapon training, just like a fighter. He " +

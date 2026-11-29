@@ -10,6 +10,7 @@
 import type { Change } from "@pf1/schema";
 
 import type { ArchetypeFeatureEffect } from "../archetype-effects.js";
+import { WEAPON_TRAINING_BONUS_TYPE } from "../weapon-groups.js";
 
 export type ExtractionConfidence = "high" | "medium" | "low";
 
@@ -41,3 +42,20 @@ export const c = (formula: string, target: string, type = "untyped"): Change => 
   target,
   type,
 });
+
+/**
+ * A weapon training bonus on one weapon group: attack and damage with it,
+ * combat maneuvers made with it, and CMD against disarm or sunder of it (CRB
+ * p. 56). `damageFormula` is for an archetype whose damage figure grows
+ * faster than its attack one; maneuvers follow the attack figure.
+ */
+export const weaponTraining = (
+  formula: string,
+  group: string,
+  damageFormula = formula,
+): Change[] => [
+  c(formula, `attack.weapon.${group}`, WEAPON_TRAINING_BONUS_TYPE),
+  c(damageFormula, `damage.weapon.${group}`, WEAPON_TRAINING_BONUS_TYPE),
+  c(formula, `cmb.weapon.${group}`, WEAPON_TRAINING_BONUS_TYPE),
+  c(formula, `cmd.weapon.${group}`, WEAPON_TRAINING_BONUS_TYPE),
+];

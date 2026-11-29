@@ -383,6 +383,14 @@ describe("Disciple of the Pike: Weapon Training polearms-or-spears pick (build.p
     expect(at9.attacks[0]!.attack.total).toBe(13); // 11 + 2
   });
 
+  it("polearms pick carries weapon training's maneuver rider (APG: 'just like a fighter')", () => {
+    const sheet = compute(makeDoc(9, glaive, { [pickChoiceKey]: "polearms" }), ref);
+    expect(sheet.attacks[0]!.maneuvers?.cmb).toBe(sheet.cmb + 2);
+    expect(sheet.attacks[0]!.maneuvers?.cmd).toEqual([
+      { total: sheet.cmd + 2, categories: ["disarm", "sunder"], labels: ["disarm", "sunder"] },
+    ]);
+  });
+
   it("polearms pick doesn't apply to a spear, and vice versa", () => {
     const polearmsPick = compute(makeDoc(5, spear, { [pickChoiceKey]: "polearms" }), ref);
     expect(polearmsPick.attacks[0]!.attack.total).toBe(7); // no bonus

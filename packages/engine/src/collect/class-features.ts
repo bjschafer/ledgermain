@@ -20,9 +20,8 @@ import {
 } from "../granted-power-effects/index.js";
 import { type RollData } from "../formula.js";
 import { weaponTrainingBonus } from "../tables.js";
-import { normalizeWeaponGroup } from "../weapon-groups.js";
+import { normalizeWeaponGroup, WEAPON_TRAINING_BONUS_TYPE } from "../weapon-groups.js";
 import { classByTag, domainByTag, subdomainByTag } from "../refdata-index.js";
-import { equippedItemChanges } from "./gear.js";
 import { type CollectContext, evalChange } from "./shared.js";
 
 /** Class features granted by level, with archetype swaps applied. */
@@ -149,10 +148,10 @@ export function collectGrantedClassFeatures(ctx: CollectContext): void {
     // against one (CRB p. 56), via the per-weapon `cmb.weapon.<group>` and
     // `cmd.weapon.<group>` targets.
     //
-    // An equipped item's `weaponTraining` change (Gloves of Dueling) raises
-    // every picked group's bonus, sourced to the item for provenance.
+    // Each pick carries `WEAPON_TRAINING_BONUS_TYPE`, so a weapon in two
+    // trained groups keeps only the higher bonus. An item's raise to the
+    // bonus (Gloves of Dueling) is added per weapon in compute.
     if (cls.tag === "fighter" && !weaponTrainingReplaced(doc)) {
-      const itemBumps = equippedItemChanges(ctx, "weaponTraining");
       (doc.build.weaponTrainingGroups ?? []).forEach((rawGroup, tierIndex) => {
         if (!rawGroup) return;
         const bonus = weaponTrainingBonus(cls.level, tierIndex);
@@ -165,14 +164,11 @@ export function collectGrantedClassFeatures(ctx: CollectContext): void {
             String(bonus),
             featureRollData,
             target,
-            "untyped",
+            WEAPON_TRAINING_BONUS_TYPE,
             "Weapon Training",
             sourceId,
             out,
           );
-          for (const { item, change } of itemBumps) {
-            evalChange(change.formula, rollData, target, change.type, item.name, item.id, out);
-          }
         }
       });
     }

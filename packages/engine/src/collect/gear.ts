@@ -3,23 +3,14 @@ import type { Change, Item } from "@pf1/schema";
 
 import { type CollectContext, evalChange } from "./shared.js";
 
-/**
- * Every change on an equipped item, paired with its item. `target` narrows to
- * one target, for a subsystem that folds an item's bonus into its own lines
- * (Gloves of Dueling's `weaponTraining`).
- */
-export function equippedItemChanges(
-  { doc, refData }: CollectContext,
-  target?: string,
-): { item: Item; change: Change }[] {
+/** Every change on an equipped item, paired with its item. */
+function equippedItemChanges({ doc, refData }: CollectContext): { item: Item; change: Change }[] {
   const out: { item: Item; change: Change }[] = [];
   for (const inst of doc.build.gear ?? []) {
     if (!inst.equipped || !inst.itemId) continue;
     const item = refData.items[inst.itemId];
     if (!item) continue;
-    for (const change of item.changes) {
-      if (target === undefined || change.target === target) out.push({ item, change });
-    }
+    for (const change of item.changes) out.push({ item, change });
   }
   return out;
 }

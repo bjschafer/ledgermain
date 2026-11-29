@@ -70,6 +70,7 @@
 
 import {
   c,
+  weaponTraining,
   type ArchetypeFeatureClassificationEntry,
   type ExtractedArchetypeFeatureEffect,
 } from "./types.js";
@@ -1538,11 +1539,8 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     bucket: "numeric",
     note:
       "TWO fixed groups (spears AND polearms), same bonus on each, unconditional — extracted " +
-      "(see FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED above). Known " +
-      "imprecision: a weapon vendored in BOTH groups (e.g. Tiger Fork) would receive the bonus " +
-      "twice, since RAW's 'take the highest, don't stack overlapping groups' rule isn't modeled " +
-      "generically — same class of limitation as base Weapon Training's own overlap rule, which " +
-      "this engine also doesn't implement (extremely rare weapon; not fixed here).",
+      "(see FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED above). A weapon vendored in both groups (Tiger " +
+      "Fork) gets it once: compute applies one source once per weapon.",
   },
   "fighter:polearm-master:flexible-flanker:9": {
     archetypeId: "fighter:polearm-master",
@@ -3205,16 +3203,21 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "+10 feet.",
   },
 
-  // ── Semantic weapon-group bonuses (Weapon Training reflavors, scoped by ──
-  // ── a concrete weapon group — see the header note) ──────────────────────
-  // All ten of these are Weapon Training reflavors that fix (fully or
-  // partially) which group the player would otherwise freely choose,
-  // grafting the SAME formula shape base Weapon Training itself uses
-  // (`weaponTrainingBonus` in tables.ts: 1 + floor((level - grantLevel) / 4),
-  // clamped where the prose states an explicit maximum). Every one of these
-  // archetypes is in `WEAPON_TRAINING_REPLACEMENTS` (archetypes.ts), so the
-  // generic build.weaponTrainingGroups picker is suppressed for them — this
-  // entry is the ONLY place their weapon-group bonus comes from, never both.
+  // ── Semantic weapon-group bonuses (scoped by a concrete weapon group — see ──
+  // ── the header note) ─────────────────────────────────────────────────────
+  // Each grafts the cadence base Weapon Training itself uses (`weaponTrainingBonus`
+  // in tables.ts: 1 + floor((level - grantLevel) / 4), clamped where the prose
+  // states an explicit maximum). Every one of these archetypes is in
+  // `WEAPON_TRAINING_REPLACEMENTS` (archetypes.ts), so the generic
+  // build.weaponTrainingGroups picker is suppressed for them — this entry is
+  // the ONLY place their weapon-group bonus comes from, never both.
+  //
+  // Features whose prose keeps the weapon training class feature and fixes
+  // its group (Dragoon, Foehammer, Tribal Fighter, Ustalavic Duelist, Spear
+  // Fighter) use `weaponTraining()`, so they carry its maneuver and CMD
+  // rider, its bonus type, and an item's raise to it. Features that replace
+  // it with a plain attack/damage bonus (Expert Archer, Crossbow Expert,
+  // Polearm Training, Unarmed Fighter's, Close Combatant) stay untyped.
 
   "fighter:archer:expert-archer:5": {
     changes: [
@@ -3241,12 +3244,13 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "training 1.",
   },
   "fighter:dragoon:spear-training:5": {
-    changes: [
-      c("min(4, 1 + floor((@class.unlevel - 5) / 4))", "attack.weapon.spears"),
-      c("min(8, 2 + 2 * floor((@class.unlevel - 5) / 4))", "damage.weapon.spears"),
-    ],
+    changes: weaponTraining(
+      "min(4, 1 + floor((@class.unlevel - 5) / 4))",
+      "spears",
+      "min(8, 2 + 2 * floor((@class.unlevel - 5) / 4))",
+    ),
     detail: (level) =>
-      `+${Math.min(4, 1 + Math.floor((level - 5) / 4))} attack / +` +
+      `+${Math.min(4, 1 + Math.floor((level - 5) / 4))} attack/maneuvers / +` +
       `${Math.min(8, 2 + 2 * Math.floor((level - 5) / 4))} damage with spears`,
     confidence: "high",
     provenance:
@@ -3257,11 +3261,8 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "he increases in level.",
   },
   "fighter:foehammer:weapon-training:5": {
-    changes: [
-      c("1 + floor((@class.unlevel - 5) / 4)", "attack.weapon.hammers"),
-      c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.hammers"),
-    ],
-    detail: (level) => `+${1 + Math.floor((level - 5) / 4)} attack/damage with hammers`,
+    changes: weaponTraining("1 + floor((@class.unlevel - 5) / 4)", "hammers"),
+    detail: (level) => `+${1 + Math.floor((level - 5) / 4)} attack/damage/maneuvers with hammers`,
     confidence: "high",
     provenance:
       "At 5th level, a foehammer must select hammers and does not gain weapon training with " +
@@ -3275,20 +3276,16 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.spears"),
       c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.polearms"),
     ],
-    detail: (level) =>
-      `+${1 + Math.floor((level - 5) / 4)} attack/damage with spears and polearms ` +
-      `(a weapon vendored in BOTH groups, e.g. Tiger Fork, would double-count — not fixed)`,
+    detail: (level) => `+${1 + Math.floor((level - 5) / 4)} attack/damage with spears and polearms`,
     confidence: "medium",
     provenance:
       "At 5th level, a polearm master gains a +1 bonus on attack and damage rolls with spears " +
       "and polearms. The bonus increases by +1 for every four levels beyond 5th.",
   },
   "fighter:tribal-fighter:tribal-weapon-training:5": {
-    changes: [
-      c("1 + floor((@class.unlevel - 5) / 4)", "attack.weapon.tribal"),
-      c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.tribal"),
-    ],
-    detail: (level) => `+${1 + Math.floor((level - 5) / 4)} attack/damage with tribal weapons`,
+    changes: weaponTraining("1 + floor((@class.unlevel - 5) / 4)", "tribal"),
+    detail: (level) =>
+      `+${1 + Math.floor((level - 5) / 4)} attack/damage/maneuvers with tribal weapons`,
     confidence: "high",
     provenance:
       "At 5th level, when a tribal fighter gains the weapon training ability, he must choose " +
@@ -3312,13 +3309,10 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "2, 3, and 4.",
   },
   "fighter:ustalavic-duelist:duelist-training:5": {
-    changes: [
-      c("min(4, 1 + floor((@class.unlevel - 5) / 4))", "attack.weapon.blades-light"),
-      c("min(4, 1 + floor((@class.unlevel - 5) / 4))", "damage.weapon.blades-light"),
-    ],
+    changes: weaponTraining("min(4, 1 + floor((@class.unlevel - 5) / 4))", "blades-light"),
     detail: (level) =>
-      `+${Math.min(4, 1 + Math.floor((level - 5) / 4))} attack/damage with light blades ` +
-      `(+2 extra damage while using duelist stance not modeled)`,
+      `+${Math.min(4, 1 + Math.floor((level - 5) / 4))} attack/damage/maneuvers with light ` +
+      `blades (+2 extra damage while using duelist stance not modeled)`,
     confidence: "medium",
     provenance:
       "At 5th level, an Ustalavic duelist must select the light blades group for the weapon " +
@@ -3344,13 +3338,10 @@ export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "19th level). This ability replaces weapon training 1 and 2.",
   },
   "fighter:spear-fighter:weapon-training:5": {
-    changes: [
-      c("1 + floor((@class.unlevel - 5) / 4)", "attack.weapon.spears"),
-      c("1 + floor((@class.unlevel - 5) / 4)", "damage.weapon.spears"),
-    ],
+    changes: weaponTraining("1 + floor((@class.unlevel - 5) / 4)", "spears"),
     detail: (level) =>
-      `+${1 + Math.floor((level - 5) / 4)} attack/damage with spears (guaranteed 5th-level ` +
-      `pick only; 9th/13th/17th free-choice picks not modeled — see classification note)`,
+      `+${1 + Math.floor((level - 5) / 4)} attack/damage/maneuvers with spears (guaranteed ` +
+      `5th-level pick only; 9th/13th/17th free-choice picks not modeled — see classification note)`,
     confidence: "medium",
     provenance:
       "At 5th level, a spear fighter must choose the spears weapon group for the weapon " +

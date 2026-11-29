@@ -51,7 +51,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-11-29-weapon-training-maneuvers",
     date: "2026-11-29",
     title: "Weapon training counts on maneuvers with your trained weapons",
-    note: "A fighter's weapon training bonus now adds to combat maneuvers made with a weapon from a trained group, and to CMD against attempts to disarm or sunder that weapon. Each trained weapon's attack line shows a Maneuvers row with its own CMB and its CMD against disarm and sunder.",
+    note: "A fighter's weapon training bonus now adds to combat maneuvers made with a weapon from a trained group, and to CMD against attempts to disarm or sunder that weapon. Each trained weapon's attack line shows a Maneuvers row with its own CMB and CMD. This covers archetypes that keep weapon training with a set group too, like the dragoon, foehammer, and disciple of the pike. A weapon in two trained groups now gets only the higher bonus, not both.",
   },
   {
     id: "2026-11-28-spontaneous-metamagic-casting-time",

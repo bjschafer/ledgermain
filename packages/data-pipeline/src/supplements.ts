@@ -4615,9 +4615,10 @@ export const SUPPLEMENTAL_ITEM_CHANGES: Record<string, Change[]> = {
   ],
 
   // --- Combat maneuvers ------------------------------------------------------
-  // `weaponTraining` raises each picked weapon training group's bonus, and
-  // the CMD it grants against disarm and sunder. The +4 covers grip-loss
-  // effects like grease too, which have no category.
+  // `weaponTraining` raises the weapon training bonus on a trained weapon,
+  // everywhere it applies (attack, damage, maneuvers, CMD against disarm and
+  // sunder). The +4 covers grip-loss effects like grease too, which have no
+  // category.
   "Gloves of Dueling": [
     maneuverBonus("cmd", 4, "untyped", "disarm", "sunder"),
     bonus("weaponTraining", 2),

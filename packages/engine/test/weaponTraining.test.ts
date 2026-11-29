@@ -269,6 +269,49 @@ describe("Weapon Training on combat maneuvers", () => {
   });
 });
 
+// CRB p. 56: "Bonuses granted from overlapping groups do not stack. Take the
+// highest bonus granted for a weapon if it resides in two or more groups."
+describe("Weapon Training on a weapon in two trained groups", () => {
+  const trident: WeaponInstance = {
+    name: "Trident",
+    attackAbility: "str",
+    damageDice: "1d8",
+    category: "melee",
+    weaponGroups: ["spears", "thrown"],
+  };
+  // L9: spears (5th-level pick) +2, thrown (9th-level pick) +1.
+  const picks = { fighterLevel: 9, weaponTrainingGroups: ["spears", "thrown"] };
+
+  it("takes the higher bonus on attack, damage, CMB, and CMD", () => {
+    const base = compute(makeDoc({ fighterLevel: 9, weapons: [trident] }), ref);
+    const sheet = compute(makeDoc({ ...picks, weapons: [trident] }), ref);
+    const atk = sheet.attacks[0]!;
+    expect(atk.attack.total - base.attacks[0]!.attack.total).toBe(2);
+    expect(atk.damageBonus.total - base.attacks[0]!.damageBonus.total).toBe(2);
+    expect(atk.maneuvers?.cmb).toBe(11);
+    expect(atk.maneuvers?.cmd[0]?.total).toBe(21);
+    // The lower tier stays visible, struck through.
+    const wt = atk.attack.components.filter((c) => c.source === "Weapon Training");
+    expect(wt.map((c) => [c.value, c.applied])).toEqual([
+      [2, true],
+      [1, false],
+    ]);
+  });
+
+  it("Gloves of Dueling raise it once, not once per group", () => {
+    const base = compute(makeDoc({ fighterLevel: 9, weapons: [trident] }), ref);
+    const sheet = compute(
+      makeDoc({
+        ...picks,
+        weapons: [trident],
+        gear: [{ equipped: true, itemId: itemId("Gloves of Dueling") }],
+      }),
+      ref,
+    );
+    expect(sheet.attacks[0]!.attack.total - base.attacks[0]!.attack.total).toBe(4);
+  });
+});
+
 // Gloves of Dueling (Ultimate Equipment p. 236): "a +4 bonus to her CMD
 // against disarm attacks, attempts to sunder her wielded weapons ... her
 // weapon training bonus increases by +2."

@@ -93,6 +93,15 @@ export function normalizeWeaponGroup(raw: string): string {
 }
 
 /**
+ * The bonus type every weapon training bonus carries: base Weapon Training's
+ * picks and the archetype features that fix its group. A weapon in two
+ * trained groups takes only the highest (CRB p. 56: "Bonuses granted from
+ * overlapping groups do not stack"), which same-type stacking already does.
+ * This engine's own type, not a Foundry one.
+ */
+export const WEAPON_TRAINING_BONUS_TYPE = "weaponTraining";
+
+/**
  * The free-text `WeaponInstance.group` tag every synthesized unarmed strike
  * carries (`apps/web/src/model/unarmedStrike.ts` builds the entry, since no
  * vendored weapon item is an unarmed strike). It lives here rather than in the
