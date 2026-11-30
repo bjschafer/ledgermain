@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-familiar-archetypes",
+    date: "2026-11-29",
+    title: "Familiar archetypes",
+    note: "Give your familiar an archetype, or two that don't change the same ability, in the Familiar section. Its stat block on the Play tab trades abilities to match: a sage's own Intelligence and skill ranks, a mauler's Strength and damage reduction, an elemental familiar's flight or fire spit, new class skills and skill bonuses, and at-will spell-like abilities. Archetypes that take Alertness or the familiar bonus away remove it from your sheet.",
+  },
+  {
     id: "2026-11-29-unique-witch-patrons",
     date: "2026-11-29",
     title: "Unique witch patrons apply",

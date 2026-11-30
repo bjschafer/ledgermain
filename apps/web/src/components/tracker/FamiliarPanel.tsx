@@ -13,6 +13,7 @@ import {
   hasFamiliarCondition,
   healFamiliar,
   healFamiliarNonlethal,
+  familiarHasOwnSkillRanks,
   restFamiliar,
   restoreFamiliarSla,
   setFamiliarInReach,
@@ -62,7 +63,11 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
   const skillIds = Array.from(
     new Set([
       ...PRIMARY_FAMILIAR_SKILLS,
-      ...Object.entries(doc.build.skillRanks ?? {})
+      ...Object.entries(
+        familiarHasOwnSkillRanks(doc)
+          ? (doc.build.familiar?.skillRanks ?? {})
+          : (doc.build.skillRanks ?? {}),
+      )
         .filter(([, ranks]) => ranks > 0)
         .map(([id]) => id),
     ]),
@@ -81,6 +86,9 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
       defaultCollapsed
     >
       <div className="familiar-summary hint">{formatFamiliarSummary(familiar)}</div>
+      {familiar.archetypes && (
+        <div className="familiar-summary hint">{familiar.archetypes.join(", ")}</div>
+      )}
       {(familiar.creatureType !== undefined || familiar.hd !== undefined) && (
         <div className="familiar-summary hint">
           {[familiar.creatureType, familiar.hd !== undefined ? `${familiar.hd} HD` : null]
@@ -92,14 +100,16 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
         <div className="familiar-summary hint">Languages: {familiar.languages.join(", ")}</div>
       )}
 
-      <label className="hp-inline familiar-in-reach">
-        <input
-          type="checkbox"
-          checked={inReach}
-          onChange={(e) => update((d) => setFamiliarInReach(d, e.target.checked))}
-        />
-        <span>Within arm's reach (grants you Alertness)</span>
-      </label>
+      {familiar.grantsMasterAlertness && (
+        <label className="hp-inline familiar-in-reach">
+          <input
+            type="checkbox"
+            checked={inReach}
+            onChange={(e) => update((d) => setFamiliarInReach(d, e.target.checked))}
+          />
+          <span>Within arm's reach (grants you Alertness)</span>
+        </label>
+      )}
 
       <div className="hp-display">
         <div className="hp-big num" data-low={isLow}>

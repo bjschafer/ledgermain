@@ -10,17 +10,31 @@ import {
   buildRollData,
   CONDITION_LADDERS,
   deriveFamiliar,
+  FAMILIAR_ARCHETYPE_IDS,
+  FAMILIAR_ARCHETYPES,
   FAMILIAR_TEMPLATES,
+  familiarArchetypeBlock,
+  familiarArchetypePicks,
+  familiarSlaDefs,
   familiarSpecies,
   featNameSlug,
   isImprovedFamiliar,
   resolveSorcererBloodlineOrMutation,
+  totalLevel,
   type DerivedFamiliar,
+  type FamiliarArchetype,
   type ImprovedFamiliarPrereq,
   effectiveCasterLevel,
   normalizeAlignmentCode,
 } from "@pf1/engine";
-import type { CharacterDoc, DerivedSheet, FamiliarBuild, RefData, ResolvedStat } from "@pf1/schema";
+import type {
+  CharacterDoc,
+  DerivedSheet,
+  FamiliarArchetypePick,
+  FamiliarBuild,
+  RefData,
+  ResolvedStat,
+} from "@pf1/schema";
 
 import { alignmentMatchesAxes, alignmentWithinOneStep } from "./alignment.js";
 import { toggleConditionIn } from "./conditions.js";
@@ -62,13 +76,13 @@ export function setFamiliar(doc: CharacterDoc, speciesId: string, name: string):
   if (newSpecies && isImprovedFamiliar(newSpecies)) {
     delete nextFamiliar.template;
   }
-  return {
+  return withoutBlockedArchetypes({
     ...doc,
     build: {
       ...doc.build,
       familiar: nextFamiliar,
     },
-  };
+  });
 }
 
 /**
@@ -92,16 +106,172 @@ export function setFamiliarTemplate(
   const nextFamiliar: FamiliarBuild = { ...build };
   if (templateId === undefined) delete nextFamiliar.template;
   else nextFamiliar.template = templateId;
-  return { ...doc, build: { ...doc.build, familiar: nextFamiliar } };
+  return withoutBlockedArchetypes({ ...doc, build: { ...doc.build, familiar: nextFamiliar } });
 }
 
-/** The improved species' own SLA def for `slug`, or `undefined` when there's no familiar/species/def. */
-function familiarSlaDef(doc: CharacterDoc, slug: string) {
-  const build = doc.build.familiar;
-  if (!build) return undefined;
+/** Whether the tracked familiar counts as an improved familiar (improved species or a template). */
+function isImprovedOrTemplated(build: FamiliarBuild): boolean {
   const species = familiarSpecies(build.speciesId);
-  if (!species || !isImprovedFamiliar(species)) return undefined;
-  return species.slas?.find((s) => s.slug === slug);
+  return (species !== undefined && isImprovedFamiliar(species)) || build.template !== undefined;
+}
+
+/**
+ * Drop archetypes the familiar no longer qualifies for after a species or
+ * template change (an ambassador that can no longer speak, an animal
+ * exemplar that became an improved familiar).
+ */
+function withoutBlockedArchetypes(doc: CharacterDoc): CharacterDoc {
+  const build = doc.build.familiar;
+  if (!build?.archetypes?.length) return doc;
+  const improved = isImprovedOrTemplated(build);
+  const archetypes = build.archetypes.filter(
+    (p) => !FAMILIAR_ARCHETYPES[p.id]?.blockedFor?.(doc, { speciesId: build.speciesId, improved }),
+  );
+  if (archetypes.length === build.archetypes.length) return doc;
+  return withFamiliarBuild(doc, { archetypes: archetypes.length > 0 ? archetypes : undefined });
+}
+
+function withFamiliarBuild(doc: CharacterDoc, patch: Partial<FamiliarBuild>): CharacterDoc {
+  const build = doc.build.familiar;
+  if (!build) return doc;
+  const next: FamiliarBuild = { ...build, ...patch };
+  for (const key of Object.keys(patch) as (keyof FamiliarBuild)[]) {
+    if (next[key] === undefined) delete next[key];
+  }
+  return { ...doc, build: { ...doc.build, familiar: next } };
+}
+
+/** Whether the master has a feat by name slug. */
+function hasFeatSlug(doc: CharacterDoc, refData: RefData, slug: string): boolean {
+  return doc.build.feats.some((id) => {
+    const feat = refData.feats[id];
+    return feat !== undefined && featNameSlug(feat.name) === slug;
+  });
+}
+
+/** One row of the familiar-archetype picker. */
+export interface FamiliarArchetypeOption {
+  archetype: FamiliarArchetype;
+  selected: boolean;
+  /** Why it can't be added right now; absent when it can (or is already picked). */
+  blocked?: string;
+  /** Soft warnings for prose requirements; never block. */
+  warnings: string[];
+}
+
+/**
+ * Every familiar archetype with whether the tracked familiar can take it.
+ * Blocks on structural rules only (overlapping abilities, the exclusive
+ * school familiar, species and school restrictions, a required feat);
+ * prose requirements are warnings.
+ */
+export function familiarArchetypeOptions(
+  doc: CharacterDoc,
+  refData: RefData,
+): FamiliarArchetypeOption[] {
+  const build = doc.build.familiar;
+  if (!build) return [];
+  const improved = isImprovedOrTemplated(build);
+  const chosen = new Set((build.archetypes ?? []).map((p) => p.id));
+  return FAMILIAR_ARCHETYPE_IDS.map((id) => {
+    const archetype = FAMILIAR_ARCHETYPES[id]!;
+    const selected = chosen.has(id);
+    const missingFeat =
+      archetype.requiredFeat !== undefined && !hasFeatSlug(doc, refData, archetype.requiredFeat)
+        ? `Requires the ${archetype.name} feat`
+        : undefined;
+    const blocked = selected
+      ? undefined
+      : (familiarArchetypeBlock(doc, id, improved) ?? missingFeat);
+    return {
+      archetype,
+      selected,
+      ...(blocked !== undefined && { blocked }),
+      warnings: archetype.warnings?.(doc) ?? [],
+    };
+  });
+}
+
+/** Add an archetype to the tracked familiar. No-ops when it's blocked or already there. */
+export function addFamiliarArchetype(
+  doc: CharacterDoc,
+  refData: RefData,
+  id: string,
+): CharacterDoc {
+  const option = familiarArchetypeOptions(doc, refData).find((o) => o.archetype.id === id);
+  if (!option || option.selected || option.blocked) return doc;
+  return withFamiliarBuild(doc, {
+    archetypes: [...(doc.build.familiar?.archetypes ?? []), { id }],
+  });
+}
+
+/** Remove an archetype from the tracked familiar (its choices go with it). */
+export function removeFamiliarArchetype(doc: CharacterDoc, id: string): CharacterDoc {
+  const archetypes = (doc.build.familiar?.archetypes ?? []).filter((p) => p.id !== id);
+  return withFamiliarBuild(doc, { archetypes: archetypes.length > 0 ? archetypes : undefined });
+}
+
+/** Set (or clear, `value: undefined`) one sub-choice of an applied archetype. */
+export function setFamiliarArchetypeChoice(
+  doc: CharacterDoc,
+  id: string,
+  key: string,
+  value: string | undefined,
+): CharacterDoc {
+  const archetypes = doc.build.familiar?.archetypes;
+  if (!archetypes?.some((p) => p.id === id)) return doc;
+  return withFamiliarBuild(doc, {
+    archetypes: archetypes.map((p): FamiliarArchetypePick => {
+      if (p.id !== id) return p;
+      const choices = { ...p.choices };
+      if (value === undefined) delete choices[key];
+      else choices[key] = value;
+      return Object.keys(choices).length > 0 ? { id, choices } : { id };
+    }),
+  });
+}
+
+/** Whether an applied archetype gives the familiar its own skill ranks (the sage). */
+export function familiarHasOwnSkillRanks(doc: CharacterDoc): boolean {
+  return familiarArchetypePicks(doc.build.familiar?.archetypes).some(({ archetype }) =>
+    archetype.replaces.includes("skillRanks"),
+  );
+}
+
+/**
+ * The familiar's own-rank budget (the sage: 2 per master level) and the cap
+ * on any one skill (the master's level).
+ */
+export function familiarSkillRankBudget(doc: CharacterDoc): {
+  total: number;
+  spent: number;
+  maxPerSkill: number;
+} {
+  const level = Math.max(1, totalLevel(doc));
+  const spent = Object.values(doc.build.familiar?.skillRanks ?? {}).reduce((a, b) => a + b, 0);
+  return { total: 2 * level, spent, maxPerSkill: level };
+}
+
+/** Set the familiar's own ranks in one skill, clamped to 0..its per-skill cap. */
+export function setFamiliarSkillRank(
+  doc: CharacterDoc,
+  skill: string,
+  ranks: number,
+): CharacterDoc {
+  if (!doc.build.familiar) return doc;
+  const { maxPerSkill } = familiarSkillRankBudget(doc);
+  const value = Math.min(maxPerSkill, nonNeg(ranks));
+  const skillRanks = { ...doc.build.familiar.skillRanks };
+  if (value > 0) skillRanks[skill] = value;
+  else delete skillRanks[skill];
+  return withFamiliarBuild(doc, {
+    skillRanks: Object.keys(skillRanks).length > 0 ? skillRanks : undefined,
+  });
+}
+
+/** The SLA def for `slug` among the familiar's species and archetype abilities. */
+function familiarSlaDef(doc: CharacterDoc, slug: string) {
+  return familiarSlaDefs(doc).find((s) => s.slug === slug);
 }
 
 /**
@@ -343,6 +513,8 @@ export function deriveFamiliarSheet(
         ref: baseComponent(sheet.saves.ref),
         will: baseComponent(sheet.saves.will),
       },
+      casterLevel: effectiveCasterLevel(doc, refData),
+      greaterSchoolFamiliar: hasFeatSlug(doc, refData, "greater-school-familiar"),
     },
     rollData,
   );

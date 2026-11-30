@@ -2077,6 +2077,32 @@ export interface FamiliarBuild {
    * `isSharedCreatureTarget`). Omitted/empty = none.
    */
   changes?: Change[];
+  /**
+   * Familiar archetypes applied to the creature, in the order picked — keys
+   * into `@pf1/engine` `FAMILIAR_ARCHETYPES`. Two archetypes may combine only
+   * when they don't replace or alter the same base ability. Unknown ids are
+   * ignored. Omitted/empty = none.
+   */
+  archetypes?: FamiliarArchetypePick[];
+  /**
+   * The familiar's OWN skill ranks (skill id → ranks), used only when an
+   * archetype replaces sharing the master's ranks (the sage: 2 ranks per
+   * master level, at most the master's level in any one skill). Ignored
+   * otherwise. Omitted/empty = none.
+   */
+  skillRanks?: Record<string, number>;
+}
+
+/** One familiar archetype on a tracked familiar (`FamiliarBuild.archetypes`). */
+export interface FamiliarArchetypePick {
+  /** Key into `@pf1/engine` `FAMILIAR_ARCHETYPES` (e.g. "sage"). */
+  id: string;
+  /**
+   * The archetype's own sub-choices (choice key → option value), e.g. an
+   * elemental familiar's `{ element: "fire" }`. Keys and values come from the
+   * archetype's choice definitions; anything unrecognized is ignored.
+   */
+  choices?: Record<string, string>;
 }
 
 /**

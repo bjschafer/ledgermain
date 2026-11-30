@@ -2,6 +2,7 @@
  * Familiar-granted master bonuses, from either an untracked arcane bond or a
  * tracked familiar.
  */
+import { familiarArchetypeTouches } from "../familiar-archetypes.js";
 import { FAMILIARS } from "../familiars.js";
 import { type CollectContext, evalChange } from "./shared.js";
 
@@ -53,10 +54,14 @@ export function collectTrackedFamiliar(ctx: CollectContext): void {
   // exact same untyped +2/+2 shape as the real Alertness feat entry in
   // `feat-effects.ts` (so a master who separately has BOTH stacks them — a
   // documented, accepted edge case; see the schema doc comment on
-  // `live.familiarInReach`).
+  // `live.familiarInReach`). A familiar archetype that replaces or alters
+  // Alertness or the familiar bonus takes it off the master's sheet.
   const trackedFamiliar = doc.build.familiar;
   if (trackedFamiliar?.speciesId) {
-    const familiarDef = FAMILIARS[trackedFamiliar.speciesId];
+    const touched = familiarArchetypeTouches(trackedFamiliar.archetypes);
+    const familiarDef = touched.has("masterBonus")
+      ? undefined
+      : FAMILIARS[trackedFamiliar.speciesId];
     if (familiarDef) {
       for (const ch of familiarDef.changes) {
         evalChange(
@@ -74,7 +79,7 @@ export function collectTrackedFamiliar(ctx: CollectContext): void {
         );
       }
     }
-    if (doc.live.familiarInReach ?? true) {
+    if ((doc.live.familiarInReach ?? true) && !touched.has("alertness")) {
       out.push(
         {
           target: "skill.per",

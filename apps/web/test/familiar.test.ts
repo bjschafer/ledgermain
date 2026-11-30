@@ -14,10 +14,13 @@ import {
 } from "../src/model/doc.js";
 import { toggleArcanistExploit } from "../src/model/arcanistExploits.js";
 import {
+  addFamiliarArchetype,
   addFamiliarNonlethal,
   applyFamiliarDamage,
   clearFamiliar,
   deriveFamiliarSheet,
+  familiarArchetypeOptions,
+  familiarSkillRankBudget,
   familiarSupersedingCondition,
   hasFamiliarCondition,
   hasFamiliarSource,
@@ -27,8 +30,11 @@ import {
   isSharedWithFamiliar,
   restFamiliar,
   setFamiliar,
+  setFamiliarArchetypeChoice,
   setFamiliarInReach,
   setFamiliarNotes,
+  setFamiliarSkillRank,
+  spendFamiliarSla,
   toggleFamiliarCondition,
   toggleSharedBuff,
 } from "../src/model/familiar.js";
@@ -282,5 +288,67 @@ describe("hasFamiliarSource() — gates FamiliarPicker's visibility", () => {
     d = toggleFeat(d, familiarBondId);
     sheet = compute(d, ref);
     expect(hasFamiliarSource(d, ref, sheet)).toBe(true);
+  });
+});
+
+describe("familiar archetypes", () => {
+  const schoolFamiliarId = Object.keys(ref.feats).find(
+    (id) => ref.feats[id]!.name === "School Familiar",
+  )!;
+
+  it("adds an archetype and blocks one that changes the same ability", () => {
+    let d = setFamiliar(wizard4(), "raven", "Ash");
+    d = addFamiliarArchetype(d, ref, "sage");
+    expect(d.build.familiar?.archetypes).toEqual([{ id: "sage" }]);
+    expect(addFamiliarArchetype(d, ref, "ambassador")).toBe(d);
+    const ambassador = familiarArchetypeOptions(d, ref).find(
+      (o) => o.archetype.id === "ambassador",
+    );
+    expect(ambassador?.blocked).toContain("Alertness");
+  });
+
+  it("the school familiar needs its feat and a specialized school", () => {
+    let d = setFamiliar(wizard4(), "cat", "Tom");
+    d = { ...d, build: { ...d.build, wizardSchool: "evo" } };
+    expect(addFamiliarArchetype(d, ref, "school-familiar")).toBe(d);
+    d = toggleFeat(d, schoolFamiliarId);
+    d = addFamiliarArchetype(d, ref, "school-familiar");
+    expect(d.build.familiar?.archetypes).toEqual([{ id: "school-familiar" }]);
+  });
+
+  it("evocation school familiar with fire chosen resists fire 10", () => {
+    let d = setFamiliar(wizard4(), "cat", "Tom");
+    d = toggleFeat({ ...d, build: { ...d.build, wizardSchool: "evo" } }, schoolFamiliarId);
+    d = addFamiliarArchetype(d, ref, "school-familiar");
+    d = setFamiliarArchetypeChoice(d, "school-familiar", "energy", "fire");
+    const familiar = deriveFamiliarSheet(d, ref, compute(d, ref));
+    expect(familiar?.defenses?.resist).toEqual(["fire 10"]);
+  });
+
+  it("changing species drops an archetype the new species can't take", () => {
+    let d = setFamiliar(wizard4(), "raven", "Ash");
+    d = addFamiliarArchetype(d, ref, "ambassador");
+    d = setFamiliar(d, "cat", "Ash");
+    expect(d.build.familiar?.archetypes).toBeUndefined();
+  });
+
+  it("a sage's own ranks clamp to the master's level", () => {
+    let d = setFamiliar(wizard4(), "cat", "Tom");
+    d = addFamiliarArchetype(d, ref, "sage");
+    d = setFamiliarSkillRank(d, "kar", 9);
+    expect(d.build.familiar?.skillRanks).toEqual({ kar: 4 });
+    expect(familiarSkillRankBudget(d)).toEqual({ total: 8, spent: 4, maxPerSkill: 4 });
+  });
+
+  it("an archetype's metered spell-like ability spends from the familiar's ledger", () => {
+    let d = setFamiliar(wizard4(), "cat", "Tom");
+    d = setClassLevel(d, "wizard", 11);
+    d = addFamiliarArchetype(d, ref, "animal-exemplar");
+    d = spendFamiliarSla(d, "animal-exemplar-charm-animal");
+    expect(d.live.familiar?.slaUses).toEqual({ "animal-exemplar-charm-animal": 1 });
+    const sla = deriveFamiliarSheet(d, ref, compute(d, ref))?.slas?.find(
+      (s) => s.name === "charm animal",
+    );
+    expect(sla?.usesRemaining).toBe(2);
   });
 });

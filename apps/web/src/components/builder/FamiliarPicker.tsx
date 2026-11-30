@@ -22,6 +22,7 @@ import {
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
 import { CreatureChangesEditor } from "./CreatureChangesEditor.js";
+import { FamiliarArchetypePicker } from "./FamiliarArchetypePicker.js";
 import { ChoiceBrowseHead } from "./ChoiceSummary.js";
 
 type Updater = (fn: (doc: CharacterDoc) => CharacterDoc) => void;
@@ -108,7 +109,7 @@ export function FamiliarPicker({ doc, refData, update }: FamiliarPickerProps) {
             A tracked familiar gets its own stat block on the Play tab: HP, AC, saves, attacks, and
             skills, derived from your level and this species. Its published master bonus (e.g. a
             cat's +3 Stealth) and Alertness (while it's within arm's reach) apply automatically to
-            your own sheet.
+            your own sheet, unless an archetype trades them away.
           </p>
 
           {familiar && (
@@ -179,6 +180,7 @@ export function FamiliarPicker({ doc, refData, update }: FamiliarPickerProps) {
                   )}
                 </div>
               )}
+              <FamiliarArchetypePicker doc={doc} refData={refData} update={update} />
               <button
                 type="button"
                 className="btn-ghost"

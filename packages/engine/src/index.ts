@@ -734,6 +734,8 @@ export {
   BASE_FAMILIARS,
   BASE_FAMILIAR_IDS,
   deriveFamiliar,
+  familiarArchetypeContext,
+  familiarSlaDefs,
   familiarIntScore,
   familiarNaturalArmorAdj,
   familiarSpecialAbilities,
@@ -750,6 +752,19 @@ export {
   type DerivedFamiliarSkill,
   type DerivedFamiliarSla,
 } from "./familiar.js";
+export {
+  FAMILIAR_ARCHETYPES,
+  FAMILIAR_ARCHETYPE_IDS,
+  FAMILIAR_FEATURE_LABELS,
+  familiarArchetypeBlock,
+  familiarArchetypePicks,
+  familiarArchetypeTouches,
+  type FamiliarArchetype,
+  type FamiliarArchetypeChoiceDef,
+  type FamiliarArchetypeContext,
+  type FamiliarArchetypeGrant,
+  type FamiliarFeatureKey,
+} from "./familiar-archetypes.js";
 export {
   FAMILIAR_TEMPLATES,
   IMPROVED_FAMILIARS,

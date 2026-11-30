@@ -7088,6 +7088,19 @@ input[type="text"].saved-roll-name:focus {
   color: var(--oxblood-ink);
 }
 
+.familiar-archetypes {
+  margin: 14px 0 10px;
+}
+
+.familiar-archetype-applied,
+.familiar-own-ranks {
+  margin-bottom: 10px;
+}
+
+.familiar-own-ranks .familiar-skill-grid {
+  margin-top: 6px;
+}
+
 /* A row of controls in a companion picker (focus/size selects, the name field,
    the per-level ability-increase selects). Inline-block controls would
    otherwise sit on one another's whitespace with no gap and no wrapping. */

@@ -59,9 +59,24 @@
  * for the rules posture, including the deliberate better-of Int resolution.
  */
 
-import type { AbilityId, ActiveBuff, CharacterDoc, ModifierComponent, SizeId } from "@pf1/schema";
+import type {
+  AbilityId,
+  ActiveBuff,
+  CharacterDoc,
+  FamiliarArchetypePick,
+  ModifierComponent,
+  SizeId,
+} from "@pf1/schema";
 
 import { CONDITIONS } from "./conditions.js";
+import {
+  familiarArchetypePicks,
+  familiarArchetypeTouches,
+  type FamiliarArchetypeContext,
+  type FamiliarFeatureKey,
+} from "./familiar-archetypes.js";
+import { FAMILIARS } from "./familiars.js";
+import { tryEvaluateFormula } from "./formula.js";
 import {
   FAMILIAR_TEMPLATES,
   IMPROVED_FAMILIARS,
@@ -88,7 +103,7 @@ import {
 } from "./shared-creature-buffs.js";
 import { isBuffLive } from "./duration.js";
 import { resolveStack } from "./stacking.js";
-import { SIZE_AC_MOD, SKILL_ABILITY, specialSizeMod } from "./tables.js";
+import { SIZE_AC_MOD, SKILL_ABILITY, skillBaseId, specialSizeMod } from "./tables.js";
 import type { RollData } from "./formula.js";
 
 /** How well a species flies — drives the Fly skill's maneuverability bonus below. */
@@ -569,6 +584,8 @@ export interface FamiliarSpecialAbility {
   name: string;
   minLevel: number;
   detail: string;
+  /** Which base ability this is, for archetypes that replace it. Absent on archetype abilities. */
+  key?: FamiliarFeatureKey;
 }
 
 /**
@@ -580,48 +597,57 @@ export interface FamiliarSpecialAbility {
 export const FAMILIAR_SPECIAL_ABILITIES: readonly FamiliarSpecialAbility[] = [
   {
     name: "Alertness",
+    key: "alertness",
     minLevel: 1,
     detail: "While the familiar is within arm's reach, the master gains the Alertness feat.",
   },
   {
     name: "Improved Evasion",
+    key: "improvedEvasion",
     minLevel: 1,
     detail:
       "On a Reflex save for half damage, the familiar takes no damage on a success and half on a failure.",
   },
   {
     name: "Share Spells",
+    key: "shareSpells",
     minLevel: 1,
     detail:
       "The master may cast a spell targeting only himself on the familiar instead (touch range).",
   },
   {
     name: "Empathic Link",
+    key: "empathicLink",
     minLevel: 1,
     detail: "Empathic (not visual) link with the master out to 1 mile.",
   },
   {
     name: "Deliver Touch Spells",
+    key: "deliverTouchSpells",
     minLevel: 3,
     detail: "The familiar can deliver the master's touch spells for him.",
   },
   {
     name: "Speak with Master",
+    key: "speakWithMaster",
     minLevel: 5,
     detail: "The familiar and master can converse as if sharing a language.",
   },
   {
     name: "Speak with Animals of Its Kind",
+    key: "speakWithAnimals",
     minLevel: 7,
     detail: "The familiar can communicate with animals of approximately its own kind.",
   },
   {
     name: "Spell Resistance",
+    key: "spellResistance",
     minLevel: 11,
     detail: "Spell resistance equal to the master's level + 5.",
   },
   {
     name: "Scry on Familiar",
+    key: "scryOnFamiliar",
     minLevel: 13,
     detail: "The master may scry on the familiar (as the scrying spell) once per day.",
   },
@@ -650,6 +676,10 @@ export interface FamiliarMasterInputs {
   bab: number;
   /** Master's base save bonus per save, before ability modifier. */
   baseSaves: { fort: number; ref: number; will: number };
+  /** Master's caster level, for archetype abilities keyed to it. Defaults to the familiar's level. */
+  casterLevel?: number;
+  /** Whether the master has the Greater School Familiar feat. */
+  greaterSchoolFamiliar?: boolean;
 }
 
 export interface DerivedFamiliarSkill {
@@ -727,6 +757,10 @@ export interface DerivedFamiliar {
   /** Total natural armor (base animal's own + the level-scaled table bonus). */
   naturalArmor: number;
   specialAbilities: FamiliarSpecialAbility[];
+  /** Names of the applied familiar archetypes, in pick order; absent when none. */
+  archetypes?: string[];
+  /** Whether the master gains Alertness while it's within arm's reach (no archetype took that away). */
+  grantsMasterAlertness: boolean;
   /**
    * The higher of the progression table's SR (master level + 5, from ML 11)
    * and an improved species' own printed SR; absent when neither applies.
@@ -833,16 +867,49 @@ export function deriveFamiliar(
   const template = !improved && build.template ? FAMILIAR_TEMPLATES[build.template] : undefined;
 
   const level = Math.max(1, totalLevel(doc));
+
+  // --- archetypes -------------------------------------------------------------
+  const applied = familiarArchetypePicks(build.archetypes).map(({ pick, archetype }) => ({
+    archetype,
+    grant: archetype.apply(familiarArchetypeContext(doc, pick, master)!),
+  }));
+  const grants = applied.map((a) => a.grant);
+  const touched = familiarArchetypeTouches(build.archetypes);
+  const removed = new Set(applied.flatMap((a) => a.archetype.replaces));
+  // An egotist keeps its species' familiar bonus for itself (Song of Myself).
+  const ownBonus = touched.has("masterBonus") ? FAMILIARS[build.speciesId] : undefined;
+  const ownBonusHp = (ownBonus?.changes ?? [])
+    .filter((c) => c.target === "hp")
+    .reduce((sum, c) => sum + (tryEvaluateFormula(c.formula, rollData) ?? 0), 0);
+  const ownBonusBuffs: ActiveBuff[] = ownBonus
+    ? [
+        {
+          instanceId: "familiar-bonus",
+          name: `${ownBonus.name} familiar bonus`,
+          changes: ownBonus.changes.filter((c) => c.target !== "hp"),
+        },
+      ]
+    : [];
+
   // Better-of for an improved species' own printed Int — see
-  // `improved-familiars/types.ts`'s rules-posture note.
-  const intScore = Math.max(familiarIntScore(level), improved?.ownInt ?? 0);
+  // `improved-familiars/types.ts`'s rules-posture note. An archetype that
+  // fixes Intelligence (ambassador, mauler, sage) overrides both.
+  const intScore =
+    grants.find((g) => g.intScore !== undefined)?.intScore ??
+    Math.max(familiarIntScore(level), improved?.ownInt ?? 0);
+  const scoreOf = (id: Exclude<AbilityId, "int">): number => {
+    const score =
+      species.abilities[id] + grants.reduce((sum, g) => sum + (g.abilityBonus?.[id] ?? 0), 0);
+    return id === "cha" ? Math.max(score, ...grants.map((g) => g.chaFloor ?? 0)) : score;
+  };
+  const withMod = (score: number) => ({ score, mod: abilityMod(score) });
   let abilities: Record<AbilityId, { score: number; mod: number }> = {
-    str: { score: species.abilities.str, mod: abilityMod(species.abilities.str) },
-    dex: { score: species.abilities.dex, mod: abilityMod(species.abilities.dex) },
-    con: { score: species.abilities.con, mod: abilityMod(species.abilities.con) },
-    int: { score: intScore, mod: abilityMod(intScore) },
-    wis: { score: species.abilities.wis, mod: abilityMod(species.abilities.wis) },
-    cha: { score: species.abilities.cha, mod: abilityMod(species.abilities.cha) },
+    str: withMod(scoreOf("str")),
+    dex: withMod(scoreOf("dex")),
+    con: withMod(scoreOf("con")),
+    int: withMod(intScore),
+    wis: withMod(scoreOf("wis")),
+    cha: withMod(scoreOf("cha")),
   };
 
   const size = species.size;
@@ -866,6 +933,7 @@ export function deriveFamiliar(
   const routed = routeSharedBuffs(
     [
       ...permanentChangesBuff(doc.build.familiar),
+      ...ownBonusBuffs,
       ...sharedBuffs,
       ...conditionBuffs,
       ...abilityAfflictionBuffs(doc.live.familiar),
@@ -891,7 +959,13 @@ export function deriveFamiliar(
   const wisMod = abilities.wis.mod;
 
   // --- AC -------------------------------------------------------------------
-  const naturalArmor = species.naturalArmor + familiarNaturalArmorAdj(level);
+  let naturalArmorAdj = familiarNaturalArmorAdj(
+    grants.find((g) => g.naturalArmorLevel !== undefined)?.naturalArmorLevel ?? level,
+  );
+  if (grants.some((g) => g.naturalArmorBoost)) {
+    naturalArmorAdj += Math.max(1, Math.floor(naturalArmorAdj / 2));
+  }
+  const naturalArmor = species.naturalArmor + naturalArmorAdj;
   const acCandidates: AcCandidate[] = [
     { category: "base", type: "base", value: 10, source: "Base" },
     { category: "dex", type: "untyped", value: dexMod, source: "Dexterity" },
@@ -962,24 +1036,67 @@ export function deriveFamiliar(
   // Familiar Basics: BAB + the BETTER of Dex/Str + size, for every natural
   // attack alike (no primary/secondary halving modeled — see module doc),
   // plus any shared "attack"/"mattack" bonus. Shared "damage" is
-  // likewise added to every attack's damage bonus alike.
+  // likewise added to every attack's damage bonus alike. An archetype's
+  // ranged touch attack uses Dex and adds nothing to its energy damage.
   const sharedAttackBonus = resolveStack(sharedAttack).total;
   const sharedDamageBonus = resolveStack(sharedDamage).total;
   const attackBonus = master.bab + Math.max(strMod, dexMod) + sizeAcMod + sharedAttackBonus;
-  const attacks: DerivedFamiliarAttack[] = species.attacks.map((a) => ({
-    name: a.name,
-    count: a.count,
-    attack: attackBonus,
-    damageDice: a.damageDice,
-    damageBonus: strMod + sharedDamageBonus,
-    note: a.note,
-  }));
+  const attacks: DerivedFamiliarAttack[] = [
+    ...species.attacks.map((a) => ({
+      name: a.name,
+      count: a.count,
+      attack: attackBonus,
+      damageDice: a.damageDice,
+      damageBonus: strMod + sharedDamageBonus,
+      note: a.note,
+    })),
+    ...grants
+      .flatMap((g) => g.attacks ?? [])
+      .map((a) => ({
+        name: a.name,
+        count: 1,
+        attack: master.bab + dexMod + sizeAcMod + sharedAttackBonus,
+        damageDice: a.damageDice,
+        damageBonus: 0,
+        note: a.note,
+      })),
+  ];
+
+  // --- speeds -------------------------------------------------------------------
+  const baseSpeeds: Record<string, number> = { ...species.speeds };
+  let flyManeuverability = species.flyManeuverability;
+  for (const g of grants) {
+    for (const [mode, feet] of Object.entries(g.grantSpeeds ?? {})) {
+      if (baseSpeeds[mode] === undefined) {
+        baseSpeeds[mode] = feet;
+        if (mode === "fly") flyManeuverability ??= g.flyManeuverability;
+      }
+    }
+    for (const [mode, feet] of Object.entries(g.addSpeeds ?? {})) {
+      if (baseSpeeds[mode] !== undefined) baseSpeeds[mode] += feet;
+    }
+    if (g.flyManeuverSteps && flyManeuverability) {
+      const order = Object.keys(FLY_MANEUVER_BONUS) as FlyManeuverability[];
+      flyManeuverability =
+        order[Math.min(order.length - 1, order.indexOf(flyManeuverability) + g.flyManeuverSteps)];
+    }
+  }
 
   // --- skills -------------------------------------------------------------------
+  const ownRanks = grants.some((g) => g.ownSkillRanks);
+  const archetypeClassSkills = grants.flatMap((g) => g.classSkills ?? []);
+  const archetypeSkillMods = grants.flatMap((g) => g.skillMods ?? []);
+  const namesSkill = (list: readonly string[], id: string) =>
+    list.includes(id) || list.includes(skillBaseId(id));
   const skillIds = new Set<string>([
     ...Object.keys(SKILL_ABILITY),
-    ...Object.keys(doc.build.skillRanks ?? {}),
+    ...Object.keys(ownRanks ? (build.skillRanks ?? {}) : (doc.build.skillRanks ?? {})),
     ...Object.keys(species.ownSkillRanks ?? {}),
+    // A subskill an archetype names outright (Perform (comedy)) gets a line
+    // even when no one has ranks in it.
+    ...[...archetypeClassSkills, ...archetypeSkillMods.flatMap((m) => m.skills)].filter((id) =>
+      id.includes("."),
+    ),
   ]);
   const skills: Record<string, DerivedFamiliarSkill> = {};
   // The Universal Monster Rules animal class-skill set only applies to an
@@ -989,8 +1106,8 @@ export function deriveFamiliar(
     improved && improved.typeKind !== "animal" && improved.typeKind !== "vermin"
       ? new Set(improved.classSkills ?? [])
       : ANIMAL_CLASS_SKILLS;
-  const hasClimbSpeed = species.speeds.climb !== undefined;
-  const hasSwimSpeed = species.speeds.swim !== undefined;
+  const hasClimbSpeed = baseSpeeds.climb !== undefined;
+  const hasSwimSpeed = baseSpeeds.swim !== undefined;
   for (const id of skillIds) {
     let ability: AbilityId = species.skillAbilityOverrides?.[id] ?? SKILL_ABILITY[id] ?? "int";
     // Universal Monster Rules: a creature with a climb/swim speed uses Dex
@@ -1004,9 +1121,14 @@ export function deriveFamiliar(
 
     // "Whichever is better" per skill: the master's invested ranks vs the
     // creature's own printed ranks (most standard animals carry none, so
-    // this usually resolves to the master's — the original v1 behavior).
-    const ranks = Math.max(doc.build.skillRanks?.[id] ?? 0, species.ownSkillRanks?.[id] ?? 0);
-    const classSkillBonus = classSkills.has(id) && ranks >= 1 ? 3 : 0;
+    // this usually resolves to the master's — the original v1 behavior). A
+    // sage puts its own ranks in place of the master's.
+    const ranks = Math.max(
+      (ownRanks ? build.skillRanks?.[id] : doc.build.skillRanks?.[id]) ?? 0,
+      species.ownSkillRanks?.[id] ?? 0,
+    );
+    const isClassSkill = classSkills.has(id) || namesSkill(archetypeClassSkills, id);
+    const classSkillBonus = isClassSkill && ranks >= 1 ? 3 : 0;
 
     let racial = species.skillRacialMods?.[id] ?? 0;
     if (id === "clm" && hasClimbSpeed) racial += 8;
@@ -1016,11 +1138,21 @@ export function deriveFamiliar(
     if (id === "ste") sizeSkillMod = STEALTH_SIZE_MOD[size];
     if (id === "fly") {
       sizeSkillMod =
-        FLY_SIZE_MOD[size] +
-        (species.flyManeuverability ? FLY_MANEUVER_BONUS[species.flyManeuverability] : 0);
+        FLY_SIZE_MOD[size] + (flyManeuverability ? FLY_MANEUVER_BONUS[flyManeuverability] : 0);
     }
 
-    const miscStack = resolveStack([...(sharedSkill.get(id) ?? []), ...routed.skillsGlobal]);
+    const archetypeMods = archetypeSkillMods
+      .filter((m) => namesSkill(m.skills, id))
+      .map((m) => ({
+        type: m.type,
+        value: typeof m.value === "function" ? m.value(ranks) : m.value,
+        source: m.source,
+      }));
+    const miscStack = resolveStack([
+      ...(sharedSkill.get(id) ?? []),
+      ...routed.skillsGlobal,
+      ...archetypeMods,
+    ]);
     const components: ModifierComponent[] = [];
     if (racial !== 0)
       components.push({
@@ -1049,31 +1181,46 @@ export function deriveFamiliar(
     };
   }
 
-  // --- improved-familiar surfaces -------------------------------------------
+  // --- defenses -------------------------------------------------------------
   // Improved species and templates are mutually exclusive (templates only
   // apply to standard animals), so this is a pick, not a merge. Every
   // BASE_FAMILIARS animal is 1 HD — the tier argument stays explicit so a
   // future multi-HD base can't silently get the wrong template tier.
+  // Archetype DR, resistances, and immunities add onto either.
   const rawDefenses = improved?.defenses ?? template?.defensesForHd(1);
-  const defenses: Omit<CreatureDefenses, "sr"> | undefined = rawDefenses
-    ? {
-        ...(rawDefenses.dr !== undefined && { dr: rawDefenses.dr }),
-        ...(rawDefenses.fastHealing !== undefined && { fastHealing: rawDefenses.fastHealing }),
-        ...(rawDefenses.resist !== undefined && { resist: rawDefenses.resist }),
-        ...(rawDefenses.immune !== undefined && { immune: rawDefenses.immune }),
-        ...(rawDefenses.weaknesses !== undefined && { weaknesses: rawDefenses.weaknesses }),
-      }
-    : undefined;
-  const hasDefenses = defenses !== undefined && Object.keys(defenses).length > 0;
+  const dr = [rawDefenses?.dr, ...grants.map((g) => g.dr)].filter(
+    (d): d is string => d !== undefined,
+  );
+  const resist = [...(rawDefenses?.resist ?? []), ...grants.flatMap((g) => g.resist ?? [])];
+  const immune = [...(rawDefenses?.immune ?? []), ...grants.flatMap((g) => g.immune ?? [])];
+  const defenses: Omit<CreatureDefenses, "sr"> = {
+    ...(dr.length > 0 && { dr: dr.join(", ") }),
+    ...(rawDefenses?.fastHealing !== undefined && { fastHealing: rawDefenses.fastHealing }),
+    ...(resist.length > 0 && { resist }),
+    ...(immune.length > 0 && { immune }),
+    ...(rawDefenses?.weaknesses !== undefined && { weaknesses: rawDefenses.weaknesses }),
+  };
+  const hasDefenses = Object.keys(defenses).length > 0;
   // One SR on the sheet: the higher of the species' own and the progression's.
-  const srValue = Math.max(rawDefenses?.sr ?? 0, level >= 11 ? level + 5 : 0);
+  const progressionSr = level >= 11 && !removed.has("spellResistance") ? level + 5 : 0;
+  const srValue = Math.max(rawDefenses?.sr ?? 0, progressionSr);
 
   // "Improved familiars do not gain the ability to speak with other creatures
   // of their kind" (the feat's second exception) — applies to templated
-  // animals too, since a celestial hawk is itself an improved familiar.
-  const specialAbilities = familiarSpecialAbilities(level).filter(
-    (a) => !(improved || template) || a.name !== "Speak with Animals of Its Kind",
-  );
+  // animals too, since a celestial hawk is itself an improved familiar. An
+  // archetype ability named like a base one stands in for it.
+  const archetypeAbilities = grants.flatMap((g) => g.abilities);
+  const placed = new Set<string>();
+  const specialAbilities = familiarSpecialAbilities(level)
+    .filter((a) => !(improved || template) || a.name !== "Speak with Animals of Its Kind")
+    .filter((a) => a.key === undefined || !removed.has(a.key))
+    .map((a) => {
+      const replacement = archetypeAbilities.find((r) => r.name === a.name);
+      if (!replacement) return a;
+      placed.add(a.name);
+      return replacement;
+    });
+  specialAbilities.push(...archetypeAbilities.filter((a) => !placed.has(a.name)));
   if (template) {
     specialAbilities.push({
       name: `${template.name} template`,
@@ -1082,7 +1229,7 @@ export function deriveFamiliar(
     });
   }
 
-  const slas: DerivedFamiliarSla[] | undefined = improved?.slas?.map((def) => {
+  const slas: DerivedFamiliarSla[] = familiarSlaDefs(doc, master).map((def) => {
     const metered = typeof def.frequency === "object" ? def.frequency : undefined;
     const spent = doc.live.familiar?.slaUses?.[def.slug] ?? 0;
     return {
@@ -1105,6 +1252,13 @@ export function deriveFamiliar(
     ? [...species.senses, ...template.senses.filter((s) => !species.senses.includes(s))]
     : species.senses;
 
+  const languages = grants.some((g) => g.noLanguages)
+    ? []
+    : [...new Set([...(improved?.languages ?? []), ...grants.flatMap((g) => g.languages ?? [])])];
+  const specialNotes = [...(improved?.specialNotes ?? []), ...grants.flatMap((g) => g.notes ?? [])];
+  const hpFraction = grants.find((g) => g.hpFraction !== undefined)?.hpFraction ?? 1 / 2;
+  const maxHp = Math.floor(master.maxHp * hpFraction) + ownBonusHp;
+
   return {
     speciesId: build.speciesId,
     speciesName: template ? `${template.name} ${species.name}` : species.name,
@@ -1113,12 +1267,12 @@ export function deriveFamiliar(
     level,
     abilities,
     hp: {
-      max: Math.floor(master.maxHp / 2),
-      current: Math.floor(master.maxHp / 2) - (doc.live.familiar?.damage ?? 0),
+      max: maxHp,
+      current: maxHp - (doc.live.familiar?.damage ?? 0),
       nonlethal: doc.live.familiar?.nonlethal ?? 0,
     },
     init: dexMod + resolveStack(sharedInit).total,
-    speeds: applySharedSpeeds(species.speeds, sharedSpeed),
+    speeds: applySharedSpeeds(baseSpeeds, sharedSpeed),
     senses,
     ac: { normal: acNormal, touch: acTouch, flatFooted: acFlatFooted, components: acComponents },
     saves,
@@ -1130,14 +1284,63 @@ export function deriveFamiliar(
     skills,
     naturalArmor,
     specialAbilities,
+    ...(applied.length > 0 && { archetypes: applied.map((a) => a.archetype.name) }),
+    grantsMasterAlertness: !touched.has("alertness"),
     spellResistance: srValue > 0 ? srValue : undefined,
     ...(improved && {
       creatureType: improved.creatureType,
       hd: improved.hd,
-      ...(improved.languages !== undefined && { languages: improved.languages }),
-      ...(improved.specialNotes !== undefined && { specialNotes: improved.specialNotes }),
     }),
+    ...(languages.length > 0 && { languages }),
+    ...(specialNotes.length > 0 && { specialNotes }),
     ...(hasDefenses && { defenses }),
-    ...(slas !== undefined && slas.length > 0 && { slas }),
+    ...(slas.length > 0 && { slas }),
   };
+}
+
+/**
+ * The context an archetype on the doc's tracked familiar sees, or `undefined`
+ * when there's no familiar or its species is unknown. The picker uses it to
+ * list an archetype's choices; `deriveFamiliar` to apply it.
+ */
+export function familiarArchetypeContext(
+  doc: CharacterDoc,
+  pick: FamiliarArchetypePick,
+  master: Pick<FamiliarMasterInputs, "casterLevel" | "greaterSchoolFamiliar"> = {},
+): FamiliarArchetypeContext | undefined {
+  const build = doc.build.familiar;
+  const species = build ? familiarSpecies(build.speciesId) : undefined;
+  if (!build || !species) return undefined;
+  const level = Math.max(1, totalLevel(doc));
+  const improvedSpecies = isImprovedFamiliar(species) ? species : undefined;
+  return {
+    level,
+    casterLevel: master.casterLevel ?? level,
+    choices: pick.choices ?? {},
+    species,
+    improved: improvedSpecies !== undefined || build.template !== undefined,
+    ownInt: improvedSpecies?.ownInt,
+    wizardSchool: doc.build.wizardSchool,
+    greaterSchoolFamiliar: master.greaterSchoolFamiliar ?? false,
+  };
+}
+
+/**
+ * Every spell-like ability the doc's tracked familiar has at its level: its
+ * improved species' own, then its archetypes'. Slugs key `live.familiar.slaUses`.
+ */
+export function familiarSlaDefs(
+  doc: CharacterDoc,
+  master: Pick<FamiliarMasterInputs, "casterLevel" | "greaterSchoolFamiliar"> = {},
+): FamiliarSlaDef[] {
+  const build = doc.build.familiar;
+  const species = build ? familiarSpecies(build.speciesId) : undefined;
+  if (!build || !species) return [];
+  return [
+    ...((isImprovedFamiliar(species) ? species.slas : undefined) ?? []),
+    ...familiarArchetypePicks(build.archetypes).flatMap(
+      ({ pick, archetype }) =>
+        archetype.apply(familiarArchetypeContext(doc, pick, master)!).slas ?? [],
+    ),
+  ];
 }

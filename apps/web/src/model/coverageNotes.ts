@@ -49,8 +49,4 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     category: "Rules text you apply yourself",
     note: 'Every published class option, archetype, feat, trait, magic item, and eidolon evolution is in its picker with its full rules text, but most of them do not move numbers on your sheet. Most pickers mark the ones that do with an "M"; the rest are yours to apply at the table. Requirements written only as prose show a warning rather than blocking the pick.',
   },
-  {
-    category: "Familiars",
-    note: "Familiar archetypes (a sage, a mascot, an emissary) are not modeled.",
-  },
 ];
