@@ -2341,12 +2341,14 @@ export function reconcileWeaponSnapshots(doc: CharacterDoc, refData: RefData): C
     const sizeMissing =
       w.damageDiceSize === undefined && !!ref.damageDice && w.damageDice === ref.damageDice;
     const ratingMissing = w.category === "ranged" && ref.composite && w.strRating === undefined;
-    if (!sizeMissing && !ratingMissing) continue;
+    const nonlethalMissing = ref.nonlethal === true && w.nonlethal === undefined;
+    if (!sizeMissing && !ratingMissing && !nonlethalMissing) continue;
     weapons ??= [...stored];
     weapons[i] = {
       ...w,
       ...(sizeMissing ? { damageDiceSize: "med" } : {}),
       ...(ratingMissing ? { strRating: 0 } : {}),
+      ...(nonlethalMissing ? { nonlethal: true } : {}),
     };
   }
   return weapons ? { ...doc, build: { ...doc.build, weapons } } : doc;
@@ -2418,6 +2420,7 @@ export function addWeaponFromRef(
     // Catalog dice are the Medium ones; the engine steps them to the wielder's size.
     ...(ref.damageDice ? { damageDice: ref.damageDice, damageDiceSize: "med" as const } : {}),
     ...(weapon.composite ? { strRating: 0 } : {}),
+    ...(weapon.nonlethal ? { nonlethal: true } : {}),
     ...(ref.critRange && ref.critRange !== 20 ? { critRange: ref.critRange } : {}),
     ...(ref.critMult && ref.critMult !== 2 ? { critMult: ref.critMult } : {}),
     ...(ref.damageMultiplier && ref.damageMultiplier !== 1
@@ -2456,13 +2459,13 @@ export function updateWeapon(
   const weapons = doc.build.weapons ?? [];
   if (index < 0 || index >= weapons.length) return doc;
   const merged = normalizeWeaponInstance({ ...weapons[index]!, ...patch });
-  return {
+  return pruneDamageModes({
     ...doc,
     build: {
       ...doc.build,
       weapons: weapons.map((w, i) => (i === index ? merged : w)),
     },
-  };
+  });
 }
 
 /**
@@ -2482,13 +2485,13 @@ export function replaceWeapon(
   const weapons = doc.build.weapons ?? [];
   if (index < 0 || index >= weapons.length) return doc;
   const next = normalizeWeaponInstance(weapon);
-  return {
+  return pruneDamageModes({
     ...doc,
     build: {
       ...doc.build,
       weapons: weapons.map((w, i) => (i === index ? next : w)),
     },
-  };
+  });
 }
 
 /**
@@ -2497,13 +2500,39 @@ export function replaceWeapon(
 export function removeWeapon(doc: CharacterDoc, index: number): CharacterDoc {
   const weapons = doc.build.weapons ?? [];
   if (index < 0 || index >= weapons.length) return doc;
-  return {
+  return pruneDamageModes({
     ...doc,
     build: {
       ...doc.build,
       weapons: weapons.filter((_, i) => i !== index),
     },
-  };
+  });
+}
+
+/** Drops `live.damageModeSwitched` names that no weapon carries any more. */
+function pruneDamageModes(doc: CharacterDoc): CharacterDoc {
+  const switched = doc.live.damageModeSwitched;
+  if (!switched) return doc;
+  const names = new Set((doc.build.weapons ?? []).map((w) => w.name));
+  const kept = switched.filter((name) => names.has(name));
+  if (kept.length === switched.length) return doc;
+  const { damageModeSwitched: _dropped, ...live } = doc.live;
+  return { ...doc, live: kept.length > 0 ? { ...live, damageModeSwitched: kept } : live };
+}
+
+/**
+ * Flip the weapon named `weaponName` between lethal and nonlethal damage for
+ * the fight (live state; the engine prices the switch). A name no weapon
+ * carries is ignored.
+ */
+export function toggleDamageMode(doc: CharacterDoc, weaponName: string): CharacterDoc {
+  if (!(doc.build.weapons ?? []).some((w) => w.name === weaponName)) return doc;
+  const switched = doc.live.damageModeSwitched ?? [];
+  const next = switched.includes(weaponName)
+    ? switched.filter((name) => name !== weaponName)
+    : [...switched, weaponName];
+  const { damageModeSwitched: _dropped, ...live } = doc.live;
+  return { ...doc, live: next.length > 0 ? { ...live, damageModeSwitched: next } : live };
 }
 
 function clampInt(n: number, min: number, max: number): number {

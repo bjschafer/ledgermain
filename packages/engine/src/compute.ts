@@ -66,6 +66,7 @@ import { ARMOR_TRAINING_GRANT_UUID } from "./archetype-tier-replacements.js";
 import { resolveClassFeatures } from "./archetypes.js";
 import { collectSituationalNotes } from "./situational-notes.js";
 import { withGrantedFeats } from "./granted-feats.js";
+import { softstrikeUnarmedDie, weaponDamageMode } from "./nonlethal-attacks.js";
 import { PIERCING_LIGHT_OR_ONE_HANDED_KEY } from "./grit-panache-spends.js";
 import { computeRanger } from "./ranger.js";
 import { orderByTag } from "./cavalier-orders.js";
@@ -1460,6 +1461,9 @@ function towerShieldAttackComponents(doc: CharacterDoc): ModifierComponent[] {
  *              or `attack.weapon.bows` from a semantic weapon-group bonus)
  *            + -4 if non-proficient with the weapon, or if it is improvised
  *              and not waived by Catch Off-Guard / Throw Anything (CRB p. 144)
+ *            + -4 for dealing the weapon's other damage mode (nonlethal with a
+ *              lethal weapon, lethal with a nonlethal one) unless waived;
+ *              see `nonlethal-attacks.ts`
  *            + non-proficient worn armor/shield's ACP (see {@link
  *              nonProficientArmorAttackComponents}) + tower shield's flat -2
  *              (CRB p.153, see {@link towerShieldAttackComponents})
@@ -1602,6 +1606,8 @@ function computeWeaponAttacks(
     // A composite bow drawn by someone weaker than its rating (CRB p. 147).
     const compositePenalty =
       category === "ranged" && w.strRating !== undefined && abilityMods.str < w.strRating ? -2 : 0;
+    // Dealing the mode a weapon isn't made for costs -4 (CRB, Nonlethal Damage).
+    const damageMode = weaponDamageMode(doc, refData, w);
     const attackTotal =
       bab +
       attackAbilityMod +
@@ -1611,6 +1617,7 @@ function computeWeaponAttacks(
       weaponAttackStack.total +
       weaponProfPenalty +
       compositePenalty +
+      damageMode.current.penalty +
       flatAttackPenalty;
     const attackComponents: ModifierComponent[] = [
       synthetic("BAB", "base", bab),
@@ -1626,6 +1633,15 @@ function computeWeaponAttacks(
         ? [synthetic(`${w.name} (Strength below its rating)`, "penalty", compositePenalty)]
         : []),
       ...flatAttackPenaltyComponents,
+      ...(damageMode.current.penalty !== 0
+        ? [
+            synthetic(
+              `${w.name} (${damageMode.current.nonlethal ? "nonlethal with a lethal weapon" : "lethal with a nonlethal weapon"})`,
+              "penalty",
+              damageMode.current.penalty,
+            ),
+          ]
+        : []),
     ];
 
     // Ability-to-damage: STR or DEX. Melee: scaled by damageMultiplier; an
@@ -1707,7 +1723,8 @@ function computeWeaponAttacks(
           ]),
       ...weaponGroupModifiers(collected, "damage", damageKeys),
     ]);
-    const damageTotal = abilityDamage + enh + weaponDamageStack.total;
+    const damageTotal =
+      abilityDamage + enh + weaponDamageStack.total + (damageMode.nonlethalDamageBonus?.value ?? 0);
 
     const damageComponents: ModifierComponent[] = [];
     if (appliesAbilityDamage) {
@@ -1736,6 +1753,10 @@ function computeWeaponAttacks(
     }
     if (enh !== 0) damageComponents.push(synthetic(`${w.name} (enhancement)`, "enh", enh));
     damageComponents.push(...toComponents(weaponDamageStack.modifiers));
+    if (damageMode.nonlethalDamageBonus) {
+      const { source, value } = damageMode.nonlethalDamageBonus;
+      damageComponents.push(synthetic(`${source} (nonlethal)`, "racial", value));
+    }
 
     // Critical hit string: "19–20/×2" or "×2". The range is the stored one
     // unless a feat or class feature widens it — see `crit-range.ts`.
@@ -1756,6 +1777,12 @@ function computeWeaponAttacks(
       damageBonus: { total: damageTotal, components: damageComponents },
       crit,
       ...(critThreat.widenedBy !== undefined ? { critWidenedBy: critThreat.widenedBy } : {}),
+    };
+    if (damageMode.current.nonlethal) result.nonlethal = true;
+    result.damageModeSwitch = {
+      to: damageMode.flipped.nonlethal ? "nonlethal" : "lethal",
+      penalty: damageMode.flipped.penalty,
+      ...(damageMode.flipped.waivedBy ? { waivedBy: damageMode.flipped.waivedBy } : {}),
     };
     // What this weapon overcomes for DR purposes — material, plus, alignment
     // abilities, and a monk's or brawler's unarmed-strike class feature. Left
@@ -1782,7 +1809,7 @@ function computeWeaponAttacks(
     // can't evaluate one), so this scaling is purely a display correction.
     if (w.damageDice !== undefined) {
       result.damageDice = scaleWeaponDamageDice(
-        w.damageDice,
+        softstrikeUnarmedDie(doc, w, baseSize, damageMode.current.nonlethal) ?? w.damageDice,
         w.damageDiceSize ?? baseSize,
         effectiveSize,
       );

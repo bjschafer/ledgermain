@@ -1073,6 +1073,12 @@ export interface WeaponRef extends RefEntity {
   /** Foundry weapon subtype: "1h" | "2h" | "ranged" (drives damageMultiplier). */
   weaponSubtype?: string;
   /**
+   * The weapon deals nonlethal damage unless the wielder takes the -4 attack
+   * penalty to deal lethal instead (sap, whip, bolas). From the upstream
+   * `nnl` weapon property; absent for a weapon that deals lethal damage.
+   */
+  nonlethal?: boolean;
+  /**
    * Physical damage types the weapon's primary attack deals, lowercased
    * (e.g. `["piercing"]`, `["bludgeoning", "piercing"]` for a weapon that
    * deals either). Needed by the rules that scope themselves by damage type

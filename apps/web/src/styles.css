@@ -6857,6 +6857,26 @@ input[type="text"].saved-roll-name:focus {
   color: var(--sage);
 }
 
+/* The lethal/nonlethal switch on a weapon line. A button on the live sheet, a
+   plain chip on a shared one; pressed (nonlethal) reads gold like other
+   active toggles. */
+.prof-chip.damage-mode-chip {
+  padding: 2px 9px;
+  font-size: 0.6875rem;
+  font-family: inherit;
+}
+
+button.prof-chip.damage-mode-chip {
+  cursor: pointer;
+}
+
+.prof-chip.damage-mode-chip[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  opacity: 1;
+}
+
 /* Precision dice under an attack line: a chip per kind, its trigger in a few
    words, and a copy button for the combined roll. Gold, not sage, since these
    are damage the player adds when the GM agrees the trigger holds. */

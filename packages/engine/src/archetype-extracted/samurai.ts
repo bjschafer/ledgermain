@@ -126,7 +126,7 @@ export const SAMURAI_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Merciful Combatant",
     level: 3,
     bucket: "situational",
-    note: "waives the -4 nonlethal attack penalty (a per-attack choice the sheet can't check) and grants +2 on combat maneuvers conditioned on the last successful attack having been nonlethal — both per-attack-state conditions; the fighter-level-stacking clause is a prereq rule with no Change shape",
+    note: "waives the -4 nonlethal attack penalty (wired in nonlethal-attacks.ts) and grants +2 on combat maneuvers conditioned on the last successful attack having been nonlethal, a per-attack-state condition the sheet can't check; the fighter-level-stacking clause is a prereq rule with no Change shape",
   },
   "samurai:ironbound-sword:subduing-knockout:5": {
     archetypeId: "samurai:ironbound-sword",

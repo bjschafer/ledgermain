@@ -59,12 +59,12 @@ describe("MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     }
   });
 
-  it("bucket counts match the classification: 4 numeric, 4 situational, 1 blocked, 54 subsystem", () => {
+  it("bucket counts match the classification: 4 numeric, 4 situational, 0 blocked, 55 subsystem", () => {
     const counts = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
     }
-    expect(counts).toEqual({ numeric: 4, situational: 4, subsystem: 54, blocked: 1 });
+    expect(counts).toEqual({ numeric: 4, situational: 4, subsystem: 55, blocked: 0 });
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
@@ -208,13 +208,13 @@ describe("resolveArchetypeFeatureEffect: resolves through this class's tables wh
   });
 });
 
-describe("blocked bucket: Nonlethal Strikes' unarmed-damage-table trap (softstrike monk)", () => {
-  it("is recorded as blocked, not backfilled", () => {
+describe("Nonlethal Strikes (softstrike monk): hand-wired, not an extracted effect", () => {
+  it("is classified subsystem with no extracted effect", () => {
     const entry =
       MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION[
         "monkUnchained:softstrike-monk:nonlethal-strikes:1"
       ];
-    expect(entry?.bucket).toBe("blocked");
+    expect(entry?.bucket).toBe("subsystem");
     expect(
       MONK_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED[
         "monkUnchained:softstrike-monk:nonlethal-strikes:1"

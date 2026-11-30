@@ -19,6 +19,8 @@
  *    Shape/Elemental Body/Plant Shape spell): exactly the kind of
  *    moment-to-moment session state this cue exists for, same posture as
  *    `activeBuffs`.
+ *  - `damageModeSwitched` — a weapon dealing the damage mode it isn't made
+ *    for, so its -4 reads as a tinted attack total.
  *
  * Deliberately NOT stripped:
  *  - `abilityDrain` — unlike damage, drain permanently lowers the ability
@@ -49,6 +51,7 @@ export function baselineSheet(doc: CharacterDoc, refData: RefData): DerivedSheet
       abilityPenalty: undefined,
       negativeLevels: undefined,
       activeForm: undefined,
+      damageModeSwitched: undefined,
     },
   };
   return compute(stripped, refData);

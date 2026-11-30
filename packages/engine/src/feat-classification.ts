@@ -287,7 +287,7 @@ export const FEAT_CLASSIFICATION: Readonly<Record<string, FeatClassificationEntr
     slug: "bludgeoner",
     name: "Bludgeoner",
     bucket: "situational",
-    note: "real numeric bonus, but scoped to a specific maneuver/weapon/enemy-state/action the static sheet can't detect without over-applying — per the honesty bar (heuristic-assisted classification, see file header)",
+    note: "waives the -4 for dealing nonlethal damage with a lethal bludgeoning weapon, wired in nonlethal-attacks.ts onto every weapon line switched to nonlethal; the stamina Combat Trick is an activated option with no always-on number",
   },
   bodyguard: {
     slug: "bodyguard",

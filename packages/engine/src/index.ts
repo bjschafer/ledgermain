@@ -630,6 +630,12 @@ export {
   type CritThreat,
 } from "./crit-range.js";
 export {
+  NONLETHAL_SWITCH_PENALTY,
+  weaponDamageMode,
+  type DamageModeOutcome,
+  type WeaponDamageMode,
+} from "./nonlethal-attacks.js";
+export {
   DEX_WEAPON_FEATS,
   dexWeaponFeatSources,
   type DexWeaponFeatDef,

@@ -76,14 +76,10 @@
  *    fall." Fast Movement carries a REAL vendored `landSpeed` Change. Same
  *    shape of trap: an unpaired swap of a real numeric base feature for a
  *    new number (DR) that can't be safely reconciled either way.
- *  - Softstrike Monk's `nonlethal-strikes:1` is a THIRD, differently-shaped
- *    trap: it shifts the EFFECTIVE monk level fed into the unarmed-strike
- *    damage-die progression by ±4 depending on damage type. That progression
- *    is `tables.ts`'s hardcoded `unarmedDamageDie(classLevel, size)`, which
- *    produces ONE die size from the real monk level with no per-damage-type
- *    split and no override hook — backfilling would require touching
- *    `tables.ts`/`compute.ts` (out of scope for this pipeline) and risks
- *    double-counting the level the table already reads directly.
+ *  - Softstrike Monk's `nonlethal-strikes:1` shifts the EFFECTIVE monk level
+ *    fed into the unarmed-strike die by ±4 depending on damage mode, which no
+ *    unpaired swap or `Change` expresses; `nonlethal-attacks.ts` hand-wires it
+ *    (`subsystem`, not `blocked`).
  *  - No other monk archetype touches AC Bonus (MNK), Fast Movement, or Flurry
  *    of Blows' own numeric progression in an ambiguous/unpaired way (several
  *    archetypes alter flurry/unarmed-strike-die eligibility, but those are
@@ -1683,7 +1679,7 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Feather Touch",
     level: 1,
     bucket: "subsystem",
-    note: "removes a nonlethal-attack penalty and permits Stunning Fist with nonlethal weapon attacks — a rule change, no Change-shaped number",
+    note: "removes the -4 for dealing nonlethal damage with a lethal weapon: wired in nonlethal-attacks.ts, where it waives the penalty on every weapon line switched to nonlethal. The Stunning Fist permission with nonlethal weapon attacks is a rule change with no Change-shaped number",
   },
   "monk:softstrike-monk:incapacitating-palm:15": {
     archetypeId: "monk:softstrike-monk",
@@ -1703,8 +1699,8 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "monk:softstrike-monk",
     name: "Nonlethal Strikes",
     level: 1,
-    bucket: "blocked",
-    note: "shifts the EFFECTIVE monk level fed into the unarmed-strike damage-die progression by +4 (nonlethal) or -4 (lethal, minimum 1st) — that progression is tables.ts's hardcoded unarmedDamageDie(classLevel, size), which produces ONE die size from the real monk level with no per-damage-type split and no override hook; backfilling would require touching tables.ts/compute.ts (out of scope) and risks double-counting the level the table already reads directly. Same trap monkUnchained's identically-worded twin already documents.",
+    bucket: "subsystem",
+    note: "shifts the EFFECTIVE monk level fed into the unarmed-strike damage die by +4 while the line deals nonlethal damage, -4 (minimum 1st) while lethal. Hand-wired in nonlethal-attacks.ts (the shift depends on the line's damage mode, so no Change fits): the unarmed attack line's die follows its mode and the Unarmed Strike class-feature detail lists all three dice",
   },
   "monk:softstrike-monk:resilient-body:19": {
     archetypeId: "monk:softstrike-monk",

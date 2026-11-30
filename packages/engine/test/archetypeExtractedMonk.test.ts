@@ -115,7 +115,7 @@ describe("Monk archetype classification: full coverage of every vendored feature
     expect(Object.keys(MONK_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(323);
   });
 
-  it("bucket counts (30 numeric, 34 situational, 254 subsystem, 5 blocked)", () => {
+  it("bucket counts (30 numeric, 34 situational, 255 subsystem, 4 blocked)", () => {
     const counts: Record<"numeric" | "situational" | "subsystem" | "blocked", number> = {
       numeric: 0,
       situational: 0,
@@ -127,7 +127,7 @@ describe("Monk archetype classification: full coverage of every vendored feature
     }
     // Karmic Monk's Balanced Mind is numeric because SAVE_CATEGORIES has an
     // alignment axis.
-    expect(counts).toEqual({ numeric: 30, situational: 34, subsystem: 254, blocked: 5 });
+    expect(counts).toEqual({ numeric: 30, situational: 34, subsystem: 255, blocked: 4 });
   });
 
   it("every numeric-bucketed feature resolves to a real effect (hand-verified or extracted)", () => {
@@ -201,14 +201,14 @@ describe("blocked composition traps: Ironskin Monk, in both its own vendored id 
   }
 });
 
-describe("blocked composition trap: Softstrike Monk's Nonlethal Strikes (tables.ts unarmed-strike-die trap)", () => {
-  it("has no entry in either effects table and is classified blocked, citing tables.ts", () => {
+describe("Softstrike Monk's Nonlethal Strikes (unarmed-strike die follows the damage mode)", () => {
+  it("has no effects-table entry and is classified subsystem, hand-wired in nonlethal-attacks.ts", () => {
     expect(
       resolveArchetypeFeatureEffect("monk:softstrike-monk:nonlethal-strikes:1"),
     ).toBeUndefined();
     const entry = MONK_ARCHETYPE_FEATURE_CLASSIFICATION["monk:softstrike-monk:nonlethal-strikes:1"];
-    expect(entry?.bucket).toBe("blocked");
-    expect(entry?.note).toContain("tables.ts");
+    expect(entry?.bucket).toBe("subsystem");
+    expect(entry?.note).toContain("nonlethal-attacks.ts");
   });
 });
 

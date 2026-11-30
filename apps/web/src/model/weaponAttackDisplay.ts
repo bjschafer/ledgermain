@@ -57,5 +57,18 @@ export function weaponAttackSubLine(atk: ResolvedWeaponAttack): string | null {
   if (atk.firearm?.touchRangeFt !== undefined) {
     parts.push(`vs. touch AC within ${atk.firearm.touchRangeFt} ft`);
   }
+  if (atk.nonlethal) parts.push("Nonlethal damage");
   return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+/**
+ * What the damage-mode chip on an attack line says switching would cost, e.g.
+ * "-4 attack to deal nonlethal" or "no penalty to deal nonlethal (Feather
+ * Touch)". `null` for a line the engine gave no switch.
+ */
+export function damageModeHint(atk: ResolvedWeaponAttack): string | null {
+  const sw = atk.damageModeSwitch;
+  if (!sw) return null;
+  if (sw.penalty !== 0) return `${signed(sw.penalty)} attack to deal ${sw.to}`;
+  return `no penalty to deal ${sw.to}${sw.waivedBy ? ` (${sw.waivedBy})` : ""}`;
 }

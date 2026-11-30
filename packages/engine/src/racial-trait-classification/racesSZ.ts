@@ -56,7 +56,7 @@ export const RACIAL_TRAIT_CLASSIFICATION_RACES_SZ: Readonly<
     race: "Strix",
     name: "Cautious Brawler",
     bucket: "situational",
-    note: "The damage bonus and the lifted attack penalty apply only when dealing nonlethal damage, a per-attack choice the static sheet can't detect without over-applying.",
+    note: "The +1 damage and the lifted attack penalty apply only while a weapon line deals nonlethal damage; wired in nonlethal-attacks.ts off the per-weapon nonlethal switch.",
   },
   i13oyCR6gkLrhRSg: {
     id: "i13oyCR6gkLrhRSg",

@@ -165,6 +165,8 @@ function WeaponForm({
     if (!weapon.abilityInfo) delete weapon.abilityInfo;
     if (!weapon.proficiency) delete weapon.proficiency;
     if (!weapon.improvised) delete weapon.improvised;
+    if (catalogRef?.nonlethal) weapon.nonlethal = !!form.nonlethal;
+    else if (!weapon.nonlethal) delete weapon.nonlethal;
     if (!weapon.masterwork || (weapon.enhancement ?? 0) > 0) delete weapon.masterwork;
     if (!weapon.weight) delete weapon.weight;
     if (!weapon.rangeIncrement) delete weapon.rangeIncrement;
@@ -279,6 +281,21 @@ function WeaponForm({
           <small>
             Objects not made as weapons take a -4 attack penalty unless Catch Off-Guard (melee) or
             Throw Anything (ranged) covers them.
+          </small>
+        </label>
+        <label className="field">
+          <span>Nonlethal weapon</span>
+          <button
+            type="button"
+            className="field-toggle"
+            aria-pressed={!!form.nonlethal}
+            onClick={() => field("nonlethal", !form.nonlethal)}
+          >
+            {form.nonlethal ? "Yes" : "No"}
+          </button>
+          <small>
+            Deals nonlethal damage by default, like a sap or whip. Dealing lethal damage with it
+            takes a -4 attack penalty.
           </small>
         </label>
         <label className="field">

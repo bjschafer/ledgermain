@@ -11,6 +11,7 @@ import {
 } from "./model/changelog.js";
 
 import { attentionTotal } from "./model/buildSections.js";
+import { toggleDamageMode } from "./model/doc.js";
 import { useAttentionBadges } from "./components/builder/BuildNav.js";
 import type { BuilderProps } from "./components/builder/types.js";
 import { CharacterSwitcher } from "./components/CharacterSwitcher.js";
@@ -445,6 +446,11 @@ function Workbench({
     [onActiveSection],
   );
   const onPlaySection = useCallback((id: string) => onActiveSection("play", id), [onActiveSection]);
+  const { update } = props;
+  const onToggleDamageMode = useCallback(
+    (weaponName: string) => update((d) => toggleDamageMode(d, weaponName)),
+    [update],
+  );
   const onSettingsSection = useCallback(
     (id: string) => onActiveSection("settings", id),
     [onActiveSection],
@@ -490,7 +496,12 @@ function Workbench({
             )}
           </Suspense>
           <div className="sheet-col">
-            <Sheet doc={props.doc} sheet={props.sheet} refData={props.refData} />
+            <Sheet
+              doc={props.doc}
+              sheet={props.sheet}
+              refData={props.refData}
+              onToggleDamageMode={onToggleDamageMode}
+            />
           </div>
         </div>
         <FloatingControls onOpenSheet={() => setSheetOpen(true)} />
@@ -504,7 +515,13 @@ function Workbench({
                 themselves; the sheet is one tall document, so it brings its
                 own scroller or the dialog surface just clips it. */}
             <div className="sheet-dialog-scroll">
-              <Sheet doc={props.doc} sheet={props.sheet} refData={props.refData} hideName />
+              <Sheet
+                doc={props.doc}
+                sheet={props.sheet}
+                refData={props.refData}
+                hideName
+                onToggleDamageMode={onToggleDamageMode}
+              />
             </div>
           </Dialog>
         )}

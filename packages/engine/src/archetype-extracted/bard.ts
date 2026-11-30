@@ -482,7 +482,7 @@ export const BARD_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Hilt Bash",
     level: 1,
     bucket: "subsystem",
-    note: "lets a lethal weapon deal nonlethal damage with no penalty — a rules exception, no Change-shaped number (replaces bardic knowledge; no overlap either way)",
+    note: "lets a lethal weapon deal nonlethal damage with no penalty: wired in nonlethal-attacks.ts, where it waives the -4 on every weapon line switched to nonlethal (replaces bardic knowledge; no overlap either way)",
   },
   "bard:buccaneer:knock-out:5": {
     archetypeId: "bard:buccaneer",

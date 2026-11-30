@@ -208,7 +208,7 @@ export const GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Hilt Bash",
     level: 1,
     bucket: "subsystem",
-    note: "removes the nonlethal-attack penalty for lethal weapons (replacing 'bardic knowledge' per the vendored text — a bard feature, see the archetype-wide note above) — a rules permission, no Change target for it",
+    note: "removes the nonlethal-attack penalty for lethal weapons, wired in nonlethal-attacks.ts (replacing 'bardic knowledge' per the vendored text, a bard feature; see the archetype-wide note above)",
   },
   "gunslinger:buccaneer:knock-out:5": {
     archetypeId: "gunslinger:buccaneer",

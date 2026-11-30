@@ -57,6 +57,7 @@ export function transformWeapon(doc: RawDoc): WeaponRef {
     proficiency: subType,
     weaponGroups: emittedWeaponGroups.length > 0 ? emittedWeaponGroups : undefined,
     weaponSubtype,
+    nonlethal: asStringArray(sys.properties).includes("nnl") ? true : undefined,
     damageTypes: parseDamageTypes(action?.damage),
     baseTypes: baseTypes.length > 0 ? baseTypes : undefined,
     group: slugifyBase(baseTypes[0]),

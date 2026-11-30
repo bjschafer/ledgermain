@@ -8,6 +8,7 @@ import { describe, expect, it } from "bun:test";
 import type { ResolvedWeaponAttack } from "@pf1/schema";
 
 import {
+  damageModeHint,
   misfireRangeLabel,
   weaponAttackSubLine,
   weaponManeuverLine,
@@ -92,5 +93,26 @@ describe("weaponManeuverLine()", () => {
       }),
     );
     expect(line).toBe("CMB +11 (+13 trip) · CMD 25 vs. disarm · CMD 21 vs. sunder");
+  });
+});
+
+describe("nonlethal lines", () => {
+  it("name the damage in the sub-line", () => {
+    expect(weaponAttackSubLine(attack({ nonlethal: true }))).toBe("Nonlethal damage");
+  });
+
+  it("hints what the other mode costs", () => {
+    expect(damageModeHint(attack({ damageModeSwitch: { to: "nonlethal", penalty: -4 } }))).toBe(
+      "-4 attack to deal nonlethal",
+    );
+    expect(
+      damageModeHint(
+        attack({ damageModeSwitch: { to: "nonlethal", penalty: 0, waivedBy: "Feather Touch" } }),
+      ),
+    ).toBe("no penalty to deal nonlethal (Feather Touch)");
+    expect(damageModeHint(attack({ damageModeSwitch: { to: "lethal", penalty: 0 } }))).toBe(
+      "no penalty to deal lethal",
+    );
+    expect(damageModeHint(attack())).toBeNull();
   });
 });

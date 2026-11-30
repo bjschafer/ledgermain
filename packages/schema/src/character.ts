@@ -1949,6 +1949,16 @@ export interface CharacterDoc {
      * each time. Back-compat: documents without this field are unaffected.
      */
     activeForm?: ActiveForm;
+    /**
+     * Names of weapons (`WeaponInstance.name`) switched off their usual damage
+     * mode for now: a lethal weapon dealing nonlethal damage, a sap or other
+     * nonlethal weapon dealing lethal, an unarmed strike the other way from
+     * Improved Unarmed Strike's default. The engine charges the -4 attack
+     * penalty where the rules do. Keyed by name, as saved rolls are, so two
+     * weapons sharing a name switch together. Omitted/empty = every weapon in
+     * its usual mode.
+     */
+    damageModeSwitched?: string[];
   };
 }
 
@@ -3234,6 +3244,13 @@ export interface WeaponInstance {
    */
   improvised?: boolean;
   /**
+   * The weapon deals nonlethal damage by default (sap, whip, bolas), so
+   * dealing lethal damage with it costs -4 on the attack roll. Snapshotted
+   * from `WeaponRef.nonlethal` at pick-time, or set directly on a custom
+   * weapon. Omitted = a lethal weapon.
+   */
+  nonlethal?: boolean;
+  /**
    * Range increment in feet, snapshotted from `WeaponRef.rangeIncrement` at
    * pick-time, or entered directly for a hand-authored custom ranged weapon.
    * Meaningful only for `category: "ranged"`. Feeds `ResolvedWeaponAttack
@@ -4243,6 +4260,17 @@ export interface ResolvedWeaponAttack {
    * alone.
    */
   critWidenedBy?: string;
+  /**
+   * True when this line currently deals nonlethal damage. Omitted when it
+   * deals lethal damage.
+   */
+  nonlethal?: boolean;
+  /**
+   * What switching this line to its other damage mode would do: the mode it
+   * would deal, the attack penalty that mode carries, and the feature that
+   * waives the penalty when something does.
+   */
+  damageModeSwitch?: { to: "lethal" | "nonlethal"; penalty: number; waivedBy?: string };
   /**
    * DR qualifiers this weapon overcomes in this character's hands, from its
    * material, enhancement bonus, alignment abilities and (for an unarmed

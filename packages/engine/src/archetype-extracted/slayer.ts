@@ -268,7 +268,7 @@ export const SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Butterfly’s Kiss",
     level: 3,
     bucket: "situational",
-    note: "real, scaling attack bonus and a weapon damage-die increase, but scoped to butterfly swords specifically — a chosen-weapon condition; replaces sneak attack entirely with this unrelated weapon-scoped mechanic (not an alteration of the sneak attack progression itself, so class note 3 doesn't apply)",
+    note: "real, scaling attack bonus and a weapon damage-die increase, but scoped to butterfly swords specifically, a chosen-weapon condition; the no-penalty nonlethal damage with butterfly swords is wired in nonlethal-attacks.ts. Replaces sneak attack entirely with this unrelated weapon-scoped mechanic (not an alteration of the sneak attack progression itself, so class note 3 doesn't apply)",
   },
   "slayer:butterfly-blade:deadly-butterfly:19": {
     archetypeId: "slayer:butterfly-blade",

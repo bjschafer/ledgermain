@@ -48,7 +48,11 @@ import { senseChipLabel, senseTip } from "../model/sensesDisplay.js";
 import { skillBreakdownComponents } from "../model/skillBreakdown.js";
 import { groupSituationalNotes } from "../model/situationalNotes.js";
 import { sheetSkillView } from "../model/sheetSkills.js";
-import { weaponAttackSubLine, weaponManeuverLine } from "../model/weaponAttackDisplay.js";
+import {
+  damageModeHint,
+  weaponAttackSubLine,
+  weaponManeuverLine,
+} from "../model/weaponAttackDisplay.js";
 import { AbilityDcList } from "./AbilityDcList.js";
 import { CopyButton } from "./CopyButton.js";
 import { HomebrewBadge } from "./HomebrewBadge.js";
@@ -153,12 +157,15 @@ export function Sheet({
   sheet,
   refData,
   hideName = false,
+  onToggleDamageMode,
 }: {
   doc: CharacterDoc;
   sheet: DerivedSheet;
   refData: RefData;
   /** Set when an enclosing chrome (the mobile drawer's title bar) already shows the name. */
   hideName?: boolean;
+  /** Switches a weapon line between lethal and nonlethal damage; omitted on a read-only sheet. */
+  onToggleDamageMode?: (weaponName: string) => void;
 }) {
   // Unconditioned baseline (no conditions/buffs/ability damage/negative
   // levels) — cheap, same "recompute rather than memoize cleverly" posture as
@@ -636,6 +643,7 @@ export function Sheet({
               // the attacks array lines up index-for-index with `sheet.attacks`.
               const baseAtk = baseline.attacks[i];
               const subLine = weaponAttackSubLine(atk);
+              const damageHint = damageModeHint(atk);
               const maneuverLine = weaponManeuverLine(atk);
               return (
                 <div key={i} className="weapon-attack-row">
@@ -667,13 +675,14 @@ export function Sheet({
                           : undefined
                       }
                       provTitle={`${atk.name} damage`}
+                      foot={atk.nonlethal ? "nonlethal" : undefined}
                       className="seal--compact"
                       resetKey={doc.id}
                       baseline={baseAtk?.damageBonus.total}
                       numericValue={atk.damageBonus.total}
                       copy={{
                         formula: damageFormula(atk.damageDice, atk.damageBonus.total),
-                        label: `${atk.name} damage`,
+                        label: `${atk.name} damage${atk.nonlethal ? " (nonlethal)" : ""}`,
                       }}
                     />
                     <StatSeal
@@ -682,6 +691,29 @@ export function Sheet({
                       className="seal--compact"
                       resetKey={doc.id}
                     />
+                  </div>
+                  {/* Which damage this line deals. A lethal weapon dealing
+                      nonlethal damage takes -4 to hit (CRB, Nonlethal
+                      Damage); the attack seal carries the labelled
+                      component and the hint prices the other mode. */}
+                  <div className="weapon-attack-bypass">
+                    <span className="weapon-attack-bypass-label">Damage</span>
+                    {onToggleDamageMode ? (
+                      <button
+                        type="button"
+                        className="prof-chip damage-mode-chip"
+                        aria-pressed={!!atk.nonlethal}
+                        aria-label={`${atk.name} nonlethal damage`}
+                        onClick={() => onToggleDamageMode(atk.name)}
+                      >
+                        {atk.nonlethal ? "Nonlethal" : "Lethal"}
+                      </button>
+                    ) : (
+                      <span className="prof-chip damage-mode-chip">
+                        {atk.nonlethal ? "Nonlethal" : "Lethal"}
+                      </span>
+                    )}
+                    {damageHint ? <span className="hint">{damageHint}</span> : null}
                   </div>
                   {/* A flurry with this weapon: its own sequence, not the
                       iteratives above with something added, so it gets a
