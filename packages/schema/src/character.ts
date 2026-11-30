@@ -4312,7 +4312,7 @@ export interface PrecisionRider {
   die: number;
   /** `dice`d`die`, e.g. "3d6". */
   diceLabel: string;
-  /** When it applies, e.g. "flanking or denied Dex, within 30 ft". */
+  /** When it applies, e.g. "denied Dex, within 30 ft". */
   trigger: string;
   /** Rule reminders: crits, concealment, immunities. */
   notes: string[];

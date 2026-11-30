@@ -35,6 +35,8 @@ interface PrecisionKindDef {
   /** Faces per die. */
   die: number;
   trigger: string;
+  /** The trigger on a ranged line, when it differs (a ranged attack never flanks). */
+  rangedTrigger?: string;
   /** A ranged attack qualifies only within this many feet. */
   rangedWithinFt?: number;
   notes: readonly string[];
@@ -48,6 +50,7 @@ export const PRECISION_KINDS: Readonly<Record<string, PrecisionKindDef>> = {
     label: "Sneak attack",
     die: 6,
     trigger: "flanking or denied Dex",
+    rangedTrigger: "denied Dex",
     rangedWithinFt: 30,
     notes: [
       PRECISION_NOT_MULTIPLIED,
@@ -194,13 +197,14 @@ export function precisionRidersFor(
     const dice = contributing.reduce((n, s) => n + s.dice, 0);
     if (dice <= 0) continue;
     const withinFt = line.ranged ? def.rangedWithinFt : undefined;
+    const trigger = (line.ranged && def.rangedTrigger) || def.trigger;
     riders.push({
       kind,
       label: def.label,
       dice,
       die: def.die,
       diceLabel: `${dice}d${def.die}`,
-      trigger: withinFt ? `${def.trigger}, within ${withinFt} ft` : def.trigger,
+      trigger: withinFt ? `${trigger}, within ${withinFt} ft` : trigger,
       notes:
         withinFt !== undefined
           ? [...def.notes, `Ranged attacks count only within ${withinFt} feet.`]

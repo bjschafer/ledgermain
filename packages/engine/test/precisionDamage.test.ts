@@ -127,11 +127,9 @@ describe("rogue sneak attack dice by level (CRB p. 68)", () => {
 });
 
 describe("ranged lines", () => {
-  it("name the 30 ft limit; melee lines do not", () => {
+  it("name the 30 ft limit and drop flanking, which a ranged attack can't do", () => {
     const doc = makeDoc([{ tag: "rogue", level: 5 }], [DAGGER, SHORTBOW]);
-    expect(riders(doc, "Shortbow")?.sneakAttack?.trigger).toBe(
-      "flanking or denied Dex, within 30 ft",
-    );
+    expect(riders(doc, "Shortbow")?.sneakAttack?.trigger).toBe("denied Dex, within 30 ft");
     expect(riders(doc, "Shortbow")?.sneakAttack?.notes.join(" ")).toContain("within 30 feet");
     expect(riders(doc, "Dagger")?.sneakAttack?.trigger).toBe("flanking or denied Dex");
   });
