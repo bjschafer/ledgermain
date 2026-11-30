@@ -612,7 +612,7 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Invulnerability (Ex)",
     level: 2,
     bucket: "numeric",
-    note: "hand-verified, ground truth (archetype-effects.ts) — DR/— reflavor, also folds in uncanny dodge/improved uncanny dodge",
+    note: "hand-verified, ground truth (archetype-effects.ts) — DR/— reflavor with a doubled nonlethal-only line, also folds in uncanny dodge/improved uncanny dodge",
   },
 
   // ── Jungle Rager ───────────────────────────────────────────────────────
@@ -1311,8 +1311,8 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "barbarian:wildborn",
     name: "Inexhaustible",
     level: 7,
-    bucket: "situational",
-    note: "faster nonlethal-damage recovery plus double DR applied against nonlethal damage specifically — a nonlethal-only qualifier the dr target can't express without over-applying to lethal damage too",
+    bucket: "numeric",
+    note: "twice the Wildborn damage reduction progression as a nonlethal-only DR line (drNonlethal); the faster nonlethal recovery during rest has no target",
   },
   "barbarian:wildborn:live-off-the-land:3": {
     archetypeId: "barbarian:wildborn",
@@ -1335,6 +1335,18 @@ export const BARBARIAN_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const BARBARIAN_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  // Wildborn's "Inexhaustible": twice the DR gained from barbarian levels,
+  // against nonlethal damage only. That DR is Wildborn's own progression
+  // (`wildborn:damage-reduction:7`, 1/— at 7th, +1 every 3 levels).
+  "barbarian:wildborn:inexhaustible:7": {
+    changes: [c("2 * (1 + floor((@class.unlevel - 7) / 3))", "drNonlethal")],
+    detail: (level) => `DR ${2 * (1 + Math.floor((level - 7) / 3))}/— vs. nonlethal`,
+    confidence: "high",
+    provenance:
+      "She applies twice her damage reduction gained from barbarian levels against " +
+      "nonlethal damage.",
+  },
+
   // Armored Hulk's "Armored Swiftness" (Ultimate Combat p. 5) grants +5 ft.
   // land speed while wearing medium or heavy armor — a real, armor-gated
   // number in the same `@armor.type` idiom Fast Movement's own vendored

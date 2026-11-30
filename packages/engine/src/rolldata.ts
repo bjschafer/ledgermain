@@ -181,6 +181,9 @@ export function buildRollData(
     // resistance formula (`11 + @details.level.value`) would silently evaluate
     // as a flat 11 regardless of character level.
     details: { level: { value: level } },
+    // `@conditions.<id>` is 1 while that condition is active (Foundry's
+    // dialect), so a feature scoped to "while grappled" can gate on it.
+    conditions: Object.fromEntries(doc.live.conditions.map((id) => [id, 1])),
     level,
   };
 }

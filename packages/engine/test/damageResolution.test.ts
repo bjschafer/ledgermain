@@ -459,3 +459,79 @@ describe("precision and nonlethal tags", () => {
     expect(out.final).toBe(7);
   });
 });
+
+describe("nonlethal-only DR lines", () => {
+  const nonlethalOnly = (total: number): DefenseEntry => ({
+    total,
+    qualifier: "—",
+    nonlethalOnly: true,
+    components: [],
+  });
+
+  it("reduces nonlethal damage and leaves lethal damage alone", () => {
+    const d = defenses([nonlethalOnly(8)]);
+    expect(resolveDamage([{ amount: 12, type: "bludgeoning", nonlethal: true }], d).final).toBe(4);
+    expect(resolveDamage([{ amount: 12, type: "bludgeoning" }], d).final).toBe(12);
+  });
+
+  it("competes with ordinary DR as one more line, never stacking", () => {
+    // Invulnerable Rager 8 (APG p. 18): DR 4/—, doubled to 8/— against
+    // nonlethal damage. A nonlethal hit meets the 8, a lethal one the 4.
+    const d = defenses([entry(4, "—"), nonlethalOnly(8)]);
+    const nl = resolveDamage([{ amount: 12, type: "bludgeoning", nonlethal: true }], d);
+    expect(nl.final).toBe(4);
+    expect(nl.reductions).toEqual([{ label: "DR 8/— vs. nonlethal", absorbed: 8 }]);
+    expect(resolveDamage([{ amount: 12, type: "bludgeoning" }], d).final).toBe(8);
+  });
+
+  it("absorbs only from the nonlethal part of a mixed hit", () => {
+    // 6 lethal + 6 nonlethal. DR 4/— could absorb 4 of the 12; the
+    // nonlethal-only 8 can reach only the 6 nonlethal, so it wins with 6.
+    const out = resolveDamage(
+      [
+        { amount: 6, type: "slashing" },
+        { amount: 6, type: "bludgeoning", nonlethal: true },
+      ],
+      defenses([entry(4, "—"), nonlethalOnly(8)]),
+    );
+    expect(out.final).toBe(6);
+    expect(out.nonlethal).toBe(0);
+    expect(out.terms.map((t) => t.final)).toEqual([6, 0]);
+  });
+});
+
+describe("precision damage converted to nonlethal", () => {
+  const resilientBody = (extra: Partial<Defenses> = {}): Defenses => ({
+    dr: [],
+    resistances: [],
+    conversions: [{ qualifier: "precisionToNonlethal", components: [] }],
+    ...extra,
+  });
+
+  it("moves the precision part of a hit to the nonlethal share", () => {
+    const out = resolveDamage(
+      [
+        { amount: 8, type: "weapon" },
+        { amount: 7, type: "weapon", precision: true },
+      ],
+      resilientBody(),
+    );
+    expect(out.final).toBe(15);
+    expect(out.nonlethal).toBe(7);
+    expect(out.terms[1]).toEqual({
+      amount: 7,
+      type: "weapon",
+      precision: true,
+      nonlethal: true,
+      final: 7,
+    });
+  });
+
+  it("lets nonlethal immunity drop the converted damage", () => {
+    const out = resolveDamage(
+      [{ amount: 7, type: "weapon", precision: true }],
+      resilientBody({ effectImmunities: [{ qualifier: "nonlethalDamage", components: [] }] }),
+    );
+    expect(out.final).toBe(0);
+  });
+});

@@ -59,19 +59,19 @@ describe("MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     }
   });
 
-  it("bucket counts match the classification: 3 numeric, 4 situational, 1 blocked, 55 subsystem", () => {
+  it("bucket counts match the classification: 4 numeric, 4 situational, 1 blocked, 54 subsystem", () => {
     const counts = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
     }
-    expect(counts).toEqual({ numeric: 3, situational: 4, subsystem: 55, blocked: 1 });
+    expect(counts).toEqual({ numeric: 4, situational: 4, subsystem: 54, blocked: 1 });
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
     const numericIds = Object.entries(MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(3);
+    expect(numericIds.length).toBe(4);
     for (const id of numericIds) {
       expect(MONK_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }

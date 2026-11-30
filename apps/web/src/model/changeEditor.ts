@@ -77,6 +77,7 @@ export const CHANGE_TARGET_GROUPS: readonly ChangeTargetGroup[] = [
     label: "Damage reduction",
     options: [
       { id: "dr", label: "DR (any damage)" },
+      { id: "drNonlethal", label: "DR (nonlethal damage only)" },
       { id: "dr.magic", label: "DR /magic" },
       { id: "dr.silver", label: "DR /silver" },
       { id: "dr.cold-iron", label: "DR /cold iron" },

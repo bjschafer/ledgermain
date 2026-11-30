@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-nonlethal-damage-reduction",
+    date: "2026-11-29",
+    title: "Damage reduction against nonlethal damage",
+    note: "Invulnerable Rager's doubled damage reduction, Wildborn's Inexhaustible, Hellcat's Crucible of Pain and Unarmed Fighter's Tough Guy now apply against nonlethal damage in the damage box, shown as their own DR lines. Tough Guy also covers all damage while you are grappled or pinned. A level 19 softstrike monk's Resilient Body puts precision damage on the nonlethal total.",
+  },
+  {
     id: "2026-11-29-nonlethal-precision-damage",
     date: "2026-11-29",
     title: "Nonlethal and precision damage in the damage box",

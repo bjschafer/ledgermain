@@ -8,6 +8,7 @@
 import {
   classByTag,
   deriveResourcePools,
+  DAMAGE_CONVERSION_LABELS,
   EFFECT_IMMUNITY_LABELS,
   casterLevelForClass,
   isItemActivationPoolId,
@@ -175,6 +176,8 @@ export interface PrintResource {
 export interface PrintDefenseEntry {
   qualifier: string;
   total: number;
+  /** DR only: reduces nonlethal damage and nothing else. */
+  nonlethalOnly?: boolean;
 }
 
 export interface PrintSheetData {
@@ -217,6 +220,8 @@ export interface PrintSheetData {
   immunities: string[];
   /** Already-worded non-damage immunities ("magic sleep effects", "critical hits"). */
   effectImmunities: string[];
+  /** Already-worded damage conversions ("precision damage taken becomes nonlethal"). */
+  conversions: string[];
   sr?: number;
   /** Formatted sense chips, e.g. ["Darkvision 60 ft.", "Low-light vision"]. */
   senses: string[];
@@ -551,13 +556,22 @@ export function buildPrintSheet(
     classFeatures: buildClassFeatures(sheet, refData),
     casters: buildCasters(doc, sheet, refData),
     resources: buildResources(doc, sheet, refData),
-    dr: sheet.defenses?.dr.map((d) => ({ qualifier: d.qualifier, total: d.total })) ?? [],
+    dr:
+      sheet.defenses?.dr.map((d) => ({
+        qualifier: d.qualifier,
+        total: d.total,
+        ...(d.nonlethalOnly ? { nonlethalOnly: true } : {}),
+      })) ?? [],
     resistances:
       sheet.defenses?.resistances.map((d) => ({ qualifier: d.qualifier, total: d.total })) ?? [],
     immunities: sheet.defenses?.immunities?.map((d) => d.qualifier) ?? [],
     effectImmunities:
       sheet.defenses?.effectImmunities
         ?.map((d) => EFFECT_IMMUNITY_LABELS[d.qualifier])
+        .filter((label): label is string => label !== undefined) ?? [],
+    conversions:
+      sheet.defenses?.conversions
+        ?.map((d) => DAMAGE_CONVERSION_LABELS[d.qualifier])
         .filter((label): label is string => label !== undefined) ?? [],
     sr: sheet.defenses?.sr?.total,
     senses: sheet.senses.map(senseChipLabel),

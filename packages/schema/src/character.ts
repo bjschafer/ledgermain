@@ -3894,6 +3894,13 @@ export interface Defenses {
    * shown to the player.
    */
   effectImmunities?: ImmunityEntry[];
+  /**
+   * Rules that change what kind of damage the character takes, rather than
+   * how much (Resilient Body: precision damage taken becomes nonlethal).
+   * Same flag shape as immunity; each `qualifier` is a slug from
+   * `@pf1/engine`'s `DAMAGE_CONVERSION_LABELS`. Absent when none apply.
+   */
+  conversions?: ImmunityEntry[];
   /** Spell resistance, if any source grants it. */
   sr?: { total: number; components: ModifierComponent[] };
 }
@@ -3921,6 +3928,12 @@ export interface DefenseEntry {
   total: number;
   /** Bypass type ("—" for DR/—, "magic", "cold iron", ...) or energy type ("fire", "cold", ...). */
   qualifier: string;
+  /**
+   * DR only: this line reduces nonlethal damage and nothing else (Invulnerable
+   * Rager's doubled DR, Crucible of Pain). Groups separately from the
+   * ordinary line of the same qualifier, since the two cover different damage.
+   */
+  nonlethalOnly?: boolean;
   components: ModifierComponent[];
 }
 

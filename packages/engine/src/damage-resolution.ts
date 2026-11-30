@@ -45,7 +45,7 @@
 
 import type { DefenseEntry, Defenses } from "@pf1/schema";
 
-import { EFFECT_IMMUNITY_LABELS } from "./defenses.js";
+import { drLabel, EFFECT_IMMUNITY_LABELS } from "./defenses.js";
 import {
   DR_NONE_QUALIFIER,
   isEnergyDamage,
@@ -58,6 +58,8 @@ import {
 /** `effectImmunities` slugs that name a kind of damage rather than an effect. */
 const PRECISION_IMMUNITY = "precisionDamage";
 const NONLETHAL_IMMUNITY = "nonlethalDamage";
+/** The `conversions` slug for Resilient Body. */
+const PRECISION_TO_NONLETHAL = "precisionToNonlethal";
 
 /** One component of an incoming attack. */
 export interface IncomingDamage {
@@ -157,29 +159,6 @@ export function qualifierBypassedBy(qualifier: string, bypasses: readonly string
 }
 
 /**
- * Physical damage a given DR line can bite into: everything physical, minus
- * any term whose own damage type satisfies the qualifier (DR 5/bludgeoning
- * against a hit that includes bludgeoning). Returns 0 when the attack's
- * declared `bypasses` defeat the line outright.
- *
- * Reads `remaining` rather than the raw term amounts so a physical type
- * already zeroed by immunity cannot be "absorbed" a second time by DR.
- */
-function applicablePhysical(
-  entry: DefenseEntry,
-  terms: readonly IncomingDamage[],
-  bypasses: readonly string[],
-  remaining: readonly number[],
-): number {
-  if (qualifierBypassedBy(entry.qualifier, bypasses)) return 0;
-  return terms.reduce(
-    (sum, t, i) =>
-      isPhysicalDamage(t.type) && t.type !== entry.qualifier ? sum + remaining[i]! : sum,
-    0,
-  );
-}
-
-/**
  * Applies DR and energy resistance to an incoming attack.
  *
  * `defenses` is `DerivedSheet.defenses`, which is `undefined` for a character
@@ -207,21 +186,27 @@ export function resolveDamage(
     consumed.set(pool.id, (consumed.get(pool.id) ?? 0) + amount);
   };
 
+  // Resilient Body: precision damage taken is nonlethal from here on, so
+  // nonlethal immunity, nonlethal-only DR and the HP split all see it as such.
+  const precisionIsNonlethal =
+    defenses?.conversions?.some((e) => e.qualifier === PRECISION_TO_NONLETHAL) ?? false;
+  const nonlethal = terms.map((t) => !!t.nonlethal || (precisionIsNonlethal && !!t.precision));
+
   // --- Immunity first: damage you take none of should not spend anything
   // else. Resolving it ahead of the pools is what stops a protection from
   // energy charge being burned on a type you already shrug off entirely. ---
   const immune = new Set((defenses?.immunities ?? []).map((e) => e.qualifier));
   const effectImmune = new Set((defenses?.effectImmunities ?? []).map((e) => e.qualifier));
-  const tagImmunity = (term: IncomingDamage): string | undefined => {
-    if (term.precision && effectImmune.has(PRECISION_IMMUNITY)) return PRECISION_IMMUNITY;
-    if (term.nonlethal && effectImmune.has(NONLETHAL_IMMUNITY)) return NONLETHAL_IMMUNITY;
+  const tagImmunity = (i: number): string | undefined => {
+    if (terms[i]!.precision && effectImmune.has(PRECISION_IMMUNITY)) return PRECISION_IMMUNITY;
+    if (nonlethal[i] && effectImmune.has(NONLETHAL_IMMUNITY)) return NONLETHAL_IMMUNITY;
     return undefined;
   };
   const absorbedByImmunity = new Map<string, number>();
   for (let i = 0; i < terms.length; i++) {
     const term = terms[i]!;
     if (finals[i]! <= 0) continue;
-    const tag = tagImmunity(term);
+    const tag = tagImmunity(i);
     const label = tag
       ? `Immune to ${EFFECT_IMMUNITY_LABELS[tag]}`
       : immune.has(term.type)
@@ -252,6 +237,18 @@ export function resolveDamage(
   }
 
   // --- Damage reduction: one line, once, across all physical damage. ---
+  // A DR line covers a physical term unless the term's own type satisfies its
+  // qualifier (DR 5/bludgeoning against bludgeoning), and a nonlethal-only
+  // line covers nonlethal terms alone. Reads `finals` rather than raw amounts
+  // so damage immunity already zeroed can't be "absorbed" a second time.
+  const drCovers = (entry: DefenseEntry, i: number): boolean => {
+    const term = terms[i]!;
+    return (
+      isPhysicalDamage(term.type) &&
+      term.type !== entry.qualifier &&
+      (!entry.nonlethalOnly || nonlethal[i]!)
+    );
+  };
   // A DR line backed by a pool can absorb no more than the pool has left, so
   // the pool is folded in before choosing the best line — a nearly-spent
   // stoneskin should lose to a smaller but unlimited DR/—.
@@ -265,7 +262,9 @@ export function resolveDamage(
   let bestPool: AblativePool | undefined;
   let bestAbsorbed = 0;
   for (const entry of defenses?.dr ?? []) {
-    const available = applicablePhysical(entry, terms, bypasses, finals);
+    const available = qualifierBypassedBy(entry.qualifier, bypasses)
+      ? 0
+      : finals.reduce((sum, f, i) => (drCovers(entry, i) ? sum + f : sum), 0);
     const pool = poolForEntry(entry);
     const cap = pool ? Math.min(entry.total, pool.remaining) : entry.total;
     const absorbed = Math.min(cap, available);
@@ -277,15 +276,11 @@ export function resolveDamage(
   }
 
   if (bestEntry && bestAbsorbed > 0) {
-    reductions.push({
-      label: `DR ${bestEntry.total}/${qualifierLabel(bestEntry.qualifier)}`,
-      absorbed: bestAbsorbed,
-    });
+    reductions.push({ label: drLabel(bestEntry), absorbed: bestAbsorbed });
     if (bestPool) drawPool(bestPool, bestAbsorbed);
     let remaining = bestAbsorbed;
     for (let i = 0; i < terms.length && remaining > 0; i++) {
-      const term = terms[i]!;
-      if (!isPhysicalDamage(term.type) || term.type === bestEntry.qualifier) continue;
+      if (!drCovers(bestEntry, i)) continue;
       const bite = Math.min(remaining, finals[i]!);
       finals[i] = finals[i]! - bite;
       remaining -= bite;
@@ -323,13 +318,13 @@ export function resolveDamage(
   return {
     raw,
     final: finals.reduce((sum, n) => sum + n, 0),
-    nonlethal: finals.reduce((sum, n, i) => (terms[i]!.nonlethal ? sum + n : sum), 0),
+    nonlethal: finals.reduce((sum, n, i) => (nonlethal[i] ? sum + n : sum), 0),
     reductions,
     terms: terms.map((t, i) => ({
       amount: t.amount,
       type: t.type,
       ...(t.precision ? { precision: true } : {}),
-      ...(t.nonlethal ? { nonlethal: true } : {}),
+      ...(nonlethal[i] ? { nonlethal: true } : {}),
       final: finals[i]!,
     })),
     pools: [...consumed].map(([id, absorbed]) => ({

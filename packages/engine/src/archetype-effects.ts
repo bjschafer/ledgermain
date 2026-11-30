@@ -163,15 +163,20 @@ export const ARCHETYPE_FEATURE_EFFECTS: Readonly<Record<string, ArchetypeFeature
   // 18) replaces uncanny dodge, improved uncanny dodge, AND damage reduction
   // in one feature — the vendored data can't link a single feature to three
   // base-feature slots, so this is an "ambiguous" (unpaired) swap in
-  // `RefData.archetypeFeatures`. DR/— equal to half barbarian level (doubled
-  // vs. nonlethal — not modeled, see the omitted contextNote below). Always
-  // on once granted (2nd level), so a flat Change is safe. (id was
+  // `RefData.archetypeFeatures`. DR/— equal to half barbarian level, doubled
+  // against nonlethal damage (the nonlethal-only line wins against nonlethal
+  // hits since DR lines don't stack). Always on once granted (2nd level), so
+  // a flat Change is safe. (id was
   // `invulnerability-ex:2` under the CSV-era archetype source, which baked an
   // "(Ex)" ability-type tag into the slug that the current YAML-pack source's
   // plain "Invulnerability" name doesn't carry.)
   "barbarian:invulnerable-rager:invulnerability:2": {
-    changes: [c("floor(@class.unlevel / 2)", "dr")],
-    detail: (level) => `DR ${Math.floor(level / 2)}/— (×2 vs. nonlethal)`,
+    changes: [
+      c("floor(@class.unlevel / 2)", "dr"),
+      c("floor(@class.unlevel / 2) * 2", "drNonlethal"),
+    ],
+    detail: (level) =>
+      `DR ${Math.floor(level / 2)}/—, ${Math.floor(level / 2) * 2}/— vs. nonlethal`,
   },
 
   // Savage Barbarian's "Natural Toughness" (Ultimate Combat p. 18) replaces

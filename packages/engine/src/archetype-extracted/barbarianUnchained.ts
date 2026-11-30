@@ -110,15 +110,6 @@
  *         combined id's own `level` field only gates entry to 7). Extracting
  *         a second Change under the duplicate id would either double-count
  *         (Pack Rager) or over-apply early (Keen Senses); recorded instead.
- *      4. A DR value that can't be composed without a second hardcoded-table
- *         reference: Wildborn's "Inexhaustible" doubles "her damage reduction
- *         gained from barbarian levels" specifically against nonlethal
- *         damage — the same nonlethal-qualifier nuance Invulnerable Rager's
- *         own hand-verified DR entry already drops as unmodeled (no
- *         `dr.nonlethal`-stacks-additively convention exists), and doubling a
- *         value that itself comes from another table entry
- *         (`wildborn:damage-reduction:7`, below) risks reproducing it wrong
- *         rather than composing it correctly.
  *
  * Precedents (identical to `./barbarian.ts`'s own, since the underlying
  * base-class mechanics are shared):
@@ -684,7 +675,7 @@ export const BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     name: "Invulnerability",
     level: 2,
     bucket: "numeric",
-    note: "DR/— equal to half class level, doubled vs. nonlethal (the doubling is dropped as unmodeled, same as chained barbarian's own hand-verified Invulnerable Rager entry) — extracted here since no archetype-effects.ts entry exists under the barbarianUnchained tag; also folds in uncanny dodge/improved uncanny dodge, nothing to suppress",
+    note: "DR/— equal to half class level plus a doubled nonlethal-only line (drNonlethal) — extracted here since no archetype-effects.ts entry exists under the barbarianUnchained tag; also folds in uncanny dodge/improved uncanny dodge, nothing to suppress",
   },
 
   // ── Jungle Rager ───────────────────────────────────────────────────────
@@ -1357,8 +1348,8 @@ export const BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "barbarianUnchained:wildborn",
     name: "Inexhaustible",
     level: 7,
-    bucket: "blocked",
-    note: "doubles 'her damage reduction gained from barbarian levels' specifically against nonlethal damage — the same nonlethal-qualifier nuance the Invulnerable Rager entry above already drops as unmodeled (no dr.nonlethal-stacks-additively convention exists), and doubling a value that itself comes from this archetype's own Damage reduction entry above risks reproducing it wrong rather than composing it correctly; the rest-recovery-rate half has no matching target either. Also carries the same pairedBaseFeatureUuid as this archetype's own Damage reduction entry (both claim to replace the base Damage Reduction feature) — a vendored-data anomaly, not a suppression bug (activeArchetypeSwaps only needs one match).",
+    bucket: "numeric",
+    note: "twice the Wildborn damage reduction progression as a nonlethal-only DR line (drNonlethal); the rest-recovery-rate half has no target. Also carries the same pairedBaseFeatureUuid as this archetype's own Damage reduction entry (both claim to replace the base Damage Reduction feature) — a vendored-data anomaly, not a suppression bug (activeArchetypeSwaps only needs one match).",
   },
   "barbarianUnchained:wildborn:live-off-the-land:3": {
     archetypeId: "barbarianUnchained:wildborn",
@@ -1393,6 +1384,17 @@ export const BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const BARBARIAN_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  // Wildborn's "Inexhaustible": twice the DR gained from barbarian levels
+  // (this archetype's own Damage reduction entry below), nonlethal only.
+  "barbarianUnchained:wildborn:inexhaustible:7": {
+    changes: [c("2 * (1 + floor((@class.unlevel - 7) / 3))", "drNonlethal")],
+    detail: (level) => `DR ${2 * (1 + Math.floor((level - 7) / 3))}/— vs. nonlethal`,
+    confidence: "high",
+    provenance:
+      "She applies twice her damage reduction gained from barbarian levels against " +
+      "nonlethal damage.",
+  },
+
   // Armored Hulk's "Improved Armored Swiftness" (Ultimate Combat p. 5) is a
   // near-literal Fast-Movement-shaped grant — +10 ft. land speed gated on
   // wearing any armor (not just light/none) and not carrying a heavy load,
@@ -1476,16 +1478,18 @@ export const BARBARIAN_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   },
 
   // Invulnerable Rager's "Invulnerability" (Advanced Player's Guide p. 18)
-  // grants DR/— equal to half class level. Formula ported from chained
-  // barbarian's own hand-verified `archetype-effects.ts` entry (identical
-  // rules text; no `barbarianUnchained` entry exists there to defer to
-  // instead). The "doubled against nonlethal damage" clause is dropped as
-  // unmodeled (no qualifier-scoped DR-doubling convention exists), same as
-  // the chained entry — flagged in `detail`. Also folds in uncanny
-  // dodge/improved uncanny dodge, both nothing to suppress.
+  // grants DR/— equal to half class level, doubled against nonlethal damage.
+  // Formula ported from chained barbarian's own hand-verified
+  // `archetype-effects.ts` entry (identical rules text; no
+  // `barbarianUnchained` entry exists there to defer to instead). Also folds
+  // in uncanny dodge/improved uncanny dodge, both nothing to suppress.
   "barbarianUnchained:invulnerable-rager:invulnerability:2": {
-    changes: [c("floor(@class.unlevel / 2)", "dr")],
-    detail: (level) => `DR ${Math.floor(level / 2)}/— (×2 vs. nonlethal, not modeled)`,
+    changes: [
+      c("floor(@class.unlevel / 2)", "dr"),
+      c("floor(@class.unlevel / 2) * 2", "drNonlethal"),
+    ],
+    detail: (level) =>
+      `DR ${Math.floor(level / 2)}/—, ${Math.floor(level / 2) * 2}/— vs. nonlethal`,
     confidence: "high",
     provenance:
       "the invulnerable rager gains DR/— equal to half her barbarian level. This damage " +

@@ -263,3 +263,20 @@ test("nonlethal damage meets DR and lands on the nonlethal total", async ({ page
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+test("DR against nonlethal damage only leaves lethal hits alone", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await gotoPlay(page);
+
+  await grantDr(page, "drNonlethal", "5");
+  await expect(page.getByText("DR/— vs. nonlethal")).toBeVisible();
+
+  const amount = page.getByLabel("Amount");
+  await amount.fill("12 nl");
+  await expect(page.locator(".hp-damage-result")).toContainText("DR 5/— vs. nonlethal");
+  await amount.fill("12");
+  await expect(page.locator(".hp-damage-result")).toHaveCount(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

@@ -115,7 +115,7 @@ describe("Monk archetype classification: full coverage of every vendored feature
     expect(Object.keys(MONK_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(323);
   });
 
-  it("bucket counts (28 numeric, 34 situational, 256 subsystem, 5 blocked)", () => {
+  it("bucket counts (30 numeric, 34 situational, 254 subsystem, 5 blocked)", () => {
     const counts: Record<"numeric" | "situational" | "subsystem" | "blocked", number> = {
       numeric: 0,
       situational: 0,
@@ -127,7 +127,7 @@ describe("Monk archetype classification: full coverage of every vendored feature
     }
     // Karmic Monk's Balanced Mind is numeric because SAVE_CATEGORIES has an
     // alignment axis.
-    expect(counts).toEqual({ numeric: 28, situational: 34, subsystem: 256, blocked: 5 });
+    expect(counts).toEqual({ numeric: 30, situational: 34, subsystem: 254, blocked: 5 });
   });
 
   it("every numeric-bucketed feature resolves to a real effect (hand-verified or extracted)", () => {
@@ -137,8 +137,8 @@ describe("Monk archetype classification: full coverage of every vendored feature
     }
   });
 
-  it("27 features are extracted; Nornkith's nimble-reflexes:3 stays solely hand-verified", () => {
-    expect(Object.keys(MONK_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(27);
+  it("29 features are extracted; Nornkith's nimble-reflexes:3 stays solely hand-verified", () => {
+    expect(Object.keys(MONK_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(29);
     expect(MONK_ARCHETYPE_EFFECTS_EXTRACTED["monk:nornkith:nimble-reflexes:3"]).toBeUndefined();
   });
 });

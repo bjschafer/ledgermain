@@ -428,8 +428,8 @@ describe("Superstitious: Keen Senses grants a level-gated sequence of special se
 });
 
 describe("BARBARIAN_ARCHETYPE_EFFECTS_EXTRACTED shape", () => {
-  it("has exactly 14 entries", () => {
-    expect(Object.keys(BARBARIAN_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(14);
+  it("has exactly 15 entries", () => {
+    expect(Object.keys(BARBARIAN_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(15);
   });
 
   it("every extracted id is classified numeric in the classification table", () => {

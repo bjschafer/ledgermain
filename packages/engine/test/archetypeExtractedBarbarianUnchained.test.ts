@@ -108,22 +108,22 @@ describe("BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () =>
     expect(Object.keys(BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(161);
   });
 
-  it("bucket counts match the classified totals (22 numeric / 37 situational / 91 subsystem / 11 blocked)", () => {
+  it("bucket counts match the classified totals (23 numeric / 37 situational / 91 subsystem / 10 blocked)", () => {
     const counts: Record<string, number> = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
-    expect(counts["numeric"]).toBe(22);
+    expect(counts["numeric"]).toBe(23);
     expect(counts["situational"]).toBe(37);
     expect(counts["subsystem"]).toBe(91);
-    expect(counts["blocked"]).toBe(11);
+    expect(counts["blocked"]).toBe(10);
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
     const numericIds = Object.entries(BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(22);
+    expect(numericIds.length).toBe(23);
     for (const id of numericIds) {
       expect(BARBARIAN_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -482,17 +482,15 @@ describe("Wildborn: Damage reduction / Inexhaustible", () => {
     expect(at(19)).toBe(5);
   });
 
-  it("Inexhaustible doubles that same DR against nonlethal damage — a composition trap, classified blocked", () => {
-    const entry =
-      BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION[
-        "barbarianUnchained:wildborn:inexhaustible:7"
-      ];
-    expect(entry?.bucket).toBe("blocked");
-    expect(
-      BARBARIAN_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED[
-        "barbarianUnchained:wildborn:inexhaustible:7"
-      ],
-    ).toBeUndefined();
+  it("Inexhaustible: twice that DR against nonlethal damage only, 2/— at L7, 4/— at L10, 10/— at L19", () => {
+    const id = "barbarianUnchained:wildborn:inexhaustible:7";
+    expect(BARBARIAN_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION[id]?.bucket).toBe("numeric");
+    const [dr] = BARBARIAN_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED[id]!.changes;
+    expect(dr!.target).toBe("drNonlethal");
+    const at = (level: number) => evaluateFormula(dr!.formula, { class: { unlevel: level } });
+    expect(at(7)).toBe(2);
+    expect(at(10)).toBe(4);
+    expect(at(19)).toBe(10);
   });
 });
 

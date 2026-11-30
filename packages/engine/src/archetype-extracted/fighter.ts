@@ -2509,8 +2509,8 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "fighter:unarmed-fighter",
     name: "Tough Guy",
     level: 3,
-    bucket: "situational",
-    note: "wired: replaces armor training 1 only (RAW the fighter keeps tier 3 here; the vendored whole-grant pairing on this feature is neutralized in MISPAIRED_TARGET_REMAP, and ARCHETYPE_TIER_REPLACEMENTS substitutes the kept-tier count) — own ability grants a real DR/- (half fighter level), scoped to nonlethal damage or damage taken while grappled",
+    bucket: "numeric",
+    note: "wired: replaces armor training 1 only (RAW the fighter keeps tier 3 here; the vendored whole-grant pairing on this feature is neutralized in MISPAIRED_TARGET_REMAP, and ARCHETYPE_TIER_REPLACEMENTS substitutes the kept-tier count). Its DR/- (half fighter level) is extracted as a nonlethal-only line plus an ordinary line gated on @conditions.grappled/pinned",
   },
   "fighter:unarmed-fighter:weapon-training:5": {
     archetypeId: "fighter:unarmed-fighter",
@@ -2984,6 +2984,20 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  // Unarmed Fighter's "Tough Guy": DR/— against nonlethal damage always, and
+  // against all damage while grappled (pinned is the stricter grapple).
+  "fighter:unarmed-fighter:tough-guy:3": {
+    changes: [
+      c("floor(@class.unlevel / 2)", "drNonlethal"),
+      c("if(or(@conditions.grappled, @conditions.pinned), floor(@class.unlevel / 2), 0)", "dr"),
+    ],
+    detail: (level) => `DR ${Math.floor(level / 2)}/— vs. nonlethal, or any damage while grappled`,
+    confidence: "high",
+    provenance:
+      "At 3rd level, an unarmed fighter gains DR/- equal to half his fighter level against " +
+      "nonlethal damage or damage taken while he is grappled.",
+  },
+
   // ── Armor Training reflavors (literal — identical progression) ───────────
 
   "fighter:aerial-assaulter:armor-training:3": {

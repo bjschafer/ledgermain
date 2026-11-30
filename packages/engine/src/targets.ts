@@ -97,6 +97,7 @@ const APPLIED_TARGETS = new Set<string>([
   // spell resistance / damage reduction (computeDefenses)
   "spellResist",
   "dr",
+  "drNonlethal",
   // special senses (computeSenses) — the whole `sense*` family
   ...SENSE_TARGET_IDS,
   // carrying capacity (computeEncumbrance's carryAdjustments, only visible
@@ -130,9 +131,11 @@ const APPLIED_TARGETS = new Set<string>([
  *   weapon of that group, and CMD against an attempt to disarm or sunder one
  *   (Weapon Training), keyed like `attack.weapon.<group>`. This engine's own
  *   convention.
- * - `dr.<bypass>` / `eres.<energy>` / `imm.<damageType>` /
- *   `immEffect.<effect>` — qualified DR, energy resistance, damage-type
- *   immunity, and immunity to something that isn't damage (computeDefenses).
+ * - `dr.<bypass>` / `drNonlethal.<bypass>` / `eres.<energy>` /
+ *   `imm.<damageType>` / `immEffect.<effect>` / `convert.<rule>` — qualified
+ *   DR (and DR against nonlethal damage only), energy resistance, damage-type
+ *   immunity, immunity to something that isn't damage, and rules that change
+ *   the kind of damage taken (computeDefenses).
  *   Not a vendored Foundry vocabulary (no such target occurs upstream today) —
  *   this engine's own convention so a user-authored buff can grant them.
  * - `abilityDC.<family>` — a modifier scoped to one enemy-facing ability-DC
@@ -155,9 +158,11 @@ const APPLIED_TARGET_PREFIXES = [
   "cmb.weapon.",
   "cmd.weapon.",
   "dr.",
+  "drNonlethal.",
   "eres.",
   "imm.",
   "immEffect.",
+  "convert.",
   "abilityDC.",
   "spellDC.",
   "clCheck.",

@@ -67,15 +67,18 @@ import {
 } from "./archetypes.js";
 import type { CollectedModifier } from "./collect.js";
 import { forTarget } from "./collect.js";
-import { DR_NONE_QUALIFIER, normalizeQualifier } from "./damage-types.js";
+import { DR_NONE_QUALIFIER, normalizeQualifier, qualifierLabel } from "./damage-types.js";
 import { resolveStack } from "./stacking.js";
 import { antipaladinDamageReduction, barbarianDamageReduction } from "./tables.js";
 import { classFeatureLevel } from "./class-feature-level.js";
 
 const DR_TARGET = "dr";
 const DR_PREFIX = "dr.";
+const DR_NONLETHAL_TARGET = "drNonlethal";
+const DR_NONLETHAL_PREFIX = "drNonlethal.";
 const ERES_PREFIX = "eres.";
 const IMM_PREFIX = "imm.";
+const CONVERT_PREFIX = "convert.";
 
 function isDrTarget(target: string): boolean {
   return target === DR_TARGET || target.startsWith(DR_PREFIX);
@@ -86,6 +89,32 @@ function drQualifier(target: string): string {
     ? DR_NONE_QUALIFIER
     : normalizeQualifier(target.slice(DR_PREFIX.length));
 }
+
+function isDrNonlethalTarget(target: string): boolean {
+  return target === DR_NONLETHAL_TARGET || target.startsWith(DR_NONLETHAL_PREFIX);
+}
+
+function drNonlethalQualifier(target: string): string {
+  return target === DR_NONLETHAL_TARGET
+    ? DR_NONE_QUALIFIER
+    : normalizeQualifier(target.slice(DR_NONLETHAL_PREFIX.length));
+}
+
+/** `"DR 10/—"`, or `"DR 10/— vs. nonlethal"` for a nonlethal-only line. */
+export function drLabel(
+  entry: Pick<DefenseEntry, "total" | "qualifier" | "nonlethalOnly">,
+): string {
+  return `DR ${entry.total}/${qualifierLabel(entry.qualifier)}${entry.nonlethalOnly ? " vs. nonlethal" : ""}`;
+}
+
+/**
+ * `convert.<slug>` targets: rules that change the kind of damage taken.
+ * Closed vocabulary for the same reason as {@link EFFECT_IMMUNITY_LABELS};
+ * `resolveDamage` implements each slug.
+ */
+export const DAMAGE_CONVERSION_LABELS: Readonly<Record<string, string>> = {
+  precisionToNonlethal: "precision damage taken becomes nonlethal",
+};
 
 function isEresTarget(target: string): boolean {
   return target.startsWith(ERES_PREFIX);
@@ -206,6 +235,7 @@ interface QualifiedMod {
   value: number;
   source: string;
   sourceId?: string;
+  nonlethalOnly?: boolean;
 }
 
 /**
@@ -224,13 +254,15 @@ interface QualifiedMod {
 function groupByQualifier(mods: QualifiedMod[]): DefenseEntry[] {
   const byQualifier = new Map<string, QualifiedMod[]>();
   for (const m of mods) {
-    const list = byQualifier.get(m.qualifier);
+    const key = m.nonlethalOnly ? `${m.qualifier}\0nonlethal` : m.qualifier;
+    const list = byQualifier.get(key);
     if (list) list.push(m);
-    else byQualifier.set(m.qualifier, [m]);
+    else byQualifier.set(key, [m]);
   }
 
   const entries: DefenseEntry[] = [];
-  for (const [qualifier, list] of byQualifier) {
+  for (const list of byQualifier.values()) {
+    const { qualifier, nonlethalOnly } = list[0]!;
     let bestIdx = 0;
     for (let i = 1; i < list.length; i++) {
       if (list[i]!.value > list[bestIdx]!.value) bestIdx = i;
@@ -243,15 +275,24 @@ function groupByQualifier(mods: QualifiedMod[]): DefenseEntry[] {
       value: m.value,
       applied: i === bestIdx,
     }));
-    entries.push({ total: list[bestIdx]!.value, qualifier, components });
+    entries.push({
+      total: list[bestIdx]!.value,
+      qualifier,
+      ...(nonlethalOnly ? { nonlethalOnly: true } : {}),
+      components,
+    });
   }
 
+  // DR/— first, then by qualifier; a nonlethal-only line follows its
+  // ordinary twin.
   entries.sort((a, b) =>
-    a.qualifier === DR_NONE_QUALIFIER
-      ? -1
-      : b.qualifier === DR_NONE_QUALIFIER
-        ? 1
-        : a.qualifier.localeCompare(b.qualifier),
+    a.qualifier !== b.qualifier
+      ? a.qualifier === DR_NONE_QUALIFIER
+        ? -1
+        : b.qualifier === DR_NONE_QUALIFIER
+          ? 1
+          : a.qualifier.localeCompare(b.qualifier)
+      : Number(a.nonlethalOnly ?? false) - Number(b.nonlethalOnly ?? false),
   );
   return entries;
 }
@@ -331,14 +372,18 @@ export function computeDefenses(
   collected: CollectedModifier[],
 ): Defenses | undefined {
   const drMods: QualifiedMod[] = collected
-    .filter((m) => isDrTarget(m.target))
-    .map((m) => ({
-      qualifier: drQualifier(m.target),
-      type: m.type,
-      value: m.value,
-      source: m.source,
-      sourceId: m.sourceId,
-    }));
+    .filter((m) => isDrTarget(m.target) || isDrNonlethalTarget(m.target))
+    .map((m) => {
+      const nonlethalOnly = isDrNonlethalTarget(m.target);
+      return {
+        qualifier: nonlethalOnly ? drNonlethalQualifier(m.target) : drQualifier(m.target),
+        type: m.type,
+        value: m.value,
+        source: m.source,
+        sourceId: m.sourceId,
+        ...(nonlethalOnly ? { nonlethalOnly } : {}),
+      };
+    });
 
   const barbLevel = barbarianLevel(doc);
   // an archetype that replaces the barbarian's Damage Reduction (Savage
@@ -415,10 +460,22 @@ export function computeDefenses(
     // EFFECT_IMMUNITY_LABELS.
     .filter((m) => m.qualifier in EFFECT_IMMUNITY_LABELS);
 
+  const conversionMods: QualifiedMod[] = collected
+    .filter((m) => m.target.startsWith(CONVERT_PREFIX))
+    .map((m) => ({
+      qualifier: m.target.slice(CONVERT_PREFIX.length),
+      type: m.type,
+      value: m.value,
+      source: m.source,
+      sourceId: m.sourceId,
+    }))
+    .filter((m) => m.qualifier in DAMAGE_CONVERSION_LABELS);
+
   const dr = groupByQualifier(drMods);
   const resistances = groupByQualifier(eresMods);
   const immunities = groupImmunities(immMods);
   const effectImmunities = groupImmunities(effectImmMods);
+  const conversions = groupImmunities(conversionMods);
   const sr = computeSr(collected);
 
   if (
@@ -426,6 +483,7 @@ export function computeDefenses(
     resistances.length === 0 &&
     immunities.length === 0 &&
     effectImmunities.length === 0 &&
+    conversions.length === 0 &&
     !sr
   ) {
     return undefined;
@@ -435,6 +493,7 @@ export function computeDefenses(
     resistances,
     immunities: immunities.length > 0 ? immunities : undefined,
     effectImmunities: effectImmunities.length > 0 ? effectImmunities : undefined,
+    conversions: conversions.length > 0 ? conversions : undefined,
     sr,
   };
 }

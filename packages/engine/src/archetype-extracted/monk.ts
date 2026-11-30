@@ -793,8 +793,8 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "monk:hellcat",
     name: "Crucible of Pain",
     level: 3,
-    bucket: "subsystem",
-    note: "DR scoped to nonlethal damage specifically, which this engine's generic dr target can't express without also reducing lethal damage",
+    bucket: "numeric",
+    note: "DR/— (half monk level) against nonlethal damage only, via the drNonlethal target; the endure-elements half (hot climates) has no Change target",
   },
   "monk:hellcat:hellcat-fury:1": {
     archetypeId: "monk:hellcat",
@@ -1710,8 +1710,8 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "monk:softstrike-monk",
     name: "Resilient Body",
     level: 19,
-    bucket: "subsystem",
-    note: "converts incoming precision damage to nonlethal — a damage-type-conversion rule, no Change-shaped target",
+    bucket: "numeric",
+    note: "converts incoming precision damage to nonlethal via the convert.precisionToNonlethal target, which resolveDamage applies",
   },
   "monk:softstrike-monk:tenet-of-life:1": {
     archetypeId: "monk:softstrike-monk",
@@ -2423,6 +2423,22 @@ export const MONK_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const MONK_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "monk:hellcat:crucible-of-pain:3": {
+    changes: [c("floor(@class.unlevel / 2)", "drNonlethal")],
+    detail: (level) => `DR ${Math.floor(level / 2)}/— vs. nonlethal`,
+    confidence: "high",
+    provenance:
+      "At 3rd level, a hellcat gains an amount of DR/— equal to half his monk level against " +
+      "nonlethal damage.",
+  },
+
+  "monk:softstrike-monk:resilient-body:19": {
+    changes: [c("1", "convert.precisionToNonlethal")],
+    detail: () => "Precision damage taken becomes nonlethal",
+    confidence: "high",
+    provenance: "A softstrike monk converts any precision damage he takes to nonlethal damage.",
+  },
+
   // Nimble Guardian's "Nimble Reflexes" is byte-identical to Nornkith's own
   // hand-verified entry (archetype-effects.ts) — same archetype, a different
   // vendored id (a second source stamped the same prose under a separate

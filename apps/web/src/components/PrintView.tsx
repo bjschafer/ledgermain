@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { qualifierLabel } from "@pf1/engine";
+import { drLabel, qualifierLabel } from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
 import { buildPrintSheet } from "../model/printSheet.js";
@@ -143,7 +143,7 @@ export function PrintView({
               // separators — four optional parts is where that stops being
               // readable or safe to extend.
               const parts = [
-                ...data.dr.map((d) => `DR ${d.total}/${qualifierLabel(d.qualifier)}`),
+                ...data.dr.map(drLabel),
                 ...data.resistances.map((r) => `Resist ${qualifierLabel(r.qualifier)} ${r.total}`),
                 data.immunities.length > 0
                   ? `Immune ${data.immunities.map(qualifierLabel).join(", ")}`
@@ -151,6 +151,7 @@ export function PrintView({
                 data.effectImmunities.length > 0
                   ? `Immune ${data.effectImmunities.join(", ")}`
                   : null,
+                ...data.conversions,
                 data.sr !== undefined ? `SR ${data.sr}` : null,
               ].filter((p): p is string => p !== null);
               return parts.length > 0 ? <p className="print-hint">{parts.join(" · ")}</p> : null;

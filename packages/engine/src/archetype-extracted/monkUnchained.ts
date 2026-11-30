@@ -487,8 +487,8 @@ export const MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "monkUnchained:softstrike-monk",
     name: "Resilient Body",
     level: 19,
-    bucket: "subsystem",
-    note: "converts precision damage taken into nonlethal damage — this engine has no notion of 'precision damage taken by the character' to convert, no Change-shaped target",
+    bucket: "numeric",
+    note: "converts precision damage taken into nonlethal via the convert.precisionToNonlethal target, which resolveDamage applies",
   },
   "monkUnchained:softstrike-monk:tenet-of-life:1": {
     archetypeId: "monkUnchained:softstrike-monk",
@@ -613,6 +613,13 @@ export const MONK_UNCHAINED_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const MONK_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "monkUnchained:softstrike-monk:resilient-body:19": {
+    changes: [c("1", "convert.precisionToNonlethal")],
+    detail: () => "Precision damage taken becomes nonlethal",
+    confidence: "high",
+    provenance: "A softstrike monk converts any precision damage he takes to nonlethal damage.",
+  },
+
   // Perfect Scholar's "Lore" grants a flat, unconditional bonus equal to half
   // monk level on Knowledge checks. `skill.knowledge` is a fan-out alias
   // (tables.ts) expanding to every Knowledge sub-skill — the same idiom

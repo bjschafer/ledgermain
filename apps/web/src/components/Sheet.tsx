@@ -3,6 +3,7 @@ import { useId, useMemo, useState } from "react";
 
 import {
   classByTag,
+  DAMAGE_CONVERSION_LABELS,
   EFFECT_IMMUNITY_LABELS,
   qualifierLabel,
   casterLevelForClass,
@@ -397,17 +398,20 @@ export function Sheet({
             <div className="stat-group-rule" />
           </div>
           <div className="stat-group-grid stat-group-grid--3">
-            {sheet.defenses.dr.map((entry) => (
-              <StatSeal
-                key={`dr-${entry.qualifier}`}
-                label={`DR/${qualifierLabel(entry.qualifier)}`}
-                value={entry.total}
-                components={entry.components}
-                provTitle={`DR/${qualifierLabel(entry.qualifier)}`}
-                className="seal--compact"
-                resetKey={doc.id}
-              />
-            ))}
+            {sheet.defenses.dr.map((entry) => {
+              const label = `DR/${qualifierLabel(entry.qualifier)}${entry.nonlethalOnly ? " vs. nonlethal" : ""}`;
+              return (
+                <StatSeal
+                  key={`dr-${entry.qualifier}${entry.nonlethalOnly ? "-nonlethal" : ""}`}
+                  label={label}
+                  value={entry.total}
+                  components={entry.components}
+                  provTitle={label}
+                  className="seal--compact"
+                  resetKey={doc.id}
+                />
+              );
+            })}
             {sheet.defenses.resistances.map((entry) => (
               <StatSeal
                 key={`eres-${entry.qualifier}`}
@@ -437,7 +441,8 @@ export function Sheet({
                 a flowing row instead of stretching to a full 1fr column and
                 wrapping its own label across two lines. */}
             {((sheet.defenses.immunities?.length ?? 0) > 0 ||
-              (sheet.defenses.effectImmunities?.length ?? 0) > 0) && (
+              (sheet.defenses.effectImmunities?.length ?? 0) > 0 ||
+              (sheet.defenses.conversions?.length ?? 0) > 0) && (
               <div className="prof-strip">
                 {sheet.defenses.immunities?.map((entry) => (
                   <InfoTip
@@ -451,10 +456,9 @@ export function Sheet({
                     Immune: {capitalizeFirst(qualifierLabel(entry.qualifier))}
                   </InfoTip>
                 ))}
-                {/* Immunity to something that isn't damage (magic sleep,
-                    paralysis, critical hits) — same chip, but nothing in
-                    damage resolution consumes it, so the tooltip says so
-                    outright. */}
+                {/* Immunity to something that isn't a damage type (magic
+                    sleep, paralysis, critical hits) — same chip. Only the
+                    precision and nonlethal ones feed the damage box. */}
                 {sheet.defenses.effectImmunities?.map((entry) => (
                   <InfoTip
                     key={`immEffect-${entry.qualifier}`}
@@ -462,11 +466,25 @@ export function Sheet({
                     content={`Immune to ${EFFECT_IMMUNITY_LABELS[entry.qualifier]}, from ${entry.components
                       .filter((c) => c.applied)
                       .map((c) => c.source)
-                      .join(
-                        ", ",
-                      )}. Nothing rolls against this; it's here so you and your GM can see it.`}
+                      .join(", ")}. ${
+                      entry.qualifier === "precisionDamage" || entry.qualifier === "nonlethalDamage"
+                        ? "Damage you type as precision or nonlethal is dropped automatically."
+                        : "Nothing rolls against this; it's here so you and your GM can see it."
+                    }`}
                   >
                     Immune: {capitalizeFirst(EFFECT_IMMUNITY_LABELS[entry.qualifier] ?? "")}
+                  </InfoTip>
+                ))}
+                {sheet.defenses.conversions?.map((entry) => (
+                  <InfoTip
+                    key={`convert-${entry.qualifier}`}
+                    className="prof-chip immunity-chip"
+                    content={`${capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}, from ${entry.components
+                      .filter((c) => c.applied)
+                      .map((c) => c.source)
+                      .join(", ")}. The damage box applies it automatically.`}
+                  >
+                    {capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}
                   </InfoTip>
                 ))}
               </div>

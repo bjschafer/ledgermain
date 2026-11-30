@@ -2,7 +2,12 @@
  * Display labels for the Foundry abbreviations the engine/data use. Pure data;
  * no framework deps so it can be unit-tested and reused anywhere.
  */
-import { EFFECT_IMMUNITY_LABELS, normalizeQualifier, qualifierLabel } from "@pf1/engine";
+import {
+  DAMAGE_CONVERSION_LABELS,
+  EFFECT_IMMUNITY_LABELS,
+  normalizeQualifier,
+  qualifierLabel,
+} from "@pf1/engine";
 import type { AbilityId, SkillId } from "@pf1/schema";
 
 export const ABILITY_NAMES: Record<AbilityId, string> = {
@@ -184,6 +189,7 @@ const CHANGE_TARGET_LABELS: Record<string, string> = {
   // defenses
   spellResist: "spell resistance",
   dr: "damage reduction",
+  drNonlethal: "damage reduction against nonlethal damage",
   // per-ability checks/skills/penalties
   strChecks: "Str-based ability checks",
   dexChecks: "Dex-based ability checks",
@@ -270,6 +276,10 @@ export function changeTargetLabel(target: string): string {
   if (target.startsWith("immEffect.")) {
     const effect = target.slice("immEffect.".length);
     return `${EFFECT_IMMUNITY_LABELS[effect] ?? effect} immunity`;
+  }
+  if (target.startsWith("convert.")) {
+    const slug = target.slice("convert.".length);
+    return DAMAGE_CONVERSION_LABELS[slug] ?? slug;
   }
 
   return target;
