@@ -33,8 +33,13 @@ export interface DamagePreview {
   ok: boolean;
   parse: DamageParse;
   resolution: DamageResolution;
-  /** What the Damage button applies — the post-DR/resistance total. */
+  /**
+   * What the Damage button applies: the post-immunity/DR/resistance total,
+   * `nonlethal` included.
+   */
   amount: number;
+  /** The part of `amount` that goes on the nonlethal tally rather than HP. */
+  nonlethal: number;
   /** Raw total, which is what Heal and Nonlethal use (neither is reduced). */
   raw: number;
   /** True when defenses actually changed the number. */
@@ -124,13 +129,16 @@ export function damagePreview(
       ? `${resolution.raw} → ${resolution.final}${detail ? ` · ${detail}` : ""}`
       : `${resolution.final}`;
 
-  const bare = parse.terms.length === 1 && parse.terms[0]!.inferred === true;
+  const lone = parse.terms[0];
+  const bare =
+    parse.terms.length === 1 && lone?.inferred === true && !lone.precision && !lone.nonlethal;
 
   return {
     ok: parse.ok,
     parse,
     resolution,
     amount: resolution.final,
+    nonlethal: resolution.nonlethal,
     raw: resolution.raw,
     reduced,
     assumed,

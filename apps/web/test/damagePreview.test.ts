@@ -192,3 +192,26 @@ describe("what the panel should show", () => {
     expect(damagePreview("5 untyped", undefined).hasPhysical).toBe(false);
   });
 });
+
+describe("tagged damage", () => {
+  it("splits what gets through into HP and nonlethal parts", () => {
+    const p = damagePreview("12 nl", defenses([entry(5, "—")]));
+    expect(p.amount).toBe(7);
+    expect(p.nonlethal).toBe(7);
+  });
+
+  it("drops precision damage against precision immunity", () => {
+    const d: Defenses = {
+      dr: [],
+      resistances: [],
+      effectImmunities: [{ qualifier: "precisionDamage", components: [] }],
+    };
+    const p = damagePreview("8 + 7 sneak", d);
+    expect(p.amount).toBe(8);
+    expect(p.summary).toBe("15 → 8 · Immune to precision damage");
+  });
+
+  it("echoes a tagged single amount even when nothing reduced it", () => {
+    expect(damagePreview("12 nl", undefined).showTerms).toBe(true);
+  });
+});

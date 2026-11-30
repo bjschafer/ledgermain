@@ -60,6 +60,10 @@ export interface DamageTerm {
    * guess as though the GM had said it.
    */
   inferred?: boolean;
+  /** Named precision ("6 precision", "6 sneak"): zeroed by precision immunity. */
+  precision?: boolean;
+  /** Named nonlethal ("12 nonlethal", "12 nl"): lands on the nonlethal tally. */
+  nonlethal?: boolean;
 }
 
 /**
@@ -115,6 +119,8 @@ const FILLER = new Set([
   "the",
   "a",
   "an",
+  // "sneak attack" reads as the precision tag plus this.
+  "attack",
 ]);
 
 /**
@@ -226,6 +232,20 @@ const ADDITIVE_MARKERS = new Set(["+", "and", "plus", "&"]);
 const CARVE_MARKERS = new Set(["which"]);
 
 /**
+ * Words that tag the amount before them without typing it, since a sap's
+ * sneak attack is bludgeoning, nonlethal and precision at once. "Non-lethal"
+ * and "non lethal" are folded to one token by {@link tokenize}.
+ */
+const TAG_WORDS: Record<string, "precision" | "nonlethal"> = {
+  precision: "precision",
+  prec: "precision",
+  sneak: "precision",
+  nonlethal: "nonlethal",
+  nl: "nonlethal",
+  subdual: "nonlethal",
+};
+
+/**
  * Splits raw input into comparable tokens: punctuation becomes whitespace,
  * `+`/`&` survive as their own tokens, and a digit run glued to a letter run
  * (`"12b"`) is separated so the shorthand works without a space.
@@ -235,6 +255,7 @@ function tokenize(raw: string): string[] {
     .toLowerCase()
     .replace(/[+&]/g, " $& ")
     .replace(/[^a-z0-9+&]+/g, " ")
+    .replace(/\bnon lethal\b/g, "nonlethal")
     .replace(/(\d)([a-z])/g, "$1 $2")
     .replace(/([a-z])(\d)/g, "$1 $2")
     .trim()
@@ -281,6 +302,14 @@ export function parseDamageInput(raw: string, knownBypasses: readonly string[] =
     if (/^\d+$/.test(token)) {
       terms.push({ amount: Number(token), type: DEFAULT_DAMAGE_TYPE, inferred: true });
       afterAmount = true;
+      continue;
+    }
+
+    const tag = Object.hasOwn(TAG_WORDS, token) ? TAG_WORDS[token] : undefined;
+    if (tag) {
+      const target = terms[terms.length - 1];
+      if (target) target[tag] = true;
+      else warnings.push(`Ignored "${token}": no amount before it.`);
       continue;
     }
 
@@ -373,16 +402,27 @@ function carveOut(
 ): DamageParse {
   const restTotal = rest.reduce((sum, t) => sum + t.amount, 0);
   const remainder = lead.amount - restTotal;
-  const terms =
-    remainder > 0
-      ? [{ amount: remainder, type: lead.type, inferred: lead.inferred }, ...rest]
-      : rest;
+  // A nonlethal total is nonlethal in every part; precision stays with the
+  // amount it was named on.
+  const parts = lead.nonlethal ? rest.map((t) => ({ ...t, nonlethal: true })) : rest;
+  const terms: DamageTerm[] = remainder > 0 ? [{ ...lead, amount: remainder }, ...parts] : parts;
   return { ok: true, terms, total: lead.amount, mode: "carve-out", bypasses, warnings };
 }
 
-/** One-line echo of a parse, e.g. `"6 unspecified + 3 cold = 9"`. */
+/** One-line echo of a parse, e.g. `"6 unspecified + 3 nonlethal cold = 9"`. */
 export function describeDamageParse(parse: DamageParse): string {
   if (!parse.ok) return "";
-  const parts = parse.terms.map((t) => `${t.amount} ${t.type}`).join(" + ");
+  const parts = parse.terms.map((t) => `${t.amount} ${termLabel(t)}`).join(" + ");
   return parse.terms.length > 1 ? `${parts} = ${parse.total}` : parts;
+}
+
+/** A term's type with its tags in front, e.g. `"precision weapon"`. */
+export function termLabel(term: {
+  type: DamageTypeId;
+  precision?: boolean;
+  nonlethal?: boolean;
+}): string {
+  return [term.nonlethal && "nonlethal", term.precision && "precision", term.type]
+    .filter(Boolean)
+    .join(" ");
 }

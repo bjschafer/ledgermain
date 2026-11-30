@@ -4,6 +4,7 @@ import { qualifierLabel } from "@pf1/engine";
 
 import { NumberField } from "../builder/NumberField.js";
 import { Panel } from "../builder/Panel.js";
+import { termLabel } from "../../model/damageInput.js";
 import { consumePools, livePools } from "../../model/ablative.js";
 import { damagePreview } from "../../model/damagePreview.js";
 import {
@@ -140,7 +141,10 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
             // Draining the pools is part of the same transaction as the HP
             // hit — a stoneskin that soaked this blow must not still be at
             // full strength for the next one.
-            const next = applyDamage(consumePools(doc, preview.resolution.pools), dmgAmt);
+            const next = addNonlethal(
+              applyDamage(consumePools(doc, preview.resolution.pools), dmgAmt - preview.nonlethal),
+              preview.nonlethal,
+            );
             update(() => next);
             setAmountText("");
             // The next attack is a different attack — a chip left on would
@@ -151,6 +155,8 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
               showToast({
                 message: `Damage ${dmgAmt}${
                   preview.reduced ? ` (${preview.raw} − ${preview.raw - dmgAmt})` : ""
+                }${
+                  preview.nonlethal > 0 ? `, ${preview.nonlethal} nonlethal` : ""
                 } · HP ${current}→${next.live.hp.current}`,
                 action: undoLast ? { label: "Undo", onAction: undoLast } : undefined,
               });
@@ -198,6 +204,11 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
               <code>12 ad</code>: names what the attacker was swinging (adamantine), so the DR it
               bypasses steps aside
               <br />
+              <code>12 nl</code>: nonlethal, added to your nonlethal total instead of taking HP
+              <br />
+              <code>14, 6 of which sneak</code>: 6 of it is precision damage, which precision
+              immunity ignores
+              <br />
               <br />
               First letters work: b, p, s, f, c, e, a, w. Use <code>so</code> for sonic and{" "}
               <code>ph</code> for physical.
@@ -218,7 +229,7 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
           <span className="hp-damage-terms">
             {preview.resolution.terms.map((t, i) => (
               <span key={`${t.type}-${i}`} className="hp-chip dmg-term">
-                <span className="num">{t.amount}</span> {t.type}
+                <span className="num">{t.amount}</span> {termLabel(t)}
                 {t.final !== t.amount ? <span className="num"> → {t.final}</span> : null}
               </span>
             ))}

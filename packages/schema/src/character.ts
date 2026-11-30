@@ -3882,14 +3882,16 @@ export interface Defenses {
    */
   immunities?: ImmunityEntry[];
   /**
-   * Immunity to things that aren't damage — magic sleep, paralysis, poison,
-   * fear, critical hits. Absent rather than empty when nothing grants one.
+   * Immunity to things that aren't damage types — magic sleep, paralysis,
+   * poison, fear, critical hits. Absent rather than empty when nothing grants
+   * one.
    *
-   * Display-only, and a different axis from {@link Defenses.immunities}:
-   * these gate whole effects rather than reduce a number, so `resolveDamage`
-   * has nowhere to apply them and deliberately never sees them. Each
-   * `qualifier` is a slug from `@pf1/engine`'s `EFFECT_IMMUNITY_LABELS`,
-   * which owns the wording shown to the player.
+   * A different axis from {@link Defenses.immunities}: these gate whole
+   * effects rather than reduce a number. `resolveDamage` acts on only the two
+   * that name a kind of damage (`precisionDamage`, `nonlethalDamage`),
+   * against terms tagged precision or nonlethal. Each `qualifier` is a slug
+   * from `@pf1/engine`'s `EFFECT_IMMUNITY_LABELS`, which owns the wording
+   * shown to the player.
    */
   effectImmunities?: ImmunityEntry[];
   /** Spell resistance, if any source grants it. */

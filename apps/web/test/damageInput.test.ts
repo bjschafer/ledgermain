@@ -266,3 +266,58 @@ describe("describeDamageParse", () => {
     expect(describeDamageParse(parseDamageInput(""))).toBe("");
   });
 });
+
+describe("precision and nonlethal tags", () => {
+  it("tags the amount before them without changing its type", () => {
+    expect(parseDamageInput("12 nl").terms).toEqual([
+      { amount: 12, type: "weapon", inferred: true, nonlethal: true },
+    ]);
+    expect(parseDamageInput("12 nonlethal bludgeoning").terms).toEqual([
+      { amount: 12, type: "bludgeoning", inferred: false, nonlethal: true },
+    ]);
+  });
+
+  it("reads hyphenated and spaced spellings of nonlethal", () => {
+    expect(parseDamageInput("8 non-lethal").terms[0]?.nonlethal).toBe(true);
+    expect(parseDamageInput("8 non lethal").terms[0]?.nonlethal).toBe(true);
+  });
+
+  it("reads a sneak attack as precision", () => {
+    const parse = parseDamageInput("8 slashing + 7 sneak attack");
+    expect(parse.warnings).toEqual([]);
+    expect(parse.terms).toEqual([
+      { amount: 8, type: "slashing", inferred: false },
+      { amount: 7, type: "weapon", inferred: true, precision: true },
+    ]);
+  });
+
+  it("carves precision out of a stated total", () => {
+    const parse = parseDamageInput("14, 6 of which sneak");
+    expect(parse.mode).toBe("carve-out");
+    expect(parse.total).toBe(14);
+    expect(parse.terms.map((t) => [t.amount, !!t.precision])).toEqual([
+      [8, false],
+      [6, true],
+    ]);
+  });
+
+  it("makes every carved part of a nonlethal total nonlethal", () => {
+    const parse = parseDamageInput("9 nl, 3 of which are fire");
+    expect(parse.terms.map((t) => [t.amount, t.type, !!t.nonlethal])).toEqual([
+      [6, "weapon", true],
+      [3, "fire", true],
+    ]);
+  });
+
+  it("warns about a tag with no amount before it", () => {
+    const parse = parseDamageInput("nonlethal 12");
+    expect(parse.terms[0]?.nonlethal).toBeUndefined();
+    expect(parse.warnings).toEqual(['Ignored "nonlethal": no amount before it.']);
+  });
+
+  it("echoes tags in the description", () => {
+    expect(describeDamageParse(parseDamageInput("12 nl 3 fire"))).toBe(
+      "9 nonlethal weapon + 3 nonlethal fire = 12",
+    );
+  });
+});

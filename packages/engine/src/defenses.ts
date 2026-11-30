@@ -100,8 +100,9 @@ function isImmTarget(target: string): boolean {
 }
 
 /**
- * Immunity to something that isn't damage — the axis `resolveDamage` has no
- * place for, since these gate whole effects rather than reduce a number.
+ * Immunity to something that isn't a damage type. These gate whole effects
+ * rather than reduce a number, except `precisionDamage` and `nonlethalDamage`,
+ * which `resolveDamage` applies to terms carrying those tags.
  * Slug → the wording to show the player, taken from the published racial
  * traits and class features these come from (`data-pipeline`'s
  * `SUPPLEMENTAL_RACE_EFFECT_IMMUNITY` and

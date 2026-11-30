@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-nonlethal-precision-damage",
+    date: "2026-11-29",
+    title: "Nonlethal and precision damage in the damage box",
+    note: "Type 12 nl for nonlethal damage: your damage reduction and resistances still apply, and what gets through goes on your nonlethal total instead of your hit points. Type 6 sneak or 6 precision for precision damage, which a character immune to precision damage ignores. Immunity to nonlethal damage now drops typed nonlethal damage too.",
+  },
+  {
     id: "2026-11-29-familiar-archetypes",
     date: "2026-11-29",
     title: "Familiar archetypes",

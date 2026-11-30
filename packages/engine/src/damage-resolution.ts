@@ -25,9 +25,14 @@
  *
  * Immunity resolves ahead of everything else, so a type taken to zero can't
  * also spend an ablative pool or a DR line on damage that no longer exists.
- * Only *damage-type* immunity is modeled; PF1's effect immunities (sleep,
- * poison, mind-affecting, critical hits) gate effects rather than damage and
- * have no place in this function.
+ * Damage-type immunity applies by term type; of PF1's effect immunities, only
+ * the two that name a kind of damage (precision, nonlethal) apply here, by
+ * the term's tags. The rest (sleep, poison, critical hits) gate effects
+ * rather than damage and have no place in this function.
+ *
+ * Precision and nonlethal are tags on a term, not damage types: sneak attack
+ * with a sap is bludgeoning, precision and nonlethal at once, and DR and
+ * resistance treat it as bludgeoning.
  *
  * What bypasses a DR line is not derivable — the engine cannot know the
  * attacker's weapon material or alignment. `bypasses` is therefore an input
@@ -40,6 +45,7 @@
 
 import type { DefenseEntry, Defenses } from "@pf1/schema";
 
+import { EFFECT_IMMUNITY_LABELS } from "./defenses.js";
 import {
   DR_NONE_QUALIFIER,
   isEnergyDamage,
@@ -49,10 +55,18 @@ import {
   type DamageTypeId,
 } from "./damage-types.js";
 
+/** `effectImmunities` slugs that name a kind of damage rather than an effect. */
+const PRECISION_IMMUNITY = "precisionDamage";
+const NONLETHAL_IMMUNITY = "nonlethalDamage";
+
 /** One component of an incoming attack. */
 export interface IncomingDamage {
   amount: number;
   type: DamageTypeId;
+  /** Precision damage (sneak attack, studied strike), zeroed by precision immunity. */
+  precision?: boolean;
+  /** Nonlethal damage: lands on the nonlethal tally rather than on HP. */
+  nonlethal?: boolean;
 }
 
 /** A defense that actually absorbed something, for the explanation line. */
@@ -92,9 +106,7 @@ export interface PoolConsumption {
 }
 
 /** Per-term outcome, in input order. */
-export interface ResolvedDamageTerm {
-  amount: number;
-  type: DamageTypeId;
+export interface ResolvedDamageTerm extends IncomingDamage {
   /** What this term contributes after reduction. */
   final: number;
 }
@@ -102,8 +114,10 @@ export interface ResolvedDamageTerm {
 export interface DamageResolution {
   /** Total before any reduction. */
   raw: number;
-  /** Total after DR and energy resistance — the number to apply to HP. */
+  /** Total after immunity, DR and energy resistance, nonlethal included. */
   final: number;
+  /** The part of `final` from nonlethal terms: it goes on the nonlethal tally, not HP. */
+  nonlethal: number;
   reductions: AppliedReduction[];
   terms: ResolvedDamageTerm[];
   /** Pool draw-down this attack caused; empty when no pool was touched. */
@@ -197,18 +211,27 @@ export function resolveDamage(
   // else. Resolving it ahead of the pools is what stops a protection from
   // energy charge being burned on a type you already shrug off entirely. ---
   const immune = new Set((defenses?.immunities ?? []).map((e) => e.qualifier));
-  if (immune.size > 0) {
-    const absorbedByImmunity = new Map<string, number>();
-    for (let i = 0; i < terms.length; i++) {
-      const term = terms[i]!;
-      if (!immune.has(term.type) || finals[i]! <= 0) continue;
-      absorbedByImmunity.set(term.type, (absorbedByImmunity.get(term.type) ?? 0) + finals[i]!);
-      finals[i] = 0;
-    }
-    for (const [type, absorbed] of absorbedByImmunity) {
-      reductions.push({ label: `Immune to ${qualifierLabel(type)}`, absorbed });
-    }
+  const effectImmune = new Set((defenses?.effectImmunities ?? []).map((e) => e.qualifier));
+  const tagImmunity = (term: IncomingDamage): string | undefined => {
+    if (term.precision && effectImmune.has(PRECISION_IMMUNITY)) return PRECISION_IMMUNITY;
+    if (term.nonlethal && effectImmune.has(NONLETHAL_IMMUNITY)) return NONLETHAL_IMMUNITY;
+    return undefined;
+  };
+  const absorbedByImmunity = new Map<string, number>();
+  for (let i = 0; i < terms.length; i++) {
+    const term = terms[i]!;
+    if (finals[i]! <= 0) continue;
+    const tag = tagImmunity(term);
+    const label = tag
+      ? `Immune to ${EFFECT_IMMUNITY_LABELS[tag]}`
+      : immune.has(term.type)
+        ? `Immune to ${qualifierLabel(term.type)}`
+        : undefined;
+    if (!label) continue;
+    absorbedByImmunity.set(label, (absorbedByImmunity.get(label) ?? 0) + finals[i]!);
+    finals[i] = 0;
   }
+  for (const [label, absorbed] of absorbedByImmunity) reductions.push({ label, absorbed });
 
   // --- Ablative energy pools absorb next. RAW: when both protection from
   // energy and resist energy are up, the pool is spent before the resistance
@@ -300,8 +323,15 @@ export function resolveDamage(
   return {
     raw,
     final: finals.reduce((sum, n) => sum + n, 0),
+    nonlethal: finals.reduce((sum, n, i) => (terms[i]!.nonlethal ? sum + n : sum), 0),
     reductions,
-    terms: terms.map((t, i) => ({ amount: t.amount, type: t.type, final: finals[i]! })),
+    terms: terms.map((t, i) => ({
+      amount: t.amount,
+      type: t.type,
+      ...(t.precision ? { precision: true } : {}),
+      ...(t.nonlethal ? { nonlethal: true } : {}),
+      final: finals[i]!,
+    })),
     pools: [...consumed].map(([id, absorbed]) => ({
       id,
       absorbed,

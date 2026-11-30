@@ -246,3 +246,20 @@ test("an immunity zeroes its damage type and shows on the sheet", async ({ page 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+test("nonlethal damage meets DR and lands on the nonlethal total", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await gotoPlay(page);
+
+  await grantDr(page, "dr", "5");
+
+  await page.getByLabel("Amount").fill("12 nl");
+  await expect(page.locator(".hp-damage-preview")).toContainText("nonlethal weapon");
+  await page.getByRole("button", { name: "Damage", exact: true }).click();
+
+  await expect(page.locator(".hp-chip.nl")).toContainText("7 nonlethal");
+  await expect(page.locator(".hp-big")).not.toContainText("-");
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

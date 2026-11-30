@@ -379,3 +379,83 @@ describe("immunity", () => {
     expect(out.reductions).toEqual([]);
   });
 });
+
+describe("precision and nonlethal tags", () => {
+  const effectImmune = (...slugs: string[]): Defenses => ({
+    dr: [],
+    resistances: [],
+    effectImmunities: slugs.map((qualifier) => ({ qualifier, components: [] })),
+  });
+
+  it("zeroes only the precision part of a sneak attack against precision immunity", () => {
+    // Elementals and oozes are immune to precision damage (Bestiary): the
+    // 8 weapon damage lands, the 7 sneak attack does not.
+    const out = resolveDamage(
+      [
+        { amount: 8, type: "weapon" },
+        { amount: 7, type: "weapon", precision: true },
+      ],
+      effectImmune("precisionDamage"),
+    );
+    expect(out.final).toBe(8);
+    expect(out.reductions).toEqual([{ label: "Immune to precision damage", absorbed: 7 }]);
+    expect(out.terms[1]).toEqual({ amount: 7, type: "weapon", precision: true, final: 0 });
+  });
+
+  it("leaves precision damage alone without the immunity", () => {
+    const out = resolveDamage([{ amount: 7, type: "weapon", precision: true }], undefined);
+    expect(out.final).toBe(7);
+  });
+
+  it("reports the nonlethal part of what gets through separately", () => {
+    // DR applies to the whole physical hit, then the survivor splits by tag:
+    // 10 + 6 = 16 physical, DR 5/— leaves 11, absorbed greedily from the
+    // first term, so 5 lethal and 6 nonlethal.
+    const out = resolveDamage(
+      [
+        { amount: 10, type: "bludgeoning" },
+        { amount: 6, type: "bludgeoning", nonlethal: true },
+      ],
+      defenses([entry(5, "—")]),
+    );
+    expect(out.final).toBe(11);
+    expect(out.nonlethal).toBe(6);
+  });
+
+  it("zeroes nonlethal terms against nonlethal immunity", () => {
+    const out = resolveDamage(
+      [
+        { amount: 4, type: "fire" },
+        { amount: 9, type: "bludgeoning", nonlethal: true },
+      ],
+      effectImmune("nonlethalDamage"),
+    );
+    expect(out.final).toBe(4);
+    expect(out.nonlethal).toBe(0);
+    expect(out.reductions).toEqual([{ label: "Immune to nonlethal damage", absorbed: 9 }]);
+  });
+
+  it("does not let DR claim damage a tag immunity already zeroed", () => {
+    const d: Defenses = { ...effectImmune("precisionDamage"), dr: [entry(10, "—")] };
+    const out = resolveDamage(
+      [
+        { amount: 6, type: "weapon" },
+        { amount: 14, type: "weapon", precision: true },
+      ],
+      d,
+    );
+    expect(out.final).toBe(0);
+    expect(out.reductions).toEqual([
+      { label: "Immune to precision damage", absorbed: 14 },
+      { label: "DR 10/—", absorbed: 6 },
+    ]);
+  });
+
+  it("ignores effect immunities that gate effects rather than damage", () => {
+    const out = resolveDamage(
+      [{ amount: 7, type: "weapon", precision: true }],
+      effectImmune("criticalHits", "poison"),
+    );
+    expect(out.final).toBe(7);
+  });
+});
