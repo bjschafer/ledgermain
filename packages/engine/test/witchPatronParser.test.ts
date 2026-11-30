@@ -15,6 +15,7 @@ import {
   mergedWitchPatronCatalog,
   parseVendoredPatronSpells,
   parseVendoredPatronThemeInfo,
+  resolveWitchPatron,
   WITCH_PATRON_TAGS,
   WITCH_PATRONS,
 } from "../src/index.js";
@@ -163,13 +164,30 @@ describe("parseVendoredPatronThemeInfo — the 9 unique patron templates", () =>
     const uniques = catalog.filter((p) => p.category === "unique");
     expect(uniques.length).toBe(9);
     for (const p of uniques) {
-      expect(p.displayOnly).toBe(true);
+      expect(p.displayOnly).toBe(false);
       expect(p.bonusSpells).toEqual([]);
       expect(p.themeInfo).toBeDefined();
       expect(p.themeInfo!.grantedHex.length).toBeGreaterThan(0);
       expect(p.themeInfo!.drawback.length).toBeGreaterThan(0);
       expect(p.themeInfo!.availableThemes.length).toBeGreaterThan(0);
       expect(p.themeInfo!.spellChanges.length).toBeGreaterThan(0);
+      // Every named theme is a real basic patron and the hex is a real hex.
+      expect(p.themes!.map((t) => t.name)).toEqual(p.themeInfo!.availableThemes);
+      expect(p.grantedHexId).toBeDefined();
+    }
+  });
+
+  it("every unique patron yields a full nine-spell progression under each of its themes", () => {
+    const spellNames = new Set(Object.values(ref.spells).map((sp) => sp.name));
+    for (const p of catalog.filter((e) => e.category === "unique")) {
+      for (const theme of p.themes!) {
+        const resolved = resolveWitchPatron(p.tag, ref, theme.tag)!;
+        expect(resolved.theme).toEqual(theme);
+        expect(resolved.bonusSpells.map((sp) => sp.level)).toEqual([
+          2, 4, 6, 8, 10, 12, 14, 16, 18,
+        ]);
+        for (const sp of resolved.bonusSpells) expect(spellNames.has(sp.name)).toBe(true);
+      }
     }
   });
 
@@ -183,6 +201,30 @@ describe("parseVendoredPatronThemeInfo — the 9 unique patron templates", () =>
       { level: 16, text: "Greater Planar Ally (Good Outsiders Only)" },
     ]);
     expect(entry.themeInfo!.drawback).toContain("good alignment");
+  });
+
+  // Blood of the Coven, Celestial Agenda: Healing theme, with castigate (4th),
+  // rebuke (10th) and greater planar ally (16th) replacing that theme's spells.
+  it("Celestial Agenda under the Healing theme swaps its spell changes into Healing's list", () => {
+    const resolved = resolveWitchPatron("celestial_agenda", ref, "healing")!;
+    expect(resolved.bonusSpells.map((sp) => sp.name)).toEqual([
+      "Remove Fear",
+      "Castigate",
+      "Remove Disease",
+      "Restoration",
+      "Rebuke",
+      "Pillar of Life",
+      "Restoration, Greater",
+      "Planar Ally, Greater",
+      "True Resurrection",
+    ]);
+    expect(resolved.grantedHexId).toBe("ward");
+  });
+
+  it("ignores a theme the patron doesn't offer", () => {
+    const resolved = resolveWitchPatron("celestial_agenda", ref, "plague")!;
+    expect(resolved.theme).toBeUndefined();
+    expect(resolved.bonusSpells).toEqual([]);
   });
 
   it("returns undefined rather than throwing on prose that doesn't match the template shape", () => {

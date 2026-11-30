@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 
-import { mergedWitchHexCatalog, resolveSaveDCText, saveDCContext, witchHexDC } from "@pf1/engine";
+import {
+  mergedWitchHexCatalog,
+  resolveSaveDCText,
+  saveDCContext,
+  witchHexDC,
+  witchPatronGrantedHexId,
+} from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
 import {
@@ -70,7 +76,9 @@ function ordinal(n: number): string {
  * Picked hexes also show up in the sheet's Class Features list (tagged
  * "— Hex"), via `collectGrantedFeatures`/`resolveClassFeatures` in
  * `@pf1/engine` `archetypes.ts` (through `resolveWitchHex`, which resolves
- * BOTH a hand-authored and a vendored-only pick).
+ * BOTH a hand-authored and a vendored-only pick). A unique patron's hex is
+ * granted by the engine outside `build.witchHexes`, so it shows here as held
+ * without a toggle and never counts against the budget.
  */
 export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
   const isWitch = doc.identity.classes.some((c) => c.tag === "witch");
@@ -78,6 +86,11 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:Hexes", false);
 
   const selected = useMemo(() => new Set(doc.build.witchHexes ?? []), [doc.build.witchHexes]);
+  const patronHexId = witchPatronGrantedHexId(doc.build.witchPatron, refData);
+  const held = useMemo(
+    () => (patronHexId ? new Set([...selected, patronHexId]) : selected),
+    [selected, patronHexId],
+  );
   const level = getWitchLevel(doc);
   // Final Int modifier, not the raw score's: a headband or a racial bonus
   // moves the hex DC, and the sheet's Class Features panel already reports it
@@ -92,11 +105,11 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
     return catalog
       .filter((h) => !q || h.name.toLowerCase().includes(q))
       .sort((a, b) => {
-        const sa = selected.has(a.id) ? 0 : 1;
-        const sb = selected.has(b.id) ? 0 : 1;
+        const sa = held.has(a.id) ? 0 : 1;
+        const sb = held.has(b.id) ? 0 : 1;
         return sa - sb || a.minLevel - b.minLevel || a.name.localeCompare(b.name);
       });
-  }, [catalog, query, selected]);
+  }, [catalog, query, held]);
 
   const chosen = chosenWitchHexCount(doc);
   const expected = expectedWitchHexCount(doc, refData);
@@ -146,8 +159,8 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
               <p>
                 You learn a hex at 1st level and every even level after that, plus one more per
                 Extra Hex feat. Major hexes unlock at 10th level, Grand hexes at 18th, and both come
-                out of the same budget rather than adding to it. Taking more than that is never
-                blocked.
+                out of the same budget rather than adding to it. A unique patron's hex, marked
+                Patron, comes on top of that budget. Going over the budget is never blocked.
               </p>
               <p>
                 Most hexes here are reference text you apply at the table. The rare entry marked{" "}
@@ -155,7 +168,7 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
               </p>
             </Explainer>
           </div>
-          <PickFold noun="hexes" catalog={catalog} selected={selected} owed={chosen < expected}>
+          <PickFold noun="hexes" catalog={catalog} selected={held} owed={chosen < expected}>
             <input
               className="search"
               type="text"
@@ -166,15 +179,24 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
             <div className="scroll">
               {hexes.map((h) => {
                 const isSel = selected.has(h.id);
+                const fromPatron = h.id === patronHexId;
                 const belowLevel = level > 0 && level < h.minLevel;
                 return (
-                  <div key={h.id} className={`pick-row${isSel ? " is-selected" : ""}`}>
+                  <div
+                    key={h.id}
+                    className={`pick-row${isSel || fromPatron ? " is-selected" : ""}`}
+                  >
                     <div className="pmain">
                       <div className="pname">
                         {h.name}
                         {h.nameSuffix ? ` ${h.nameSuffix}` : ""}
                         {h.tier === "hex" ? null : (
                           <span className="tag-mystery">{TIER_LABEL[h.tier] ?? h.tier}</span>
+                        )}
+                        {fromPatron && (
+                          <span className="tag-mystery" title="Granted by your patron">
+                            Patron
+                          </span>
                         )}
                         {!h.displayOnly && (
                           <span
@@ -200,13 +222,19 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
                       ))}
                       {h.description ? <FeatureDescription html={h.description} /> : null}
                     </div>
-                    <button
-                      type="button"
-                      className={`pick-btn ${isSel ? "remove" : "add"}`}
-                      onClick={() => update((d) => toggleWitchHex(d, h.id))}
-                    >
-                      {isSel ? "Remove" : "Add"}
-                    </button>
+                    {fromPatron && !isSel ? (
+                      <button type="button" className="pick-btn remove" disabled>
+                        Granted
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className={`pick-btn ${isSel ? "remove" : "add"}`}
+                        onClick={() => update((d) => toggleWitchHex(d, h.id))}
+                      >
+                        {isSel ? "Remove" : "Add"}
+                      </button>
+                    )}
                   </div>
                 );
               })}

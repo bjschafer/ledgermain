@@ -494,6 +494,14 @@ describe("patronSpellsKnown()", () => {
     expect(patronSpellsKnown(ref, "notARealPatron", 20)).toEqual([]);
   });
 
+  it("a unique patron grants nothing until its theme is picked, then the theme's list with its swaps", () => {
+    expect(patronSpellsKnown(ref, "celestial_agenda", 20)).toEqual([]);
+    // Celestial Agenda swaps castigate in over the Healing theme's 4th-level spell.
+    const spells = patronSpellsKnown(ref, "celestial_agenda", 4, "healing");
+    expect(spells.map((s) => s.name)).toEqual(["Remove Fear", "Castigate"]);
+    expect(spells.every((s) => ref.spells[s.id] !== undefined)).toBe(true);
+  });
+
   it("returns [] when no patron is chosen (undefined tag)", () => {
     expect(patronSpellsKnown(ref, undefined, 20)).toEqual([]);
   });

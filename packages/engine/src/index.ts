@@ -332,6 +332,7 @@ export {
   WITCH_PATRON_TAGS,
   mergedWitchPatronCatalog,
   resolveWitchPatron,
+  witchPatronGrantedHexId,
   parseVendoredPatronSpells,
   parseVendoredPatronThemeInfo,
   type WitchPatronDef,

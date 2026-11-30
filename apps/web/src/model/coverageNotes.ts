@@ -53,8 +53,4 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     category: "Familiars",
     note: "Familiar archetypes (a sage, a mascot, an emissary) are not modeled.",
   },
-  {
-    category: "Witch patrons",
-    note: 'The nine "unique" patrons are shown but not applied: the hex one grants, the theme you pick under it, and the spells it swaps in are yours to apply by hand.',
-  },
 ];

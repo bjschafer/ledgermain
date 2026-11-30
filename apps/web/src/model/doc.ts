@@ -441,14 +441,27 @@ export function setPsychicDiscipline(doc: CharacterDoc, tag: string | null): Cha
  * Set the witch's chosen patron tag (single tag, PF1 grants exactly one at
  * L1, never changed thereafter). Pass `null` (or a blank/whitespace string)
  * to clear. No validation that the tag exists in `@pf1/engine`
- * `WITCH_PATRONS` (soft-warning posture, same as `setOracleMystery`).
+ * `WITCH_PATRONS` (soft-warning posture, same as `setOracleMystery`). A
+ * unique patron's theme belongs to that patron, so changing the patron clears
+ * it.
  */
 export function setWitchPatron(doc: CharacterDoc, tag: string | null): CharacterDoc {
   const trimmed = typeof tag === "string" ? tag.trim() : "";
+  const witchPatron = trimmed.length > 0 ? trimmed : undefined;
   return {
     ...doc,
-    build: { ...doc.build, witchPatron: trimmed.length > 0 ? trimmed : undefined },
+    build: {
+      ...doc.build,
+      witchPatron,
+      witchPatronTheme:
+        witchPatron === doc.build.witchPatron ? doc.build.witchPatronTheme : undefined,
+    },
   };
+}
+
+/** Set the theme under a unique witch patron (a basic patron tag). Pass `null` to clear. */
+export function setWitchPatronTheme(doc: CharacterDoc, tag: string | null): CharacterDoc {
+  return { ...doc, build: { ...doc.build, witchPatronTheme: tag ?? undefined } };
 }
 
 /**

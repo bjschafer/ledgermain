@@ -217,8 +217,13 @@ export function SpellsSection({ doc, sheet, refData, update }: BuilderProps) {
   // bloodlineEntries/mysteryEntries above. See model/spellcasting.patronSpellsKnown.
   const patronEntries = useMemo<SpellEntry[]>(() => {
     if (casterTag !== "witch") return [];
-    return patronSpellsKnown(refData, doc.build.witchPatron, classLevel);
-  }, [casterTag, refData, doc.build.witchPatron, classLevel]);
+    return patronSpellsKnown(
+      refData,
+      doc.build.witchPatron,
+      classLevel,
+      doc.build.witchPatronTheme,
+    );
+  }, [casterTag, refData, doc.build.witchPatron, doc.build.witchPatronTheme, classLevel]);
   // Shaman spirit magic bonus spells known: same "auto-granted, read-only,
   // exempt from the cap" treatment as bloodlineEntries/mysteryEntries above.
   // See model/spellcasting.shamanSpiritSpellsKnown.

@@ -11,6 +11,7 @@ import { resolveMesmeristTrick } from "../mesmerist-tricks.js";
 import { resolveMagusArcanum } from "../magus-arcana.js";
 import { ORACLE_REVELATIONS } from "../oracle-revelations.js";
 import { resolveWitchHex } from "../witch-hexes.js";
+import { witchPatronGrantedHexId } from "../witch-patrons.js";
 import { resolveGeneralShamanHex } from "../shaman-hexes.js";
 import { findShamanHex, SHAMAN_SPIRITS } from "../shaman-spirits.js";
 import { type GrantedFeaturesContext } from "./shared.js";
@@ -133,13 +134,18 @@ export function collectWitchHexes(ctx: GrantedFeaturesContext): void {
   // Witch hexes (vendored catalog) — hand-authored table first, falling back
   // to the vendored catalog for a vendored-only pick (see `witch-hexes.ts`'s
   // `resolveWitchHex`), gated on actual witch levels the same way magus arcana
-  // is gated above. Unlike revelations, hexes are NOT patron-scoped (a witch's
-  // patron only grants bonus spells — see witch-patrons.ts) so every chosen,
-  // recognized hex id is granted regardless of `build.witchPatron`. Granted at
-  // a flat display level of 1, same rationale as exploits/arcana above.
+  // is gated above. Every chosen, recognized hex id is granted regardless of
+  // `build.witchPatron`; a unique patron's own hex is granted on top of them
+  // (once, even if also picked). Granted at a flat display level of 1, same
+  // rationale as exploits/arcana above.
   const witchLevel = classFeatureLevel(doc, "witch");
   if (witchLevel > 0) {
-    for (const hexId of doc.build.witchHexes ?? []) {
+    const patronHexId = witchPatronGrantedHexId(doc.build.witchPatron, refData);
+    const hexIds = [
+      ...(patronHexId ? [patronHexId] : []),
+      ...(doc.build.witchHexes ?? []).filter((id) => id !== patronHexId),
+    ];
+    for (const hexId of hexIds) {
       const hex = resolveWitchHex(hexId, refData);
       if (!hex) continue;
       out.push({
@@ -154,7 +160,14 @@ export function collectWitchHexes(ctx: GrantedFeaturesContext): void {
         },
         origin: {
           kind: "hex",
-          label: hex.tier === "major" ? "Major Hex" : hex.tier === "grand" ? "Grand Hex" : "Hex",
+          label:
+            hexId === patronHexId
+              ? "Patron Hex"
+              : hex.tier === "major"
+                ? "Major Hex"
+                : hex.tier === "grand"
+                  ? "Grand Hex"
+                  : "Hex",
         },
         detail: hex.summary,
         contextNotes: hex.contextNotes,

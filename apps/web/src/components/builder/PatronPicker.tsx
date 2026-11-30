@@ -7,7 +7,7 @@ import {
 } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-import { setWitchPatron } from "../../model/doc.js";
+import { setWitchPatron, setWitchPatronTheme } from "../../model/doc.js";
 import { patronSpellsKnown } from "../../model/spellcasting.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
@@ -46,6 +46,36 @@ function patronRowSummary(p: MergedWitchPatronEntry): string {
   return "No structured bonus-spell data for this patron.";
 }
 
+/** A patron's level-ordered bonus spells; `patronLevels` marks the ones a unique patron swaps in over its theme's. */
+function PatronSpellList({
+  refData,
+  patronTag,
+  themeTag,
+  witchLevel,
+  patronLevels,
+}: {
+  refData: RefData;
+  patronTag: string;
+  themeTag?: string;
+  witchLevel: number;
+  patronLevels?: ReadonlySet<number>;
+}) {
+  return (
+    <ul className="mystery-bonus-spells">
+      {patronSpellsKnown(refData, patronTag, 18, themeTag).map((sp) => (
+        <li key={`${sp.level}-${sp.id}`}>
+          <span className="cf-level">Witch Lv {sp.level}</span>{" "}
+          <span className="cf-name">
+            {sp.name}
+            {patronLevels?.has(sp.level) ? " (from your patron)" : ""}
+            {sp.level > witchLevel && witchLevel > 0 ? " (not yet unlocked)" : ""}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Witch patron selection: a searchable card list, one row per published
  * patron, following `HexPicker`/`ImplementPicker`'s `.search` + `.scroll` +
@@ -71,11 +101,10 @@ function patronRowSummary(p: MergedWitchPatronEntry): string {
  * - 9 "unique" patrons are themed TEMPLATES, not a 9-spell list: each grants
  *   a named hex at 1st level, imposes a drawback, and restricts you to a
  *   small set of "Available Patron Themes" whose own progression it
- *   overrides at a few levels. That structure (`MergedWitchPatronEntry.themeInfo`)
- *   is shown once chosen, but isn't turned into a real `bonusSpells`
- *   progression — there isn't one without a theme sub-choice this app
- *   doesn't yet collect, so applying it (picking a theme, swapping in the
- *   overridden spells) is left to the player.
+ *   overrides at a few levels. Once chosen, the row offers those themes as
+ *   chips (`build.witchPatronTheme`); the picked theme's progression, with
+ *   the overrides swapped in, is what `patronSpellsKnown` returns. The hex is
+ *   granted by the engine on top of the hex budget; the drawback stays text.
  */
 export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
   const isWitch = doc.identity.classes.some((c) => c.tag === "witch");
@@ -86,6 +115,7 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
   const catalog = useMemo(() => mergedWitchPatronCatalog(refData), [refData]);
   const chosen = doc.build.witchPatron ?? "";
   const chosenDef = catalog.find((p) => p.tag === chosen);
+  const chosenTheme = chosenDef?.themes?.find((t) => t.tag === doc.build.witchPatronTheme);
   const witchLevel = classFeatureLevel(doc, "witch");
 
   const patrons = useMemo(() => {
@@ -126,7 +156,13 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
       >
         <h3>
           Patron
-          {chosenDef ? <span className="hint"> · {chosenDef.name}</span> : null}
+          {chosenDef ? (
+            <span className="hint">
+              {" "}
+              · {chosenDef.name}
+              {chosenTheme ? ` (${chosenTheme.name})` : ""}
+            </span>
+          ) : null}
         </h3>
         <Caret open={!collapsed} />
       </div>
@@ -141,8 +177,10 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
             </p>
             <p>
               A patron tagged Unique is a template rather than a spell list: it grants a named hex
-              at 1st level, comes with a drawback, and limits you to a few themes whose own spells
-              it overrides at a level or two. Those are shown for you to apply by hand.
+              at 1st level, comes with a drawback, and limits you to a few themes. Pick one of those
+              themes and you get its spells, with the patron's own spells swapped in at a level or
+              two. The hex is added to your hexes without using a pick. The drawback is yours to
+              apply.
             </p>
           </Explainer>
           {showAll && chosenDef ? (
@@ -182,21 +220,7 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
                     )}
                     {isSel && (
                       <div className="mystery-preview">
-                        {!p.displayOnly ? (
-                          <ul className="mystery-bonus-spells">
-                            {patronSpellsKnown(refData, p.tag, 18).map((sp) => (
-                              <li key={`${sp.level}-${sp.id}`}>
-                                <span className="cf-level">Witch Lv {sp.level}</span>{" "}
-                                <span className="cf-name">
-                                  {sp.name}
-                                  {sp.level > witchLevel && witchLevel > 0
-                                    ? " (not yet unlocked)"
-                                    : ""}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : p.themeInfo ? (
+                        {p.themeInfo ? (
                           <>
                             <div className="mystery-class-skills">
                               <span className="hint">Grants Hex</span>
@@ -207,13 +231,42 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
                               <p>{p.themeInfo.drawback}</p>
                             </div>
                             <div className="mystery-class-skills">
-                              <span className="hint">Available Patron Themes</span>
-                              <p>{p.themeInfo.availableThemes.join(", ")}</p>
+                              <span className="hint">Patron Theme</span>
+                              {p.themes && p.themes.length > 0 ? (
+                                <div className="chips" role="group" aria-label="Patron theme">
+                                  {p.themes.map((t) => {
+                                    const on = t.tag === chosenTheme?.tag;
+                                    return (
+                                      <button
+                                        key={t.tag}
+                                        type="button"
+                                        className="chip"
+                                        aria-pressed={on}
+                                        onClick={() =>
+                                          update((d) => setWitchPatronTheme(d, on ? null : t.tag))
+                                        }
+                                      >
+                                        {t.name}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              ) : (
+                                <p>{p.themeInfo.availableThemes.join(", ")}</p>
+                              )}
                             </div>
-                            {p.themeInfo.spellChanges.length > 0 && (
+                            {chosenTheme ? (
+                              <PatronSpellList
+                                refData={refData}
+                                patronTag={p.tag}
+                                themeTag={chosenTheme.tag}
+                                witchLevel={witchLevel}
+                                patronLevels={new Set(p.themeInfo.spellChanges.map((c) => c.level))}
+                              />
+                            ) : p.themeInfo.spellChanges.length > 0 ? (
                               <div className="mystery-class-skills">
                                 <span className="hint">
-                                  Spell Changes (override the chosen theme's own list)
+                                  Spell Changes (pick a theme to see your full list)
                                 </span>
                                 <ul className="mystery-bonus-spells">
                                   {p.themeInfo.spellChanges.map((c) => (
@@ -224,8 +277,14 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
                                   ))}
                                 </ul>
                               </div>
-                            )}
+                            ) : null}
                           </>
+                        ) : !p.displayOnly ? (
+                          <PatronSpellList
+                            refData={refData}
+                            patronTag={p.tag}
+                            witchLevel={witchLevel}
+                          />
                         ) : p.description ? (
                           <FeatureDescription html={p.description} />
                         ) : null}

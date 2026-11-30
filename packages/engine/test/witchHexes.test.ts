@@ -205,4 +205,22 @@ describe("witch hexes (collectGrantedFeatures / resolveClassFeatures display)", 
     };
     expect(hexFeatureNames(doc)).toEqual(["Evil Eye"]);
   });
+
+  // Blood of the Coven, Celestial Agenda: "You gain the ward hex at 1st level."
+  it("a unique patron grants its hex on top of the chosen hexes, once even if also picked", () => {
+    const base = makeWitch(1, ["evilEye"]);
+    const doc: CharacterDoc = {
+      ...base,
+      build: { ...base.build, witchPatron: "celestial_agenda" },
+    };
+    expect(hexFeatureNames(doc)).toEqual(["Evil Eye", "Ward"]);
+    const ward = resolveClassFeatures(doc, ref).classFeatures.find((f) => f.name === "Ward");
+    expect(ward?.origin?.label).toBe("Patron Hex");
+
+    const alsoPicked: CharacterDoc = {
+      ...doc,
+      build: { ...doc.build, witchHexes: ["evilEye", "ward"] },
+    };
+    expect(hexFeatureNames(alsoPicked)).toEqual(["Evil Eye", "Ward"]);
+  });
 });

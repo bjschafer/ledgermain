@@ -5,12 +5,12 @@
  * `changes[]`/`contextNotes`, applied through the same change-collection path
  * as arcana/exploits/revelations (see `@pf1/engine` `collect.ts`).
  *
- * Unlike oracle revelations, hexes are NOT scoped to a patron — a witch's
- * patron only grants bonus spells (see `model/spellcasting.patronSpellsKnown`
- * / `@pf1/engine` `witch-patrons.ts`); every hex in `WITCH_HEXES` is
- * available to every witch regardless of patron. So this module mirrors
- * `magusArcana.ts`'s flat shape, not `oracleRevelations.ts`'s mystery-scoped
- * one.
+ * Unlike oracle revelations, hexes are NOT scoped to a patron: every hex in
+ * `WITCH_HEXES` is available to every witch regardless of patron. So this
+ * module mirrors `magusArcana.ts`'s flat shape, not `oracleRevelations.ts`'s
+ * mystery-scoped one. A unique patron's own hex is granted by the engine
+ * (`witchPatronGrantedHexId`) outside `build.witchHexes`, so it never counts
+ * here.
  *
  * Budget (PF1 Advanced Player's Guide, verified against the SRD class table):
  * a witch learns a new hex at 1st level and every even level thereafter (1st,

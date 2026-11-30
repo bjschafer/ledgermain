@@ -913,6 +913,14 @@ export interface CharacterDoc {
      */
     witchPatron?: string;
     /**
+     * The theme chosen under a "unique" witch patron (a basic patron tag, one
+     * of that patron's `themes` in `@pf1/engine` `resolveWitchPatron`). A
+     * unique patron's bonus spells are this theme's list with the patron's
+     * spell changes swapped in, so they stay empty until it's set. Ignored for
+     * a basic patron or a theme the patron doesn't offer.
+     */
+    witchPatronTheme?: string;
+    /**
      * Witch hex ids chosen (keys into `@pf1/engine` `WITCH_HEXES`). Gained at
      * 1st level and every even level thereafter (1st, 2nd, 4th, 6th,..., 20th
      * — 11 total by 20th), plus one per "Extra Hex" feat taken; see

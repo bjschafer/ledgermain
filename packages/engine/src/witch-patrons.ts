@@ -34,10 +34,12 @@
  * remaining ~35 "basic" published patrons (a plain 9-spell progression, no
  * hand-authored entry here) get their progression from the parser instead;
  * see `mergedWitchPatronCatalog`'s doc comment for that and for the 9
- * "unique" themed patrons, which are NOT a 9-spell progression at all.
+ * "unique" themed patrons, which take their progression from a chosen theme.
  */
 
 import type { RefData, SourceRef, WitchPatron } from "@pf1/schema";
+
+import { mergedWitchHexCatalog } from "./witch-hexes.js";
 
 export interface WitchPatronBonusSpell {
   /** Witch class level at which this spell is added to the familiar's known list (2, 4, ..., 18). */
@@ -349,9 +351,11 @@ export const WITCH_PATRON_TAGS: readonly string[] = PATRON_LIST.map((p) => p.tag
  *   restricts the witch to a small set of "Available Patron Themes" whose
  *   own bonus-spell list applies with a few "Spell Changes" overrides layered
  *   on top. `parseVendoredPatronThemeInfo` extracts that structure into
- *   `MergedWitchPatronEntry.themeInfo` for display; it is deliberately NOT
- *   turned into a `bonusSpells` progression (there isn't one without a theme
- *   sub-choice this app doesn't yet collect), so these stay `displayOnly`.
+ *   `themeInfo`; the themes resolve to basic patron tags (`themes`) and the
+ *   hex to a hex id (`grantedHexId`). The catalog row carries no
+ *   `bonusSpells` of its own: `resolveWitchPatron` builds them once the
+ *   player's theme (`doc.build.witchPatronTheme`) is passed in. The drawback
+ *   stays display text.
  *
  * Both parsers degrade to an empty result on unrecognized prose shape
  * (a future data bump reformatting the source) rather than throwing — the
@@ -379,7 +383,7 @@ export interface WitchPatronSpellChange {
   text: string;
 }
 
-/** Structured read of a `"unique"` patron's template prose (the hex it grants, its drawback, which themes it restricts you to, and the spell overrides it layers on the chosen theme). Informational only — applying it (picking a theme, swapping in the overridden spells) is left to the player; see `mergedWitchPatronCatalog`'s doc comment for why this app doesn't model it as a real progression. */
+/** Structured read of a `"unique"` patron's template prose: the hex it grants, its drawback, which themes it restricts you to, and the spell overrides it layers on the chosen theme. */
 export interface WitchPatronThemeInfo {
   grantedHex: string;
   drawback: string;
@@ -395,7 +399,13 @@ export interface MergedWitchPatronEntry extends WitchPatronDef {
   sources?: SourceRef[];
   /** Set only for a `"unique"` themed patron template (see `WitchPatronThemeInfo`). */
   themeInfo?: WitchPatronThemeInfo;
-  /** True when this entry has no bonus-spell progression at all (a `"unique"` template, or a `"basic"` entry whose prose didn't match the parser's expected shape) — the picker's "M" (modeled) badge convention. */
+  /** A `"unique"` patron's available themes, resolved to the basic patrons they name. */
+  themes?: { tag: string; name: string }[];
+  /** The hex id (`RefData.hexes` / `WITCH_HEXES`) a `"unique"` patron grants at 1st level. */
+  grantedHexId?: string;
+  /** The theme `bonusSpells` was built from, when `resolveWitchPatron` got a valid one. */
+  theme?: { tag: string; name: string };
+  /** True when this entry yields no bonus-spell progression at all: a `"basic"` entry whose prose didn't match the parser, or a `"unique"` template whose themes didn't resolve. A themed `"unique"` entry is false even before its theme is chosen. */
   displayOnly: boolean;
 }
 
@@ -626,8 +636,44 @@ function withResolvedSpellNames(def: WitchPatronDef, refData: RefData): WitchPat
   };
 }
 
+const hexIdIndexCache = new WeakMap<RefData, Map<string, string>>();
+function hexIdByName(refData: RefData, name: string): string | undefined {
+  let index = hexIdIndexCache.get(refData);
+  if (!index) {
+    index = new Map(mergedWitchHexCatalog(refData).map((h) => [normalizePatronName(h.name), h.id]));
+    hexIdIndexCache.set(refData, index);
+  }
+  return index.get(normalizePatronName(name));
+}
+
+/** Normalized name -> tag for every patron a unique template may name as a theme (any non-unique entry, hand or vendored). */
+const themeTagIndexCache = new WeakMap<RefData, Map<string, { tag: string; name: string }>>();
+function themeByName(refData: RefData, name: string): { tag: string; name: string } | undefined {
+  let index = themeTagIndexCache.get(refData);
+  if (!index) {
+    index = new Map();
+    for (const v of Object.values(refData.witchPatrons ?? {})) {
+      if (v.category !== "unique")
+        index.set(normalizePatronName(v.name), { tag: v.id, name: v.name });
+    }
+    for (const p of PATRON_LIST) {
+      const key = normalizePatronName(WITCH_PATRON_NAME_ALIASES[p.tag] ?? p.name);
+      if (!index.has(key)) index.set(key, { tag: p.tag, name: p.name });
+    }
+    themeTagIndexCache.set(refData, index);
+  }
+  return index.get(normalizePatronName(name));
+}
+
 function vendoredPatronToDef(entry: WitchPatron, refData: RefData): MergedWitchPatronEntry {
   if (entry.category === "unique") {
+    const themeInfo = entry.description
+      ? parseVendoredPatronThemeInfo(entry.description)
+      : undefined;
+    const themes = (themeInfo?.availableThemes ?? []).flatMap((name) => {
+      const theme = themeByName(refData, name);
+      return theme ? [theme] : [];
+    });
     return {
       tag: entry.id,
       name: entry.name,
@@ -635,8 +681,10 @@ function vendoredPatronToDef(entry: WitchPatron, refData: RefData): MergedWitchP
       category: entry.category,
       description: entry.description,
       sources: entry.sources,
-      themeInfo: entry.description ? parseVendoredPatronThemeInfo(entry.description) : undefined,
-      displayOnly: true,
+      themeInfo,
+      themes,
+      grantedHexId: themeInfo ? hexIdByName(refData, themeInfo.grantedHex) : undefined,
+      displayOnly: themes.length === 0,
     };
   }
   const bonusSpells = entry.description
@@ -653,15 +701,55 @@ function vendoredPatronToDef(entry: WitchPatron, refData: RefData): MergedWitchP
   };
 }
 
-/** Resolve a picked patron tag (`doc.build.witchPatron`) to its definition — hand-authored table first, falling back to the vendored catalog (parsed or plain display-only) for a tag that only exists there. */
+/**
+ * A unique patron's progression: the theme's own nine spells, with each
+ * "Spell Changes" row replacing the theme's spell at that level. Undefined
+ * when the theme isn't one the template offers or has no progression.
+ */
+function themedPatron(
+  base: MergedWitchPatronEntry,
+  themeTag: string,
+  refData: RefData,
+): MergedWitchPatronEntry | undefined {
+  const theme = base.themes?.find((t) => t.tag === themeTag);
+  if (!theme) return undefined;
+  const themeDef = resolveWitchPatron(theme.tag, refData);
+  if (!themeDef || themeDef.bonusSpells.length === 0) return undefined;
+  const byLevel = new Map(themeDef.bonusSpells.map((sp) => [sp.level, sp.name]));
+  for (const change of base.themeInfo?.spellChanges ?? []) {
+    byLevel.set(change.level, resolveVendoredSpellName(refData, change.text));
+  }
+  return {
+    ...base,
+    theme,
+    bonusSpells: [...byLevel].sort(([a], [b]) => a - b).map(([level, name]) => ({ level, name })),
+    displayOnly: false,
+  };
+}
+
+/**
+ * Resolve a picked patron tag (`doc.build.witchPatron`) to its definition: hand-authored table first, falling back to the vendored catalog for a tag that only exists there.
+ * `themeTag` (`doc.build.witchPatronTheme`) only matters for a `"unique"` patron, whose `bonusSpells` stay empty until it names one of the patron's `themes`.
+ */
 export function resolveWitchPatron(
   tag: string,
   refData: RefData,
+  themeTag?: string,
 ): MergedWitchPatronEntry | undefined {
   const hand = WITCH_PATRONS[tag];
   if (hand) return { ...withResolvedSpellNames(hand, refData), displayOnly: false };
   const vendored = refData.witchPatrons?.[tag];
-  return vendored ? vendoredPatronToDef(vendored, refData) : undefined;
+  if (!vendored) return undefined;
+  const base = vendoredPatronToDef(vendored, refData);
+  return (themeTag && themedPatron(base, themeTag, refData)) || base;
+}
+
+/** The hex a witch's patron grants on top of her hex picks (a `"unique"` patron's 1st-level hex), gated on actual witch levels by the caller. */
+export function witchPatronGrantedHexId(
+  patronTag: string | undefined,
+  refData: RefData,
+): string | undefined {
+  return patronTag ? resolveWitchPatron(patronTag, refData)?.grantedHexId : undefined;
 }
 
 /** The full picker-browsable catalog: every vendored patron, with any that collides (by normalized name) against a hand-authored entry replaced by that def, plus any hand-authored entry with no vendored counterpart appended. */

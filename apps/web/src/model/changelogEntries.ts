@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-unique-witch-patrons",
+    date: "2026-11-29",
+    title: "Unique witch patrons apply",
+    note: "Choose a unique patron like Celestial Agenda or Fey Gifts, then pick one of its themes in the Patron section. Your familiar learns that theme's spells with the patron's own spells swapped in, and the patron's hex joins your hexes without using a pick.",
+  },
+  {
     id: "2026-11-29-aligned-class",
     date: "2026-11-29",
     title: "Aligned classes advance every class feature",

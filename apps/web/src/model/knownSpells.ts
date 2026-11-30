@@ -98,7 +98,12 @@ export function bonusKnownSpellsFor(
   }
 
   if (casterTag === "witch") {
-    for (const sp of patronSpellsKnown(refData, doc.build.witchPatron, classLevel)) {
+    for (const sp of patronSpellsKnown(
+      refData,
+      doc.build.witchPatron,
+      classLevel,
+      doc.build.witchPatronTheme,
+    )) {
       if (known.has(sp.id)) continue;
       const lvl = levelMap.get(sp.id) ?? refData.spells[sp.id]?.level;
       if (lvl === undefined) continue;

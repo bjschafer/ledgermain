@@ -19,6 +19,7 @@ import {
   type ShamanSpiritAbility,
 } from "../shaman-spirits.js";
 import { resolveWitchHex } from "../witch-hexes.js";
+import { witchPatronGrantedHexId } from "../witch-patrons.js";
 import { type CollectContext, evalChange } from "./shared.js";
 import { classFeatureLevel } from "../class-feature-level.js";
 
@@ -151,7 +152,10 @@ export function collectWitchHexes(ctx: CollectContext): void {
   // comment for the bar and the note-only near-misses).
   const witchLevel = classFeatureLevel(doc, "witch");
   if (witchLevel > 0) {
-    for (const hexId of doc.build.witchHexes ?? []) {
+    const hexIds = new Set(doc.build.witchHexes ?? []);
+    const patronHexId = witchPatronGrantedHexId(doc.build.witchPatron, refData);
+    if (patronHexId) hexIds.add(patronHexId);
+    for (const hexId of hexIds) {
       const hex = resolveWitchHex(hexId, refData);
       if (!hex) continue;
       for (const ch of hex.changes) {

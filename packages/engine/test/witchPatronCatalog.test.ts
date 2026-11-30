@@ -45,9 +45,9 @@ describe("mergedWitchPatronCatalog", () => {
     }
   });
 
-  it("a vendored-only patron (no hand-authored counterpart) resolves display-only with its own prose and category", () => {
+  it("a unique patron (no hand-authored counterpart) carries its themes but no progression of its own", () => {
     const entry = byTag.get("celestial_agenda")!;
-    expect(entry.displayOnly).toBe(true);
+    expect(entry.displayOnly).toBe(false);
     expect(entry.bonusSpells).toEqual([]);
     expect(entry.category).toBe("unique");
     expect(entry.description).toContain("Available Patron Themes");
@@ -72,8 +72,8 @@ describe("resolveWitchPatron", () => {
 
   it("falls back to the vendored catalog for a vendored-only tag", () => {
     const patron = resolveWitchPatron("celestial_agenda", ref);
-    expect(patron?.displayOnly).toBe(true);
     expect(patron?.name).toBe("Celestial Agenda");
+    expect(patron?.bonusSpells).toEqual([]);
   });
 
   it("returns undefined for a tag in neither table", () => {

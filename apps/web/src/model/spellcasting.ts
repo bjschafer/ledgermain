@@ -1382,7 +1382,9 @@ function spellIdByName(refData: RefData, name: string): string | undefined {
  * level that unlocks it (see `@pf1/engine` `witch-patrons.ts`'s doc comment).
  * Resolved via `resolveWitchPatron` rather than the hand-authored
  * `WITCH_PATRONS` table directly, so a vendored-only patron whose prose the
- * engine's parser could extract a progression from also gets one here.
+ * engine's parser could extract a progression from also gets one here. A
+ * "unique" patron yields nothing until `themeTag` (`build.witchPatronTheme`)
+ * names one of its themes.
  *
  * Unlike `mysterySpellsKnown`, this resolves each entry's spell by NAME (via
  * {@link spellIdByName}) rather than a vendored id, since patrons carry no
@@ -1402,9 +1404,10 @@ export function patronSpellsKnown(
   refData: RefData,
   patronTag: string | undefined,
   witchLevel: number,
+  themeTag?: string,
 ): { id: string; name: string; level: number }[] {
   if (!patronTag) return [];
-  const patron = resolveWitchPatron(patronTag, refData);
+  const patron = resolveWitchPatron(patronTag, refData, themeTag);
   if (!patron) return [];
   return patron.bonusSpells
     .filter((sp) => sp.level <= witchLevel)
