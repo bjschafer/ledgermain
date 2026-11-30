@@ -224,6 +224,7 @@
   "aballonian": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 14,
       "int": 17,
       "str": 19,
@@ -276,7 +277,9 @@
   "abandoned_armory": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 34,
       "wis": 10
     },
@@ -328,6 +331,7 @@
   "abandoned_one": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 14,
       "int": 10,
       "str": 16,
@@ -378,6 +382,7 @@
   "abhominal": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 17,
       "int": 7,
       "str": 18,
@@ -487,7 +492,9 @@
   "abrakarn_viper": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 28,
       "wis": 19
     },
@@ -651,6 +658,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 28,
       "wis": 1
     },
@@ -2625,6 +2633,7 @@
   "agmazar_the_star_titan": {
     "abilityScores": {
       "cha": 40,
+      "con": 0,
       "dex": 21,
       "int": 6,
       "str": 47,
@@ -3322,6 +3331,7 @@
   "akaruzug": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 17,
       "int": 15,
       "str": 26,
@@ -3548,6 +3558,7 @@
       "cha": 1,
       "con": 19,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -3599,6 +3610,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 14,
       "wis": 1
     },
@@ -3650,6 +3662,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 10,
       "wis": 1
     },
@@ -3701,6 +3714,7 @@
       "cha": 1,
       "con": 16,
       "dex": 1,
+      "int": 0,
       "str": 12,
       "wis": 1
     },
@@ -4099,8 +4113,10 @@
   "allip": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 12,
       "int": 11,
+      "str": 0,
       "wis": 11
     },
     "ac": 14,
@@ -4423,7 +4439,9 @@
   "aluum": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 27,
       "wis": 11
     },
@@ -4580,6 +4598,7 @@
       "cha": 1,
       "con": 24,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -4686,6 +4705,7 @@
       "cha": 1,
       "con": 10,
       "dex": 1,
+      "int": 0,
       "str": 1,
       "wis": 1
     },
@@ -4693,8 +4713,8 @@
     "acMods": "-5 Dex, +8 size",
     "alignment": "N",
     "bab": "+1",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "1",
     "creatureType": "ooze",
     "defensiveAbilities": "ooze and swarm traits",
@@ -4737,6 +4757,7 @@
       "cha": 1,
       "con": 16,
       "dex": 1,
+      "int": 0,
       "str": 12,
       "wis": 1
     },
@@ -5880,7 +5901,9 @@
   "angelic_guardian": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -5980,7 +6003,9 @@
   "animate_aria": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 21,
       "wis": 11
     },
@@ -6032,6 +6057,7 @@
       "con": 15,
       "dex": 18,
       "int": 10,
+      "str": 0,
       "wis": 15
     },
     "ac": 20,
@@ -6136,7 +6162,9 @@
   "animate_hoard": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 6,
+      "int": 0,
       "str": 30,
       "wis": 10
     },
@@ -6183,7 +6211,9 @@
   "animated_object": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 10,
+      "int": 0,
       "str": 14,
       "wis": 1
     },
@@ -6241,6 +6271,7 @@
   "animated_tank": {
     "abilityScores": {
       "cha": 9,
+      "con": 0,
       "dex": 12,
       "int": 13,
       "str": 35,
@@ -6454,6 +6485,7 @@
       "cha": 2,
       "con": 10,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -6461,8 +6493,8 @@
     "acMods": "+8 size, +2 Dex",
     "alignment": "N",
     "bab": "+8",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -6506,6 +6538,7 @@
       "cha": 11,
       "con": 17,
       "dex": 10,
+      "int": 0,
       "str": 14,
       "wis": 13
     },
@@ -6554,6 +6587,7 @@
       "cha": 11,
       "con": 21,
       "dex": 10,
+      "int": 0,
       "str": 20,
       "wis": 13
     },
@@ -6604,6 +6638,7 @@
       "cha": 10,
       "con": 19,
       "dex": 16,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -6655,6 +6690,7 @@
       "cha": 10,
       "con": 17,
       "dex": 11,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -6707,6 +6743,7 @@
       "cha": 11,
       "con": 25,
       "dex": 8,
+      "int": 0,
       "str": 26,
       "wis": 13
     },
@@ -6816,6 +6853,7 @@
       "con": 19,
       "dex": 24,
       "int": 20,
+      "str": 0,
       "wis": 15
     },
     "ac": 24,
@@ -7294,8 +7332,10 @@
   "apostasy_wraith": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 18,
       "int": 10,
+      "str": 0,
       "wis": 11
     },
     "ac": 16,
@@ -7398,6 +7438,7 @@
   "arazni": {
     "abilityScores": {
       "cha": 31,
+      "con": 0,
       "dex": 22,
       "int": 39,
       "str": 24,
@@ -8744,8 +8785,8 @@
     "alignment": "LG",
     "aura": "aura of menace (DC 23), magic circle against evil",
     "bab": "+18",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "15",
     "creatureType": "outsider",
     "defensiveAbilities": "swarm traits",
@@ -8848,6 +8889,7 @@
   "ardoc_moilant": {
     "abilityScores": {
       "cha": 9,
+      "con": 0,
       "dex": 11,
       "int": 10,
       "str": 31,
@@ -8904,6 +8946,7 @@
   "argent_warden": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 10,
       "int": 13,
       "str": 17,
@@ -9077,6 +9120,7 @@
       "cha": 1,
       "con": 17,
       "dex": 13,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -9130,6 +9174,7 @@
   "ashen_forgemaster": {
     "abilityScores": {
       "cha": 31,
+      "con": 0,
       "dex": 21,
       "int": 23,
       "str": 30,
@@ -9303,6 +9348,7 @@
       "cha": 2,
       "con": 13,
       "dex": 15,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -9355,6 +9401,7 @@
       "cha": 2,
       "con": 17,
       "dex": 19,
+      "int": 0,
       "str": 21,
       "wis": 12
     },
@@ -9403,6 +9450,7 @@
       "cha": 9,
       "con": 16,
       "dex": 10,
+      "int": 0,
       "str": 20,
       "wis": 13
     },
@@ -10263,6 +10311,7 @@
   "attic_whisperer": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 19,
       "int": 14,
       "str": 9,
@@ -10371,6 +10420,7 @@
   "aurosrath": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 13,
       "int": 11,
       "str": 18,
@@ -10476,6 +10526,7 @@
   "automaton_champion_automaton": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 15,
       "int": 14,
       "str": 22,
@@ -10536,6 +10587,7 @@
   "automaton_familiar_automaton": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 14,
       "str": 8,
@@ -10593,6 +10645,7 @@
   "automaton_master_automaton": {
     "abilityScores": {
       "cha": 27,
+      "con": 0,
       "dex": 16,
       "int": 20,
       "str": 28,
@@ -10651,6 +10704,7 @@
   "automaton_sharpshooter_automaton": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 20,
       "int": 17,
       "str": 18,
@@ -10710,6 +10764,7 @@
   "automaton_stalker_automaton": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 16,
       "int": 13,
       "str": 18,
@@ -10783,7 +10838,7 @@
     "cr": "9",
     "creatureType": "outsider",
     "defensiveAbilities": "infernal ferocity",
-    "description": "<p><em>The coarse, ebon fur of this massive boar is mottled with patches of crimson. Its eyes are blood red and its jagged tusks seem more like obsidian than bone.</em></p>\n<p><strong>Description</strong></p>\n<p>Infernal scholars have long debated the origin of the Avernus razorback. Some claim the beasts came into being fully formed as a manifestation of the malice and hate birthed by the unforgiving landscape of Hell's first layer. Others theorize an infernal duke or archdevil once led a massive herd of daeodons to Avernus from the Material Plane to drink from the River Styx and feed on the foul reeds growing amid the waters of Eridanos; over countless generations, these fell influences infused the survivors with the essence of Hell.</p>\n<p>Whatever the genesis of these beasts, they now roam Avernus in huge packs that even most devils avoid. Powerful and fierce, they are territorial animals with a ravenous hunger for both plant and animal life. Their strange Hell-empowered digestion not only devours the body, but also obliterates the soul, ripping a creature's very life essence out of the multiverse entirely - a fate that scares even the denizens of Hell.</p>\n<p>Avernus razorbacks are the most versatile of omnivores, and will eat all manner of grasses, scrubs, and meat, no matter the condition they're in. The beasts prefer the fresh corpses of living creatures (sentient beings most of all), as it not only nourishes their bodies but also empowers their magical nature. Razorbacks that don't eat a fresh corpse on a regular basis lose their infernal ferocity ability. But these aggressive creatures don't wait to happen upon a corpse; they actively hunt their prey, with a viciousness more akin to that of wolves than swine.</p>\n<p>Mating within a herd or a plague happens nearly constantly on Avernus and the other layers of Hell, and gestation is a mere 4 months. The spawn, once birthed, have to fend for themselves, though mature females try to protect the young creatures from males in the grouping, which are quick to scoop up the babies as a quick but unsatisfying snack. Thus do only the strongest and meanest of young razorbacks survive their first year of life. While boars and daeodons nurse their young, female Avernus razorbacks lack the anatomy to do so. In order for spawn to grow up strong and fierce, they must hunt and feed upon fresh corpses. This magical energy sustains the spawn like mother's milk would a terrestrial mammal, and without it, the spawn weakens and is abandoned, trampled, or devoured by the adult males.</p>\n<p><strong>Habitat</strong></p>\n<p>Once native to Avernus alone, the razorbacks have expanded their territories to the other layers of Hell, though not as deep as Nessus, due in part to Asmodeus's strategic use of Nessian warhounds to guard his borders, as the Prince of Lies sees razorbacks as a blight and refuses to let them linger for long in his domain. Strangely, razorbacks typically do not fare well outside of Hell. While they can survive for a time elsewhere, their prodigious breeding activity is greatly diminished when they are away from Hell's infernal energies. The Pit's greatest minds postulate the razorbacks need the waters of either the marshy ocean of Eridanos or the lethargic run of the River Styx to trigger their breeding cycle, though a handful of breeders on other planes have cast some doubt on such a theory, claiming an alchemical formula can replicate the catalyst throughout the multiverse.</p>\n<p>Razorback groupings are ruled by the largest and meanest female. She has to be strong enough to cow the other females into obedience, and to keep the far more aggressive but typically smaller males in check. The females of a group wage a constant war for dominance, with older, weaker females quickly supplanted by younger, stronger candidates for leadership. On the rare occasions when a male claims dominance over a group, its days are inevitably numbered - a male alpha will eventually tear the group apart through its own aggressive nature and unthinking hunger.</p>\n<p>Domesticated Avernus razorbacks are sparse outside of Avernus itself, in part because the savage boars often turn on their masters. In Cheliax and other mortal realms where people are used to treating with the forces of Hell, some brave or foolhardy souls keep Avernus razorbacks to assist them in getting rid of their political enemies without leaving any physical evidence or chance of resurrection in their wakes.</p>\n<p>Among those who know about these secret razorback farms, rumors circulate that some of the infernal livestock have escaped and begun breeding in the Chelish wilderness. Skilled hunters have attempted to track the beasts to verify the rumors and hopefully end the threat they pose, but no evidence of razorback plagues in the wild has yet come to light. That the beasts' victims have no corpses to discover leads many to believe no evidence is to be found.</p>\n<p><strong>Byproducts</strong></p>\n<p>The strange gastric peculiarities of Avernus razorbacks aside, these animals are coveted for a number of byproducts particular to the species. The blood, meat, and tusks can all be harvested for special use, as detailed below.</p>\n<p><strong>Avernus Razorback Blood:</strong> The fresh blood of the Avernus razorback seems to keep some of the strange soul energies of the digested for a period of time. As long as a razorback has feasted on a sentient creature within the last month, it can be slaughtered and its blood harvested in place of a blood sacrifice of a sentient and even innocent creature, for up to 1 week after the slaughter occurs.</p>\n<p><strong>Avernus Razorback Tusks:</strong> The tusks of the largest razorback can be fashioned into vicious daggers, and count as 151 gp worth of raw materials needed in the creation of a masterwork dagger. A successful DC 26 Craft (weapons) check and 1d3 days of work are required to create a masterwork dagger from such a tusk.</p>\n<p><strong>Avernus Razorback Meat:</strong> Though it may seem strange given the beasts' diverse, often disgusting, and sometimes morbid eating habits, the meat of the Avernus razorback is a delicacy craved throughout Cheliax, especially in Egorian. Connoisseurs of the infernal flesh say that you can taste the hate of the beast, which adds to its delectable flavor. Not only that, the meat acts as a mild narcotic. See the rules on drugs and addiction.</p>\n<p><strong>Avernus Razorback Meat</strong></p>\n<p><strong>Type</strong> ingested; <strong>Addiction</strong> minor, Fortitude DC 18 Price 100 gp; <strong>Effects</strong> 1 hour; +1 alchemical bonus to Strength and Constitution Damage 1d4 Wisdom damage</p>",
+    "description": "<p><em>The coarse, ebon fur of this massive boar is mottled with patches of crimson. Its eyes are blood red and its jagged tusks seem more like obsidian than bone.</em></p>\n<p><strong>Description</strong></p>\n<p>Infernal scholars have long debated the origin of the Avernus razorback. Some claim the beasts came into being fully formed as a manifestation of the malice and hate birthed by the unforgiving landscape of Hell's first layer. Others theorize an infernal duke or archdevil once led a massive herd of daeodons to Avernus from the Material Plane to drink from the River Styx and feed on the foul reeds growing amid the waters of Eridanos; over countless generations, these fell influences infused the survivors with the essence of Hell.</p>\n<p>Whatever the genesis of these beasts, they now roam Avernus in huge packs that even most devils avoid. Powerful and fierce, they are territorial animals with a ravenous hunger for both plant and animal life. Their strange Hell-empowered digestion not only devours the body, but also obliterates the soul, ripping a creature's very life essence out of the multiverse entirely - a fate that scares even the denizens of Hell.</p>\n<p>Avernus razorbacks are the most versatile of omnivores, and will eat all manner of grasses, scrubs, and meat, no matter the condition they're in. The beasts prefer the fresh corpses of living creatures (sentient beings most of all), as it not only nourishes their bodies but also empowers their magical nature. Razorbacks that don't eat a fresh corpse on a regular basis lose their infernal ferocity ability. But these aggressive creatures don't wait to happen upon a corpse; they actively hunt their prey, with a viciousness more akin to that of wolves than swine.</p>\n<p>Mating within a herd or a plague happens nearly constantly on Avernus and the other layers of Hell, and gestation is a mere 4 months. The spawn, once birthed, have to fend for themselves, though mature females try to protect the young creatures from males in the grouping, which are quick to scoop up the babies as a quick but unsatisfying snack. Thus do only the strongest and meanest of young razorbacks survive their first year of life. While boars and daeodons nurse their young, female Avernus razorbacks lack the anatomy to do so. In order for spawn to grow up strong and fierce, they must hunt and feed upon fresh corpses. This magical energy sustains the spawn like mother's milk would a terrestrial mammal, and without it, the spawn weakens and is abandoned, trampled, or devoured by the adult males.</p>\n<p><strong>Habitat</strong></p>\n<p>Once native to Avernus alone, the razorbacks have expanded their territories to the other layers of Hell, though not as deep as Nessus, due in part to Asmodeus's strategic use of Nessian warhounds to guard his borders, as the Prince of Lies sees razorbacks as a blight and refuses to let them linger for long in his domain. Strangely, razorbacks typically do not fare well outside of Hell. While they can survive for a time elsewhere, their prodigious breeding activity is greatly diminished when they are away from Hell's infernal energies. The Pit's greatest minds postulate the razorbacks need the waters of either the marshy ocean of Eridanos or the lethargic run of the River Styx to trigger their breeding cycle, though a handful of breeders on other planes have cast some doubt on such a theory, claiming an alchemical formula can replicate the catalyst throughout the multiverse.</p>\n<p>Razorback groupings are ruled by the largest and meanest female. She has to be strong enough to cow the other females into obedience, and to keep the far more aggressive but typically smaller males in check. The females of a group wage a constant war for dominance, with older, weaker females quickly supplanted by younger, stronger candidates for leadership. On the rare occasions when a male claims dominance over a group, its days are inevitably numbered - a male alpha will eventually tear the group apart through its own aggressive nature and unthinking hunger.</p>\n<p>Domesticated Avernus razorbacks are sparse outside of Avernus itself, in part because the savage boars often turn on their masters. In Cheliax and other mortal realms where people are used to treating with the forces of Hell, some brave or foolhardy souls keep Avernus razorbacks to assist them in getting rid of their political enemies without leaving any physical evidence or chance of resurrection in their wakes.</p>\n<p>Among those who know about these secret razorback farms, rumors circulate that some of the infernal livestock have escaped and begun breeding in the Chelish wilderness. Skilled hunters have attempted to track the beasts to verify the rumors and hopefully end the threat they pose, but no evidence of razorback plagues in the wild has yet come to light. That the beasts' victims have no corpses to discover leads many to believe no evidence is to be found.</p>\n<p><strong>Byproducts</strong></p>\n<p>The strange gastric peculiarities of Avernus razorbacks aside, these animals are coveted for a number of byproducts particular to the species. The blood, meat, and tusks can all be harvested for special use, as detailed below.</p>\n<p><strong>Avernus Razorback Blood:</strong> The fresh blood of the Avernus razorback seems to keep some of the strange soul energies of the digested for a period of time. As long as a razorback has feasted on a sentient creature within the last month, it can be slaughtered and its blood harvested in place of a blood sacrifice of a sentient and even innocent creature, for up to 1 week after the slaughter occurs.</p>\n<p><strong>Avernus Razorback Tusks:</strong> The tusks of the largest razorback can be fashioned into vicious daggers, and count as 151 gp worth of raw materials needed in the creation of a masterwork dagger. A successful DC 26 Craft (weapons) check and 1d3 days of work are required to create a masterwork dagger from such a tusk.</p>\n<p><strong>Avernus Razorback Meat:</strong> Though it may seem strange given the beasts' diverse, often disgusting, and sometimes morbid eating habits, the meat of the Avernus razorback is a delicacy craved throughout Cheliax, especially in Egorian. Connoisseurs of the infernal flesh say that you can taste the hate of the beast, which adds to its delectable flavor. Not only that, the meat acts as a mild narcotic. See the rules on drugs and addiction.</p>\n<p>::drug[Avernus Razorback Meat]{type=Ingested minor dc=18 price=100 eff1=\"1 hour; +1 alchemical bonus to Strength and Constitution\" dmgWis=\"1d4\"}</p>",
     "environment": "any (Hell)",
     "feats": "Improved Critical (gore), Improved Initiative, Iron Will, Power Attack, Skill Focus (Perception), Toughness",
     "flatFootedAc": 21,
@@ -12397,6 +12452,7 @@
   "baetriov": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 19,
       "int": 17,
       "str": 16,
@@ -12558,6 +12614,7 @@
   "bakekujira": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 10,
       "int": 2,
       "str": 42,
@@ -12892,8 +12949,10 @@
   "banshee": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 32,
       "int": 5,
+      "str": 0,
       "wis": 20
     },
     "ac": 26,
@@ -13269,6 +13328,7 @@
       "cha": 1,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -13373,8 +13433,8 @@
     "acMods": "+2 Dex, +4 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -13519,6 +13579,7 @@
   "bat_skaveling": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 17,
       "int": 8,
       "str": 21,
@@ -13571,6 +13632,7 @@
   "bat_sootwing_bat": {
     "abilityScores": {
       "cha": 8,
+      "con": 0,
       "dex": 12,
       "int": 2,
       "str": 5,
@@ -13623,6 +13685,7 @@
   "baykok": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 22,
       "int": 11,
       "str": 17,
@@ -13928,6 +13991,7 @@
       "cha": 9,
       "con": 13,
       "dex": 14,
+      "int": 0,
       "str": 11,
       "wis": 12
     },
@@ -13975,6 +14039,7 @@
       "cha": 13,
       "con": 18,
       "dex": 11,
+      "int": 0,
       "str": 19,
       "wis": 12
     },
@@ -14078,6 +14143,7 @@
       "cha": 6,
       "con": 15,
       "dex": 11,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -14126,6 +14192,7 @@
       "cha": 7,
       "con": 11,
       "dex": 11,
+      "int": 0,
       "str": 10,
       "wis": 10
     },
@@ -14173,6 +14240,7 @@
       "cha": 9,
       "con": 15,
       "dex": 10,
+      "int": 0,
       "str": 19,
       "wis": 10
     },
@@ -14221,6 +14289,7 @@
       "cha": 4,
       "con": 21,
       "dex": 10,
+      "int": 0,
       "str": 32,
       "wis": 10
     },
@@ -14322,6 +14391,7 @@
       "cha": 1,
       "con": 16,
       "dex": 12,
+      "int": 0,
       "str": 23,
       "wis": 10
     },
@@ -14370,6 +14440,7 @@
       "cha": 6,
       "con": 15,
       "dex": 11,
+      "int": 0,
       "str": 21,
       "wis": 10
     },
@@ -14420,6 +14491,7 @@
       "cha": 1,
       "con": 12,
       "dex": 13,
+      "int": 0,
       "str": 17,
       "wis": 10
     },
@@ -14465,7 +14537,9 @@
   "beheaded": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -14515,7 +14589,9 @@
   "beheaded_flaming_skull": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 9,
       "wis": 10
     },
@@ -14559,7 +14635,9 @@
   "beheaded_giant_beheaded": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 16,
       "wis": 9
     },
@@ -14605,7 +14683,9 @@
   "beheaded_medusa_head": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 14,
       "wis": 11
     },
@@ -14651,7 +14731,9 @@
   "beheaded_severed_head": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -14694,7 +14776,9 @@
   "beheaded_skull_swarm": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 5,
       "wis": 10
     },
@@ -15090,6 +15174,7 @@
       "cha": 2,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 19,
       "wis": 11
     },
@@ -15140,7 +15225,9 @@
   "benaioh--benaioh_clay_vessel": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 28,
       "wis": 2
     },
@@ -15193,6 +15280,7 @@
       "cha": 1,
       "con": 23,
       "dex": 6,
+      "int": 0,
       "str": 26,
       "wis": 3
     },
@@ -15240,6 +15328,7 @@
   "berbalang": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 19,
       "int": 13,
       "str": 17,
@@ -15405,8 +15494,10 @@
   "bhuta": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 25,
       "int": 11,
+      "str": 0,
       "wis": 8
     },
     "ac": 24,
@@ -15511,6 +15602,7 @@
       "con": 16,
       "dex": 23,
       "int": 10,
+      "str": 0,
       "wis": 13
     },
     "ac": 21,
@@ -15682,6 +15774,7 @@
       "cha": 1,
       "con": 22,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -15833,6 +15926,7 @@
   "blast_shadow": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 18,
       "int": 10,
       "str": 15,
@@ -16561,6 +16655,7 @@
       "cha": 5,
       "con": 16,
       "dex": 16,
+      "int": 0,
       "str": 3,
       "wis": 11
     },
@@ -16568,8 +16663,8 @@
     "acMods": "+3 Dex, +4 natural, +4 size",
     "alignment": "N",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "8",
     "creatureType": "plant",
     "defensiveAbilities": "swarm traits",
@@ -16832,6 +16927,7 @@
       "cha": 1,
       "con": 15,
       "dex": 11,
+      "int": 0,
       "str": 14,
       "wis": 10
     },
@@ -16881,6 +16977,7 @@
       "cha": 2,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 13
     },
@@ -16888,8 +16985,8 @@
     "acMods": "+2 Dex, +8 size",
     "alignment": "N",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -16983,6 +17080,7 @@
   "bloody_bones": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 19,
       "int": 14,
       "str": 27,
@@ -17178,6 +17276,7 @@
   "bodak": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 15,
       "int": 6,
       "str": 13,
@@ -18223,6 +18322,7 @@
       "cha": 1,
       "con": 17,
       "dex": 1,
+      "int": 0,
       "str": 12,
       "wis": 2
     },
@@ -18328,6 +18428,7 @@
   "bone_priest": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 15,
       "int": 11,
       "str": 14,
@@ -18380,6 +18481,7 @@
   "bone_ship": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 18,
       "int": 11,
       "str": 42,
@@ -18547,6 +18649,7 @@
       "cha": 2,
       "con": 15,
       "dex": 7,
+      "int": 0,
       "str": 20,
       "wis": 10
     },
@@ -18598,6 +18701,7 @@
       "cha": 2,
       "con": 14,
       "dex": 15,
+      "int": 0,
       "str": 2,
       "wis": 10
     },
@@ -18605,8 +18709,8 @@
     "acMods": "+2 Dex, +8 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -18650,6 +18754,7 @@
       "cha": 5,
       "con": 20,
       "dex": 6,
+      "int": 0,
       "str": 32,
       "wis": 11
     },
@@ -18753,6 +18858,7 @@
       "cha": 2,
       "con": 10,
       "dex": 11,
+      "int": 0,
       "str": 2,
       "wis": 11
     },
@@ -18760,8 +18866,8 @@
     "acMods": "+8 size",
     "alignment": "N",
     "bab": "+6",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -18805,6 +18911,7 @@
       "cha": 2,
       "con": 10,
       "dex": 14,
+      "int": 0,
       "str": 2,
       "wis": 11
     },
@@ -19068,7 +19175,9 @@
   "brambleblight--animated_bramble": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 22,
       "wis": 1
     },
@@ -19165,6 +19274,7 @@
       "cha": 8,
       "con": 11,
       "dex": 15,
+      "int": 0,
       "str": 12,
       "wis": 10
     },
@@ -19216,6 +19326,7 @@
       "cha": 7,
       "con": 14,
       "dex": 17,
+      "int": 0,
       "str": 10,
       "wis": 13
     },
@@ -20141,6 +20252,7 @@
   "burning_child": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 17,
       "int": 10,
       "str": 6,
@@ -20466,8 +20578,10 @@
   "caller_in_darkness": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 25,
       "int": 15,
+      "str": 0,
       "wis": 14
     },
     "ac": 20,
@@ -20849,6 +20963,7 @@
       "cha": 1,
       "con": 24,
       "dex": 1,
+      "int": 0,
       "str": 22,
       "wis": 1
     },
@@ -21061,6 +21176,7 @@
       "cha": 1,
       "con": 24,
       "dex": 11,
+      "int": 0,
       "str": 36,
       "wis": 1
     },
@@ -21114,6 +21230,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 22,
       "wis": 1
     },
@@ -21219,6 +21336,7 @@
   "carrionstorm": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 11,
       "int": 2,
       "str": 1,
@@ -21277,7 +21395,9 @@
   "caryatid_column": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -21529,6 +21649,7 @@
       "cha": 2,
       "con": 17,
       "dex": 11,
+      "int": 0,
       "str": 22,
       "wis": 11
     },
@@ -21580,6 +21701,7 @@
       "cha": 2,
       "con": 13,
       "dex": 13,
+      "int": 0,
       "str": 14,
       "wis": 11
     },
@@ -21959,14 +22081,15 @@
       "con": 20,
       "dex": 27,
       "int": 5,
+      "str": 0,
       "wis": 14
     },
     "ac": 19,
     "acMods": "+8 Dex, +1 dodge",
     "alignment": "N",
     "bab": "+7",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "7",
     "creatureType": "outsider",
     "defensiveAbilities": "amorphous",
@@ -22012,6 +22135,7 @@
       "cha": 4,
       "con": 17,
       "dex": 12,
+      "int": 0,
       "str": 17,
       "wis": 10
     },
@@ -22216,6 +22340,7 @@
   "celedon": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 11,
       "int": 9,
       "str": 12,
@@ -22519,6 +22644,7 @@
   "centianima": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 8,
       "str": 21,
@@ -22575,6 +22701,7 @@
       "cha": 2,
       "con": 8,
       "dex": 19,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -22582,8 +22709,8 @@
     "acMods": "+4 Dex, +4 size",
     "alignment": "N",
     "bab": "+6",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -22628,6 +22755,7 @@
       "cha": 2,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 9,
       "wis": 10
     },
@@ -22677,6 +22805,7 @@
       "cha": 2,
       "con": 21,
       "dex": 11,
+      "int": 0,
       "str": 25,
       "wis": 10
     },
@@ -22727,6 +22856,7 @@
       "cha": 2,
       "con": 29,
       "dex": 11,
+      "int": 0,
       "str": 43,
       "wis": 10
     },
@@ -22776,7 +22906,9 @@
   "cephalophore": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 25,
       "wis": 12
     },
@@ -23505,8 +23637,10 @@
   "chained_spirit": {
     "abilityScores": {
       "cha": 27,
+      "con": 0,
       "dex": 19,
       "int": 15,
+      "str": 0,
       "wis": 20
     },
     "ac": 30,
@@ -23618,6 +23752,7 @@
   "champion_of_the_gilded_host_mythic": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 13,
       "int": 7,
       "str": 48,
@@ -24145,6 +24280,7 @@
   "charnel_colossus": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 9,
       "int": 18,
       "str": 34,
@@ -24201,6 +24337,7 @@
   "charnel_god": {
     "abilityScores": {
       "cha": 35,
+      "con": 0,
       "dex": 33,
       "int": 27,
       "str": 34,
@@ -24676,6 +24813,7 @@
       "cha": 10,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 19,
       "wis": 15
     },
@@ -24775,8 +24913,10 @@
   "choking_shade": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 19,
       "int": 6,
+      "str": 0,
       "wis": 15
     },
     "ac": 18,
@@ -24989,8 +25129,10 @@
   "chronogeist": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 33,
       "int": 10,
+      "str": 0,
       "wis": 19
     },
     "ac": 29,
@@ -25359,6 +25501,7 @@
       "cha": 2,
       "con": 11,
       "dex": 16,
+      "int": 0,
       "str": 1,
       "wis": 13
     },
@@ -25366,8 +25509,8 @@
     "acMods": "+3 Dex, +4 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -25411,6 +25554,7 @@
       "cha": 2,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -25457,8 +25601,10 @@
   "cinderghost": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 18,
       "int": 14,
+      "str": 0,
       "wis": 14
     },
     "ac": 20,
@@ -25670,7 +25816,9 @@
   "clockwork_clockwork_angel": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 28,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -25723,7 +25871,9 @@
   "clockwork_clockwork_assassin": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 26,
+      "int": 0,
       "str": 22,
       "wis": 11
     },
@@ -25778,7 +25928,9 @@
   "clockwork_clockwork_dragon": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 19,
+      "int": 0,
       "str": 34,
       "wis": 11
     },
@@ -25838,7 +25990,9 @@
   "clockwork_clockwork_excavator": {
     "abilityScores": {
       "cha": 7,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 30,
       "wis": 11
     },
@@ -25948,7 +26102,9 @@
   "clockwork_clockwork_fiend": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 26,
+      "int": 0,
       "str": 32,
       "wis": 11
     },
@@ -26000,7 +26156,9 @@
   "clockwork_clockwork_goblin": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -26050,7 +26208,9 @@
   "clockwork_clockwork_goliath": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 20,
+      "int": 0,
       "str": 45,
       "wis": 11
     },
@@ -26103,7 +26263,9 @@
   "clockwork_clockwork_guardian": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 28,
       "wis": 11
     },
@@ -26153,7 +26315,9 @@
   "clockwork_clockwork_gunslinger": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -26203,7 +26367,9 @@
   "clockwork_clockwork_hound": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 22,
       "wis": 16
     },
@@ -26255,7 +26421,9 @@
   "clockwork_clockwork_leviathan": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 33,
       "wis": 11
     },
@@ -26309,7 +26477,9 @@
   "clockwork_clockwork_mage": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 21,
+      "int": 0,
       "str": 16,
       "wis": 14
     },
@@ -26360,7 +26530,9 @@
   "clockwork_clockwork_nautiloid": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 20,
+      "int": 0,
       "str": 31,
       "wis": 11
     },
@@ -26415,7 +26587,9 @@
   "clockwork_clockwork_overseer": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 19,
       "wis": 13
     },
@@ -26469,7 +26643,9 @@
   "clockwork_clockwork_priest": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 22,
+      "int": 0,
       "str": 17,
       "wis": 18
     },
@@ -26519,7 +26695,9 @@
   "clockwork_clockwork_servant": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 19,
       "wis": 11
     },
@@ -26569,7 +26747,9 @@
   "clockwork_clockwork_snail": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -26621,7 +26801,9 @@
   "clockwork_clockwork_soldier": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 28,
       "wis": 11
     },
@@ -26671,7 +26853,9 @@
   "clockwork_clockwork_songbird": {
     "abilityScores": {
       "cha": 3,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 5,
       "wis": 10
     },
@@ -26722,7 +26906,9 @@
   "clockwork_clockwork_spy": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 10,
       "wis": 11
     },
@@ -26773,7 +26959,9 @@
   "clockwork_clockwork_steed": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 24,
       "wis": 10
     },
@@ -26824,7 +27012,9 @@
   "clockwork_clockwork_vivisectionist": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 28,
       "wis": 9
     },
@@ -26874,7 +27064,9 @@
   "clockwork_mechanical_efreeti": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 6,
       "wis": 11
     },
@@ -26922,7 +27114,9 @@
   "clockwork_toy_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -27072,6 +27266,7 @@
       "cha": 2,
       "con": 14,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -27079,8 +27274,8 @@
     "acMods": "+2 Dex, +4 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -27125,6 +27320,7 @@
       "cha": 2,
       "con": 19,
       "dex": 12,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -27173,6 +27369,7 @@
       "cha": 2,
       "con": 13,
       "dex": 15,
+      "int": 0,
       "str": 10,
       "wis": 11
     },
@@ -27278,6 +27475,7 @@
   "colossus_flesh_colossus_mythic": {
     "abilityScores": {
       "cha": 7,
+      "con": 0,
       "dex": 11,
       "int": 3,
       "str": 42,
@@ -27335,6 +27533,7 @@
   "colossus_iron_colossus_mythic": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 9,
       "int": 5,
       "str": 51,
@@ -27393,6 +27592,7 @@
   "colossus_sphinx_colossus_mythic": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
       "int": 10,
       "str": 40,
@@ -27456,6 +27656,7 @@
   "colossus_stone_colossus_mythic": {
     "abilityScores": {
       "cha": 7,
+      "con": 0,
       "dex": 11,
       "int": 5,
       "str": 48,
@@ -27514,6 +27715,7 @@
   "colossus_wood_colossus_mythic": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 9,
       "int": 5,
       "str": 45,
@@ -27576,6 +27778,7 @@
       "con": 22,
       "dex": 26,
       "int": 19,
+      "str": 0,
       "wis": 23
     },
     "ac": 23,
@@ -27633,6 +27836,7 @@
   "combusted": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
       "int": 1,
       "str": 17,
@@ -27692,6 +27896,7 @@
       "con": 10,
       "dex": 17,
       "int": 8,
+      "str": 0,
       "wis": 17
     },
     "ac": 18,
@@ -27908,6 +28113,7 @@
   "copsewight": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 11,
       "int": 5,
       "str": 22,
@@ -28753,6 +28959,7 @@
       "cha": 2,
       "con": 13,
       "dex": 14,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -28760,8 +28967,8 @@
     "acMods": "+2 Dex, +2 natural, +4 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "vermin",
     "description": "<p><em>A writhing mass of clacking shells and snapping pincers rushes from the surf, their spider-like legs twitching across the sand.</em></p>\n<p><strong>Description</strong></p>\n<p>Crab swarms contain over a thousand normal-sized crabs that rush over their victims, plucking flesh with thousands of pinching claws. Some fishermen claim tides and phases of the moon cause these creatures to swarm as they do.</p>",
@@ -28803,6 +29010,7 @@
       "cha": 2,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -28853,6 +29061,7 @@
       "cha": 2,
       "con": 22,
       "dex": 14,
+      "int": 0,
       "str": 29,
       "wis": 12
     },
@@ -28905,6 +29114,7 @@
       "cha": 5,
       "con": 28,
       "dex": 16,
+      "int": 0,
       "str": 38,
       "wis": 14
     },
@@ -28955,7 +29165,9 @@
   "crackling_skull_swarm": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 5,
       "wis": 13
     },
@@ -29005,6 +29217,7 @@
   "crawling_hand": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 11,
       "int": 2,
       "str": 13,
@@ -29056,6 +29269,7 @@
   "crawling_hand_giant_crawling_hand": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 2,
       "str": 21,
@@ -29108,6 +29322,7 @@
       "cha": 1,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 20,
       "wis": 13
     },
@@ -29469,6 +29684,7 @@
   "crone_queen": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 20,
       "int": 19,
       "str": 23,
@@ -29530,8 +29746,10 @@
   "cruciarus": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 28,
       "int": 9,
+      "str": 0,
       "wis": 16
     },
     "ac": 26,
@@ -29582,6 +29800,7 @@
       "cha": 6,
       "con": 14,
       "dex": 12,
+      "int": 0,
       "str": 20,
       "wis": 13
     },
@@ -29631,6 +29850,7 @@
   "crypt_thing": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 14,
       "int": 13,
       "str": 19,
@@ -29684,7 +29904,9 @@
   "cryptguard": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 25,
       "wis": 12
     },
@@ -29844,6 +30066,7 @@
   "cursed_king": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 19,
       "int": 3,
       "str": 30,
@@ -29896,7 +30119,9 @@
   "cutlass_spider": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -32545,7 +32770,9 @@
   "dancing_hut_of_baba_yaga": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 34,
+      "int": 0,
       "str": 37,
       "wis": 27
     },
@@ -32603,8 +32830,10 @@
   "danse_macabre": {
     "abilityScores": {
       "cha": 30,
+      "con": 0,
       "dex": 28,
       "int": 8,
+      "str": 0,
       "wis": 22
     },
     "ac": 29,
@@ -33249,6 +33478,7 @@
   "daughter_of_urgathoa": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 18,
       "str": 27,
@@ -33416,8 +33646,10 @@
   "death_coach": {
     "abilityScores": {
       "cha": 27,
+      "con": 0,
       "dex": 30,
       "int": 15,
+      "str": 0,
       "wis": 18
     },
     "ac": 27,
@@ -33689,6 +33921,7 @@
       "cha": 1,
       "con": 22,
       "dex": 3,
+      "int": 0,
       "str": 20,
       "wis": 1
     },
@@ -33738,6 +33971,7 @@
   "deathweb": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 14,
       "int": 7,
       "str": 26,
@@ -34181,6 +34415,7 @@
   "deeplit": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 14,
       "int": 10,
       "str": 25,
@@ -37175,6 +37410,7 @@
       "con": 17,
       "dex": 18,
       "int": 14,
+      "str": 0,
       "wis": 14
     },
     "ac": 18,
@@ -38382,6 +38618,7 @@
       "cha": 2,
       "con": 15,
       "dex": 19,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -38430,6 +38667,7 @@
       "cha": 2,
       "con": 17,
       "dex": 15,
+      "int": 0,
       "str": 21,
       "wis": 10
     },
@@ -38478,6 +38716,7 @@
   "despoiler": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 17,
       "int": 12,
       "str": 23,
@@ -38583,6 +38822,7 @@
   "devastator_mythic": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 23,
       "int": 15,
       "str": 37,
@@ -40101,6 +40341,7 @@
       "cha": 5,
       "con": 12,
       "dex": 10,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -40320,6 +40561,7 @@
       "cha": 4,
       "con": 10,
       "dex": 10,
+      "int": 0,
       "str": 10,
       "wis": 11
     },
@@ -40426,6 +40668,7 @@
       "con": 24,
       "dex": 26,
       "int": 17,
+      "str": 0,
       "wis": 20
     },
     "ac": 24,
@@ -40480,6 +40723,7 @@
       "con": 16,
       "dex": 16,
       "int": 15,
+      "str": 0,
       "wis": 17
     },
     "ac": 17,
@@ -40884,6 +41128,7 @@
   "devourer": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 16,
       "int": 19,
       "str": 28,
@@ -42544,6 +42789,7 @@
   "dire_shadow_rat": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 17,
       "int": 2,
       "str": 10,
@@ -43429,6 +43675,7 @@
       "cha": 11,
       "con": 22,
       "dex": 19,
+      "int": 0,
       "str": 20,
       "wis": 15
     },
@@ -51746,6 +51993,7 @@
   "draugr--draugr": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 10,
       "int": 8,
       "str": 17,
@@ -51810,6 +52058,7 @@
   "drekavac": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 12,
       "int": 9,
       "str": 10,
@@ -51863,7 +52112,10 @@
   "drocha_swarm": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 18,
+      "int": 0,
+      "str": 0,
       "wis": 15
     },
     "ac": 20,
@@ -51871,8 +52123,8 @@
     "alignment": "CE",
     "aura": "fear (30 ft., DC 18, 1d6 rounds)",
     "bab": "+6",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "7",
     "creatureType": "undead",
     "defensiveAbilities": "incorporeal",
@@ -53187,6 +53439,7 @@
   "dullahan": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 14,
       "int": 14,
       "str": 20,
@@ -53242,6 +53495,7 @@
       "cha": 3,
       "con": 31,
       "dex": 27,
+      "int": 0,
       "str": 48,
       "wis": 26
     },
@@ -53290,8 +53544,10 @@
   "duppy": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 22,
       "int": 13,
+      "str": 0,
       "wis": 15
     },
     "ac": 20,
@@ -53620,8 +53876,10 @@
   "dybbuk": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 32,
       "int": 15,
+      "str": 0,
       "wis": 18
     },
     "ac": 28,
@@ -53823,6 +54081,7 @@
   "eaisge": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 10,
       "int": 6,
       "str": 15,
@@ -54272,6 +54531,7 @@
   "ecorche": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 20,
       "int": 9,
       "str": 32,
@@ -55273,7 +55533,9 @@
   "embalming_bear": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 22,
       "wis": 11
     },
@@ -55321,7 +55583,9 @@
   "emerald_automaton": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -55374,6 +55638,7 @@
       "cha": 23,
       "con": 18,
       "dex": 5,
+      "int": 0,
       "str": 20,
       "wis": 15
     },
@@ -56118,6 +56383,7 @@
   "ephemeral_echo": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 16,
       "int": 11,
       "wis": 13
@@ -56508,6 +56774,7 @@
       "con": 12,
       "dex": 14,
       "int": 5,
+      "str": 0,
       "wis": 11
     },
     "ac": 14,
@@ -56830,6 +57097,7 @@
       "cha": 2,
       "con": 16,
       "dex": 17,
+      "int": 0,
       "str": 18,
       "wis": 13
     },
@@ -56882,6 +57150,7 @@
       "cha": 2,
       "con": 12,
       "dex": 11,
+      "int": 0,
       "str": 10,
       "wis": 13
     },
@@ -56937,6 +57206,7 @@
       "cha": 2,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 8,
       "wis": 13
     },
@@ -56988,6 +57258,7 @@
       "cha": 2,
       "con": 20,
       "dex": 9,
+      "int": 0,
       "str": 26,
       "wis": 13
     },
@@ -57045,6 +57316,7 @@
       "cha": 2,
       "con": 24,
       "dex": 10,
+      "int": 0,
       "str": 34,
       "wis": 13
     },
@@ -57095,8 +57367,10 @@
   "exiled_shade": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 17,
       "int": 7,
+      "str": 0,
       "wis": 14
     },
     "ac": 18,
@@ -57590,8 +57864,10 @@
   "fallen": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 16,
       "int": 13,
+      "str": 0,
       "wis": 17
     },
     "ac": 22,
@@ -57963,6 +58239,7 @@
       "cha": 7,
       "con": 4,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -58115,6 +58392,7 @@
       "cha": 2,
       "con": 14,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -58164,6 +58442,7 @@
       "cha": 5,
       "con": 10,
       "dex": 14,
+      "int": 0,
       "str": 7,
       "wis": 10
     },
@@ -58364,6 +58643,7 @@
       "cha": 2,
       "con": 12,
       "dex": 8,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -58464,6 +58744,7 @@
       "cha": 8,
       "con": 9,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -58665,6 +58946,7 @@
       "cha": 2,
       "con": 14,
       "dex": 9,
+      "int": 0,
       "str": 5,
       "wis": 11
     },
@@ -58719,6 +59001,7 @@
       "cha": 2,
       "con": 17,
       "dex": 12,
+      "int": 0,
       "str": 2,
       "wis": 10
     },
@@ -58970,6 +59253,7 @@
       "cha": 2,
       "con": 10,
       "dex": 17,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -59019,6 +59303,7 @@
   "familiar_ioun_wyrd": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 15,
       "int": 3,
       "str": 4,
@@ -59178,6 +59463,7 @@
       "cha": 2,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 7,
       "wis": 10
     },
@@ -59382,6 +59668,7 @@
       "cha": 9,
       "con": 12,
       "dex": 4,
+      "int": 0,
       "str": 1,
       "wis": 7
     },
@@ -59936,6 +60223,7 @@
       "cha": 9,
       "con": 13,
       "dex": 9,
+      "int": 0,
       "str": 2,
       "wis": 6
     },
@@ -60500,6 +60788,7 @@
       "cha": 4,
       "con": 12,
       "dex": 13,
+      "int": 0,
       "str": 6,
       "wis": 11
     },
@@ -60549,6 +60838,7 @@
       "cha": 6,
       "con": 11,
       "dex": 15,
+      "int": 0,
       "str": 5,
       "wis": 10
     },
@@ -60702,6 +60992,7 @@
       "cha": 7,
       "con": 11,
       "dex": 13,
+      "int": 0,
       "str": 4,
       "wis": 10
     },
@@ -60809,6 +61100,7 @@
       "cha": 9,
       "con": 10,
       "dex": 14,
+      "int": 0,
       "str": 6,
       "wis": 12
     },
@@ -60906,6 +61198,7 @@
       "cha": 3,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 4,
       "wis": 11
     },
@@ -61009,6 +61302,7 @@
       "cha": 5,
       "con": 10,
       "dex": 12,
+      "int": 0,
       "str": 3,
       "wis": 13
     },
@@ -61206,6 +61500,7 @@
       "cha": 2,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 7,
       "wis": 11
     },
@@ -61722,6 +62017,7 @@
       "con": 17,
       "dex": 21,
       "int": 12,
+      "str": 0,
       "wis": 16
     },
     "ac": 23,
@@ -61830,6 +62126,7 @@
   "fellsig": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 10,
       "int": 8,
       "str": 16,
@@ -61994,8 +62291,10 @@
   "festering_spirit": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 20,
       "int": 6,
+      "str": 0,
       "wis": 12
     },
     "ac": 18,
@@ -62045,6 +62344,7 @@
   "festrog": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 13,
       "int": 10,
       "str": 17,
@@ -62153,6 +62453,7 @@
   "fext": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 18,
       "int": 13,
       "str": 25,
@@ -63091,6 +63392,7 @@
       "cha": 6,
       "con": 13,
       "dex": 15,
+      "int": 0,
       "str": 12,
       "wis": 11
     },
@@ -63141,6 +63443,7 @@
       "cha": 6,
       "con": 13,
       "dex": 17,
+      "int": 0,
       "str": 13,
       "wis": 11
     },
@@ -63256,8 +63559,8 @@
     "acMods": "+1 Dex, +2 natural, +2 size",
     "alignment": "NE",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "aberration",
     "defensiveAbilities": "swarm traits",
@@ -63628,6 +63931,7 @@
   "flotsam_terror": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 11,
       "int": 7,
       "str": 14,
@@ -63734,8 +64038,10 @@
   "fluxwraith": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 28,
       "int": 18,
+      "str": 0,
       "wis": 20
     },
     "ac": 26,
@@ -64283,6 +64589,7 @@
   "forsaken_legion_forsaken_arbalester": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
       "int": 11,
       "str": 10,
@@ -64334,6 +64641,7 @@
   "forsaken_legion_forsaken_defender": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 15,
       "int": 13,
       "str": 18,
@@ -64384,6 +64692,7 @@
   "forsaken_legion_forsaken_foot_soldier": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 11,
       "int": 11,
       "str": 14,
@@ -64491,6 +64800,7 @@
       "cha": 1,
       "con": 20,
       "dex": 16,
+      "int": 0,
       "str": 18,
       "wis": 1
     },
@@ -64541,8 +64851,10 @@
   "frightful_haunter": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 17,
       "int": 15,
+      "str": 0,
       "wis": 17
     },
     "ac": 16,
@@ -65234,6 +65546,7 @@
   "gaki": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 15,
       "int": 9,
       "str": 16,
@@ -65287,8 +65600,10 @@
   "gale_spirit": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 18,
       "int": 10,
+      "str": 0,
       "wis": 10
     },
     "ac": 20,
@@ -65391,6 +65706,7 @@
   "gallowdead": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 19,
       "int": 11,
       "str": 24,
@@ -65823,6 +66139,7 @@
       "cha": 2,
       "con": 15,
       "dex": 16,
+      "int": 0,
       "str": 11,
       "wis": 1
     },
@@ -66077,7 +66394,9 @@
   "gargoyle_gargoyle_guardian": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 22,
       "wis": 10
     },
@@ -66346,6 +66665,7 @@
   "gashadokuro": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 11,
       "int": 6,
       "str": 30,
@@ -66453,6 +66773,7 @@
   "gearghost": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 17,
       "int": 15,
       "str": 6,
@@ -66561,8 +66882,10 @@
   "geist": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 20,
       "int": 15,
+      "str": 0,
       "wis": 15
     },
     "ac": 20,
@@ -66614,6 +66937,7 @@
       "cha": 1,
       "con": 26,
       "dex": 1,
+      "int": 0,
       "str": 10,
       "wis": 1
     },
@@ -67208,6 +67532,7 @@
   "gholdako": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 10,
       "int": 10,
       "str": 25,
@@ -67306,7 +67631,7 @@
       }
     ],
     "space": "5 ft.",
-    "specialAbilitiesHtml": "<p><strong>Bolster Disease (Su)</strong> A creature bitten by a ghole must succeed at a DC 23 Fortitude save or any disease it currently suffers from is bolstered. A disease bolstered in this way has its frequency doubled (so a disease that normally has a frequency of 1/day has its effects applied once every 12 hours) and can be cured only by magic. The bubonic plague carried by a ghole automatically gains these advantages. The save DC is Constitution-based.</p>\n<p><strong>Disease (Ex)</strong></p>\n<p><strong>Bubonic Plague:</strong> Bite or claw-injury; <em>save</em> Fort DC 23; <em>frequency</em> 2/day; <em>effect</em> 1d4 Con damage, 1 Cha damage and target is fatigued; <em>cure</em> -</p>\n<p><strong>Powerful Bite (Ex)</strong> A ghole's bite attack always applies 1-1/2 times its Strength modifier to damage rolls and threatens a critical hit on a roll of 19-20. When a ghole bites an object, its bite treats the object as having a hardness of 5 less than the object's actual hardness rating.</p>\n<p><strong>Savage the Sick (Ex)</strong> Gholes are vicious when attacking a diseased foe. Against diseased targets, a ghole gains a +2 morale bonus on attack rolls and automatically adds its sneak attack damage to any damage it deals.</p>\n<p><strong>Scent Sickness (Ex)</strong> A ghole has the scent ability against diseased creatures</p>",
+    "specialAbilitiesHtml": "<p><strong>Bolster Disease (Su)</strong> A creature bitten by a ghole must succeed at a DC 23 Fortitude save or any disease it currently suffers from is bolstered. A disease bolstered in this way has its frequency doubled (so a disease that normally has a frequency of 1/day has its effects applied once every 12 hours) and can be cured only by magic. The bubonic plague carried by a ghole automatically gains these advantages. The save DC is Constitution-based.</p>\n<p><strong>Disease (Ex)</strong></p>\n<p><strong>Bubonic Plague:</strong> Bite or claw-injury; <em>save</em> Fort DC 23; <em>frequency</em> 2/day; <em>effect</em> 1d4 Con damage, 1 Cha damage and target is fatigued; <em>cure</em> —</p>\n<p><strong>Powerful Bite (Ex)</strong> A ghole's bite attack always applies 1-1/2 times its Strength modifier to damage rolls and threatens a critical hit on a roll of 19-20. When a ghole bites an object, its bite treats the object as having a hardness of 5 less than the object's actual hardness rating.</p>\n<p><strong>Savage the Sick (Ex)</strong> Gholes are vicious when attacking a diseased foe. Against diseased targets, a ghole gains a +2 morale bonus on attack rolls and automatically adds its sneak attack damage to any damage it deals.</p>\n<p><strong>Scent Sickness (Ex)</strong> A ghole has the scent ability against diseased creatures</p>",
     "specialAttacks": "sneak attack +2d6, bolster disease, powerful bite, savage the sick",
     "speed": "40 ft., burrow 10 ft.",
     "spellsHtml": "<p><strong>Spell-Like Abilities</strong> (CL 10th; concentration +13)</p>\n<p>At will—<em>gentle repose</em>, <em>restore corpse</em></p>\n<p>3/day—<em>ghoul touch</em> (DC 15), <em>hide from undead</em></p>\n<p>1/day—<em>haste</em></p>",
@@ -67433,6 +67758,7 @@
   "ghoul": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 13,
       "str": 13,
@@ -67482,6 +67808,7 @@
   "ghoul_ancient_gravedigger": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 18,
       "int": 15,
       "str": 20,
@@ -67532,6 +67859,7 @@
   "ghoul_ghoul_commander": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 17,
       "int": 13,
       "str": 20,
@@ -67583,6 +67911,7 @@
   "ghoul_ghoul_creeper": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 19,
       "int": 13,
       "str": 17,
@@ -67632,6 +67961,7 @@
   "ghoul_ghoul_huntsmaster": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 20,
       "int": 13,
       "str": 15,
@@ -67682,6 +68012,7 @@
   "ghoul_ghoul_monarch": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 22,
       "int": 15,
       "str": 13,
@@ -67732,6 +68063,7 @@
   "ghoul_ghoul_stalker": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 20,
       "int": 13,
       "str": 17,
@@ -67781,6 +68113,7 @@
   "ghoul_hound": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 2,
       "str": 18,
@@ -67834,6 +68167,7 @@
   "ghoul_leng_ghoul": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 24,
       "int": 17,
       "str": 24,
@@ -67886,6 +68220,7 @@
   "ghoul_masked_murderer": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 17,
       "int": 17,
       "str": 15,
@@ -67988,6 +68323,7 @@
   "ghul": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 15,
       "int": 14,
       "str": 22,
@@ -68046,6 +68382,7 @@
   "giant_ant_spore_zombie": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 10,
       "int": 10,
       "str": 18,
@@ -68154,6 +68491,7 @@
       "cha": 2,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 15,
       "wis": 11
     },
@@ -68484,6 +68822,7 @@
       "cha": 9,
       "con": 14,
       "dex": 15,
+      "int": 0,
       "str": 19,
       "wis": 12
     },
@@ -68531,6 +68870,7 @@
       "cha": 5,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 15,
       "wis": 12
     },
@@ -69137,6 +69477,7 @@
       "cha": 2,
       "con": 16,
       "dex": 17,
+      "int": 0,
       "str": 12,
       "wis": 7
     },
@@ -69683,6 +70024,7 @@
       "cha": 2,
       "con": 15,
       "dex": 14,
+      "int": 0,
       "str": 15,
       "wis": 11
     },
@@ -69731,6 +70073,7 @@
       "cha": 2,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 19,
       "wis": 9
     },
@@ -69953,6 +70296,7 @@
       "cha": 1,
       "con": 16,
       "dex": 8,
+      "int": 0,
       "str": 10,
       "wis": 5
     },
@@ -70003,6 +70347,7 @@
       "cha": 16,
       "con": 16,
       "dex": 25,
+      "int": 0,
       "str": 18,
       "wis": 13
     },
@@ -70557,6 +70902,7 @@
       "cha": 1,
       "con": 16,
       "dex": 12,
+      "int": 0,
       "str": 27,
       "wis": 10
     },
@@ -70606,6 +70952,7 @@
       "cha": 2,
       "con": 18,
       "dex": 15,
+      "int": 0,
       "str": 12,
       "wis": 10
     },
@@ -70776,6 +71123,7 @@
       "cha": 1,
       "con": 18,
       "dex": 2,
+      "int": 0,
       "str": 27,
       "wis": 10
     },
@@ -70827,6 +71175,7 @@
       "cha": 3,
       "con": 20,
       "dex": 13,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -71215,6 +71564,7 @@
       "cha": 7,
       "con": 14,
       "dex": 11,
+      "int": 0,
       "str": 17,
       "wis": 12
     },
@@ -71323,6 +71673,7 @@
       "cha": 3,
       "con": 15,
       "dex": 28,
+      "int": 0,
       "str": 14,
       "wis": 11
     },
@@ -72558,6 +72909,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -72614,6 +72966,7 @@
       "cha": 1,
       "con": 20,
       "dex": 1,
+      "int": 0,
       "str": 22,
       "wis": 1
     },
@@ -72775,6 +73128,7 @@
       "cha": 1,
       "con": 10,
       "dex": 12,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -74204,7 +74558,9 @@
   "golden_guardian": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -74305,7 +74661,9 @@
   "golem_adamantine_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 36,
       "wis": 11
     },
@@ -74355,7 +74713,9 @@
   "golem_alchemical_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 27,
       "wis": 11
     },
@@ -74404,7 +74764,9 @@
   "golem_behemoth_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 42,
       "wis": 15
     },
@@ -74453,7 +74815,9 @@
   "golem_blood_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 19,
+      "int": 0,
       "str": 14,
       "wis": 14
     },
@@ -74502,7 +74866,9 @@
   "golem_bone_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 18,
       "wis": 10
     },
@@ -74551,7 +74917,9 @@
   "golem_brass_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 32,
       "wis": 13
     },
@@ -74605,7 +74973,9 @@
   "golem_cannon_golem": {
     "abilityScores": {
       "cha": 2,
+      "con": 0,
       "dex": 24,
+      "int": 0,
       "str": 30,
       "wis": 15
     },
@@ -74656,7 +75026,9 @@
   "golem_carrion_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 17,
       "wis": 11
     },
@@ -74707,7 +75079,9 @@
   "golem_clay_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -74755,7 +75129,9 @@
   "golem_clockwork_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 27,
       "wis": 11
     },
@@ -74803,7 +75179,9 @@
   "golem_coral_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -74857,7 +75235,9 @@
   "golem_crystal_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 25,
       "wis": 17
     },
@@ -74906,7 +75286,9 @@
   "golem_dragonhide_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 34,
       "wis": 11
     },
@@ -74955,7 +75337,9 @@
   "golem_equine_bone_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 22,
       "wis": 10
     },
@@ -75001,7 +75385,9 @@
   "golem_flesh_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -75050,6 +75436,7 @@
   "golem_flesh_golem_mythic": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
       "int": 6,
       "str": 22,
@@ -75105,7 +75492,9 @@
   "golem_fossil_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 25,
       "wis": 10
     },
@@ -75153,7 +75542,9 @@
   "golem_glass_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -75202,7 +75593,9 @@
   "golem_gold_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 34,
       "wis": 11
     },
@@ -75250,7 +75643,9 @@
   "golem_ice_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 16,
       "wis": 11
     },
@@ -75298,7 +75693,9 @@
   "golem_inubrix_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 24,
       "wis": 11
     },
@@ -75347,7 +75744,9 @@
   "golem_ioun_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 28,
+      "int": 0,
       "str": 30,
       "wis": 11
     },
@@ -75397,7 +75796,9 @@
   "golem_iron_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 32,
       "wis": 11
     },
@@ -75445,7 +75846,9 @@
   "golem_junk_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -75493,7 +75896,9 @@
   "golem_lead_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 7,
+      "int": 0,
       "str": 26,
       "wis": 11
     },
@@ -75542,7 +75947,9 @@
   "golem_magnetitie_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 27,
       "wis": 12
     },
@@ -75591,7 +75998,9 @@
   "golem_marrowstone_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 20,
       "wis": 11
     },
@@ -75640,6 +76049,7 @@
   "golem_mask_golem": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 17,
       "int": 7,
       "str": 18,
@@ -75691,7 +76101,9 @@
   "golem_mithral_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 24,
+      "int": 0,
       "str": 33,
       "wis": 11
     },
@@ -75740,7 +76152,9 @@
   "golem_noqual_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 36,
       "wis": 11
     },
@@ -75791,7 +76205,9 @@
   "golem_obsidian_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 10,
+      "int": 0,
       "str": 28,
       "wis": 11
     },
@@ -75841,7 +76257,9 @@
   "golem_panthereon": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 24,
       "wis": 15
     },
@@ -75891,7 +76309,9 @@
   "golem_quantium_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 7,
+      "int": 0,
       "str": 40,
       "wis": 11
     },
@@ -75941,7 +76361,9 @@
   "golem_quintessence_golem": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 31,
+      "int": 0,
       "str": 40,
       "wis": 11
     },
@@ -75994,7 +76416,9 @@
   "golem_robot_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 26,
       "wis": 11
     },
@@ -76042,7 +76466,9 @@
   "golem_sand_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 24,
       "wis": 10
     },
@@ -76093,6 +76519,7 @@
   "golem_sentient_wax_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
       "int": 10,
       "str": 14,
@@ -76144,7 +76571,9 @@
   "golem_shadow_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 19,
+      "int": 0,
       "str": 34,
       "wis": 11
     },
@@ -76197,7 +76626,9 @@
   "golem_stone_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 28,
       "wis": 11
     },
@@ -76245,7 +76676,9 @@
   "golem_viridium_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 20,
+      "int": 0,
       "str": 35,
       "wis": 11
     },
@@ -76294,7 +76727,9 @@
   "golem_wax_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 9,
+      "int": 0,
       "str": 14,
       "wis": 11
     },
@@ -76344,7 +76779,9 @@
   "golem_wood_golem": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 18,
       "wis": 17
     },
@@ -76608,6 +77045,7 @@
   "grand_defender": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 9,
       "int": 15,
       "str": 32,
@@ -76711,6 +77149,7 @@
   "gravebound": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 13,
       "int": 11,
       "str": 18,
@@ -76763,7 +77202,9 @@
   "graven_guardian": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 16,
       "wis": 12
     },
@@ -76869,7 +77310,9 @@
   "gravitic_globe": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 30,
       "wis": 1
     },
@@ -76966,6 +77409,7 @@
   "gray_goo": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 30,
       "int": 5,
       "str": 1,
@@ -76975,8 +77419,8 @@
     "acMods": "+10 Dex, +1 dodge, +8 size",
     "alignment": "N",
     "bab": "+19",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "14",
     "creatureType": "construct",
     "defensiveAbilities": "dispersion, swarm traits",
@@ -77026,6 +77470,7 @@
       "cha": 1,
       "con": 26,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -77559,6 +78004,7 @@
       "con": 44,
       "dex": 40,
       "int": 33,
+      "str": 0,
       "wis": 34
     },
     "ac": 47,
@@ -79094,6 +79540,7 @@
   "grim_reaper": {
     "abilityScores": {
       "cha": 26,
+      "con": 0,
       "dex": 30,
       "int": 15,
       "str": 29,
@@ -79149,6 +79596,7 @@
   "grim_reaper_lesser_death": {
     "abilityScores": {
       "cha": 24,
+      "con": 0,
       "dex": 30,
       "int": 15,
       "str": 27,
@@ -79705,6 +80153,7 @@
   "guardian_doll": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 17,
       "int": 13,
       "str": 8,
@@ -79821,6 +80270,7 @@
   "guardian_scroll": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 15,
       "int": 4,
       "str": 14,
@@ -79878,6 +80328,7 @@
   "guecubu": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 18,
       "int": 13,
       "str": 22,
@@ -79992,6 +80443,7 @@
       "cha": 1,
       "con": 24,
       "dex": 11,
+      "int": 0,
       "str": 28,
       "wis": 1
     },
@@ -80268,6 +80720,7 @@
       "cha": 1,
       "con": 18,
       "dex": 1,
+      "int": 0,
       "str": 12,
       "wis": 1
     },
@@ -80918,6 +81371,7 @@
   "hanshepsu": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 18,
       "int": 11,
       "str": 22,
@@ -80969,6 +81423,7 @@
   "harionago": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 20,
       "int": 15,
       "str": 19,
@@ -81074,6 +81529,7 @@
       "cha": 10,
       "con": 20,
       "dex": 12,
+      "int": 0,
       "str": 28,
       "wis": 20
     },
@@ -81623,8 +82079,8 @@
     "acMods": "+6 Dex, +1 dodge, +4 size",
     "alignment": "LE",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "8",
     "creatureType": "vermin",
     "description": "<p><em>This hideous, buzzing cloud of insects is comprised of black and yellow wasps with hungry red eyes.</em></p>\n<p><strong>Description</strong></p>\n<p>Even Hell's fiendish inhabitants know to stay clear of the maddening buzz of hellwasp swarms. While individual hellwasps are mindless, when swarmed together they gain a hive mind that torments the living and the dead alike. Sages and diabolists argue as to why this happens, but a favored explanation is that all hellwasps contain the dispersed soul of some greater devil, scattered and imprisoned by his rivals for infractions lost to mortal knowledge.</p>\n<p>Though intelligent, these swarms are often difficult to understand and reason with. A hellwasp swarm can speak in a fashion with its myriad droning wings. The chatter is often little more than repetitive mantras of insults and the voicing of the twisted and base desires of the swarm. A hellwasp swarm has little use for reason, diplomacy, or discourse in other circumstances, for its desires are as savage as its home plane.</p>",
@@ -81671,6 +82127,7 @@
       "con": 22,
       "dex": 27,
       "int": 31,
+      "str": 0,
       "wis": 20
     },
     "ac": 27,
@@ -82036,6 +82493,7 @@
   "herald_latten_mechanism": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 19,
       "int": 21,
       "str": 29,
@@ -82094,6 +82552,7 @@
   "herald_mothers_maw": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 25,
       "int": 21,
       "str": 33,
@@ -82533,6 +82992,7 @@
   "herald_the_grand_defender": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 9,
       "int": 15,
       "str": 32,
@@ -83382,6 +83842,7 @@
   "herecite_herecite_of_asmodeus": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 19,
       "int": 14,
       "str": 22,
@@ -83819,6 +84280,7 @@
       "cha": 1,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -83826,8 +84288,8 @@
     "acMods": "+2 Dex, +8 Size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "aberration",
     "defensiveAbilities": "corrosive blood (1d4), heat adaptability, swarm traits",
@@ -83986,8 +84448,8 @@
     "acMods": "+3 Dex, +8 dodge, +4 size",
     "alignment": "LN",
     "bab": "+20",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "13",
     "creatureType": "magical beast",
     "defensiveAbilities": "swarm traits",
@@ -84044,8 +84506,8 @@
     "acMods": "+2 Dex, +6 insight, +2 size",
     "alignment": "N",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "8",
     "creatureType": "magical beast",
     "defensiveAbilities": "swarm traits",
@@ -84645,6 +85107,7 @@
   "hollow_one": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 21,
       "int": 16,
       "str": 25,
@@ -84695,6 +85158,7 @@
   "hollow_serpent": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 29,
       "int": 6,
       "str": 25,
@@ -84757,6 +85221,7 @@
   "hollow_serpent_lesser_hollow_serpent": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 19,
       "int": 2,
       "str": 17,
@@ -84807,6 +85272,7 @@
   "homunculus": {
     "abilityScores": {
       "cha": 7,
+      "con": 0,
       "dex": 15,
       "int": 10,
       "str": 8,
@@ -84918,6 +85384,7 @@
       "cha": 2,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -84965,6 +85432,7 @@
       "cha": 1,
       "con": 12,
       "dex": 12,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -84972,8 +85440,8 @@
     "acMods": "+1 Dex, +4 size",
     "alignment": "N",
     "bab": "+1",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "1",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -85017,6 +85485,7 @@
       "cha": 2,
       "con": 21,
       "dex": 19,
+      "int": 0,
       "str": 27,
       "wis": 16
     },
@@ -85793,6 +86262,7 @@
   "huecuva": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 14,
       "int": 4,
       "str": 13,
@@ -85904,7 +86374,9 @@
   "human_skeleton_mythic": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -86071,6 +86543,7 @@
       "cha": 1,
       "con": 20,
       "dex": 5,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -86122,6 +86595,8 @@
       "cha": 1,
       "con": 18,
       "dex": 4,
+      "int": 0,
+      "str": 0,
       "wis": 1
     },
     "ac": 5,
@@ -86232,6 +86707,7 @@
   "hupia": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 21,
       "int": 10,
       "str": 22,
@@ -86706,8 +87182,10 @@
   "ib_shade": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 16,
       "int": 11,
+      "str": 0,
       "wis": 13
     },
     "ac": 17,
@@ -87121,6 +87599,7 @@
   "idol_bone": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 12,
       "int": 7,
       "str": 3,
@@ -87178,6 +87657,7 @@
   "idol_jade": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 17,
       "int": 11,
       "str": 4,
@@ -87235,6 +87715,7 @@
   "idol_stone": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 8,
       "int": 7,
       "str": 12,
@@ -87457,6 +87938,7 @@
       "con": 12,
       "dex": 19,
       "int": 15,
+      "str": 0,
       "wis": 16
     },
     "ac": 18,
@@ -87563,6 +88045,7 @@
       "con": 22,
       "dex": 22,
       "int": 14,
+      "str": 0,
       "wis": 20
     },
     "ac": 33,
@@ -87669,6 +88152,7 @@
   "immured": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 11,
       "int": 5,
       "str": 16,
@@ -87938,6 +88422,7 @@
   "indarugant": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 14,
       "int": 12,
       "str": 31,
@@ -88004,8 +88489,8 @@
     "acMods": "+2 Dex, +4 size",
     "alignment": "NE",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "aberration",
     "defensiveAbilities": "swarm traits",
@@ -88050,6 +88535,7 @@
       "cha": 4,
       "con": 11,
       "dex": 9,
+      "int": 0,
       "str": 3,
       "wis": 12
     },
@@ -88057,8 +88543,8 @@
     "acMods": "-1 Dex, +4 size",
     "alignment": "N",
     "bab": "+1",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "1/2",
     "creatureType": "vermin",
     "defensiveAbilities": "sickening crunch, swarm traits",
@@ -88109,8 +88595,8 @@
     "acMods": "+3 Dex, +1 dodge, +2 size",
     "alignment": "NE",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "aberration",
     "defensiveAbilities": "all-around vision, ruptured membranes, swarm traits",
@@ -89231,7 +89717,9 @@
   "iron_cobra": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 12,
       "wis": 11
     },
@@ -89280,6 +89768,7 @@
   "iron_rhinoceros": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 12,
       "int": 1,
       "str": 28,
@@ -89331,6 +89820,7 @@
   "irradiated_dead": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 16,
       "int": 7,
       "str": 20,
@@ -89381,6 +89871,7 @@
   "isitoq": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 13,
       "int": 7,
       "str": 4,
@@ -89818,6 +90309,7 @@
       "cha": 1,
       "con": 15,
       "dex": 12,
+      "int": 0,
       "str": 10,
       "wis": 10
     },
@@ -89871,6 +90363,7 @@
       "cha": 1,
       "con": 16,
       "dex": 17,
+      "int": 0,
       "str": 12,
       "wis": 10
     },
@@ -89923,6 +90416,7 @@
       "cha": 1,
       "con": 22,
       "dex": 15,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -89975,6 +90469,7 @@
       "cha": 2,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -89982,8 +90477,8 @@
     "acMods": "+1 Dex, +4 size",
     "alignment": "N",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "vermin",
     "description": "<p><em>All but invisible in the water, this foul swarm of fist-sized jellyfish wriggles and writhes, a virtual wall of stinging tentacles.</em></p>\n<p><strong>Description</strong></p>\n<p>Jellyfish often cluster together during springtime or when environmental conditions such as an increase in ocean temperature favor it. When conditions are right, jellyfish shift from being a nuisance to being a menace, if accidentally so, for a jellyfish swarm, unlike more aggressive monstrous kin like the giant jellyfish, comprises not aggressive hunters but rather opportunistic strikers. They do not generally move to attack nearby prey, but their nearly translucent coloration makes it horrifically easy for a creature to swim into a swarm unawares. Once a jellyfish swarm deals damage to a creature, the swarm pursues it for several rounds before giving up the chase. Many aquatic races use jellyfish swarms as defensive guardians, trusting a swarm's lack of interest in moving to keep it stationary for long periods of time.</p>",
@@ -90026,6 +90521,7 @@
       "cha": 1,
       "con": 24,
       "dex": 19,
+      "int": 0,
       "str": 26,
       "wis": 12
     },
@@ -90353,7 +90849,9 @@
   "juggernaut": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 36,
       "wis": 18
     },
@@ -91268,6 +91766,7 @@
       "con": 14,
       "dex": 17,
       "int": 11,
+      "str": 0,
       "wis": 17
     },
     "ac": 16,
@@ -92063,8 +92562,8 @@
     "acMods": "+2 Dex, +4 natural, +2 size",
     "alignment": "CE",
     "bab": "+6",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "monstrous humanoid",
     "defensiveAbilities": "swarm traits",
@@ -92424,6 +92923,7 @@
   "keeper_of_the_yellow_sign": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 15,
       "int": 13,
       "str": 22,
@@ -93063,6 +93563,7 @@
   "kikituk": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 14,
       "int": 12,
       "str": 29,
@@ -94163,6 +94664,7 @@
   "kortash_khain": {
     "abilityScores": {
       "cha": 31,
+      "con": 0,
       "dex": 21,
       "int": 17,
       "str": 13,
@@ -94545,6 +95047,7 @@
   "kurobozu": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 18,
       "int": 10,
       "str": 21,
@@ -96505,6 +97008,7 @@
   "lawgiver": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 12,
       "int": 14,
       "str": 28,
@@ -96665,6 +97169,7 @@
       "cha": 1,
       "con": 14,
       "dex": 12,
+      "int": 0,
       "str": 11,
       "wis": 10
     },
@@ -96716,6 +97221,7 @@
       "cha": 2,
       "con": 15,
       "dex": 18,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -96723,8 +97229,8 @@
     "acMods": "+4 Dex, +4 size",
     "alignment": "N",
     "bab": "+4",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "vermin",
     "description": "<p><em>A mass of wriggling black creatures each the size of a man's finger stirs the stagnant water before enveloping its victim.</em></p>\n<p><strong>Description</strong></p>\n<p>This horrifying cloud of ravenous, blood-draining parasites eschews the stealth of a lone leech's methods in favor of swift and merciless feeding.</p>",
@@ -96766,7 +97272,9 @@
   "leechroot": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 20,
       "wis": 17
     },
@@ -97715,6 +98223,7 @@
   "lich_demilich": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 21,
       "str": 6,
@@ -97769,6 +98278,7 @@
   "lich_forsaken_lich": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 10,
       "int": 13,
       "str": 20,
@@ -97819,6 +98329,7 @@
   "lich_mythic": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 14,
       "int": 15,
       "str": 8,
@@ -98897,6 +99408,7 @@
   "litanu": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 15,
       "str": 27,
@@ -98953,6 +99465,7 @@
       "con": 14,
       "dex": 21,
       "int": 5,
+      "str": 0,
       "wis": 12
     },
     "ac": 18,
@@ -99008,6 +99521,7 @@
       "con": 24,
       "dex": 13,
       "int": 9,
+      "str": 0,
       "wis": 24
     },
     "ac": 8,
@@ -99063,6 +99577,7 @@
   "living_effigy": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 7,
       "int": 13,
       "str": 20,
@@ -99121,6 +99636,8 @@
       "cha": 10,
       "con": 20,
       "dex": 10,
+      "int": 0,
+      "str": 0,
       "wis": 1
     },
     "ac": 6,
@@ -99179,6 +99696,7 @@
       "con": 18,
       "dex": 32,
       "int": 15,
+      "str": 0,
       "wis": 14
     },
     "ac": 28,
@@ -99295,8 +99813,8 @@
     "acMods": "+6 Dex, +1 dodge, +9 natural, +8 size",
     "alignment": "N",
     "bab": "+14",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "11",
     "creatureType": "outsider",
     "defensiveAbilities": "swarm traits",
@@ -99400,7 +99918,9 @@
   "living_wall": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 3,
+      "int": 0,
       "str": 18,
       "wis": 11
     },
@@ -100206,8 +100726,10 @@
   "llorona": {
     "abilityScores": {
       "cha": 24,
+      "con": 0,
       "dex": 25,
       "int": 11,
+      "str": 0,
       "wis": 13
     },
     "ac": 25,
@@ -100308,6 +100830,7 @@
       "cha": 7,
       "con": 13,
       "dex": 15,
+      "int": 0,
       "str": 16,
       "wis": 10
     },
@@ -100359,6 +100882,7 @@
       "cha": 2,
       "con": 10,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -100366,8 +100890,8 @@
     "acMods": "+2 Dex, +8 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -100410,6 +100934,7 @@
       "cha": 2,
       "con": 17,
       "dex": 18,
+      "int": 0,
       "str": 1,
       "wis": 13
     },
@@ -100417,8 +100942,8 @@
     "acMods": "+4 Dex, +8 size",
     "alignment": "N",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "8",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -100636,6 +101161,7 @@
   "lovelorn": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 18,
       "int": 7,
       "str": 19,
@@ -101575,6 +102101,7 @@
       "cha": 1,
       "con": 21,
       "dex": 1,
+      "int": 0,
       "str": 28,
       "wis": 1
     },
@@ -101954,6 +102481,7 @@
   "manananggal": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 17,
       "int": 12,
       "str": 19,
@@ -102575,6 +103103,7 @@
       "cha": 5,
       "con": 21,
       "dex": 18,
+      "int": 0,
       "str": 36,
       "wis": 11
     },
@@ -102625,6 +103154,7 @@
       "cha": 11,
       "con": 16,
       "dex": 13,
+      "int": 0,
       "str": 16,
       "wis": 14
     },
@@ -103896,6 +104426,7 @@
   "melacage": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 20,
       "int": 11,
       "wis": 13
@@ -104757,6 +105288,7 @@
   "minotaur_labyrinth_guardian": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 12,
       "int": 14,
       "str": 25,
@@ -105082,6 +105614,7 @@
       "cha": 3,
       "con": 12,
       "dex": 12,
+      "int": 0,
       "str": 10,
       "wis": 10
     },
@@ -105129,6 +105662,7 @@
   "mirror_man": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 23,
       "int": 15,
       "str": 16,
@@ -105471,6 +106005,7 @@
   "mohrg": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 19,
       "int": 11,
       "str": 21,
@@ -105860,8 +106395,8 @@
     "acMods": "+3 Dex, +2 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "animal",
     "defensiveAbilities": "half damage from weapons, swarm traits",
@@ -106575,6 +107110,7 @@
       "cha": 6,
       "con": 17,
       "dex": 25,
+      "int": 0,
       "str": 18,
       "wis": 13
     },
@@ -106623,6 +107159,7 @@
       "cha": 9,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -106630,8 +107167,8 @@
     "acMods": "+1 Dex, +4 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -107416,6 +107953,7 @@
   "mummy": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 10,
       "int": 6,
       "str": 24,
@@ -107467,6 +108005,7 @@
   "mummy_lord": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 14,
       "int": 10,
       "str": 20,
@@ -107525,6 +108064,7 @@
   "mummy_mythic": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 10,
       "int": 6,
       "str": 26,
@@ -107858,6 +108398,7 @@
   "nachzehrer": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 19,
       "int": 16,
       "str": 28,
@@ -108569,7 +109110,9 @@
   "necrocraft": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -108615,7 +109158,9 @@
   "necrophidius": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 16,
       "wis": 11
     },
@@ -108827,8 +109372,10 @@
   "nemhain": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 26,
       "int": 23,
+      "str": 0,
       "wis": 25
     },
     "ac": 26,
@@ -109226,6 +109773,7 @@
       "con": 22,
       "dex": 25,
       "int": 9,
+      "str": 0,
       "wis": 15
     },
     "ac": 24,
@@ -109614,6 +110162,7 @@
   "nightshade_nightcrawler": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 10,
       "int": 20,
       "str": 41,
@@ -109672,6 +110221,7 @@
   "nightshade_nightprowler": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 20,
       "int": 14,
       "str": 25,
@@ -109730,6 +110280,7 @@
   "nightshade_nightwalker": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 14,
       "int": 20,
       "str": 35,
@@ -109788,6 +110339,7 @@
   "nightshade_nightwave": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 16,
       "int": 22,
       "str": 49,
@@ -109846,6 +110398,7 @@
   "nightshade_nightwing": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 18,
       "int": 18,
       "str": 31,
@@ -110126,6 +110679,7 @@
   "ningyo_undead_ningyo": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 13,
       "int": 5,
       "str": 12,
@@ -110831,8 +111385,10 @@
   "obambo": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 23,
       "int": 19,
+      "str": 0,
       "wis": 18
     },
     "ac": 21,
@@ -110955,8 +111511,8 @@
     "acMods": "+5 Dex, +1 dodge, +4 size",
     "alignment": "CE",
     "bab": "+8",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "7",
     "creatureType": "aberration",
     "defensiveAbilities": "swarm traits",
@@ -111062,6 +111618,7 @@
       "cha": 1,
       "con": 22,
       "dex": 1,
+      "int": 0,
       "str": 14,
       "wis": 1
     },
@@ -114218,6 +114775,7 @@
   "ossumental_ossumental_air": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 9,
       "str": 30,
@@ -114271,6 +114829,7 @@
   "ossumental_ossumental_earth": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 9,
       "str": 30,
@@ -114324,6 +114883,7 @@
   "ossumental_ossumental_fire": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 9,
       "str": 30,
@@ -114378,6 +114938,7 @@
   "ossumental_ossumental_water": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 17,
       "int": 9,
       "str": 30,
@@ -114962,6 +115523,7 @@
       "con": 19,
       "dex": 20,
       "int": 14,
+      "str": 0,
       "wis": 19
     },
     "ac": 22,
@@ -115117,6 +115679,7 @@
   "pale_stranger": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 21,
       "int": 11,
       "str": 17,
@@ -115827,8 +116390,8 @@
     "acMods": "+7 Dex, +2 natural, +4 size",
     "alignment": "N",
     "bab": "+11",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "9",
     "creatureType": "dragon",
     "defensiveAbilities": "swarm traits",
@@ -115872,6 +116435,7 @@
   "petrified_maiden": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 12,
       "int": 9,
       "str": 18,
@@ -116026,6 +116590,7 @@
   "phantom_armor_giant": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 11,
       "int": 7,
       "str": 20,
@@ -116081,6 +116646,7 @@
   "phantom_armor_guardian": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 13,
       "int": 7,
       "str": 14,
@@ -116134,7 +116700,9 @@
   "phantom_armor_hollow_helm": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 12,
       "wis": 10
     },
@@ -116181,6 +116749,7 @@
   "phantom_armor_phantom_lancer": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 15,
       "int": 7,
       "str": 17,
@@ -116282,8 +116851,10 @@
   "pharaonic_guardian": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 25,
       "int": 13,
+      "str": 0,
       "wis": 16
     },
     "ac": 25,
@@ -116632,6 +117203,7 @@
       "cha": 1,
       "con": 15,
       "dex": 10,
+      "int": 0,
       "str": 5,
       "wis": 11
     },
@@ -116675,6 +117247,7 @@
   "pickled_punk": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
       "int": 4,
       "str": 3,
@@ -116839,8 +117412,8 @@
     "acMods": "+3 Dex, +2 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -116895,8 +117468,8 @@
     "acMods": "+2 Dex, +3 natural, +2 size",
     "alignment": "N",
     "bab": "+6",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -117055,8 +117628,8 @@
     "acMods": "+7 Dex, +1 dodge, +8 natural, +2 profane, +4 size",
     "alignment": "NE",
     "bab": "+21",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "17",
     "creatureType": "magical beast",
     "defensiveAbilities": "profane protection, swarm traits, unstoppable",
@@ -117110,8 +117683,8 @@
     "acMods": "+4 Dex, +1 dodge, +8 natural, +8 size",
     "alignment": "NE",
     "bab": "+21",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "15",
     "creatureType": "magical beast",
     "defensiveAbilities": "reform, swarm traits, unstoppable",
@@ -117168,8 +117741,8 @@
     "acMods": "+4 Dex, +1 dodge, +8 natural, +2 size",
     "alignment": "LE",
     "bab": "+16",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "11",
     "creatureType": "magical beast",
     "defensiveAbilities": "reform, swarm traits, unstoppable",
@@ -117274,6 +117847,7 @@
       "cha": 1,
       "con": 24,
       "dex": 11,
+      "int": 0,
       "str": 36,
       "wis": 1
     },
@@ -117382,8 +117956,10 @@
   "polong": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 18,
       "int": 13,
+      "str": 0,
       "wis": 14
     },
     "ac": 19,
@@ -117434,8 +118010,10 @@
   "poltergeist": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 13,
       "int": 5,
+      "str": 0,
       "wis": 12
     },
     "ac": 12,
@@ -117657,7 +118235,9 @@
   "poppet_poppet_small": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
+      "int": 0,
       "str": 12,
       "wis": 5
     },
@@ -117698,7 +118278,9 @@
   "poppet_poppet_tiny": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 8,
       "wis": 5
     },
@@ -118108,7 +118690,9 @@
   "prismatic_orrery": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 25,
       "wis": 10
     },
@@ -118829,6 +119413,7 @@
       "con": 21,
       "dex": 23,
       "int": 16,
+      "str": 0,
       "wis": 16
     },
     "ac": 20,
@@ -118947,6 +119532,7 @@
       "cha": 1,
       "con": 25,
       "dex": 24,
+      "int": 0,
       "str": 26,
       "wis": 16
     },
@@ -119319,6 +119905,7 @@
       "con": 14,
       "dex": 19,
       "int": 15,
+      "str": 0,
       "wis": 18
     },
     "ac": 19,
@@ -119423,8 +120010,10 @@
   "psychic_stalker": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 18,
       "int": 13,
+      "str": 0,
       "wis": 15
     },
     "ac": 20,
@@ -119547,8 +120136,8 @@
     "alignment": "N",
     "aura": "grief (30 ft., DC 24)",
     "bab": "+13",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "11",
     "creatureType": "outsider",
     "defensiveAbilities": "swarm traits",
@@ -120652,6 +121241,7 @@
       "cha": 1,
       "con": 24,
       "dex": 9,
+      "int": 0,
       "str": 32,
       "wis": 1
     },
@@ -120762,8 +121352,10 @@
   "pyrogeist": {
     "abilityScores": {
       "cha": 24,
+      "con": 0,
       "dex": 23,
       "int": 17,
+      "str": 0,
       "wis": 21
     },
     "ac": 23,
@@ -121626,6 +122218,7 @@
       "con": 38,
       "dex": 35,
       "int": 31,
+      "str": 0,
       "wis": 28
     },
     "ac": 44,
@@ -122435,6 +123028,7 @@
       "cha": 1,
       "con": 26,
       "dex": 9,
+      "int": 0,
       "str": 34,
       "wis": 1
     },
@@ -122482,6 +123076,7 @@
   "ragewight": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 14,
       "int": 11,
       "str": 18,
@@ -123533,8 +124128,8 @@
     "acMods": "+2 Dex, +2 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -124148,8 +124743,8 @@
     "acMods": "+2 Dex, +2 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -124346,6 +124941,7 @@
       "cha": 2,
       "con": 25,
       "dex": 20,
+      "int": 0,
       "str": 31,
       "wis": 11
     },
@@ -124395,6 +124991,7 @@
   "reaper_grim_reaper": {
     "abilityScores": {
       "cha": 29,
+      "con": 0,
       "dex": 15,
       "int": 16,
       "str": 24,
@@ -124451,6 +125048,7 @@
   "reaper_minor_reaper": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 19,
       "int": 8,
       "str": 14,
@@ -124885,6 +125483,7 @@
   "retriever": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 16,
       "int": 3,
       "str": 22,
@@ -124940,6 +125539,7 @@
   "revenant": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 17,
       "int": 7,
       "str": 24,
@@ -125263,6 +125863,7 @@
   "robot_annihilator_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
       "int": 14,
       "str": 34,
@@ -125325,6 +125926,7 @@
   "robot_arachnid_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
       "int": 10,
       "str": 9,
@@ -125378,6 +125980,7 @@
   "robot_collector_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
       "int": 12,
       "str": 17,
@@ -125433,6 +126036,7 @@
   "robot_director_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 17,
       "int": 16,
       "str": 22,
@@ -125490,6 +126094,7 @@
   "robot_evaluator_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 21,
       "int": 12,
       "str": 22,
@@ -125542,6 +126147,7 @@
   "robot_gearsman_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 13,
       "int": 10,
       "str": 20,
@@ -125599,6 +126205,7 @@
   "robot_gladiator_robot": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 20,
       "int": 14,
       "str": 25,
@@ -125655,6 +126262,7 @@
   "robot_juggernaut_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
       "int": 12,
       "str": 36,
@@ -125711,6 +126319,7 @@
   "robot_mannequin_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 12,
       "int": 10,
       "str": 15,
@@ -125764,6 +126373,7 @@
   "robot_myrmidon_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
       "int": 12,
       "str": 27,
@@ -125824,6 +126434,7 @@
   "robot_observer_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
       "int": 10,
       "str": 12,
@@ -125881,6 +126492,7 @@
   "robot_observer_robot_swarm": {
     "abilityScores": {
       "cha": 3,
+      "con": 0,
       "dex": 19,
       "int": 11,
       "str": 12,
@@ -125890,8 +126502,8 @@
     "acMods": "+4 Dex, +1 dodge, +6 natural, +2 size",
     "alignment": "N",
     "bab": "+18",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "10",
     "creatureType": "construct",
     "defensiveAbilities": "all-around vision, hardness 10, swarm traits",
@@ -125937,6 +126549,7 @@
   "robot_octopod_mechanic_drone": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 16,
       "int": 15,
       "str": 22,
@@ -125995,6 +126608,7 @@
   "robot_reclamation_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 25,
       "int": 14,
       "str": 22,
@@ -126053,6 +126667,7 @@
   "robot_repair_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
       "int": 10,
       "str": 19,
@@ -126106,6 +126721,7 @@
   "robot_scrapyard_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 8,
       "int": 5,
       "str": 17,
@@ -126158,6 +126774,7 @@
   "robot_surgeon_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 25,
       "int": 14,
       "str": 22,
@@ -126213,6 +126830,7 @@
   "robot_terraformer_robot": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 16,
       "int": 15,
       "str": 20,
@@ -126270,6 +126888,7 @@
   "robot_thought_harvester_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
       "int": 12,
       "str": 22,
@@ -126324,6 +126943,7 @@
   "robot_torturer_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 21,
       "int": 10,
       "str": 8,
@@ -126378,6 +126998,7 @@
   "robot_warden_robot": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 19,
       "int": 11,
       "str": 18,
@@ -126534,6 +127155,7 @@
       "cha": 1,
       "con": 24,
       "dex": 1,
+      "int": 0,
       "str": 30,
       "wis": 1
     },
@@ -126921,6 +127543,7 @@
       "cha": 1,
       "con": 18,
       "dex": 12,
+      "int": 0,
       "str": 14,
       "wis": 10
     },
@@ -126971,6 +127594,7 @@
       "cha": 1,
       "con": 18,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -126978,8 +127602,8 @@
     "acMods": "+2 Dex, +8 size",
     "alignment": "N",
     "bab": "+7",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "7",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -127182,6 +127806,7 @@
   "rune_guardian": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 15,
       "int": 11,
       "str": 6,
@@ -127339,6 +127964,7 @@
   "rust_risen": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 13,
       "int": 5,
       "str": 17,
@@ -129606,6 +130232,7 @@
       "cha": 1,
       "con": 21,
       "dex": 8,
+      "int": 0,
       "str": 18,
       "wis": 1
     },
@@ -129658,6 +130285,7 @@
   "saxra": {
     "abilityScores": {
       "cha": 26,
+      "con": 0,
       "dex": 25,
       "int": 13,
       "str": 36,
@@ -129713,6 +130341,7 @@
   "sayona": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 20,
       "int": 11,
       "str": 13,
@@ -129768,6 +130397,7 @@
       "cha": 2,
       "con": 13,
       "dex": 10,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -129775,8 +130405,8 @@
     "acMods": "+8 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -129822,7 +130452,9 @@
   "scarecrow": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 10,
+      "int": 0,
       "str": 16,
       "wis": 11
     },
@@ -130094,6 +130726,7 @@
       "cha": 2,
       "con": 20,
       "dex": 10,
+      "int": 0,
       "str": 36,
       "wis": 10
     },
@@ -130144,6 +130777,7 @@
       "cha": 2,
       "con": 13,
       "dex": 10,
+      "int": 0,
       "str": 11,
       "wis": 10
     },
@@ -130192,6 +130826,7 @@
       "cha": 2,
       "con": 20,
       "dex": 15,
+      "int": 0,
       "str": 27,
       "wis": 14
     },
@@ -130243,6 +130878,7 @@
       "cha": 2,
       "con": 14,
       "dex": 11,
+      "int": 0,
       "str": 10,
       "wis": 10
     },
@@ -130291,6 +130927,7 @@
       "cha": 2,
       "con": 20,
       "dex": 13,
+      "int": 0,
       "str": 33,
       "wis": 12
     },
@@ -130342,6 +130979,7 @@
       "cha": 2,
       "con": 16,
       "dex": 10,
+      "int": 0,
       "str": 19,
       "wis": 10
     },
@@ -130392,6 +131030,7 @@
       "cha": 2,
       "con": 10,
       "dex": 16,
+      "int": 0,
       "str": 3,
       "wis": 10
     },
@@ -130447,6 +131086,7 @@
       "cha": 9,
       "con": 17,
       "dex": 14,
+      "int": 0,
       "str": 26,
       "wis": 14
     },
@@ -130671,7 +131311,9 @@
   "scythe_glass_swarm": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 25,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -130679,8 +131321,8 @@
     "acMods": "+7 Dex, +4 natural, +4 size",
     "alignment": "N",
     "bab": "+20",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "9",
     "creatureType": "construct",
     "defensiveAbilities": "swarm traits",
@@ -130723,6 +131365,7 @@
   "sea_bonze": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 11,
       "int": 13,
       "str": 30,
@@ -130883,6 +131526,7 @@
       "cha": 1,
       "con": 18,
       "dex": 7,
+      "int": 0,
       "str": 24,
       "wis": 1
     },
@@ -131090,6 +131734,7 @@
       "cha": 15,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -131146,6 +131791,7 @@
       "cha": 2,
       "con": 22,
       "dex": 3,
+      "int": 0,
       "str": 31,
       "wis": 15
     },
@@ -131199,6 +131845,7 @@
       "cha": 2,
       "con": 20,
       "dex": 3,
+      "int": 0,
       "str": 21,
       "wis": 13
     },
@@ -131251,6 +131898,7 @@
       "cha": 2,
       "con": 14,
       "dex": 3,
+      "int": 0,
       "str": 15,
       "wis": 11
     },
@@ -131308,6 +131956,7 @@
       "cha": 9,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 13
     },
@@ -131362,6 +132011,7 @@
       "cha": 2,
       "con": 18,
       "dex": 3,
+      "int": 0,
       "str": 23,
       "wis": 11
     },
@@ -131420,6 +132070,7 @@
       "cha": 2,
       "con": 27,
       "dex": 28,
+      "int": 0,
       "str": 37,
       "wis": 17
     },
@@ -131749,7 +132400,9 @@
   "sentinel_hut": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 25,
       "wis": 11
     },
@@ -132424,7 +133077,9 @@
   "set_guardian": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 13,
+      "int": 0,
       "str": 28,
       "wis": 17
     },
@@ -132703,8 +133358,10 @@
   "shadow": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 14,
       "int": 6,
+      "str": 0,
       "wis": 12
     },
     "ac": 15,
@@ -132867,6 +133524,7 @@
       "cha": 2,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 18,
       "wis": 15
     },
@@ -132913,8 +133571,10 @@
   "shadow_greater_shadow": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 20,
       "int": 6,
+      "str": 0,
       "wis": 12
     },
     "ac": 18,
@@ -133018,6 +133678,7 @@
   "shadow_rat": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 15,
       "int": 2,
       "str": 6,
@@ -133073,6 +133734,7 @@
   "shadow_rat_swarm": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 15,
       "int": 2,
       "str": 6,
@@ -133082,8 +133744,8 @@
     "acMods": "+2 Dex, +2 size",
     "alignment": "NE",
     "bab": "+4",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "undead",
     "defensiveAbilities": "half damage from piercing and slashing, incorporeal form, shadow blend, swarm traits",
@@ -133567,6 +134229,7 @@
       "cha": 1,
       "con": 23,
       "dex": 6,
+      "int": 0,
       "str": 22,
       "wis": 1
     },
@@ -134132,6 +134795,7 @@
   "shell_sentinel": {
     "abilityScores": {
       "cha": 6,
+      "con": 0,
       "dex": 19,
       "int": 3,
       "str": 14,
@@ -134248,6 +134912,7 @@
   "shenzuzhou": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 17,
       "int": 6,
       "str": 28,
@@ -134431,6 +135096,7 @@
   "ship_in_a_bottle--ship_in_a_bottle": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 15,
       "int": 5,
       "str": 12,
@@ -134482,6 +135148,7 @@
   "ship_in_a_bottle_bottled_armada": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 17,
       "int": 5,
       "str": 16,
@@ -134491,8 +135158,8 @@
     "acMods": "+3 armor, +3 Dex, +2 size",
     "alignment": "N",
     "bab": "+10",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "construct",
     "description": "<p><em>A fleet of miniature ships, each secure in a glass bottle, flies through the air. The ships move as one, coordinating their attacks.</em></p>\n<p><strong>Description</strong></p>\n<p>A ship in a bottle signifies patience and devotion. Parts are assembled through an obstinate hole to create the illusion of something impossible. The average model maker devotes months of delicate handling and blinding eyestrain to its creation. Most ships in bottles are built by sea captains and modeled after their vessels. As the devotion of a captain to his ship compares to that of a marriage, a ship in a bottle could be seen as the offspring of that relationship. This devotion is palpable well beyond the Material Plane.</p>\n<p>Water sprites, tiny elemental spirits from the Plane of Water, see boats as perversions enabling landlubbers' insistence on venturing where they do not belong. These water spirits commandeer ships in bottles and sail them through the air to chase off the sailors who invade the high seas. Even if the ship in a bottle is destroyed, the water spirit at the helm claims victory, having effectively forced a captain to destroy his offspring.</p>\n<p>A ship in a bottle is about 1 foot long and weighs about 5 pounds.</p>\n<p>Model ships in bottles stand prominently on shelves in the quarters of captains and admirals, usually made to perfectly replicate their creators' ships. Once brought to life by a water spirit, a ship in a bottle maneuvers through the air on waves of mist. The strings of its miniature ballistae winch with enough tension to fire, and the water spirit turns a tribute into something that is both a weapon and a parody at once.</p>\n<p>Not all ships in bottles are captained willingly. Captains or admirals who desire more dramatic tributes to the ships they have commanded sometimes have mundane ships in bottles seemingly brought to life via magic. Through either great devotion or greater gold, they gain access to the magic necessary to bind water spirits to their model ships. The magic binding a water spirit to a ship in a bottle also enchants the elemental spirit into believing it is the captain and crew of a typical vessel. Magically bound water spirits follow the orders of either the caster who bound them or the maker of the ship in a bottle, treating him or her as their admiral.</p>\n<p><strong>Habitat</strong></p>\n<p>A ship in a bottle's life is on the high seas, and its water spirit captain sets sail toward the nearest body of water. Its mission is to seek and destroy land creatures on the seas, and tales of ships in bottles' voyages rarely speak of glory. When a ship in a bottle manages to survive long enough to log journeys, what can be extrapolated from its miniscule logbook makes for fascinating insight into the elemental mind. The ways in which the water spirit captain justifies the world as seen from its viewpoint reads like a mix of mythology and a child's bathtime story.</p>\n<p>The spirit inhabiting this construct determines the nature of the crew and replicates tiny sailors on deck. These are solely to unnerve onlookers, as the spirit operates the ship in a bottle's sails and weaponry hydraulically. A water spirit magically bound to a ship in a bottle agains its will often crews the vessel with manifested sailors based on the bottle's owner, or his descriptions of the original ship's crew.</p>\n<p>A ship in a bottle sails alone only when it has no other choice, and usually welcomes the opportunity to join, form, or lead a fleet with other water spirits, flying tiny flags designed seemingly at random. Usually unbound water spirits captain all the ships in a bottled armada, although sometimes an unbound water spirit takes advantage of naive bound water spirits.</p>\n<p>A chance meeting between individual ships in bottles is not the only manner in which fleets form. Water spirits sometimes conspire to commandeer multiple ships in bottles together, and nautical museums have reported dozens of ships in bottles flying off shelves and out to sea.</p>\n<p>See Ship in a Bottle for information on how to construct one, and on how to use one as a haunt.</p>",
@@ -134534,7 +135201,9 @@
   "ship_sentinel": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 21,
+      "int": 0,
       "str": 19,
       "wis": 23
     },
@@ -134914,6 +135583,7 @@
   "shredskin": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 15,
       "int": 6,
       "str": 10,
@@ -135193,6 +135863,7 @@
   "siabrae": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 9,
       "int": 12,
       "str": 12,
@@ -135536,6 +136207,7 @@
       "cha": 3,
       "con": 18,
       "dex": 19,
+      "int": 0,
       "str": 30,
       "wis": 13
     },
@@ -135649,6 +136321,7 @@
       "con": 18,
       "dex": 18,
       "int": 9,
+      "str": 0,
       "wis": 15
     },
     "ac": 19,
@@ -135768,7 +136441,7 @@
     "cmd": "12",
     "cr": "1",
     "creatureType": "fey",
-    "description": "<p><em>This dark-furred creature wielding a horn bow looks like a burly humanoid with the head and hooves of a mountain goat.</em></p>\n<p><strong>Description</strong></p>\n<p>Because of their mighty horns, cloven hooves, and aggressively territorial behavior, skaprauns are often mistaken for hellspawn or other minions of evil. Although these fey actually have a deep sense of honor, even those who know them for what they are generally view them with suspicion - their stubbornness and isolationist traditions leave little room for alliances or friendships with other creatures. Skaprauns stand 3-1/2 feet tall and weigh 60 pounds.</p>\n<p><strong>Ecology</strong></p>\n<p>Much like the animals that they resemble, skaprauns have beards, short tails, and long, curved horns. Their fur has a fine, woolly layer and a longer layer of hollow guard hairs, offering protection against wind and cold temperatures. Their feet have inner pads and sharp dewclaws to prevent slipping, and their cloven hooves can spread apart to ensure a better grip on uneven surfaces.</p>\n<p>Skaprauns are mainly herbivorous, but they supplement their diet with meat from animals they hunt and with clay to obtain minerals. They eat animals primarily for ritualistic purposes rather than out of necessity. Their main purposes for hunting are to maintain balanced animal populations within their territory, to obtain raw materials such as bone and sinew for building tools and weapons, and to hone their combat tactics.</p>\n<p>Although skaprauns have mortal lifespans averaging 18 years, they are in a sense immortal. The death of a skapraun triggers a form of reincarnation that occurs inside the body of the dead skapraun. The new skapraun leeches proteins and other nutrients from its precursor's body to build its own. When the newborn skapraun crawls out - a process that takes roughly 4 weeks - only a withered, fragile husk remains of the precursor's body. The horns of the precursor remain fully intact, however.</p>\n<p>A newborn skapraun is hairless, hornless, and nearly helpless, but it learns to walk within 5 minutes of its birth. The skapraun remembers nothing of its former life, but it instinctively knows to collect the horns of its precursor and protect them at all costs so it can later build a bow from them. A skapraun usually reaches full maturity within 2 months of its birth, but it may take longer if the precursor's body was badly damaged.</p>\n<p>A skapraun is not identical to the one from which it was born, but its psyche and physique are always shaped in some way by the decisions its precursor made - and particularly by how the precursor met its end.</p>\n<p><strong>Habitat</strong></p>\n<p>Skaprauns make their homes in rocky, mountainous areas where their physique gives them a distinct advantage over less agile beings. They live almost exclusively above the treeline, where their enemies have less of a chance to find shelter from their arrows. However, the territory of a skapraun tribe extends far below the treeline; the creatures hunt and gather plants and other resources in these lower regions.</p>\n<p>To skaprauns, the concept of holding the higher ground is a central cultural aspect and a matter of great pride, and it also makes them fiercely territorial. They often do not allow any other intelligent beings to inhabit a higher location on the same mountain and do not tolerate intruders near their homes, even travelers who just passing through. However, skaprauns do not usually resort to violence unless stern warnings fail to remove the threat.</p>\n<p>While the inhospitable terrain skaprauns live in is enough to keep most intruders away, they take great care to fortify the slopes of their mountain homes against attacks. They build traps in natural choke points and prepare many defensive fighting positions from which they can shower any attacker with a rain of arrows. The defensive positions have rocks piled as low walls, camouflaged to look like naturally occurring piles of rubble. These are usually difficult to reach from below, but if the enemies are particularly mobile, the skapraun sentries retreat into another defensive position farther up the mountain rather than risking a melee that may go against them.</p>\n<p>When a tribe of skaprauns ends up in a prolonged conflict, the fey also employ offensive tactics that mostly involve quick hit-and-run attacks or feigned retreats in order to lead the enemy into an ambush. They also study weather patterns and use the treacherous mists of the mountains to their advantage, advancing when the mists rise and retreating when they recede.</p>\n<p>Skapraun chieftains are born from the deaths of heroic individuals. The chieftains often have unusual physical traits that marks their births, such as very large horns, snow-white fur, or a greater stature. Skapraun leaders often take class levels in barbarian, druid, hunter, oracle, ranger, or shaman.</p>\n<p>The birth of twins is considered a very auspicious sign in skapraun society. It is the only way in which a skapraun tribe can grow, and the twins are often uniquely gifted with oracular powers. Each inherits one of the precursor's horns and builds a spear instead of the usual recurve bow. These twin-oracles often speak in unison and seem to share a single mind. Any later generations born of the twin-oracles are usually normal skaprauns, however.</p>\n<p>On the bottom rung of skapraun society are arkas-outcasts who are allowed to perform only the most menial tasks within a tribe. A skapraun becomes an arka if it loses and cannot recover its weapon. Similarly, a skapraun who for some reason cannot extract its precursor's horns or make a weapon out of them is marked an arka. Rather than facing the shame of not being considered a warrior, it is common for an arka to go on a self-imposed exile. Over time, these lone skaprauns lose their supernatural connection to nature, including their ability to reincarnate. They may find themselves in the company of humanoid creatures, getting along best with dwarves, perhaps because of dwarves' similarly dour dispositions and love of mountains.</p>\n<p><strong>Skapraun Traps</strong></p>\n<p>The following are examples of traps favored by skaprauns.</p>\n<p><strong>Scree Slide Trap - CR 1</strong>   <strong>Type</strong> mechanical; Perception DC 20; Disable Device DC 20   <em>Effects</em>   <strong>Trigger</strong> location; <strong>Reset</strong> repair   <strong>Effect</strong> CMB +10 check (vs. target's CMD; target falls prone); multiple targets (all targets in a 10-ft.-square area); for every 5 by which the attack exceeds the CMD, the target also slides 5 ft. down the slope</p>\n<p><em>Rockfall Trap - CR 2</em>   <strong>Type</strong> mechanical; Perception DC 20; Disable Device DC 20   <em>Effects</em>   <strong>Trigger</strong> location; <strong>Reset</strong> repair   <strong>Effect</strong> Atk +10 melee (2d6); multiple targets (all targets in a 10-ft.-square area); affected squares are treated as dense rubble</p>",
+    "description": "<p><em>This dark-furred creature wielding a horn bow looks like a burly humanoid with the head and hooves of a mountain goat.</em></p>\n<p><strong>Description</strong></p>\n<p>Because of their mighty horns, cloven hooves, and aggressively territorial behavior, skaprauns are often mistaken for hellspawn or other minions of evil. Although these fey actually have a deep sense of honor, even those who know them for what they are generally view them with suspicion - their stubbornness and isolationist traditions leave little room for alliances or friendships with other creatures. Skaprauns stand 3-1/2 feet tall and weigh 60 pounds.</p>\n<p><strong>Ecology</strong></p>\n<p>Much like the animals that they resemble, skaprauns have beards, short tails, and long, curved horns. Their fur has a fine, woolly layer and a longer layer of hollow guard hairs, offering protection against wind and cold temperatures. Their feet have inner pads and sharp dewclaws to prevent slipping, and their cloven hooves can spread apart to ensure a better grip on uneven surfaces.</p>\n<p>Skaprauns are mainly herbivorous, but they supplement their diet with meat from animals they hunt and with clay to obtain minerals. They eat animals primarily for ritualistic purposes rather than out of necessity. Their main purposes for hunting are to maintain balanced animal populations within their territory, to obtain raw materials such as bone and sinew for building tools and weapons, and to hone their combat tactics.</p>\n<p>Although skaprauns have mortal lifespans averaging 18 years, they are in a sense immortal. The death of a skapraun triggers a form of reincarnation that occurs inside the body of the dead skapraun. The new skapraun leeches proteins and other nutrients from its precursor's body to build its own. When the newborn skapraun crawls out - a process that takes roughly 4 weeks - only a withered, fragile husk remains of the precursor's body. The horns of the precursor remain fully intact, however.</p>\n<p>A newborn skapraun is hairless, hornless, and nearly helpless, but it learns to walk within 5 minutes of its birth. The skapraun remembers nothing of its former life, but it instinctively knows to collect the horns of its precursor and protect them at all costs so it can later build a bow from them. A skapraun usually reaches full maturity within 2 months of its birth, but it may take longer if the precursor's body was badly damaged.</p>\n<p>A skapraun is not identical to the one from which it was born, but its psyche and physique are always shaped in some way by the decisions its precursor made - and particularly by how the precursor met its end.</p>\n<p><strong>Habitat</strong></p>\n<p>Skaprauns make their homes in rocky, mountainous areas where their physique gives them a distinct advantage over less agile beings. They live almost exclusively above the treeline, where their enemies have less of a chance to find shelter from their arrows. However, the territory of a skapraun tribe extends far below the treeline; the creatures hunt and gather plants and other resources in these lower regions.</p>\n<p>To skaprauns, the concept of holding the higher ground is a central cultural aspect and a matter of great pride, and it also makes them fiercely territorial. They often do not allow any other intelligent beings to inhabit a higher location on the same mountain and do not tolerate intruders near their homes, even travelers who just passing through. However, skaprauns do not usually resort to violence unless stern warnings fail to remove the threat.</p>\n<p>While the inhospitable terrain skaprauns live in is enough to keep most intruders away, they take great care to fortify the slopes of their mountain homes against attacks. They build traps in natural choke points and prepare many defensive fighting positions from which they can shower any attacker with a rain of arrows. The defensive positions have rocks piled as low walls, camouflaged to look like naturally occurring piles of rubble. These are usually difficult to reach from below, but if the enemies are particularly mobile, the skapraun sentries retreat into another defensive position farther up the mountain rather than risking a melee that may go against them.</p>\n<p>When a tribe of skaprauns ends up in a prolonged conflict, the fey also employ offensive tactics that mostly involve quick hit-and-run attacks or feigned retreats in order to lead the enemy into an ambush. They also study weather patterns and use the treacherous mists of the mountains to their advantage, advancing when the mists rise and retreating when they recede.</p>\n<p>Skapraun chieftains are born from the deaths of heroic individuals. The chieftains often have unusual physical traits that marks their births, such as very large horns, snow-white fur, or a greater stature. Skapraun leaders often take class levels in barbarian, druid, hunter, oracle, ranger, or shaman.</p>\n<p>The birth of twins is considered a very auspicious sign in skapraun society. It is the only way in which a skapraun tribe can grow, and the twins are often uniquely gifted with oracular powers. Each inherits one of the precursor's horns and builds a spear instead of the usual recurve bow. These twin-oracles often speak in unison and seem to share a single mind. Any later generations born of the twin-oracles are usually normal skaprauns, however.</p>\n<p>On the bottom rung of skapraun society are arkas-outcasts who are allowed to perform only the most menial tasks within a tribe. A skapraun becomes an arka if it loses and cannot recover its weapon. Similarly, a skapraun who for some reason cannot extract its precursor's horns or make a weapon out of them is marked an arka. Rather than facing the shame of not being considered a warrior, it is common for an arka to go on a self-imposed exile. Over time, these lone skaprauns lose their supernatural connection to nature, including their ability to reincarnate. They may find themselves in the company of humanoid creatures, getting along best with dwarves, perhaps because of dwarves' similarly dour dispositions and love of mountains.</p>\n<p><strong>Skapraun Traps</strong></p>\n<p>The following are examples of traps favored by skaprauns.</p>\n<p><strong>Scree Slide Trap</strong><br /><strong>CR</strong> 1<br /><strong>Type</strong> mechanical<br /><strong>Perception DC</strong> 20<br /><strong>Disable Device DC</strong> 20<br /><strong>Trigger</strong> location<br /><strong>Effect</strong> CMB +10 check (vs. target's CMD; target falls prone); multiple targets (all targets in a 10-ft.-square area); for every 5 by which the attack exceeds the CMD, the target also slides 5 ft. down the slope</p>\n<p><strong>Rockfall Trap</strong><br /><strong>CR</strong> 2<br /><strong>Type</strong> mechanical<br /><strong>Perception DC</strong> 20<br /><strong>Disable Device DC</strong> 20<br /><strong>Trigger</strong> location<br /><strong>Effect</strong> Atk +10 melee (2d6); multiple targets (all targets in a 10-ft.-square area); affected squares are treated as dense rubble</p>",
     "dr": "2/cold iron",
     "environment": "temperate or cold mountains",
     "feats": "Point-Blank Shot, Rapid Shot",
@@ -135808,7 +136481,9 @@
   "skeleton_armored_ogre_skeleton": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 10,
+      "int": 0,
       "str": 21,
       "wis": 10
     },
@@ -135852,7 +136527,9 @@
   "skeleton_four_armed_mudra_skeleton": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 15,
       "wis": 10
     },
@@ -135894,7 +136571,9 @@
   "skeleton_multiplying_t_rex_skeleton": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 32,
       "wis": 10
     },
@@ -135940,6 +136619,7 @@
   "skeleton_skeletal_mage": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 15,
       "int": 16,
       "str": 12,
@@ -135993,7 +136673,9 @@
   "skeleton_skeletal_mount": {
     "abilityScores": {
       "cha": 10,
+      "con": 0,
       "dex": 20,
+      "int": 0,
       "str": 20,
       "wis": 10
     },
@@ -136142,6 +136824,7 @@
       "cha": 1,
       "con": 20,
       "dex": 9,
+      "int": 0,
       "str": 10,
       "wis": 1
     },
@@ -136190,7 +136873,9 @@
   "skinstitch": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 10,
+      "int": 0,
       "str": 19,
       "wis": 11
     },
@@ -136452,6 +137137,7 @@
   "skull_ripper": {
     "abilityScores": {
       "cha": 12,
+      "con": 0,
       "dex": 16,
       "int": 5,
       "str": 22,
@@ -136829,6 +137515,7 @@
       "cha": 1,
       "con": 21,
       "dex": 8,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -137043,8 +137730,10 @@
   "smoke_sentinel": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 21,
       "int": 10,
+      "str": 0,
       "wis": 20
     },
     "ac": 20,
@@ -137099,6 +137788,7 @@
       "con": 12,
       "dex": 15,
       "int": 8,
+      "str": 0,
       "wis": 13
     },
     "ac": 15,
@@ -137355,8 +138045,8 @@
     "acMods": "+2 Dex, +1 natural, +2 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -137411,8 +138101,8 @@
     "acMods": "+3 Dex, +2 natural, +2 size",
     "alignment": "N",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "animal",
     "defensiveAbilities": "swarm traits",
@@ -137613,6 +138303,7 @@
       "cha": 2,
       "con": 17,
       "dex": 13,
+      "int": 0,
       "str": 16,
       "wis": 11
     },
@@ -137660,6 +138351,7 @@
       "cha": 2,
       "con": 15,
       "dex": 15,
+      "int": 0,
       "str": 12,
       "wis": 11
     },
@@ -137971,6 +138663,7 @@
   "soulbound_doll": {
     "abilityScores": {
       "cha": 9,
+      "con": 0,
       "dex": 14,
       "int": 11,
       "str": 7,
@@ -138028,6 +138721,7 @@
   "soulbound_mannequin": {
     "abilityScores": {
       "cha": 9,
+      "con": 0,
       "dex": 16,
       "int": 11,
       "str": 18,
@@ -138081,6 +138775,7 @@
   "soulbound_shell": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 13,
       "int": 20,
       "str": 13,
@@ -138134,8 +138829,10 @@
   "soulpierced": {
     "abilityScores": {
       "cha": 27,
+      "con": 0,
       "dex": 34,
       "int": 15,
+      "str": 0,
       "wis": 19
     },
     "ac": 31,
@@ -138295,6 +138992,7 @@
   "spartolos": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 14,
       "int": 11,
       "str": 19,
@@ -138585,8 +139283,10 @@
   "spectre": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 16,
       "int": 14,
+      "str": 0,
       "wis": 16
     },
     "ac": 15,
@@ -138691,6 +139391,7 @@
   "spellscar_fext": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 16,
       "int": 8,
       "str": 25,
@@ -139119,6 +139820,7 @@
       "cha": 2,
       "con": 10,
       "dex": 15,
+      "int": 0,
       "str": 5,
       "wis": 10
     },
@@ -139170,6 +139872,7 @@
       "cha": 11,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 10,
       "wis": 12
     },
@@ -139276,6 +139979,7 @@
       "cha": 2,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 19,
       "wis": 10
     },
@@ -139327,6 +140031,7 @@
       "cha": 2,
       "con": 12,
       "dex": 15,
+      "int": 0,
       "str": 10,
       "wis": 10
     },
@@ -139374,6 +140079,7 @@
       "cha": 2,
       "con": 12,
       "dex": 17,
+      "int": 0,
       "str": 11,
       "wis": 10
     },
@@ -139422,6 +140128,7 @@
       "cha": 2,
       "con": 24,
       "dex": 13,
+      "int": 0,
       "str": 35,
       "wis": 10
     },
@@ -139473,6 +140180,7 @@
       "cha": 2,
       "con": 22,
       "dex": 13,
+      "int": 0,
       "str": 41,
       "wis": 10
     },
@@ -139575,6 +140283,7 @@
       "cha": 2,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 21,
       "wis": 12
     },
@@ -139626,6 +140335,7 @@
       "cha": 2,
       "con": 10,
       "dex": 21,
+      "int": 0,
       "str": 3,
       "wis": 10
     },
@@ -139677,6 +140387,7 @@
       "cha": 2,
       "con": 10,
       "dex": 17,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -139684,8 +140395,8 @@
     "acMods": "+3 Dex, +4 size",
     "alignment": "N",
     "bab": "+1",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "1",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -140117,8 +140828,8 @@
     "acMods": "+3 Dex, +1 dodge, +4 size",
     "alignment": "CN",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "fey",
     "defensiveAbilities": "swarm traits",
@@ -140987,8 +141698,8 @@
     "acMods": "+1 Dex, +1 dodge, +20 natural, +2 size",
     "alignment": "CN",
     "bab": "+24",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "19",
     "creatureType": "outsider",
     "description": "<p><em>Stones jump and roll as if moved by an earthquake that affects nothing else around it. A wave of disturbed earth and rock follows behind them.</em></p>\n<p><strong>Description</strong></p>\n<p>Sturzstromers, also known as living landslides, are the elemental incarnations of earth in motion, from crushing rockfalls to landscape-altering avalanches. A sturzstromer consists of hundreds of stones, each moving of its own volition. When at rest, the stones lie atop one another; when the sturzstromer moves, the stones roll and churn, drawing smaller pebbles and dirt into their mass. Some observers are able to discern faces in the textures and colors of these rocks.</p>\n<p>The individual rocks that compose a sturzstromer are roughly a foot in diameter, though often irregularly shaped, and weigh approximately 80 pounds each. Altogether, a sturzstromer weighs around 12 tons, and when formed into a pile, the peak reaches 5 feet high.</p>\n<p>A sturzstromer consists of several hundred rocks each able to move independently. It is unclear to scholars whether a sturzstromer is made up of a mob of tiny elementals working in unison, or whether it is a single elemental spirit divided among countless bodies. Some sages speculate that when a powerful being of elemental earth is destroyed, its shattered remains reanimate in the form of a sturzstromer.</p>\n<p>A sturzstromer can be composed of any sort of common rock, though all of its constituent stones will be of the same type. The type of rock invariably matches a type common to the area where the creature lives. A sturzstromer that has lost stones (often due to damage) can replace them with stones from its environment, infusing them with the same elemental spirit that animates the sturzstromer.</p>\n<p><strong>Habitat</strong></p>\n<p>Sturzstromers dwell in only the largest caverns of the Elemental Plane of Earth. Here they can spend decades, even centuries, raising mountains of earth and stone, only to bring them crashing to the ground in the blink of an eye. Although strurzstromers do not seek out companions, other earth elementals are sometimes drawn to them, aiding the living landslide in its creative and destructive endeavors. Some monastic oreads and shaitans view the sturzstromer's efforts as a metaphor for sublimation and catharsis. Due to how long it takes for sturzstromers to build their mountains, their constructed landscapes often become inhabited, usually by creatures unaware of the inevitable catastrophe.</p>\n<p>A sturzstromer is unlikely to travel to the Material Plane intentionally or even by accident. Those that exist on Golarion were conjured in ages past by powerful ritual magic. Whether to cause mayhem or to accelerate entropy, cultists of Ayrzul, Groetus, and Rovagug have called sturzstromers or attempted to magically dominate those previously conjured. Living landslides do not take well to being controlled, and this has been the downfall of many cults.</p>\n<p>Though others may see them as a destructive force of nature, sturzstromers view themselves as artists creating beauty in the rise and (especially) fall of mountains.</p>\n<p><strong>Variant Struzstromers</strong></p>\n<p>Sturzstromers can form from any sort of stone, from sedimentary to igneous. Some sturzstromers contain traces of cold iron or silver ore, allowing them to overcome the corresponding damage reduction. The following variants emerge from those regions where two Elemental Planes overlap.</p>\n<p><strong>Glacial:</strong> Though similar in many ways to a true sturzstromer, a glacial sturzstromer is composed of chunks of ice and snow. Hailing from the border between the Elemental Planes of Air and Water, they are found only upon snowy peaks on the Material Plane. A glacial sturzstromer has the same statistics as a normal sturzstromer except as follows: It loses the earth subtype and gains the cold and water subtypes. It loses all energy resistance, but it gains immunity to cold and vulnerability to fire. A glacial sturzstromer can use its landslide ability after taking either fire or sonic damage, and its mountaineer ability applies to snow and ice instead of rocky terrain. It speaks Auran and Aquan instead of Terran, and can use its stone tell ability to speak with snow and ice instead of stone.</p>\n<p><strong>Pyroclastic:</strong> Dwelling near the border between the Elemental Planes of Earth and Fire, pyroclastic sturzstromers can only be called to the Material Plane from active volcanoes. Though other sturzstromers may consist of volcanic rock, pyroclastic sturzstromers retain molten heat. A pyroclastic sturzstromer has the same statistics as a normal sturzstromer except as follows: It gains the fire subtype in addition to the earth subtype. It loses all energy resistance but gains immunity to fire and vulnerability to cold. Its attacks, including avalanches it creates, deal 2d6 fewer points of bludgeoning damage, but deal an additional 2d6 fire damage plus burn (2d6, DC 30). A pyroclastic sturzstromer can use its landslide ability after taking either cold or sonic damage. It speaks Ignan in addition to Terran.</p>",
@@ -141155,8 +141866,8 @@
     "acMods": "+4 Dex, +1 dodge, +6 natural, +2 size",
     "alignment": "N",
     "bab": "+7",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "magical beast",
     "defensiveAbilities": "half damage from slashing and piercing weapons, swarm traits",
@@ -141702,6 +142413,7 @@
   "swamp_mummy": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 12,
       "int": 6,
       "str": 20,
@@ -142343,7 +143055,9 @@
   "taotieh": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 15,
+      "int": 0,
       "str": 30,
       "wis": 14
     },
@@ -142510,6 +143224,7 @@
   "tatterlorn": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 19,
       "int": 11,
       "str": 22,
@@ -142561,7 +143276,9 @@
   "tattoo_guardian": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 17,
+      "int": 0,
       "str": 14,
       "wis": 12
     },
@@ -142717,7 +143434,9 @@
   "taxidermic_grizzly_bear": {
     "abilityScores": {
       "cha": 3,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 19,
       "wis": 10
     },
@@ -142821,6 +143540,7 @@
   "tekenu": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 19,
       "int": 2,
       "str": 11,
@@ -142981,6 +143701,7 @@
       "cha": 1,
       "con": 19,
       "dex": 10,
+      "int": 0,
       "str": 26,
       "wis": 15
     },
@@ -143240,6 +143961,7 @@
       "cha": 7,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -143247,8 +143969,8 @@
     "acMods": "+2 Dex, +8 size",
     "alignment": "N",
     "bab": "+7",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "6",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -143290,6 +144012,7 @@
   "terra_cotta_soldier": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 16,
       "int": 1,
       "str": 16,
@@ -143393,6 +144116,7 @@
   "thassilonian_sentinel_bronze_sentinel": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 16,
       "int": 1,
       "str": 18,
@@ -143444,6 +144168,7 @@
   "thassilonian_sentinel_iron_sentinel": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 18,
       "int": 1,
       "str": 22,
@@ -143496,6 +144221,7 @@
   "thassilonian_sentinel_ivory_sentinel": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 23,
       "int": 1,
       "str": 21,
@@ -143547,6 +144273,7 @@
   "thassilonian_sentinel_marble_sentinel": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 16,
       "int": 1,
       "str": 20,
@@ -143919,6 +144646,7 @@
   "the_whispering_tyrant": {
     "abilityScores": {
       "cha": 28,
+      "con": 0,
       "dex": 19,
       "int": 36,
       "str": 14,
@@ -144362,6 +145090,7 @@
       "cha": 13,
       "con": 22,
       "dex": 11,
+      "int": 0,
       "str": 30,
       "wis": 17
     },
@@ -144837,7 +145566,9 @@
   "tiberolith": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 11,
+      "int": 0,
       "str": 26,
       "wis": 11
     },
@@ -144894,6 +145625,7 @@
       "cha": 2,
       "con": 15,
       "dex": 10,
+      "int": 0,
       "str": 11,
       "wis": 11
     },
@@ -144942,6 +145674,7 @@
       "cha": 1,
       "con": 16,
       "dex": 14,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -144949,8 +145682,8 @@
     "acMods": "+2 Dex, +3 natural, +8 size",
     "alignment": "N",
     "bab": "+12",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "9",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -144990,6 +145723,7 @@
   "tidewretch": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 14,
       "int": 7,
       "str": 16,
@@ -145252,6 +145986,7 @@
   "tikoloshe": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 15,
       "int": 8,
       "str": 14,
@@ -145715,6 +146450,7 @@
       "cha": 3,
       "con": 27,
       "dex": 24,
+      "int": 0,
       "str": 44,
       "wis": 11
     },
@@ -145763,6 +146499,7 @@
   "tiyanak": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 20,
       "int": 9,
       "str": 12,
@@ -146202,7 +146939,9 @@
   "tophet": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 8,
+      "int": 0,
       "str": 26,
       "wis": 12
     },
@@ -146257,6 +146996,7 @@
       "cha": 2,
       "con": 5,
       "dex": 15,
+      "int": 0,
       "str": 3,
       "wis": 14
     },
@@ -146312,8 +147052,8 @@
     "acMods": "+2 Dex, +1 dodge, +2 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "vermin",
     "description": "<p><strong>Description</strong></p>\n<p>Torbles (called \"chordoplasms\" by scholars of strange fauna and \"ooze bugs\" by many others) are strange and fascinating creatures, curious in ways beyond what their simple forms might suggest. These strangely colored creatures resemble a cross between a tiny ooze and an insect. They typically have a bulbous, beetle-like translucent body, six legs, and long eyestalks with primitive sensory knobs on the end. Usually they take on green, gray, or pink shades, though they may be any color. Older torbles often tend toward the colors of large ooze predators such as ochre jellies, black puddings, or the colorless gelatinous cubes, though any relationship between them is unclear. The creature's interior may be clear or cloudy, and has the same consistency and properties of the fluid that surrounds the brains of lower animals. After the creature feeds, however, its color temporarily changes to match the color of its meal - which sometimes remains visible for hours. Although a torble has no true organs, it has a stiff bundle of fibrous nerve tissue running the length of its body that helps hold its shape. When it rests, it retracts its antennae and legs into its body, similar to how a snail or slug withdraws its eyestalks when threatened.</p>\n<p>A typical ooze bug is about 7 inches long and 5 inches wide, and weighs about 1 pound.</p>\n<p><strong>Torble Familiars</strong></p>\n<p>Notorious for infesting swamps and the sewers of coastal cities, torbles prove annoying and sometimes startling, but rarely dangerous in small numbers. Their devotion - or at least, lazy hunting practices - make them easily manipulated by even creatures without the ability to command them telepathically. Children in poor communities and swamp dwellers often adopt lone torbles, enjoying their attachment and shiny, ever-shifting colors. Some magic-users from such backgrounds even go so far as to adopt torbles as their familiars. While hardly the most popular or aggrandizing companions, torble familiars help their masters better understand strange magical processes and prove obsessively devoted, if at times clumsy.</p>\n<p>Torbles that undergo the process of becoming a spellcaster's familiar lose their telepathic sensitivity and hive mind abilities, but gain a permanent Intelligence score of 3. Torble familiars grant their masters a +2 bonus on Craft (alchemy) checks.</p>",
@@ -146453,6 +147193,7 @@
   "totenmaske": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 23,
       "int": 16,
       "str": 18,
@@ -146509,6 +147250,7 @@
   "trailgaunt": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 6,
       "int": 7,
       "str": 15,
@@ -146752,6 +147494,7 @@
       "con": 16,
       "dex": 20,
       "int": 7,
+      "str": 0,
       "wis": 13
     },
     "ac": 12,
@@ -146809,6 +147552,7 @@
   "trench_mist_trench_zombie": {
     "abilityScores": {
       "cha": 8,
+      "con": 0,
       "dex": 18,
       "int": 10,
       "str": 17,
@@ -146965,7 +147709,9 @@
   "tribal_totem": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 17,
       "wis": 13
     },
@@ -148804,6 +149550,7 @@
   "troop_barrier_breaker_troop": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 13,
       "int": 10,
       "str": 22,
@@ -149025,6 +149772,7 @@
   "troop_sodden_drauger_troop": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 14,
       "int": 12,
       "str": 21,
@@ -149893,7 +150641,9 @@
   "tupilaq": {
     "abilityScores": {
       "cha": 5,
+      "con": 0,
       "dex": 18,
+      "int": 0,
       "str": 21,
       "wis": 11
     },
@@ -150149,6 +150899,7 @@
   "tuyewera": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 16,
       "int": 8,
       "str": 17,
@@ -150426,6 +151177,7 @@
   "tzitzimitl": {
     "abilityScores": {
       "cha": 30,
+      "con": 0,
       "dex": 21,
       "int": 20,
       "str": 39,
@@ -150484,6 +151236,7 @@
   "ubashki_ubashki_lynx": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 17,
       "int": 2,
       "str": 21,
@@ -150536,6 +151289,7 @@
   "ubashki_ubashki_swarm": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 17,
       "int": 2,
       "str": 5,
@@ -150545,8 +151299,8 @@
     "acMods": "+3 Dex, +2 size",
     "alignment": "NE",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "undead",
     "defensiveAbilities": "half damage from weapons, swarm traits",
@@ -150859,6 +151613,7 @@
       "con": 12,
       "dex": 14,
       "int": 15,
+      "str": 0,
       "wis": 13
     },
     "ac": 14,
@@ -150960,6 +151715,7 @@
   "undead_pirate_draugr_captain": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 18,
       "int": 14,
       "str": 25,
@@ -151014,6 +151770,7 @@
   "undead_pirate_draugr_pirate": {
     "abilityScores": {
       "cha": 13,
+      "con": 0,
       "dex": 14,
       "int": 10,
       "str": 21,
@@ -151066,8 +151823,10 @@
   "undead_pirate_ghost_captain": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 16,
       "int": 13,
+      "str": 0,
       "wis": 12
     },
     "ac": 19,
@@ -151117,6 +151876,7 @@
   "undigested": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 12,
       "int": 3,
       "str": 4,
@@ -151172,6 +151932,7 @@
   "undigested_undigested_swarm": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 16,
       "int": 3,
       "str": 4,
@@ -151181,8 +151942,8 @@
     "acMods": "+3 Dex, +1 dodge, +1 natural, +2 size",
     "alignment": "NE",
     "bab": "+9",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "undead",
     "defensiveAbilities": "amorphous, swarm traits",
@@ -151438,6 +152199,7 @@
   "unrisen": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 8,
       "int": 6,
       "str": 21,
@@ -151546,6 +152308,7 @@
   "urannag": {
     "abilityScores": {
       "cha": 2,
+      "con": 0,
       "dex": 11,
       "int": 2,
       "str": 25,
@@ -152265,6 +153028,7 @@
   "vampire_enlightened_vampire": {
     "abilityScores": {
       "cha": 16,
+      "con": 0,
       "dex": 20,
       "int": 14,
       "str": 22,
@@ -152319,6 +153083,7 @@
   "vampire_mythic": {
     "abilityScores": {
       "cha": 19,
+      "con": 0,
       "dex": 18,
       "int": 14,
       "str": 26,
@@ -152477,6 +153242,7 @@
   "vampire_vampire_lord": {
     "abilityScores": {
       "cha": 20,
+      "con": 0,
       "dex": 14,
       "int": 18,
       "str": 26,
@@ -152532,6 +153298,7 @@
   "vampire_vampire_savage": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 18,
       "int": 10,
       "str": 30,
@@ -152587,6 +153354,7 @@
   "vampire_vampire_seducer": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 18,
       "int": 15,
       "str": 18,
@@ -152642,6 +153410,7 @@
   "vampire_vampire_warrior": {
     "abilityScores": {
       "cha": 18,
+      "con": 0,
       "dex": 20,
       "int": 10,
       "str": 20,
@@ -152701,14 +153470,15 @@
       "con": 16,
       "dex": 19,
       "int": 7,
+      "str": 0,
       "wis": 13
     },
     "ac": 14,
     "acMods": "+4 Dex",
     "alignment": "NE",
     "bab": "+3",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "aberration",
     "defensiveAbilities": "amorphous",
@@ -153403,6 +154173,7 @@
       "cha": 2,
       "con": 22,
       "dex": 13,
+      "int": 0,
       "str": 15,
       "wis": 13
     },
@@ -153456,6 +154227,7 @@
       "cha": 1,
       "con": 22,
       "dex": 1,
+      "int": 0,
       "str": 16,
       "wis": 1
     },
@@ -153506,6 +154278,7 @@
       "cha": 1,
       "con": 26,
       "dex": 1,
+      "int": 0,
       "str": 24,
       "wis": 1
     },
@@ -153627,8 +154400,8 @@
     "alignment": "CE",
     "aura": "gibber (15 ft.)",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "outsider",
     "description": "<p><em>With a gibbering chorus, hundreds of toothy insects swarm together, their heads nothing more than maws filled with a sickly green glow.</em></p>\n<p><strong>Description</strong></p>\n<p>Once found only in the lightless crevices and shrieking half-live jungles of the Abyss, the yammering, gluttonous vermin of the Abyss called vescavors crawl through portals into the Material Plane to feed and spawn. Ruled by enormous, hideous queens who direct their swarms in finding food and destroying foes with the help of pheromones and mental commands, vescavor swarms devour objects, creatures, and structures alike. Their hunger is insatiable and carries with it the terrors of the Abyss itself, warping the minds of even those creatures who escape the vescavors' maws. Only adamantine can endure their gnashing teeth, and a swarm of vescavors that descends upon a settlement devours everything and leaves nothing behind.</p>",
@@ -153794,8 +154567,10 @@
   "vilkacis": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 23,
       "int": 8,
+      "str": 0,
       "wis": 14
     },
     "ac": 19,
@@ -153849,6 +154624,7 @@
       "cha": 9,
       "con": 16,
       "dex": 8,
+      "int": 0,
       "str": 12,
       "wis": 11
     },
@@ -153948,6 +154724,7 @@
       "cha": 13,
       "con": 18,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -153955,8 +154732,8 @@
     "acMods": "+1 Dex, +8 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "5",
     "creatureType": "plant",
     "defensiveAbilities": "swarm traits",
@@ -154224,6 +155001,7 @@
   "voidstick_zombie": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 11,
       "int": 7,
       "str": 12,
@@ -154447,6 +155225,7 @@
   "vrykolakas": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 19,
       "int": 7,
       "str": 26,
@@ -154507,6 +155286,7 @@
   "vukodlak": {
     "abilityScores": {
       "cha": 14,
+      "con": 0,
       "dex": 15,
       "int": 6,
       "str": 21,
@@ -154818,6 +155598,7 @@
   "walcofinde": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 12,
       "int": 9,
       "str": 14,
@@ -154869,8 +155650,10 @@
   "waldgeist": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 20,
       "int": 13,
+      "str": 0,
       "wis": 13
     },
     "ac": 21,
@@ -155219,7 +156002,9 @@
   "warden_jack_swarm": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 14,
+      "int": 0,
       "str": 4,
       "wis": 11
     },
@@ -155227,8 +156012,8 @@
     "acMods": "+2 Dex, +1 natural, +8 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "4",
     "creatureType": "construct",
     "description": "<p><strong>Tactics</strong></p>\n<p><strong>During Combat</strong> The swarm doesn't use complex tactics, but it does use the terrain to its advantage when possible.</p>\n<p><strong>Morale</strong> The swarm fights until destroyed.</p>\n<p><strong>Description</strong></p>\n<p>The warden jack swarm comprises thousands of Fine steel ball bearings that move in electro-thaumaturgical cohesion, making a clicking or clinking sound as it moves. Each sphere can extrude sharp spikes, which essentially transforms it into a swarm of caltrops. The creature can navigate uneven terrain, roll up hills and very sharp slopes, and flow around and between obstacles. The warden jack swarm has one severe limitation: it cannot climb a 90-degree angle. It can roll down steps but not climb them, and it can be trapped in a pit. It can sense the topology of the ground, allowing it to generally avoid pits. In this encounter, the warden jack swarm cannot scale the large rock piles or the steps, although it can roll around the rocks and up the slope alongside the steps. It can also flow through the ankheg nymph tunnels and move underground at a depth of a few feet below the current elevation. When the swarm flows underground, it reveals the location of one of the tunnels' access points, but if the PCs have not noticed the other holes, they may not know where the swarm might emerge. While underground, the swarm can determine the PCs' location using its tremorsense.</p>\n<p>The swarm is programmed to attack humanoids in a restricted area but not wildlife or other creatures. The swarm does not interpret monstrous humanoids like skum as legitimate targets-perhaps an oversight by the swarm's programmer.</p>",
@@ -155266,7 +156051,9 @@
   "warmonger": {
     "abilityScores": {
       "cha": 11,
+      "con": 0,
       "dex": 23,
+      "int": 0,
       "str": 32,
       "wis": 25
     },
@@ -155316,6 +156103,7 @@
   "warmonger_wasp": {
     "abilityScores": {
       "cha": 1,
+      "con": 0,
       "dex": 23,
       "int": 3,
       "str": 18,
@@ -155482,6 +156270,7 @@
   "warsworn": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 17,
       "int": 9,
       "str": 34,
@@ -155545,6 +156334,7 @@
       "cha": 11,
       "con": 18,
       "dex": 12,
+      "int": 0,
       "str": 18,
       "wis": 13
     },
@@ -155594,6 +156384,7 @@
       "cha": 3,
       "con": 10,
       "dex": 12,
+      "int": 0,
       "str": 1,
       "wis": 11
     },
@@ -155601,8 +156392,8 @@
     "acMods": "+1 Dex, +8 size",
     "alignment": "N",
     "bab": "+2",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "2",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -155646,6 +156437,7 @@
       "cha": 9,
       "con": 10,
       "dex": 13,
+      "int": 0,
       "str": 1,
       "wis": 12
     },
@@ -155653,8 +156445,8 @@
     "acMods": "+1 Dex, +4 size",
     "alignment": "N",
     "bab": "+5",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "3",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -156162,6 +156954,7 @@
       "cha": 2,
       "con": 14,
       "dex": 13,
+      "int": 0,
       "str": 13,
       "wis": 10
     },
@@ -156212,6 +157005,7 @@
       "cha": 2,
       "con": 10,
       "dex": 15,
+      "int": 0,
       "str": 7,
       "wis": 10
     },
@@ -156259,6 +157053,7 @@
       "cha": 2,
       "con": 10,
       "dex": 18,
+      "int": 0,
       "str": 1,
       "wis": 10
     },
@@ -156266,8 +157061,8 @@
     "acMods": "+4 Dex, +4 size",
     "alignment": "N",
     "bab": "+1",
-    "cmb": "-",
-    "cmd": "-",
+    "cmb": "x",
+    "cmd": "x",
     "cr": "1",
     "creatureType": "vermin",
     "defensiveAbilities": "swarm traits",
@@ -156571,6 +157366,7 @@
       "cha": 5,
       "con": 12,
       "dex": 17,
+      "int": 0,
       "str": 10,
       "wis": 13
     },
@@ -156790,6 +157586,7 @@
       "cha": 1,
       "con": 28,
       "dex": 23,
+      "int": 0,
       "str": 36,
       "wis": 25
     },
@@ -156893,6 +157690,7 @@
       "con": 36,
       "dex": 31,
       "int": 24,
+      "str": 0,
       "wis": 23
     },
     "ac": 35,
@@ -157003,7 +157801,9 @@
   "wickerman": {
     "abilityScores": {
       "cha": 7,
+      "con": 0,
       "dex": 16,
+      "int": 0,
       "str": 37,
       "wis": 10
     },
@@ -157056,6 +157856,7 @@
   "wight": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 12,
       "int": 11,
       "str": 12,
@@ -157556,6 +158357,7 @@
   "winterwight": {
     "abilityScores": {
       "cha": 29,
+      "con": 0,
       "dex": 23,
       "int": 11,
       "str": 40,
@@ -157777,8 +158579,10 @@
   "witchfire": {
     "abilityScores": {
       "cha": 25,
+      "con": 0,
       "dex": 22,
       "int": 17,
+      "str": 0,
       "wis": 16
     },
     "ac": 24,
@@ -158612,7 +159416,7 @@
     "cmd": "42 (46 vs. trip)",
     "cr": "15",
     "creatureType": "dragon",
-    "description": "<p><em>This massive, eyeless draconic creature is covered in purplehued scales and sharp, spiky protrusions.</em></p>\n<p><strong>Description</strong></p>\n<p>Woundwyrms are ferocious predators native to the corrupted landscape of the Worldwound. They are equally at home in sea and sky, above the ground and below it. Oozing deliquescence seeps from between their cracked, rocky scales, and a constant fume of rainbow hues drifts out of their gullets, save when they inhale and ingest the very substance of disintegrating reality.</p>",
+    "description": "<p><em>This massive, eyeless draconic creature is covered in purple-hued scales and sharp, spiky protrusions.</em></p>\n<p><strong>Description</strong></p>\n<p>Woundwyrms are ferocious predators native to the corrupted landscape of the Worldwound. They are equally at home in sea and sky, above the ground and below it. Oozing deliquescence seeps from between their cracked, rocky scales, and a constant fume of rainbow hues drifts out of their gullets, save when they inhale and ingest the very substance of disintegrating reality.</p>",
     "dr": "10/good or lawful",
     "environment": "any (the Worldwound)",
     "feats": "Blind-Fight, Critical Focus, Dodge, Flyby Attack, Improved Initiative, Power Attack, Snatch, Staggering Critical, Stunning Critical",
@@ -158712,8 +159516,10 @@
   "wraith": {
     "abilityScores": {
       "cha": 21,
+      "con": 0,
       "dex": 16,
       "int": 14,
+      "str": 0,
       "wis": 14
     },
     "ac": 18,
@@ -158763,6 +159569,7 @@
   "wraithwing": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 17,
       "int": 13,
       "str": 16,
@@ -158817,8 +159624,10 @@
   "wretchghost": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 16,
       "int": 6,
+      "str": 0,
       "wis": 14
     },
     "ac": 16,
@@ -158872,8 +159681,10 @@
   "wyrmwraith": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 34,
       "int": 20,
+      "str": 0,
       "wis": 21
     },
     "ac": 31,
@@ -158928,6 +159739,7 @@
   "wyrwood": {
     "abilityScores": {
       "cha": 6,
+      "con": 0,
       "dex": 17,
       "int": 15,
       "str": 14,
@@ -159527,6 +160339,7 @@
       "cha": 7,
       "con": 19,
       "dex": 17,
+      "int": 0,
       "str": 20,
       "wis": 12
     },
@@ -159967,6 +160780,7 @@
       "cha": 11,
       "con": 19,
       "dex": 13,
+      "int": 0,
       "str": 8,
       "wis": 12
     },
@@ -160345,6 +161159,7 @@
       "cha": 8,
       "con": 16,
       "dex": 15,
+      "int": 0,
       "str": 17,
       "wis": 11
     },
@@ -160944,8 +161759,10 @@
   "yuki_onna": {
     "abilityScores": {
       "cha": 22,
+      "con": 0,
       "dex": 18,
       "int": 17,
+      "str": 0,
       "wis": 21
     },
     "ac": 21,
@@ -160997,6 +161814,7 @@
   "yurei": {
     "abilityScores": {
       "cha": 23,
+      "con": 0,
       "dex": 25,
       "int": 14,
       "str": 10,
@@ -161211,8 +162029,10 @@
   "zealot_wraith": {
     "abilityScores": {
       "cha": 17,
+      "con": 0,
       "dex": 19,
       "int": 11,
+      "str": 0,
       "wis": 16
     },
     "ac": 18,
@@ -161440,6 +162260,7 @@
       "cha": 1,
       "con": 13,
       "dex": 9,
+      "int": 0,
       "str": 12,
       "wis": 10
     },
@@ -161652,6 +162473,7 @@
   "zuvembie": {
     "abilityScores": {
       "cha": 15,
+      "con": 0,
       "dex": 14,
       "int": 11,
       "str": 13,
@@ -161706,6 +162528,7 @@
       "cha": 35,
       "con": 20,
       "dex": 25,
+      "int": 0,
       "str": 31,
       "wis": 24
     },

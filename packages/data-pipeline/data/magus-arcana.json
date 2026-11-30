@@ -220,7 +220,7 @@
     "uuid": "pfdata:magus-arcana:concentrate"
   },
   "critical_strike": {
-    "description": "<p>Whenever the magus scores a critical hit with a melee weapon, he may cast a spell with a range of touch as a swift action, then make a touch attack with that spell against the target of the critical hit as a free action. (Once per day) (Prerequisite: 12th-level magus)</p>",
+    "description": "<p>Whenever the magus scores a critical hit with a melee weapon, he may cast a spell with a range of touch as a @WA, then make a touch attack with that spell against the target of the critical hit as a @FA. (Once per day) (Prerequisite: 12th-level magus)</p>",
     "id": "critical_strike",
     "name": "Critical Strike",
     "nameSuffix": "(Su)",
@@ -420,7 +420,7 @@
     "uuid": "archetype:magus-arcana:improved_remove_curse"
   },
   "intuitive_protection": {
-    "description": "<p>When a conjuration (summoning) spell is cast by an opponent and the magus successfully identifies the spell with a Spellcraft check, he can spend 1 point form his arcane pool as an immediate action to cast protection from chaos, evil, good, or law (chosen when using this ability) on himself; this lasts a number of rounds equal to his magus level. At 7th level: He can instead cast magic circle against chaos, evil, good, or law when using this ability. (Prerequisite: 3rd-level magus)</p>",
+    "description": "<p>When a conjuration (summoning) spell is cast by an opponent and the magus successfully identifies the spell with a Spellcraft check, he can spend 1 point form his arcane pool as an @IA to cast protection from chaos, evil, good, or law (chosen when using this ability) on himself; this lasts a number of rounds equal to his magus level. At 7th level: He can instead cast magic circle against chaos, evil, good, or law when using this ability. (Prerequisite: 3rd-level magus)</p>",
     "id": "intuitive_protection",
     "name": "Intuitive Protection",
     "nameSuffix": "(Sp)",
@@ -543,7 +543,7 @@
     "uuid": "archetype:magus-arcana:pool_sourced_athame"
   },
   "pool_strike": {
-    "description": "<p><em>Standard action:</em> The magus can expend 1 point from his arcane pool to charge his free hand with energy. He can make a melee touch attack with that hand as a free action as part of activating this ability. If the touch attack hits, it releases the charge and deals 2d6 points of energy damage (acid, cold, electricity, or fire, chosen when he spends the arcane pool point to activate this ability). The damage increases to 3d6 at 6th level, 4d6 at 9th level, and so on every 3 levels, to 7d6 at 18th level. He can use this ability with the <em>spellstrike</em> class feature. If he misses with this attack, he can hold the charge for up to 1 minute before it dissipates.</p>",
+    "description": "<p><em>Standard action:</em> The magus can expend 1 point from his arcane pool to charge his free hand with energy. He can make a melee touch attack with that hand as a @FA as part of activating this ability. If the touch attack hits, it releases the charge and deals 2d6 points of energy damage (acid, cold, electricity, or fire, chosen when he spends the arcane pool point to activate this ability). The damage increases to 3d6 at 6th level, 4d6 at 9th level, and so on every 3 levels, to 7d6 at 18th level. He can use this ability with the <em>spellstrike</em> class feature. If he misses with this attack, he can hold the charge for up to 1 minute before it dissipates.</p>",
     "id": "pool_strike",
     "name": "Pool Strike",
     "nameSuffix": "(Su)",
@@ -555,7 +555,7 @@
     "uuid": "pfdata:magus-arcana:pool_strike"
   },
   "pool_strike_arcing": {
-    "description": "<p>The magus can expend 1 additional point from his arcane pool when using the pool strike arcana. If his attack hits, the magus can target a number of enemies within 15 feet equal to his Intelligence modifier (minimum 0) with a ranged touch attack as a free action. Those struck take the same energy damage as the primary target of the pool strike, including increased damage on a critical hit. (Prerequisite: 12th-level magus, pool strike)</p>",
+    "description": "<p>The magus can expend 1 additional point from his arcane pool when using the pool strike arcana. If his attack hits, the magus can target a number of enemies within 15 feet equal to his Intelligence modifier (minimum 0) with a ranged touch attack as a @FA. Those struck take the same energy damage as the primary target of the pool strike, including increased damage on a critical hit. (Prerequisite: 12th-level magus, pool strike)</p>",
     "id": "pool_strike_arcing",
     "name": "Arcing Pool Strike",
     "nameSuffix": "(Su)",
@@ -797,7 +797,7 @@
     "uuid": "pfdata:magus-arcana:spell_shield"
   },
   "spell_trickery": {
-    "description": "<p>When the magus successfully performs a dirty trick combat maneuver, he can cast an illusion or enchantment spell he has prepared with a casting time of 1 standard action or less as a swift action. (Once per day) (Prerequisite: 12th-level magus)</p>",
+    "description": "<p>When the magus successfully performs a dirty trick combat maneuver, he can cast an illusion or enchantment spell he has prepared with a casting time of 1 standard action or less as a @WA. (Once per day) (Prerequisite: 12th-level magus)</p>",
     "id": "spell_trickery",
     "name": "Spell Trickery",
     "nameSuffix": "(Ex)",
@@ -901,7 +901,7 @@
     "uuid": "archetype:magus-arcana:throw_athame"
   },
   "throwing_magus": {
-    "description": "<p>Whenever the magus enhances his weapon using his arcane pool, he can spend 1 additional point from his arcane pool to add the returning and throwing abilities to the list of available weapon special abilities.</p>\n<p>When the magus throws a weapon enhanced by his arcane pool and hits a foe, he regains 1 arcane pool point. The magus can regain a number of arcane pool points per day equal to his Intelligence modifier in this way. If he throws his held weapon and draws another in the same round, he can enhance the newly drawn weapon with his arcane pool as a free action instead of a swift action.</p>",
+    "description": "<p>Whenever the magus enhances his weapon using his arcane pool, he can spend 1 additional point from his arcane pool to add the returning and throwing abilities to the list of available weapon special abilities.</p>\n<p>When the magus throws a weapon enhanced by his arcane pool and hits a foe, he regains 1 arcane pool point. The magus can regain a number of arcane pool points per day equal to his Intelligence modifier in this way. If he throws his held weapon and draws another in the same round, he can enhance the newly drawn weapon with his arcane pool as a @FA instead of a swift action.</p>",
     "id": "throwing_magus",
     "name": "Throwing Magus",
     "sources": [

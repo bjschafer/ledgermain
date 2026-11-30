@@ -1,7 +1,7 @@
 {
   "absentia": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> emptiness</p>\n<p>You are always under the effect of nondetection as if you had cast it on yourself. If the effect is dispelled, you can call if forth again as a <strong>standard action</strong>. You can accept 1 point of burn to grant a creature touched the effects of <em>nondetection.</em></p>",
+    "description": "<p><strong>Prerequisite</strong> emptiness</p>\n<p>You are always under the effect of nondetection as if you had cast it on yourself. If the effect is dispelled, you can call if forth again as a @SA. You can accept 1 point of burn to grant a creature touched the effects of <em>nondetection.</em></p>",
     "elements": ["void"],
     "id": "absentia",
     "kind": "utility",
@@ -65,7 +65,7 @@
   },
   "aether_puppet": {
     "burn": 0,
-    "description": "<p>You use strands of aether to animate an object. You can animate a Medium or smaller object as an animated object with no Construction Point abilities (except for <em>stone</em> or <em>metal [common],</em> if the object is constructed of one of those materials). Each round on your turn, you must take a <strong>move action</strong> to guide the object, or it reverts to its inanimate state. By accepting 1 point of burn, you can pour a bit of your own sentience into the aether puppet, allowing the effect to persist for 1 round per kineticist level without requiring additional actions.</p>\n<p>At 12th level, you can animate a Large or smaller object, which gains all the abilities of the Medium animated object plus the additional attack ability.</p>\n<p>At 14th level, you can animate a Huge or smaller object, which gains all the abilities of the Large animated object.</p>\n<p>At 16th level, you can animate a Gargantuan or smaller object, which gains all the abilities of the Huge animated object, as well as the <em>metal (mithral)</em> ability if the object is made of mithral.</p>\n<p>At 18th level, you can animate a Colossal or smaller object, which gains all the abilities of the Gargantuan animated object, plus the <em>metal (adamantine)</em> ability if the object is made of adamantine.</p>",
+    "description": "<p>You use strands of aether to animate an object. You can animate a Medium or smaller object as an animated object with no Construction Point abilities (except for <em>stone</em> or <em>metal [common],</em> if the object is constructed of one of those materials). Each round on your turn, you must take a @MA to guide the object, or it reverts to its inanimate state. By accepting 1 point of burn, you can pour a bit of your own sentience into the aether puppet, allowing the effect to persist for 1 round per kineticist level without requiring additional actions.</p>\n<p>At 12th level, you can animate a Large or smaller object, which gains all the abilities of the Medium animated object plus the additional attack ability.</p>\n<p>At 14th level, you can animate a Huge or smaller object, which gains all the abilities of the Large animated object.</p>\n<p>At 16th level, you can animate a Gargantuan or smaller object, which gains all the abilities of the Huge animated object, as well as the <em>metal (mithral)</em> ability if the object is made of mithral.</p>\n<p>At 18th level, you can animate a Colossal or smaller object, which gains all the abilities of the Gargantuan animated object, plus the <em>metal (adamantine)</em> ability if the object is made of adamantine.</p>",
     "elements": ["aether"],
     "id": "aether_puppet",
     "kind": "utility",
@@ -127,7 +127,7 @@
   },
   "air_shroud": {
     "burn": 0,
-    "description": "<p>You are always surrounded by air, as air bubble. As a <strong>standard action</strong>, you can accept 1 point of burn to extend the effect to a number of additional creatures equal to your Constitution modifier for 1 minute per kineticist level you possess.</p>",
+    "description": "<p>You are always surrounded by air, as air bubble. As a @SA, you can accept 1 point of burn to extend the effect to a number of additional creatures equal to your Constitution modifier for 1 minute per kineticist level you possess.</p>",
     "elements": ["air"],
     "id": "air_shroud",
     "kind": "utility",
@@ -308,7 +308,7 @@
   },
   "basic_telekinesis": {
     "burn": 0,
-    "description": "<p>This ability is similar to mage hand, except you can move an object that weighs up to 5 pounds per 2 kineticist levels you possess (minimum 5 pounds), and you can move magical objects. Additionally, you can create a container of entwined strands of aether in order to hold liquids or piles of small objects of the same weight. You can dip the container to pick up or drop a liquid as a <strong>move action</strong>.</p>\n<p>If you possess the extended range wild talent, you can increase the range of basic telekinesis to medium range and increase the rate of movement to 30 feet per round, and if you possess the extreme range wild talent, you can increase the range of basic telekinesis to long range and increase the rate of movement to 60 feet per round.</p>\n<p>You can also use your basic telekinesis to duplicate the effects of the open/close cantrip.</p>",
+    "description": "<p>This ability is similar to mage hand, except you can move an object that weighs up to 5 pounds per 2 kineticist levels you possess (minimum 5 pounds), and you can move magical objects. Additionally, you can create a container of entwined strands of aether in order to hold liquids or piles of small objects of the same weight. You can dip the container to pick up or drop a liquid as a @MA.</p>\n<p>If you possess the extended range wild talent, you can increase the range of basic telekinesis to medium range and increase the rate of movement to 30 feet per round, and if you possess the extreme range wild talent, you can increase the range of basic telekinesis to long range and increase the rate of movement to 60 feet per round.</p>\n<p>You can also use your basic telekinesis to duplicate the effects of the open/close cantrip.</p>",
     "elements": ["aether"],
     "id": "basic_telekinesis",
     "kind": "utility",
@@ -627,7 +627,7 @@
   },
   "cold_snap": {
     "burn": 1,
-    "description": "<p><strong>Prerequisite</strong> cold adaptation, shroud of water</p>\n<p>You chill your <em>shroud of water</em> and send the cold around you, creating an aura of numbing cold around yourself. Until the next time your burn is removed, you can begin or end the cold aura at will as a <strong>swift action</strong>. The temperature in the area 30 feet around you lowers by 5° F per kineticist level you possess, to a minimum modified temperature of -10° F. If this brings the temperature in the area below 40° F, all creatures within 5 feet of you take a -4 penalty to Dexterity.</p>\n<p>You are immune to these effects, as are creatures that are immune to cold or that benefit from effects that protect against temperature, such as endure elements.</p>",
+    "description": "<p><strong>Prerequisite</strong> cold adaptation, shroud of water</p>\n<p>You chill your <em>shroud of water</em> and send the cold around you, creating an aura of numbing cold around yourself. Until the next time your burn is removed, you can begin or end the cold aura at will as a @WA. The temperature in the area 30 feet around you lowers by 5° F per kineticist level you possess, to a minimum modified temperature of -10° F. If this brings the temperature in the area below 40° F, all creatures within 5 feet of you take a -4 penalty to Dexterity.</p>\n<p>You are immune to these effects, as are creatures that are immune to cold or that benefit from effects that protect against temperature, such as endure elements.</p>",
     "elements": ["water"],
     "id": "cold_snap",
     "kind": "utility",
@@ -643,7 +643,7 @@
   },
   "corpse_puppet": {
     "burn": 0,
-    "description": "<p>You draw upon negative energy to animate a nearby corpse as a zombie or a fast zombie (your choice). You can animate a zombie only if its Hit Dice are no greater than your kineticist level - 4.</p>\n<p>Each round on your turn, you must take a <strong>move action</strong> to guide the zombie, or it reverts to a corpse (but retains any damage if you later turn it into a zombie again with this utility talent). By accepting 1 point of burn, you can pour a bit of your own sentience into the zombie, allowing it to persist for 1 round per kineticist level without requiring additional actions on your part, or until the next time your burn is removed if the zombie has half your maximum zombie Hit Dice or fewer.</p>\n<p>At 12th level, you can animate a zombie with a number of Hit Dice no greater than your kineticist level - 2.</p>\n<p>At 16th level, you can animate a zombie with a number of Hit Dice no greater than your kineticist level.</p>",
+    "description": "<p>You draw upon negative energy to animate a nearby corpse as a zombie or a fast zombie (your choice). You can animate a zombie only if its Hit Dice are no greater than your kineticist level - 4.</p>\n<p>Each round on your turn, you must take a @MA to guide the zombie, or it reverts to a corpse (but retains any damage if you later turn it into a zombie again with this utility talent). By accepting 1 point of burn, you can pour a bit of your own sentience into the zombie, allowing it to persist for 1 round per kineticist level without requiring additional actions on your part, or until the next time your burn is removed if the zombie has half your maximum zombie Hit Dice or fewer.</p>\n<p>At 12th level, you can animate a zombie with a number of Hit Dice no greater than your kineticist level - 2.</p>\n<p>At 16th level, you can animate a zombie with a number of Hit Dice no greater than your kineticist level.</p>",
     "elements": ["void"],
     "id": "corpse_puppet",
     "kind": "utility",
@@ -675,7 +675,7 @@
   },
   "curse_breaker": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> emptiness</p>\n<p>The power of void protects you from curses and allows you to remove or suppress them. You gain a +4 bonus on saving throws against curses and hexes. You can accept 1 point of burn as a <strong>standard action</strong> to attempt a caster level check to remove a curse on yourself or another as per remove curse. If the curse normally could not be removed by remove curse, you can instead suppress the curse until the next time your burn is removed with a successful caster level check.</p>\n<p>When your burn is removed, you can choose not to remove the burn you spent in this way to continue suppressing the curse without interruption. If you die, any curse suppressed in this way returns instantly.</p>",
+    "description": "<p><strong>Prerequisite</strong> emptiness</p>\n<p>The power of void protects you from curses and allows you to remove or suppress them. You gain a +4 bonus on saving throws against curses and hexes. You can accept 1 point of burn as a @SA to attempt a caster level check to remove a curse on yourself or another as per remove curse. If the curse normally could not be removed by remove curse, you can instead suppress the curse until the next time your burn is removed with a successful caster level check.</p>\n<p>When your burn is removed, you can choose not to remove the burn you spent in this way to continue suppressing the curse without interruption. If you die, any curse suppressed in this way returns instantly.</p>",
     "elements": ["void"],
     "id": "curse_breaker",
     "kind": "utility",
@@ -1009,7 +1009,7 @@
   },
   "elemental_whispers": {
     "burn": 0,
-    "description": "<p>You form a friendship with a fragment of your element. The element speaks back to you empathically, like a familiar.</p>\n<p>Pick a type of creature usually allowed as a familiar when you gain this wild talent. You gain the Alertness feat and the special abilities granted by a familiar of that type.</p>\n<p>As a <strong>standard action</strong>, you can give the voice of the element the body of such a creature, using elemental matter of the appropriate element within 30 feet. As long as you concentrate, the familiar can take actions as a normal animal of its type, and it can move any distance away from you, though if it takes any damage or you cease concentrating, it returns to your mind. You lose Alertness while the familiar is manifested in this way.</p>\n<p>The familiar gains abilities as usual for a familiar of its type, though it never gains the ability to speak with animals of its kind.</p>",
+    "description": "<p>You form a friendship with a fragment of your element. The element speaks back to you empathically, like a familiar.</p>\n<p>Pick a type of creature usually allowed as a familiar when you gain this wild talent. You gain the Alertness feat and the special abilities granted by a familiar of that type.</p>\n<p>As a @SA, you can give the voice of the element the body of such a creature, using elemental matter of the appropriate element within 30 feet. As long as you concentrate, the familiar can take actions as a normal animal of its type, and it can move any distance away from you, though if it takes any damage or you cease concentrating, it returns to your mind. You lose Alertness while the familiar is manifested in this way.</p>\n<p>The familiar gains abilities as usual for a familiar of its type, though it never gains the ability to speak with animals of its kind.</p>",
     "elements": ["universal"],
     "id": "elemental_whispers",
     "kind": "utility",
@@ -1025,7 +1025,7 @@
   },
   "emptiness": {
     "burn": 0,
-    "description": "<p>Your body becomes an empty husk, fueled by an internal void.</p>\n<p>You gain negative energy resistance 2, a 5% chance to ignore critical hits and sneak attacks, and a +1 bonus on Will saves against emotion effects. By accepting 1 point of burn, you can increase the resistance to negative energy by 2, the chance to ignore critical hits and sneak attacks by 5%, and the bonus on Will saves against emotion effects by 1 until the next time your burn is removed.</p>\n<p>The chance of ignoring critical hits and sneak attacks granted by this wild talent stacks with the chance granted by elemental overflow to a maximum of 100%. When you accept burn while using a void wild talent, your bonus on Will saves applies against all mind-affecting effects for 1 round. You can dismiss and restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>Your body becomes an empty husk, fueled by an internal void.</p>\n<p>You gain negative energy resistance 2, a 5% chance to ignore critical hits and sneak attacks, and a +1 bonus on Will saves against emotion effects. By accepting 1 point of burn, you can increase the resistance to negative energy by 2, the chance to ignore critical hits and sneak attacks by 5%, and the bonus on Will saves against emotion effects by 1 until the next time your burn is removed.</p>\n<p>The chance of ignoring critical hits and sneak attacks granted by this wild talent stacks with the chance granted by elemental overflow to a maximum of 100%. When you accept burn while using a void wild talent, your bonus on Will saves applies against all mind-affecting effects for 1 round. You can dismiss and restore this effect as an @IA.</p>",
     "elements": ["void"],
     "id": "emptiness",
     "kind": "defense",
@@ -1104,7 +1104,7 @@
   },
   "entangling_infusion": {
     "burn": 2,
-    "description": "<p><strong>Associated Blasts</strong> Blizzard Blast, Cold Blast, Earth Blast, Ice Blast, Magma Blast, Metal Blast, Mud Blast, Sandstorm Blast <strong>Saving Throw</strong> Reflex negates</p>\n<p>Your kinetic blast surrounds your foes in elemental matter.</p>\n<p>Whenever a blast with this infusion deals damage to a foe, that foe becomes entangled for 1 minute. The foe can remove this condition as a <strong>standard action</strong> with a successful Escape Artist or Strength check (with the same DC as for saves against your kinetic blast) or by dealing an amount of damage to the entangling matter equal to double your kineticist level (the matter has hardness 0).</p>\n<p>If the foe was already entangled by this infusion and fails its save against a second instance of this infusion, the increased amount of elemental matter fuses to the ground, causing the foe to be rooted in place as though anchored to an immobile object.</p>",
+    "description": "<p><strong>Associated Blasts</strong> Blizzard Blast, Cold Blast, Earth Blast, Ice Blast, Magma Blast, Metal Blast, Mud Blast, Sandstorm Blast <strong>Saving Throw</strong> Reflex negates</p>\n<p>Your kinetic blast surrounds your foes in elemental matter.</p>\n<p>Whenever a blast with this infusion deals damage to a foe, that foe becomes entangled for 1 minute. The foe can remove this condition as a @SA with a successful Escape Artist or Strength check (with the same DC as for saves against your kinetic blast) or by dealing an amount of damage to the entangling matter equal to double your kineticist level (the matter has hardness 0).</p>\n<p>If the foe was already entangled by this infusion and fails its save against a second instance of this infusion, the increased amount of elemental matter fuses to the ground, causing the foe to be rooted in place as though anchored to an immobile object.</p>",
     "elements": ["earth", "water", "wood"],
     "id": "entangling_infusion",
     "infusionKind": "substance",
@@ -1120,7 +1120,7 @@
   },
   "enveloping_winds": {
     "burn": 0,
-    "description": "<p>You constantly surround yourself with a whirling torrent of air, crackling arcs of lightning, or both to protect yourself from ranged attacks.</p>\n<p>All ranged attacks made with physical weapons suffer a 20% miss chance against you, except for attacks from massive weapons such as a giant's thrown boulder or a ballista. This ability has no effect on ray attacks. The miss chance increases to 25% at 7th level, 30% at 12th level, and 35% at 17th level.</p>\n<p>By accepting 1 point of burn, you can increase the miss chance by 5% until the next time your burn is removed. You can continue to accept points of burn to increase the miss chance further, up to a maximum of 75%.</p>\n<p>Whenever you accept burn while using an air wild talent, the energy surging through you causes your enveloping winds to also affect non-physical ranged attacks such as ray attacks for 1 round. You can dismiss or restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>You constantly surround yourself with a whirling torrent of air, crackling arcs of lightning, or both to protect yourself from ranged attacks.</p>\n<p>All ranged attacks made with physical weapons suffer a 20% miss chance against you, except for attacks from massive weapons such as a giant's thrown boulder or a ballista. This ability has no effect on ray attacks. The miss chance increases to 25% at 7th level, 30% at 12th level, and 35% at 17th level.</p>\n<p>By accepting 1 point of burn, you can increase the miss chance by 5% until the next time your burn is removed. You can continue to accept points of burn to increase the miss chance further, up to a maximum of 75%.</p>\n<p>Whenever you accept burn while using an air wild talent, the energy surging through you causes your enveloping winds to also affect non-physical ranged attacks such as ray attacks for 1 round. You can dismiss or restore this effect as an @IA.</p>",
     "elements": ["air"],
     "id": "enveloping_winds",
     "kind": "defense",
@@ -1262,7 +1262,7 @@
   },
   "fire_corridor": {
     "burn": 1,
-    "description": "<p>You create a passage through a fire or pool of lava. The passage is 5 feet wide and 8 feet high. It is 10 feet long, plus 5 feet longer for every 3 kineticist levels you have. Any heat generated by the fire or lava through which the passage passes is radiated outwards, making the passage comfortable and safe. The passage lasts for 1 hour, though you can end the effect at any time as a <strong>free action</strong>. If this effect ends while a creature is inside the tunnel, that creature is affected by the fire or lava as normal.</p>",
+    "description": "<p>You create a passage through a fire or pool of lava. The passage is 5 feet wide and 8 feet high. It is 10 feet long, plus 5 feet longer for every 3 kineticist levels you have. Any heat generated by the fire or lava through which the passage passes is radiated outwards, making the passage comfortable and safe. The passage lasts for 1 hour, though you can end the effect at any time as a @FA. If this effect ends while a creature is inside the tunnel, that creature is affected by the fire or lava as normal.</p>",
     "elements": ["fire"],
     "id": "fire_corridor",
     "kind": "utility",
@@ -1278,7 +1278,7 @@
   },
   "fire_sculptor": {
     "burn": 0,
-    "description": "<p>You can sculpt shapes out of flame or alter a fire's spread.</p>\n<p>As a <strong>standard action</strong>, you can move one 5-foot square of an ongoing fire per kineticist level you possess to any square contiguous to that fire. For instance, a 4th-level kineticist could move 4 contiguous squares from the center of a 20-foot-by-20-foot fire to the fire's edge in order to create a safe path to escape. The fire continues to spread normally after you sculpt it.</p>",
+    "description": "<p>You can sculpt shapes out of flame or alter a fire's spread.</p>\n<p>As a @SA, you can move one 5-foot square of an ongoing fire per kineticist level you possess to any square contiguous to that fire. For instance, a 4th-level kineticist could move 4 contiguous squares from the center of a 20-foot-by-20-foot fire to the fire's edge in order to create a safe path to escape. The fire continues to spread normally after you sculpt it.</p>",
     "elements": ["fire"],
     "id": "fire_sculptor",
     "kind": "utility",
@@ -1342,7 +1342,7 @@
   },
   "flame_jet": {
     "burn": 0,
-    "description": "<p>You shoot a burst of flame behind you as a <strong>standard action</strong>, propelling you up to 60 feet in a straight line, including into the air; any movement upward costs double. If you end your turn mid-air, you fall on your next turn unless you use flame jet again.</p>",
+    "description": "<p>You shoot a burst of flame behind you as a @SA, propelling you up to 60 feet in a straight line, including into the air; any movement upward costs double. If you end your turn mid-air, you fall on your next turn unless you use flame jet again.</p>",
     "elements": ["fire"],
     "id": "flame_jet",
     "kind": "utility",
@@ -1406,7 +1406,7 @@
   },
   "flesh_of_stone": {
     "burn": 0,
-    "description": "<p>Your skin hardens like stone, dampening the impact of most attacks.</p>\n<p>You gain DR/adamantine equal to half your kineticist level (DR 1/adamantine at 2nd level, up to DR 10/adamantine at 20th level). By accepting 1 point of burn, you can increase the DR by 1 until the next time your burn is removed, to a maximum DR equal to your kineticist level.</p>\n<p>Whenever you accept burn while using an earth wild talent, the energy surging through you causes your damage reduction to change from DR/adamantine to DR/- for 1 round. You can dismiss and restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>Your skin hardens like stone, dampening the impact of most attacks.</p>\n<p>You gain DR/adamantine equal to half your kineticist level (DR 1/adamantine at 2nd level, up to DR 10/adamantine at 20th level). By accepting 1 point of burn, you can increase the DR by 1 until the next time your burn is removed, to a maximum DR equal to your kineticist level.</p>\n<p>Whenever you accept burn while using an earth wild talent, the energy surging through you causes your damage reduction to change from DR/adamantine to DR/- for 1 round. You can dismiss and restore this effect as an @IA.</p>",
     "elements": ["earth"],
     "id": "flesh_of_stone",
     "kind": "defense",
@@ -1421,7 +1421,7 @@
   },
   "flesh_of_wood": {
     "burn": 0,
-    "description": "<p>Your skin toughens like timber and can turn aside some blows.</p>\n<p>You gain a +1 enhancement bonus to your existing natural armor bonus. By accepting 1 point of burn, you can increase this enhancement bonus by 1. For every 3 levels beyond 2nd, you can accept 1 additional point of burn to further increase this enhancement bonus by 1 (2/+3 at 5th, 3/+4 at 8th, 4/+5 at 11th, 5/+6 at 14th, and 6/+7 at 17th level).</p>\n<p>Whenever you accept burn while using a wood wild talent, phytokinetic power causes your full natural armor bonus to apply to your touch AC for 1 round. You can dismiss and restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>Your skin toughens like timber and can turn aside some blows.</p>\n<p>You gain a +1 enhancement bonus to your existing natural armor bonus. By accepting 1 point of burn, you can increase this enhancement bonus by 1. For every 3 levels beyond 2nd, you can accept 1 additional point of burn to further increase this enhancement bonus by 1 (2/+3 at 5th, 3/+4 at 8th, 4/+5 at 11th, 5/+6 at 14th, and 6/+7 at 17th level).</p>\n<p>Whenever you accept burn while using a wood wild talent, phytokinetic power causes your full natural armor bonus to apply to your touch AC for 1 round. You can dismiss and restore this effect as an @IA.</p>",
     "elements": ["wood"],
     "id": "flesh_of_wood",
     "kind": "defense",
@@ -1487,7 +1487,7 @@
   },
   "force_barrier": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> force ward</p>\n<p>You create an immobile sphere or hemisphere of force around your square or squares. The force barrier functions as a wall of force in all other ways. Activating this ability is a <strong>standard action</strong>, and the barrier lasts until the beginning of your next turn. Each round, just before the barrier would disappear, you can extend its duration by accepting 1 point of burn. If an attack manages to destroy the force barrier, you immediately take 1 point of burn.</p>",
+    "description": "<p><strong>Prerequisite</strong> force ward</p>\n<p>You create an immobile sphere or hemisphere of force around your square or squares. The force barrier functions as a wall of force in all other ways. Activating this ability is a @SA, and the barrier lasts until the beginning of your next turn. Each round, just before the barrier would disappear, you can extend its duration by accepting 1 point of burn. If an attack manages to destroy the force barrier, you immediately take 1 point of burn.</p>",
     "elements": ["aether"],
     "id": "force_barrier",
     "kind": "utility",
@@ -1534,7 +1534,7 @@
   },
   "force_ward": {
     "burn": 0,
-    "description": "<p>You constantly surround yourself with a ward of force.</p>\n<p>You gain a number of temporary hit points equal to your kineticist level. You always lose these temporary hit points first, even before other temporary hit points. If an attack deals less damage than you still have as temporary hit points from <em>force ward,</em> it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss.</p>\n<p>These temporary hit points regenerate at a rate of 1 per minute. By accepting 1 point of burn as a standard action, you can increase the maximum number of temporary hit points provided by your <em>force ward</em> by half your kineticist level until the next time your burn is removed. If you use this ability multiple times, the increases stack. For every 2 points of burn you accept in this way, your <em>force ward's</em> rate of regeneration increases by 1 hit point per minute.</p>\n<p>Whenever you accept burn while using an aether wild talent, you siphon some of the energy from the aether flowing through you and your <em>force ward</em> recovers a number of temporary hit points equal to your character level, up to its current maximum. You can dismiss or restore your <em>force ward</em> as an <strong>immediate action</strong>, but doing so doesn't change the number of temporary hit points available, and the temporary hit points don't recover while this ability is inactive.</p>",
+    "description": "<p>You constantly surround yourself with a ward of force.</p>\n<p>You gain a number of temporary hit points equal to your kineticist level. You always lose these temporary hit points first, even before other temporary hit points. If an attack deals less damage than you still have as temporary hit points from <em>force ward,</em> it still reduces those temporary hit points but otherwise counts as a miss for the purpose of abilities that trigger on a hit or a miss.</p>\n<p>These temporary hit points regenerate at a rate of 1 per minute. By accepting 1 point of burn as a standard action, you can increase the maximum number of temporary hit points provided by your <em>force ward</em> by half your kineticist level until the next time your burn is removed. If you use this ability multiple times, the increases stack. For every 2 points of burn you accept in this way, your <em>force ward's</em> rate of regeneration increases by 1 hit point per minute.</p>\n<p>Whenever you accept burn while using an aether wild talent, you siphon some of the energy from the aether flowing through you and your <em>force ward</em> recovers a number of temporary hit points equal to your character level, up to its current maximum. You can dismiss or restore your <em>force ward</em> as an @IA, but doing so doesn't change the number of temporary hit points available, and the temporary hit points don't recover while this ability is inactive.</p>",
     "elements": ["aether"],
     "id": "force_ward",
     "kind": "defense",
@@ -1549,7 +1549,7 @@
   },
   "forest_siege": {
     "burn": 0,
-    "description": "<p>You can transform available plant life into a besieging army. This functions as greater siege of trees, except you need to concentrate or the effect ends, and you can change targets as a <strong>free action</strong>. If you accept 1 point of burn, you can prolong the effect without the need for concentration until the next time you recover burn, but you need to spend a <strong>standard action</strong> to change targets.</p>",
+    "description": "<p>You can transform available plant life into a besieging army. This functions as greater siege of trees, except you need to concentrate or the effect ends, and you can change targets as a @FA. If you accept 1 point of burn, you can prolong the effect without the need for concentration until the next time you recover burn, but you need to spend a @SA to change targets.</p>",
     "elements": ["wood"],
     "id": "forest_siege",
     "kind": "utility",
@@ -1568,7 +1568,7 @@
   },
   "foxfire": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> fire blast or positive blast <strong>Saving Throw</strong> none; <strong>SR</strong> yes</p>\n<p>You surround a creature with glowing flames that outline it, as per faerie fire.</p>\n<p>If you use foxfire with positive energy, the flames don't give off heat. If you use it with fire, the flames still aren't hot enough to deal damage immediately, but the illuminated creature counts as being under the effects of severe heat and must succeed at a Fortitude save against nonlethal damage after 10 minutes.</p>\n<p>A creature can extinguish the foxfire automatically as a <strong>full-round action</strong>.</p>",
+    "description": "<p><strong>Prerequisite</strong> fire blast or positive blast <strong>Saving Throw</strong> none; <strong>SR</strong> yes</p>\n<p>You surround a creature with glowing flames that outline it, as per faerie fire.</p>\n<p>If you use foxfire with positive energy, the flames don't give off heat. If you use it with fire, the flames still aren't hot enough to deal damage immediately, but the illuminated creature counts as being under the effects of severe heat and must succeed at a Fortitude save against nonlethal damage after 10 minutes.</p>\n<p>A creature can extinguish the foxfire automatically as a @RA.</p>",
     "elements": ["fire", "wood"],
     "id": "foxfire",
     "kind": "utility",
@@ -1587,7 +1587,7 @@
   },
   "foxfire_infusion": {
     "burn": 2,
-    "description": "<p><strong>Prerequisite</strong> foxfire or positive blast <strong>Associated Blasts</strong> Blue Flame Blast, Fire Blast, Positive Blast <strong>Saving Throw</strong> Will partial</p>\n<p>Your blast leaves behind flickering flames that reveal the target's location as per faerie fire for 1 minute (or until your next turn if the target succeeds at its save). This effect occurs even if the foe doesn't take damage, as long as the attack overcomes spell resistance (if any). You can reduce the blast's damage by half to increase the DC of this saving throw by 2. A creature can remove the revealing flames early by taking a <strong>full-round action</strong> to extinguish them.</p>",
+    "description": "<p><strong>Prerequisite</strong> foxfire or positive blast <strong>Associated Blasts</strong> Blue Flame Blast, Fire Blast, Positive Blast <strong>Saving Throw</strong> Will partial</p>\n<p>Your blast leaves behind flickering flames that reveal the target's location as per faerie fire for 1 minute (or until your next turn if the target succeeds at its save). This effect occurs even if the foe doesn't take damage, as long as the attack overcomes spell resistance (if any). You can reduce the blast's damage by half to increase the DC of this saving throw by 2. A creature can remove the revealing flames early by taking a @RA to extinguish them.</p>",
     "elements": ["fire", "wood"],
     "id": "foxfire_infusion",
     "infusionKind": "substance",
@@ -1623,7 +1623,7 @@
   },
   "from_the_ashes": {
     "burn": 2,
-    "description": "<p>When you are about to fall unconscious or die from hit point damage, as an <strong>immediate action</strong> you can burst into flames that leave behind only ash, which cannot be appreciably affected by most attacks or effects, though a disintegrate spell or similar magic can annihilate it. At the start of your next turn, unless the ash has been completely destroyed, you arise in the square where the most ash is located, having taken the damage from the triggering effect but having also healed 5 points of damage per kineticist level you possess.</p>",
+    "description": "<p>When you are about to fall unconscious or die from hit point damage, as an @IA you can burst into flames that leave behind only ash, which cannot be appreciably affected by most attacks or effects, though a disintegrate spell or similar magic can annihilate it. At the start of your next turn, unless the ash has been completely destroyed, you arise in the square where the most ash is located, having taken the damage from the triggering effect but having also healed 5 points of damage per kineticist level you possess.</p>",
     "elements": ["fire"],
     "id": "from_the_ashes",
     "kind": "utility",
@@ -1797,7 +1797,7 @@
   },
   "greater_flame_jet": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> flame jet</p>\n<p>You can use <em>flame jet</em> as a <strong>move action</strong> and can emanate a mild jet of flame, allowing you to hover without spending an action.</p>",
+    "description": "<p><strong>Prerequisite</strong> flame jet</p>\n<p>You can use <em>flame jet</em> as a @MA and can emanate a mild jet of flame, allowing you to hover without spending an action.</p>",
     "elements": ["fire"],
     "id": "greater_flame_jet",
     "kind": "utility",
@@ -2135,7 +2135,7 @@
   },
   "heat_wave": {
     "burn": 1,
-    "description": "<p><strong>Prerequisite</strong> heat adaptation, searing flesh</p>\n<p>You create an aura of shimmering heat that distorts the area around you. Until the next time your burn is removed, you can begin or end the heat aura as a <strong>swift action</strong>. The temperature in the area 30 feet around you rises by 5° F per kineticist level you possess, to a maximum modified temperature of 120° F. If this brings the temperature to at least 90° F, all attacks made by creatures within 5 feet of you suffer a 20% miss chance due to concealment.</p>\n<p>You are immune to these effects, as are those immune to fire or benefiting from endure elements.</p>",
+    "description": "<p><strong>Prerequisite</strong> heat adaptation, searing flesh</p>\n<p>You create an aura of shimmering heat that distorts the area around you. Until the next time your burn is removed, you can begin or end the heat aura as a @WA. The temperature in the area 30 feet around you rises by 5° F per kineticist level you possess, to a maximum modified temperature of 120° F. If this brings the temperature to at least 90° F, all attacks made by creatures within 5 feet of you suffer a 20% miss chance due to concealment.</p>\n<p>You are immune to these effects, as are those immune to fire or benefiting from endure elements.</p>",
     "elements": ["fire"],
     "id": "heat_wave",
     "kind": "utility",
@@ -2151,7 +2151,7 @@
   },
   "herbal_antivenom": {
     "burn": 0,
-    "description": "<p>Your body can produce the herbal remedies necessary to counter almost any poison. You gain a +5 alchemical bonus on saving throws against poison, as if you were always under the effect of antitoxin.</p>\n<p>You can use the <em>treat poison</em> action from the Heal skill as a <strong>standard action</strong> with a mere touch, without a healer's kit, and even on yourself; if you succeed, you grant the touched creature a +5 alchemical bonus against that specific instance of poison in addition to the normal +4 bonus from <em>treat poison.</em></p>\n<p>You can accept 1 point of burn while using the <em>treat poison</em> action in this way to also produce the effects of neutralize poison.</p>",
+    "description": "<p>Your body can produce the herbal remedies necessary to counter almost any poison. You gain a +5 alchemical bonus on saving throws against poison, as if you were always under the effect of antitoxin.</p>\n<p>You can use the <em>treat poison</em> action from the Heal skill as a @SA with a mere touch, without a healer's kit, and even on yourself; if you succeed, you grant the touched creature a +5 alchemical bonus against that specific instance of poison in addition to the normal +4 bonus from <em>treat poison.</em></p>\n<p>You can accept 1 point of burn while using the <em>treat poison</em> action in this way to also produce the effects of neutralize poison.</p>",
     "elements": ["wood"],
     "id": "herbal_antivenom",
     "kind": "utility",
@@ -2281,7 +2281,7 @@
   },
   "infernal_bargain": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> tiefling or Planar Infusion (Hell) <strong>Saving Throw</strong> none; <strong>SR</strong> yes</p>\n<p>As a <strong>swift action</strong> before using a utility talent on a willing target, you can add the effects of conditional favor, except that it applies to any beneficial utility talent instead of to spells of certain schools.</p>",
+    "description": "<p><strong>Prerequisite</strong> tiefling or Planar Infusion (Hell) <strong>Saving Throw</strong> none; <strong>SR</strong> yes</p>\n<p>As a @WA before using a utility talent on a willing target, you can add the effects of conditional favor, except that it applies to any beneficial utility talent instead of to spells of certain schools.</p>",
     "elements": ["universal"],
     "id": "infernal_bargain",
     "kind": "utility",
@@ -2313,7 +2313,7 @@
   },
   "kinetic_awe": {
     "burn": 0,
-    "description": "<p>You create a terrifying display of elemental power. This ability functions as Dazzling Display, except you can use this ability as a <strong>standard action</strong> and you add half your kineticist level as a bonus on your Intimidate check if you've used <em>gather power</em> during the same round; doing so expends the <em>gathered power.</em></p>\n<p>This ability otherwise counts as the Dazzling Display feat; feats and other effects which affect Dazzling Display (such as Shatter Defenses) apply to it, and it counts as Dazzling Display for the purpose of meeting combat feat prerequisites.</p>",
+    "description": "<p>You create a terrifying display of elemental power. This ability functions as Dazzling Display, except you can use this ability as a @SA and you add half your kineticist level as a bonus on your Intimidate check if you've used <em>gather power</em> during the same round; doing so expends the <em>gathered power.</em></p>\n<p>This ability otherwise counts as the Dazzling Display feat; feats and other effects which affect Dazzling Display (such as Shatter Defenses) apply to it, and it counts as Dazzling Display for the purpose of meeting combat feat prerequisites.</p>",
     "elements": ["universal"],
     "id": "kinetic_awe",
     "kind": "utility",
@@ -2345,7 +2345,7 @@
   },
   "kinetic_cover": {
     "burn": 0,
-    "description": "<p>You call up elemental matter to defend yourself and your allies from attacks. As a <strong>standard action</strong>, you can select one face of a square within 30 feet of you and move elemental matter to block that face, providing total cover from that direction. The face you select must be supported by the ground, and the <em>kinetic cover</em> cannot support more than 5 pounds of weight. Water, ice, and telekinetic force are translucent, but earth, metal, mud, and the like are opaque and block line of sight.</p>\n<p>A creature who strikes the <em>cover</em> can easily destroy it. Regardless of its composition, the <em>cover</em> has hardness 0, AC 5, and 2 hit points per kineticist level you possess. You can have a number of <em>kinetic covers</em> in existence equal to your Constitution modifier + half of your kineticist level.</p>",
+    "description": "<p>You call up elemental matter to defend yourself and your allies from attacks. As a @SA, you can select one face of a square within 30 feet of you and move elemental matter to block that face, providing total cover from that direction. The face you select must be supported by the ground, and the <em>kinetic cover</em> cannot support more than 5 pounds of weight. Water, ice, and telekinetic force are translucent, but earth, metal, mud, and the like are opaque and block line of sight.</p>\n<p>A creature who strikes the <em>cover</em> can easily destroy it. Regardless of its composition, the <em>cover</em> has hardness 0, AC 5, and 2 hit points per kineticist level you possess. You can have a number of <em>kinetic covers</em> in existence equal to your Constitution modifier + half of your kineticist level.</p>",
     "elements": ["aether", "earth", "water", "wood"],
     "id": "kinetic_cover",
     "kind": "utility",
@@ -2393,7 +2393,7 @@
   },
   "kinetic_form": {
     "burn": 1,
-    "description": "<p>You are able to suspend your body in a large mass of elemental matter. Until the next time your burn is removed, you can change your size to Large or shift back to your original size as a <strong>standard action</strong>. This doesn't change your ability scores in any way.</p>\n<p>At 16th level, you can accept 1 additional point of burn to instead change your size to Huge.</p>\n<p>You cannot use <em>kinetic form</em> to decrease your size.</p>",
+    "description": "<p>You are able to suspend your body in a large mass of elemental matter. Until the next time your burn is removed, you can change your size to Large or shift back to your original size as a @SA. This doesn't change your ability scores in any way.</p>\n<p>At 16th level, you can accept 1 additional point of burn to instead change your size to Huge.</p>\n<p>You cannot use <em>kinetic form</em> to decrease your size.</p>",
     "elements": ["universal"],
     "id": "kinetic_form",
     "kind": "utility",
@@ -2425,7 +2425,7 @@
   },
   "kinetic_restoration": {
     "burn": 1,
-    "description": "<p>You recover from 1d4 points of ability score damage to one of your physical ability scores (Strength, Dexterity, or Constitution). This also eliminates any fatigue that you suffer, and improves an exhausted condition to fatigued.</p>\n<p>If you have the kinetic healer utility wild talent, you can use both <em>kineticist restoration</em> and <em>kinetic healer</em> on the same target with one <strong>standard action</strong>.</p>",
+    "description": "<p>You recover from 1d4 points of ability score damage to one of your physical ability scores (Strength, Dexterity, or Constitution). This also eliminates any fatigue that you suffer, and improves an exhausted condition to fatigued.</p>\n<p>If you have the kinetic healer utility wild talent, you can use both <em>kineticist restoration</em> and <em>kinetic healer</em> on the same target with one @SA.</p>",
     "elements": ["universal"],
     "id": "kinetic_restoration",
     "kind": "utility",
@@ -2505,7 +2505,7 @@
   },
   "maelstrom": {
     "burn": 4,
-    "description": "<p><strong>Prerequisite</strong> extended range <strong>Associated Blasts</strong> Charged Water Blast, Water Blast <strong>Saving Throw</strong> Reflex partial</p>\n<p>You create a 20-foot-radius whirling <em>maelstrom</em> in a body of water within 120 feet (the area of the <em>maelstrom</em> does not include any squares in the radius that aren't in the water). Any creature in the <em>maelstrom</em> immediately takes one-quarter your blast's normal damage regardless of whether it succeeds at its save. A creature that succeeds at its Reflex save can choose to exit the area at the closest space.</p>\n<p>A creature in the <em>maelstrom</em> must succeed at a DC 35 Swim check in order to swim, and any creature that enters the <em>maelstrom</em> or ends its turn in the <em>maelstrom</em> takes half your blast's normal damage. As a <strong>free action</strong> at the beginning of your turn, you can position each creature in the <em>maelstrom</em> anywhere you choose within the affected area.</p>\n<p>This effect lasts for a number of rounds equal to your Constitution modifier or until you use this infusion again. You can use grappling infusion with this infusion.</p>",
+    "description": "<p><strong>Prerequisite</strong> extended range <strong>Associated Blasts</strong> Charged Water Blast, Water Blast <strong>Saving Throw</strong> Reflex partial</p>\n<p>You create a 20-foot-radius whirling <em>maelstrom</em> in a body of water within 120 feet (the area of the <em>maelstrom</em> does not include any squares in the radius that aren't in the water). Any creature in the <em>maelstrom</em> immediately takes one-quarter your blast's normal damage regardless of whether it succeeds at its save. A creature that succeeds at its Reflex save can choose to exit the area at the closest space.</p>\n<p>A creature in the <em>maelstrom</em> must succeed at a DC 35 Swim check in order to swim, and any creature that enters the <em>maelstrom</em> or ends its turn in the <em>maelstrom</em> takes half your blast's normal damage. As a @FA at the beginning of your turn, you can position each creature in the <em>maelstrom</em> anywhere you choose within the affected area.</p>\n<p>This effect lasts for a number of rounds equal to your Constitution modifier or until you use this infusion again. You can use grappling infusion with this infusion.</p>",
     "elements": ["water"],
     "id": "maelstrom",
     "infusionKind": "substance",
@@ -2634,7 +2634,7 @@
   },
   "mobile_blast": {
     "burn": 2,
-    "description": "<p><strong>Associated Blasts</strong> any <strong>Saving Throw</strong> Reflex negates</p>\n<p>You send an elemental mass, energy ball, or object into a particular square within 30 feet, dealing one-fourth of the normal amount of damage (or half the normal amount of damage, for an energy blast) to all creatures in that square.</p>\n<p>The <em>mobile blast</em> lasts until you dismiss it as a <strong>free action</strong>, lose consciousness, or move farther than 30 feet from it. Each round on your turn as a <strong>move action</strong>, you can move the <em>mobile blast</em> to another square within range; either way, it continues to deal damage to all creatures in its final square each round if they fail their saving throws.</p>\n<p>You can have only a single <em>mobile blast</em> in existence at a time. If the <em>mobile blast's</em> total burn cost before applying any reduction for <em>gather power</em> is 0, it has no maximum duration. Otherwise, it lasts for a maximum number of rounds equal to your Constitution modifier, and afterward you can't create another <em>mobile blast</em> for a number of minutes equal to the number of rounds it existed.</p>\n<p>A <em>mobile blast</em> is always extremely loud and visible. The saving throw DC is Dexterity-based.</p>",
+    "description": "<p><strong>Associated Blasts</strong> any <strong>Saving Throw</strong> Reflex negates</p>\n<p>You send an elemental mass, energy ball, or object into a particular square within 30 feet, dealing one-fourth of the normal amount of damage (or half the normal amount of damage, for an energy blast) to all creatures in that square.</p>\n<p>The <em>mobile blast</em> lasts until you dismiss it as a @FA, lose consciousness, or move farther than 30 feet from it. Each round on your turn as a @MA, you can move the <em>mobile blast</em> to another square within range; either way, it continues to deal damage to all creatures in its final square each round if they fail their saving throws.</p>\n<p>You can have only a single <em>mobile blast</em> in existence at a time. If the <em>mobile blast's</em> total burn cost before applying any reduction for <em>gather power</em> is 0, it has no maximum duration. Otherwise, it lasts for a maximum number of rounds equal to your Constitution modifier, and afterward you can't create another <em>mobile blast</em> for a number of minutes equal to the number of rounds it existed.</p>\n<p>A <em>mobile blast</em> is always extremely loud and visible. The saving throw DC is Dexterity-based.</p>",
     "elements": ["universal"],
     "id": "mobile_blast",
     "infusionKind": "form",
@@ -3106,7 +3106,7 @@
   },
   "searing_flesh": {
     "burn": 0,
-    "description": "<p>Your body becomes painfully hot.</p>\n<p>Whenever a creature hits you with a natural attack or an unarmed strike, that creature takes a number of points of fire damage equal to one-fourth of your kineticist level (minimum 1). A creature in a grapple with you takes double this amount of damage at the end of each of its turns. Weapons that strike you also take this damage, though the damage is unlikely to penetrate the weapon's hardness.</p>\n<p>By accepting 1 point of burn, you can increase this damage by one-fourth of your kineticist level (minimum 0) until the next time your burn is removed. You can increase the damage in this way up to seven times.</p>\n<p>Whenever you accept burn while using a fire wild talent, the surging flame causes your <em>searing flesh</em> to deal double its current amount of damage for 1 round (a creature in a grapple with you takes a total of four times as much damage as normal). You can dismiss or restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>Your body becomes painfully hot.</p>\n<p>Whenever a creature hits you with a natural attack or an unarmed strike, that creature takes a number of points of fire damage equal to one-fourth of your kineticist level (minimum 1). A creature in a grapple with you takes double this amount of damage at the end of each of its turns. Weapons that strike you also take this damage, though the damage is unlikely to penetrate the weapon's hardness.</p>\n<p>By accepting 1 point of burn, you can increase this damage by one-fourth of your kineticist level (minimum 0) until the next time your burn is removed. You can increase the damage in this way up to seven times.</p>\n<p>Whenever you accept burn while using a fire wild talent, the surging flame causes your <em>searing flesh</em> to deal double its current amount of damage for 1 round (a creature in a grapple with you takes a total of four times as much damage as normal). You can dismiss or restore this effect as an @IA.</p>",
     "elements": ["fire"],
     "id": "searing_flesh",
     "kind": "defense",
@@ -3188,7 +3188,7 @@
   },
   "shift_earth": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> kinetic cover <strong>Saving Throw</strong> see text; <strong>SR</strong> no</p>\n<p>As a <strong>standard action</strong>, you can push or pull a 5-foot cube of earth or unworked stone within 30 feet, moving the cube 5 feet in any direction. You can create raised platforms, stairs up a cliff, holes, or other useful features. This doesn't cause the earth to float in the air, although in areas with plenty of earth, you can move a cube upward, creating a short pillar. If you move the earth beneath a creature's feet, it can attempt a DC 20 Reflex save to leap elsewhere and avoid moving along with the earth.</p>",
+    "description": "<p><strong>Prerequisite</strong> kinetic cover <strong>Saving Throw</strong> see text; <strong>SR</strong> no</p>\n<p>As a @SA, you can push or pull a 5-foot cube of earth or unworked stone within 30 feet, moving the cube 5 feet in any direction. You can create raised platforms, stairs up a cliff, holes, or other useful features. This doesn't cause the earth to float in the air, although in areas with plenty of earth, you can move a cube upward, creating a short pillar. If you move the earth beneath a creature's feet, it can attempt a DC 20 Reflex save to leap elsewhere and avoid moving along with the earth.</p>",
     "elements": ["earth"],
     "id": "shift_earth",
     "kind": "utility",
@@ -3220,7 +3220,7 @@
   },
   "shroud_of_water": {
     "burn": 0,
-    "description": "<p>You surround yourself with a shroud of water, ice, or both that protects you from harm.</p>\n<p>The shroud can either cover your body, functioning as armor, or float around you and block attacks, functioning as a shield. It grants either a +4 armor bonus to AC or a +2 shield bonus to AC, and you can change the type of bonus as a <strong>standard action</strong>. This bonus increases by 1 at 6th level, by 2 at 10th level, by 3 at 14th level, and by 4 at 18th level.</p>\n<p>By accepting 1 point of burn, you can increase the bonus by 1 until the next time your burn is removed. You can increase the bonus multiple times in this way, but it can't be increased by more than half of its starting value. When you change the shroud to grant a shield bonus, any bonus in excess of this limit doesn't apply, but it remains if you change the shroud's bonus type again.</p>\n<p>Whenever you accept burn while using a water wild talent, the water coalescing around you allows your shroud to grant both the armor bonus and the shield bonus for 1 round. You can dismiss or restore this effect as an <strong>immediate action</strong>.</p>",
+    "description": "<p>You surround yourself with a shroud of water, ice, or both that protects you from harm.</p>\n<p>The shroud can either cover your body, functioning as armor, or float around you and block attacks, functioning as a shield. It grants either a +4 armor bonus to AC or a +2 shield bonus to AC, and you can change the type of bonus as a @SA. This bonus increases by 1 at 6th level, by 2 at 10th level, by 3 at 14th level, and by 4 at 18th level.</p>\n<p>By accepting 1 point of burn, you can increase the bonus by 1 until the next time your burn is removed. You can increase the bonus multiple times in this way, but it can't be increased by more than half of its starting value. When you change the shroud to grant a shield bonus, any bonus in excess of this limit doesn't apply, but it remains if you change the shroud's bonus type again.</p>\n<p>Whenever you accept burn while using a water wild talent, the water coalescing around you allows your shroud to grant both the armor bonus and the shield bonus for 1 round. You can dismiss or restore this effect as an @IA.</p>",
     "elements": ["water"],
     "id": "shroud_of_water",
     "kind": "defense",
@@ -3283,7 +3283,7 @@
   },
   "slick": {
     "burn": 0,
-    "description": "<p><strong>Saving Throw</strong> Reflex negates; <strong>SR</strong> no</p>\n<p>As a <strong>standard action</strong>, you call forth slippery water or ice, creating any of the effects of the grease spell for 1 round. You can accept 1 point of burn at the start of your next turn to extend the duration to 1 minute per kineticist level you possess.</p>",
+    "description": "<p><strong>Saving Throw</strong> Reflex negates; <strong>SR</strong> no</p>\n<p>As a @SA, you call forth slippery water or ice, creating any of the effects of the grease spell for 1 round. You can accept 1 point of burn at the start of your next turn to extend the duration to 1 minute per kineticist level you possess.</p>",
     "elements": ["water"],
     "id": "slick",
     "kind": "utility",
@@ -3363,7 +3363,7 @@
   },
   "spark_of_life": {
     "burn": 0,
-    "description": "<p>You breathe a semblance of life into elemental matter, which takes the form of a Medium elemental of any of your elements as if summoned by summon monster IV with a caster level equal to your kineticist level, except the elemental gains the mindless trait.</p>\n<p>Each round on your turn, you must take a <strong>move action</strong> to guide the elemental or it collapses back into its component element. By accepting 1 point of burn, you can pour a bit of your own sentience into the elemental, removing the mindless quality and allowing it to persist for 1 round per kineticist level without requiring any further actions.</p>\n<p>At 12th level, you can choose to form a Large elemental as if by summon monster V.</p>\n<p>At 14th level, you can choose to form a Huge elemental as if by summon monster VI</p>\n<p>At 16th level, you can choose to form a greater elemental as if by summon monster VII</p>\n<p>At 18th level, you can choose to form an elder elemental as if by summon monster VIII.</p>",
+    "description": "<p>You breathe a semblance of life into elemental matter, which takes the form of a Medium elemental of any of your elements as if summoned by summon monster IV with a caster level equal to your kineticist level, except the elemental gains the mindless trait.</p>\n<p>Each round on your turn, you must take a @MA to guide the elemental or it collapses back into its component element. By accepting 1 point of burn, you can pour a bit of your own sentience into the elemental, removing the mindless quality and allowing it to persist for 1 round per kineticist level without requiring any further actions.</p>\n<p>At 12th level, you can choose to form a Large elemental as if by summon monster V.</p>\n<p>At 14th level, you can choose to form a Huge elemental as if by summon monster VI</p>\n<p>At 16th level, you can choose to form a greater elemental as if by summon monster VII</p>\n<p>At 18th level, you can choose to form an elder elemental as if by summon monster VIII.</p>",
     "elements": ["universal"],
     "id": "spark_of_life",
     "kind": "utility",
@@ -3577,7 +3577,7 @@
   },
   "synaptic_infusion": {
     "burn": 2,
-    "description": "<p><strong>Associated Blasts</strong> Electric Blast, Charged Water Blast, Thunderstorm Blast <strong>Saving Throw</strong> Will negates</p>\n<p>Your blast sends strange electric signals through the target's body, scrambling its synapses and causing it to become staggered for 1 round. The target is aware it can choose to take a <strong>move action</strong> to remove the staggered condition inflicted by this infusion. This infusion is a mind-affecting effect.</p>",
+    "description": "<p><strong>Associated Blasts</strong> Electric Blast, Charged Water Blast, Thunderstorm Blast <strong>Saving Throw</strong> Will negates</p>\n<p>Your blast sends strange electric signals through the target's body, scrambling its synapses and causing it to become staggered for 1 round. The target is aware it can choose to take a @MA to remove the staggered condition inflicted by this infusion. This infusion is a mind-affecting effect.</p>",
     "elements": ["air"],
     "id": "synaptic_infusion",
     "infusionKind": "substance",
@@ -3608,7 +3608,7 @@
   },
   "telekinetic_boomerang": {
     "burn": 1,
-    "description": "<p><strong>Associated Blasts</strong> Telekinetic Blast <strong>Saving Throw</strong> none</p>\n<p>This functions as <em>telekinetic blast,</em> except you maintain an elastic strand of aether attached to the object you throw. This allows you to pull it back to you after the attack and catch it if you have enough free hands (and assuming it is small enough for you to carry). This prevents the object from taking damage, but it also prevents you from loosening the strands of aether (see <em>telekinetic blast</em>).</p>\n<p>Alternatively, if the attack missed, on your next turn as a <strong>standard action</strong>, you can you can snap the elastic strand back to make another attack with the same substance infusion and metakinesis, as if using a normal <em>telekinetic blast</em> (at which point the object takes damage and doesn't return to you, and you can't try again).</p>",
+    "description": "<p><strong>Associated Blasts</strong> Telekinetic Blast <strong>Saving Throw</strong> none</p>\n<p>This functions as <em>telekinetic blast,</em> except you maintain an elastic strand of aether attached to the object you throw. This allows you to pull it back to you after the attack and catch it if you have enough free hands (and assuming it is small enough for you to carry). This prevents the object from taking damage, but it also prevents you from loosening the strands of aether (see <em>telekinetic blast</em>).</p>\n<p>Alternatively, if the attack missed, on your next turn as a @SA, you can you can snap the elastic strand back to make another attack with the same substance infusion and metakinesis, as if using a normal <em>telekinetic blast</em> (at which point the object takes damage and doesn't return to you, and you can't try again).</p>",
     "elements": ["aether"],
     "id": "telekinetic_boomerang",
     "infusionKind": "form",
@@ -3656,7 +3656,7 @@
   },
   "telekinetic_globe": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> force barrier, force ward</p>\n<p>You can create a globe of force, as the telekinetic sphere spell, that lasts as long as you concentrate as a <strong>standard action</strong>, and you can move the globe as a <strong>move action</strong>. You can accept 1 point of burn to increase the duration to 1 minute per level and eliminate the need to concentrate to maintain the globe.</p>",
+    "description": "<p><strong>Prerequisite</strong> force barrier, force ward</p>\n<p>You can create a globe of force, as the telekinetic sphere spell, that lasts as long as you concentrate as a @SA, and you can move the globe as a @MA. You can accept 1 point of burn to increase the duration to 1 minute per level and eliminate the need to concentrate to maintain the globe.</p>",
     "elements": ["aether"],
     "id": "telekinetic_globe",
     "kind": "utility",
@@ -3904,7 +3904,7 @@
   },
   "tremorsense": {
     "burn": 0,
-    "description": "<p>You can take a <strong>move action</strong> to gain tremorsense 30 feet for 1 round on any earth or stone surface that you touch. You can accept 1 point of burn to increase the duration to 1 round per kineticist level you possess.</p>\n<p>While benefiting from this tremorsense, your earth blasts and composite blasts that include earth components don't suffer a miss chance from concealment or total concealment against creatures you detect with your tremorsense.</p>",
+    "description": "<p>You can take a @MA to gain tremorsense 30 feet for 1 round on any earth or stone surface that you touch. You can accept 1 point of burn to increase the duration to 1 round per kineticist level you possess.</p>\n<p>While benefiting from this tremorsense, your earth blasts and composite blasts that include earth components don't suffer a miss chance from concealment or total concealment against creatures you detect with your tremorsense.</p>",
     "elements": ["earth"],
     "id": "tremorsense",
     "kind": "utility",
@@ -4112,7 +4112,7 @@
   },
   "venom_speaker": {
     "burn": 0,
-    "description": "<p>You gain the investigator's <em>poison lore</em> class feature, using your kineticist level as your investigator level, and can use your <em>gather power</em> ability even while holding a dose of poison in one of your hands or appendages as long as you could otherwise use that ability.</p>\n<p>If you are at least 6th level, you can learn the alchemist's <em>swift poisoning</em> class feature[^N] or one of the following alchemist discoveries in place of a utility wild talent, using your kineticist level as your alchemist level: concentrate poison, poison conversion, or sticky poison.</p>\n<p><strong>Poison Lore (Ex):</strong> Text from the investigator class ability. You cannot accidentally poison yourself when applying poison to a weapon. If you spend 1 minute physically examining the poison, you can attempt a Knowledge (nature) check to identify any natural poison or Knowledge (arcana) check to identify any magical poison (DC = the poison's saving throw DC). Lastly, once a poison is identified, you can spend 1 minute and attempt a Craft (alchemy) check (DC = the poison's saving throw DC) to neutralize 1 dose of the poison. Success renders the dose harmless. You have no chance of accidentally poisoning yourself when examining or attempting to neutralize a poison.</p>\n<p>[^N]: The investigator has no \"Swift Poisoner\" ability, but <em>does</em> have a \"Swift Alchemy\" ability that allows the investigator to apply poison to a weapon as a <strong>move action</strong>. Consult your GM.</p>",
+    "description": "<p>You gain the investigator's <em>poison lore</em> class feature, using your kineticist level as your investigator level, and can use your <em>gather power</em> ability even while holding a dose of poison in one of your hands or appendages as long as you could otherwise use that ability.</p>\n<p>If you are at least 6th level, you can learn the alchemist's <em>swift poisoning</em> class feature[^N] or one of the following alchemist discoveries in place of a utility wild talent, using your kineticist level as your alchemist level: concentrate poison, poison conversion, or sticky poison.</p>\n<p><strong>Poison Lore (Ex):</strong> Text from the investigator class ability. You cannot accidentally poison yourself when applying poison to a weapon. If you spend 1 minute physically examining the poison, you can attempt a Knowledge (nature) check to identify any natural poison or Knowledge (arcana) check to identify any magical poison (DC = the poison's saving throw DC). Lastly, once a poison is identified, you can spend 1 minute and attempt a Craft (alchemy) check (DC = the poison's saving throw DC) to neutralize 1 dose of the poison. Success renders the dose harmless. You have no chance of accidentally poisoning yourself when examining or attempting to neutralize a poison.</p>\n<p>[^N]: The investigator has no \"Swift Poisoner\" ability, but <em>does</em> have a \"Swift Alchemy\" ability that allows the investigator to apply poison to a weapon as a @MA. Consult your GM.</p>",
     "elements": ["universal"],
     "id": "venom_speaker",
     "kind": "utility",
@@ -4259,7 +4259,7 @@
   },
   "water_manipulator": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> kinetic cover <strong>Saving Throw</strong> none; see text; <strong>SR</strong> no</p>\n<p>You can manipulate massive quantities of water. As a <strong>standard action</strong>, you can raise or lower the level of water as if using control water, or move an amount of water equal to 1/1,000th the amount controlled by that spell to a different location in range. The water remains where you placed it for as long as you remain motionless and take a standard action each round to concentrate on this effect.</p>\n<p>This wild talent causes a slow effect on creatures made of water, just like <em>control water</em> (Will negates). When you cease concentrating, the water flows normally unless you accept 1 point of burn to extend the duration and hold the water in its current position for 10 minutes per kineticist level you possess.</p>",
+    "description": "<p><strong>Prerequisite</strong> kinetic cover <strong>Saving Throw</strong> none; see text; <strong>SR</strong> no</p>\n<p>You can manipulate massive quantities of water. As a @SA, you can raise or lower the level of water as if using control water, or move an amount of water equal to 1/1,000th the amount controlled by that spell to a different location in range. The water remains where you placed it for as long as you remain motionless and take a standard action each round to concentrate on this effect.</p>\n<p>This wild talent causes a slow effect on creatures made of water, just like <em>control water</em> (Will negates). When you cease concentrating, the water flows normally unless you accept 1 point of burn to extend the duration and hold the water in its current position for 10 minutes per kineticist level you possess.</p>",
     "elements": ["water"],
     "id": "water_manipulator",
     "kind": "utility",
@@ -4374,7 +4374,7 @@
   },
   "wind_manipulator": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> engulfing winds</p>\n<p>You can call forth mighty winds in an enormous area. As a <strong>standard action</strong>, you can alter the wind around you as if using control winds, but the change remains only for as long as you continue to take a standard action to concentrate on this effect. If you accept 1 point of burn, you can extend the duration to 10 minutes per kineticist level you possess without your needing to concentrate.</p>",
+    "description": "<p><strong>Prerequisite</strong> engulfing winds</p>\n<p>You can call forth mighty winds in an enormous area. As a @SA, you can alter the wind around you as if using control winds, but the change remains only for as long as you continue to take a standard action to concentrate on this effect. If you accept 1 point of burn, you can extend the duration to 10 minutes per kineticist level you possess without your needing to concentrate.</p>",
     "elements": ["air"],
     "id": "wind_manipulator",
     "kind": "utility",
@@ -4406,7 +4406,7 @@
   },
   "wings_of_air": {
     "burn": 0,
-    "description": "<p><strong>Prerequisite</strong> air cushion or air's leap</p>\n<p>The air bends to your will, allowing you to soar to great heights. You are constantly under the effects of fly. If this effect is dispelled, you can call it forth again as a <strong>standard action</strong>.</p>",
+    "description": "<p><strong>Prerequisite</strong> air cushion or air's leap</p>\n<p>The air bends to your will, allowing you to soar to great heights. You are constantly under the effects of fly. If this effect is dispelled, you can call it forth again as a @SA.</p>",
     "elements": ["air"],
     "id": "wings_of_air",
     "kind": "utility",
@@ -4496,7 +4496,7 @@
   },
   "woodland_step": {
     "burn": 0,
-    "description": "<p>You gain woodland stride, as per the druid ability. Due to your ability to manipulate plants, you can attempt a caster level check (DC = 11 + the spell's caster level) as a <strong>standard action</strong> to also ignore magically manipulated plants (but not creatures of the plant type).</p>",
+    "description": "<p>You gain woodland stride, as per the druid ability. Due to your ability to manipulate plants, you can attempt a caster level check (DC = 11 + the spell's caster level) as a @SA to also ignore magically manipulated plants (but not creatures of the plant type).</p>",
     "elements": ["wood"],
     "id": "woodland_step",
     "kind": "utility",

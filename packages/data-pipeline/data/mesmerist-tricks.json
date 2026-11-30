@@ -52,7 +52,7 @@
     "uuid": "pfdata:mesmerist-trick:break_stupor"
   },
   "chain_of_eyes": {
-    "description": "<p><strong>Chain of Eyes:</strong> The subject can share her senses with the mesmerist. The mesmerist triggers <em>chain of eyes</em> by closing his eyes and concentrating on the implanted subject, allowing the mesmerist to see and hear everything the target experiences with her own senses of sight and hearing (including any special senses or magical effects).</p>\n<p>Once triggered, <em>chain of eyes</em> lasts for 1 minute per mesmerist level or until the mesmerist shifts his field of vision back to himself as a free action. While viewing events from the target's perspective, the mesmerist is flat-footed, even if he can see himself from another perspective.</p>",
+    "description": "<p><strong>Chain of Eyes:</strong> The subject can share her senses with the mesmerist. The mesmerist triggers <em>chain of eyes</em> by closing his eyes and concentrating on the implanted subject, allowing the mesmerist to see and hear everything the target experiences with her own senses of sight and hearing (including any special senses or magical effects).</p>\n<p>Once triggered, <em>chain of eyes</em> lasts for 1 minute per mesmerist level or until the mesmerist shifts his field of vision back to himself as a @FA. While viewing events from the target's perspective, the mesmerist is flat-footed, even if he can see himself from another perspective.</p>",
     "id": "chain_of_eyes",
     "name": "Chain of Eyes",
     "sources": [
@@ -65,7 +65,7 @@
     "uuid": "pfdata:mesmerist-trick:chain_of_eyes"
   },
   "compel_alacrity": {
-    "description": "<p><strong>Compel Alacrity:</strong> A dash of mental speed lets the subject push past her physical limits to avoid an enemy. The mesmerist can trigger this trick when the subject begins her turn within an enemy's reach. The subject can move 10 feet as a free action without provoking attacks of opportunity. The subject can move 15 feet as a free action at 5th level, 20 feet as a free action at 10th level, 25 feet as a free action at 15th level, and 30 feet as a free action at 20th level. The subject can't move farther than her speed in this way. The movement from this trick doesn't count against the subject's movement speed for that round.</p>",
+    "description": "<p><strong>Compel Alacrity:</strong> A dash of mental speed lets the subject push past her physical limits to avoid an enemy. The mesmerist can trigger this trick when the subject begins her turn within an enemy's reach. The subject can move 10 feet as a @FA without provoking attacks of opportunity. The subject can move 15 feet as a free action at 5th level, 20 feet as a free action at 10th level, 25 feet as a free action at 15th level, and 30 feet as a free action at 20th level. The subject can't move farther than her speed in this way. The movement from this trick doesn't count against the subject's movement speed for that round.</p>",
     "id": "compel_alacrity",
     "name": "Compel Alacrity",
     "sources": [
