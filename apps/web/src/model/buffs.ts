@@ -368,6 +368,11 @@ export function advanceRound(doc: CharacterDoc, rounds = 1): AdvanceRoundResult 
       // looks different (state/undoSnapshot.ts compares by reference).
       conditions: ticked.expired.length > 0 ? ticked.conditions : doc.live.conditions,
       conditionRounds: ticked.conditionRounds,
+      witchPatronLight: doc.live.witchPatronLight?.blinded
+        ? doc.live.witchPatronLight.bright
+          ? { bright: true, blinded: false }
+          : undefined
+        : doc.live.witchPatronLight,
     },
   };
   return {

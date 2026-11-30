@@ -16,7 +16,12 @@ import type { Change, CharacterDoc } from "@pf1/schema";
 import { loadRefData } from "@pf1/data-pipeline";
 
 import { collectModifiers } from "../src/collect.js";
-import { collectGrantedFeatures, resolveClassFeatures } from "../src/index.js";
+import {
+  collectGrantedFeatures,
+  compute,
+  deriveResourcePools,
+  resolveClassFeatures,
+} from "../src/index.js";
 import { hexesForTier, witchHexDC, WITCH_HEXES, WITCH_HEX_IDS } from "../src/witch-hexes.js";
 import { buildRollData } from "../src/rolldata.js";
 
@@ -222,5 +227,87 @@ describe("witch hexes (collectGrantedFeatures / resolveClassFeatures display)", 
       build: { ...doc.build, witchHexes: ["evilEye", "ward"] },
     };
     expect(hexFeatureNames(alsoPicked)).toEqual(["Evil Eye", "Ward"]);
+  });
+});
+
+describe("unique patron drawbacks (Blood of the Coven)", () => {
+  function withPatron(witchPatron: string): CharacterDoc {
+    const doc = makeWitch(4, ["iceplant"]);
+    return { ...doc, build: { ...doc.build, witchPatron } };
+  }
+
+  it("Celestial Agenda penalizes Bluff, Intimidate, and Sleight of Hand but not ordinary Perception", () => {
+    const base = compute(makeWitch(4, ["iceplant"]), ref);
+    const sheet = compute(withPatron("celestial_agenda"), ref);
+    for (const skill of ["blf", "int", "slt"]) {
+      expect(sheet.skills[skill]!.total).toBe(base.skills[skill]!.total - 2);
+    }
+    expect(sheet.skills.per!.total).toBe(base.skills.per!.total);
+    expect(
+      sheet.situationalNotes?.some((n) => n.target === "skills" && n.text.includes("deceive")),
+    ).toBe(true);
+  });
+
+  it("Empath and Outer Gods change only their named save categories, not the headline Will save", () => {
+    const baseline = compute(makeWitch(4), ref).saves.will.total;
+    const empath = compute(withPatron("empath"), ref).saves.will;
+    const outer = compute(withPatron("touched_by_the_outer_gods"), ref).saves.will;
+    const category = (save: typeof empath, key: string) =>
+      save.conditionals?.find((c) => c.categories.includes(key))?.total;
+
+    expect(empath.total).toBe(baseline);
+    expect(category(empath, "emotion")).toBe(baseline - 5);
+    expect(category(empath, "confusion")).toBeUndefined();
+    expect(outer.total).toBe(baseline);
+    expect(category(outer, "emotion")).toBe(baseline - 2);
+    expect(category(outer, "confusion")).toBe(baseline - 2);
+    expect(category(outer, "mind")).toBeUndefined();
+  });
+
+  it("Green Whispers blocks casting only with equipped metal body armor", () => {
+    const doc = withPatron("green_whispers");
+    const plate = Object.values(ref.armors).find((a) => a.name === "Full Plate")!;
+    const leather = Object.values(ref.armors).find((a) => a.name === "Leather Armor")!;
+    const gear = (
+      armorId: string,
+      equipped: boolean,
+      slot: "armor" | "shield",
+      material?: string,
+    ) =>
+      compute(
+        {
+          ...doc,
+          build: { ...doc.build, gear: [{ armorId, equipped, armor: { slot, ac: 1, material } }] },
+        },
+        ref,
+      );
+    expect(gear(plate.id, true, "armor").castingBlocked?.reason).toContain("metal armor");
+    expect(gear(plate.id, false, "armor").castingBlocked).toBeUndefined();
+    expect(gear(leather.id, true, "armor").castingBlocked).toBeUndefined();
+    expect(gear(plate.id, true, "shield", "steel").castingBlocked).toBeUndefined();
+    expect(gear(plate.id, true, "armor", "mithral").castingBlocked).toBeDefined();
+  });
+
+  it("The Condition of All suspends the granted and chosen hexes until the original alignment returns", () => {
+    const doc = withPatron("the_condition_of_all");
+    doc.build.witchPatronOriginalAlignment = "NG";
+    doc.identity.alignment = "CE";
+    const blocked = compute(doc, ref);
+    expect(blocked.castingBlocked?.classTag).toBe("witch");
+    expect(hexFeatureNames(doc)).toEqual([]);
+    expect(
+      collectModifiers(doc, ref, buildRollData(doc, ref)).some((m) => m.sourceId === "iceplant"),
+    ).toBe(false);
+
+    doc.identity.alignment = "Neutral Good";
+    expect(compute(doc, ref).castingBlocked).toBeUndefined();
+    expect(hexFeatureNames(doc)).toEqual(["Iceplant", "Scar"]);
+  });
+
+  it("Fey Gifts tracks one GM-called reroll per day", () => {
+    const pool = deriveResourcePools(withPatron("fey_gifts"), ref).find(
+      (p) => p.name === "Fey Gifts",
+    );
+    expect(pool).toMatchObject({ max: 1, per: "day", restValue: 1 });
   });
 });

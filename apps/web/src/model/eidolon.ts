@@ -22,6 +22,7 @@ import {
   EIDOLON_SUBTYPES,
   featNameSlug,
   type DerivedEidolon,
+  normalizeAlignmentCode,
 } from "@pf1/engine";
 import type {
   AbilityId,
@@ -33,7 +34,6 @@ import type {
 
 import { toggleConditionIn } from "./conditions.js";
 import { ABILITY_IDS } from "./doc.js";
-import { normalizeAlignmentCode } from "./names.js";
 import type { PrereqContext } from "./prereqs.js";
 
 /** Set (or replace) the tracked eidolon's base form + name. Trims blank names to "Eidolon". */

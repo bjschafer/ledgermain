@@ -7,6 +7,7 @@ import {
   classByTag,
   classFeatureLevel,
   effectiveCasterClassLevel,
+  normalizeAlignmentCode,
 } from "@pf1/engine";
 import { parentBloodlineTagOf, toggleKnownSpell } from "../../model/doc.js";
 import {
@@ -35,7 +36,6 @@ import {
   setOracleChannelAlignment,
   spellLevelMap,
 } from "../../model/preparedSpells.js";
-import { normalizeAlignmentCode } from "../../model/names.js";
 import { undercastGrant, undercastGrantLabel } from "../../model/undercasting.js";
 import type { SpellEntry } from "../../model/spellSearch.js";
 import { useCollapsed } from "../../state/useCollapsed.js";

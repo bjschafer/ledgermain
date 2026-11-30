@@ -66,6 +66,16 @@ export function PreparedSpellsPanel({ doc, sheet, refData, update }: BuilderProp
       </div>
     ) : null;
 
+  const block = sheet.castingBlocked;
+  if (block && (!block.classTag || block.classTag === casterTag)) {
+    return (
+      <Panel title="Spells" icon={<SparklesIcon />} storageKey="panel:Prepared">
+        {classSwitcher}
+        <p className="affliction-warn">{block.reason}</p>
+      </Panel>
+    );
+  }
+
   if (model.preparation === "spontaneous") {
     return (
       <SpontaneousView

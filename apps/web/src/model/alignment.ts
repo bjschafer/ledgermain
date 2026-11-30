@@ -22,9 +22,8 @@
  * mapping (and `identity.deity` is free text), so there is nothing structured
  * to check this against — inventing a deity table is out of scope here.
  */
+import { ALIGNMENT_LABELS, normalizeAlignmentCode, witchPatronDrawback } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
-
-import { normalizeAlignmentCode } from "./names.js";
 
 export interface ClassAlignmentRestriction {
   /** Alignment codes this class permits (from the 9-cell PF1 grid). */
@@ -129,22 +128,21 @@ export function classAlignmentWarnings(
   return warnings;
 }
 
-/** "Lawful Good" / "Lawful Good / Lawful Neutral / Lawful Evil" etc. */
-function allowedAlignmentsLabel(codes: readonly string[]): string {
-  return codes.map((c) => ALIGNMENT_FULL_LABELS[c] ?? c).join(" / ");
+/** The patron's alignment prerequisite follows the same soft-warning rule as class prerequisites. */
+export function patronAlignmentWarning(doc: CharacterDoc, refData: RefData): string | undefined {
+  if (doc.build.settings?.ignoreClassAlignmentRestrictions) return undefined;
+  const code = doc.identity.alignment ? normalizeAlignmentCode(doc.identity.alignment) : undefined;
+  if (!code) return undefined;
+  const chosen = witchPatronDrawback(doc, refData);
+  const allowed = chosen?.drawback.allowedAlignments;
+  if (!chosen || !allowed || allowed.includes(code)) return undefined;
+  return `${chosen.patron.name} requires ${allowedAlignmentsLabel(allowed)}.`;
 }
 
-const ALIGNMENT_FULL_LABELS: Record<string, string> = {
-  LG: "Lawful Good",
-  NG: "Neutral Good",
-  CG: "Chaotic Good",
-  LN: "Lawful Neutral",
-  N: "Neutral",
-  CN: "Chaotic Neutral",
-  LE: "Lawful Evil",
-  NE: "Neutral Evil",
-  CE: "Chaotic Evil",
-};
+/** "Lawful Good" / "Lawful Good / Lawful Neutral / Lawful Evil" etc. */
+function allowedAlignmentsLabel(codes: readonly string[]): string {
+  return codes.map((c) => ALIGNMENT_LABELS[c] ?? c).join(" / ");
+}
 
 /** Law axis order (Lawful -> Neutral -> Chaotic) for {@link alignmentWithinOneStep}'s distance check. */
 const LAW_AXIS_ORDER: Record<string, number> = { L: 0, N: 1, C: 2 };

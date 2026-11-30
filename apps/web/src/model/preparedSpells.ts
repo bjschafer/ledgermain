@@ -12,10 +12,9 @@
  * stable within one render of the prepared list.
  */
 
-import { metamagicDef, shamanSpiritMagicSlotLevels } from "@pf1/engine";
+import { metamagicDef, normalizeAlignmentCode, shamanSpiritMagicSlotLevels } from "@pf1/engine";
 import type { AppliedMetamagic, CharacterDoc, PreparedSpell, RefData, Spell } from "@pf1/schema";
 
-import { normalizeAlignmentCode } from "./names.js";
 import { chosenOccultistImplementCount } from "./occultistImplements.js";
 import {
   casterClassesOf,

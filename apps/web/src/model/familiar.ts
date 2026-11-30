@@ -18,12 +18,12 @@ import {
   type DerivedFamiliar,
   type ImprovedFamiliarPrereq,
   effectiveCasterLevel,
+  normalizeAlignmentCode,
 } from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, FamiliarBuild, RefData, ResolvedStat } from "@pf1/schema";
 
 import { alignmentMatchesAxes, alignmentWithinOneStep } from "./alignment.js";
 import { toggleConditionIn } from "./conditions.js";
-import { normalizeAlignmentCode } from "./names.js";
 
 /**
  * Set (or replace) the tracked familiar's species + name. A blank (or

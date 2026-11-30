@@ -120,38 +120,6 @@ export function skillName(id: SkillId): string {
   return label ? `${baseName} (${label})` : baseName;
 }
 
-/** Alignment code -> full display label. */
-export const ALIGNMENT_LABELS: Record<string, string> = {
-  LG: "Lawful Good",
-  NG: "Neutral Good",
-  CG: "Chaotic Good",
-  LN: "Lawful Neutral",
-  N: "Neutral",
-  CN: "Chaotic Neutral",
-  LE: "Lawful Evil",
-  NE: "Neutral Evil",
-  CE: "Chaotic Evil",
-};
-
-const ALIGNMENT_NAME_TO_CODE: Map<string, string> = new Map(
-  Object.entries(ALIGNMENT_LABELS).map(([code, label]) => [label.toLowerCase(), code]),
-);
-const ALIGNMENT_CODES = new Set(Object.keys(ALIGNMENT_LABELS));
-
-/**
- * Normalize free-text alignment ("Chaotic Evil", "ce", "CE") to the two-letter
- * code the builder's Alignment dropdown expects (case-insensitive on both the
- * code and the full label). Returns undefined when unrecognized — callers
- * decide whether to still store the raw text (the schema allows any string).
- */
-export function normalizeAlignmentCode(raw: string): string | undefined {
-  const trimmed = raw.trim();
-  if (!trimmed) return undefined;
-  const upper = trimmed.toUpperCase();
-  if (ALIGNMENT_CODES.has(upper)) return upper;
-  return ALIGNMENT_NAME_TO_CODE.get(trimmed.toLowerCase());
-}
-
 /**
  * Human labels for the engine's flat (non-prefixed) `Change`/`ContextNote`
  * targets — `APPLIED_TARGETS` in `packages/engine/src/targets.ts` is the

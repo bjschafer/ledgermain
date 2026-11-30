@@ -15,7 +15,13 @@
  * feat/skill/gear name is always left out of the document and listed in
  * `report.unmapped` rather than guessed at.
  */
-import { compute, deriveResourcePools, featNameSlug, raceGrantsFlexibleAbility } from "@pf1/engine";
+import {
+  compute,
+  deriveResourcePools,
+  featNameSlug,
+  normalizeAlignmentCode,
+  raceGrantsFlexibleAbility,
+} from "@pf1/engine";
 import type { AbilityId, CharacterDoc, RefData, SkillId } from "@pf1/schema";
 
 import {
@@ -49,7 +55,7 @@ import {
   setFeatChoice,
 } from "./feats.js";
 import { localId } from "./ids.js";
-import { normalizeAlignmentCode, SKILL_NAMES, slugifySkillLabel } from "./names.js";
+import { SKILL_NAMES, slugifySkillLabel } from "./names.js";
 
 /** Which external tool an import came from — carried through to the UI report. */
 export type ExternalImportSource = "pathbuilder" | "herolab" | "foundry";

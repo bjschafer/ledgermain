@@ -2,12 +2,18 @@ import { useMemo, useState } from "react";
 
 import {
   classFeatureLevel,
+  ALIGNMENT_LABELS,
   mergedWitchPatronCatalog,
   type MergedWitchPatronEntry,
 } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-import { setWitchPatron, setWitchPatronTheme } from "../../model/doc.js";
+import { patronAlignmentWarning } from "../../model/alignment.js";
+import {
+  setWitchPatron,
+  setWitchPatronOriginalAlignment,
+  setWitchPatronTheme,
+} from "../../model/doc.js";
 import { patronSpellsKnown } from "../../model/spellcasting.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
@@ -104,7 +110,7 @@ function PatronSpellList({
  *   overrides at a few levels. Once chosen, the row offers those themes as
  *   chips (`build.witchPatronTheme`); the picked theme's progression, with
  *   the overrides swapped in, is what `patronSpellsKnown` returns. The hex is
- *   granted by the engine on top of the hex budget; the drawback stays text.
+ *   granted by the engine on top of the hex budget.
  */
 export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
   const isWitch = doc.identity.classes.some((c) => c.tag === "witch");
@@ -117,6 +123,7 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
   const chosenDef = catalog.find((p) => p.tag === chosen);
   const chosenTheme = chosenDef?.themes?.find((t) => t.tag === doc.build.witchPatronTheme);
   const witchLevel = classFeatureLevel(doc, "witch");
+  const alignmentWarning = patronAlignmentWarning(doc, refData);
 
   const patrons = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -179,8 +186,8 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
               A patron tagged Unique is a template rather than a spell list: it grants a named hex
               at 1st level, comes with a drawback, and limits you to a few themes. Pick one of those
               themes and you get its spells, with the patron's own spells swapped in at a level or
-              two. The hex is added to your hexes without using a pick. The drawback is yours to
-              apply.
+              two. The hex is added to your hexes without using a pick. You can track the drawback
+              on the Play tab.
             </p>
           </Explainer>
           {showAll && chosenDef ? (
@@ -228,7 +235,29 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
                             </div>
                             <div className="mystery-class-skills">
                               <span className="hint">Drawback</span>
-                              <p>{p.themeInfo.drawback}</p>
+                              <p>{p.drawback?.summary ?? p.themeInfo.drawback}</p>
+                              {alignmentWarning && (
+                                <p className="hint warn-over">{alignmentWarning}</p>
+                              )}
+                              {p.drawback?.requiresOriginalAlignment && (
+                                <label className="field">
+                                  <span>Alignment at your first witch level</span>
+                                  <select
+                                    value={doc.build.witchPatronOriginalAlignment ?? ""}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      update((d) => setWitchPatronOriginalAlignment(d, value));
+                                    }}
+                                  >
+                                    <option value="">Choose your original alignment</option>
+                                    {Object.entries(ALIGNMENT_LABELS).map(([code, label]) => (
+                                      <option key={code} value={code}>
+                                        {label}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                              )}
                             </div>
                             <div className="mystery-class-skills">
                               <span className="hint">Patron Theme</span>

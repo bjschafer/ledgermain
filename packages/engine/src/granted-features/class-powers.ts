@@ -11,7 +11,11 @@ import { resolveMesmeristTrick } from "../mesmerist-tricks.js";
 import { resolveMagusArcanum } from "../magus-arcana.js";
 import { ORACLE_REVELATIONS } from "../oracle-revelations.js";
 import { resolveWitchHex } from "../witch-hexes.js";
-import { witchPatronGrantedHexId } from "../witch-patrons.js";
+import {
+  witchPatronAlignmentBroken,
+  witchPatronDrawback,
+  witchPatronGrantedHexId,
+} from "../witch-patrons.js";
 import { resolveGeneralShamanHex } from "../shaman-hexes.js";
 import { findShamanHex, SHAMAN_SPIRITS } from "../shaman-spirits.js";
 import { type GrantedFeaturesContext } from "./shared.js";
@@ -139,7 +143,7 @@ export function collectWitchHexes(ctx: GrantedFeaturesContext): void {
   // (once, even if also picked). Granted at a flat display level of 1, same
   // rationale as exploits/arcana above.
   const witchLevel = classFeatureLevel(doc, "witch");
-  if (witchLevel > 0) {
+  if (witchLevel > 0 && !witchPatronAlignmentBroken(doc)) {
     const patronHexId = witchPatronGrantedHexId(doc.build.witchPatron, refData);
     const hexIds = [
       ...(patronHexId ? [patronHexId] : []),
@@ -174,6 +178,31 @@ export function collectWitchHexes(ctx: GrantedFeaturesContext): void {
       });
     }
   }
+}
+
+/** A unique witch patron's drawback, listed with the class features. */
+export function collectWitchPatron(ctx: GrantedFeaturesContext): void {
+  const { doc, refData, out } = ctx;
+  const chosen = witchPatronDrawback(doc, refData);
+  if (!chosen) return;
+  const { patron, drawback } = chosen;
+  out.push({
+    classTag: "witch",
+    level: 1,
+    grant: {
+      level: 1,
+      uuid: `patron:${patron.id}`,
+      featureId: `patron:${patron.id}`,
+      name: patron.name,
+      resolved: true,
+    },
+    origin: { kind: "patron", label: "Patron Drawback" },
+    detail: drawback.summary,
+    contextNotes: drawback.contextNotes.length > 0 ? drawback.contextNotes : undefined,
+    resourcePool: drawback.dailyReroll
+      ? { usesFormula: "1", per: "day", detail: "GM-called reroll. Keep the worse result." }
+      : undefined,
+  });
 }
 
 /** Alchemist discoveries. */

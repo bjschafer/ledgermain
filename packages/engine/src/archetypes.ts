@@ -75,6 +75,7 @@ import {
   collectShamanSpiritPowers,
   collectWarpriestBlessings,
   collectWitchHexes,
+  collectWitchPatron,
 } from "./granted-features/class-powers.js";
 import {
   collectDomainPowers,
@@ -144,6 +145,7 @@ const GRANT_SOURCES: readonly ((ctx: GrantedFeaturesContext) => void)[] = [
   collectMagusArcana,
   collectOracleRevelations,
   collectWitchHexes,
+  collectWitchPatron,
   collectAlchemistDiscoveries,
   collectRagePowers,
   collectMonkKiPowers,

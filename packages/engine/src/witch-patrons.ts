@@ -37,8 +37,11 @@
  * "unique" themed patrons, which take their progression from a chosen theme.
  */
 
-import type { RefData, SourceRef, WitchPatron } from "@pf1/schema";
+import type { CharacterDoc, RefData, SourceRef, WitchPatron } from "@pf1/schema";
 
+import { normalizeAlignmentCode } from "./alignment.js";
+import { classFeatureLevel } from "./class-feature-level.js";
+import { WITCH_PATRON_DRAWBACKS, type WitchPatronDrawback } from "./witch-patron-drawbacks.js";
 import { mergedWitchHexCatalog } from "./witch-hexes.js";
 
 export interface WitchPatronBonusSpell {
@@ -354,8 +357,8 @@ export const WITCH_PATRON_TAGS: readonly string[] = PATRON_LIST.map((p) => p.tag
  *   `themeInfo`; the themes resolve to basic patron tags (`themes`) and the
  *   hex to a hex id (`grantedHexId`). The catalog row carries no
  *   `bonusSpells` of its own: `resolveWitchPatron` builds them once the
- *   player's theme (`doc.build.witchPatronTheme`) is passed in. The drawback
- *   stays display text.
+ *   player's theme (`doc.build.witchPatronTheme`) is passed in. Drawbacks
+ *   apply as soon as the patron is chosen, regardless of the theme.
  *
  * Both parsers degrade to an empty result on unrecognized prose shape
  * (a future data bump reformatting the source) rather than throwing — the
@@ -405,6 +408,8 @@ export interface MergedWitchPatronEntry extends WitchPatronDef {
   grantedHexId?: string;
   /** The theme `bonusSpells` was built from, when `resolveWitchPatron` got a valid one. */
   theme?: { tag: string; name: string };
+  /** A `"unique"` patron's drawback, restated as what the sheet can act on (see `witch-patron-drawbacks.ts`). */
+  drawback?: WitchPatronDrawback;
   /** True when this entry yields no bonus-spell progression at all: a `"basic"` entry whose prose didn't match the parser, or a `"unique"` template whose themes didn't resolve. A themed `"unique"` entry is false even before its theme is chosen. */
   displayOnly: boolean;
 }
@@ -684,6 +689,7 @@ function vendoredPatronToDef(entry: WitchPatron, refData: RefData): MergedWitchP
       themeInfo,
       themes,
       grantedHexId: themeInfo ? hexIdByName(refData, themeInfo.grantedHex) : undefined,
+      drawback: WITCH_PATRON_DRAWBACKS[entry.id],
       displayOnly: themes.length === 0,
     };
   }
@@ -750,6 +756,80 @@ export function witchPatronGrantedHexId(
   refData: RefData,
 ): string | undefined {
   return patronTag ? resolveWitchPatron(patronTag, refData)?.grantedHexId : undefined;
+}
+
+/** The chosen unique patron's drawback, for a character with witch levels. */
+export function witchPatronDrawback(
+  doc: CharacterDoc,
+  refData: RefData,
+): { patron: WitchPatron; drawback: WitchPatronDrawback } | undefined {
+  const tag = doc.build.witchPatron;
+  if (!tag || !Object.hasOwn(WITCH_PATRON_DRAWBACKS, tag)) return undefined;
+  const patron = refData.witchPatrons?.[tag];
+  if (patron?.category !== "unique" || classFeatureLevel(doc, "witch") <= 0) return undefined;
+  return { patron, drawback: WITCH_PATRON_DRAWBACKS[tag]! };
+}
+
+/** Base materials (`ArmorRef.material`) and special materials (`WornArmor.material`) that make armor metal. */
+const METAL_ARMOR_MATERIALS: Readonly<Record<string, true>> = {
+  steel: true,
+  iron: true,
+  mithral: true,
+  adamantine: true,
+  silver: true,
+  "cold-iron": true,
+};
+
+/**
+ * Whether any equipped body armor is metal. A special material replaces the
+ * base one (mithral chainmail is metal, darkwood is not); a hand-entered suit
+ * with neither is treated as non-metal rather than guessed at.
+ */
+function wearsMetalArmor(doc: CharacterDoc, refData: RefData): boolean {
+  return (doc.build.gear ?? []).some((inst) => {
+    if (!inst.equipped || inst.armor?.slot !== "armor") return false;
+    const material =
+      inst.armor.material ?? (inst.armorId ? refData.armors[inst.armorId]?.material : undefined);
+    return material !== undefined && Object.hasOwn(METAL_ARMOR_MATERIALS, material);
+  });
+}
+
+/** The Condition of All suspends witch powers without losing the familiar or stored spells. */
+export function witchPatronAlignmentBroken(doc: CharacterDoc): boolean {
+  const original = normalizeAlignmentCode(doc.build.witchPatronOriginalAlignment);
+  const current = normalizeAlignmentCode(doc.identity.alignment);
+  return (
+    doc.build.witchPatron === "the_condition_of_all" &&
+    classFeatureLevel(doc, "witch") > 0 &&
+    original !== undefined &&
+    current !== undefined &&
+    current !== original
+  );
+}
+
+export function witchPatronCastingBlock(
+  doc: CharacterDoc,
+  refData: RefData,
+): { reason: string; classTag?: string } | undefined {
+  if (witchPatronAlignmentBroken(doc)) {
+    return {
+      classTag: "witch",
+      reason:
+        "The Condition of All: your witch spells and hexes are unavailable until you return to your original alignment.",
+    };
+  }
+  const chosen = witchPatronDrawback(doc, refData);
+  if (chosen?.drawback.noCastingInMetalArmor && wearsMetalArmor(doc, refData)) {
+    return { reason: "Green Whispers: you can't cast spells while wearing metal armor." };
+  }
+  if (chosen?.drawback.dailyReminder && !doc.live.witchPatronSacrificePaid) {
+    return {
+      classTag: "witch",
+      reason:
+        "Infernal Contract: record today's sacrifice in Patron Drawback before casting witch spells.",
+    };
+  }
+  return undefined;
 }
 
 /** The full picker-browsable catalog: every vendored patron, with any that collides (by normalized name) against a hand-authored entry replaced by that def, plus any hand-authored entry with no vendored counterpart appended. */

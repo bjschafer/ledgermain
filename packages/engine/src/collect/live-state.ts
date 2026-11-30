@@ -4,6 +4,7 @@
  */
 import { BUFF_CHANGE_PATCHES } from "../buff-effects.js";
 import { CONDITIONS } from "../conditions.js";
+import { witchPatronDrawback } from "../witch-patrons.js";
 import { type CollectContext, evalChange, withBuffCasterLevel } from "./shared.js";
 
 /** Active buffs (live state). */
@@ -51,10 +52,19 @@ export function collectActiveBuffs(ctx: CollectContext): void {
 
 /** Conditions (live state). */
 export function collectConditions(ctx: CollectContext): void {
-  const { doc, rollData, out } = ctx;
-  for (const condId of doc.live.conditions ?? []) {
+  const { doc, refData, rollData, out } = ctx;
+  const active = doc.live.conditions ?? [];
+  for (const condId of active) applyCondition(condId);
+
+  const light = doc.live.witchPatronLight;
+  if (light && witchPatronDrawback(doc, refData)?.drawback.lightBlindness) {
+    if (light.blinded && !active.includes("blinded")) applyCondition("blinded");
+    if (light.bright && !active.includes("dazzled")) applyCondition("dazzled");
+  }
+
+  function applyCondition(condId: string): void {
     const cond = CONDITIONS[condId];
-    if (!cond) continue;
+    if (!cond) return;
     for (const ch of cond.changes) {
       evalChange(
         ch.formula,

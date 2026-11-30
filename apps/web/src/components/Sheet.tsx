@@ -8,6 +8,7 @@ import {
   casterLevelForClass,
   effectiveCasterClassLevel,
   isCasterTag,
+  ALIGNMENT_LABELS,
 } from "@pf1/engine";
 import type {
   CharacterDoc,
@@ -27,7 +28,6 @@ import { blastBurnWarning, blastSubLine } from "../model/kineticistBlastDisplay.
 import { combinedLanguages } from "../model/languages.js";
 import {
   ABILITY_ABBR,
-  ALIGNMENT_LABELS,
   SAVE_ABBR,
   SAVE_NAMES,
   capitalizeFirst,
@@ -562,6 +562,7 @@ export function Sheet({
             <span className="stat-group-legend">Casting</span>
             <div className="stat-group-rule" />
           </div>
+          {sheet.castingBlocked && <p className="affliction-warn">{sheet.castingBlocked.reason}</p>}
           <div className="stat-group-grid stat-group-grid--2">
             {sheet.concentration?.map((c) => {
               const multiclass = sheet.concentration!.length > 1;

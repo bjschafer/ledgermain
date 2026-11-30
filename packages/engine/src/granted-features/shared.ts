@@ -57,6 +57,7 @@ export interface GrantedFeature {
       | "slayerTalent"
       | "inquisition"
       | "blessing"
+      | "patron"
       | "custom";
     label: string;
   };

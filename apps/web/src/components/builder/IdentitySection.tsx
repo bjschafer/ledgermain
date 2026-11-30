@@ -9,7 +9,7 @@ import {
   setNotes,
   setWeight,
 } from "../../model/doc.js";
-import { ALIGNMENT_LABELS } from "../../model/names.js";
+import { ALIGNMENT_LABELS } from "@pf1/engine";
 import { PersonIcon } from "../icons.js";
 import { Panel } from "./Panel.js";
 import { PortraitField } from "./PortraitField.js";

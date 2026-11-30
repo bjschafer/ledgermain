@@ -28,6 +28,7 @@ import {
   classByTag,
   classFeatureAdvancementTargets,
   normalizeWeaponGroup,
+  normalizeAlignmentCode,
   parentBloodlineTagFor,
   subdomainByTag,
   eligibleAdvancementTargets,
@@ -37,7 +38,7 @@ import { applyAbilitiesToWeapon, sanitizeAbilities } from "./abilities.js";
 import { localId } from "./ids.js";
 import { CURRENT_SCHEMA_VERSION } from "./migrations.js";
 import { applyMaterialToArmor, MATERIALS, materialWeight } from "./materials.js";
-import { normalizeAlignmentCode, slugifySkillLabel } from "./names.js";
+import { slugifySkillLabel } from "./names.js";
 import { isPortraitDataUrl } from "./portrait.js";
 import { favoredClassBonusLevels } from "./race.js";
 import {
@@ -455,13 +456,30 @@ export function setWitchPatron(doc: CharacterDoc, tag: string | null): Character
       witchPatron,
       witchPatronTheme:
         witchPatron === doc.build.witchPatron ? doc.build.witchPatronTheme : undefined,
+      witchPatronOriginalAlignment:
+        witchPatron === doc.build.witchPatron
+          ? doc.build.witchPatronOriginalAlignment
+          : witchPatron === "the_condition_of_all"
+            ? normalizeAlignmentCode(doc.identity.alignment)
+            : undefined,
     },
+    live:
+      witchPatron === doc.build.witchPatron
+        ? doc.live
+        : { ...doc.live, witchPatronLight: undefined, witchPatronSacrificePaid: undefined },
   };
 }
 
 /** Set the theme under a unique witch patron (a basic patron tag). Pass `null` to clear. */
 export function setWitchPatronTheme(doc: CharacterDoc, tag: string | null): CharacterDoc {
   return { ...doc, build: { ...doc.build, witchPatronTheme: tag ?? undefined } };
+}
+
+export function setWitchPatronOriginalAlignment(doc: CharacterDoc, value: string): CharacterDoc {
+  return {
+    ...doc,
+    build: { ...doc.build, witchPatronOriginalAlignment: normalizeAlignmentCode(value) },
+  };
 }
 
 /**

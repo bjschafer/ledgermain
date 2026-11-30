@@ -45,6 +45,7 @@ import {
   collectOracleRevelations,
   collectShamanHexes,
   collectWitchHexes,
+  collectWitchPatron,
 } from "./collect/class-powers.js";
 import { collectArcaneBondFamiliar, collectTrackedFamiliar } from "./collect/familiars.js";
 import {
@@ -111,6 +112,7 @@ const SUBSYSTEMS: readonly ((ctx: CollectContext) => void)[] = [
   collectMagusArcana,
   collectOracleRevelations,
   collectWitchHexes,
+  collectWitchPatron,
   collectShamanHexes,
   collectTalentFamilies,
   collectRagePowers,

@@ -5,6 +5,7 @@ import {
   resolveSaveDCText,
   saveDCContext,
   witchHexDC,
+  witchPatronAlignmentBroken,
   witchPatronGrantedHexId,
 } from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
@@ -150,11 +151,17 @@ export function HexPicker({ doc, sheet, refData, update }: HexPickerProps) {
         <>
           <div className="hex-picker-header">
             <p className="hint revelation-picker-hint">Pick hexes as you level.</p>
-            <div className="spell-strip">
-              <span className="spell-chip is-save">
-                Hex DC {dc > 0 ? dc : "10 + 1/2 level + Int mod"}
-              </span>
-            </div>
+            {witchPatronAlignmentBroken(doc) ? (
+              <p className="hint warn-over">
+                Your hexes are unavailable until you return to your original alignment.
+              </p>
+            ) : (
+              <div className="spell-strip">
+                <span className="spell-chip is-save">
+                  Hex DC {dc > 0 ? dc : "10 + 1/2 level + Int mod"}
+                </span>
+              </div>
+            )}
             <Explainer title="How hexes work">
               <p>
                 You learn a hex at 1st level and every even level after that, plus one more per

@@ -19,7 +19,11 @@ import {
   type ShamanSpiritAbility,
 } from "../shaman-spirits.js";
 import { resolveWitchHex } from "../witch-hexes.js";
-import { witchPatronGrantedHexId } from "../witch-patrons.js";
+import {
+  witchPatronAlignmentBroken,
+  witchPatronDrawback,
+  witchPatronGrantedHexId,
+} from "../witch-patrons.js";
 import { type CollectContext, evalChange } from "./shared.js";
 import { classFeatureLevel } from "../class-feature-level.js";
 
@@ -151,7 +155,7 @@ export function collectWitchHexes(ctx: CollectContext): void {
   // lands on the witch's own sheet carries a real Change (see that file's doc
   // comment for the bar and the note-only near-misses).
   const witchLevel = classFeatureLevel(doc, "witch");
-  if (witchLevel > 0) {
+  if (witchLevel > 0 && !witchPatronAlignmentBroken(doc)) {
     const hexIds = new Set(doc.build.witchHexes ?? []);
     const patronHexId = witchPatronGrantedHexId(doc.build.witchPatron, refData);
     if (patronHexId) hexIds.add(patronHexId);
@@ -175,6 +179,30 @@ export function collectWitchHexes(ctx: CollectContext): void {
         );
       }
     }
+  }
+}
+
+/** A unique witch patron's drawback penalties (see `witch-patron-drawbacks.ts`). */
+export function collectWitchPatron(ctx: CollectContext): void {
+  const { doc, refData, rollData, out, gateOpen } = ctx;
+  const chosen = witchPatronDrawback(doc, refData);
+  if (!chosen) return;
+  const source = `${chosen.patron.name} (patron drawback)`;
+  for (const ch of chosen.drawback.changes) {
+    if (!gateOpen(ch)) continue;
+    evalChange(
+      ch.formula,
+      rollData,
+      ch.target,
+      ch.type,
+      source,
+      `patron:${chosen.patron.id}`,
+      out,
+      ch.operator,
+      ch.saveCategories,
+      ch.maneuverCategories,
+      ch.acCategories,
+    );
   }
 }
 

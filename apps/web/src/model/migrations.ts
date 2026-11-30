@@ -17,7 +17,7 @@
  */
 import type { CharacterDoc } from "@pf1/schema";
 
-import { normalizeAlignmentCode } from "./names.js";
+import { normalizeAlignmentCode } from "@pf1/engine";
 
 /**
  * The version {@link migrateDoc} brings documents up to, and the one

@@ -31,6 +31,7 @@ import { resolveStack } from "./stacking.js";
 import { antipaladinCrueltyDC, witchHexDC } from "./tables.js";
 import { classByTag } from "./refdata-index.js";
 import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
+import { witchPatronAlignmentBroken } from "./witch-patrons.js";
 
 export interface AbilityDCFamily {
   /** Player-facing label, e.g. "Hex". Combined with " DC" for the sheet line. */
@@ -214,7 +215,7 @@ function rawInstances(
   // hand-computed off the same `10 + 1/2 level + Wis mod` shape the witch's
   // formula uses, substituting Wisdom for the shaman's Wis-based casting).
   const witchLevel = classLevel(doc, "witch");
-  if (witchLevel > 0) {
+  if (witchLevel > 0 && !witchPatronAlignmentBroken(doc)) {
     out.push({
       key: "hex",
       classTag: "witch",

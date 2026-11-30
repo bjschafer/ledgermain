@@ -51,7 +51,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-11-29-unique-witch-patrons",
     date: "2026-11-29",
     title: "Unique witch patrons apply",
-    note: "Choose a unique patron like Celestial Agenda or Fey Gifts, then pick one of its themes in the Patron section. Your familiar learns that theme's spells with the patron's own spells swapped in, and the patron's hex joins your hexes without using a pick.",
+    note: "Choose a unique patron and its theme in the Patron section. Your familiar learns the theme's spells with the patron's own spells swapped in, and the patron's hex does not use a pick. The sheet applies patron penalties and tracks drawbacks such as Shadowbound's light blindness and Infernal Contract's daily sacrifice in Play.",
   },
   {
     id: "2026-11-29-aligned-class",

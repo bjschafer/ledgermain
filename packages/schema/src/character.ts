@@ -920,6 +920,8 @@ export interface CharacterDoc {
      * a basic patron or a theme the patron doesn't offer.
      */
     witchPatronTheme?: string;
+    /** Alignment at the first witch level for The Condition of All. */
+    witchPatronOriginalAlignment?: string;
     /**
      * Witch hex ids chosen (keys into `@pf1/engine` `WITCH_HEXES`). Gained at
      * 1st level and every even level thereafter (1st, 2nd, 4th, 6th,..., 20th
@@ -1578,6 +1580,10 @@ export interface CharacterDoc {
      * re-activation would inherit a stale countdown.
      */
     conditionRounds?: Record<string, number>;
+    /** Shadowbound exposure. Leaving bright light does not end the first round of blindness. */
+    witchPatronLight?: { bright: boolean; blinded: boolean };
+    /** Whether the Infernal Contract's damage has been recorded for today's preparation. */
+    witchPatronSacrificePaid?: boolean;
     /** Active buffs with remaining duration + the changes they apply. */
     activeBuffs: ActiveBuff[];
     /**
@@ -2922,8 +2928,8 @@ export interface ItemInstance {
   itemId?: string;
   /**
    * Reference into `RefData.armors` when this gear entry was created by
-   * selecting a base armor/shield from the picker. Display + re-sync only —
-   * the engine reads physical stats from `armor`, not from this id.
+   * selecting a base armor/shield. Physical stats live on `armor`; the
+   * engine uses the catalog for the base material when there is no override.
    */
   armorId?: string;
   /** Only equipped items contribute their changes to the derived sheet. */
@@ -3406,6 +3412,8 @@ export interface DerivedSheet {
    * the classes could disagree.
    */
   arcaneSpellFailure?: { total: number; exempt: boolean; exemptNote?: string };
+  /** A patron drawback preventing spellcasting; absent classTag means all classes. */
+  castingBlocked?: { reason: string; classTag?: string };
   /**
    * The active polymorph-family transformation's resolved sheet, present only
    * while `live.activeForm` is set. The ability-score and natural-armor
@@ -4007,6 +4015,7 @@ export interface DerivedClassFeature {
       | "slayerTalent"
       | "inquisition"
       | "blessing"
+      | "patron"
       | "custom";
     label: string;
   };

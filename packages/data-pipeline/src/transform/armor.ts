@@ -22,6 +22,7 @@ export function transformArmor(doc: RawDoc): ArmorRef {
   const subType = str(sys.subType);
   const equipSub = str(sys.equipmentSubtype);
   const weight = readWeight(sys.weight);
+  const material = (armor.material as { base?: { value?: unknown } } | undefined)?.base?.value;
 
   return {
     id: doc._id,
@@ -38,6 +39,7 @@ export function transformArmor(doc: RawDoc): ArmorRef {
     price: readPrice(sys.price),
     weight,
     asf: asNumber(sys.spellFailure),
+    material: str(material),
   };
 }
 

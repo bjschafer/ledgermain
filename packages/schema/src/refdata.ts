@@ -1027,6 +1027,8 @@ export interface ArmorRef extends RefEntity {
    * means 0%.
    */
   asf?: number;
+  /** Base material, e.g. "steel", "leather", "wood" (Foundry's `system.armor.material.base.value`). */
+  material?: string;
 }
 
 /* ---------------------------------------------------------------- weapons -- */

@@ -1,3 +1,4 @@
+import { witchPatronDrawback } from "@pf1/engine";
 import type { ReactNode } from "react";
 
 import { AbilityDcsPanel } from "./AbilityDcsPanel.js";
@@ -18,6 +19,7 @@ import { HpPanel } from "./HpPanel.js";
 import { ItemsPanel } from "./ItemsPanel.js";
 import { MediumSpiritPanel } from "./MediumSpiritPanel.js";
 import { NewDayBar } from "./NewDayBar.js";
+import { PatronDrawbackPanel } from "./PatronDrawbackPanel.js";
 import { PhantomPanel } from "./PhantomPanel.js";
 import { PreparedSpellsPanel } from "./PreparedSpellsPanel.js";
 import { ResourcesPanel } from "./ResourcesPanel.js";
@@ -66,6 +68,7 @@ export function Tracker(props: BuilderProps) {
   const heroOn = heroPointsEnabled(props.doc);
   const xpOn = xpEnabled(props.doc);
   const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
+  const patron = witchPatronDrawback(props.doc, props.refData);
 
   const groups: Group[] = [
     {
@@ -75,6 +78,22 @@ export function Tracker(props: BuilderProps) {
         { id: "play-hp", label: "Hit Points", node: <HpPanel {...props} /> },
         { id: "play-buffs", label: "Buffs", node: <BuffsPanel {...props} /> },
         { id: "play-conditions", label: "Conditions", node: <ConditionsPanel {...props} /> },
+        ...(patron
+          ? [
+              {
+                id: "play-patron-drawback",
+                label: "Patron Drawback",
+                node: (
+                  <PatronDrawbackPanel
+                    key={`${props.doc.id}:${patron.patron.id}`}
+                    {...props}
+                    name={patron.patron.name}
+                    drawback={patron.drawback}
+                  />
+                ),
+              },
+            ]
+          : []),
         { id: "play-stances", label: "Stances", node: <CombatStancesPanel {...props} /> },
         { id: "play-spells", label: "Spells", node: <PreparedSpellsPanel {...props} /> },
         { id: "play-sla", label: "Spell-Like", node: <SpellLikeAbilitiesPanel {...props} /> },

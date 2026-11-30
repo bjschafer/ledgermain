@@ -12,6 +12,7 @@ import {
   casterLevelForClass,
   isItemActivationPoolId,
   effectiveCasterClassLevel,
+  ALIGNMENT_LABELS,
 } from "@pf1/engine";
 import type { AbilityId, CharacterDoc, DerivedAbilityDC, DerivedSheet, RefData } from "@pf1/schema";
 
@@ -22,14 +23,7 @@ import { bypassLine } from "./drBypassDisplay.js";
 import { featInstanceDisplayName, featInstances, grantedFeats } from "./feats.js";
 import { blastBurnLabel } from "./kineticistBlastDisplay.js";
 import { combinedLanguages } from "./languages.js";
-import {
-  ABILITY_ABBR,
-  ALIGNMENT_LABELS,
-  SAVE_NAMES,
-  signed,
-  signedSequence,
-  skillName,
-} from "./names.js";
+import { ABILITY_ABBR, SAVE_NAMES, signed, signedSequence, skillName } from "./names.js";
 import {
   naturalAttackDamageLabel,
   naturalAttackName,

@@ -134,6 +134,7 @@ import {
 } from "./tables.js";
 import { classByTag, classFeatureByTag } from "./refdata-index.js";
 import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
+import { witchPatronCastingBlock } from "./witch-patrons.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -2468,6 +2469,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
 
   // Arcane spell failure — display-only, only for arcane casters.
   const arcaneSpellFailure = computeArcaneSpellFailure(doc);
+  const castingBlocked = witchPatronCastingBlock(doc, refData);
 
   // Skills
   const skills = computeSkills(
@@ -2627,6 +2629,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     size,
     activeForm,
     arcaneSpellFailure,
+    ...(castingBlocked ? { castingBlocked } : {}),
     proficiencies,
     ...(abilityDCs.length > 0 ? { abilityDCs } : {}),
     ...(spellDCs ? { spellDCs } : {}),

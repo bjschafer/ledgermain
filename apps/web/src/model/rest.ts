@@ -42,7 +42,7 @@
  *     judgment (e.g. a paused encounter vs. genuinely resting 8 hours) that
  *     this app doesn't model — left alone by design, not an oversight.
  */
-import { deriveResourcePools, type DerivedResourcePool } from "@pf1/engine";
+import { deriveResourcePools, witchPatronDrawback, type DerivedResourcePool } from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
 import { getNegativeLevels, restAbilityDamage } from "./afflictions.js";
@@ -73,6 +73,12 @@ export interface RestNewDayResult {
    * "buffs cleared" segment to report.
    */
   summary: string;
+  /**
+   * Things the character must do now that the day's spells are prepared and
+   * the app can't do for them (an Infernal Contract witch's 1d6 blood price:
+   * the app rolls no dice). Empty when there are none.
+   */
+  reminders: string[];
 }
 
 function expendedPreparedCount(doc: CharacterDoc): number {
@@ -268,9 +274,17 @@ export function restNewDay(
     next = resetSpontaneousSlots(next);
   }
 
+  const dailyReminder = refData
+    ? witchPatronDrawback(next, refData)?.drawback.dailyReminder
+    : undefined;
+  if (next.live.witchPatronSacrificePaid) {
+    next = { ...next, live: { ...next.live, witchPatronSacrificePaid: undefined } };
+  }
+
   return {
     doc: next,
     tempNegativeLevelReminder: getNegativeLevels(next).temporary > 0,
     summary: newDaySummary(doc, next, pools, casterClasses),
+    reminders: dailyReminder ? [dailyReminder] : [],
   };
 }

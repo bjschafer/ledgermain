@@ -333,6 +333,8 @@ export {
   mergedWitchPatronCatalog,
   resolveWitchPatron,
   witchPatronGrantedHexId,
+  witchPatronDrawback,
+  witchPatronAlignmentBroken,
   parseVendoredPatronSpells,
   parseVendoredPatronThemeInfo,
   type WitchPatronDef,
@@ -341,6 +343,7 @@ export {
   type WitchPatronThemeInfo,
   type WitchPatronSpellChange,
 } from "./witch-patrons.js";
+export { WITCH_PATRON_DRAWBACKS, type WitchPatronDrawback } from "./witch-patron-drawbacks.js";
 export {
   WITCH_HEXES,
   WITCH_HEX_IDS,
@@ -1311,3 +1314,4 @@ export {
   type PolymorphNaturalAttackInput,
   type ResolvedPolymorphAttack,
 } from "./polymorph.js";
+export { ALIGNMENT_LABELS, normalizeAlignmentCode } from "./alignment.js";
