@@ -30,6 +30,7 @@ import { CLASS_FEATURE_SLA_GRANTS } from "./class-features.js";
 import { FEAT_SLA_GRANTS } from "./feats.js";
 import { RACE_SLA_GRANTS, RACIAL_TRAIT_SLA_GRANTS } from "./racial.js";
 import type { RaceSlaGrantDef, SlaGrantDef } from "./types.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 export type { RaceSlaGrantDef, SlaGrantDef } from "./types.js";
 export { RACE_SLA_GRANTS, RACIAL_TRAIT_SLA_GRANTS } from "./racial.js";
@@ -264,7 +265,7 @@ function collectSlaGrants(
   for (const g of collectGrantedFeatures(doc, refData)) {
     const defs = tables.classFeature[g.grant.featureId];
     if (!defs) continue;
-    const classLevel = doc.identity.classes.find((c) => c.tag === g.classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, g.classTag);
     const featureRollData = {
       ...rollData,
       class: { level: classLevel, unlevel: classLevel },
@@ -299,7 +300,7 @@ function collectSlaGrants(
     for (const [featureId, defs] of Object.entries(tables.archetypeFeature)) {
       const af = refData.archetypeFeatures[featureId];
       if (!af || !chosenArchetypes.has(af.archetypeId)) continue;
-      const classLevel = doc.identity.classes.find((c) => c.tag === af.classTag)?.level ?? 0;
+      const classLevel = classFeatureLevel(doc, af.classTag);
       if (classLevel < af.level) continue;
       const featureRollData = {
         ...rollData,

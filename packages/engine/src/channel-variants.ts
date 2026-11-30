@@ -29,6 +29,7 @@
 
 import type { CharacterDoc, RefData } from "@pf1/schema";
 import { classByTag } from "./refdata-index.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 export interface ChannelVariantDef {
   /** Vendored archetype id, `class:slug` — must equal this def's table key. */
@@ -151,7 +152,7 @@ const CHANNEL_STACKING_TAGS: ReadonlySet<string> = new Set(["holyVindicator"]);
 /** Total bonus levels the character's channel formulas evaluate with, from {@link CHANNEL_STACKING_TAGS} classes other than the granting one. */
 export function channelStackingLevels(doc: CharacterDoc, excludeTag: string): number {
   let bonus = 0;
-  for (const c of doc.identity.classes) {
+  for (const c of featureClasses(doc)) {
     if (c.tag === excludeTag || c.level <= 0) continue;
     if (CHANNEL_STACKING_TAGS.has(c.tag)) bonus += c.level;
   }
@@ -160,7 +161,7 @@ export function channelStackingLevels(doc: CharacterDoc, excludeTag: string): nu
 
 /** The character's Death Slayer levels — drives the dice-stack reminder note on a base class's channel pool. */
 export function deathSlayerLevels(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "deathSlayer")?.level ?? 0;
+  return classFeatureLevel(doc, "deathSlayer");
 }
 
 /**
@@ -208,7 +209,7 @@ export function hasBaseChannelClass(
   excludeTag: string,
 ): boolean {
   const channelName = /^Channel (Energy|Positive Energy|Negative Energy)( \(WAR\))?$/;
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     if (cls.tag === excludeTag || cls.level <= 0) continue;
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;

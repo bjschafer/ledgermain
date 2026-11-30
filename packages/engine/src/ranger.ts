@@ -15,6 +15,7 @@
  */
 
 import type { CharacterDoc, DerivedRanger } from "@pf1/schema";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** A pickable creature type / subtype for Favored Enemy. */
 export interface RangerChoice {
@@ -250,11 +251,9 @@ export const COMBAT_STYLES: readonly CombatStyle[] = [
   },
 ];
 
-/** Total ranger class levels (multiclass-aware). */
+/** Ranger level for class features. */
 export function rangerLevel(doc: CharacterDoc): number {
-  return doc.identity.classes
-    .filter((c) => c.tag === "ranger")
-    .reduce((sum, c) => sum + c.level, 0);
+  return classFeatureLevel(doc, "ranger");
 }
 
 /**

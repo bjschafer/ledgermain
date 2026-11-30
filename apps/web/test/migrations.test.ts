@@ -320,3 +320,28 @@ describe("step: remap-bare-family-items", () => {
     }
   });
 });
+
+describe("step: move-mortal-talents-choice", () => {
+  const apply = stepById("move-mortal-talents-choice").apply;
+
+  it("moves the stored Mortal Talents class and keeps other prestige choices", () => {
+    const doc = stored(4, (d) => ({
+      ...d,
+      build: {
+        ...d.build,
+        castingAdvancement: { mortalUsher: ["wizard"], eldritchKnight: ["wizard"] },
+      },
+    }));
+    const out = migrateDoc(doc);
+    expect(out.build.classFeatureAdvancement).toEqual({ mortalUsher: "wizard" });
+    expect(out.build.castingAdvancement).toEqual({ eldritchKnight: ["wizard"] });
+  });
+
+  it("drops an unchosen slot without inventing a choice", () => {
+    const doc = createEmptyDoc("t");
+    doc.build.castingAdvancement = { mortalUsher: [null] };
+    const out = apply(doc);
+    expect(out.build.castingAdvancement).toEqual({});
+    expect(out.build.classFeatureAdvancement).toBeUndefined();
+  });
+});

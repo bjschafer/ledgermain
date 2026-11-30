@@ -1,4 +1,5 @@
 import {
+  classFeatureLevel,
   WEAPON_GROUPS,
   WEAPON_TRAINING_LEVELS,
   weaponTrainingBonus,
@@ -39,7 +40,7 @@ function groupLabel(slug: string): string {
  * and this picker would either do nothing or double-count if shown.
  */
 export function WeaponTrainingPicker({ doc, update }: WeaponTrainingPickerProps) {
-  const fighterLevel = doc.identity.classes.find((c) => c.tag === "fighter")?.level ?? 0;
+  const fighterLevel = classFeatureLevel(doc, "fighter");
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:Weapon Training", false);
 
   if (fighterLevel < 5 || weaponTrainingReplaced(doc)) return null;

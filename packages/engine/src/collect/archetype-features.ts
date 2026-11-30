@@ -6,6 +6,7 @@ import { resolveArchetypeFeatureEffect } from "../archetype-effects-resolve.js";
 import { type RollData } from "../formula.js";
 import { archetypeFeaturesOf } from "../refdata-index.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Archetype feature effects. */
 export function collectArchetypeFeatureEffects(ctx: CollectContext): void {
@@ -21,7 +22,7 @@ export function collectArchetypeFeatureEffects(ctx: CollectContext): void {
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     const archFeatureRollData: RollData = {
       ...rollData,
       class: { level: clsLevel, unlevel: clsLevel },

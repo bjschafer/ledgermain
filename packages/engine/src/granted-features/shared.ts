@@ -7,6 +7,7 @@
 import type { CharacterDoc, ClassFeatureGrant, ContextNote, RefData } from "@pf1/schema";
 
 import type { BloodlineResourcePool } from "../bloodlines.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** A single class-feature grant the character qualifies for, with its granting context. */
 export interface GrantedFeature {
@@ -105,7 +106,6 @@ export interface GrantedFeaturesContext {
  * picking the class that would actually have granted a second domain slot.
  */
 export function domainCasterLevel(doc: CharacterDoc): number {
-  const level = (tag: string): number =>
-    doc.identity.classes.find((c) => c.tag === tag)?.level ?? 0;
+  const level = (tag: string): number => classFeatureLevel(doc, tag);
   return level("cleric") || level("inquisitor");
 }

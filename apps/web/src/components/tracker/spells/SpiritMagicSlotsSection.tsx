@@ -33,7 +33,7 @@ export function SpiritMagicSlotsSection({
   doc: BuilderProps["doc"];
   refData: RefData;
   update: BuilderProps["update"];
-  /** RAW shaman class level — which spirit-magic spells are known is a class-feature grant, never advancement-accelerated. */
+  /** Class-feature shaman level — which spirit-magic spells are known is a class-feature grant: aligned-class prestige levels advance it, casting advancement does not. */
   shamanLevel: number;
   /** Advancement-aware class level — which slot LEVELS exist follows the same table lookup as her ordinary per-day slots. */
   effectiveClassLevel: number;

@@ -36,12 +36,12 @@
  * feat/trait/skill budgets.
  */
 
-import { findOccultistFocusPower } from "@pf1/engine";
+import { classFeatureLevel, findOccultistFocusPower } from "@pf1/engine";
 import type { AbilityId, CharacterDoc, RefData } from "@pf1/schema";
 
-/** The occultist's class level (0 for a non-occultist, or a stale/multiclassed doc). */
+/** The occultist's class-feature level (0 for a non-occultist, or a stale/multiclassed doc). */
 export function occultistLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "occultist")?.level ?? 0;
+  return classFeatureLevel(doc, "occultist");
 }
 
 /* ------------------------------------------------------------ implements */

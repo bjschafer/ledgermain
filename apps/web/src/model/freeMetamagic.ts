@@ -59,6 +59,7 @@
 
 import {
   characterFreeMetamagicGrants,
+  classFeatureLevel,
   collectGrantedFeatures,
   freeMetamagicGrantPoolId,
   metamagicDef,
@@ -176,7 +177,7 @@ export function freeMetamagicSources(
     }
   }
   if (casterTag === "bloodrager") {
-    const classLevel = doc.identity.classes.find((c) => c.tag === "bloodrager")?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, "bloodrager");
     const hasArchetype = (doc.build.archetypes ?? []).includes("bloodrager:metamagic-rager");
     if (classLevel >= 5 && hasArchetype) {
       const pool = poolByFeatureTag(refData, derived, BLOODRAGE_TAG, "bloodrager");
@@ -261,7 +262,7 @@ export function freeMetamagicSources(
   // slot ... This causes the performance to immediately end." Starting a
   // performance spends its first round, and it ends there.
   if (casterTag === "bard") {
-    const classLevel = doc.identity.classes.find((c) => c.tag === "bard")?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, "bard");
     const hasArchetype = (doc.build.archetypes ?? []).includes("bard:magician");
     if (classLevel >= 14 && hasArchetype) {
       const pool = poolByFeatureTag(refData, derived, BARDIC_PERFORMANCE_TAG, "bard");
@@ -603,7 +604,7 @@ export const DOMAIN_SECRET_FEAT_SLUGS: readonly string[] = [
  */
 export function domainSecretSlotCount(doc: CharacterDoc): number {
   if (!(doc.build.archetypes ?? []).includes(THEOLOGIAN_ARCHETYPE_ID)) return 0;
-  const level = doc.identity.classes.find((c) => c.tag === "cleric")?.level ?? 0;
+  const level = classFeatureLevel(doc, "cleric");
   if (level < 5) return 0;
   return Math.floor(level / 5);
 }

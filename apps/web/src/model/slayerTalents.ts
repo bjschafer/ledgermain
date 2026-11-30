@@ -18,11 +18,12 @@
  * soft posture as every other menu-subsystem budget in this project.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The character's slayer class level (0 for a non-slayer). */
+/** The character's slayer class-feature level (0 for a non-slayer). */
 export function slayerLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "slayer")?.level ?? 0;
+  return classFeatureLevel(doc, "slayer");
 }
 
 export function hasSlayerTalent(doc: CharacterDoc, id: string): boolean {

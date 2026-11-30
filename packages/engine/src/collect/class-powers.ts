@@ -20,6 +20,7 @@ import {
 } from "../shaman-spirits.js";
 import { resolveWitchHex } from "../witch-hexes.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Arcanist exploits (build choice). */
 export function collectArcanistExploits(ctx: CollectContext): void {
@@ -32,7 +33,7 @@ export function collectArcanistExploits(ctx: CollectContext): void {
   // today (see that file's doc comment), so this loop currently contributes
   // no numeric modifiers — it's wired the same way traits/bloodline powers
   // are so a future exploit with a real unconditional Change works for free.
-  const arcanistLevel = doc.identity.classes.find((c) => c.tag === "arcanist")?.level ?? 0;
+  const arcanistLevel = classFeatureLevel(doc, "arcanist");
   if (arcanistLevel > 0) {
     for (const exploitId of doc.build.arcanistExploits ?? []) {
       const exploit = ARCANIST_EXPLOITS[exploitId];
@@ -68,7 +69,7 @@ export function collectMagusArcana(ctx: CollectContext): void {
   // this loop currently contributes no numeric modifiers — wired the same
   // way for a future arcana with a real unconditional Change to work for
   // free.
-  const magusLevel = doc.identity.classes.find((c) => c.tag === "magus")?.level ?? 0;
+  const magusLevel = classFeatureLevel(doc, "magus");
   if (magusLevel > 0) {
     for (const arcanaId of doc.build.magusArcana ?? []) {
       const arcana = resolveMagusArcanum(arcanaId, refData);
@@ -100,8 +101,7 @@ export function collectOracleRevelations(ctx: CollectContext): void {
   // handful carry real changes and three carry choose-one `choiceChanges`
   // (see `oracle-revelations.ts`'s doc comment) — scoped to the character's
   // chosen mystery.
-  const oracleLevelForRevelations =
-    doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  const oracleLevelForRevelations = classFeatureLevel(doc, "oracle");
   if (oracleLevelForRevelations > 0 && doc.build.oracleMystery) {
     for (const revelationId of doc.build.oracleRevelations ?? []) {
       const revelation = ORACLE_REVELATIONS[revelationId];
@@ -149,7 +149,7 @@ export function collectWitchHexes(ctx: CollectContext): void {
   // with `changes: []` — only the handful whose benefit is unconditional and
   // lands on the witch's own sheet carries a real Change (see that file's doc
   // comment for the bar and the note-only near-misses).
-  const witchLevel = doc.identity.classes.find((c) => c.tag === "witch")?.level ?? 0;
+  const witchLevel = classFeatureLevel(doc, "witch");
   if (witchLevel > 0) {
     for (const hexId of doc.build.witchHexes ?? []) {
       const hex = resolveWitchHex(hexId, refData);
@@ -192,7 +192,7 @@ export function collectShamanHexes(ctx: CollectContext): void {
   // []` today (see `shaman-hexes.ts`'s doc comment) — wired the same way for
   // a future entry with a real unconditional/buff-gated Change to work for
   // free.
-  const shamanLevel = doc.identity.classes.find((c) => c.tag === "shaman")?.level ?? 0;
+  const shamanLevel = classFeatureLevel(doc, "shaman");
   if (shamanLevel > 0) {
     const currentSpiritTag = doc.build.shamanSpirit;
     for (const hexId of doc.build.shamanHexes ?? []) {
@@ -285,7 +285,7 @@ export function collectAlchemistDiscoveries(ctx: CollectContext): void {
   // today (see that file's doc comment), so this loop currently contributes
   // no numeric modifiers — wired the same way for a future discovery with a
   // real unconditional Change to work for free.
-  const alchemistLevel = doc.identity.classes.find((c) => c.tag === "alchemist")?.level ?? 0;
+  const alchemistLevel = classFeatureLevel(doc, "alchemist");
   if (alchemistLevel > 0) {
     for (const discoveryId of doc.build.alchemistDiscoveries ?? []) {
       const discovery = resolveAlchemistDiscovery(discoveryId, refData);
@@ -320,7 +320,7 @@ export function collectOracleCurse(ctx: CollectContext): void {
   // nothing). Most base curses are `changes: []` (situational tiered
   // benefits, contextNotes only); only Wasting (-4 Cha-based skills) and Lame
   // (variable landSpeed penalty) carry a real unconditional Change today.
-  const oracleLevel = doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  const oracleLevel = classFeatureLevel(doc, "oracle");
   if (oracleLevel > 0 && doc.build.oracleCurse) {
     const curse = ORACLE_CURSES[doc.build.oracleCurse];
     if (curse) {

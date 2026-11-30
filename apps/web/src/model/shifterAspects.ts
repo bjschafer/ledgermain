@@ -18,16 +18,16 @@
  * budgets.
  */
 
-import { SHIFTER_ASPECTS } from "@pf1/engine";
+import { classFeatureLevel, SHIFTER_ASPECTS } from "@pf1/engine";
 import type { ActiveBuff, CharacterDoc } from "@pf1/schema";
 
 import { localId } from "./ids.js";
 
 const BUFF_ID_PREFIX = "shifter-aspect:";
 
-/** The shifter's class level (0 for a non-shifter, or a stale/multiclassed doc). */
+/** The shifter's class-feature level (0 for a non-shifter, or a stale/multiclassed doc). */
 export function shifterLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "shifter")?.level ?? 0;
+  return classFeatureLevel(doc, "shifter");
 }
 
 export function hasShifterAspect(doc: CharacterDoc, id: string): boolean {

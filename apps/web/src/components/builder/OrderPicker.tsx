@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { challengeRiderText, mergedOrdersForClass } from "@pf1/engine";
+import { challengeRiderText, classFeatureLevel, mergedOrdersForClass } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { setCavalierOrder } from "../../model/doc.js";
@@ -48,8 +48,8 @@ interface OrderPickerProps {
  * reference text only, never folded into AC/attack/damage automatically.
  */
 export function OrderPicker({ doc, refData, update }: OrderPickerProps) {
-  const cavalierLevel = doc.identity.classes.find((c) => c.tag === "cavalier")?.level ?? 0;
-  const samuraiLevel = doc.identity.classes.find((c) => c.tag === "samurai")?.level ?? 0;
+  const cavalierLevel = classFeatureLevel(doc, "cavalier");
+  const samuraiLevel = classFeatureLevel(doc, "samurai");
   const isCavalier = cavalierLevel > 0;
   const isSamurai = samuraiLevel > 0;
   const classLevel = Math.max(cavalierLevel, samuraiLevel);

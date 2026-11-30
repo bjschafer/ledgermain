@@ -133,6 +133,7 @@ import {
   STEALTH_SIZE_MOD,
 } from "./tables.js";
 import { classByTag, classFeatureByTag } from "./refdata-index.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -932,8 +933,8 @@ function computeArcaneSpellFailure(
   const rule = soleArcaneTag ? ARMOR_EXEMPTIONS[soleArcaneTag] : undefined;
   let exempt = false;
   let exemptNote: string | undefined;
-  if (rule) {
-    const classLevel = classes.find((c) => c.tag === soleArcaneTag)?.level ?? 0;
+  if (rule && soleArcaneTag) {
+    const classLevel = classFeatureLevel(doc, soleArcaneTag);
     const maxArmorType = rule.maxArmorType(classLevel);
     exempt = (rule.shieldOk || !hasShield) && heaviestWornArmorType(doc) <= maxArmorType;
     if (exempt) {
@@ -1084,19 +1085,17 @@ function computeSkills(
   // apply to a stale field on the wrong class" posture as every other
   // build-choice loop in `collect.ts` (see the cookbook's oracle-curse
   // example).
-  const oracleLevel = doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  const oracleLevel = classFeatureLevel(doc, "oracle");
   if (oracleLevel > 0 && doc.build.oracleMystery) {
     for (const s of ORACLE_MYSTERIES[doc.build.oracleMystery]?.classSkills ?? []) {
       classSkillSet.add(s);
     }
   }
-  const orderGrantingLevel =
-    (doc.identity.classes.find((c) => c.tag === "cavalier")?.level ?? 0) +
-    (doc.identity.classes.find((c) => c.tag === "samurai")?.level ?? 0);
+  const orderGrantingLevel = classFeatureLevel(doc, "cavalier") + classFeatureLevel(doc, "samurai");
   if (orderGrantingLevel > 0 && doc.build.cavalierOrder) {
     for (const s of orderByTag(doc.build.cavalierOrder)?.orderSkills ?? []) classSkillSet.add(s);
   }
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   if (kineticistLevel > 0) {
     const elementTags = [
       doc.build.kineticistElement,
@@ -1367,7 +1366,7 @@ function rangedStrengthDamage(
  * never matches.
  */
 function rogueFinesseTrainingMatches(doc: CharacterDoc, w: WeaponInstance): boolean {
-  const rogueLevel = doc.identity.classes.find((c) => c.tag === "rogueUnchained")?.level ?? 0;
+  const rogueLevel = classFeatureLevel(doc, "rogueUnchained");
   if (rogueLevel <= 0) return false;
   const unlockedTiers = ROGUE_FINESSE_TRAINING_LEVELS.filter((lvl) => rogueLevel >= lvl).length;
   const picks = (doc.build.rogueFinesseWeapons ?? []).slice(0, unlockedTiers);
@@ -1900,7 +1899,7 @@ function computeBab(
   // arithmetically afterwards, so fractional base bonuses stay consistent
   // between the two. Every other flurrying class (the unchained monk, already
   // full BAB; a sacred fist) flurries off the real tiers.
-  const source = flurryClass(doc.identity.classes, doc.build);
+  const source = flurryClass(featureClasses(doc), doc.build);
   const babTiers: { tier: BabTier; level: number }[] = [];
   const flurryBabTiers: { tier: BabTier; level: number }[] = [];
   for (const cls of doc.identity.classes) {
@@ -2221,7 +2220,7 @@ function armorTrainingSpeedType(
   if (!featureId || !collected.some((m) => m.target === "mDexA" && m.sourceId === featureId)) {
     return 0;
   }
-  const fighterLevel = doc.identity.classes.find((c) => c.tag === "fighter")?.level ?? 0;
+  const fighterLevel = classFeatureLevel(doc, "fighter");
   return fighterLevel >= 7 ? 3 : 2;
 }
 

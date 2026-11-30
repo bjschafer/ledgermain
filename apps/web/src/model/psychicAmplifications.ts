@@ -31,12 +31,16 @@
  * gate.
  */
 
-import { mergedPhrenicAmplificationCatalog, type PhrenicAmplificationTier } from "@pf1/engine";
+import {
+  classFeatureLevel,
+  mergedPhrenicAmplificationCatalog,
+  type PhrenicAmplificationTier,
+} from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The psychic's class level (0 for a non-psychic, or a stale/multiclassed doc). */
+/** The psychic's class-feature level (0 for a non-psychic, or a stale/multiclassed doc). */
 export function psychicLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "psychic")?.level ?? 0;
+  return classFeatureLevel(doc, "psychic");
 }
 
 export function hasPsychicAmplification(doc: CharacterDoc, id: string): boolean {

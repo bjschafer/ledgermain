@@ -30,6 +30,7 @@ import { totalLevel, type AbilityView } from "./rolldata.js";
 import { resolveStack } from "./stacking.js";
 import { antipaladinCrueltyDC, witchHexDC } from "./tables.js";
 import { classByTag } from "./refdata-index.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 export interface AbilityDCFamily {
   /** Player-facing label, e.g. "Hex". Combined with " DC" for the sheet line. */
@@ -63,7 +64,7 @@ function stdDC(level: number, mod: number): number | null {
 }
 
 function classLevel(doc: CharacterDoc, tag: string): number {
-  return doc.identity.classes.find((c) => c.tag === tag)?.level ?? 0;
+  return classFeatureLevel(doc, tag);
 }
 
 /** Vendored class display name (e.g. "Witch"), falling back to the bare tag if the class isn't in this data slice. */
@@ -132,7 +133,7 @@ function withClericWisdomHouserule(data: RollData): RollData {
 function channelInstances(doc: CharacterDoc, refData: RefData, rollData: RollData): RawInstance[] {
   const out: RawInstance[] = [];
   const clericWisdomHouserule = doc.build.settings?.clericWisdomHouserule ?? false;
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     if (cls.level <= 0) continue;
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;

@@ -1,4 +1,5 @@
 import {
+  classFeatureLevel,
   SOHEI_WEAPON_GROUPS,
   SOHEI_WEAPON_TRAINING_LEVELS,
   soheiWeaponTrainingBonus,
@@ -43,7 +44,7 @@ function groupLabel(slug: string): string {
  * archetype and has reached the feature's 6th-level grant.
  */
 export function SoheiWeaponTrainingPicker({ doc, update }: SoheiWeaponTrainingPickerProps) {
-  const monkLevel = doc.identity.classes.find((c) => c.tag === "monk")?.level ?? 0;
+  const monkLevel = classFeatureLevel(doc, "monk");
   const isSohei = (doc.build.archetypes ?? []).includes("monk:sohei");
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:Sohei Weapon Training", false);
 

@@ -24,6 +24,7 @@
  */
 
 import {
+  classFeatureLevel,
   UNARMED_STRIKE_GROUP,
   featNameSlug,
   isUnarmedStrikeWeapon,
@@ -98,8 +99,10 @@ export function unarmedStrikeSource(doc: CharacterDoc, refData: RefData): Unarme
   let best: { className: string; level: number } | undefined;
   for (const cls of doc.identity.classes) {
     const className = UNARMED_DAMAGE_CLASSES[cls.tag];
-    if (!className || cls.level <= 0) continue;
-    if (!best || cls.level > best.level) best = { className, level: cls.level };
+    if (!className) continue;
+    const level = classFeatureLevel(doc, cls.tag);
+    if (level <= 0) continue;
+    if (!best || level > best.level) best = { className, level };
   }
   if (best) {
     return {

@@ -28,9 +28,10 @@ import { normalizeAlignmentCode } from "./names.js";
  * backfills that shipped afterwards as optional fields without a bump — every
  * document stored before v3 predates both, so gating them at v3 reaches all
  * of them. v4 moved picks off catalog entries that were dropped as duplicates
- * of another entry.
+ * of another entry. v5 moved the Mortal Talents choice to
+ * `build.classFeatureAdvancement`.
  */
-export const CURRENT_SCHEMA_VERSION = 4;
+export const CURRENT_SCHEMA_VERSION = 5;
 
 interface Migration {
   /** The `schemaVersion` a document carries once this step has run. */
@@ -265,6 +266,32 @@ function remapBareFamilyItems(doc: CharacterDoc): CharacterDoc {
   return { ...doc, build: { ...doc.build, gear: remapped } };
 }
 
+/**
+ * Mortal Talents shipped as a casting-advancement slot before it advanced
+ * every class feature; its chosen class moves to `classFeatureAdvancement`.
+ */
+function moveMortalTalentsChoice(doc: CharacterDoc): CharacterDoc {
+  const advancement = doc.build.castingAdvancement;
+  if (!advancement || !("mortalUsher" in advancement)) return doc;
+  const { mortalUsher: slots, ...rest } = advancement;
+  const chosen = slots?.[0];
+  return {
+    ...doc,
+    build: {
+      ...doc.build,
+      castingAdvancement: rest,
+      ...(chosen && !doc.build.classFeatureAdvancement?.mortalUsher
+        ? {
+            classFeatureAdvancement: {
+              ...doc.build.classFeatureAdvancement,
+              mortalUsher: chosen,
+            },
+          }
+        : {}),
+    },
+  };
+}
+
 /** Ordered by `to`, ascending. Enforced by `migrations.test.ts`. */
 export const MIGRATIONS: readonly Migration[] = [
   { to: 2, id: "live-spells", apply: addLiveSpells },
@@ -274,6 +301,7 @@ export const MIGRATIONS: readonly Migration[] = [
   { to: 3, id: "alignment-code", apply: normalizeAlignment },
   { to: 4, id: "fold-skill-focus-copies", apply: foldSkillFocusCopies },
   { to: 4, id: "remap-bare-family-items", apply: remapBareFamilyItems },
+  { to: 5, id: "move-mortal-talents-choice", apply: moveMortalTalentsChoice },
 ];
 
 function versionOf(doc: CharacterDoc): number {

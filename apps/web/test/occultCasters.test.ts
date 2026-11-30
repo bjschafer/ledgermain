@@ -21,7 +21,7 @@ import {
 const ref = loadRefData();
 
 function docWith(classes: { tag: string; level: number }[]): CharacterDoc {
-  return { identity: { name: "", race: "", classes } } as unknown as CharacterDoc;
+  return { identity: { name: "", race: "", classes }, build: {} } as unknown as CharacterDoc;
 }
 
 describe("psychic caster level (FULL_CASTER_TAGS regression)", () => {

@@ -70,6 +70,7 @@ import { forTarget } from "./collect.js";
 import { DR_NONE_QUALIFIER, normalizeQualifier } from "./damage-types.js";
 import { resolveStack } from "./stacking.js";
 import { antipaladinDamageReduction, barbarianDamageReduction } from "./tables.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 const DR_TARGET = "dr";
 const DR_PREFIX = "dr.";
@@ -315,9 +316,7 @@ function computeSr(
  * than picking one tag), or 0 if the character has neither.
  */
 function barbarianLevel(doc: CharacterDoc): number {
-  return doc.identity.classes
-    .filter((c) => c.tag === "barbarian" || c.tag === "barbarianUnchained")
-    .reduce((sum, c) => sum + c.level, 0);
+  return classFeatureLevel(doc, "barbarian") + classFeatureLevel(doc, "barbarianUnchained");
 }
 
 /**
@@ -360,7 +359,7 @@ export function computeDefenses(
     }
   }
 
-  const antipaladinLevel = doc.identity.classes.find((c) => c.tag === "antipaladin")?.level ?? 0;
+  const antipaladinLevel = classFeatureLevel(doc, "antipaladin");
   // Aura of Depravity (17th)/Unholy Champion (20th) grant DR/good — see
   // `antipaladinDamageReduction`'s doc comment. Insinuator's Aura of
   // Indomitability replaces Aura of Depravity at 17th (a vendored 1:1 swap) —

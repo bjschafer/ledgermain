@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import {
   bloodragerBloodlineMovesNumbers,
+  classFeatureLevel,
   featNameSlug,
   mergedBloodragerBloodlineCatalog,
 } from "@pf1/engine";
@@ -64,7 +65,7 @@ export function BloodragerBloodlinePicker({
   const chosen = doc.build.bloodragerBloodline ?? "";
   const bloodlineDef = catalog.find((b) => b.tag === chosen);
   const variant = doc.build.bloodragerBloodlineVariant ?? "";
-  const bloodragerLevel = doc.identity.classes.find((c) => c.tag === "bloodrager")?.level ?? 0;
+  const bloodragerLevel = classFeatureLevel(doc, "bloodrager");
 
   if (!isBloodrager) return null;
 

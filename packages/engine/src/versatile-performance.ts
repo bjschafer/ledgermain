@@ -16,6 +16,7 @@ import type { CharacterDoc, RefData, SkillId } from "@pf1/schema";
 
 import { activeArchetypeSwaps } from "./archetypes.js";
 import { classByTag } from "./refdata-index.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** The Perform types and the skills each stands in for (CRB p. 36). */
 export const PERFORM_TYPES = {
@@ -96,7 +97,7 @@ export function activeVersatilePerformanceGrant(
 ): VersatilePerformanceGrant | undefined {
   const grant = VERSATILE_PERFORMANCE_GRANTS.find((g) => g.classTag === classTag);
   if (!grant) return undefined;
-  const level = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+  const level = classFeatureLevel(doc, classTag);
   if (level < grant.unlockLevels[0]!) return undefined;
   if (archetypeSwaps.has(grant.featureUuid)) return undefined;
   // A stale uuid after a data bump would otherwise grant to every bard silently.
@@ -111,7 +112,7 @@ export function unlockedVersatilePerformances(
   doc: CharacterDoc,
   grant: VersatilePerformanceGrant,
 ): number {
-  const level = doc.identity.classes.find((c) => c.tag === grant.classTag)?.level ?? 0;
+  const level = classFeatureLevel(doc, grant.classTag);
   return grant.unlockLevels.filter((l) => level >= l).length;
 }
 

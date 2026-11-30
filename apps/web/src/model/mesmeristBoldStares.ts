@@ -18,11 +18,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
-/** The mesmerist's class level (0 for a non-mesmerist, or a stale/multiclassed doc). */
+/** The mesmerist's class-feature level (0 for a non-mesmerist, or a stale/multiclassed doc). */
 export function mesmeristLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "mesmerist")?.level ?? 0;
+  return classFeatureLevel(doc, "mesmerist");
 }
 
 export function hasMesmeristBoldStare(doc: CharacterDoc, id: string): boolean {

@@ -59,6 +59,7 @@ import type {
 import { featNameSlug } from "./feat-effects.js";
 import { normalizeWeaponGroup } from "./weapon-groups.js";
 import { classByTag } from "./refdata-index.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /* --------------------------------------------------------- class tokens -- */
 
@@ -519,7 +520,7 @@ export function waivesImprovisedWeaponPenalty(
   for (const waiver of IMPROVISED_WEAPON_CLASS_WAIVERS) {
     if (waiver.scope !== "all" && waiver.scope !== category) continue;
     if (waiver.archetypeId && !archetypes.includes(waiver.archetypeId)) continue;
-    const level = doc.identity.classes.find((c) => c.tag === waiver.classTag)?.level ?? 0;
+    const level = classFeatureLevel(doc, waiver.classTag);
     if (level >= waiver.minLevel) return true;
   }
   return false;

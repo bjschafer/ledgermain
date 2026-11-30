@@ -14,6 +14,7 @@ import { resolveWitchHex } from "../witch-hexes.js";
 import { resolveGeneralShamanHex } from "../shaman-hexes.js";
 import { findShamanHex, SHAMAN_SPIRITS } from "../shaman-spirits.js";
 import { type GrantedFeaturesContext } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Arcanist exploits. */
 export function collectArcanistExploits(ctx: GrantedFeaturesContext): void {
@@ -28,7 +29,7 @@ export function collectArcanistExploits(ctx: GrantedFeaturesContext): void {
   // every chosen, recognized exploit id is granted at a flat display level of
   // 1 so it groups with the character's earliest features rather than
   // inventing a fake per-exploit level.
-  const arcanistLevel = doc.identity.classes.find((c) => c.tag === "arcanist")?.level ?? 0;
+  const arcanistLevel = classFeatureLevel(doc, "arcanist");
   if (arcanistLevel > 0) {
     for (const exploitId of doc.build.arcanistExploits ?? []) {
       const exploit = resolveArcanistExploit(exploitId, refData);
@@ -67,7 +68,7 @@ export function collectMagusArcana(ctx: GrantedFeaturesContext): void {
   // `model/magusArcana.ts`); every chosen, recognized arcana id is granted at
   // a flat display level of 3 (the earliest a magus has any arcana at all) so
   // it groups sensibly rather than inventing a fake per-arcana level.
-  const magusLevel = doc.identity.classes.find((c) => c.tag === "magus")?.level ?? 0;
+  const magusLevel = classFeatureLevel(doc, "magus");
   if (magusLevel > 0) {
     for (const arcanaId of doc.build.magusArcana ?? []) {
       const arcana = resolveMagusArcanum(arcanaId, refData);
@@ -103,7 +104,7 @@ export function collectOracleRevelations(ctx: GrantedFeaturesContext): void {
   // field, is silently skipped — mirrors the "unresolvable id" tolerance every
   // other hand-authored table here uses). Granted at a flat display level of
   // 1, same rationale as exploits/arcana above.
-  const oracleLevel = doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  const oracleLevel = classFeatureLevel(doc, "oracle");
   if (oracleLevel > 0 && doc.build.oracleMystery) {
     for (const revelationId of doc.build.oracleRevelations ?? []) {
       const revelation = ORACLE_REVELATIONS[revelationId];
@@ -136,7 +137,7 @@ export function collectWitchHexes(ctx: GrantedFeaturesContext): void {
   // patron only grants bonus spells — see witch-patrons.ts) so every chosen,
   // recognized hex id is granted regardless of `build.witchPatron`. Granted at
   // a flat display level of 1, same rationale as exploits/arcana above.
-  const witchLevel = doc.identity.classes.find((c) => c.tag === "witch")?.level ?? 0;
+  const witchLevel = classFeatureLevel(doc, "witch");
   if (witchLevel > 0) {
     for (const hexId of doc.build.witchHexes ?? []) {
       const hex = resolveWitchHex(hexId, refData);
@@ -169,7 +170,7 @@ export function collectAlchemistDiscoveries(ctx: GrantedFeaturesContext): void {
   // gated on actual alchemist levels the same way magus arcana is gated above.
   // Granted at a flat display level of 2 (the earliest an alchemist has any
   // discovery at all), same rationale as exploits/arcana above.
-  const alchemistLevel = doc.identity.classes.find((c) => c.tag === "alchemist")?.level ?? 0;
+  const alchemistLevel = classFeatureLevel(doc, "alchemist");
   if (alchemistLevel > 0) {
     for (const discoveryId of doc.build.alchemistDiscoveries ?? []) {
       const discovery = resolveAlchemistDiscovery(discoveryId, refData);
@@ -205,7 +206,7 @@ export function collectShamanSpiritPowers(ctx: GrantedFeaturesContext): void {
   // catalog (`resolveGeneralShamanHex` — ACG's own spirit-agnostic "Shaman
   // Hexes" table, see `shaman-hexes.ts`), which has no spirit-scoping
   // restriction.
-  const shamanLevel = doc.identity.classes.find((c) => c.tag === "shaman")?.level ?? 0;
+  const shamanLevel = classFeatureLevel(doc, "shaman");
   if (shamanLevel > 0 && doc.build.shamanSpirit) {
     const spirit = SHAMAN_SPIRITS[doc.build.shamanSpirit];
     if (spirit) {
@@ -261,7 +262,7 @@ export function collectMesmeristPowers(ctx: GrantedFeaturesContext): void {
   // terminology elsewhere in this app, but `classTag` disambiguates every
   // origin.kind consumer the same way it already disambiguates "hex" between
   // witch and shaman.)
-  const mesmeristLevel = doc.identity.classes.find((c) => c.tag === "mesmerist")?.level ?? 0;
+  const mesmeristLevel = classFeatureLevel(doc, "mesmerist");
   if (mesmeristLevel > 0) {
     for (const trickId of doc.build.mesmeristTricks ?? []) {
       const trick = resolveMesmeristTrick(trickId, refData);
@@ -314,7 +315,7 @@ export function collectAntipaladinCruelties(ctx: GrantedFeaturesContext): void {
   // gated above. Granted at a flat display level of 3 (the earliest an
   // antipaladin has any cruelty at all), same rationale as
   // discoveries/exploits/arcana above.
-  const antipaladinLevel = doc.identity.classes.find((c) => c.tag === "antipaladin")?.level ?? 0;
+  const antipaladinLevel = classFeatureLevel(doc, "antipaladin");
   if (antipaladinLevel > 0) {
     for (const crueltyId of doc.build.antipaladinCruelties ?? []) {
       const cruelty = ANTIPALADIN_CRUELTIES[crueltyId];
@@ -350,7 +351,7 @@ export function collectWarpriestBlessings(ctx: GrantedFeaturesContext): void {
   // registered stub for each power (see `blessingClassFeatures` in the
   // data-pipeline transform), so `resolveClassFeatures` picks up its full
   // prose via `grant.featureId` the same way a domain's granted powers do.
-  const warpriestLevel = doc.identity.classes.find((c) => c.tag === "warpriest")?.level ?? 0;
+  const warpriestLevel = classFeatureLevel(doc, "warpriest");
   if (warpriestLevel > 0) {
     for (const blessingId of doc.build.blessings ?? []) {
       const blessing = refData.blessings[blessingId];

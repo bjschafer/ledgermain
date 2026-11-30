@@ -30,13 +30,12 @@
  * only (see `RagePowerPicker`'s "Requires barbarian Nth" hint).
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** Combined barbarian (chained + Unchained) level — 0 for a non-barbarian. */
+/** Combined barbarian (chained + Unchained) class-feature level — 0 for a non-barbarian. */
 export function barbarianLevel(doc: CharacterDoc): number {
-  return doc.identity.classes
-    .filter((c) => c.tag === "barbarian" || c.tag === "barbarianUnchained")
-    .reduce((sum, c) => sum + c.level, 0);
+  return classFeatureLevel(doc, "barbarian") + classFeatureLevel(doc, "barbarianUnchained");
 }
 
 export function hasRagePower(doc: CharacterDoc, id: string): boolean {

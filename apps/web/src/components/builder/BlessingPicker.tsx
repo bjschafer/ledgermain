@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { setBlessings } from "../../model/doc.js";
@@ -68,7 +69,7 @@ export function BlessingPicker({ doc, refData, update }: BlessingPickerProps) {
 
   const chosen = doc.build.blessings ?? [];
   const chosenSet = new Set(chosen);
-  const warpriestLevel = doc.identity.classes.find((c) => c.tag === "warpriest")?.level ?? 0;
+  const warpriestLevel = classFeatureLevel(doc, "warpriest");
 
   if (!isWarpriest) return null;
 

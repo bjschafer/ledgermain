@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { deedsForClass, preciseStrikeBonus, type DeedDef } from "@pf1/engine";
+import { classFeatureLevel, deedsForClass, preciseStrikeBonus, type DeedDef } from "@pf1/engine";
 
 import { Panel } from "../builder/Panel.js";
 import { RibbonIcon } from "../icons.js";
@@ -28,8 +28,8 @@ import type { BuilderProps } from "../builder/types.js";
  * the doubled swift-action version lasts one attack, so it's only shown here.
  */
 export function DeedsPanel({ doc }: BuilderProps) {
-  const gunslingerLevel = doc.identity.classes.find((c) => c.tag === "gunslinger")?.level ?? 0;
-  const swashbucklerLevel = doc.identity.classes.find((c) => c.tag === "swashbuckler")?.level ?? 0;
+  const gunslingerLevel = classFeatureLevel(doc, "gunslinger");
+  const swashbucklerLevel = classFeatureLevel(doc, "swashbuckler");
 
   const gunslingerDeeds = useMemo(
     () => (gunslingerLevel > 0 ? deedsForClass("gunslinger", gunslingerLevel) : []),

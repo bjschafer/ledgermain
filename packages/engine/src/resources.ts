@@ -104,6 +104,7 @@ import {
 } from "./tables.js";
 import type { ToggleBuffOption } from "./toggle-buffs.js";
 import { resolveTraitDef } from "./traits.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /**
  * Matches a vendored Channel Energy class feature by name (cleric's own
@@ -380,7 +381,7 @@ export function deriveResourcePools(
   };
 
   const processGrant = ({ classTag, grant, resourcePool }: GrantedFeature): void => {
-    const classLevel = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, classTag);
     // `@class.unlevel` inside a feature formula refers to THIS (granting) class's
     // level — for a domain/school grant that's the cleric/wizard level.
     let featureRollData = { ...rollData, class: { level: classLevel, unlevel: classLevel } };

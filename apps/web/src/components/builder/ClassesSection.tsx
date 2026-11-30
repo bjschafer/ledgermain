@@ -15,6 +15,7 @@ import {
 } from "../../model/doc.js";
 import { hasFamiliarSource } from "../../model/familiar.js";
 import { favoredClassBonusLevels, isMultitalented } from "../../model/race.js";
+import { AlignedClassPicker } from "./AlignedClassPicker.js";
 import { AnimalCompanionPicker } from "./AnimalCompanionPicker.js";
 import { ArcaneBondPicker } from "./ArcaneBondPicker.js";
 import { ArcanistExploitPicker } from "./ArcanistExploitPicker.js";
@@ -451,6 +452,7 @@ export function ClassesSection({ doc, sheet, refData, update }: BuilderProps) {
       {/* Casting-advancement target pickers — only classes with a
           castingAdvancement slot show anything (3). */}
       <CastingAdvancementPicker doc={doc} refData={refData} update={update} />
+      <AlignedClassPicker doc={doc} refData={refData} update={update} />
 
       {/* Favored-class bonus picker — only when a favored class is chosen */}
       {fcbLevel > 0 && (

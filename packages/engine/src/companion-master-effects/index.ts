@@ -53,6 +53,7 @@ import type {
   CompanionMasterEffect,
   ResolvedCompanionMasterEffects,
 } from "./types.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 export { COMPANION_EFFECT_CLASS_FEATURES } from "./class-features.js";
 export { COMPANION_EFFECT_FEATS } from "./feats.js";
@@ -76,7 +77,7 @@ export const COMPANION_EFFECT_ARCHETYPE_FEATURES: Readonly<
 function levelContribution(doc: CharacterDoc, effect: CompanionLevelEffect): number {
   switch (effect.mode) {
     case "classLevel": {
-      const classLevel = doc.identity.classes.find((c) => c.tag === effect.classTag)?.level ?? 0;
+      const classLevel = classFeatureLevel(doc, effect.classTag);
       return classLevel > 0 ? Math.max(0, classLevel + effect.offset) : 0;
     }
     case "characterLevel":
@@ -134,7 +135,7 @@ export function collectCompanionMasterEffects(
   // Base-class features: levels in the owning class at or past minLevel
   // (plus the entry's own `when` for choice-gated features).
   for (const [id, effect] of Object.entries(COMPANION_EFFECT_CLASS_FEATURES)) {
-    const classLevel = doc.identity.classes.find((c) => c.tag === effect.classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, effect.classTag);
     if (classLevel >= effect.minLevel) apply(`classFeature:${id}`, effect);
   }
 
@@ -144,7 +145,7 @@ export function collectCompanionMasterEffects(
     if (!chosenArchetypes.has(effect.archetypeId)) continue;
     const classTag =
       refData.archetypes[effect.archetypeId]?.classTag ?? effect.archetypeId.split(":")[0];
-    const classLevel = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+    const classLevel = classTag ? classFeatureLevel(doc, classTag) : 0;
     if (classLevel >= effect.minLevel) apply(key, effect);
   }
 

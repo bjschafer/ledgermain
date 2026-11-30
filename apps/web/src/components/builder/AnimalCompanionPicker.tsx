@@ -1,5 +1,6 @@
 import {
   BASE_COMPANIONS,
+  classFeatureLevel,
   companionAbilityIncreaseSlots,
   companionEffectiveLevel,
 } from "@pf1/engine";
@@ -63,9 +64,9 @@ const ABILITY_OPTIONS: { id: AbilityId; label: string }[] = [
  */
 export function AnimalCompanionPicker({ doc, refData, update }: AnimalCompanionPickerProps) {
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:AnimalCompanion", false);
-  const druidLevel = doc.identity.classes.find((c) => c.tag === "druid")?.level ?? 0;
-  const rangerLevel = doc.identity.classes.find((c) => c.tag === "ranger")?.level ?? 0;
-  const hunterLevel = doc.identity.classes.find((c) => c.tag === "hunter")?.level ?? 0;
+  const druidLevel = classFeatureLevel(doc, "druid");
+  const rangerLevel = classFeatureLevel(doc, "ranger");
+  const hunterLevel = classFeatureLevel(doc, "hunter");
   const cavLevel = cavalierLevel(doc);
   const samLevel = samuraiLevel(doc);
   const canNatureBond = druidLevel >= 1;

@@ -1,4 +1,8 @@
-import { BRAWLER_STRIKE_ALIGNMENT_LEVEL, type BrawlerStrikeAlignment } from "@pf1/engine";
+import {
+  BRAWLER_STRIKE_ALIGNMENT_LEVEL,
+  classFeatureLevel,
+  type BrawlerStrikeAlignment,
+} from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
 import { setBrawlerStrikeAlignment } from "../../model/doc.js";
@@ -30,7 +34,7 @@ const ALIGNMENTS: { id: BrawlerStrikeAlignment; label: string }[] = [
  * table that has houseruled around it shouldn't find the option missing.
  */
 export function BrawlerStrikePicker({ doc, update }: BrawlerStrikePickerProps) {
-  const level = doc.identity.classes.find((c) => c.tag === "brawler")?.level ?? 0;
+  const level = classFeatureLevel(doc, "brawler");
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:BrawlerStrike", false);
   if (level < BRAWLER_STRIKE_ALIGNMENT_LEVEL) return null;
 

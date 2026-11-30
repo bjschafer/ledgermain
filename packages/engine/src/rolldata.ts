@@ -9,6 +9,7 @@ import type { AbilityId, CharacterDoc, RefData } from "@pf1/schema";
 import { ABILITY_IDS } from "@pf1/schema";
 
 import { OFFSET_CASTER_TAGS } from "./caster-level.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 import type { RollData } from "./formula.js";
 import { classFeatureByTag } from "./refdata-index.js";
 
@@ -90,8 +91,9 @@ export function buildRollData(
   const classes: Record<string, { level: number }> = {};
   let maxCasterLevel = 0;
   for (const c of doc.identity.classes) {
-    classes[c.tag] = { level: c.level };
-    const cl = casterLevelForRollData(c.tag, c.level);
+    const level = classFeatureLevel(doc, c.tag);
+    classes[c.tag] = { level };
+    const cl = casterLevelForRollData(c.tag, level);
     if (cl > maxCasterLevel) maxCasterLevel = cl;
   }
 

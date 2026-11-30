@@ -3,6 +3,7 @@ import {
   COMBAT_STANCE_REFERENCE_BUFF_IDS,
   combatStanceIdForActiveBuff,
   combatStyleEffectTag,
+  classFeatureLevel,
   isCombatStanceActiveBuff,
   featNameSlug,
   isCombatStyleEffectTag,
@@ -198,7 +199,7 @@ const MASTER_OF_MANY_STYLES = "monk:master-of-many-styles";
  */
 export function maxActiveCombatStyles(doc: CharacterDoc): number {
   if (!(doc.build.archetypes ?? []).includes(MASTER_OF_MANY_STYLES)) return 1;
-  const monkLevel = doc.identity.classes.find((c) => c.tag === "monk")?.level ?? 0;
+  const monkLevel = classFeatureLevel(doc, "monk");
   if (monkLevel >= 20) return 5;
   if (monkLevel >= 15) return 4;
   if (monkLevel >= 8) return 3;

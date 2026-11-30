@@ -69,6 +69,7 @@ import {
   type EidolonAttackGrant,
   type EidolonProgressionRow,
 } from "./eidolon.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /**
  * Evolution pool by unchained summoner level 1–20 (d20pfsrd.com "Table:
@@ -1625,8 +1626,8 @@ export const EIDOLON_SUBTYPE_IDS: readonly string[] = Object.keys(EIDOLON_SUBTYP
  * RAW; this only matters for a homebrew/test document that does).
  */
 export function eidolonVariant(doc: CharacterDoc): "chained" | "unchained" {
-  const chained = doc.identity.classes.find((c) => c.tag === "summoner")?.level ?? 0;
-  const unchained = doc.identity.classes.find((c) => c.tag === "summonerUnchained")?.level ?? 0;
+  const chained = classFeatureLevel(doc, "summoner");
+  const unchained = classFeatureLevel(doc, "summonerUnchained");
   return unchained > 0 && chained === 0 ? "unchained" : "chained";
 }
 

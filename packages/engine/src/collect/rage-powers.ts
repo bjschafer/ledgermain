@@ -3,6 +3,7 @@
  */
 import { resolveRagePower } from "../rage-powers.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Barbarian rage powers (build choice, gated). */
 export function collectRagePowers(ctx: CollectContext): void {
@@ -17,9 +18,8 @@ export function collectRagePowers(ctx: CollectContext): void {
   // `activeWhenBuff` ("while raging" mechanism) —
   // `buffGateSatisfied` skips those entirely unless the character currently
   // has the (chained or Unchained) Rage buff active in `live.activeBuffs`.
-  const barbarianAnyLevel = doc.identity.classes
-    .filter((c) => c.tag === "barbarian" || c.tag === "barbarianUnchained")
-    .reduce((sum, c) => sum + c.level, 0);
+  const barbarianAnyLevel =
+    classFeatureLevel(doc, "barbarian") + classFeatureLevel(doc, "barbarianUnchained");
   if (barbarianAnyLevel > 0) {
     for (const powerId of doc.build.ragePowers ?? []) {
       const power = resolveRagePower(powerId, refData);

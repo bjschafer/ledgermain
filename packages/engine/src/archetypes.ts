@@ -99,6 +99,7 @@ import {
   collectSlayerTalents,
   collectVigilanteTalents,
 } from "./granted-features/talents.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 export interface ResolvedClassFeatures {
   classFeatures: DerivedClassFeature[];
@@ -202,7 +203,7 @@ export function activeArchetypeSwaps(doc: CharacterDoc, refData: RefData): Map<s
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     for (const f of archetypeFeaturesOf(refData, archetypeId)) {
       if (f.level > clsLevel) continue;
       const targetUuid = resolvedSwapTargetUuid(f);
@@ -486,9 +487,8 @@ const AMBIGUOUS_DR_REPLACEMENTS: ReadonlyMap<string, number> = new Map([
  * `barbarianLevel` helper.
  */
 export function barbarianDamageReductionReplaced(doc: CharacterDoc, refData: RefData): boolean {
-  const barbLevel = doc.identity.classes
-    .filter((c) => c.tag === "barbarian" || c.tag === "barbarianUnchained")
-    .reduce((sum, c) => sum + c.level, 0);
+  const barbLevel =
+    classFeatureLevel(doc, "barbarian") + classFeatureLevel(doc, "barbarianUnchained");
   if (barbLevel < 2) return false;
 
   const barbClass = classByTag(refData, "barbarian");
@@ -517,7 +517,7 @@ export function barbarianDamageReductionReplaced(doc: CharacterDoc, refData: Ref
  * (20th level) — its DR bump is left unconditional.
  */
 export function antipaladinDamageReductionReplaced(doc: CharacterDoc, refData: RefData): boolean {
-  const antipaladinLevel = doc.identity.classes.find((c) => c.tag === "antipaladin")?.level ?? 0;
+  const antipaladinLevel = classFeatureLevel(doc, "antipaladin");
   if (antipaladinLevel < 17) return false;
 
   const antipaladinClass = classByTag(refData, "antipaladin");
@@ -643,7 +643,7 @@ export function resolveClassFeatures(
 ): ResolvedClassFeatures {
   const replacedByUuid = activeArchetypeSwaps(doc, refData);
   // Prestige levels that stack for flurry move the summary lines too.
-  const flurry = flurryClass(doc.identity.classes, doc.build);
+  const flurry = flurryClass(featureClasses(doc), doc.build);
   const flurryLevel = (tag: string, classLevel: number): number =>
     flurry?.tag === tag ? flurry.level : classLevel;
   const activeArchetypes: DerivedArchetype[] = [];
@@ -651,7 +651,7 @@ export function resolveClassFeatures(
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
 
     const swappedSlots: Record<number, string> = {};
     const features: DerivedArchetypeFeature[] = [];
@@ -717,7 +717,7 @@ export function resolveClassFeatures(
       ...n,
       text: resolveSaveDCText(n.text, dcCtx),
     }));
-    const classLevel = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, classTag);
     const replacedBy = replacedByUuid.get(grant.uuid);
     // Sneak Attack's die count, Smite Evil's attack/damage/AC scaling, and
     // Monk's unarmed damage die / Flurry of Blows summary have no vendored
@@ -773,7 +773,7 @@ export function resolveClassFeatures(
       classTag === "brawler" &&
       grant.name === "Brawler's Flurry"
     ) {
-      detail = brawlersFlurryLabel(brawlersFlurryLevel(doc.identity.classes));
+      detail = brawlersFlurryLabel(brawlersFlurryLevel(featureClasses(doc)));
     } else if (
       detail === undefined &&
       classTag === "barbarian" &&
@@ -1088,7 +1088,7 @@ export function archetypeReplacedSlotCount(
   classTag: string,
   kind: string,
 ): number {
-  const clsLevel = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+  const clsLevel = classFeatureLevel(doc, classTag);
   if (clsLevel <= 0) return 0;
 
   let count = 0;

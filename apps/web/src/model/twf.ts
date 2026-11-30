@@ -23,6 +23,7 @@ import {
   TWF_CHAIN_SLUGS,
   brawlersFlurry,
   brawlersFlurryLevel,
+  featureClasses,
   twoWeaponProfile,
   type GrantedTwfChain,
   type TwoWeaponProfile,
@@ -35,7 +36,7 @@ import {
  * so it belongs here and not in the class-features display alone.
  */
 export function flurryTwfChain(doc: CharacterDoc): GrantedTwfChain | undefined {
-  return brawlersFlurry(brawlersFlurryLevel(doc.identity.classes));
+  return brawlersFlurry(brawlersFlurryLevel(featureClasses(doc)));
 }
 
 /** Two-weapon state resolved for one saved roll. */

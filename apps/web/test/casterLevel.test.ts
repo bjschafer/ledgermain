@@ -6,8 +6,13 @@ import { CASTING_ABILITY, casterLevel, casterLevelForClass, isCasterTag } from "
 
 import { CASTER_MODELS } from "../src/model/spellcasting.js";
 
-function docWith(classes: { tag: string; level: number }[]): Pick<CharacterDoc, "identity"> {
-  return { identity: { name: "", race: "", classes } } as unknown as Pick<CharacterDoc, "identity">;
+function docWith(
+  classes: { tag: string; level: number }[],
+): Pick<CharacterDoc, "identity" | "build"> {
+  return { identity: { name: "", race: "", classes }, build: {} } as unknown as Pick<
+    CharacterDoc,
+    "identity" | "build"
+  >;
 }
 
 describe("casterLevel", () => {

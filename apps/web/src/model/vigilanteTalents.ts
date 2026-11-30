@@ -16,11 +16,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
-/** The vigilante's class level (0 for a non-vigilante, or a stale/multiclassed doc). */
+/** The vigilante's class-feature level (0 for a non-vigilante, or a stale/multiclassed doc). */
 export function vigilanteLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "vigilante")?.level ?? 0;
+  return classFeatureLevel(doc, "vigilante");
 }
 
 /* ------------------------------------------------------------- social pool */

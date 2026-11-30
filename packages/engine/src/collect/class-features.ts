@@ -24,6 +24,7 @@ import { weaponTrainingBonus } from "../tables.js";
 import { normalizeWeaponGroup, WEAPON_TRAINING_BONUS_TYPE } from "../weapon-groups.js";
 import { classByTag, domainByTag, subdomainByTag } from "../refdata-index.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel, featureClasses } from "../class-feature-level.js";
 
 /** Class features granted by level, with archetype swaps applied. */
 export function collectGrantedClassFeatures(ctx: CollectContext): void {
@@ -35,7 +36,7 @@ export function collectGrantedClassFeatures(ctx: CollectContext): void {
   // `archetypes.ts`) skips a swapped grant entirely, same as if the character
   // never had it.
   const archetypeSwaps = activeArchetypeSwaps(doc, refData);
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;
     // `@class.unlevel` inside a feature formula refers to *this* class's level.
@@ -279,7 +280,7 @@ export function collectGrantedPowerPatches(ctx: CollectContext): void {
     const patches = GRANTED_POWER_CHANGE_PATCHES[gf.grant.name];
     const choiceEntry = GRANTED_POWER_CHOICES[gf.grant.name];
     if ((!patches || patches.length === 0) && !choiceEntry) continue;
-    const grantingLevel = doc.identity.classes.find((c) => c.tag === gf.classTag)?.level ?? 0;
+    const grantingLevel = classFeatureLevel(doc, gf.classTag);
     if (grantingLevel === 0) continue;
     const grantRollData: RollData = {
       ...rollData,

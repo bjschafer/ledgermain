@@ -17,6 +17,7 @@ import {
   archetypeFeaturesOf,
   buildRollData,
   classByTag,
+  classFeatureLevel,
   compute,
   isBackgroundSkill,
   resolveArchetypeFeatureEffect,
@@ -107,7 +108,7 @@ export function skillBudget(doc: CharacterDoc, refData: RefData, intMod: number)
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     const archRollData: RollData = { ...rollData, class: { level: clsLevel, unlevel: clsLevel } };
     for (const f of archetypeFeaturesOf(refData, archetypeId)) {
       if (f.level > clsLevel) continue;

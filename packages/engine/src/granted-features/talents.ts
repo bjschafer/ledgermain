@@ -12,6 +12,7 @@ import { resolveInvestigatorTalent } from "../investigator-talents.js";
 import { resolveVigilanteSocialTalent, resolveVigilanteTalent } from "../vigilante-talents.js";
 import { resolveShifterAspect } from "../shifter-aspects.js";
 import { type GrantedFeaturesContext } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Barbarian rage powers. */
 export function collectRagePowers(ctx: GrantedFeaturesContext): void {
@@ -59,8 +60,7 @@ export function collectMonkKiPowers(ctx: GrantedFeaturesContext): void {
   // flat display level of 4 (ki powers)/5 (style strikes) — the earliest level
   // each subsystem has any picks at all — same rationale as exploits/arcana
   // above.
-  const monkUnchainedLevel =
-    doc.identity.classes.find((c) => c.tag === "monkUnchained")?.level ?? 0;
+  const monkUnchainedLevel = classFeatureLevel(doc, "monkUnchained");
   if (monkUnchainedLevel > 0) {
     for (const powerId of doc.build.monkKiPowers ?? []) {
       const power = resolveMonkKiPower(powerId, refData);
@@ -143,7 +143,7 @@ export function collectNinjaTricks(ctx: GrantedFeaturesContext): void {
   // ninja levels the same way alchemist discoveries are gated above. Granted
   // at a flat display level of 2 (the earliest a ninja has any trick at all),
   // same rationale as discoveries/exploits/arcana above.
-  const ninjaLevel = doc.identity.classes.find((c) => c.tag === "ninja")?.level ?? 0;
+  const ninjaLevel = classFeatureLevel(doc, "ninja");
   if (ninjaLevel > 0) {
     for (const trickId of doc.build.ninjaTricks ?? []) {
       const trick = resolveNinjaTrick(trickId, refData);
@@ -175,7 +175,7 @@ export function collectInvestigatorTalents(ctx: GrantedFeaturesContext): void {
   // investigator levels the same way alchemist discoveries are gated above.
   // Granted at a flat display level of 3 (the earliest an investigator has any
   // talent at all), same rationale as exploits/arcana above.
-  const investigatorLevel = doc.identity.classes.find((c) => c.tag === "investigator")?.level ?? 0;
+  const investigatorLevel = classFeatureLevel(doc, "investigator");
   if (investigatorLevel > 0) {
     for (const talentId of doc.build.investigatorTalents ?? []) {
       const talent = resolveInvestigatorTalent(talentId, refData);
@@ -207,7 +207,7 @@ export function collectVigilanteTalents(ctx: GrantedFeaturesContext): void {
   // `build.vigilanteSocialTalents`/`vigilanteTalents`' doc comments), granted
   // at flat display levels of 1 and 2 respectively (the earliest each pool has
   // any pick at all).
-  const vigilanteLevel = doc.identity.classes.find((c) => c.tag === "vigilante")?.level ?? 0;
+  const vigilanteLevel = classFeatureLevel(doc, "vigilante");
   if (vigilanteLevel > 0) {
     for (const talentId of doc.build.vigilanteSocialTalents ?? []) {
       const talent = resolveVigilanteSocialTalent(talentId, refData);
@@ -256,7 +256,7 @@ export function collectSlayerTalents(ctx: GrantedFeaturesContext): void {
   // fallback — see slayer-talents.ts's doc comment). Gated on actual slayer
   // levels. Granted at a flat display level of 2 (the earliest a slayer has
   // any talent at all), same rationale as discoveries/exploits/arcana above.
-  const slayerLevel = doc.identity.classes.find((c) => c.tag === "slayer")?.level ?? 0;
+  const slayerLevel = classFeatureLevel(doc, "slayer");
   if (slayerLevel > 0) {
     for (const talentId of doc.build.slayerTalents ?? []) {
       const talent = resolveSlayerTalent(talentId, refData);
@@ -288,7 +288,7 @@ export function collectShifterAspects(ctx: GrantedFeaturesContext): void {
   // Whether the minor form is currently toggled ON (`live.activeBuffs`) is
   // separate live-session state, not reflected here — this list is "aspects
   // known", matching every other build-time pick.
-  const shifterLevel = doc.identity.classes.find((c) => c.tag === "shifter")?.level ?? 0;
+  const shifterLevel = classFeatureLevel(doc, "shifter");
   if (shifterLevel > 0) {
     for (const aspectId of doc.build.shifterAspects ?? []) {
       const aspect = resolveShifterAspect(aspectId, refData);

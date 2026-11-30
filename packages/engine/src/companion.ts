@@ -126,6 +126,7 @@ import {
   STEALTH_SIZE_MOD,
 } from "./tables.js";
 import type { RollData } from "./formula.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** How well a species flies — drives the Fly skill's maneuverability bonus below. */
 export type FlyManeuverability = "clumsy" | "poor" | "average" | "good" | "perfect";
@@ -655,20 +656,20 @@ function baseCompanionEffectiveLevel(doc: CharacterDoc): number {
   const source = doc.build.animalCompanion?.source ?? [];
   let level = 0;
   if (source.includes("nature-bond")) {
-    level += doc.identity.classes.find((c) => c.tag === "druid")?.level ?? 0;
+    level += classFeatureLevel(doc, "druid");
   }
   if (source.includes("hunters-bond")) {
-    const rangerLevel = doc.identity.classes.find((c) => c.tag === "ranger")?.level ?? 0;
+    const rangerLevel = classFeatureLevel(doc, "ranger");
     level += Math.max(0, rangerLevel - 3);
   }
   if (source.includes("hunter-companion")) {
-    level += doc.identity.classes.find((c) => c.tag === "hunter")?.level ?? 0;
+    level += classFeatureLevel(doc, "hunter");
   }
   if (source.includes("cavalier-mount")) {
-    level += doc.identity.classes.find((c) => c.tag === "cavalier")?.level ?? 0;
+    level += classFeatureLevel(doc, "cavalier");
   }
   if (source.includes("samurai-mount")) {
-    level += doc.identity.classes.find((c) => c.tag === "samurai")?.level ?? 0;
+    level += classFeatureLevel(doc, "samurai");
   }
   return level;
 }

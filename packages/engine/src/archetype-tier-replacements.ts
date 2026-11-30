@@ -33,6 +33,7 @@
 
 import type { CharacterDoc, RefData } from "@pf1/schema";
 import { archetypeFeaturesOf } from "./refdata-index.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** Fighter Armor Training's `ClassFeatureGrant.uuid` (the whole-grant swap key). */
 export const ARMOR_TRAINING_GRANT_UUID = "Compendium.pf1.class-abilities.Item.5JFfSqLMCpbRmERa";
@@ -248,7 +249,7 @@ export function replacedTierLevels(
   kind: ReplacedGrantKind,
   classTag: string,
 ): Set<number> {
-  const clsLevel = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+  const clsLevel = classFeatureLevel(doc, classTag);
   const out = new Set<number>();
   if (clsLevel <= 0) return out;
   for (const archetypeId of doc.build.archetypes ?? []) {

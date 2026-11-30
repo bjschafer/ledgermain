@@ -12,12 +12,13 @@
  * posture as `witchHexesNeedWarning`.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The character's rogue-family class level (chained `rogue` or `rogueUnchained` — 0 if neither). */
+/** The character's rogue-family class-feature level (chained `rogue` or `rogueUnchained` — 0 if neither). */
 export function rogueLevel(doc: CharacterDoc): number {
   const cls = doc.identity.classes.find((c) => c.tag === "rogue" || c.tag === "rogueUnchained");
-  return cls?.level ?? 0;
+  return cls ? classFeatureLevel(doc, cls.tag) : 0;
 }
 
 export function hasRogueTalent(doc: CharacterDoc, id: string): boolean {

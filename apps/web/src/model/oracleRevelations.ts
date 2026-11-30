@@ -27,12 +27,12 @@
  * budgets.
  */
 
-import { ORACLE_REVELATIONS } from "@pf1/engine";
+import { classFeatureLevel, ORACLE_REVELATIONS } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The oracle's class level (0 for a non-oracle, or a stale/multiclassed doc). */
+/** The oracle's class-feature level (0 for a non-oracle, or a stale/multiclassed doc). */
 export function oracleLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  return classFeatureLevel(doc, "oracle");
 }
 
 export function hasOracleRevelation(doc: CharacterDoc, id: string): boolean {

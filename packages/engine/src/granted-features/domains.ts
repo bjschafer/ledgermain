@@ -4,6 +4,7 @@
  */
 import { domainByTag, subdomainByTag } from "../refdata-index.js";
 import { type GrantedFeaturesContext, domainCasterLevel } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Cleric/inquisitor domain and subdomain granted powers. */
 export function collectDomainPowers(ctx: GrantedFeaturesContext): void {
@@ -60,7 +61,7 @@ export function collectInquisitionPowers(ctx: GrantedFeaturesContext): void {
   // picker enforces that). Unlike a domain, an inquisition is never
   // available to a cleric, so this gates on the inquisitor's own class
   // level directly rather than `domainCasterLevel`.
-  const inquisitorLevel = doc.identity.classes.find((c) => c.tag === "inquisitor")?.level ?? 0;
+  const inquisitorLevel = classFeatureLevel(doc, "inquisitor");
   if (inquisitorLevel > 0 && doc.build.inquisition) {
     const inquisition = Object.values(refData.inquisitions).find(
       (i) => i.tag === doc.build.inquisition,
@@ -82,7 +83,7 @@ export function collectInquisitionPowers(ctx: GrantedFeaturesContext): void {
 /** Wizard arcane school (or focused school) granted powers. */
 export function collectWizardSchoolPowers(ctx: GrantedFeaturesContext): void {
   const { doc, refData, out } = ctx;
-  const wizardLevel = doc.identity.classes.find((c) => c.tag === "wizard")?.level ?? 0;
+  const wizardLevel = classFeatureLevel(doc, "wizard");
   if (wizardLevel > 0) {
     // `build.wizardSchool` undefined means Universalist (back-compat — see
     // `WizardSchoolTag` doc comment in @pf1/schema): a Universalist still gets
@@ -127,7 +128,7 @@ export function collectDruidDomainPowers(ctx: GrantedFeaturesContext): void {
   // is NOT here — it comes through `DruidDomain.changes` and the web layer's
   // `apps/web/src/model/feats.ts`, the same path Darkness/Rune's cleric-
   // domain bonus feats use, so it never appears as a classFeatures entry.
-  const druidLevel = doc.identity.classes.find((c) => c.tag === "druid")?.level ?? 0;
+  const druidLevel = classFeatureLevel(doc, "druid");
   if (druidLevel > 0 && doc.build.druidNatureBondDomain) {
     const druidDomain = Object.values(refData.druidDomains).find(
       (d) => d.tag === doc.build.druidNatureBondDomain,

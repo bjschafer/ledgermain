@@ -60,6 +60,7 @@ import {
   PERFORM_TYPES,
   VERSATILE_PERFORMANCE_GRANTS,
 } from "./versatile-performance.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 /**
  * A derived term whose ability modifier can be substituted.
@@ -461,7 +462,7 @@ export function collectStandIns(
   };
 
   const archetypeSwaps = activeArchetypeSwaps(doc, refData);
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;
     for (const grant of classDef.features) {
@@ -475,7 +476,7 @@ export function collectStandIns(
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     for (const f of archetypeFeaturesOf(refData, archetypeId)) {
       if (f.level <= clsLevel) consider([f.id], f.name);
     }
@@ -499,7 +500,7 @@ export function collectStandIns(
     }
   }
 
-  const oracleLevel = doc.identity.classes.find((c) => c.tag === "oracle")?.level ?? 0;
+  const oracleLevel = classFeatureLevel(doc, "oracle");
   if (oracleLevel > 0 && doc.build.oracleMystery) {
     for (const revelationId of doc.build.oracleRevelations ?? []) {
       const revelation = ORACLE_REVELATIONS[revelationId];

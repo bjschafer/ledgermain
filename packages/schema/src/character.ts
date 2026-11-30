@@ -1491,7 +1491,9 @@ export interface CharacterDoc {
      * refdata Class.castingAdvancement slot index; each entry is the chosen
      * target caster class tag (must be another class in identity.classes), or
      * null while unchosen. Advancement grants spells per day / spells known /
-     * caster level only — never the target class's other features.
+     * caster level only — never the target class's other features (an
+     * aligned-class option, which advances every feature, is
+     * `classFeatureAdvancement`).
      */
     castingAdvancement?: Record<string, (string | null)[]>;
     /**
@@ -1501,6 +1503,15 @@ export interface CharacterDoc {
      * non-pick slots are ignored.
      */
     castingAdvancementPicks?: Record<string, (number | null)[]>;
+    /**
+     * Aligned-class choices for prestige classes that grant "the class
+     * features of an additional level" in a chosen class (Mortal Talents,
+     * Aligned Class), keyed by the prestige class's tag; the value is the
+     * chosen class's tag (another class on identity.classes). Its every class
+     * feature, spellcasting included, reads the advanced level; Hit Dice,
+     * BAB, saves and skill ranks do not.
+     */
+    classFeatureAdvancement?: Record<string, string>;
     /**
      * User-authored homebrew reference entities. The server is a
      * dumb blob store, so homebrew content lives inside the doc itself

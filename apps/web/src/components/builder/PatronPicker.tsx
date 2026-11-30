@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 
-import { mergedWitchPatronCatalog, type MergedWitchPatronEntry } from "@pf1/engine";
+import {
+  classFeatureLevel,
+  mergedWitchPatronCatalog,
+  type MergedWitchPatronEntry,
+} from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { setWitchPatron } from "../../model/doc.js";
@@ -82,7 +86,7 @@ export function PatronPicker({ doc, refData, update }: PatronPickerProps) {
   const catalog = useMemo(() => mergedWitchPatronCatalog(refData), [refData]);
   const chosen = doc.build.witchPatron ?? "";
   const chosenDef = catalog.find((p) => p.tag === chosen);
-  const witchLevel = doc.identity.classes.find((c) => c.tag === "witch")?.level ?? 0;
+  const witchLevel = classFeatureLevel(doc, "witch");
 
   const patrons = useMemo(() => {
     const q = query.trim().toLowerCase();

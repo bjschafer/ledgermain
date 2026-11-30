@@ -101,8 +101,8 @@ export function HybridView({
   const levelMap = useMemo(() => spellLevelMap(refData, casterTag), [refData, casterTag]);
   // Advancement-aware effective class level (2) — arcanist (the only hybrid
   // caster modeled) has no class-feature bonus-spell-known mechanic keyed off
-  // raw class level, so unlike PreparedView/SpontaneousView above, every
-  // classLevel use in this view can safely be the effective one.
+  // the class-feature level, so unlike PreparedView/SpontaneousView above,
+  // every classLevel use in this view can safely be the effective one.
   const effectiveClassLevel = effectiveCasterClassLevel(doc, refData, casterTag);
   const casterLevel = casterLevelForClass(casterTag, effectiveClassLevel);
   const abilityMod = sheet.abilities[model.ability].mod;

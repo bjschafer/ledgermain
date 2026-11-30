@@ -200,7 +200,6 @@ const OPTION_ADVANCEMENT: Readonly<Record<string, readonly Slot[]>> = {
     },
   ],
   "Living Monolith": [{ kind: "any", levels: [2, 3, 4, 5, 6, 7, 8, 9, 10], option: "Ib stone" }],
-  "Mortal Usher": [{ kind: "any", levels: EVEN_LEVELS, option: "Mortal Talents" }],
   "Noble Scion": [1, 2].map(() => ({
     kind: "any" as const,
     levels: [5, 9],

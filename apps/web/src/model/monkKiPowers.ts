@@ -13,11 +13,12 @@
  * same posture as `witchHexesNeedWarning`.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
-/** The character's monkUnchained class level (0 for a non-monkUnchained or stale doc). */
+/** The character's monkUnchained class-feature level (0 for a non-monkUnchained or stale doc). */
 export function monkUnchainedLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "monkUnchained")?.level ?? 0;
+  return classFeatureLevel(doc, "monkUnchained");
 }
 
 export function hasMonkKiPower(doc: CharacterDoc, id: string): boolean {

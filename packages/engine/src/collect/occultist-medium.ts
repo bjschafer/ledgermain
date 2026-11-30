@@ -7,6 +7,7 @@ import { mediumSpiritBonus, MEDIUM_SPIRITS } from "../medium-spirits.js";
 import { OCCULTIST_SCHOOLS } from "../occultist-implements.js";
 import { SKILL_ABILITY } from "../tables.js";
 import { type CollectContext } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Occultist implement resonant powers (live state). */
 export function collectOccultistImplements(ctx: CollectContext): void {
@@ -22,7 +23,7 @@ export function collectOccultistImplements(ctx: CollectContext): void {
   // currently known (not in `build.occultistImplements`) or with 0 focus
   // invested contributes nothing (`computeBonus` already returns 0 below each
   // power's own investment threshold, e.g. Transmutation needs 3+).
-  const occultistLevel = doc.identity.classes.find((c) => c.tag === "occultist")?.level ?? 0;
+  const occultistLevel = classFeatureLevel(doc, "occultist");
   if (occultistLevel > 0) {
     const knownSchools = new Set(doc.build.occultistImplements ?? []);
     for (const tag of knownSchools) {
@@ -70,7 +71,7 @@ export function collectMediumSpirit(ctx: CollectContext): void {
   // to one `skill.<id>` Change per skill keyed to that ability (same pattern
   // as the occultist Enchantment resonant power just above), since no
   // `chaSkills`-style group target is actually consumed by `compute.ts`.
-  const mediumLevel = doc.identity.classes.find((c) => c.tag === "medium")?.level ?? 0;
+  const mediumLevel = classFeatureLevel(doc, "medium");
   if (mediumLevel > 0 && doc.live.mediumSpirit) {
     const spirit = MEDIUM_SPIRITS[doc.live.mediumSpirit];
     if (spirit) {

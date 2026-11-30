@@ -13,6 +13,7 @@
  */
 
 import {
+  classFeatureLevel,
   POLYMORPH_TIER_IDS,
   POLYMORPH_TIERS,
   wildShapeTiersForLevel,
@@ -44,9 +45,9 @@ export function sizeLabel(size: SizeId): string {
   return SIZE_LABELS[size] ?? size;
 }
 
-/** The character's druid class level (0 for a non-druid). */
+/** The character's druid class-feature level (0 for a non-druid). */
 export function druidLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "druid")?.level ?? 0;
+  return classFeatureLevel(doc, "druid");
 }
 
 /** Wild Shape's currently-available polymorph tiers for a druid (empty for a non-druid or below 4th level). */

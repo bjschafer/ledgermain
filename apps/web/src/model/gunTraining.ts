@@ -14,6 +14,7 @@
  */
 
 import {
+  classFeatureLevel,
   GUN_TRAINING_GRANTS,
   normalizeWeaponGroup,
   type GunTrainingGrant,
@@ -63,7 +64,7 @@ export function activeGunTrainingPicksGrant(
 export function unlockedGunTrainingPicks(doc: CharacterDoc, classTag: string): number {
   const grant = activeGunTrainingPicksGrant(doc, classTag);
   if (!grant) return 0;
-  const level = doc.identity.classes.find((c) => c.tag === classTag)?.level ?? 0;
+  const level = classFeatureLevel(doc, classTag);
   return grant.scope.unlockLevels.filter((lvl) => level >= lvl).length;
 }
 

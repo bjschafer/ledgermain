@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-aligned-class",
+    date: "2026-11-29",
+    title: "Aligned classes advance every class feature",
+    note: "Pick the class a mortal usher's Mortal Talents, or an evangelist's or Chernasardo warden's Aligned Class, advances in the new Aligned Class section of Classes. Every class feature of that class counts the extra levels: sneak attack dice, bloodline powers, talent and hex picks, companions, and spellcasting. Hit Dice, base attack, saves and skill ranks stay with the prestige class. A Mortal Talents class you already set in Casting Advancement moves over on its own.",
+  },
+  {
     id: "2026-11-29-prestige-option-casting",
     date: "2026-11-29",
     title: "Prestige options that advance spellcasting",

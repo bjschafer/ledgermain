@@ -50,10 +50,6 @@ export const COVERAGE_NOTES: readonly CoverageNote[] = [
     note: 'Every published class option, archetype, feat, trait, magic item, and eidolon evolution is in its picker with its full rules text, but most of them do not move numbers on your sheet. Most pickers mark the ones that do with an "M"; the rest are yours to apply at the table. Requirements written only as prose show a warning rather than blocking the pick.',
   },
   {
-    category: "Prestige class spellcasting",
-    note: "A mortal usher's Mortal Talents adds only the chosen class's spellcasting: its other class features are yours to apply.",
-  },
-  {
     category: "Familiars",
     note: "Familiar archetypes (a sage, a mascot, an emissary) are not modeled.",
   },

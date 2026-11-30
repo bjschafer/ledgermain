@@ -13,6 +13,7 @@ import {
   removeClass,
   setCastingAdvancementPick,
   setCastingAdvancementTarget,
+  setClassFeatureAdvancement,
   setClassLevel,
 } from "../src/model/doc.js";
 
@@ -156,5 +157,32 @@ describe("setCastingAdvancementPick()", () => {
   it("removing the prestige class drops its pick levels", () => {
     const doc = setCastingAdvancementPick(aspis, ref, "aspisAgent", 0, 2);
     expect(removeClass(doc, "aspisAgent").build.castingAdvancementPicks).toEqual({});
+  });
+});
+
+describe("setClassFeatureAdvancement()", () => {
+  const usher = classed([
+    { tag: "fighter", level: 5 },
+    { tag: "mortalUsher", level: 2 },
+  ]);
+
+  it("stores any other class on the character, casters or not", () => {
+    const next = setClassFeatureAdvancement(usher, "mortalUsher", "fighter");
+    expect(next.build.classFeatureAdvancement).toEqual({ mortalUsher: "fighter" });
+    expect(
+      setClassFeatureAdvancement(next, "mortalUsher", null).build.classFeatureAdvancement,
+    ).toEqual({});
+  });
+
+  it("ignores the prestige class itself, an absent class, and a class without the option", () => {
+    expect(setClassFeatureAdvancement(usher, "mortalUsher", "mortalUsher")).toBe(usher);
+    expect(setClassFeatureAdvancement(usher, "mortalUsher", "wizard")).toBe(usher);
+    expect(setClassFeatureAdvancement(usher, "fighter", "mortalUsher")).toBe(usher);
+  });
+
+  it("removing either class drops the choice", () => {
+    const doc = setClassFeatureAdvancement(usher, "mortalUsher", "fighter");
+    expect(removeClass(doc, "fighter").build.classFeatureAdvancement).toEqual({});
+    expect(removeClass(doc, "mortalUsher").build.classFeatureAdvancement).toEqual({});
   });
 });

@@ -30,12 +30,12 @@
  * budgets.
  */
 
-import { archetypeReplacedSlotCount } from "@pf1/engine";
+import { archetypeReplacedSlotCount, classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The witch's class level (0 for a non-witch, or a stale/multiclassed doc). */
+/** The witch's class-feature level (0 for a non-witch, or a stale/multiclassed doc). */
 export function witchLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "witch")?.level ?? 0;
+  return classFeatureLevel(doc, "witch");
 }
 
 export function hasWitchHex(doc: CharacterDoc, id: string): boolean {

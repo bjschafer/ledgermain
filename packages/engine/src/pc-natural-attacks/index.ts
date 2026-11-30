@@ -53,6 +53,7 @@ import type {
   PcNaturalAttackLine,
   PcNaturalAttackTables,
 } from "./types.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 export type {
   PcNaturalAttackBuffGate,
@@ -171,8 +172,7 @@ function collectPcNaturalAttackGrants(
   const activeBuffs = (doc.live.activeBuffs ?? []).filter(isBuffLive);
   const pushed = new Set<PcNaturalAttackDef>();
 
-  const classLevelOf = (tag: string): number =>
-    doc.identity.classes.find((c) => c.tag === tag)?.level ?? 0;
+  const classLevelOf = (tag: string): number => classFeatureLevel(doc, tag);
 
   const push = (def: PcNaturalAttackDef, grantingClassLevel?: number): void => {
     if (pushed.has(def)) return;

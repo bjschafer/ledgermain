@@ -1,4 +1,4 @@
-import { fiendishBoonLabel } from "@pf1/engine";
+import { classFeatureLevel, fiendishBoonLabel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
 import { setAntipaladinBoon } from "../../model/doc.js";
@@ -28,7 +28,7 @@ export function FiendishBoonPicker({ doc, update }: FiendishBoonPickerProps) {
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:FiendishBoon", false);
   if (!isAntipaladin) return null;
 
-  const level = doc.identity.classes.find((c) => c.tag === "antipaladin")?.level ?? 0;
+  const level = classFeatureLevel(doc, "antipaladin");
   const boon = doc.build.antipaladinBoon;
 
   return (

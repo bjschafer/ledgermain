@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import {
   BLOODRAGE_BUFF,
   BLOODRAGE_BUFF_ID,
+  classFeatureLevel,
   COGNATOGEN_BUFFS,
   deriveResourcePools,
   isItemActivationPoolId,
@@ -617,7 +618,7 @@ function ElementalDefensePanel({
   burnHeld: number;
   update: (fn: (d: CharacterDoc) => CharacterDoc) => void;
 }) {
-  const level = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const level = classFeatureLevel(doc, "kineticist");
   const invested = Math.min(doc.live.kineticistDefenseBurn ?? 0, burnHeld);
   const defense = resolveKineticistDefense(doc.build.kineticistElement, level, {
     burnInvested: invested,

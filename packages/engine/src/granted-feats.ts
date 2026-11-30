@@ -40,6 +40,7 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 import { activeArchetypeSwaps } from "./archetypes.js";
 import { ROGUE_TALENTS } from "./rogue-talents.js";
 import { archetypeFeaturesOf, classByTag, domainByTag, subdomainByTag } from "./refdata-index.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 /** feat name (lowercased, trimmed) -> feat id, for fixed-grant detection. */
 function featIdByName(refData: RefData): Map<string, string> {
@@ -335,7 +336,7 @@ export function grantedFeats(doc: CharacterDoc, refData: RefData): GrantedFeat[]
       ...(choiceId !== undefined ? { choiceId } : {}),
     });
   };
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;
     for (const grant of classDef.features) {
@@ -361,7 +362,7 @@ export function grantedFeats(doc: CharacterDoc, refData: RefData): GrantedFeat[]
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     for (const feature of archetypeFeaturesOf(refData, archetypeId)) {
       for (const prose of ARCHETYPE_PROSE_FEAT_GRANTS[feature.id] ?? []) {
         if (clsLevel < Math.max(feature.level, prose.minLevel ?? 0)) continue;

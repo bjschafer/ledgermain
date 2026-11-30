@@ -19,11 +19,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The magus's class level (0 for a non-magus, or a stale/multiclassed doc). */
+/** The magus's class-feature level (0 for a non-magus, or a stale/multiclassed doc). */
 export function magusLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "magus")?.level ?? 0;
+  return classFeatureLevel(doc, "magus");
 }
 
 export function hasMagusArcana(doc: CharacterDoc, id: string): boolean {

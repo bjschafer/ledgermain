@@ -31,6 +31,7 @@ import { CLASS_FEATURE_CASTING_ADJUSTMENTS } from "./class-features.js";
 import { FEAT_CASTING_ADJUSTMENTS } from "./feats.js";
 import { CHARACTER_TRAIT_CASTING_ADJUSTMENTS, RACIAL_TRAIT_CASTING_ADJUSTMENTS } from "./traits.js";
 import type { BonusKnownSpellsDef, CastingAdjustmentDef } from "./types.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 export type { BonusKnownSpellDef, BonusKnownSpellsDef, CastingAdjustmentDef } from "./types.js";
 export { ARCHETYPE_BONUS_KNOWN_SPELLS_AM } from "./bonus-knownAM.js";
@@ -113,7 +114,7 @@ export function resolveCastingAdjustments(
   for (const g of collectGrantedFeatures(doc, refData)) {
     const defs = tables.classFeature[g.grant.featureId];
     if (!defs) continue;
-    const classLevel = doc.identity.classes.find((c) => c.tag === g.classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, g.classTag);
     for (const def of defs) {
       if (def.minLevel !== undefined && classLevel < def.minLevel) continue;
       push(toResolved(def, g.grant.featureId, g.grant.name, def.classTag ?? g.classTag));
@@ -127,7 +128,7 @@ export function resolveCastingAdjustments(
     for (const [featureId, defs] of Object.entries(tables.archetypeFeature)) {
       const af = refData.archetypeFeatures[featureId];
       if (!af || !chosenArchetypes.has(af.archetypeId)) continue;
-      const classLevel = doc.identity.classes.find((c) => c.tag === af.classTag)?.level ?? 0;
+      const classLevel = classFeatureLevel(doc, af.classTag);
       if (classLevel < af.level) continue;
       for (const def of defs) {
         if (def.minLevel !== undefined && classLevel < def.minLevel) continue;
@@ -227,7 +228,7 @@ export function resolveBonusKnownSpells(
   for (const [featureId, def] of Object.entries(table)) {
     const af = refData.archetypeFeatures[featureId];
     if (!af || !chosenArchetypes.has(af.archetypeId)) continue;
-    const classLevel = doc.identity.classes.find((c) => c.tag === af.classTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, af.classTag);
     if (classLevel < af.level) continue;
 
     if (def.replacesMysteryBonusSpellLevels !== undefined) {

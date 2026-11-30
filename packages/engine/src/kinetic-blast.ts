@@ -69,6 +69,7 @@ import {
 import type { KineticistWildTalentDef } from "./kineticist-wild-talents.js";
 import { resolveStack, synthetic, toComponents } from "./stacking.js";
 import { burnPerRoundLimit, kineticOverflowBonus } from "./tables.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /**
  * The weapon-group key blast lines match `attack.weapon.<group>` /
@@ -172,7 +173,7 @@ export function computeKineticBlasts(
   refData: RefData,
   ctx: KineticBlastContext,
 ): DerivedKineticBlast[] {
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   const primaryElement = doc.build.kineticistElement;
   if (kineticistLevel <= 0 || !primaryElement) return [];
 

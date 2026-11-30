@@ -43,6 +43,7 @@ import { normalizeQualifier } from "./damage-types.js";
 import { soheiTrainedGroups } from "./sohei.js";
 import { isUnarmedStrikeWeapon, normalizeWeaponGroup } from "./weapon-groups.js";
 import { classByTag } from "./refdata-index.js";
+import { classFeatureLevel, featureClasses } from "./class-feature-level.js";
 
 /**
  * The DR qualifier each special material satisfies. Materials with no DR
@@ -197,7 +198,7 @@ function unarmedFeatureReplaced(
 /** Bypasses an unarmed strike gains from monk/brawler class levels. */
 function unarmedStrikeBypasses(doc: CharacterDoc, refData: RefData): BypassContribution[] {
   const out: BypassContribution[] = [];
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const entry = UNARMED_STRIKE_FEATURES[cls.tag];
     if (!entry || cls.level <= 0) continue;
     if (unarmedFeatureReplaced(doc, refData, cls.tag, entry.feature)) continue;
@@ -239,10 +240,10 @@ function soheiWeaponBypasses(
   w: WeaponInstance,
 ): BypassContribution[] {
   if (isUnarmedStrikeWeapon(w)) return [];
-  const monk = doc.identity.classes.find((c) => c.tag === "monk");
-  if (!monk || monk.level <= 0) return [];
+  const monkLevel = classFeatureLevel(doc, "monk");
+  if (monkLevel <= 0) return [];
   if (!(doc.build.archetypes ?? []).includes("monk:sohei")) return [];
-  const trained = soheiTrainedGroups(monk.level, doc.build.soheiWeaponTrainingGroups);
+  const trained = soheiTrainedGroups(monkLevel, doc.build.soheiWeaponTrainingGroups);
   if (trained.length === 0) return [];
   const groups = new Set((w.weaponGroups ?? []).map(normalizeWeaponGroup));
   if (!trained.some((g) => groups.has(g))) return [];
@@ -252,7 +253,7 @@ function soheiWeaponBypasses(
 
   const out: BypassContribution[] = [];
   for (const tier of entry.tiers) {
-    if (monk.level < tier.level) continue;
+    if (monkLevel < tier.level) continue;
     for (const qualifier of tier.qualifiers) {
       out.push({
         qualifier,

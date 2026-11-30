@@ -37,6 +37,7 @@ import {
   archetypeFeaturesOf,
   buildRollData,
   classByTag,
+  classFeatureLevel,
   ENERGY_TYPES,
   featNameSlug,
   type GrantedFeat,
@@ -325,9 +326,10 @@ export function classBonusFeatSlots(doc: CharacterDoc, refData: RefData): ClassF
   for (const cls of doc.identity.classes) {
     const classDef = classByTag(refData, cls.tag);
     if (!classDef) continue;
+    const featureLevel = classFeatureLevel(doc, cls.tag);
     const featureRollData: RollData = {
       ...rollData,
-      class: { level: cls.level, unlevel: cls.level },
+      class: { level: featureLevel, unlevel: featureLevel },
     };
     // Single bonus-feat instances traded away by an active archetype
     // (Eldritch Guardian's Familiar takes the 1st-level slot, warpriest
@@ -336,7 +338,7 @@ export function classBonusFeatSlots(doc: CharacterDoc, refData: RefData): ClassF
     // `archetype-tier-replacements.ts` in @pf1/engine.
     let replacedSlots = replacedTierLevels(doc, refData, "bonus feat", cls.tag).size;
     for (const grant of classDef.features) {
-      if (grant.level > cls.level || !grant.resolved) continue;
+      if (grant.level > featureLevel || !grant.resolved) continue;
       // Swapped out by an active archetype — its slots no longer count.
       if (archetypeSwaps.has(grant.uuid)) continue;
       const feature = refData.classFeatures[grant.featureId];
@@ -385,7 +387,7 @@ export function classBonusFeatSlots(doc: CharacterDoc, refData: RefData): ClassF
   for (const archetypeId of doc.build.archetypes ?? []) {
     const archetype = refData.archetypes[archetypeId];
     if (!archetype) continue;
-    const clsLevel = doc.identity.classes.find((c) => c.tag === archetype.classTag)?.level ?? 0;
+    const clsLevel = classFeatureLevel(doc, archetype.classTag);
     const archRollData: RollData = { ...rollData, class: { level: clsLevel, unlevel: clsLevel } };
     for (const f of archetypeFeaturesOf(refData, archetypeId)) {
       if (f.level > clsLevel) continue;

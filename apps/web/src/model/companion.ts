@@ -11,6 +11,7 @@
 import {
   BASE_COMPANIONS,
   buildRollData,
+  classFeatureLevel,
   collectCompanionMasterEffects,
   companionAbilityIncreaseSlots,
   companionEffectiveLevel,
@@ -301,17 +302,17 @@ export function setCompanionFocus(doc: CharacterDoc, buffId: string | undefined)
  * panel doesn't show an irrelevant control.
  */
 export function hunterLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "hunter")?.level ?? 0;
+  return classFeatureLevel(doc, "hunter");
 }
 
-/** Cavalier class level, for gating the "Mount" companion-source chip (granted at 1st level). */
+/** Cavalier class-feature level, for gating the "Mount" companion-source chip (granted at 1st level). */
 export function cavalierLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "cavalier")?.level ?? 0;
+  return classFeatureLevel(doc, "cavalier");
 }
 
-/** Samurai class level, for gating the "Mount" companion-source chip (granted at 1st level). */
+/** Samurai class-feature level, for gating the "Mount" companion-source chip (granted at 1st level). */
 export function samuraiLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "samurai")?.level ?? 0;
+  return classFeatureLevel(doc, "samurai");
 }
 
 /**

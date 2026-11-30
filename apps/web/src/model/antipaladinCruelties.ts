@@ -19,11 +19,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
-/** The antipaladin's class level (0 for a non-antipaladin, or a stale/multiclassed doc). */
+/** The antipaladin's class-feature level (0 for a non-antipaladin, or a stale/multiclassed doc). */
 export function antipaladinLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "antipaladin")?.level ?? 0;
+  return classFeatureLevel(doc, "antipaladin");
 }
 
 export function hasAntipaladinCruelty(doc: CharacterDoc, id: string): boolean {

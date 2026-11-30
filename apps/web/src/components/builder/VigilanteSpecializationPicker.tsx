@@ -1,4 +1,4 @@
-import { hiddenStrikeDice } from "@pf1/engine";
+import { classFeatureLevel, hiddenStrikeDice } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
 import { setVigilanteSpecialization } from "../../model/doc.js";
@@ -26,7 +26,7 @@ export function VigilanteSpecializationPicker({ doc, update }: VigilanteSpeciali
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:Vigilante Specialization", false);
   if (!isVigilante) return null;
 
-  const level = doc.identity.classes.find((c) => c.tag === "vigilante")?.level ?? 0;
+  const level = classFeatureLevel(doc, "vigilante");
   const chosen = doc.build.vigilanteSpecialization;
 
   return (

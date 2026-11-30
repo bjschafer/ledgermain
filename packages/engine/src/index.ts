@@ -41,6 +41,12 @@ export {
   isCasterTag,
 } from "./caster-level.js";
 export {
+  CLASS_FEATURE_ADVANCEMENT,
+  classFeatureAdvancementTargets,
+  classFeatureLevel,
+  featureClasses,
+} from "./class-feature-level.js";
+export {
   collectStandIns,
   isCombatFeat,
   prereqStandIns,

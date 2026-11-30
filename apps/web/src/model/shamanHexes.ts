@@ -31,7 +31,7 @@
  * budgets.
  */
 
-import { archetypeReplacedSlotCount, findShamanHex } from "@pf1/engine";
+import { archetypeReplacedSlotCount, classFeatureLevel, findShamanHex } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
 /** True when `id` is a GENERAL shaman hex (the vendored, spirit-agnostic ACG "Shaman Hexes" table), not one of the current spirit's own 5 hexes. */
@@ -39,9 +39,9 @@ function isGeneralShamanHex(id: string, refData: RefData): boolean {
   return !findShamanHex(id) && refData.shamanHexes?.[id] !== undefined;
 }
 
-/** The shaman's class level (0 for a non-shaman, or a stale/multiclassed doc). */
+/** The shaman's class-feature level (0 for a non-shaman, or a stale/multiclassed doc). */
 export function shamanLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "shaman")?.level ?? 0;
+  return classFeatureLevel(doc, "shaman");
 }
 
 export function hasShamanHex(doc: CharacterDoc, id: string): boolean {

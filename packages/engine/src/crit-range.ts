@@ -30,6 +30,7 @@
 import type { CharacterDoc, RefData, WeaponInstance } from "@pf1/schema";
 
 import { featNameSlug } from "./feat-effects.js";
+import { featureClasses } from "./class-feature-level.js";
 
 /**
  * Feats whose whole effect is doubling a chosen weapon's threat range. A set
@@ -151,7 +152,7 @@ function classFeatureWidener(
   w: WeaponInstance,
 ): string | undefined {
   const archetypes = doc.build.archetypes ?? [];
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const forClass = CRIT_RANGE_GRANTS.filter((g) => g.classTag === cls.tag);
     const archetypeGrants = forClass.filter(
       (g) => g.archetypeId !== undefined && archetypes.includes(g.archetypeId),

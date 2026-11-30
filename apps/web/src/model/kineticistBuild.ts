@@ -36,6 +36,7 @@
 
 import {
   BLAST_SCOPED_WILD_TALENT_IDS,
+  classFeatureLevel,
   INFUSION_BLAST_EFFECTS,
   KINETICIST_WILD_TALENTS,
   minKineticistLevelForTalent,
@@ -53,9 +54,9 @@ import type {
   RefData,
 } from "@pf1/schema";
 
-/** The kineticist's class level (0 for a non-kineticist, or a stale/multiclassed doc). */
+/** The kineticist's class-feature level (0 for a non-kineticist, or a stale/multiclassed doc). */
 export function kineticistLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  return classFeatureLevel(doc, "kineticist");
 }
 
 /* --------------------------------------------------------------- element */

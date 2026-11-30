@@ -8,6 +8,7 @@ import { findOccultistFocusPower, OCCULTIST_SCHOOLS } from "../occultist-impleme
 import { eligibleCompositeBlasts, mergedCompositeBlastCatalog } from "../kineticist-elements.js";
 import { resolveKineticistWildTalent } from "../kineticist-wild-talents.js";
 import { type GrantedFeaturesContext } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Occultist implement schools, base and resonant powers, and focus powers. */
 export function collectOccultistPowers(ctx: GrantedFeaturesContext): void {
@@ -25,7 +26,7 @@ export function collectOccultistPowers(ctx: GrantedFeaturesContext): void {
   // mystery/spirit — granted at a flat display level of 1 as well (the
   // earliest an occultist selects a menu focus power, per RAW's "at 1st
   // level... can select one more focus power").
-  const occultistClassLevel = doc.identity.classes.find((c) => c.tag === "occultist")?.level ?? 0;
+  const occultistClassLevel = classFeatureLevel(doc, "occultist");
   if (occultistClassLevel > 0) {
     const knownSchoolTags = new Set(doc.build.occultistImplements ?? []);
     for (const tag of knownSchoolTags) {
@@ -98,7 +99,7 @@ export function collectKineticistPowers(ctx: GrantedFeaturesContext): void {
   // `eligibleCompositeBlasts` and `resolveKineticistWildTalent` resolve
   // against the vendored catalog overlay too, so a vendored-only pick shows up
   // here exactly like a hand-authored one.
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   if (kineticistLevel > 0) {
     const primaryElement = doc.build.kineticistElement;
     const expandedElements = doc.build.kineticistExpandedElements ?? [];
@@ -165,7 +166,7 @@ export function collectMediumSpiritPowers(ctx: GrantedFeaturesContext): void {
   // sessions simply sees a different 4 powers; nothing is "kept" from a
   // previously channeled spirit (matches RAW: the powers are a property of the
   // spirit, not the medium).
-  const mediumLevel = doc.identity.classes.find((c) => c.tag === "medium")?.level ?? 0;
+  const mediumLevel = classFeatureLevel(doc, "medium");
   if (mediumLevel > 0 && doc.live.mediumSpirit) {
     const spirit = MEDIUM_SPIRITS[doc.live.mediumSpirit];
     if (spirit) {

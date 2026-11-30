@@ -22,6 +22,7 @@
 import type { AbilityId, CharacterDoc } from "@pf1/schema";
 
 import type { AbilityView } from "./rolldata.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** `"character"` keys off total character level (sum of class levels) rather than one class. */
 type SaveDCClass = string | "character";
@@ -126,7 +127,7 @@ export function saveDCContext(
   const classLevels: Record<string, number> = {};
   let characterLevel = 0;
   for (const c of doc.identity.classes) {
-    classLevels[c.tag] = (classLevels[c.tag] ?? 0) + c.level;
+    classLevels[c.tag] = classFeatureLevel(doc, c.tag);
     characterLevel += c.level;
   }
   const abilityMods: Partial<Record<AbilityId, number>> = {};

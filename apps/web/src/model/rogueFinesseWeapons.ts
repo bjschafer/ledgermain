@@ -10,12 +10,12 @@
  * substitution, not a bonus stack).
  */
 
-import { ROGUE_FINESSE_TRAINING_LEVELS } from "@pf1/engine";
+import { classFeatureLevel, ROGUE_FINESSE_TRAINING_LEVELS } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
-/** The character's Rogue (Unchained) class level (0 if none). */
+/** The character's Rogue (Unchained) class-feature level (0 if none). */
 export function rogueUnchainedLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "rogueUnchained")?.level ?? 0;
+  return classFeatureLevel(doc, "rogueUnchained");
 }
 
 /** How many of the 3 Finesse Training tiers (3rd/11th/19th) the character has reached. */

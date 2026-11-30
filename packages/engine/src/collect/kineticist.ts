@@ -7,6 +7,7 @@ import { KINETICIST_ELEMENTS } from "../kineticist-elements.js";
 import { resolveKineticistWildTalent } from "../kineticist-wild-talents.js";
 import { classFeatureByTag } from "../refdata-index.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Kineticist wild talents (build choice). */
 export function collectKineticistWildTalents(ctx: CollectContext): void {
@@ -20,7 +21,7 @@ export function collectKineticistWildTalents(ctx: CollectContext): void {
   // talents, Eyes of the Void's darkvision, Herbal Antivenom's poison-save
   // bonus, ...) carries a real unconditional Change — see that file's doc
   // comment for the list.
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   if (kineticistLevel > 0) {
     for (const talentId of doc.build.kineticistWildTalents ?? []) {
       const talent = resolveKineticistWildTalent(talentId, refData);
@@ -48,7 +49,7 @@ export function collectKineticistWildTalents(ctx: CollectContext): void {
 /** Kineticist Skilled Kineticist (universal utility wild talent). */
 export function collectSkilledKineticist(ctx: CollectContext): void {
   const { doc, rollData, out } = ctx;
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   // RAW (Occult Adventures): "you gain a bonus equal to 1/2 your kineticist
   // level on skill checks with the skills your primary element added to your
   // class skill list." Which two skills that is depends on the player's
@@ -85,7 +86,7 @@ export function collectSkilledKineticist(ctx: CollectContext): void {
 /** Kineticist Elemental Defense (primary element, 2nd level). */
 export function collectKineticistDefense(ctx: CollectContext): void {
   const { doc, refData, rollData, out, gateOpen } = ctx;
-  const kineticistLevel = doc.identity.classes.find((c) => c.tag === "kineticist")?.level ?? 0;
+  const kineticistLevel = classFeatureLevel(doc, "kineticist");
   // Always on, and always scaled by however much of the burn currently held
   // the player spent on it (`live.kineticistDefenseBurn`) — clamped to the
   // burn actually held, so a stale counter can never inflate the sheet. Five

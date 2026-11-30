@@ -17,6 +17,7 @@
 
 import {
   appliedMetamagicIncrease,
+  classFeatureLevel,
   featNameSlug,
   metamagicDef,
   parentBloodlineTagFor,
@@ -294,7 +295,7 @@ export function metamagicDiscountSources(
   // Seeker Magic: 15th-level Seeker archetype feature, scoped to the class's
   // own bloodline (sorcerer) / mystery (oracle) bonus spells.
   if (casterTag === "sorcerer" || casterTag === "oracle") {
-    const classLevel = doc.identity.classes.find((c) => c.tag === casterTag)?.level ?? 0;
+    const classLevel = classFeatureLevel(doc, casterTag);
     if (classLevel >= 15 && (doc.build.archetypes ?? []).includes(`${casterTag}:seeker`)) {
       const bonusSpells =
         casterTag === "sorcerer"

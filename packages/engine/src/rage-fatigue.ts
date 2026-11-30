@@ -40,6 +40,7 @@
  */
 
 import type { ActiveBuff, CharacterDoc } from "@pf1/schema";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** How each rage flavor's aftermath duration is derived from the ended buff. */
 type FatigueClock =
@@ -77,7 +78,7 @@ export function rageFatigueOnEnd(
   if (!clock) return null;
   if (clock.kind === "fixed") return { rounds: clock.rounds };
 
-  const level = doc.identity.classes.find((c) => c.tag === clock.tirelessClassTag)?.level ?? 0;
+  const level = classFeatureLevel(doc, clock.tirelessClassTag);
   if (level >= 17) return null;
   const raged = buff.roundsActive ?? 0;
   return raged > 0 ? { rounds: raged * 2 } : {};

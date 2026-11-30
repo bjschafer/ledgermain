@@ -1,4 +1,9 @@
-import { EMOTIONAL_FOCI, phantomAbilityIncreaseSlots, totalLevel } from "@pf1/engine";
+import {
+  classFeatureLevel,
+  EMOTIONAL_FOCI,
+  phantomAbilityIncreaseSlots,
+  totalLevel,
+} from "@pf1/engine";
 import type { AbilityId, CharacterDoc } from "@pf1/schema";
 
 import {
@@ -43,7 +48,7 @@ const SIZE_OPTIONS: { id: "sm" | "med" | "lg"; label: string }[] = [
  */
 export function PhantomPicker({ doc, update }: PhantomPickerProps) {
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:Phantom", false);
-  const spiritualistLevel = doc.identity.classes.find((c) => c.tag === "spiritualist")?.level ?? 0;
+  const spiritualistLevel = classFeatureLevel(doc, "spiritualist");
   if (spiritualistLevel < 1) return null;
 
   const phantom = doc.build.phantom;

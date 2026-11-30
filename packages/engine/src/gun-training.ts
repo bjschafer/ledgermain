@@ -68,6 +68,7 @@
 import type { CharacterDoc, WeaponInstance } from "@pf1/schema";
 
 import { normalizeWeaponGroup } from "./weapon-groups.js";
+import { featureClasses } from "./class-feature-level.js";
 
 /** Chosen-firearm-type scope: one more pick unlocks at each listed character level. */
 export interface GunTrainingPicksScope {
@@ -208,7 +209,7 @@ function picksMatch(picks: readonly (string | undefined)[], w: WeaponInstance): 
  */
 export function gunTrainingMatches(doc: CharacterDoc, w: WeaponInstance): boolean {
   const archetypes = doc.build.archetypes ?? [];
-  for (const cls of doc.identity.classes) {
+  for (const cls of featureClasses(doc)) {
     const grantsForClass = GUN_TRAINING_GRANTS.filter((g) => g.classTag === cls.tag);
     const archetypeGrants = grantsForClass.filter(
       (g) => g.archetypeId !== undefined && archetypes.includes(g.archetypeId),

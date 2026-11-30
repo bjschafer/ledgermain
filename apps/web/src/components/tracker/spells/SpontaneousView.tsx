@@ -6,7 +6,12 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 
-import { deriveResourcePools, casterLevelForClass, effectiveCasterClassLevel } from "@pf1/engine";
+import {
+  deriveResourcePools,
+  casterLevelForClass,
+  classFeatureLevel,
+  effectiveCasterClassLevel,
+} from "@pf1/engine";
 import type { AppliedMetamagic, CharacterDoc } from "@pf1/schema";
 
 import { spellLevelMap } from "../../../model/preparedSpells.js";
@@ -82,11 +87,11 @@ export function SpontaneousView({
   const classTag = storedClassTag(doc, refData, casterTag);
 
   const levelMap = useMemo(() => spellLevelMap(refData, casterTag), [refData, casterTag]);
-  // RAW class level — feeds the bloodline/mystery/discipline/patron bonus-
-  // spell-known merges below (prestige casting advancement grants table
-  // numbers only, never accelerates a class feature — see
-  // engine caster-level.ts's header comment).
-  const classLevel = doc.identity.classes.find((c) => c.tag === casterTag)?.level ?? 0;
+  // Class-feature level — feeds the bloodline/mystery/discipline/patron
+  // bonus-spell-known merges below. Aligned-class prestige levels advance it;
+  // casting advancement grants table numbers only, never accelerates a class
+  // feature (see engine caster-level.ts's header comment).
+  const classLevel = classFeatureLevel(doc, casterTag);
   // Advancement-aware effective class level — feeds the slot-table lookups
   // (spellSlotsByLevel/spontaneousSlotStatus/castSpontaneousSlot) below.
   const effectiveClassLevel = effectiveCasterClassLevel(doc, refData, casterTag);

@@ -1,3 +1,4 @@
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
 import { setPaladinBond } from "../../model/doc.js";
@@ -28,7 +29,7 @@ export function PaladinBondPicker({ doc, update }: PaladinBondPickerProps) {
   const [collapsed, toggleCollapsed] = useCollapsed("subsection:PaladinBond", false);
   if (!isPaladin) return null;
 
-  const level = doc.identity.classes.find((c) => c.tag === "paladin")?.level ?? 0;
+  const level = classFeatureLevel(doc, "paladin");
   if (level < 5) return null;
 
   const bond = doc.build.paladinBond;

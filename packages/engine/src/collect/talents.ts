@@ -8,6 +8,7 @@ import { resolveRogueTalent } from "../rogue-talents.js";
 import { resolveVigilanteSocialTalent, resolveVigilanteTalent } from "../vigilante-talents.js";
 import { resolveSlayerTalent } from "../slayer-talents.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Rogue, ninja, investigator, and vigilante talents (build choices). */
 export function collectTalentFamilies(ctx: CollectContext): void {
@@ -45,7 +46,7 @@ export function collectTalentFamilies(ctx: CollectContext): void {
       }
     }
   }
-  const ninjaLevel = doc.identity.classes.find((c) => c.tag === "ninja")?.level ?? 0;
+  const ninjaLevel = classFeatureLevel(doc, "ninja");
   if (ninjaLevel > 0) {
     for (const trickId of doc.build.ninjaTricks ?? []) {
       const trick = resolveNinjaTrick(trickId, refData);
@@ -68,8 +69,7 @@ export function collectTalentFamilies(ctx: CollectContext): void {
       }
     }
   }
-  const investigatorTalentLevel =
-    doc.identity.classes.find((c) => c.tag === "investigator")?.level ?? 0;
+  const investigatorTalentLevel = classFeatureLevel(doc, "investigator");
   if (investigatorTalentLevel > 0) {
     for (const talentId of doc.build.investigatorTalents ?? []) {
       const talent = resolveInvestigatorTalent(talentId, refData);
@@ -92,7 +92,7 @@ export function collectTalentFamilies(ctx: CollectContext): void {
       }
     }
   }
-  const vigilanteLevel = doc.identity.classes.find((c) => c.tag === "vigilante")?.level ?? 0;
+  const vigilanteLevel = classFeatureLevel(doc, "vigilante");
   if (vigilanteLevel > 0) {
     for (const talentId of doc.build.vigilanteTalents ?? []) {
       const talent = resolveVigilanteTalent(talentId, refData);
@@ -149,7 +149,7 @@ export function collectSlayerTalents(ctx: CollectContext): void {
   // abilities, or scoped-target near misses — see that file's doc comment),
   // but Foil Scrutiny/Armored Marauder/Armored Swiftness carry a real
   // Change (the latter two conditional on `@armor.type`, not buff-gated).
-  const slayerLevel = doc.identity.classes.find((c) => c.tag === "slayer")?.level ?? 0;
+  const slayerLevel = classFeatureLevel(doc, "slayer");
   if (slayerLevel > 0) {
     for (const talentId of doc.build.slayerTalents ?? []) {
       const talent = resolveSlayerTalent(talentId, refData);

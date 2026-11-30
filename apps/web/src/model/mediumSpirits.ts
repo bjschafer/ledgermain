@@ -18,14 +18,15 @@
  * — never auto-applied as a `Change` (see that table's file doc comment).
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc } from "@pf1/schema";
 
 /** Influence is a 0-5 point counter (PF1 RAW: 5 = "the spirit takes over"). */
 export const MEDIUM_INFLUENCE_MAX = 5;
 
-/** The medium's class level (0 for a non-medium, or a stale/multiclassed doc). */
+/** The medium's class-feature level (0 for a non-medium, or a stale/multiclassed doc). */
 export function mediumLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "medium")?.level ?? 0;
+  return classFeatureLevel(doc, "medium");
 }
 
 export function isMedium(doc: CharacterDoc): boolean {

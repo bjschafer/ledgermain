@@ -2,7 +2,12 @@ import { useMemo, useState } from "react";
 
 import type { RefData } from "@pf1/schema";
 
-import { casterLevelForClass, classByTag, effectiveCasterClassLevel } from "@pf1/engine";
+import {
+  casterLevelForClass,
+  classByTag,
+  classFeatureLevel,
+  effectiveCasterClassLevel,
+} from "@pf1/engine";
 import { parentBloodlineTagOf, toggleKnownSpell } from "../../model/doc.js";
 import {
   bloodlineSpellsKnown,
@@ -61,14 +66,13 @@ export function SpellsSection({ doc, sheet, refData, update }: BuilderProps) {
 
   const model = useMemo(() => (casterTag ? casterModelFor(casterTag) : undefined), [casterTag]);
 
-  // RAW class level — feeds the class-FEATURE bonus-spell-known helpers below
-  // (bloodline/mystery/discipline/patron/shaman), which stay pinned to the
-  // character's actual class level (prestige casting advancement grants table
-  // numbers only, never accelerates a class feature — see
-  // engine caster-level.ts's header comment).
+  // Class-feature level — feeds the class-FEATURE bonus-spell-known helpers
+  // below (bloodline/mystery/discipline/patron/shaman). Aligned-class prestige
+  // levels advance it; casting advancement grants table numbers only and never
+  // accelerates a class feature (see engine caster-level.ts's header comment).
   const classLevel = useMemo(
-    () => doc.identity.classes.find((c) => c.tag === casterTag)?.level ?? 1,
-    [doc.identity.classes, casterTag],
+    () => (casterTag ? classFeatureLevel(doc, casterTag) : 1),
+    [doc, casterTag],
   );
 
   // Advancement-aware effective class level (2) — feeds the

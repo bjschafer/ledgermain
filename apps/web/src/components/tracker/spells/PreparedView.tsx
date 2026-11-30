@@ -6,7 +6,12 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 
-import { deriveResourcePools, casterLevelForClass, effectiveCasterClassLevel } from "@pf1/engine";
+import {
+  deriveResourcePools,
+  casterLevelForClass,
+  classFeatureLevel,
+  effectiveCasterClassLevel,
+} from "@pf1/engine";
 
 import {
   classSpellsByLevel,
@@ -106,10 +111,11 @@ export function PreparedView({
   const classTag = storedClassTag(doc, refData, casterTag);
 
   const levelMap = useMemo(() => spellLevelMap(refData, casterTag), [refData, casterTag]);
-  // RAW class level — feeds the class-FEATURE shaman spirit-magic merge below
-  // (prestige casting advancement grants table numbers only, never accelerates
-  // a class feature — see engine caster-level.ts's header comment).
-  const classLevel = doc.identity.classes.find((c) => c.tag === casterTag)?.level ?? 0;
+  // Class-feature level — feeds the class-FEATURE shaman spirit-magic merge
+  // below. Aligned-class prestige levels advance it; casting advancement
+  // grants table numbers only, never accelerates a class feature (see engine
+  // caster-level.ts's header comment).
+  const classLevel = classFeatureLevel(doc, casterTag);
   // Advancement-aware effective class level — feeds the slot-table lookup
   // (spellSlotsByLevel) below.
   const effectiveClassLevel = effectiveCasterClassLevel(doc, refData, casterTag);

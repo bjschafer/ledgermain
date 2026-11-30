@@ -215,6 +215,7 @@ import {
   specialSizeMod,
 } from "./tables.js";
 import type { RollData } from "./formula.js";
+import { classFeatureLevel } from "./class-feature-level.js";
 
 /** Universal base ability scores every eidolon starts with for Int/Wis/Cha (APG "Base Forms"), before any base-form Str/Dex/Con override. */
 export const EIDOLON_UNIVERSAL_ABILITIES = { int: 7, wis: 10, cha: 11 } as const;
@@ -679,8 +680,8 @@ export const EIDOLON_SPECIAL_ABILITY_DETAIL: Readonly<Record<string, string>> = 
  * precedent for a character with more than one companion-granting source.
  */
 export function eidolonSummonerLevel(doc: CharacterDoc): number {
-  const summoner = doc.identity.classes.find((c) => c.tag === "summoner")?.level ?? 0;
-  const unchained = doc.identity.classes.find((c) => c.tag === "summonerUnchained")?.level ?? 0;
+  const summoner = classFeatureLevel(doc, "summoner");
+  const unchained = classFeatureLevel(doc, "summonerUnchained");
   return summoner + unchained;
 }
 

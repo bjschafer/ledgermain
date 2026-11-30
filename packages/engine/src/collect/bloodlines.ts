@@ -6,6 +6,7 @@ import { resolveSorcererBloodlineOrMutation } from "../bloodline-mutations.js";
 import { BLOODRAGER_BLOODLINES } from "../bloodrager-bloodlines.js";
 import { PSYCHIC_DISCIPLINES } from "../psychic-disciplines.js";
 import { type CollectContext, evalChange } from "./shared.js";
+import { classFeatureLevel } from "../class-feature-level.js";
 
 /** Sorcerer bloodline arcana + powers (build choice). */
 export function collectSorcererBloodline(ctx: CollectContext): void {
@@ -23,7 +24,7 @@ export function collectSorcererBloodline(ctx: CollectContext): void {
   // id instead of a base bloodline — `resolveSorcererBloodlineOrMutation`
   // resolves either to the same merged shape (mutation's arcana, parent's
   // powers with any swap applied; see `bloodline-mutations.ts`).
-  const sorcererLevel = doc.identity.classes.find((c) => c.tag === "sorcerer")?.level ?? 0;
+  const sorcererLevel = classFeatureLevel(doc, "sorcerer");
   if (sorcererLevel > 0 && doc.build.sorcererBloodline) {
     const bloodline = resolveSorcererBloodlineOrMutation(doc.build.sorcererBloodline, refData);
     if (bloodline && !bloodline.displayOnly) {
@@ -82,7 +83,7 @@ export function collectBloodragerBloodline(ctx: CollectContext): void {
   // 20th power gates. `rollData.classes.bloodrager.level` (built by
   // `buildRollData`) already carries the right value for the
   // `@classes.bloodrager.level` formulas these entries use.
-  const bloodragerLevel = doc.identity.classes.find((c) => c.tag === "bloodrager")?.level ?? 0;
+  const bloodragerLevel = classFeatureLevel(doc, "bloodrager");
   if (bloodragerLevel > 0 && doc.build.bloodragerBloodline) {
     const bloodline = BLOODRAGER_BLOODLINES[doc.build.bloodragerBloodline];
     if (bloodline) {
@@ -124,7 +125,7 @@ export function collectPsychicDiscipline(ctx: CollectContext): void {
   // 1st/5th/13th gate. `archetypes.ts`'s `collectGrantedFeatures` surfaces
   // every power as a note; this loop additionally applies the rare few whose
   // `changes` are genuinely unconditional (see that file's doc comment).
-  const psychicLevel = doc.identity.classes.find((cl) => cl.tag === "psychic")?.level ?? 0;
+  const psychicLevel = classFeatureLevel(doc, "psychic");
   if (psychicLevel > 0 && doc.build.psychicDiscipline) {
     const discipline = PSYCHIC_DISCIPLINES[doc.build.psychicDiscipline];
     if (discipline) {

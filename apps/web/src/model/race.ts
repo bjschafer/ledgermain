@@ -41,6 +41,7 @@ export function isMultitalented(doc: CharacterDoc, refData: RefData): boolean {
  * silently inflates the budget.
  */
 export function favoredClassBonusLevels(doc: CharacterDoc, refData: RefData): number {
+  // Favored class bonuses follow levels actually taken, not class-feature levels.
   const levelOf = (tag: string | undefined): number =>
     tag != null ? (doc.identity.classes.find((c) => c.tag === tag)?.level ?? 0) : 0;
   let total = levelOf(doc.identity.favoredClass);

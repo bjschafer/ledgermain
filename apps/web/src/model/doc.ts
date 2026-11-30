@@ -24,7 +24,9 @@ import {
   availableAdvancementPickLevels,
   archetypeFeaturesOf,
   type BrawlerStrikeAlignment,
+  CLASS_FEATURE_ADVANCEMENT,
   classByTag,
+  classFeatureAdvancementTargets,
   normalizeWeaponGroup,
   parentBloodlineTagFor,
   subdomainByTag,
@@ -901,10 +903,19 @@ export function removeClass(doc: CharacterDoc, tag: string): CharacterDoc {
   // favoredClass2 cleanup use elsewhere in this file.
   const advancement = doc.build.castingAdvancement;
   const picks = doc.build.castingAdvancementPicks;
+  const aligned = doc.build.classFeatureAdvancement;
   let build = doc.build;
   if (picks && tag in picks) {
     const { [tag]: _dropped, ...rest } = picks;
     build = { ...build, castingAdvancementPicks: rest };
+  }
+  if (aligned && Object.entries(aligned).some(([p, t]) => p === tag || t === tag)) {
+    build = {
+      ...build,
+      classFeatureAdvancement: Object.fromEntries(
+        Object.entries(aligned).filter(([p, t]) => p !== tag && t !== tag),
+      ),
+    };
   }
   if (!advancement) return { ...doc, identity, build };
 
@@ -994,6 +1005,30 @@ export function setCastingAdvancementPick(
     build: {
       ...doc.build,
       castingAdvancementPicks: { ...doc.build.castingAdvancementPicks, [prestigeTag]: nextPicks },
+    },
+  };
+}
+
+/**
+ * Set (or clear, with `targetTag: null`) the class an aligned-class prestige
+ * class (Mortal Talents, Aligned Class) advances. Ignored unless `targetTag`
+ * is one of `classFeatureAdvancementTargets`.
+ */
+export function setClassFeatureAdvancement(
+  doc: CharacterDoc,
+  prestigeTag: string,
+  targetTag: string | null,
+): CharacterDoc {
+  if (!CLASS_FEATURE_ADVANCEMENT[prestigeTag]) return doc;
+  if (targetTag !== null && !classFeatureAdvancementTargets(doc, prestigeTag).includes(targetTag)) {
+    return doc;
+  }
+  const { [prestigeTag]: _dropped, ...rest } = doc.build.classFeatureAdvancement ?? {};
+  return {
+    ...doc,
+    build: {
+      ...doc.build,
+      classFeatureAdvancement: targetTag === null ? rest : { ...rest, [prestigeTag]: targetTag },
     },
   };
 }

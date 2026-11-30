@@ -26,14 +26,15 @@
  * else in the codebase: a caller that needs a class's NUMBERS (spells per
  * day/known/prepared, CL for display or feat prereqs) should route the class
  * level it feeds into the functions above through `effectiveCasterClassLevel`
- * first; a caller computing a class-FEATURE grant tied to the class's own
- * real level (bloodline/mystery/patron/discipline/spirit bonus spells known,
- * domain access, etc.) must keep using the RAW `identity.classes` level — see
- * each such call site's own comment for why (advancement grants table
- * numbers only, never accelerates a class feature).
+ * first; a caller computing a class-FEATURE grant (bloodline/mystery/patron/
+ * discipline/spirit bonus spells known, domain access, etc.) reads
+ * `classFeatureLevel` instead: casting advancement grants table numbers only
+ * and never accelerates a class feature, while an aligned-class option
+ * (`class-feature-level.ts`) advances both.
  */
 import type { AbilityId, CharacterDoc, Class, RefData } from "@pf1/schema";
 
+import { classFeatureLevel } from "./class-feature-level.js";
 import { classByTag } from "./refdata-index.js";
 
 /** Tags of classes recognised as casters in the data slice. */
@@ -151,7 +152,7 @@ export function casterLevelForClass(tag: string, classLevel: number): number {
 export function casterLevel(doc: CharacterDoc): number {
   let cl = 0;
   for (const c of doc.identity.classes) {
-    cl = Math.max(cl, casterLevelForClass(c.tag, c.level));
+    cl = Math.max(cl, casterLevelForClass(c.tag, classFeatureLevel(doc, c.tag)));
   }
   return cl;
 }
@@ -377,7 +378,7 @@ export function availableAdvancementPickLevels(
 }
 
 /**
- * `tag`'s effective class level: its own level from `identity.classes` plus
+ * `tag`'s effective class level: its `classFeatureLevel` plus
  * `castingAdvancementBonus`, clamped to 20 (the longest progression table;
  * a ten-row prestige table reads its last row past 10). This is an
  * EFFECTIVE CLASS LEVEL, not a caster
@@ -395,9 +396,9 @@ export function effectiveCasterClassLevel(
   refData: RefData,
   tag: string,
 ): number {
-  const own = doc.identity.classes.find((c) => c.tag === tag)?.level ?? 0;
-  if (own === 0) return 0;
-  return Math.min(20, own + castingAdvancementBonus(doc, refData, tag));
+  const featureLevel = classFeatureLevel(doc, tag);
+  if (featureLevel === 0) return 0;
+  return Math.min(20, featureLevel + castingAdvancementBonus(doc, refData, tag));
 }
 
 /**

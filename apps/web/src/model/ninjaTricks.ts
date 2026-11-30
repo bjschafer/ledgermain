@@ -23,11 +23,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The ninja's class level (0 for a non-ninja, or a stale/multiclassed doc). */
+/** The ninja's class-feature level (0 for a non-ninja, or a stale/multiclassed doc). */
 export function ninjaLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "ninja")?.level ?? 0;
+  return classFeatureLevel(doc, "ninja");
 }
 
 export function hasNinjaTrick(doc: CharacterDoc, id: string): boolean {

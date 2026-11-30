@@ -21,11 +21,12 @@
  * budgets.
  */
 
+import { classFeatureLevel } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-/** The alchemist's class level (0 for a non-alchemist, or a stale/multiclassed doc). */
+/** The alchemist's class-feature level (0 for a non-alchemist, or a stale/multiclassed doc). */
 export function alchemistLevel(doc: CharacterDoc): number {
-  return doc.identity.classes.find((c) => c.tag === "alchemist")?.level ?? 0;
+  return classFeatureLevel(doc, "alchemist");
 }
 
 export function hasAlchemistDiscovery(doc: CharacterDoc, id: string): boolean {
