@@ -48,6 +48,18 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-11-29-nonlethal-attacks",
+    date: "2026-11-29",
+    title: "Attack for nonlethal damage",
+    note: "Each weapon on the Play sheet has a Lethal/Nonlethal switch. Flip a longsword to nonlethal and its attack drops by 4, with the penalty named in the breakdown and the damage marked nonlethal. Saps and whips start nonlethal, an unarmed strike with Improved Unarmed Strike switches freely, and features like Bludgeoner, Hilt Bash and Feather Touch take the penalty away. Softstrike monks see their unarmed die change with the mode.",
+  },
+  {
+    id: "2026-11-29-precision-damage-rows",
+    date: "2026-11-29",
+    title: "Sneak attack dice on your attack lines",
+    note: "Weapon and natural attack lines show a Precision row when sneak attack, studied strike or hidden strike can apply: the dice, a few words on when it applies, a tooltip with the rules reminders and where each die comes from, and a copy button for the whole roll. Dice from different classes stack, and sources limited to firearms or melee only show up on those weapons. Whether the target is flanked is your GM's call, so the dice never join the Dmg number.",
+  },
+  {
     id: "2026-11-29-nonlethal-damage-reduction",
     date: "2026-11-29",
     title: "Damage reduction against nonlethal damage",
