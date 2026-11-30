@@ -189,8 +189,8 @@ export const CLASS_FEATURE_CLASSIFICATION_REACHABLE_1: Readonly<
   "6pjr8jMFSKqXkBKk": {
     id: "6pjr8jMFSKqXkBKk",
     name: "Sneak Attack",
-    bucket: "situational",
-    note: "Extra precision damage only applies when the target is denied its Dex bonus or is flanked — an enemy-state condition the static sheet cannot apply to every attack without over-dealing damage; the dice-count progression itself (tables.ts's sneakAttackDice) is not wired to the base Rogue/Ninja grant on the derived sheet.",
+    bucket: "numeric",
+    note: "Sneak attack dice for Rogue and Ninja. Dice count rides as a Precision rider on the attack lines (CLASS_FEATURE_CHANGE_PATCHES, precision.sneakAttack); whether the target is flanked or denied its Dex bonus stays the table's call.",
   },
   DPMae8JEDhWn4tNh: {
     id: "DPMae8JEDhWn4tNh",
@@ -219,8 +219,8 @@ export const CLASS_FEATURE_CLASSIFICATION_REACHABLE_1: Readonly<
   rg0FL5INDBUt2oSK: {
     id: "rg0FL5INDBUt2oSK",
     name: "Sneak Attack (UC)",
-    bucket: "situational",
-    note: "Same flanked/denied-Dex-bonus condition as base Sneak Attack; extra precision damage the static sheet cannot apply unconditionally.",
+    bucket: "numeric",
+    note: "Sneak attack dice for the unchained rogue. Dice count rides as a Precision rider on the attack lines (CLASS_FEATURE_CHANGE_PATCHES, precision.sneakAttack); whether the target is flanked or denied its Dex bonus stays the table's call.",
   },
   "2ktGOjprQvFwgAup": {
     id: "2ktGOjprQvFwgAup",

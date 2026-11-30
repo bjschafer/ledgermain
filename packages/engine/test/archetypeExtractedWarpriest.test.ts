@@ -66,14 +66,14 @@ describe("WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(Object.keys(WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(78);
   });
 
-  it("bucket counts match the classified totals (4 numeric / 8 situational / 65 subsystem / 1 blocked)", () => {
+  it("bucket counts match the classified totals (6 numeric / 8 situational / 63 subsystem / 1 blocked)", () => {
     const counts: Record<string, number> = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
-    expect(counts["numeric"]).toBe(4);
+    expect(counts["numeric"]).toBe(6);
     expect(counts["situational"]).toBe(8);
-    expect(counts["subsystem"]).toBe(65);
+    expect(counts["subsystem"]).toBe(63);
     expect(counts["blocked"]).toBe(1);
   });
 
@@ -81,7 +81,7 @@ describe("WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const numericIds = Object.entries(WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(4);
+    expect(numericIds.length).toBe(6);
     for (const id of numericIds) {
       expect(WARPRIEST_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }

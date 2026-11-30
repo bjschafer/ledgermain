@@ -53,6 +53,7 @@ import {
   hiddenStrikeDice,
   shifterClawsLabel,
 } from "./tables.js";
+import { softstrikeUnarmedDetail } from "./nonlethal-attacks.js";
 import type { AbilityView } from "./rolldata.js";
 import { resolveSaveDCText, saveDCContext } from "./feature-save-dc.js";
 import { brawlersFlurryLabel, brawlersFlurryLevel } from "./two-weapon-fighting.js";
@@ -422,6 +423,21 @@ const ADDITIONAL_SWAP_TARGETS: ReadonlyMap<string, readonly string[]> = new Map(
     "monk:monk-of-the-empty-hand:ki-weapons:5",
     ["Compendium.pf1.class-abilities.Item.nRffrQSKTqjeBAO5"], // Diamond Body
   ],
+  // These archetypes restate Studied Strike / Sneak Attack on their own
+  // schedule (unpaired in the vendored data), so the base grant would
+  // double-count its precision dice.
+  [
+    "investigator:bonded-investigator:studied-strike:6",
+    ["Compendium.pf1.class-abilities.Item.3WsfpUeW7oe4GOuh"],
+  ],
+  [
+    "investigator:holomog-demolitionist:studied-strike:4",
+    ["Compendium.pf1.class-abilities.Item.3WsfpUeW7oe4GOuh"],
+  ],
+  [
+    "slayer:woodland-sniper:ranged-sneak-attack:3",
+    ["Compendium.pf1.class-abilities.Item.Wl3FUflcmvQP0PaQ"],
+  ],
 ]);
 
 /**
@@ -627,6 +643,12 @@ export function archetypeHasModeledEffects(refData: RefData, archetypeId: string
   return archetypeModeledEffectTier(refData, archetypeId) !== "none";
 }
 
+/** "3d6", or "3d6 (5d6 total)" when other sources add to the same rider. */
+function sneakAttackLabel(classLevel: number, stackedDice: number): string {
+  const own = sneakAttackDice(classLevel);
+  return stackedDice > own.dice ? `${own.diceLabel} (${stackedDice}d6 total)` : own.diceLabel;
+}
+
 /**
  * `abilities` (from a computed sheet) lets Smite Evil's Cha-keyed detail
  * resolve against final scores; omit it to treat Cha modifier as 0 (matches
@@ -642,6 +664,7 @@ export function resolveClassFeatures(
   refData: RefData,
   abilities?: Record<AbilityId, AbilityView>,
   familyDCs?: Readonly<Record<string, number>>,
+  stackedSneakDice = 0,
 ): ResolvedClassFeatures {
   const replacedByUuid = activeArchetypeSwaps(doc, refData);
   // Prestige levels that stack for flurry move the summary lines too.
@@ -739,7 +762,7 @@ export function resolveClassFeatures(
       (classTag === "rogue" || classTag === "ninja") &&
       grant.name === "Sneak Attack"
     ) {
-      detail = sneakAttackDice(classLevel).diceLabel;
+      detail = sneakAttackLabel(classLevel, stackedSneakDice);
     } else if (detail === undefined && classTag === "paladin" && grant.name === "Smite Evil") {
       const chaMod = abilities?.cha?.mod ?? 0;
       detail = smiteEvilLabel(smiteEvilDetail(classLevel, chaMod));
@@ -759,7 +782,9 @@ export function resolveClassFeatures(
       // comment for why the weapon math itself still stays manual.
       detail = fiendishBoonLabel(classLevel, doc.build.antipaladinBoon);
     } else if (detail === undefined && classTag === "monk" && grant.name === "Unarmed Strike") {
-      detail = unarmedDamageDie(classLevel, baseSize).dieLabel;
+      detail =
+        softstrikeUnarmedDetail(doc, classTag, classLevel, baseSize) ??
+        unarmedDamageDie(classLevel, baseSize).dieLabel;
     } else if (detail === undefined && classTag === "monk" && grant.name === "Flurry of Blows") {
       detail = flurryOfBlowsLabel(flurryLevel("monk", classLevel));
     } else if (
@@ -797,7 +822,9 @@ export function resolveClassFeatures(
     ) {
       // Shared vendored featureId with chained monk's own Unarmed Strike
       // (`a4SPdPuOFdmfJdHN`) — same "Table: Monk Unarmed Damage" progression.
-      detail = unarmedDamageDie(classLevel, baseSize).dieLabel;
+      detail =
+        softstrikeUnarmedDetail(doc, classTag, classLevel, baseSize) ??
+        unarmedDamageDie(classLevel, baseSize).dieLabel;
     } else if (
       detail === undefined &&
       classTag === "monkUnchained" &&
@@ -809,7 +836,7 @@ export function resolveClassFeatures(
       classTag === "rogueUnchained" &&
       grant.name === "Sneak Attack (UC)"
     ) {
-      detail = sneakAttackDice(classLevel).diceLabel;
+      detail = sneakAttackLabel(classLevel, stackedSneakDice);
     } else if (detail === undefined && classTag === "mesmerist" && grant.name === "Painful Stare") {
       detail = painfulStareLabel(classLevel);
     } else if (

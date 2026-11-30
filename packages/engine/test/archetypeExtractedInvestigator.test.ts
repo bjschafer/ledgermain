@@ -62,7 +62,7 @@ describe("INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const numericIds = Object.entries(INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(29);
+    expect(numericIds.length).toBe(31);
     for (const id of numericIds) {
       expect(INVESTIGATOR_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -71,12 +71,12 @@ describe("INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     }
   });
 
-  it("bucket counts match the classified totals (153 total: 29 numeric, 31 situational, 83 subsystem, 10 blocked)", () => {
+  it("bucket counts match the classified totals (153 total: 31 numeric, 29 situational, 83 subsystem, 10 blocked)", () => {
     const counts: Record<string, number> = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
-    expect(counts).toEqual({ numeric: 29, situational: 31, subsystem: 83, blocked: 10 });
+    expect(counts).toEqual({ numeric: 31, situational: 29, subsystem: 83, blocked: 10 });
   });
 
   it("every classification entry references a real vendored feature id/name/level/archetypeId", () => {

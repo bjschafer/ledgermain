@@ -6857,6 +6857,46 @@ input[type="text"].saved-roll-name:focus {
   color: var(--sage);
 }
 
+/* Precision dice under an attack line: a chip per kind, its trigger in a few
+   words, and a copy button for the combined roll. Gold, not sage, since these
+   are damage the player adds when the GM agrees the trigger holds. */
+.weapon-attack-precision {
+  row-gap: 4px;
+  column-gap: 14px;
+}
+
+.precision-rider {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.prof-chip.precision-chip {
+  padding: 2px 9px;
+  font-size: 0.6875rem;
+  color: var(--gold-2);
+}
+
+.precision-trigger {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.precision-tip-line {
+  display: block;
+}
+
+.precision-tip-line + .precision-tip-line {
+  margin-top: 3px;
+}
+
+.precision-tip-source {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
 /* The feat or class feature behind a widened threat range. Same footnote
    sizing as the bypass chips, without their sage: this one names a source,
    not a quality the weapon has. */

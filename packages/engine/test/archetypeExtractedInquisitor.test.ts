@@ -63,8 +63,8 @@ describe("INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     for (const entry of Object.values(INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
     }
-    expect(counts.numeric).toBe(12);
-    expect(counts.blocked).toBe(7);
+    expect(counts.numeric).toBe(13);
+    expect(counts.blocked).toBe(6);
     expect(counts.situational).toBe(24);
     expect(counts.subsystem).toBe(96);
   });
@@ -73,7 +73,7 @@ describe("INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const numericIds = Object.entries(INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(12);
+    expect(numericIds.length).toBe(13);
     for (const id of numericIds) {
       expect(INQUISITOR_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -316,13 +316,6 @@ describe("resolveArchetypeFeatureEffect: resolves through inquisitor's tables wh
     expect(
       resolveArchetypeFeatureEffect(
         "inquisitor:cold-iron-warden:bane:5",
-        {},
-        INQUISITOR_ARCHETYPE_EFFECTS_EXTRACTED,
-      ),
-    ).toBeUndefined();
-    expect(
-      resolveArchetypeFeatureEffect(
-        "inquisitor:sanctified-slayer:sneak-attack:4",
         {},
         INQUISITOR_ARCHETYPE_EFFECTS_EXTRACTED,
       ),

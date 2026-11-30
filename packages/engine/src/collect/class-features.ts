@@ -23,6 +23,7 @@ import { soheiTrainedGroups, soheiWeaponTrainingBonus } from "../sohei.js";
 import { weaponTrainingBonus } from "../tables.js";
 import { normalizeWeaponGroup, WEAPON_TRAINING_BONUS_TYPE } from "../weapon-groups.js";
 import { classByTag, domainByTag, subdomainByTag } from "../refdata-index.js";
+import { precisionSourceLabel } from "../precision-damage.js";
 import { type CollectContext, evalChange } from "./shared.js";
 import { classFeatureLevel, featureClasses } from "../class-feature-level.js";
 
@@ -98,7 +99,7 @@ export function collectGrantedClassFeatures(ctx: CollectContext): void {
           featureRollData,
           ch.target,
           ch.type,
-          feature.name,
+          precisionSourceLabel(ch.target, feature.name, classDef.name, cls.level),
           feature.id,
           out,
           ch.operator,

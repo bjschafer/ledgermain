@@ -265,8 +265,8 @@ export const GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "gunslinger:bushwhacker",
     name: "Sneak Shot",
     level: 4,
-    bucket: "situational",
-    note: "real, level-scaling precision damage dice (1d6 per 4 levels) on firearm attacks against opponents denied their Dex to AC, unconditional on grit — but scoped to a per-attack target-defense state the static sheet can't check, same posture as rogue sneak attack itself (never an auto-applied damage Change)",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 per 4 levels) on firearm lines only, merged into the sneak attack rider there",
   },
   "gunslinger:bushwhacker:trembling-grit:1": {
     archetypeId: "gunslinger:bushwhacker",
@@ -373,8 +373,8 @@ export const GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "gunslinger:gulch-gunner",
     name: "Belly Shot",
     level: 9,
-    bucket: "situational",
-    note: "real, level-scaling precision damage dice, but scoped to adjacent-target ranged firearm hits — a per-attack positioning condition, same posture as Bushwhacker's Sneak Shot. Also replaces Gun Training's 9th/13th/17th tiers (aonprd: 'This ability replaces the gun training ability gained at 9th, 13th, and 17th level'), leaving only the 5th-level tier, which is wired via gun-training.ts's own gulch-gunner entry (unlockLevels: [5])",
+    bucket: "numeric",
+    note: "belly shot dice (1d6, 2d6 at 13th, 3d6 at 17th) on firearm lines only, a precision rider; also replaces Gun Training's 9th/13th/17th tiers (aonprd: 'This ability replaces the gun training ability gained at 9th, 13th, and 17th level'), leaving only the 5th-level tier, which is wired via gun-training.ts's own gulch-gunner entry (unlockLevels: [5])",
   },
   "gunslinger:gulch-gunner:deeds:1": {
     archetypeId: "gunslinger:gulch-gunner",
@@ -770,6 +770,20 @@ export const GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const GUNSLINGER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "gunslinger:gulch-gunner:belly-shot:9": {
+    changes: [c("1 + floor((@class.unlevel - 9) / 4)", "precision.bellyShot.firearm")],
+    detail: (level) => `+${1 + Math.floor((level - 9) / 4)}d6 belly shot (firearms)`,
+    confidence: "high",
+    provenance:
+      "When the gulch gunner successfully hits an adjacent target with a ranged firearm attack, she deals +1d6 points of damage. This damage increases to +2d6 at 13th level and to +3d6 at 17th level. Creatures immune to precision damage, critical hits, or sneak attacks do not take this additional damage.",
+  },
+  "gunslinger:bushwhacker:sneak-shot:4": {
+    changes: [c("floor(@class.unlevel / 4)", "precision.sneakAttack.firearm")],
+    detail: (level) => `+${Math.floor(level / 4)}d6 sneak attack (firearms)`,
+    confidence: "high",
+    provenance:
+      "At 4th level and every four levels thereafter, a bushwhacker deals 1d6 points of extra damage when using a firearm to attack opponents who are unable to properly defend themselves.",
+  },
   // Gun Tank's own "Armor Training" grants the same -ACP/+max-Dex shape as
   // the fighter (and base gunslinger archetype-wide) Armor Training family,
   // on a 4-level cadence starting at 4th (1 at 4th, capping at 4 by 16th).

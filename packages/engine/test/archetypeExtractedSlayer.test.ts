@@ -69,22 +69,22 @@ describe("SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(Object.keys(SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(133);
   });
 
-  it("bucket counts match the classified totals (91 subsystem / 27 situational / 10 blocked / 5 numeric)", () => {
+  it("bucket counts match the classified totals (91 subsystem / 27 situational / 9 blocked / 6 numeric)", () => {
     const counts: Record<string, number> = {};
     for (const entry of Object.values(SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
     expect(counts.subsystem).toBe(91);
     expect(counts.situational).toBe(27);
-    expect(counts.blocked).toBe(10);
-    expect(counts.numeric).toBe(5);
+    expect(counts.blocked).toBe(9);
+    expect(counts.numeric).toBe(6);
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
     const numericIds = Object.entries(SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(5);
+    expect(numericIds.length).toBe(6);
     for (const id of numericIds) {
       expect(SLAYER_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -238,11 +238,7 @@ describe("blocked bucket: sneak attack progression alterations (no Change target
     expect(SLAYER_ARCHETYPE_EFFECTS_EXTRACTED["slayer:family-hunter:kinslayer:3"]).toBeUndefined();
   });
 
-  it("Woodland Sniper's Ranged Sneak Attack and Velvet Blade's Treacherous Blade are blocked for the same reason", () => {
-    expect(
-      SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION["slayer:woodland-sniper:ranged-sneak-attack:3"]
-        ?.bucket,
-    ).toBe("blocked");
+  it("Velvet Blade's Treacherous Blade stays blocked", () => {
     expect(
       SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION["slayer:velvet-blade:treacherous-blade:7"]?.bucket,
     ).toBe("blocked");

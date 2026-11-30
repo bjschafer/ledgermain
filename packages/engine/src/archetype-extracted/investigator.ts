@@ -132,8 +132,8 @@ export const INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "investigator:bonded-investigator",
     name: "Studied Strike",
     level: 6,
-    bucket: "situational",
-    note: "reflavors Studied Strike onto a slower cadence (starts 6th, +1d6 every 4 levels instead of the base 4th/every-2 progression); Studied Strike is per-target precision damage with no flat-bonus Change target (class note 3)",
+    bucket: "numeric",
+    note: "studied strike dice on a slower cadence (1d6 at 6th, +1d6 every 4 levels), a melee precision rider; the base Studied Strike is swapped out from the 6th level, so levels 4 and 5 still show the base 1d6",
   },
 
   // ── investigator:cartographer ──
@@ -548,8 +548,8 @@ export const INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "investigator:holomog-demolitionist",
     name: "Studied Strike",
     level: 4,
-    bucket: "situational",
-    note: "reflavors Studied Strike onto a 4-level cadence instead of 2; Studied Strike class note 3 (situational)",
+    bucket: "numeric",
+    note: "studied strike dice on a 4-level cadence (1d6 at 4th, 5d6 at 20th), a melee precision rider",
   },
 
   // ── investigator:infiltrator ──
@@ -1237,6 +1237,20 @@ export const INVESTIGATOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const INVESTIGATOR_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "investigator:holomog-demolitionist:studied-strike:4": {
+    changes: [c("1 + floor((@class.unlevel - 4) / 4)", "precision.studiedStrike.melee")],
+    detail: (level) => `+${1 + Math.floor((level - 4) / 4)}d6 studied strike`,
+    confidence: "high",
+    provenance:
+      "A Holomog demolitionist's studied strike damage increases every 4 levels, rather than every 2 (to 2d6 at 8th, 3d6 at 12th, 4d6 at 16th, and 5d6 at 20th level).",
+  },
+  "investigator:bonded-investigator:studied-strike:6": {
+    changes: [c("1 + floor((@class.unlevel - 6) / 4)", "precision.studiedStrike.melee")],
+    detail: (level) => `+${1 + Math.floor((level - 6) / 4)}d6 studied strike`,
+    confidence: "medium",
+    provenance:
+      "At 6th level, an investigator can choose to make a studied strike against the target of his studied combat as a free action, upon successfully hitting his studied target with a melee attack, to deal additional damage. At 10th level and every 4 investigator levels thereafter, this damage increases by +1d6.",
+  },
   // Antiquarian's "Curse Resistance" is an unconditional, uncapped-at-8th
   // save bonus vs. curse-descriptor effects — a real SAVE_CATEGORIES entry.
   // The text's own claim of complete immunity at 11th has no Change target

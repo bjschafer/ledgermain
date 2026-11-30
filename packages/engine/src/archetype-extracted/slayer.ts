@@ -1044,8 +1044,8 @@ export const SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "slayer:woodland-sniper",
     name: "Ranged Sneak Attack",
     level: 3,
-    bucket: "blocked",
-    note: "the text explicitly 'alters sneak attack', replacing it with a ranged-only progression plus a growing range increment — sneak attack dice/range have no Change target at all (class note 3)",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 at 3rd, +1d6 every 3 levels) on ranged lines only, replacing the base progression; the growing sneak attack range and the denied-Dex-only trigger stay in the feature text",
   },
   "slayer:woodland-sniper:still-shot:7": {
     archetypeId: "slayer:woodland-sniper",
@@ -1083,6 +1083,13 @@ export const SLAYER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const SLAYER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "slayer:woodland-sniper:ranged-sneak-attack:3": {
+    changes: [c("floor(@class.unlevel / 3)", "precision.sneakAttack.ranged")],
+    detail: (level) => `+${Math.floor(level / 3)}d6 ranged sneak attack`,
+    confidence: "high",
+    provenance:
+      "whenever a woodland sniper makes a ranged attack against a creature within 30 feet that is denied its Dexterity bonus to AC (whether the target actually has a Dexterity bonus or not), he deals an additional 1d6 points of damage. This damage increases by 1d6 every 3 levels thereafter.",
+  },
   // Pureblade's "Steely Mind" (People of the Stars) is a flat, unconditional
   // resistance bonus vs. mind-affecting spells/effects — the "mind" save
   // category already means "will save vs. mind-affecting" (save-categories.ts),

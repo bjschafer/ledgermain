@@ -4,7 +4,8 @@
  */
 import { resolveArchetypeFeatureEffect } from "../archetype-effects-resolve.js";
 import { type RollData } from "../formula.js";
-import { archetypeFeaturesOf } from "../refdata-index.js";
+import { archetypeFeaturesOf, classByTag } from "../refdata-index.js";
+import { precisionSourceLabel } from "../precision-damage.js";
 import { type CollectContext, evalChange } from "./shared.js";
 import { classFeatureLevel } from "../class-feature-level.js";
 
@@ -37,7 +38,13 @@ export function collectArchetypeFeatureEffects(ctx: CollectContext): void {
           archFeatureRollData,
           ch.target,
           ch.type,
-          f.name,
+          precisionSourceLabel(
+            ch.target,
+            f.name,
+            classByTag(refData, archetype.classTag)?.name ?? archetype.classTag,
+            clsLevel,
+            archetype.name,
+          ),
           f.uuid,
           out,
           ch.operator,

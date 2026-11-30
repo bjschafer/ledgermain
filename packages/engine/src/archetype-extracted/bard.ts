@@ -2056,8 +2056,8 @@ export const BARD_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "bard:sandman",
     name: "Sneak Attack",
     level: 5,
-    bucket: "situational",
-    note: "real, scaling bonus damage dice but conditional on flanking/denied-Dex and a dice-based (not flat-number) bonus",
+    bucket: "numeric",
+    note: "sneak attack dice (+1d6 at 5th, +1d6 every five levels), a precision rider on the attack lines",
   },
   "bard:sandman:sneakspell:2": {
     archetypeId: "bard:sandman",
@@ -2932,6 +2932,13 @@ export const BARD_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const BARD_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "bard:sandman:sneak-attack:5": {
+    changes: [c("1 + floor((@class.unlevel - 5) / 5)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 5) / 5)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "a sandman inflicts +1d6 points of damage against targets within 30 feet that he flanks or that are denied their Dex bonus to AC against him. This damage increases by +1d6 every five levels after 5th.",
+  },
   // ── +1/2 level (some with a minimum of 1) flat skill bonuses ─────────────
   // Purely additive or a clean, non-overlapping replacement of bardic
   // knowledge (see rule 2 above) — same shape as the hand-verified table's

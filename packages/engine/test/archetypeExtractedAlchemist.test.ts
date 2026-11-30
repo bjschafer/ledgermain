@@ -58,14 +58,14 @@ describe("ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(Object.keys(ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(219);
   });
 
-  it("bucket counts match the classified totals (numeric 15 / situational 8 / subsystem 157 / blocked 39)", () => {
+  it("bucket counts match the classified totals (numeric 16 / situational 8 / subsystem 156 / blocked 39)", () => {
     const counts: Record<string, number> = {};
     for (const entry of Object.values(ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
-    expect(counts["numeric"]).toBe(15);
+    expect(counts["numeric"]).toBe(16);
     expect(counts["situational"]).toBe(8);
-    expect(counts["subsystem"]).toBe(157);
+    expect(counts["subsystem"]).toBe(156);
     expect(counts["blocked"]).toBe(39);
   });
 
@@ -73,11 +73,11 @@ describe("ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const numericIds = Object.entries(ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(15);
+    expect(numericIds.length).toBe(16);
     for (const id of numericIds) {
       expect(ALCHEMIST_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
-    expect(Object.keys(ALCHEMIST_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(15);
+    expect(Object.keys(ALCHEMIST_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(16);
     for (const id of Object.keys(ALCHEMIST_ARCHETYPE_EFFECTS_EXTRACTED)) {
       expect(ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION[id]?.bucket).toBe("numeric");
     }

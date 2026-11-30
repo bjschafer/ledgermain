@@ -253,8 +253,8 @@ export const CLASS_FEATURE_CLASSIFICATION_REACHABLE_2: Readonly<
   Wl3FUflcmvQP0PaQ: {
     id: "Wl3FUflcmvQP0PaQ",
     name: "Sneak Attack (SLA)",
-    bucket: "situational",
-    note: "Dice-scaling extra damage that only applies when the target is flanked or denied its Dexterity bonus. slayer-talents.ts already treats this shape (Studied Target, Quarry) as not modeled as a toggle, and dice-based conditional damage isn't expressible as an unconditional Change.",
+    bucket: "numeric",
+    note: "Slayer sneak attack dice (1d6 at 3rd, +1d6 every 3 levels). Dice count rides as a Precision rider on the attack lines (CLASS_FEATURE_CHANGE_PATCHES, precision.sneakAttack); whether the target is flanked or denied its Dex bonus stays the table's call.",
   },
   q7aOR0jKvbkVHhyF: {
     id: "q7aOR0jKvbkVHhyF",

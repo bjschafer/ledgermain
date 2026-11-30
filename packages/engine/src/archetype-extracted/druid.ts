@@ -1646,8 +1646,8 @@ export const DRUID_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "druid:nature-fang",
     name: "Sneak Attack",
     level: 4,
-    bucket: "subsystem",
-    note: "grants an unrelated ability, subsystem interaction, or choice-list — no Change-shaped number to extract",
+    bucket: "numeric",
+    note: "a flat +1d6 sneak attack, a precision rider on the attack lines",
   },
   "druid:nature-fang:swift-studied-target:9": {
     archetypeId: "druid:nature-fang",
@@ -2884,6 +2884,13 @@ export const DRUID_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const DRUID_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "druid:nature-fang:sneak-attack:4": {
+    changes: [c("1", "precision.sneakAttack")],
+    detail: () => "+1d6 sneak attack",
+    confidence: "high",
+    provenance:
+      "At 4th level, a nature fang gains sneak attack +1d6. This functions as the rogue sneak attack ability. If the nature fang gets a sneak attack bonus from another source, the bonuses on damage stack.",
+  },
   "druid:cave-druid:cavesense:1": {
     changes: [c("2", "skill.kdu"), c("2", "skill.sur")],
     detail: () => "+2 Knowledge (dungeoneering) / Survival",

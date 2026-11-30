@@ -59,19 +59,19 @@ describe("MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(Object.keys(MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(92);
   });
 
-  it("bucket counts match the classified totals (numeric 7, blocked 1, situational 13, subsystem 71)", () => {
+  it("bucket counts match the classified totals (numeric 8, blocked 1, situational 12, subsystem 71)", () => {
     const counts: Record<string, number> = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
-    expect(counts).toEqual({ numeric: 7, situational: 13, subsystem: 71, blocked: 1 });
+    expect(counts).toEqual({ numeric: 8, situational: 12, subsystem: 71, blocked: 1 });
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and vice versa", () => {
     const numericIds = Object.entries(MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(7);
+    expect(numericIds.length).toBe(8);
     for (const id of numericIds) {
       expect(MESMERIST_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -79,7 +79,7 @@ describe("MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     for (const id of Object.keys(MESMERIST_ARCHETYPE_EFFECTS_EXTRACTED)) {
       expect(MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION[id]?.bucket).toBe("numeric");
     }
-    expect(Object.keys(MESMERIST_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(7);
+    expect(Object.keys(MESMERIST_ARCHETYPE_EFFECTS_EXTRACTED).length).toBe(8);
   });
 });
 

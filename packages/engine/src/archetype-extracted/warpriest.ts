@@ -180,8 +180,8 @@ export const WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "warpriest:cult-leader",
     name: "Sneak Attack",
     level: 3,
-    bucket: "subsystem",
-    note: "grants rogue-style sneak attack dice (stacking with other sneak-attack sources), replacing the bonus feats gained at 3rd/9th/15th (unpaired — the base Bonus Feats (WAR) count is unaffected either way, class note 5) — sneak attack dice have no Change target (class note 6)",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 at 3rd, +1d6 every 3 levels), a precision rider on the attack lines; replaces bonus feats gained at 3rd/9th/15th (unpaired, the base Bonus Feats (WAR) count is unaffected either way, class note 5)",
   },
   "warpriest:cult-leader:weapon-and-armor-proficiency:0": {
     archetypeId: "warpriest:cult-leader",
@@ -462,8 +462,8 @@ export const WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "warpriest:mantis-zealot",
     name: "Sneak Attack",
     level: 4,
-    bucket: "subsystem",
-    note: "grants rogue-style sneak attack dice, stacking with other sources, replacing sacred weapon (which carries no vendored changes to begin with, class note 2) — sneak attack dice have no Change target (class note 6)",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 at 4th, +1d6 every 4 levels), a precision rider on the attack lines; replaces sacred weapon (which carries no vendored changes to begin with, class note 2)",
   },
   "warpriest:mantis-zealot:weapon-and-armor-proficiency:0": {
     archetypeId: "warpriest:mantis-zealot",
@@ -704,6 +704,20 @@ export const WARPRIEST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const WARPRIEST_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "warpriest:mantis-zealot:sneak-attack:4": {
+    changes: [c("1 + floor((@class.unlevel - 4) / 4)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 4) / 4)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "At 4th level, his sneak attack damage is +1d6. This damage increases by 1d6 at 8th level and every 4 warpriest levels thereafter.",
+  },
+  "warpriest:cult-leader:sneak-attack:3": {
+    changes: [c("1 + floor((@class.unlevel - 3) / 3)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 3) / 3)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "This extra damage is 1d6 at 3rd level and increases by 1d6 every 3 levels thereafter.",
+  },
   // Cult Leader's "Well-Hidden" replaces Focus Weapon (which only grants the
   // fixed Weapon Focus feat — class note 5, no count to double against) with
   // a flat, unconditional +2 on two named skills.

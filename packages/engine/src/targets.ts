@@ -146,6 +146,9 @@ const APPLIED_TARGETS = new Set<string>([
  * - `spellDC.<school>` — a spell-save-DC bonus scoped to one school of magic
  *   (`spell-dcs.ts`'s `SPELL_SCHOOLS` keys — Spell Focus). Also this engine's
  *   own convention.
+ * - `precision.<kind>[.<scope>]` — precision dice a source adds to qualifying
+ *   attack lines as a rider, never to damage totals (`precision-damage.ts`).
+ *   This engine's own convention.
  * - `clCheck.<kind>` — a caster-level-check bonus scoped to one kind of check
  *   (`sr` to overcome spell resistance, `dispel` — Spell Penetration, Dispel
  *   Focus). Distinct from the still-unapplied `cl` target (caster level
@@ -166,6 +169,7 @@ const APPLIED_TARGET_PREFIXES = [
   "abilityDC.",
   "spellDC.",
   "clCheck.",
+  "precision.",
 ];
 
 /** True if `compute()` (or the model-layer budgets it feeds) applies `target`. */

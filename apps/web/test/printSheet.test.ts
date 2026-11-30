@@ -177,6 +177,26 @@ describe("buildPrintSheet — natural attacks", () => {
   });
 });
 
+describe("buildPrintSheet — precision riders", () => {
+  it("prints a rogue's sneak attack with its trigger under the weapon", () => {
+    let doc = createEmptyDoc("t");
+    doc = setRace(doc, raceId("Human"));
+    doc = addClass(doc, "rogue");
+    doc = setClassLevel(doc, "rogue", 5);
+    doc = {
+      ...doc,
+      build: {
+        ...doc.build,
+        weapons: [{ name: "Dagger", attackAbility: "str", category: "melee", damageDice: "1d4" }],
+      },
+    };
+    const data = buildPrintSheet(doc, compute(doc, ref), ref);
+    expect(data.attacks.find((a) => a.name === "Dagger")?.precision).toBe(
+      "Sneak attack +3d6 (flanking or denied Dex)",
+    );
+  });
+});
+
 describe("buildPrintSheet — feats", () => {
   it("lists a chosen feat by name", () => {
     let doc = createEmptyDoc("t");

@@ -62,7 +62,7 @@ describe("HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     const numericIds = Object.entries(HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(5);
+    expect(numericIds.length).toBe(6);
     for (const id of numericIds) {
       expect(HUNTER_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }
@@ -71,14 +71,14 @@ describe("HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     }
   });
 
-  it("bucket counts: 5 numeric, 2 blocked, and the remainder split between situational/subsystem", () => {
+  it("bucket counts: 6 numeric, 2 blocked, and the remainder split between situational/subsystem", () => {
     const counts = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
     }
-    expect(counts.numeric).toBe(5);
+    expect(counts.numeric).toBe(6);
     expect(counts.blocked).toBe(2);
-    expect(counts.situational + counts.subsystem).toBe(100 - 5 - 2);
+    expect(counts.situational + counts.subsystem).toBe(100 - 6 - 2);
   });
 
   it("every provenance is a verbatim substring of the vendored description after HTML-stripping and whitespace-squashing", () => {

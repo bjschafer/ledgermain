@@ -3778,6 +3778,8 @@ export interface DerivedNaturalAttack {
   flurry?: number[];
   /** Display-only reminders from the granting def(s). */
   notes?: string[];
+  /** Precision damage that can ride on this line; see {@link PrecisionRider}. */
+  precision?: PrecisionRider[];
 }
 
 /** One resolved natural-attack line on `DerivedActiveForm.attacks` — see `@pf1/engine` `computePolymorphAttacks`. */
@@ -4289,6 +4291,41 @@ export interface ResolvedWeaponAttack {
    * moves them off the sheet's own `cmb`/`cmd`. Omitted when none applies.
    */
   maneuvers?: WeaponManeuvers;
+  /**
+   * Extra precision dice a source can add to a hit with this weapon, one
+   * entry per kind (sneak attack, studied strike, ...) with same-kind sources
+   * combined. Never folded into `damageBonus`: whether the target is flanked
+   * or unaware is the GM's call. Omitted when no source reaches this weapon.
+   */
+  precision?: PrecisionRider[];
+}
+
+/** Extra damage dice that apply only against a target in a particular state. */
+export interface PrecisionRider {
+  /** Source family, e.g. `sneakAttack`; one rider per kind per line. */
+  kind: string;
+  /** Display name, e.g. "Sneak attack". */
+  label: string;
+  /** Total dice rolled, all sources of this kind combined. */
+  dice: number;
+  /** Faces per die (6 or 8). */
+  die: number;
+  /** `dice`d`die`, e.g. "3d6". */
+  diceLabel: string;
+  /** When it applies, e.g. "flanking or denied Dex, within 30 ft". */
+  trigger: string;
+  /** Rule reminders: crits, concealment, immunities. */
+  notes: string[];
+  /** What each contributing class or feature adds. */
+  sources: PrecisionRiderSource[];
+}
+
+export interface PrecisionRiderSource {
+  /** Class and level, e.g. "Rogue 5". */
+  source: string;
+  dice: number;
+  /** Set when the source reaches only some weapons, e.g. "firearms only". */
+  scope?: string;
 }
 
 /** A weapon's own combat maneuver totals: see `ResolvedWeaponAttack.maneuvers`. */

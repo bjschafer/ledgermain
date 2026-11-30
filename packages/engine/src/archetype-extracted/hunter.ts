@@ -217,10 +217,8 @@ export const HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "hunter:colluding-scoundrel",
     name: "Backstabber",
     level: 8,
-    bucket: "situational",
-    note:
-      "real precision damage (2d6, 3d6 at 15th), but scoped to a target threatened by an ally " +
-      "currently designated as her scapegoat — a per-round, resource-and-ally-state condition.",
+    bucket: "numeric",
+    note: "backstabber dice (2d6, 3d6 at 15th), a precision rider on the attack lines; who the scapegoat is stays the table's call",
   },
   "hunter:colluding-scoundrel:master-backstabber:20": {
     archetypeId: "hunter:colluding-scoundrel",
@@ -1059,6 +1057,13 @@ export const HUNTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const HUNTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "hunter:colluding-scoundrel:backstabber:8": {
+    changes: [c("2 + gte(@class.unlevel, 15)", "precision.backstabber")],
+    detail: (level) => `+${2 + (level >= 15 ? 1 : 0)}d6 backstabber`,
+    confidence: "high",
+    provenance:
+      "At 8th level, a colluding scoundrel deals 2d6 additional points of damage on attacks against a target threatened by an ally currently designated as the scapegoat. This increases to 3d6 points of damage at 15th level. This is precision damage and is not multiplied on a critical hit, but it does stack with sneak attack and similar effects.",
+  },
   // Forester's "Bonus Feat" (Blood of the Wilds) grants an unconditional
   // bonus combat feat at 2nd, then again at 7th/13th/19th — no paired base-
   // feature slot to suppress, a pure additive grant. The combat-feat-list

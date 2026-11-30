@@ -88,6 +88,11 @@ import {
 } from "./encumbrance.js";
 import { derivePcNaturalAttacks } from "./pc-natural-attacks/index.js";
 import {
+  attachPrecisionRiders,
+  collectPrecisionSources,
+  stackedSneakAttackDice,
+} from "./precision-damage.js";
+import {
   computePolymorphAttacks,
   polymorphFormOption,
   POLYMORPH_TIERS,
@@ -2532,6 +2537,8 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     }
   }
 
+  attachPrecisionRiders(doc, collected, attacks, naturalAttacks);
+
   // Kinetic blast lines (Occult Adventures) — every simple blast known plus
   // every composite qualified for, resolved with the live Elemental Overflow
   // bonus that scales with burn currently held. Empty for non-kineticists.
@@ -2597,6 +2604,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
     refData,
     abilities,
     familyDCs,
+    stackedSneakAttackDice(collectPrecisionSources(doc, collected)),
   );
   const situationalNotes = collectSituationalNotes(doc, refData, classFeatures);
   const sheet = {

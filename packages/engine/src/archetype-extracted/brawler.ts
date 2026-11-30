@@ -317,8 +317,8 @@ export const BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "brawler:snakebite-striker",
     name: "Sneak Attack",
     level: 1,
-    bucket: "subsystem",
-    note: "grants rogue-style sneak attack (+1d6, scaling at 6th/10th/12th/20th) — dice-based, condition-gated extra damage isn't modelable as a flat Change (same posture as monkUnchained's boar-styled sneak attack grant); replaces martial flexibility",
+    bucket: "numeric",
+    note: "sneak attack dice (+1d6, then +1d6 at 6th, 10th, 12th and 20th), a precision rider on the attack lines",
   },
 
   // ── brawler:steel-breaker ──
@@ -568,6 +568,18 @@ export const BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const BRAWLER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "brawler:snakebite-striker:sneak-attack:1": {
+    changes: [
+      c(
+        "1 + gte(@class.unlevel, 6) + gte(@class.unlevel, 10) + gte(@class.unlevel, 12) + gte(@class.unlevel, 20)",
+        "precision.sneakAttack",
+      ),
+    ],
+    detail: (level) => `+${1 + [6, 10, 12, 20].filter((n) => level >= n).length}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "At 1st level, her sneak attack damage is +1d6. This increases by 1d6 at 6th, 10th, 12th, and 20th levels. If she gets a sneak attack bonus from another source, the bonuses on damage stack.",
+  },
   // Verdant Grappler's "Phytological Anatomy" is a flat, wholly unconditional
   // +2 on saves against a list of effect categories — the Change.saveCategories
   // idiom (same as monkUnchained's Scaled Fist/Draconic Mettle and slayer's

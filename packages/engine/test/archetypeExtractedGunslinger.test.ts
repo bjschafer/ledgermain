@@ -60,22 +60,22 @@ describe("GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(Object.keys(GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION).length).toBe(82);
   });
 
-  it("bucket counts match the classified totals (65 subsystem, 10 situational, 3 blocked, 4 numeric)", () => {
+  it("bucket counts match the classified totals (65 subsystem, 8 situational, 3 blocked, 6 numeric)", () => {
     const counts: Record<string, number> = {};
     for (const entry of Object.values(GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket] = (counts[entry.bucket] ?? 0) + 1;
     }
     expect(counts["subsystem"]).toBe(65);
-    expect(counts["situational"]).toBe(10);
+    expect(counts["situational"]).toBe(8);
     expect(counts["blocked"]).toBe(3);
-    expect(counts["numeric"]).toBe(4);
+    expect(counts["numeric"]).toBe(6);
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
     const numericIds = Object.entries(GUNSLINGER_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(4);
+    expect(numericIds.length).toBe(6);
     for (const id of numericIds) {
       expect(GUNSLINGER_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }

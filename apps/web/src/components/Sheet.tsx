@@ -53,6 +53,7 @@ import { AbilityDcList } from "./AbilityDcList.js";
 import { CopyButton } from "./CopyButton.js";
 import { HomebrewBadge } from "./HomebrewBadge.js";
 import { InfoTip } from "./InfoTip.js";
+import { PrecisionRiders } from "./PrecisionRiders.js";
 import { Provenance } from "./Provenance.js";
 import { StatSeal } from "./StatSeal.js";
 import { Caret } from "./Caret.js";
@@ -735,6 +736,16 @@ export function Sheet({
                       ))}
                     </div>
                   ) : null}
+                  {/* Extra dice that apply only against a flanked or unaware
+                      target: a row of its own, never folded into the Dmg seal. */}
+                  {atk.precision?.length ? (
+                    <PrecisionRiders
+                      name={atk.name}
+                      riders={atk.precision}
+                      damageDice={atk.damageDice}
+                      damageBonus={atk.damageBonus.total}
+                    />
+                  ) : null}
                 </div>
               );
             })}
@@ -814,6 +825,14 @@ export function Sheet({
                         label={`${atk.name} flurry`}
                       />
                     </div>
+                  ) : null}
+                  {atk.precision?.length ? (
+                    <PrecisionRiders
+                      name={atk.name}
+                      riders={atk.precision}
+                      damageDice={atk.damageDice}
+                      damageBonus={atk.damageBonus}
+                    />
                   ) : null}
                 </div>
               );

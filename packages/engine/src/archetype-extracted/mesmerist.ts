@@ -290,8 +290,8 @@ export const MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "mesmerist:enigma",
     name: "Sneak Attack",
     level: 5,
-    bucket: "situational",
-    note: "real, scaling rogue sneak attack dice (+1d6 at 5th, +1d6/4 levels), but precision damage scoped to flat-footed/flanked targets — a per-attack condition, replaces manifold tricks",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 at 5th, +1d6 every 4 levels), a precision rider on the attack lines",
   },
   "mesmerist:enigma:solipsism:1": {
     archetypeId: "mesmerist:enigma",
@@ -805,6 +805,13 @@ export const MESMERIST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const MESMERIST_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "mesmerist:enigma:sneak-attack:5": {
+    changes: [c("1 + floor((@class.unlevel - 5) / 4)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 5) / 4)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "This sneak attack damage is +1d6 at 5th level, and increases by +1d6 every 4 mesmerist levels thereafter.",
+  },
   // Cult Master's "Insidious Personality" replaces Consummate Liar's flat
   // Bluff bonus with the identical formula shape on Diplomacy instead — the
   // vendored data has no pairedBaseFeatureUuid linking the two (see class

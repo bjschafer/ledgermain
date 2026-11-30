@@ -21,6 +21,7 @@ import { afflictedAbilityDisplay } from "./afflictions.js";
 import { abilityTypeSuffix } from "./abilityTypes.js";
 import { ABILITY_IDS } from "./doc.js";
 import { bypassLine } from "./drBypassDisplay.js";
+import { precisionLine } from "./precisionDisplay.js";
 import { featInstanceDisplayName, featInstances, grantedFeats } from "./feats.js";
 import { blastBurnLabel } from "./kineticistBlastDisplay.js";
 import { combinedLanguages } from "./languages.js";
@@ -91,6 +92,8 @@ export interface PrintAttack {
    * where the screen sheet has hoverable chips and paper does not.
    */
   bypass?: string;
+  /** Precision riders ("Sneak attack +3d6 (flanking or denied Dex)"); absent when none applies. */
+  precision?: string;
   /**
    * Range increment / firearm misfire / capacity / touch-AC band, from
    * `weaponAttackSubLine` — the same string the on-screen sheet's grey
@@ -506,6 +509,7 @@ export function buildPrintSheet(
           crit: atk.crit,
           ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
           ...(atk.drBypass?.length ? { bypass: bypassLine(atk.drBypass) } : {}),
+          ...(atk.precision?.length ? { precision: precisionLine(atk.precision) } : {}),
           ...(sub ? { sub } : {}),
           ...(maneuvers ? { maneuvers } : {}),
         };
@@ -544,6 +548,7 @@ export function buildPrintSheet(
           damage: naturalAttackDamageLabel(atk),
           ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
           ...(noteLine ? { sub: noteLine } : {}),
+          ...(atk.precision?.length ? { precision: precisionLine(atk.precision) } : {}),
         };
       }),
     ],

@@ -72,7 +72,7 @@ describe("BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     expect(audited.size).toBe(19);
   });
 
-  it("bucket counts match the classification: 3 numeric, 16 situational, 39 subsystem, 4 blocked", () => {
+  it("bucket counts match the classification: 4 numeric, 16 situational, 38 subsystem, 4 blocked", () => {
     const counts = { numeric: 0, situational: 0, subsystem: 0, blocked: 0 };
     for (const entry of Object.values(BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION)) {
       counts[entry.bucket]++;
@@ -81,14 +81,14 @@ describe("BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION: coverage", () => {
     // pick) is numeric because the archetypeFeature PickChoice mechanism
     // records which mystery was taken. The three mystery sibling ids are
     // subsystem (the pick and any wired branch live on School Focus).
-    expect(counts).toEqual({ numeric: 3, situational: 16, subsystem: 39, blocked: 4 });
+    expect(counts).toEqual({ numeric: 4, situational: 16, subsystem: 38, blocked: 4 });
   });
 
   it("every numeric-bucket classification entry has a matching extracted-effects entry, and no stray entries exist", () => {
     const numericIds = Object.entries(BRAWLER_ARCHETYPE_FEATURE_CLASSIFICATION)
       .filter(([, entry]) => entry.bucket === "numeric")
       .map(([id]) => id);
-    expect(numericIds.length).toBe(3);
+    expect(numericIds.length).toBe(4);
     for (const id of numericIds) {
       expect(BRAWLER_ARCHETYPE_EFFECTS_EXTRACTED[id]).toBeDefined();
     }

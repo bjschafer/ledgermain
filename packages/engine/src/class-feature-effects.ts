@@ -99,6 +99,7 @@
 import type { Change } from "@pf1/schema";
 
 import type { PickChoice } from "./rage-powers.js";
+import { PRECISION_CLASS_PATCHES } from "./precision-class-grants.js";
 
 /**
  * Fighter's signature always-on save bonus, and the most conspicuous vendored
@@ -1037,4 +1038,5 @@ export const CLASS_FEATURE_CHANGE_PATCHES: Readonly<Record<string, readonly Chan
   "studentOfPerfection:AC Bonus": STUDENT_OF_PERFECTION_AC_BONUS,
   "shieldmarshal:Eye for Detail": SHIELDMARSHAL_EYE_FOR_DETAIL,
   Masochism: [MASOCHISM],
+  ...PRECISION_CLASS_PATCHES,
 };

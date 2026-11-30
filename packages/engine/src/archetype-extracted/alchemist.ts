@@ -682,8 +682,8 @@ export const ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "alchemist:eldritch-poisoner",
     name: "Sneak Attack",
     level: 1,
-    bucket: "subsystem",
-    note: "grants rogue-shaped sneak attack dice — no engine target for sneak attack dice on a non-rogue/ninja class feature grant",
+    bucket: "numeric",
+    note: "sneak attack dice, 1d6 at 1st and +1d6 at 4th and every 4 levels; rides as a precision rider on the attack lines, stacking with other sneak attack",
   },
   "alchemist:eldritch-poisoner:toxicologist:0": {
     archetypeId: "alchemist:eldritch-poisoner",
@@ -1804,6 +1804,13 @@ export const ALCHEMIST_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const ALCHEMIST_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "alchemist:eldritch-poisoner:sneak-attack:1": {
+    changes: [c("1 + floor(@class.unlevel / 4)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor(level / 4)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "the eldritch poisoner gains a sneak attack identical to the rogue class feature, dealing 1d6 points of sneak attack damage at 1st level; the damage increases by 1d6 at 4th level and every 4 alchemist levels thereafter.",
+  },
   // Aerochemist's "Aerodynamic Prowess" (Ultimate Wilderness) is a flat,
   // unconditional Fly-skill bonus scaling at 2nd/5th/8th level — replaces
   // poison resistance (changes: [] upstream, nothing suppressed).

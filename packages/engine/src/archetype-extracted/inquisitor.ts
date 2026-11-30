@@ -785,8 +785,8 @@ export const INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "inquisitor:sanctified-slayer",
     name: "Sneak Attack",
     level: 4,
-    bucket: "blocked",
-    note: "real, scaling sneak-attack dice (1d6, +1d6/3 levels), replacing later judgment iterations — extra precision-damage dice aren't a `Change` target anywhere in this engine (sneak attack dice are a separate hardcoded tables.ts/DerivedClassFeature mechanism this pipeline can't hook into)",
+    bucket: "numeric",
+    note: "sneak attack dice (1d6 at 4th, +1d6 every 3 levels), a precision rider on the attack lines",
   },
   "inquisitor:sanctified-slayer:studied-target:1": {
     archetypeId: "inquisitor:sanctified-slayer",
@@ -1159,6 +1159,13 @@ export const INQUISITOR_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const INQUISITOR_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "inquisitor:sanctified-slayer:sneak-attack:4": {
+    changes: [c("1 + floor((@class.unlevel - 4) / 3)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 4) / 3)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "This additional damage is 1d6 at 4th level, and increases by 1d6 every 3 levels thereafter.",
+  },
   // Cloaked Wolf's "Lure Prey": a flat, unconditional morale bonus on the
   // whole of Disguise and Sleight of Hand, matching Stern Gaze's own
   // half-level-minimum-1 formula. The "doubles when drawing a hidden weapon

@@ -2726,8 +2726,8 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
     archetypeId: "fighter:venomblade",
     name: "Sneak Attack",
     level: 6,
-    bucket: "situational",
-    note: "real but conditional/narrowly-scoped number (specific maneuver, weapon, target state, or action) — not expressible without over-applying, per the honesty bar",
+    bucket: "numeric",
+    note: "sneak attack dice (+1d6 at 6th, +1d6 every 4 levels), a precision rider on the attack lines",
   },
   "fighter:venomblade:viper-strike:12": {
     archetypeId: "fighter:venomblade",
@@ -2984,6 +2984,13 @@ export const FIGHTER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
 export const FIGHTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   Record<string, ExtractedArchetypeFeatureEffect>
 > = {
+  "fighter:venomblade:sneak-attack:6": {
+    changes: [c("1 + floor((@class.unlevel - 6) / 4)", "precision.sneakAttack")],
+    detail: (level) => `+${1 + Math.floor((level - 6) / 4)}d6 sneak attack`,
+    confidence: "high",
+    provenance:
+      "At 6th level, a venomblade deals 1d6 additional points of damage to targets within 30 feet that he flanks or that are denied their Dexterity bonus to AC against him. This damage increases by 1d6 every 4 levels beyond 6th.",
+  },
   // Unarmed Fighter's "Tough Guy": DR/— against nonlethal damage always, and
   // against all damage while grappled (pinned is the stricter grapple).
   "fighter:unarmed-fighter:tough-guy:3": {
