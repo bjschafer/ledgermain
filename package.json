@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "knip": "^6.34.0",
-    "oxfmt": "^0.79.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.72.0",
     "typescript": "^7.0.0",
     "wrangler": "^4.107.0"
