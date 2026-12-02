@@ -69,8 +69,8 @@
     "witchPatrons": 61,
     "wizardSchools": 17
   },
-  "dataVersion": "11.11+ec07ea16b5d8",
-  "generatedAt": "2026-11-23T03:02:08+02:00",
+  "dataVersion": "11.11+8d74cff563fc",
+  "generatedAt": "2026-12-01T22:26:35+02:00",
   "hashes": {
     "alchemist-discoveries.json": "812036552c7bd5597c4b65befef2742f755bc7ff6d5e0e9e6aaed2e7ca67948c",
     "arcanist-exploits.json": "0d5bae6d2188c2cee3290cbd5ba55802a2aed6778467b2e284feead0e7c8cdb8",
@@ -137,11 +137,11 @@
   "schemaVersion": 31,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
-    "foundry": "ec07ea16b5d8bbb8586915d4eed050c9f0cdc45c",
+    "foundry": "8d74cff563fc1f73e140c3ab698d10d3c1e836c6",
     "pfContent": "c66bf333cafc451d817ead660473dd01d9846fb3",
     "pfData": "9c9ceab799beec19644fd895c4a3392b8d8463ec"
   },
   "sourceRepo": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git",
-  "sourceSha": "ec07ea16b5d8bbb8586915d4eed050c9f0cdc45c",
+  "sourceSha": "8d74cff563fc1f73e140c3ab698d10d3c1e836c6",
   "systemVersion": "11.11"
 }
