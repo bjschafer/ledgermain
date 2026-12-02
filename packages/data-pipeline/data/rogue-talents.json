@@ -858,7 +858,7 @@
   },
   "expert_cypher": {
     "category": "Use Magic Device Talents",
-    "description": "<p><strong>Expert Cypher:</strong> When the rogue attempts a Use Magic Device check to cast a spell from a scroll, she is treated as though she had the minimum score in the appropriate ability score to cast that spell. A rogue with this ability can attempt a Linguistics check to decipher a single page of text as a full-round_action instead of taking 1 minute as normal. The rogue can choose to add her Intelligence modifier to her Use Magic Device skill checks instead of her Charisma modifier.</p>",
+    "description": "<p><strong>Expert Cypher:</strong> When the rogue attempts a Use Magic Device check to cast a spell from a scroll, she is treated as though she had the minimum score in the appropriate ability score to cast that spell. A rogue with this ability can attempt a Linguistics check to decipher a single page of text as a full-round action instead of taking 1 minute as normal. The rogue can choose to add her Intelligence modifier to her Use Magic Device skill checks instead of her Charisma modifier.</p>",
     "id": "expert_cypher",
     "name": "Expert Cypher",
     "nameSuffix": "(Ex)",
@@ -1010,7 +1010,7 @@
   },
   "fast_picks": {
     "category": "R_Disable Device Talents",
-    "description": "<p><strong>Fast Picks:</strong> A rogue with this talent can use the Disable Device skill to attempt to open a lock as a standard action instead of a full-round_action.</p>",
+    "description": "<p><strong>Fast Picks:</strong> A rogue with this talent can use the Disable Device skill to attempt to open a lock as a standard action instead of a full-round action.</p>",
     "id": "fast_picks",
     "name": "Fast Picks",
     "nameSuffix": "(Ex)",
@@ -1386,7 +1386,7 @@
   },
   "grig_jig": {
     "category": "R_Other Magic-Related Talents",
-    "description": "<p><strong>Grig Jig:</strong> The rogue can weave a bit of old Varisian magic into her footwork, dancing with an infectious passion that compels another nearby to join in. The rogue can target one humanoid within 30 feet and attempt a Perform (dance) check as a full-round_action that does not provoke an attack of opportunity. Her target must succeed at a Will save (DC equal to the rogue's Perform [dance]) or it begins to dance uncontrollably.</p>\n<p>So long as the rogue continues to spend a full-round action dancing each round, the affected target does so as well. If the target is attacked or otherwise in immediate danger while dancing, the effect ends.</p>\n<p>Each round on its turn, the target can attempt an Acrobatics or Perform (dance) check or a Will save (target's choice) against the rogue's Perform (dance) check to end the effect. You can use this ability once per day, plus one additional time per day at 5th level and every 5 rogue levels thereafter. A target who resists the <em>jig</em> can not be affected by the same rogue's <em>jig</em> for 24 hours. The <em>grig jig</em> is a mind-affecting effect. (Prerequisite: Intelligence 12+)</p>",
+    "description": "<p><strong>Grig Jig:</strong> The rogue can weave a bit of old Varisian magic into her footwork, dancing with an infectious passion that compels another nearby to join in. The rogue can target one humanoid within 30 feet and attempt a Perform (dance) check as a full-round action that does not provoke an attack of opportunity. Her target must succeed at a Will save (DC equal to the rogue's Perform [dance]) or it begins to dance uncontrollably.</p>\n<p>So long as the rogue continues to spend a full-round action dancing each round, the affected target does so as well. If the target is attacked or otherwise in immediate danger while dancing, the effect ends.</p>\n<p>Each round on its turn, the target can attempt an Acrobatics or Perform (dance) check or a Will save (target's choice) against the rogue's Perform (dance) check to end the effect. You can use this ability once per day, plus one additional time per day at 5th level and every 5 rogue levels thereafter. A target who resists the <em>jig</em> can not be affected by the same rogue's <em>jig</em> for 24 hours. The <em>grig jig</em> is a mind-affecting effect. (Prerequisite: Intelligence 12+)</p>",
     "id": "grig_jig",
     "name": "Grig Jig",
     "nameSuffix": "(Su)",
@@ -1723,7 +1723,7 @@
   },
   "lasting_poison": {
     "category": "R_Poison Talents",
-    "description": "<p><strong>Lasting Poison:</strong> A rogue with this talent can apply poison to a weapon in such a way that it is effective for two successful attacks instead of one. The poison has a reduced effect, however, and saves made against the poison receive a +2 circumstance bonus. Applying poison in this way requires a full-round_action, or a standard action if the rogue has the swift poison talent.</p>",
+    "description": "<p><strong>Lasting Poison:</strong> A rogue with this talent can apply poison to a weapon in such a way that it is effective for two successful attacks instead of one. The poison has a reduced effect, however, and saves made against the poison receive a +2 circumstance bonus. Applying poison in this way requires a full-round action, or a standard action if the rogue has the swift poison talent.</p>",
     "id": "lasting_poison",
     "name": "Lasting Poison",
     "nameSuffix": "(Ex)",
@@ -1737,7 +1737,7 @@
   },
   "lasting_poison_unchained_rogue": {
     "category": "UR_Poison Talents",
-    "description": "<p><strong>Lasting Poison (Unchained Rogue):</strong> A rogue with this talent can apply poison to a weapon in such a way that it is effective for a number of successful attacks equal to her Dexterity modifier (minimum two) instead of one. This poison has a reduced effect, however, and saves made against the poison gain a +2 circumstance bonus. Applying poison in this way is a full-round_action, or a standard action if the rogue has the swift poison rogue talent.</p>",
+    "description": "<p><strong>Lasting Poison (Unchained Rogue):</strong> A rogue with this talent can apply poison to a weapon in such a way that it is effective for a number of successful attacks equal to her Dexterity modifier (minimum two) instead of one. This poison has a reduced effect, however, and saves made against the poison gain a +2 circumstance bonus. Applying poison in this way is a full-round action, or a standard action if the rogue has the swift poison rogue talent.</p>",
     "id": "lasting_poison_unchained_rogue",
     "name": "Lasting Poison (Unchained Rogue)",
     "nameSuffix": "(Ex)",
@@ -2198,7 +2198,7 @@
   },
   "quick_scrounge": {
     "category": "R_Other Talents",
-    "description": "<p><strong>Quick Scrounge:</strong> The rogue can search a creature, object, or area in half as much time as normal. If her Perception check would normally require a full-round action or less, it becomes one step shorter along the following progression: full-round_action, standard action, move action, swift action, immediate action. This talent has no effect on Perception checks that are attempted as free actions or Perception checks that don't require an action.</p>",
+    "description": "<p><strong>Quick Scrounge:</strong> The rogue can search a creature, object, or area in half as much time as normal. If her Perception check would normally require a full-round action or less, it becomes one step shorter along the following progression: full-round action, standard action, move action, swift action, immediate action. This talent has no effect on Perception checks that are attempted as free actions or Perception checks that don't require an action.</p>",
     "id": "quick_scrounge",
     "name": "Quick Scrounge",
     "sources": [
@@ -3031,7 +3031,7 @@
   },
   "the_whole_time": {
     "category": "Use Magic Device Talents",
-    "description": "<p><strong>The Whole Time:</strong> Mercenaries in the employ of the Aspis Consortium often use <em>wands of invisibility</em> to attack protected targets, then blend into the crowd to escape or disguise the source of the next attack.</p>\n<p>A rogue with this ability is practiced at attacking from magical concealment. He can use spell trigger and spell completion items as if the following spells were on a spell list to which he has access: greater invisibility, invisibility, and vanish.</p>\n<p>Additionally, if the rogue becomes visible as a result of a weapon or spell attack, he can sheathe his weapon as a <strong>free action</strong> and instantly adopt a neutral posture. With a successful Bluff or Disguise check (opposed by witnesses' Sense Motive or Perception checks, whichever is higher), there is no obvious sign that the rogue is the source of the attack (though a lack of any other reasonable candidate can still lead observers to draw the correct conclusion).</p>",
+    "description": "<p><strong>The Whole Time:</strong> Mercenaries in the employ of the Aspis Consortium often use <em>wands of invisibility</em> to attack protected targets, then blend into the crowd to escape or disguise the source of the next attack.</p>\n<p>A rogue with this ability is practiced at attacking from magical concealment. He can use spell trigger and spell completion items as if the following spells were on a spell list to which he has access: greater invisibility, invisibility, and vanish.</p>\n<p>Additionally, if the rogue becomes visible as a result of a weapon or spell attack, he can sheathe his weapon as a free action and instantly adopt a neutral posture. With a successful Bluff or Disguise check (opposed by witnesses' Sense Motive or Perception checks, whichever is higher), there is no obvious sign that the rogue is the source of the attack (though a lack of any other reasonable candidate can still lead observers to draw the correct conclusion).</p>",
     "id": "the_whole_time",
     "name": "The Whole Time",
     "nameSuffix": "(Su)",

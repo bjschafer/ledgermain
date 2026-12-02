@@ -26,9 +26,9 @@ const CROSS_REF_RE = /[‹›«»]/;
 // would miss entirely (1,592 occurrences upstream). The bare form is deliberately
 // NOT extended to `b`/`i`/`em`/`span`: Foundry roll data is full of
 // `@item.level` and `@abilities.str.mod`, which such a pattern would read as a
-// leaked `@i`/`@b` directive.
+// leaked `@i`/`@b` directive. `@SA`/`@MEA`/... are bare action shorthands.
 const INLINE_DIRECTIVE_RE =
-  /@(?:ripple|hll|HL|hl|b|strong|i|em|span|FN|list)\[|@(?:HL|hll|hl|ripple)[A-Za-z][A-Za-z0-9_]*|@FN\d|@[IB]-[A-Za-z0-9]/;
+  /@(?:ripple|hll|HL|hl|b|strong|i|em|span|FN|list)\[|@(?:HL|hll|hl|ripple)[A-Za-z][A-Za-z0-9_]*|@FN\d|@[IB]-[A-Za-z0-9]|@[A-Z]{1,2}A\b/;
 
 /** Every string field that carries rendered prose to a reader. */
 const PROSE_FIELDS = [

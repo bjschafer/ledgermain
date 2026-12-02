@@ -1518,7 +1518,7 @@
     "uuid": "pfdata:rage-power:guarded_stance_stance"
   },
   "hissing_rage": {
-    "description": "<p><strong>Hissing Rage:</strong> (Once per hour)</p>\n<p><strong>Standard action:</strong> Once per hour, the barbarian can spit venom at an adjacent enemy. She must make a touch attack to successfully spit on a foe in this way, but she can also apply this poison as a <strong>swift action</strong> when she hits with a bite attack.</p>\n<p><strong>Hissing Rage Poison:</strong> Bite-contact or injury; <em>save</em> Fort DC 10 + 1/2 the barbarian's level + their Con modifier; <em>frequency</em> 1/round for 6 rounds; <em>effect</em> 1d2 Str damage; <em>cure</em> 2 consecutive saves</p>",
+    "description": "<p><strong>Hissing Rage:</strong> (Once per hour)</p>\n<p><strong>Standard action:</strong> Once per hour, the barbarian can spit venom at an adjacent enemy. She must make a touch attack to successfully spit on a foe in this way, but she can also apply this poison as a swift action when she hits with a bite attack.</p>\n<p><strong>Hissing Rage Poison:</strong> Bite-contact or injury; <em>save</em> Fort DC 10 + 1/2 the barbarian's level + their Con modifier; <em>frequency</em> 1/round for 6 rounds; <em>effect</em> 1d2 Str damage; <em>cure</em> 2 consecutive saves</p>",
     "id": "hissing_rage",
     "name": "Hissing Rage",
     "nameSuffix": "(Su)",

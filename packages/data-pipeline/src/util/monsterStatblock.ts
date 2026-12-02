@@ -926,9 +926,13 @@ function applyStats(
   for (const ability of ABILITY_KEYS) {
     const v = props[ability];
     if (typeof v !== "string") continue;
-    if (/^\d+$/.test(v.trim())) {
-      scores[ability] = parseInt(v, 10);
-    } else if (v.trim() !== "-") {
+    const t = v.trim();
+    // The source spells a nonability (printed "—") as either "-" or 0; no
+    // printed statblock carries a real score of 0.
+    if (t === "-" || t === "0") continue;
+    if (/^\d+$/.test(t)) {
+      scores[ability] = parseInt(t, 10);
+    } else {
       // "- (20 while corporeal)" — printed "—" with a qualifier.
       const m = /^-\s*\((.+)\)$/.exec(v.trim());
       if (m)
@@ -940,10 +944,11 @@ function applyStats(
 
   const bab = text(props.bab);
   if (bab !== undefined) monster.bab = bab;
+  // "x" is the source's spelling of a printed "—" (no CMB/CMD at all).
   const cmb = text(props.cmb);
-  if (cmb !== undefined) monster.cmb = cmb;
+  if (cmb !== undefined) monster.cmb = cmb === "x" ? "-" : cmb;
   const cmd = text(props.cmd);
-  if (cmd !== undefined) monster.cmd = cmd;
+  if (cmd !== undefined) monster.cmd = cmd === "x" ? "-" : cmd;
 
   if (typeof props.feats === "string") monster.feats = renderFeats(props.feats, footnotes);
   if (typeof props.skills === "string") monster.skills = renderSkills(props.skills);

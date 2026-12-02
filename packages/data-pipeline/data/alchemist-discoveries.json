@@ -598,7 +598,7 @@
   },
   "explosive_bomb": {
     "category": "Primary Bomb Discoveries",
-    "description": "<p><strong>Explosive Bomb:</strong> The alchemist's bombs now have a splash radius of 10 feet rather than 5 feet. Creatures that take a direct hit from an <em>explosive bomb</em> catch fire, taking 1d6 points of fire damage each round until the fire is extinguished. Extinguishing the flames is a full-round_action that requires a Reflex save. Rolling on the ground provides the target with a +2 to the save. Dousing the target with at least 2 gallons of water automatically extinguishes the flames.</p>",
+    "description": "<p><strong>Explosive Bomb:</strong> The alchemist's bombs now have a splash radius of 10 feet rather than 5 feet. Creatures that take a direct hit from an <em>explosive bomb</em> catch fire, taking 1d6 points of fire damage each round until the fire is extinguished. Extinguishing the flames is a full-round action that requires a Reflex save. Rolling on the ground provides the target with a +2 to the save. Dousing the target with at least 2 gallons of water automatically extinguishes the flames.</p>",
     "id": "explosive_bomb",
     "name": "Explosive Bomb",
     "sources": [
@@ -1156,7 +1156,7 @@
   },
   "jury_rigged_bomb": {
     "category": "Primary Bomb Discoveries",
-    "description": "<p><strong>Jury-Rigged Bomb:</strong> Unlike normal bombs, <em>jury-rigged bombs</em> can be created from whatever materials the alchemist has on hand; this makes them particularly handy in situations where the alchemist might find himself imprisoned or stripped of his equipment. <em>Jury-rigged bombs</em> can be crafted and thrown as a swift action (this counts against the alchemist's daily use of bombs), and they deal only 1d4 points of damage + additional damage equal to half the alchemist's Intelligence modifier on a direct hit. This damage increases by 1d4 at 3rd level and every 2 levels thereafter. Despite being useful in a pinch, <em>jury-rigged bombs</em> are nonetheless crudely crafted and highly unstable; if the alchemist's attack roll results in a natural 1, the bomb explodes as he is creating it, and he takes damage as if he had taken a direct hit. (Prerequisite: 4th-level alchemist)</p>",
+    "description": "<p><strong>Jury-Rigged Bomb:</strong> Unlike normal bombs, <em>jury-rigged bombs</em> can be created from whatever materials the alchemist has on hand; this makes them particularly handy in situations where the alchemist might find himself imprisoned or stripped of his equipment. <em>Swift action:</em> <em>Jury-rigged bombs</em> can be crafted and thrown as a swift action (this counts against the alchemist's daily use of bombs), and they deal only 1d4 points of damage + additional damage equal to half the alchemist's Intelligence modifier on a direct hit. This damage increases by 1d4 at 3rd level and every 2 levels thereafter. Despite being useful in a pinch, <em>jury-rigged bombs</em> are nonetheless crudely crafted and highly unstable; if the alchemist's attack roll results in a natural 1, the bomb explodes as he is creating it, and he takes damage as if he had taken a direct hit. (Prerequisite: 4th-level alchemist)</p>",
     "id": "jury_rigged_bomb",
     "name": "Jury-Rigged Bomb",
     "sources": [
@@ -1704,7 +1704,7 @@
   },
   "siege_bomb": {
     "category": "Primary Bomb Discoveries",
-    "description": "<p><strong>Siege Bomb:</strong> <em>Standard action:</em> The alchemist infuses a single piece of ammunition on a loaded siege weapon with the power of his bomb. As long as the siege engine with this ammunition is fired before the start of the alchemist's next turn, the ammunition does damage normally, and also deals the damage of the alchemist's bomb. The splash radius of the bomb effect is 20 feet rather than 5 feet.</p>\n<p>Creatures that take the bomb's damage (either direct damage or splash damage), take 1d6 points of fire damage each round until the fire is extinguished. Extinguishing the flames is a full-round_action that requires a Reflex save. Rolling on the ground provides the target with a +2 bonus on the save. Dousing the target with at least 2 gallons of water automatically extinguishes the flames. (Prerequisite: 12th-level alchemist, explosive bomb)</p>",
+    "description": "<p><strong>Siege Bomb:</strong> <em>Standard action:</em> The alchemist infuses a single piece of ammunition on a loaded siege weapon with the power of his bomb. As long as the siege engine with this ammunition is fired before the start of the alchemist's next turn, the ammunition does damage normally, and also deals the damage of the alchemist's bomb. The splash radius of the bomb effect is 20 feet rather than 5 feet.</p>\n<p>Creatures that take the bomb's damage (either direct damage or splash damage), take 1d6 points of fire damage each round until the fire is extinguished. Extinguishing the flames is a full-round action that requires a Reflex save. Rolling on the ground provides the target with a +2 bonus on the save. Dousing the target with at least 2 gallons of water automatically extinguishes the flames. (Prerequisite: 12th-level alchemist, explosive bomb)</p>",
     "id": "siege_bomb",
     "level": 1,
     "name": "Siege Bomb",
