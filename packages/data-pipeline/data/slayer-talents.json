@@ -43,7 +43,7 @@
   },
   "assassinate": {
     "category": "Advanced Slayer Talents",
-    "description": "<p><strong>Assassinate:</strong> A slayer with this advanced talent can kill foes that are unable to defend themselves. To attempt to assassinate a target, the slayer must first study his target for 1 round as a @SA. On the following round, if the slayer makes a sneak attack against the target and that target is denied its Dexterity bonus to AC, the sneak attack has the additional effect of possibly killing the target. This attempt automatically fails if the target recognizes the slayer as an enemy.</p>\n<p>If the sneak attack is successful, the target must attempt a Fortitude saving throw with a DC equal to 10 + 1/2 the slayer's level + the slayer's Intelligence modifier. If the target fails this save, it dies; otherwise, the target takes the sneak attack damage as normal and is then immune to that slayer's <em>assassinate</em> ability for 24 hours.</p>",
+    "description": "<p><strong>Assassinate:</strong> A slayer with this advanced talent can kill foes that are unable to defend themselves. To attempt to assassinate a target, the slayer must first study his target for 1 round as a standard action. On the following round, if the slayer makes a sneak attack against the target and that target is denied its Dexterity bonus to AC, the sneak attack has the additional effect of possibly killing the target. This attempt automatically fails if the target recognizes the slayer as an enemy.</p>\n<p>If the sneak attack is successful, the target must attempt a Fortitude saving throw with a DC equal to 10 + 1/2 the slayer's level + the slayer's Intelligence modifier. If the target fails this save, it dies; otherwise, the target takes the sneak attack damage as normal and is then immune to that slayer's <em>assassinate</em> ability for 24 hours.</p>",
     "id": "assassinate",
     "name": "Assassinate",
     "nameSuffix": "(Ex)",
@@ -488,7 +488,7 @@
   },
   "studied_ally": {
     "category": "Studied Target Talents",
-    "description": "<p><strong>Studied Ally:</strong> <em>Move action:</em> The slayer can study an ally or friendly creature he can see. The slayer gains a +1 bonus on checks and attack rolls to use the aid another action to help with that ally's skill checks, attacks, or AC. This bonus increases at the same rate as a slayer's <em>studied target</em> bonus. At 7th level: A slayer can study an ally as a move or @WA. A slayer's <em>studied ally</em> counts against the number of <em>studied targets</em> he can have active at once.</p>",
+    "description": "<p><strong>Studied Ally:</strong> <em>Move action:</em> The slayer can study an ally or friendly creature he can see. The slayer gains a +1 bonus on checks and attack rolls to use the aid another action to help with that ally's skill checks, attacks, or AC. This bonus increases at the same rate as a slayer's <em>studied target</em> bonus. At 7th level: A slayer can study an ally as a move or swift action. A slayer's <em>studied ally</em> counts against the number of <em>studied targets</em> he can have active at once.</p>",
     "id": "studied_ally",
     "name": "Studied Ally",
     "nameSuffix": "(Ex)",

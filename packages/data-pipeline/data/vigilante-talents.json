@@ -1,7 +1,7 @@
 {
   "animal_patron": {
     "category": "Other Talents",
-    "description": "<p><strong>Animal Patron:</strong> The vigilante gains the benefits of one minor shifter aspect for a number of minutes per day equal to 1 + half his vigilante level. He can shift into this minor aspect as a @WA. (Prerequisite: 5th-level vigilante)</p>",
+    "description": "<p><strong>Animal Patron:</strong> The vigilante gains the benefits of one minor shifter aspect for a number of minutes per day equal to 1 + half his vigilante level. He can shift into this minor aspect as a swift action. (Prerequisite: 5th-level vigilante)</p>",
     "id": "animal_patron",
     "name": "Animal Patron",
     "nameSuffix": "(Ex)",
@@ -140,7 +140,7 @@
   },
   "concealed_strike": {
     "category": "Other Talents",
-    "description": "<p><strong>Concealed Strike:</strong> Whenever the vigilante attacks an opponent with a concealed weapon that his target wasn't aware of, he can attempt a Bluff check to feint that opponent as a @MA. If he has the Improved Feint feat, he attempts this check as a @FA instead. (Prerequisite: 6th-level vigilante)</p>",
+    "description": "<p><strong>Concealed Strike:</strong> Whenever the vigilante attacks an opponent with a concealed weapon that his target wasn't aware of, he can attempt a Bluff check to feint that opponent as a move action. If he has the Improved Feint feat, he attempts this check as a free action instead. (Prerequisite: 6th-level vigilante)</p>",
     "id": "concealed_strike",
     "name": "Concealed Strike",
     "nameSuffix": "(Ex)",
@@ -154,7 +154,7 @@
   },
   "cunning_feint": {
     "category": "Other Talents",
-    "description": "<p><strong>Cunning Feint:</strong> The vigilante can feint as a @MA or in place of his first attack during a full attack. At 8th level: When the vigilante successfully feints, the opponent is denied its Dexterity bonus to AC against all attacks until the vigilante's next turn.</p>",
+    "description": "<p><strong>Cunning Feint:</strong> The vigilante can feint as a move action or in place of his first attack during a full attack. At 8th level: When the vigilante successfully feints, the opponent is denied its Dexterity bonus to AC against all attacks until the vigilante's next turn.</p>",
     "id": "cunning_feint",
     "name": "Cunning Feint",
     "nameSuffix": "(Ex)",
@@ -168,7 +168,7 @@
   },
   "deceitful_trick": {
     "category": "Other Talents",
-    "description": "<p><strong>Deceitful Trick:</strong> The vigilante can perform a dirty trick combat maneuver in place of his first attack during a full attack. He can take a -4 penalty on his check in order to inflict two different conditions on his foe if he succeeds at his check. If the vigilante is successful, the target can remove both conditions as a @SA. (Prerequisite: Greater Dirty Trick, Improved Dirty Trick)</p>",
+    "description": "<p><strong>Deceitful Trick:</strong> The vigilante can perform a dirty trick combat maneuver in place of his first attack during a full attack. He can take a -4 penalty on his check in order to inflict two different conditions on his foe if he succeeds at his check. If the vigilante is successful, the target can remove both conditions as a standard action. (Prerequisite: Greater Dirty Trick, Improved Dirty Trick)</p>",
     "id": "deceitful_trick",
     "name": "Deceitful Trick",
     "sources": [
@@ -321,7 +321,7 @@
   },
   "inspired_vigilante": {
     "category": "Other Talents",
-    "description": "<p><strong>Inspired Vigilante:</strong> The vigilante's powers of deduction are far beyond the norm. This ability functions similarly to the investigator's <em>inspiration</em> ability, but the vigilante's <em>inspiration pool</em> is equal to his class level (do not add his Intelligence modifier), the vigilante can never use this ability without expending a use of <em>inspiration,</em> and it doesn't count as <em>inspiration</em> for any effects that interact with or require the <em>inspiration</em> class feature.</p>\n<p><strong>Inspiration (Ex):</strong> Relevant text from the investigator class ability. <em>Free action:</em> You can expend one use of inspiration from your pool to add 1d6 to the result of a check, including any on which you take 10 or 20. This choice is made after the check is rolled and before the results are revealed. You have an inspiration pool equal to half your level. Your inspiration pool refreshes each day, typically after you get a restful night's sleep. Using inspiration on attack rolls and saving throws costs two uses of inspiration each time. In the case of saving throws, using inspiration is an @IA. (You can only use inspiration once per check or roll.)</p>",
+    "description": "<p><strong>Inspired Vigilante:</strong> The vigilante's powers of deduction are far beyond the norm. This ability functions similarly to the investigator's <em>inspiration</em> ability, but the vigilante's <em>inspiration pool</em> is equal to his class level (do not add his Intelligence modifier), the vigilante can never use this ability without expending a use of <em>inspiration,</em> and it doesn't count as <em>inspiration</em> for any effects that interact with or require the <em>inspiration</em> class feature.</p>\n<p><strong>Inspiration (Ex):</strong> Relevant text from the investigator class ability. <em>Free action:</em> You can expend one use of inspiration from your pool to add 1d6 to the result of a check, including any on which you take 10 or 20. This choice is made after the check is rolled and before the results are revealed. You have an inspiration pool equal to half your level. Your inspiration pool refreshes each day, typically after you get a restful night's sleep. Using inspiration on attack rolls and saving throws costs two uses of inspiration each time. In the case of saving throws, using inspiration is an immediate action. (You can only use inspiration once per check or roll.)</p>",
     "id": "inspired_vigilante",
     "name": "Inspired Vigilante",
     "nameSuffix": "(Ex)",
@@ -533,7 +533,7 @@
   },
   "nothing_can_stop_me": {
     "category": "Avenger Talents",
-    "description": "<p><strong>Nothing Can Stop Me:</strong> Once per round, while the vigilante is moving, he can make one attack as a @FA against an unattended object in the way of his path, such as a door or table. If his attack deals enough damage to destroy the object, he can continue to move. If he doesn't destroy the object, his move ends. This attack is made as part of his @MA and doesn't count against his attacks this round. If his attack inadvertently targets a creature (such as a mimic), it automatically misses and his move ends (although he can still attack the creature as normal at the end of his movement).</p>",
+    "description": "<p><strong>Nothing Can Stop Me:</strong> Once per round, while the vigilante is moving, he can make one attack as a free action against an unattended object in the way of his path, such as a door or table. If his attack deals enough damage to destroy the object, he can continue to move. If he doesn't destroy the object, his move ends. This attack is made as part of his move action and doesn't count against his attacks this round. If his attack inadvertently targets a creature (such as a mimic), it automatically misses and his move ends (although he can still attack the creature as normal at the end of his movement).</p>",
     "id": "nothing_can_stop_me",
     "name": "Nothing Can Stop Me",
     "nameSuffix": "(Ex)",
@@ -618,7 +618,7 @@
   },
   "racial_paragon": {
     "category": "Other Talents",
-    "description": "<p><strong>Racial Paragon:</strong> <em>Move action:</em> The vigilante can gain the benefit of a feat with a racial prerequisite he meets but doesn't have. This effect lasts for 1 minute. The vigilante must meet all the feat's prerequisites. The vigilante can use this ability again before the duration expires to replace a previous racial feat with another choice.</p>\n<p>If a feat temporarily gained in this way has a daily use limitation, any uses of that feat while using this ability count toward that feat's daily limit. This vigilante talent can be selected multiple times. Each time it is selected after the first, the vigilante can use this ability to gain the benefits of one additional racial feat at the same time, or to reduce the action required to activate this talent by one step (a move action becomes a @WA, a swift action becomes a @FA, and a free action becomes an @IA).</p>\n<p>If the vigilante chooses to gain the benefits of multiple feats, the feats selected must share the same racial prerequisite. He can use one of these feats to meet a prerequisite of a second feat; doing so means he cannot replace a feat currently fulfilling another's prerequisite without also replacing those feats that require it. Each individual feat selected counts toward his daily uses of this ability. (3 + half his vigilante level times/day (minimum 4))</p>",
+    "description": "<p><strong>Racial Paragon:</strong> <em>Move action:</em> The vigilante can gain the benefit of a feat with a racial prerequisite he meets but doesn't have. This effect lasts for 1 minute. The vigilante must meet all the feat's prerequisites. The vigilante can use this ability again before the duration expires to replace a previous racial feat with another choice.</p>\n<p>If a feat temporarily gained in this way has a daily use limitation, any uses of that feat while using this ability count toward that feat's daily limit. This vigilante talent can be selected multiple times. Each time it is selected after the first, the vigilante can use this ability to gain the benefits of one additional racial feat at the same time, or to reduce the action required to activate this talent by one step (a move action becomes a swift action, a swift action becomes a free action, and a free action becomes an immediate action).</p>\n<p>If the vigilante chooses to gain the benefits of multiple feats, the feats selected must share the same racial prerequisite. He can use one of these feats to meet a prerequisite of a second feat; doing so means he cannot replace a feat currently fulfilling another's prerequisite without also replacing those feats that require it. Each individual feat selected counts toward his daily uses of this ability. (3 + half his vigilante level times/day (minimum 4))</p>",
     "id": "racial_paragon",
     "name": "Racial Paragon",
     "sources": [
@@ -940,7 +940,7 @@
   },
   "team_player": {
     "category": "Other Talents",
-    "description": "<p><strong>Team Player:</strong> The vigilante gains Swift Aid as a bonus feat, ignoring its prerequisites. Additionally, the vigilante can use the feat as a @SA, in which case it applies to every ally adjacent to the vigilante. At 10th level: The vigilante can increase the bonus provided to one ally by this feat to +2 by using the aid another action as a @MA rather than as a swift action.</p>",
+    "description": "<p><strong>Team Player:</strong> The vigilante gains Swift Aid as a bonus feat, ignoring its prerequisites. Additionally, the vigilante can use the feat as a standard action, in which case it applies to every ally adjacent to the vigilante. At 10th level: The vigilante can increase the bonus provided to one ally by this feat to +2 by using the aid another action as a move action rather than as a swift action.</p>",
     "id": "team_player",
     "name": "Team Player",
     "nameSuffix": "(Ex)",
@@ -1014,7 +1014,7 @@
   },
   "unexpected_strike": {
     "category": "Other Talents",
-    "description": "<p><strong>Unexpected Strike:</strong> The vigilante gains Quick Draw as a bonus feat. At 8th level: He can draw hidden weapons as a @WA (instead of a move action).</p>",
+    "description": "<p><strong>Unexpected Strike:</strong> The vigilante gains Quick Draw as a bonus feat. At 8th level: He can draw hidden weapons as a swift action (instead of a move action).</p>",
     "id": "unexpected_strike",
     "name": "Unexpected Strike",
     "nameSuffix": "(Ex)",

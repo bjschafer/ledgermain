@@ -65,7 +65,7 @@
   },
   "assassinate": {
     "category": "Master Sneak Attack Trick",
-    "description": "<p><strong>Assassinate:</strong> A ninja with this master trick can kill foes that are unable to defend themselves. To attempt to <em>assassinate</em> a target, the ninja must first study her target for 1 round as a @SA.</p>\n<p>On the following round, if the ninja makes a sneak attack against the target and the target is denied its Dexterity bonus to AC, the sneak attack has the additional effect of possibly killing the target. This attempt automatically fails if the target recognizes the ninja as an enemy.</p>\n<p>If the sneak attack is successful and the target of this attack fails a Fortitude save, it dies. The DC of this save is equal to 10 + 1/2 the ninja's level + the ninja's Charisma modifier.</p>\n<p>If the save is successful, the target still takes the sneak attack damage as normal, but it is immune to that ninja's <em>assassinate</em> ability for 1 day.</p>",
+    "description": "<p><strong>Assassinate:</strong> A ninja with this master trick can kill foes that are unable to defend themselves. To attempt to <em>assassinate</em> a target, the ninja must first study her target for 1 round as a standard action.</p>\n<p>On the following round, if the ninja makes a sneak attack against the target and the target is denied its Dexterity bonus to AC, the sneak attack has the additional effect of possibly killing the target. This attempt automatically fails if the target recognizes the ninja as an enemy.</p>\n<p>If the sneak attack is successful and the target of this attack fails a Fortitude save, it dies. The DC of this save is equal to 10 + 1/2 the ninja's level + the ninja's Charisma modifier.</p>\n<p>If the save is successful, the target still takes the sneak attack damage as normal, but it is immune to that ninja's <em>assassinate</em> ability for 1 day.</p>",
     "id": "assassinate",
     "name": "Assassinate",
     "nameSuffix": "(Ex)",
@@ -104,7 +104,7 @@
   },
   "blood_debt": {
     "category": "Ninja Ki Tricks",
-    "description": "<p><strong>Blood Debt:</strong> A ninja with this ability gains In Harm's Way as a bonus feat, even if she doesn't meet the prerequisites. When the ninja intercepts an attack using this feat, she can spend 1 ki point to impose a <em>blood debt</em> on the aided ally. The ninja's ki pool is reduced by 1 until she ends this effect, which she may do as an @IA. If the ninja ends the <em>blood debt</em> in response to a successful attack against her by a creature the indebted ally threatens, the ally (who must be willing) takes full damage from that attack and any associated effects instead of the ninja.</p>",
+    "description": "<p><strong>Blood Debt:</strong> A ninja with this ability gains In Harm's Way as a bonus feat, even if she doesn't meet the prerequisites. When the ninja intercepts an attack using this feat, she can spend 1 ki point to impose a <em>blood debt</em> on the aided ally. The ninja's ki pool is reduced by 1 until she ends this effect, which she may do as an immediate action. If the ninja ends the <em>blood debt</em> in response to a successful attack against her by a creature the indebted ally threatens, the ally (who must be willing) takes full damage from that attack and any associated effects instead of the ninja.</p>",
     "id": "blood_debt",
     "name": "Blood Debt",
     "nameSuffix": "(Su)",
@@ -157,7 +157,7 @@
   },
   "darkvision": {
     "category": "Ninja Ki Tricks",
-    "description": "<p><strong>Darkvision:</strong> This trick allows the ninja to use her ki to enhance her sight, granting <em>darkvision</em> out to a range of 60 feet. Using this trick is a @SA that costs 1 ki point. The enhanced senses last for 1 hour.</p>",
+    "description": "<p><strong>Darkvision:</strong> This trick allows the ninja to use her ki to enhance her sight, granting <em>darkvision</em> out to a range of 60 feet. Using this trick is a standard action that costs 1 ki point. The enhanced senses last for 1 hour.</p>",
     "id": "darkvision",
     "name": "Darkvision",
     "nameSuffix": "(Su)",
@@ -196,7 +196,7 @@
   },
   "deep_cover": {
     "category": "Master Ki Tricks",
-    "description": "<p><strong>Deep Cover:</strong> A ninja with this trick gains the <em>dual identity</em> and <em>seamless guise</em> class feature as a vigilante, except that the ninja can spend 1 ki point to change identities as a @MA. The ninja's identities are referred to as social and ninja, rather than social and vigilante.</p>",
+    "description": "<p><strong>Deep Cover:</strong> A ninja with this trick gains the <em>dual identity</em> and <em>seamless guise</em> class feature as a vigilante, except that the ninja can spend 1 ki point to change identities as a move action. The ninja's identities are referred to as social and ninja, rather than social and vigilante.</p>",
     "id": "deep_cover",
     "name": "Deep Cover",
     "nameSuffix": "(Ex)",
@@ -313,7 +313,7 @@
   },
   "fractured_mirror": {
     "category": "Master Improved Tricks",
-    "description": "<p><strong>Fractured Mirror:</strong> By sending phantom selves across the battlefield, one may fight as many. When a ninja with this trick uses the <em>shadow clone</em> ninja trick, she gains an additional clone for every 3 ninja levels she has, to a maximum of eight clones.</p>\n<p>In addition, while she has <em>shadow clones</em> deployed, the ninja can cause any number of her clones to split from herself as part of a @MA. The <em>shadow clones</em> move up to the ninja's speed at her will each time she uses a move action to move. <em>Shadow clones</em> separated in this way are not considered part of the <em>shadow clone</em> trick until they return to the ninja's square, though they can still be destroyed while separated. <em>Shadow clones</em> separated from the ninja have an AC equal to the ninja's AC - 5 and cannot take any actions, though they can provide flanking. <em>Shadow clones</em> do not occupy any space and a creature can freely enter a <em>shadow clone's</em> square. (Prerequisite: Shadow clone)</p>",
+    "description": "<p><strong>Fractured Mirror:</strong> By sending phantom selves across the battlefield, one may fight as many. When a ninja with this trick uses the <em>shadow clone</em> ninja trick, she gains an additional clone for every 3 ninja levels she has, to a maximum of eight clones.</p>\n<p>In addition, while she has <em>shadow clones</em> deployed, the ninja can cause any number of her clones to split from herself as part of a move action. The <em>shadow clones</em> move up to the ninja's speed at her will each time she uses a move action to move. <em>Shadow clones</em> separated in this way are not considered part of the <em>shadow clone</em> trick until they return to the ninja's square, though they can still be destroyed while separated. <em>Shadow clones</em> separated from the ninja have an AC equal to the ninja's AC - 5 and cannot take any actions, though they can provide flanking. <em>Shadow clones</em> do not occupy any space and a creature can freely enter a <em>shadow clone's</em> square. (Prerequisite: Shadow clone)</p>",
     "id": "fractured_mirror",
     "name": "Fractured Mirror",
     "nameSuffix": "(Su)",
@@ -365,7 +365,7 @@
   },
   "hidden_weapons": {
     "category": "Other Ninja Tricks",
-    "description": "<p><strong>Hidden Weapons:</strong> A ninja with this ability can easily conceal weapons on her body. The ninja adds her level on opposed Sleight of Hand checks made to conceal a weapon. In addition, she can draw hidden weapons as a @MA, instead of as a standard action.</p>",
+    "description": "<p><strong>Hidden Weapons:</strong> A ninja with this ability can easily conceal weapons on her body. The ninja adds her level on opposed Sleight of Hand checks made to conceal a weapon. In addition, she can draw hidden weapons as a move action, instead of as a standard action.</p>",
     "id": "hidden_weapons",
     "name": "Hidden Weapons",
     "nameSuffix": "(Ex)",
@@ -470,7 +470,7 @@
   },
   "ki_venom": {
     "category": "Ninja Ki Tricks",
-    "description": "<p><strong>Ki Venom:</strong> A ninja with this trick knows how to make poisons from innocuous herbs or minerals. The ninja can spend additional ki as part of the process of creating the <em>ki venom</em> to improve the venom in one or more of the following ways: spend 1 ki point to increase the damage die to a d6, spend 1 ki point to change the ability damage dealt to Intelligence, Wisdom, or Charisma damage, or spend 1 ki point to increase the number of saves required to cure the poison by 1.</p>\n<p>Creating <em>ki venom</em> is a @RA that costs 1 ki point. The poison lasts for 24 hours before becoming inert. The poison deals either Strength or Dexterity damage, chosen when the venom is created.</p>\n<p><strong>Ki Venom:</strong> Poison; injury; <em>save</em> Fort DC 10 + 1/2 the ninja's level + their Cha modifier; <em>frequency</em> 1/round for a number of rounds equal to the ninja's Charisma modifier; <em>effect</em> 1d4 Str damage or 1d4 Dex damage; <em>cure</em> 1 save</p>",
+    "description": "<p><strong>Ki Venom:</strong> A ninja with this trick knows how to make poisons from innocuous herbs or minerals. The ninja can spend additional ki as part of the process of creating the <em>ki venom</em> to improve the venom in one or more of the following ways: spend 1 ki point to increase the damage die to a d6, spend 1 ki point to change the ability damage dealt to Intelligence, Wisdom, or Charisma damage, or spend 1 ki point to increase the number of saves required to cure the poison by 1.</p>\n<p>Creating <em>ki venom</em> is a full-round action that costs 1 ki point. The poison lasts for 24 hours before becoming inert. The poison deals either Strength or Dexterity damage, chosen when the venom is created.</p>\n<p><strong>Ki Venom:</strong> Poison; injury; <em>save</em> Fort DC 10 + 1/2 the ninja's level + their Cha modifier; <em>frequency</em> 1/round for a number of rounds equal to the ninja's Charisma modifier; <em>effect</em> 1d4 Str damage or 1d4 Dex damage; <em>cure</em> 1 save</p>",
     "id": "ki_venom",
     "name": "Ki Venom",
     "nameSuffix": "(Ex)",
@@ -729,7 +729,7 @@
   },
   "swift_poisoner": {
     "category": "Other Ninja Tricks",
-    "description": "<p><strong>Swift Poisoner:</strong> A ninja with this trick can apply a dose of poison to a weapon as a @WA.</p>",
+    "description": "<p><strong>Swift Poisoner:</strong> A ninja with this trick can apply a dose of poison to a weapon as a swift action.</p>",
     "id": "swift_poisoner",
     "name": "Swift Poisoner",
     "nameSuffix": "(Ex)",

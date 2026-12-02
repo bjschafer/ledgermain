@@ -182,7 +182,7 @@
     "uuid": "pfdata:rage-power:bestial_flyer"
   },
   "bestial_leaper": {
-    "description": "<p><strong>Bestial Leaper:</strong> While <em>raging,</em> the barbarian can take a @MA to move and can take her normal @SA at any point during the move. (Prerequisite: 6th-level barbarian, raging leaper)</p>",
+    "description": "<p><strong>Bestial Leaper:</strong> While <em>raging,</em> the barbarian can take a move action to move and can take her normal standard action at any point during the move. (Prerequisite: 6th-level barbarian, raging leaper)</p>",
     "id": "bestial_leaper",
     "level": 1,
     "name": "Bestial Leaper",
@@ -561,7 +561,7 @@
   },
   "dragon_totem_wings": {
     "category": "Totem",
-    "description": "<p><strong>Dragon Totem Wings:</strong> When a barbarian selects this rage power, Fly (Dex) becomes a class skill for her. <em>Standard action:</em> While <em>raging</em> and wearing medium or lighter armor, the barbarian can manifest a pair of spiritual dragon wings that grant her a fly speed equal to her base speed (average maneuverability). She can expend 2 rounds of her <em>rage</em> to instead use an @IA to gain this fly speed. She can end her fly speed at any time, even when it is not her turn. Each round she spends <em>raging</em> and flying counts as 2 rounds of <em>rage.</em> Her ability to fly ends automatically when she ceases <em>raging.</em> (Prerequisite: Dragon totem, dragon totem resilience, 10th-level barbarian)</p>",
+    "description": "<p><strong>Dragon Totem Wings:</strong> When a barbarian selects this rage power, Fly (Dex) becomes a class skill for her. <em>Standard action:</em> While <em>raging</em> and wearing medium or lighter armor, the barbarian can manifest a pair of spiritual dragon wings that grant her a fly speed equal to her base speed (average maneuverability). She can expend 2 rounds of her <em>rage</em> to instead use an immediate action to gain this fly speed. She can end her fly speed at any time, even when it is not her turn. Each round she spends <em>raging</em> and flying counts as 2 rounds of <em>rage.</em> Her ability to fly ends automatically when she ceases <em>raging.</em> (Prerequisite: Dragon totem, dragon totem resilience, 10th-level barbarian)</p>",
     "id": "dragon_totem_wings",
     "level": 2,
     "name": "Dragon Totem Wings",
@@ -967,7 +967,7 @@
   },
   "greater_air_totem": {
     "category": "Totem",
-    "description": "<p><strong>Greater Air Totem:</strong> While <em>raging,</em> the barbarian is surrounded by an aura of howling winds. Creatures attempting to cast spells while adjacent to the barbarian must succeed at a concentration check (DC 15 + spell level), and ranged attack rolls against the barbarian take a -4 penalty.</p>\n<p>Creatures smaller than the barbarian that attack the barbarian in melee with a natural weapon or touch attack must succeed at a Fortitude save (DC 10 + 1/2 the barbarian's level + the barbarian's Constitution modifier) or the attack fails and the creature is flung back 5 feet and knocked prone. The barbarian can suspend this aura as a @FA. (Prerequisite: 10th-level barbarian, air totem)</p>",
+    "description": "<p><strong>Greater Air Totem:</strong> While <em>raging,</em> the barbarian is surrounded by an aura of howling winds. Creatures attempting to cast spells while adjacent to the barbarian must succeed at a concentration check (DC 15 + spell level), and ranged attack rolls against the barbarian take a -4 penalty.</p>\n<p>Creatures smaller than the barbarian that attack the barbarian in melee with a natural weapon or touch attack must succeed at a Fortitude save (DC 10 + 1/2 the barbarian's level + the barbarian's Constitution modifier) or the attack fails and the creature is flung back 5 feet and knocked prone. The barbarian can suspend this aura as a free action. (Prerequisite: 10th-level barbarian, air totem)</p>",
     "id": "greater_air_totem",
     "level": 2,
     "name": "Greater Air Totem",
@@ -1237,7 +1237,7 @@
     "uuid": "pfdata:rage-power:greater_ferocious_mount"
   },
   "greater_ferocious_trample": {
-    "description": "<p><strong>Greater Ferocious Trample:</strong> A barbarian's mount can affect creatures up to its own size with its <em>ferocious trample.</em> In addition, it can make an overrun combat maneuver check as a @FA against a creature that fails its Reflex save (or chooses not to save in order to take an attack of opportunity) against its trample. (Prerequisite: 12th-level barbarian, ferocious trample)</p>",
+    "description": "<p><strong>Greater Ferocious Trample:</strong> A barbarian's mount can affect creatures up to its own size with its <em>ferocious trample.</em> In addition, it can make an overrun combat maneuver check as a free action against a creature that fails its Reflex save (or chooses not to save in order to take an attack of opportunity) against its trample. (Prerequisite: 12th-level barbarian, ferocious trample)</p>",
     "id": "greater_ferocious_trample",
     "level": 2,
     "name": "Greater Ferocious Trample",
@@ -1279,7 +1279,7 @@
   },
   "greater_fire_totem": {
     "category": "Totem",
-    "description": "<p><strong>Greater Fire Totem:</strong> While <em>raging,</em> the barbarian can envelope herself in a cloud of smoke that fills a 10-foot-radius sphere and follows her as she moves. Creatures in the affected area must succeed at Fortitude saves each round or suffer the effects of breathing heavy smoke. The barbarian is immune to the smoke's effects, including vision obstruction. She can end this smoke as a @FA, or it can be dispersed by wind in the same manner as a fog cloud spell. (Prerequisite: 10th-level barbarian, fire totem)</p>",
+    "description": "<p><strong>Greater Fire Totem:</strong> While <em>raging,</em> the barbarian can envelope herself in a cloud of smoke that fills a 10-foot-radius sphere and follows her as she moves. Creatures in the affected area must succeed at Fortitude saves each round or suffer the effects of breathing heavy smoke. The barbarian is immune to the smoke's effects, including vision obstruction. She can end this smoke as a free action, or it can be dispersed by wind in the same manner as a fog cloud spell. (Prerequisite: 10th-level barbarian, fire totem)</p>",
     "id": "greater_fire_totem",
     "level": 2,
     "name": "Greater Fire Totem",
@@ -1518,7 +1518,7 @@
     "uuid": "pfdata:rage-power:guarded_stance_stance"
   },
   "hissing_rage": {
-    "description": "<p><strong>Hissing Rage:</strong> (Once per hour)</p>\n<p><strong>Standard action:</strong> Once per hour, the barbarian can spit venom at an adjacent enemy. She must make a touch attack to successfully spit on a foe in this way, but she can also apply this poison as a @WA when she hits with a bite attack.</p>\n<p><strong>Hissing Rage Poison:</strong> Bite-contact or injury; <em>save</em> Fort DC 10 + 1/2 the barbarian's level + their Con modifier; <em>frequency</em> 1/round for 6 rounds; <em>effect</em> 1d2 Str damage; <em>cure</em> 2 consecutive saves</p>",
+    "description": "<p><strong>Hissing Rage:</strong> (Once per hour)</p>\n<p><strong>Standard action:</strong> Once per hour, the barbarian can spit venom at an adjacent enemy. She must make a touch attack to successfully spit on a foe in this way, but she can also apply this poison as a swift action when she hits with a bite attack.</p>\n<p><strong>Hissing Rage Poison:</strong> Bite-contact or injury; <em>save</em> Fort DC 10 + 1/2 the barbarian's level + their Con modifier; <em>frequency</em> 1/round for 6 rounds; <em>effect</em> 1d2 Str damage; <em>cure</em> 2 consecutive saves</p>",
     "id": "hissing_rage",
     "name": "Hissing Rage",
     "nameSuffix": "(Su)",
@@ -2353,7 +2353,7 @@
     "uuid": "pfdata:rage-power:raging_flyer"
   },
   "raging_grappler": {
-    "description": "<p><strong>Raging Grappler:</strong> While <em>raging,</em> the barbarian grapples her foes with the power and viciousness of a river crocodile. As long as she is <em>raging,</em> whenever the barbarian succeeds at a check to start a grapple, she can choose to deal damage as if she had also succeeded at a check to maintain the grapple.</p>\n<p>In addition, while she is <em>raging,</em> whenever the barbarian succeeds at a combat maneuver check to maintain a grapple, she can choose to give herself, the target of her grapple, or both the prone condition as a @FA while continuing to maintain the grapple.</p>",
+    "description": "<p><strong>Raging Grappler:</strong> While <em>raging,</em> the barbarian grapples her foes with the power and viciousness of a river crocodile. As long as she is <em>raging,</em> whenever the barbarian succeeds at a check to start a grapple, she can choose to deal damage as if she had also succeeded at a check to maintain the grapple.</p>\n<p>In addition, while she is <em>raging,</em> whenever the barbarian succeeds at a combat maneuver check to maintain a grapple, she can choose to give herself, the target of her grapple, or both the prone condition as a free action while continuing to maintain the grapple.</p>",
     "id": "raging_grappler",
     "name": "Raging Grappler",
     "nameSuffix": "(Ex)",
@@ -3000,7 +3000,7 @@
     "uuid": "pfdata:rage-power:vipers_breath"
   },
   "vipers_kiss": {
-    "description": "<p><strong>Viper's Kiss:</strong> The barbarian can drink 1 dose of an ingested poison as a @MA (instead of a standard action) as long as she starts the turn with the poison in her hand. She can hold this dose within her mouth for a number of rounds equal to her Constitution modifier (minimum 1 round) without suffering harmful effects. If the barbarian still holds the poison in her mouth after this time, she consumes the poison.</p>\n<p>While the dose is held within her mouth, the barbarian's next successful bite attack applies the effect of the poison with an immediate onset; this consumes the dose. (Prerequisite: Animal fury or a has bite attack while <em>raging</em>)</p>",
+    "description": "<p><strong>Viper's Kiss:</strong> The barbarian can drink 1 dose of an ingested poison as a move action (instead of a standard action) as long as she starts the turn with the poison in her hand. She can hold this dose within her mouth for a number of rounds equal to her Constitution modifier (minimum 1 round) without suffering harmful effects. If the barbarian still holds the poison in her mouth after this time, she consumes the poison.</p>\n<p>While the dose is held within her mouth, the barbarian's next successful bite attack applies the effect of the poison with an immediate onset; this consumes the dose. (Prerequisite: Animal fury or a has bite attack while <em>raging</em>)</p>",
     "id": "vipers_kiss",
     "level": 1,
     "name": "Viper's Kiss",

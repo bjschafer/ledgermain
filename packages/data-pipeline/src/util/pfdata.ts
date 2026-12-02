@@ -239,6 +239,9 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * `@SA`/`@MA`/... are the source's shorthand for an action type, spelled out
+ * as the books print it.
+ *
  * `@I-boost-def` is an icon hint with no words in it. `@B-dodge_bonus-4m1-cavalier`
  * stands in for the scaling sentence the books print ("+1 dodge bonus. This
  * bonus increases by 1 for every 4 cavalier levels"): an optional noun
@@ -247,11 +250,22 @@ function escapeHtml(text: string): string {
  * the first step lands at the interval level, trap-sense style. The kind
  * letter's distinctions aren't recoverable from the prose, so it's dropped.
  */
+const ACTION_MARKERS: Record<string, string> = {
+  SA: "standard action",
+  MA: "move action",
+  MEA: "move-equivalent action",
+  FA: "free action",
+  RA: "full-round action",
+  WA: "swift action",
+  IA: "immediate action",
+};
+const ACTION_MARKER_RE = /@(SA|MEA|MA|FA|RA|WA|IA)\b/g;
 const ICON_MARKER_RE = /@I-[a-z]+(?:-[a-z]+)*\s?/g;
 const SCALING_MARKER_RE = /@B-(?:([A-Za-z_]+)-)?(\d+)[fmyt](p?)(\d?)-([a-z]+)(?:-x)?/g;
 
-function resolveIconAndScalingMarkers(text: string): string {
+function resolveShorthandMarkers(text: string): string {
   return text
+    .replace(ACTION_MARKER_RE, (_m, tag: string) => ACTION_MARKERS[tag]!)
     .replace(ICON_MARKER_RE, "")
     .replace(
       SCALING_MARKER_RE,
@@ -304,7 +318,7 @@ function resolveFormattingDirectives(text: string): string {
  * inline text fragment in exactly this dialect, never a block.
  */
 export function inlineToHtml(raw: string): string {
-  let text = resolveCrossRefs(resolveIconAndScalingMarkers(raw));
+  let text = resolveCrossRefs(resolveShorthandMarkers(raw));
   text = resolveLinkDirectives(text);
   text = decodeNamedEntities(text);
   text = escapeHtml(text);
@@ -322,7 +336,7 @@ export function inlineToHtml(raw: string): string {
  * renders as text nodes — HTML tags there would print literally.
  */
 export function inlineToPlainText(raw: string): string {
-  let text = resolveCrossRefs(resolveIconAndScalingMarkers(raw));
+  let text = resolveCrossRefs(resolveShorthandMarkers(raw));
   text = resolveLinkDirectives(text);
   text = decodeNamedEntities(text);
   text = text
@@ -526,6 +540,58 @@ function renderAfflictionBlock(name: string | undefined, propsRaw: string): stri
 }
 
 const AFFLICTION_BLOCK_RE = /^::aff(?:\[([^\]]*)\])?\{([^}]*)\}$/;
+
+const DRUG_ABILITY_KEYS: [string, string][] = [
+  ["dmgStr", "Str"],
+  ["dmgDex", "Dex"],
+  ["dmgCon", "Con"],
+  ["dmgInt", "Int"],
+  ["dmgWis", "Wis"],
+  ["dmgCha", "Cha"],
+];
+
+/**
+ * `::drug[Name]{type=ingested minor dc=13 price=25 eff1="…" dmgWis=1}` — a drug
+ * stat block, composed into the printed shape (GameMastery Guide p. 236):
+ * type; addiction severity and Fortitude DC; price; effect; damage. Severity
+ * is a bare `minor`/`moderate`/`severe` flag, or an `addict` value.
+ */
+function renderDrugBlock(name: string | undefined, propsRaw: string): string {
+  const props = parseDirectiveProps(propsRaw);
+  const text = (v: string | true | undefined): string | undefined =>
+    typeof v === "string" && v.trim() !== "" ? v : undefined;
+
+  const severity =
+    (["minor", "moderate", "severe"] as const).find((s) => props[s] !== undefined) ??
+    text(props.addict);
+  const dc = text(props.dc);
+  const price = text(props.price);
+  const effect = [text(props.eff1), text(props.eff2)].filter((e) => e !== undefined).join("; ");
+  const damage = DRUG_ABILITY_KEYS.flatMap(([key, ability]) => {
+    const v = text(props[key]);
+    return v === undefined ? [] : [`${v} ${ability} damage`];
+  });
+  const extraDamage = text(props.dmg);
+  if (extraDamage !== undefined) damage.push(extraDamage);
+
+  const segments = ["Drug"];
+  const type = text(props.type);
+  if (type !== undefined) segments.push(inlineToHtml(type));
+  if (severity !== undefined)
+    segments.push(
+      `<em>addiction</em> ${inlineToHtml(dc ? `${severity}, Fortitude DC ${dc}` : severity)}`,
+    );
+  if (price !== undefined && price !== "0")
+    segments.push(`<em>price</em> ${inlineToHtml(price)} gp`);
+  if (effect !== "") segments.push(`<em>effect</em> ${inlineToHtml(effect)}`);
+  if (damage.length > 0) segments.push(`<em>damage</em> ${inlineToHtml(damage.join(", "))}`);
+  const body = segments.join("; ");
+  return name === undefined
+    ? `<p>${body}</p>`
+    : `<p><strong>${inlineToHtml(name)}:</strong> ${body}</p>`;
+}
+
+const DRUG_BLOCK_RE = /^::drug(?:\[([^\]]*)\])?\{([^}]*)\}$/;
 
 /**
  * `::h3[Text]{...props}` and its siblings — a sub-heading (e.g. a sorcerer
@@ -1491,6 +1557,8 @@ function renderBlock(lines: string[]): string {
   if (lines.length === 1) {
     const aff = AFFLICTION_BLOCK_RE.exec(lines[0]!);
     if (aff) return renderAfflictionBlock(aff[1], aff[2]!);
+    const drug = DRUG_BLOCK_RE.exec(lines[0]!);
+    if (drug) return renderDrugBlock(drug[1], drug[2]!);
     const heading = HEADING_DIRECTIVE_RE.exec(lines[0]!);
     if (heading) {
       const extra = heading[2] ? parseDirectiveProps(heading[2]).extra : undefined;

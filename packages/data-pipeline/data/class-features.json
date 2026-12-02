@@ -21398,7 +21398,7 @@
   },
   "blessing-power:charm:major": {
     "changes": [],
-    "description": "<p>At 10th level: You can surround yourself with a tangible aura of majesty for 1 minute. While this aura is active, once per round as a @WA you can issue a command (as the command spell) to one creature within 30 feet; the creature must succeed at a Will saving throw or submit for 1 round.</p>",
+    "description": "<p>At 10th level: You can surround yourself with a tangible aura of majesty for 1 minute. While this aura is active, once per round as a swift action you can issue a command (as the command spell) to one creature within 30 feet; the creature must succeed at a Will saving throw or submit for 1 round.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:charm:major",
     "name": "Dominance Aura",
@@ -21460,7 +21460,7 @@
   },
   "blessing-power:curse:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a swift or @IA, you can inflict a curse on any adjacent creature that scores a critical hit against you or deals precision damage to you. The target must succeed at a Will saving throw or be cursed.</p>\n<p>Select one of the following effects: the target takes a -2 penalty to one ability score of your choice (the ability cannot be reduced below 1); the target takes a -2 penalty on attack rolls, saving throws, ability checks, and skill checks; each turn, the target has a 25% chance of taking no action (otherwise, it acts normally).</p>\n<p>This curse lasts for 1 hour. A creature can be subjected to only one instance of <em>retributive curse</em> at a time. This otherwise functions as bestow curse.</p>",
+    "description": "<p>At 10th level: As a swift or immediate action, you can inflict a curse on any adjacent creature that scores a critical hit against you or deals precision damage to you. The target must succeed at a Will saving throw or be cursed.</p>\n<p>Select one of the following effects: the target takes a -2 penalty to one ability score of your choice (the ability cannot be reduced below 1); the target takes a -2 penalty on attack rolls, saving throws, ability checks, and skill checks; each turn, the target has a 25% chance of taking no action (otherwise, it acts normally).</p>\n<p>This curse lasts for 1 hour. A creature can be subjected to only one instance of <em>retributive curse</em> at a time. This otherwise functions as bestow curse.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:curse:major",
     "name": "Retributive Curse",
@@ -21516,7 +21516,7 @@
   },
   "blessing-power:death:major": {
     "changes": [],
-    "description": "<p>At 10th level: You can make a melee touch attack against an opponent to deliver grim suffering. If you succeed, you inflict 1 temporary negative level on the target for 1 minute. Alternatively, you can activate this ability as a @WA upon hitting an opponent with a melee attack. These temporary negative levels stack. You gain no benefit from imposing these negative levels (such as the temporary hit points undead gain from enervation).</p>",
+    "description": "<p>At 10th level: You can make a melee touch attack against an opponent to deliver grim suffering. If you succeed, you inflict 1 temporary negative level on the target for 1 minute. Alternatively, you can activate this ability as a swift action upon hitting an opponent with a melee attack. These temporary negative levels stack. You gain no benefit from imposing these negative levels (such as the temporary hit points undead gain from enervation).</p>",
     "grantsBuffs": [],
     "id": "blessing-power:death:major",
     "name": "Death's Touch",
@@ -21684,7 +21684,7 @@
   },
   "blessing-power:flood:major": {
     "changes": [],
-    "description": "<p>At 10th level: When you are hit by a melee attack, you can invoke this blessing as an @IA. A wave of water blasts out from you at your attacker, attempting a bull rush combat maneuver check using your CMB but adding your Wisdom modifier instead of your Strength modifier.</p>",
+    "description": "<p>At 10th level: When you are hit by a melee attack, you can invoke this blessing as an immediate action. A wave of water blasts out from you at your attacker, attempting a bull rush combat maneuver check using your CMB but adding your Wisdom modifier instead of your Strength modifier.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:flood:major",
     "name": "Tsunami Burst",
@@ -21712,7 +21712,7 @@
   },
   "blessing-power:glory:major": {
     "changes": [],
-    "description": "<p>At 10th level: When you successfully damage an opponent with a melee attack or attack spell, as a @WA you can attempt to demoralize that opponent with the Intimidate skill using your ranks in Intimidate or your warpriest level, whichever is higher.</p>",
+    "description": "<p>At 10th level: When you successfully damage an opponent with a melee attack or attack spell, as a swift action you can attempt to demoralize that opponent with the Intimidate skill using your ranks in Intimidate or your warpriest level, whichever is higher.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:glory:major",
     "name": "Demoralizing Glory",
@@ -21813,7 +21813,7 @@
   },
   "blessing-power:healing:minor": {
     "changes": [],
-    "description": "<p>You can add power to a cure spell as you cast it. At 1st level: As a @WA, you can treat any <em>cure</em> spell as if it were empowered (as the Empower Spell feat), causing it to heal 50% more damage (or deal 50% more damage if used against undead). This ability doesn't stack with itself or the Empower Spell feat.</p>",
+    "description": "<p>You can add power to a cure spell as you cast it. At 1st level: As a swift action, you can treat any <em>cure</em> spell as if it were empowered (as the Empower Spell feat), causing it to heal 50% more damage (or deal 50% more damage if used against undead). This ability doesn't stack with itself or the Empower Spell feat.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:healing:minor",
     "name": "Powerful Healer",
@@ -21830,7 +21830,7 @@
   },
   "blessing-power:knowledge:major": {
     "changes": [],
-    "description": "<p>At 10th level: When you succeed at a Knowledge check against an opponent to learn about its abilities or weaknesses (or succeed at a touch attack using the <em>lore keeper</em> blessing, above), you can as a @WA gain a +2 insight bonus on attacks, saving throws, and ability and skill checks, as well as to your AC against that creature. This effect lasts for 1 minute.</p>",
+    "description": "<p>At 10th level: When you succeed at a Knowledge check against an opponent to learn about its abilities or weaknesses (or succeed at a touch attack using the <em>lore keeper</em> blessing, above), you can as a swift action gain a +2 insight bonus on attacks, saving throws, and ability and skill checks, as well as to your AC against that creature. This effect lasts for 1 minute.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:knowledge:major",
     "name": "Monster Lore",
@@ -21886,7 +21886,7 @@
   },
   "blessing-power:liberation:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @WA you can emit a 30-foot aura that affects all allies with the <em>liberation</em> blessing described above. This effect lasts for 1 round.</p>",
+    "description": "<p>At 10th level: As a swift action you can emit a 30-foot aura that affects all allies with the <em>liberation</em> blessing described above. This effect lasts for 1 round.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:liberation:major",
     "name": "Freedom's Shout",
@@ -21903,7 +21903,7 @@
   },
   "blessing-power:liberation:minor": {
     "changes": [],
-    "description": "<p>At 1st level: For 1 round as a @WA, you can ignore impediments to your mobility and effects that cause paralysis (as freedom of movement). You can activate this blessing even if you're otherwise unable to take actions, but not if you're unconscious.</p>",
+    "description": "<p>At 1st level: For 1 round as a swift action, you can ignore impediments to your mobility and effects that cause paralysis (as freedom of movement). You can activate this blessing even if you're otherwise unable to take actions, but not if you're unconscious.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:liberation:minor",
     "name": "Liberation",
@@ -21920,7 +21920,7 @@
   },
   "blessing-power:luck:major": {
     "changes": [],
-    "description": "<p>At 10th level: As an @IA you can force an adjacent opponent to reroll an attack, saving throw, or skill or ability check it just attempted; it must take the lower of the two rolls. You must declare this after the roll is made but before the result is revealed.</p>",
+    "description": "<p>At 10th level: As an immediate action you can force an adjacent opponent to reroll an attack, saving throw, or skill or ability check it just attempted; it must take the lower of the two rolls. You must declare this after the roll is made but before the result is revealed.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:luck:major",
     "name": "Unlucky Enemy",
@@ -21948,7 +21948,7 @@
   },
   "blessing-power:madness:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @WA you can choose one behavior for all confused creatures within 30 feet to exhibit (as if all creatures rolled the same result). This effect lasts for 1 round. You can use this ability even while you are confused.</p>",
+    "description": "<p>At 10th level: As a swift action you can choose one behavior for all confused creatures within 30 feet to exhibit (as if all creatures rolled the same result). This effect lasts for 1 round. You can use this ability even while you are confused.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:madness:major",
     "name": "Control Madness",
@@ -21962,7 +21962,7 @@
   },
   "blessing-power:madness:minor": {
     "changes": [],
-    "description": "<p>At 1st level: As a @WA you can target a creature within 30 feet that has the cowering, frightened, panicked, or paralyzed condition. That condition is suspended for 1 round, and the chosen creature gains the confused condition instead. The confused creature rerolls any result other than \"attack self\" or \"attack nearest creature.\" The round spent confused counts toward the duration of the suspended effect. At the end of the confused round, the suspended condition resumes.</p>",
+    "description": "<p>At 1st level: As a swift action you can target a creature within 30 feet that has the cowering, frightened, panicked, or paralyzed condition. That condition is suspended for 1 round, and the chosen creature gains the confused condition instead. The confused creature rerolls any result other than \"attack self\" or \"attack nearest creature.\" The round spent confused counts toward the duration of the suspended effect. At the end of the confused round, the suspended condition resumes.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:madness:minor",
     "name": "Madness Supremacy",
@@ -22004,7 +22004,7 @@
   },
   "blessing-power:nobility:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @WA you can inspire your allies to follow your lead. If the following action on your turn is an attack or skill check, all allies within 30 feet who take the same action against the same foe or obstacle on their next turn gain a +4 morale bonus on that roll.</p>",
+    "description": "<p>At 10th level: As a swift action you can inspire your allies to follow your lead. If the following action on your turn is an attack or skill check, all allies within 30 feet who take the same action against the same foe or obstacle on their next turn gain a +4 morale bonus on that roll.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:nobility:major",
     "name": "Lead by Example",
@@ -22052,7 +22052,7 @@
   },
   "blessing-power:plant:minor": {
     "changes": [],
-    "description": "<p>At 1st level: Upon hitting with a melee attack, as a @WA you cause the creature you hit to sprout entangling vines that attempt to hold it in place, entangling it for 1 round (Reflex negates).</p>",
+    "description": "<p>At 1st level: Upon hitting with a melee attack, as a swift action you cause the creature you hit to sprout entangling vines that attempt to hold it in place, entangling it for 1 round (Reflex negates).</p>",
     "grantsBuffs": [],
     "id": "blessing-power:plant:minor",
     "name": "Creeping Vines",
@@ -22094,7 +22094,7 @@
   },
   "blessing-power:repose:major": {
     "changes": [],
-    "description": "<p>At 10th level: When using channel energy to heal living creatures, you can take a @WA on that same turn to also deal damage to undead creatures (as your <em>channel energy</em> ability). Undead take an amount of damage equal to half the amount healed, and can attempt the normal saving throw to halve this damage.</p>",
+    "description": "<p>At 10th level: When using channel energy to heal living creatures, you can take a swift action on that same turn to also deal damage to undead creatures (as your <em>channel energy</em> ability). Undead take an amount of damage equal to half the amount healed, and can attempt the normal saving throw to halve this damage.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:repose:major",
     "name": "Back to the Grave",
@@ -22150,7 +22150,7 @@
   },
   "blessing-power:scalykind:major": {
     "changes": [],
-    "description": "<p><strong>At 10th level:</strong> As a @SA you can manifest venomous fangs for 1 minute. These fangs grant a bite attack that deals 1d4 points of damage (for a Medium warpriest, 1d3 if Small). A successful bite also afflicts the opponent with a debilitating venom.</p>\n<p><strong>Serpent Venom:</strong> Bite-injury; <em>save</em> Fort DC 10 + 1/2 the warpriest's level + their Con modifier; <em>frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2 Con damage; <em>cure</em> 1 save</p>",
+    "description": "<p><strong>At 10th level:</strong> As a standard action you can manifest venomous fangs for 1 minute. These fangs grant a bite attack that deals 1d4 points of damage (for a Medium warpriest, 1d3 if Small). A successful bite also afflicts the opponent with a debilitating venom.</p>\n<p><strong>Serpent Venom:</strong> Bite-injury; <em>save</em> Fort DC 10 + 1/2 the warpriest's level + their Con modifier; <em>frequency</em> 1/round for 4 rounds; <em>effect</em> 1d2 Con damage; <em>cure</em> 1 save</p>",
     "grantsBuffs": [],
     "id": "blessing-power:scalykind:major",
     "name": "Serpent Fang",
@@ -22164,7 +22164,7 @@
   },
   "blessing-power:scalykind:minor": {
     "changes": [],
-    "description": "<p>At 1st level: You can touch an ally as a @SA to grant it reptilian scales. For 1 minute, the ally gains an enhancement bonus to its natural armor equal to 1 + one-fifth of your warpriest level.</p>",
+    "description": "<p>At 1st level: You can touch an ally as a standard action to grant it reptilian scales. For 1 minute, the ally gains an enhancement bonus to its natural armor equal to 1 + one-fifth of your warpriest level.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:scalykind:minor",
     "name": "Scaly Touch",
@@ -22178,7 +22178,7 @@
   },
   "blessing-power:shadow:major": {
     "changes": [],
-    "description": "<p>At 10th level: You can spend a @WA to empower yourself or an ally within 30 feet to move over the ground as easily as its shadow. The subject's land speed increases by 10 feet and it takes no movement penalties for darkness, difficult terrain, or slickness. The creature can safely move over areas of ice and even those affected by a grease spell.</p>\n<p>When a creature affected by this ability hits with a charge attack, that attack deals an amount of additional cold damage equal to your level.</p>",
+    "description": "<p>At 10th level: You can spend a swift action to empower yourself or an ally within 30 feet to move over the ground as easily as its shadow. The subject's land speed increases by 10 feet and it takes no movement penalties for darkness, difficult terrain, or slickness. The creature can safely move over areas of ice and even those affected by a grease spell.</p>\n<p>When a creature affected by this ability hits with a charge attack, that attack deals an amount of additional cold damage equal to your level.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:shadow:major",
     "name": "Swift as Shadow",
@@ -22206,7 +22206,7 @@
   },
   "blessing-power:strength:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @WA you can ignore the movement penalties caused by wearing medium or heavy armor or by carrying a medium or heavy load. This effect lasts for 1 minute. During this time, you can add your Strength modifier on saving throws against effects that would cause you to become entangled, staggered, or paralyzed.</p>",
+    "description": "<p>At 10th level: As a swift action you can ignore the movement penalties caused by wearing medium or heavy armor or by carrying a medium or heavy load. This effect lasts for 1 minute. During this time, you can add your Strength modifier on saving throws against effects that would cause you to become entangled, staggered, or paralyzed.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:strength:major",
     "name": "Strength of Will",
@@ -22220,7 +22220,7 @@
   },
   "blessing-power:strength:minor": {
     "changes": [],
-    "description": "<p>At 1st level: As a @WA you can focus your own strength. You gain an enhancement bonus equal to 1/2 your warpriest level (minimum +1) on melee attack rolls, combat maneuver checks that rely on Strength, Strength-based skills, and Strength checks for 1 round.</p>",
+    "description": "<p>At 1st level: As a swift action you can focus your own strength. You gain an enhancement bonus equal to 1/2 your warpriest level (minimum +1) on melee attack rolls, combat maneuver checks that rely on Strength, Strength-based skills, and Strength checks for 1 round.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:strength:minor",
     "name": "Strength Surge",
@@ -22262,7 +22262,7 @@
   },
   "blessing-power:tornado:major": {
     "changes": [],
-    "description": "<p>At 10th level: You can invoke a howling windstorm around yourself as a @SA. For 1 minute, any Large or smaller creature takes twice as much movement to enter a space adjacent to you due to the winds, and thus can't take a 5-foot step to move adjacent to you.</p>",
+    "description": "<p>At 10th level: You can invoke a howling windstorm around yourself as a standard action. For 1 minute, any Large or smaller creature takes twice as much movement to enter a space adjacent to you due to the winds, and thus can't take a 5-foot step to move adjacent to you.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:tornado:major",
     "name": "Howling Gale",
@@ -22276,7 +22276,7 @@
   },
   "blessing-power:tornado:minor": {
     "changes": [],
-    "description": "<p>At 1st level: When you hit with a weapon attack, you can use a @WA to cause a sudden burst of wind and debris to swirl around your target. The target is dazzled for 1 minute.</p>",
+    "description": "<p>At 1st level: When you hit with a weapon attack, you can use a swift action to cause a sudden burst of wind and debris to swirl around your target. The target is dazzled for 1 minute.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:tornado:minor",
     "name": "Dust Devil",
@@ -22290,7 +22290,7 @@
   },
   "blessing-power:travel:major": {
     "changes": [],
-    "description": "<p>At 10th level: You can teleport up to 20 feet as a @MA. You can increase this distance by expending another use of your <em>blessing</em> - each use spent grants an additional 20 feet. You must have line of sight to your destination. This teleportation doesn't provoke attacks of opportunity. You can bring other willing creatures with you, but each such creature requires expending one additional use of your <em>blessing,</em> regardless of the distance traveled. (For example, transporting yourself 40 feet costs 2 uses of your <em>blessing,</em> and transporting an additional person this distance costs 1 more use.)</p>",
+    "description": "<p>At 10th level: You can teleport up to 20 feet as a move action. You can increase this distance by expending another use of your <em>blessing</em> - each use spent grants an additional 20 feet. You must have line of sight to your destination. This teleportation doesn't provoke attacks of opportunity. You can bring other willing creatures with you, but each such creature requires expending one additional use of your <em>blessing,</em> regardless of the distance traveled. (For example, transporting yourself 40 feet costs 2 uses of your <em>blessing,</em> and transporting an additional person this distance costs 1 more use.)</p>",
     "grantsBuffs": [],
     "id": "blessing-power:travel:major",
     "name": "Dimensional Hop",
@@ -22304,7 +22304,7 @@
   },
   "blessing-power:travel:minor": {
     "changes": [],
-    "description": "<p>At 1st level: As a @WA you gain increased mobility. For 1 round, you ignore all difficult terrain (including magical terrain) and take no penalties for moving through it.</p>",
+    "description": "<p>At 1st level: As a swift action you gain increased mobility. For 1 round, you ignore all difficult terrain (including magical terrain) and take no penalties for moving through it.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:travel:minor",
     "name": "Agile Feet",
@@ -22318,7 +22318,7 @@
   },
   "blessing-power:trickery:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @WA you can become invisible for 1 round (as greater invisibility).</p>",
+    "description": "<p>At 10th level: As a swift action you can become invisible for 1 round (as greater invisibility).</p>",
     "grantsBuffs": [],
     "id": "blessing-power:trickery:major",
     "name": "Greater Invisibility",
@@ -22332,7 +22332,7 @@
   },
   "blessing-power:trickery:minor": {
     "changes": [],
-    "description": "<p>At 1st level: As a @MA you can create an illusory double of yourself. This double functions as a single mirror image, and lasts for a number of rounds equal to your warpriest level, or until the illusory duplicate is dispelled or destroyed. You can have no more than one double at a time. The double created by this ability doesn't stack with the additional images from the mirror image spell.</p>",
+    "description": "<p>At 1st level: As a move action you can create an illusory double of yourself. This double functions as a single mirror image, and lasts for a number of rounds equal to your warpriest level, or until the illusory duplicate is dispelled or destroyed. You can have no more than one double at a time. The double created by this ability doesn't stack with the additional images from the mirror image spell.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:trickery:minor",
     "name": "Double",
@@ -22346,7 +22346,7 @@
   },
   "blessing-power:void:major": {
     "changes": [],
-    "description": "<p>At 10th level: As a @SA you can touch an ally to allow her to ignore the effects of gravity for 1 minute (as fly). The ally gains a fly speed of 40 feet with average maneuverability. The ally is also immune to dangerous environmental conditions (as life bubble) for 1 minute.</p>",
+    "description": "<p>At 10th level: As a standard action you can touch an ally to allow her to ignore the effects of gravity for 1 minute (as fly). The ally gains a fly speed of 40 feet with average maneuverability. The ally is also immune to dangerous environmental conditions (as life bubble) for 1 minute.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:void:major",
     "name": "Deny Gravity",
@@ -22458,7 +22458,7 @@
   },
   "blessing-power:wildfire:major": {
     "changes": [],
-    "description": "<p>At 10th level: When you move, you can use a @WA to invoke a blazing blessing on yourself. For the rest of your turn, your movement leaves behind a 10-foot-tall wall of opaque fire in your path. The wall burns for 1 minute. A creature that touches the wall takes 2d6 points of fire damage.</p>",
+    "description": "<p>At 10th level: When you move, you can use a swift action to invoke a blazing blessing on yourself. For the rest of your turn, your movement leaves behind a 10-foot-tall wall of opaque fire in your path. The wall burns for 1 minute. A creature that touches the wall takes 2d6 points of fire damage.</p>",
     "grantsBuffs": [],
     "id": "blessing-power:wildfire:major",
     "name": "Fiery Wake",
@@ -27253,7 +27253,7 @@
   "inquisition-power:clandestine:delayed-spells": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><strong>Delayed Spells (Su) (Level 8):</strong> You can delay the effects of a spell you cast by up to 1 round per inquisitor level. You choose the duration of the delay when you cast the spell and can cause the spell to take effect immediately during the period of delay by concentrating as a @SA. You can use this ability once per day, plus one additional time per day for every 4 inquisitor levels beyond 8th.</p>",
+    "description": "<p><strong>Delayed Spells (Su) (Level 8):</strong> You can delay the effects of a spell you cast by up to 1 round per inquisitor level. You choose the duration of the delay when you cast the spell and can cause the spell to take effect immediately during the period of delay by concentrating as a standard action. You can use this ability once per day, plus one additional time per day for every 4 inquisitor levels beyond 8th.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:clandestine:delayed-spells",
     "name": "Delayed Spells",
@@ -27627,7 +27627,7 @@
   "inquisition-power:justice:chains-of-justice": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><strong>Chains of Justice (Su) (Level 6):</strong> Once per day, you can bind an opponent within 60 feet to you with spectral chains (Will negates). When you take damage from an enemy, the bound target takes this damage as well. Whenever the bound target takes damage from you or one of your allies, you take this damage as well. You and the target are not physically bound to each other, and either can end the connection by breaking the line of effect or exceeding the ability's range. You may dismiss the chains as a @SA.</p>",
+    "description": "<p><strong>Chains of Justice (Su) (Level 6):</strong> Once per day, you can bind an opponent within 60 feet to you with spectral chains (Will negates). When you take damage from an enemy, the bound target takes this damage as well. Whenever the bound target takes damage from you or one of your allies, you take this damage as well. You and the target are not physically bound to each other, and either can end the connection by breaking the line of effect or exceeding the ability's range. You may dismiss the chains as a standard action.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:justice:chains-of-justice",
     "name": "Chains of Justice",
@@ -27791,7 +27791,7 @@
   "inquisition-power:possession:beast-ride": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><strong>Beast Ride (Su) (Level 4):</strong> <em>Standard action:</em> Once per day you can vacate your body and inhabit that of any creature belonging to the animal type within 30 feet for a number of rounds up to your inquisitor level.</p>\n<p>While you are possessing an animal in this way, your own body becomes helpless and unaware. You can travel any distance from your body so long as you remain on the same plane, and can return to your own body as a @FA at any time.</p>\n<p>If the animal or your body takes damage, or you attempt to make the animal attack or do anything out of character, the effect immediately ends and you return to your own body.</p>",
+    "description": "<p><strong>Beast Ride (Su) (Level 4):</strong> <em>Standard action:</em> Once per day you can vacate your body and inhabit that of any creature belonging to the animal type within 30 feet for a number of rounds up to your inquisitor level.</p>\n<p>While you are possessing an animal in this way, your own body becomes helpless and unaware. You can travel any distance from your body so long as you remain on the same plane, and can return to your own body as a free action at any time.</p>\n<p>If the animal or your body takes damage, or you attempt to make the animal attack or do anything out of character, the effect immediately ends and you return to your own body.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:possession:beast-ride",
     "name": "Beast Ride",
@@ -36216,7 +36216,7 @@
   "subdomain-power:hubris:divine-demand": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Swift action:</em> You can petition your divine patron for far greater power than you deserve. This ability can be used only as you cast a spell that has a reduced (but not negated) effect on a successful save. The saving throw DC of the spell increases by 2, and you gain a +2 bonus on caster level checks to overcome spell resistance with the spell. Any creature that succeeds at the saving throw instead avoids the effect entirely. If half or more of the targets are unaffected, you become shaken for a number of rounds equal to the spell's level. If all of the targets are unaffected, you instead lose the ability to cast divine spells, channel energy, and use domain powers for 1d4+1 rounds; you can end this loss by loudly apologizing to your patron deity as a @RA that provokes attacks of opportunity. You can use this ability once per day, plus one additional time per day for every 4 cleric levels beyond 6th.</p>",
+    "description": "<p><em>Swift action:</em> You can petition your divine patron for far greater power than you deserve. This ability can be used only as you cast a spell that has a reduced (but not negated) effect on a successful save. The saving throw DC of the spell increases by 2, and you gain a +2 bonus on caster level checks to overcome spell resistance with the spell. Any creature that succeeds at the saving throw instead avoids the effect entirely. If half or more of the targets are unaffected, you become shaken for a number of rounds equal to the spell's level. If all of the targets are unaffected, you instead lose the ability to cast divine spells, channel energy, and use domain powers for 1d4+1 rounds; you can end this loss by loudly apologizing to your patron deity as a full-round action that provokes attacks of opportunity. You can use this ability once per day, plus one additional time per day for every 4 cleric levels beyond 6th.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:hubris:divine-demand",
     "name": "Divine Demand",
@@ -36379,7 +36379,7 @@
   "subdomain-power:legend:witness-the-legend": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Move action:</em> You can extol the virtues of yourself or an ally within 60 feet that you can see. This causes the target to shed light like a torch for 1 minute, and while the effect lasts, you can expend a daily use of your <em>touch of glory</em> domain ability as an @IA to add 1d6 to an attack, saving throw, skill check, or ability check attempted by the target; for a roll to confirm a critical hit or save against a fear effect, you instead add 1d12. You can use this ability once per day, plus one additional time per day for every 4 cleric levels beyond 8th.</p>",
+    "description": "<p><em>Move action:</em> You can extol the virtues of yourself or an ally within 60 feet that you can see. This causes the target to shed light like a torch for 1 minute, and while the effect lasts, you can expend a daily use of your <em>touch of glory</em> domain ability as an immediate action to add 1d6 to an attack, saving throw, skill check, or ability check attempted by the target; for a roll to confirm a critical hit or save against a fear effect, you instead add 1d12. You can use this ability once per day, plus one additional time per day for every 4 cleric levels beyond 8th.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:legend:witness-the-legend",
     "name": "Witness the Legend",

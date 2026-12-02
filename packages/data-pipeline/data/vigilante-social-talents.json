@@ -135,7 +135,7 @@
     "uuid": "pfdata:vigilante-social-talent:celebrity_perks"
   },
   "companion_to_the_lonely": {
-    "description": "<p><strong>Companion to the Lonely:</strong> Whether religiously motivated, as are followers of Arshea, Calistria, or Shelyn, or for purely carnal reasons, physical intimacy helps the vigilante cope with the loneliness of his double life. Once per day, the vigilante can spend at least 1 hour engaged in acts of physical pleasure with a willing partner to gain a pool of morale points equal to his Charisma bonus or his partner's Charisma bonus, whichever is higher. For the next 24 hours, the vigilante can spend a morale point as an @IA to roll a Charisma-based skill check or a Will saving throw again after rolling the die but before learning the consequences; he must take the second result even if it is lower.</p>",
+    "description": "<p><strong>Companion to the Lonely:</strong> Whether religiously motivated, as are followers of Arshea, Calistria, or Shelyn, or for purely carnal reasons, physical intimacy helps the vigilante cope with the loneliness of his double life. Once per day, the vigilante can spend at least 1 hour engaged in acts of physical pleasure with a willing partner to gain a pool of morale points equal to his Charisma bonus or his partner's Charisma bonus, whichever is higher. For the next 24 hours, the vigilante can spend a morale point as an immediate action to roll a Charisma-based skill check or a Will saving throw again after rolling the die but before learning the consequences; he must take the second result even if it is lower.</p>",
     "id": "companion_to_the_lonely",
     "name": "Companion to the Lonely",
     "nameSuffix": "(Ex)",
@@ -282,7 +282,7 @@
     "uuid": "pfdata:vigilante-social-talent:guise_of_unlife"
   },
   "hidden_magic": {
-    "description": "<p><strong>Hidden Magic:</strong> The auras of magic items the vigilante is carrying are hidden (as per magic aura). The vigilante can suppress or reactivate this effect as a @SA. At 11th level: The vigilante and any magic items he is carrying appear to be nonmagical (as if he had cast greater magic aura). (Prerequisite: 5th-level vigilante)</p>",
+    "description": "<p><strong>Hidden Magic:</strong> The auras of magic items the vigilante is carrying are hidden (as per magic aura). The vigilante can suppress or reactivate this effect as a standard action. At 11th level: The vigilante and any magic items he is carrying appear to be nonmagical (as if he had cast greater magic aura). (Prerequisite: 5th-level vigilante)</p>",
     "id": "hidden_magic",
     "name": "Hidden Magic",
     "nameSuffix": "(Ex)",
@@ -295,7 +295,7 @@
     "uuid": "pfdata:vigilante-social-talent:hidden_magic"
   },
   "immediate_change": {
-    "description": "<p><strong>Immediate Change:</strong> The vigilante can change identities as a @MA, and he no longer needs to spend extra time to adjust his appearance and persona. (Prerequisite: 13th-level vigilante, quick change)</p>",
+    "description": "<p><strong>Immediate Change:</strong> The vigilante can change identities as a move action, and he no longer needs to spend extra time to adjust his appearance and persona. (Prerequisite: 13th-level vigilante, quick change)</p>",
     "id": "immediate_change",
     "level": 1,
     "name": "Immediate Change",
@@ -469,7 +469,7 @@
     "uuid": "pfdata:vigilante-social-talent:owls_sight"
   },
   "quick_change": {
-    "description": "<p><strong>Quick Change:</strong> The vigilante learns to shift between his identities with ease. Instead of needing 1 minute to change his identity, he can now do so as a @RA. If, after a quick change, he encounters any creature familiar with both of his identities, he must attempt a Disguise check to avoid the creature seeing through his hastily donned disguise and realizing that the identities are, in fact, the same person. The vigilante can spend 1 additional round adjusting and perfecting his appearance and persona to negate the need for this check. (Prerequisite: 7th-level vigilante)</p>",
+    "description": "<p><strong>Quick Change:</strong> The vigilante learns to shift between his identities with ease. Instead of needing 1 minute to change his identity, he can now do so as a full-round action. If, after a quick change, he encounters any creature familiar with both of his identities, he must attempt a Disguise check to avoid the creature seeing through his hastily donned disguise and realizing that the identities are, in fact, the same person. The vigilante can spend 1 additional round adjusting and perfecting his appearance and persona to negate the need for this check. (Prerequisite: 7th-level vigilante)</p>",
     "id": "quick_change",
     "name": "Quick Change",
     "nameSuffix": "(Ex)",
@@ -574,7 +574,7 @@
     "uuid": "pfdata:vigilante-social-talent:subjective_truth"
   },
   "transformation_sequence": {
-    "description": "<p><strong>Transformation Sequence:</strong> The vigilante's transformation between identities is assisted by magic. This makes it faster than usual, but also more noticeable. The vigilante can complete the switch between his identities in 5 rounds, improving to a @SA if he has the quick change social talent, and to a @WA if he has the immediate change social talent. However, the transformation causes quite a spectacle, involving loud sounds or music, brilliant colorful energies, and swift motions. A vigilante with the magical child archetype effectively gets this social talent for free at 1st level. (Prerequisite: Able to cast spells or spell-like abilities)</p>",
+    "description": "<p><strong>Transformation Sequence:</strong> The vigilante's transformation between identities is assisted by magic. This makes it faster than usual, but also more noticeable. The vigilante can complete the switch between his identities in 5 rounds, improving to a standard action if he has the quick change social talent, and to a swift action if he has the immediate change social talent. However, the transformation causes quite a spectacle, involving loud sounds or music, brilliant colorful energies, and swift motions. A vigilante with the magical child archetype effectively gets this social talent for free at 1st level. (Prerequisite: Able to cast spells or spell-like abilities)</p>",
     "id": "transformation_sequence",
     "name": "Transformation Sequence",
     "nameSuffix": "(Su)",

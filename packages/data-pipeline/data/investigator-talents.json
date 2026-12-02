@@ -169,7 +169,7 @@
   },
   "didactic_strike": {
     "category": "Other Studied Strike Talents",
-    "description": "<p><strong>Didactic Strike:</strong> When the investigator activates his <em>studied strike,</em> he can end his <em>studied combat</em> and choose not to deal his <em>studied strike</em> damage. He is instead able to show any allies within 30 feet who can see him a weak spot on the target.</p>\n<p>Until the beginning of the investigator's next turn, each affected ally's first attack that hits the target deals additional damage equal to one-third the investigator's level. He can end this effect as an @IA to instead cause an affected ally's first successful attack to deal the investigator's <em>studied strike</em> damage. This additional damage is precision damage and does not affect creatures that are immune to sneak attacks.</p>",
+    "description": "<p><strong>Didactic Strike:</strong> When the investigator activates his <em>studied strike,</em> he can end his <em>studied combat</em> and choose not to deal his <em>studied strike</em> damage. He is instead able to show any allies within 30 feet who can see him a weak spot on the target.</p>\n<p>Until the beginning of the investigator's next turn, each affected ally's first attack that hits the target deals additional damage equal to one-third the investigator's level. He can end this effect as an immediate action to instead cause an affected ally's first successful attack to deal the investigator's <em>studied strike</em> damage. This additional damage is precision damage and does not affect creatures that are immune to sneak attacks.</p>",
     "id": "didactic_strike",
     "name": "Didactic Strike",
     "sources": [
@@ -196,7 +196,7 @@
   },
   "effortless_aid": {
     "category": "Other Talents",
-    "description": "<p><strong>Effortless Aid:</strong> The investigator can use an aid another action as a @MA instead of as a standard action.</p>\n<p>An investigator can expend one use of <em>inspiration</em> to instead perform an aid another action as a @WA.</p>",
+    "description": "<p><strong>Effortless Aid:</strong> The investigator can use an aid another action as a move action instead of as a standard action.</p>\n<p>An investigator can expend one use of <em>inspiration</em> to instead perform an aid another action as a swift action.</p>",
     "id": "effortless_aid",
     "name": "Effortless Aid",
     "nameSuffix": "(Ex)",
@@ -364,7 +364,7 @@
   },
   "greater_numerical_alchemy": {
     "category": "Alchemist and Poison Talents",
-    "description": "<p><strong>Greater Numerical Alchemy:</strong> The investigator can calculate his movements and account for his reactions to danger or unexpected situations with lightning speed. He can expend a use of <em>inspiration</em> to mix an extract as a @SA. (Prerequisite: Numerical alchemy, 11th-level investigator)</p>",
+    "description": "<p><strong>Greater Numerical Alchemy:</strong> The investigator can calculate his movements and account for his reactions to danger or unexpected situations with lightning speed. He can expend a use of <em>inspiration</em> to mix an extract as a standard action. (Prerequisite: Numerical alchemy, 11th-level investigator)</p>",
     "id": "greater_numerical_alchemy",
     "level": 1,
     "name": "Greater Numerical Alchemy",
@@ -632,7 +632,7 @@
   },
   "quick_study": {
     "category": "Other Studied Strike Talents",
-    "description": "<p><strong>Quick Study:</strong> An investigator can use his <em>studied combat</em> ability as @WA instead of a move action.</p>",
+    "description": "<p><strong>Quick Study:</strong> An investigator can use his <em>studied combat</em> ability as swift action instead of a move action.</p>",
     "id": "quick_study",
     "name": "Quick Study",
     "nameSuffix": "(Ex)",
@@ -646,7 +646,7 @@
   },
   "rapid_perception": {
     "category": "Inspiration Talents",
-    "description": "<p><strong>Rapid Perception:</strong> An investigator with this talent can attempt a Perception check to intentionally search for a specific item or creature as a @WA instead of a move action. If she is intentionally searching for an invisible creature, the creature's bonus on its Stealth check from its invisibility is halved. (Prerequisite: Expanded inspiration)</p>",
+    "description": "<p><strong>Rapid Perception:</strong> An investigator with this talent can attempt a Perception check to intentionally search for a specific item or creature as a swift action instead of a move action. If she is intentionally searching for an invisible creature, the creature's bonus on its Stealth check from its invisibility is halved. (Prerequisite: Expanded inspiration)</p>",
     "id": "rapid_perception",
     "level": 1,
     "name": "Rapid Perception",
@@ -773,7 +773,7 @@
   },
   "spell_storing": {
     "category": "Other Talents",
-    "description": "<p><strong>Spell Storing:</strong> The investigator can store within himself a single targeted harmless spell of up to 2nd level. The spell must have a casting time of 1 standard action. Anytime a spell that meets these conditions is cast on the investigator, and he does not already have a spell stored, he can choose to store it rather than have it take effect immediately. Anytime afterward, as a @SA, the investigator can have the spell take effect (acting in all ways as if it had just been cast on him). (Prerequisite: Trained in Use Magic Device)</p>",
+    "description": "<p><strong>Spell Storing:</strong> The investigator can store within himself a single targeted harmless spell of up to 2nd level. The spell must have a casting time of 1 standard action. Anytime a spell that meets these conditions is cast on the investigator, and he does not already have a spell stored, he can choose to store it rather than have it take effect immediately. Anytime afterward, as a standard action, the investigator can have the spell take effect (acting in all ways as if it had just been cast on him). (Prerequisite: Trained in Use Magic Device)</p>",
     "id": "spell_storing",
     "name": "Spell Storing",
     "nameSuffix": "(Su)",
