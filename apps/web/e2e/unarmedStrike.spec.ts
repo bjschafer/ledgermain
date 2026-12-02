@@ -107,7 +107,6 @@ test("the attack line says what a brawler's fists get through", async ({ page })
 
   // Brawler's Strike: magic at 5th, cold iron and silver at 9th.
   const row = page.locator(".weapon-attack-row", { hasText: "Unarmed Strike" });
-  const bypass = row.locator(".weapon-attack-bypass");
-  await expect(bypass).toContainText("Bypasses DR");
+  const bypass = row.locator(".weapon-attack-bypass", { hasText: "Bypasses DR" });
   await expect(bypass.locator(".bypass-chip")).toHaveText(["Cold iron", "Silver", "Magic"]);
 });

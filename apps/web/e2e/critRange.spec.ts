@@ -56,8 +56,9 @@ test("swashbuckler weapon training doubles a rapier's threat range on the sheet"
 
   const row = page.locator(".weapon-attack-row", { hasText: "Rapier" });
   await expect(row).toContainText("15–20/×2");
-  await expect(row.locator(".weapon-attack-bypass")).toContainText("Threat range");
-  await expect(row.locator(".crit-source-chip")).toHaveText("Swashbuckler Weapon Training");
+  await expect(
+    row.locator(".weapon-attack-bypass", { hasText: "Threat range" }).locator(".crit-source-chip"),
+  ).toHaveText("Swashbuckler Weapon Training");
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
