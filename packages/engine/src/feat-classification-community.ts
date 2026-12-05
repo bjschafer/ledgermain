@@ -1569,7 +1569,7 @@ export const FEAT_CLASSIFICATION_COMMUNITY: Readonly<Record<string, FeatClassifi
   "infused-spell-cartridges": "subsystem",
   "innate-arcana": "subsystem",
   "innate-flexibility": "subsystem",
-  "inner-breath": "blocked",
+  "inner-breath": "numeric",
   "inner-light": "subsystem",
   "innocent-blood": "numeric",
   "insidious-healing": "situational",
@@ -3131,7 +3131,7 @@ export const FEAT_CLASSIFICATION_COMMUNITY: Readonly<Record<string, FeatClassifi
   "wilding-senses": "numeric",
   "wilding-stride": "numeric",
   "wilding-strike": "blocked",
-  "will-of-giants": "blocked",
+  "will-of-giants": "numeric",
   "willing-accomplice": "subsystem",
   "willing-death": "subsystem",
   "wily-warrior": "subsystem",
@@ -3414,7 +3414,8 @@ export const FEAT_CLASSIFICATION_COMMUNITY_NOTES: Readonly<Record<string, string
     "Same die-size replacement as Wilding Strike, to 1d8 (1d6 if Small); ndamage (targets.ts) is now applied by compute.ts to PC natural-attack lines (pc-natural-attacks/index.ts), not to unarmed strikes (a WeaponInstance), and being a flat-modifier channel couldn't carry a die-size replacement regardless.",
   improvisation:
     "Untrained skill-check bonus and trained-only access have no per-skill or per-proficiency target in the engine's vocabulary.",
-  "inner-breath": "Breathing immunity has no matching immEffect slug in the engine's vocabulary.",
+  "inner-breath":
+    "Unconditional immunity to effects that require breathing; cloud and gas attacks that don't need breath stay outside it.",
   "innocent-blood": "Unconditional Intimidate bonus, rank-gated from +2 to +4 at 10 ranks.",
   ironguts:
     "Wired via saveCategories: unconditional +2 racial vs nausea/sickened effects. The ingested-poison clause is narrower than the engine's poison category and the Survival bonus is unrelated; both stay prose.",
@@ -3647,8 +3648,7 @@ export const FEAT_CLASSIFICATION_COMMUNITY_NOTES: Readonly<Record<string, string
   "wilding-stride": "Unconditional +10 ft base speed increase.",
   "wilding-strike":
     "Sets the unarmed strike damage die to 1d6 (1d4 if Small), a die-size replacement rather than an add; ndamage (targets.ts) is now applied by compute.ts to PC natural-attack lines (pc-natural-attacks/index.ts), not to unarmed strikes (a WeaponInstance, not a natural-attack line), and being a flat-modifier channel couldn't carry a die-size replacement regardless.",
-  "will-of-giants":
-    "Grants immunity only to enchantment effects that target humanoids specifically; narrower than a general immEffect.charm/compulsion grant, so applying either would overclaim immunity.",
+  "will-of-giants": "Unconditional immunity to enchantments that target only humanoids.",
   "witch-knife":
     "Adds to the save DC of patron spells specifically (a witch class-feature subset); spellDC has no such per-spell-list axis.",
   "wood-crafter":

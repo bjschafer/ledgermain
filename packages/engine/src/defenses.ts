@@ -71,6 +71,7 @@ import { DR_NONE_QUALIFIER, normalizeQualifier, qualifierLabel } from "./damage-
 import { resolveStack } from "./stacking.js";
 import { antipaladinDamageReduction, barbarianDamageReduction } from "./tables.js";
 import { classFeatureLevel } from "./class-feature-level.js";
+import { NAMED_AFFLICTION_IMMUNITY_LABELS } from "./named-afflictions.js";
 
 const DR_TARGET = "dr";
 const DR_PREFIX = "dr.";
@@ -184,8 +185,23 @@ export const EFFECT_IMMUNITY_LABELS: Readonly<Record<string, string>> = {
   // magicSleep vs sleep.
   aging: "aging",
   enchantment: "enchantment effects",
+  // Will of Giants' "enchantment effects that target only humanoids, such as
+  // charm person and hold person".
+  humanoidEnchantments: "enchantments that target only humanoids",
   gazeAttacks: "gaze attacks",
   flanking: "being flanked",
+  confusion: "confusion effects",
+  pain: "pain effects",
+  wisdomDamage: "Wisdom damage",
+  contactPoison: "contact poisons",
+  // Not needing to breathe (Inner Breath, a nightgaunt mask). Narrower than
+  // `gases`: cloudkill harms a creature that holds its breath.
+  inhaled: "effects that require breathing, such as inhaled poisons",
+  // A sealed air supply (necklace of adaptation), which also keeps out
+  // cloudkill and stinking cloud.
+  gases: "harmful gases and vapors, including inhaled poisons",
+  // One named poison or disease (`poison.blueWhinnis`, `disease.redAche`).
+  ...NAMED_AFFLICTION_IMMUNITY_LABELS,
 };
 
 const IMM_EFFECT_PREFIX = "immEffect.";

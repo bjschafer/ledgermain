@@ -168,3 +168,101 @@ describe("promoted worn items", () => {
     expect(sheet.defenses?.resistances.map((e) => [e.qualifier, e.total])).toEqual([["fire", 10]]);
   });
 });
+
+describe("narrow item immunities", () => {
+  const effectSlugs = (doc: CharacterDoc) =>
+    compute(doc, ref).defenses?.effectImmunities?.map((e) => e.qualifier) ?? [];
+
+  it("Talons of Leng: confusion immunity and Wisdom 2 lower while worn (UE p. 239)", () => {
+    const sheet = compute(makeDoc([{ equipped: true, itemId: itemByName("Talons of Leng") }]), ref);
+    expect(sheet.defenses?.effectImmunities?.map((e) => e.qualifier)).toEqual(["confusion"]);
+    expect(sheet.abilities.wis.total).toBe(8);
+  });
+
+  it("Infecting Spike: immune to red ache by name, not to every disease", () => {
+    const base = compute(makeDoc([]), ref);
+    const doc = makeDoc([{ equipped: true, itemId: itemByName("Infecting Spike") }]);
+    expect(effectSlugs(doc)).toEqual(["disease.redAche"]);
+    expect(EFFECT_IMMUNITY_LABELS["disease.redAche"]).toBe("red ache");
+    const line = compute(doc, ref).saves.fort.conditionals?.find((c) =>
+      c.categories.includes("disease"),
+    );
+    expect(line?.total).toBe(base.saves.fort.total + 4);
+  });
+
+  it("Necklace of Adaptation and Nightgaunt Mask stay distinct: gases vs. breathing", () => {
+    expect(
+      effectSlugs(makeDoc([{ equipped: true, itemId: itemByName("Necklace of Adaptation") }])),
+    ).toEqual(["gases"]);
+    expect(
+      effectSlugs(makeDoc([{ equipped: true, itemId: itemByName("Nightgaunt Mask") }])),
+    ).toEqual(["inhaled"]);
+  });
+});
+
+describe("item set bonuses", () => {
+  const DREAD = [
+    "Deliquescent Gloves",
+    "Demon Armor",
+    "Ring of Retribution",
+    "Shadowform Belt",
+    "Shirt of Immolation",
+  ];
+  const wearing = (names: string[]) =>
+    compute(makeDoc(names.map((n) => ({ equipped: true, itemId: itemByName(n) }))), ref);
+  const intimidateFromSet = (sheet: ReturnType<typeof compute>) =>
+    sheet.skills["int"]?.components.find((c) => c.source.startsWith("Dread Demonic Armor"))?.value;
+
+  it("Dread Demonic Armor climbs by pieces worn (Chronicle of Legends p. 26)", () => {
+    const one = wearing(DREAD.slice(0, 1));
+    expect(intimidateFromSet(one)).toBeUndefined();
+    expect(one.defenses?.resistances ?? []).toEqual([]);
+
+    expect(intimidateFromSet(wearing(DREAD.slice(0, 2)))).toBe(1);
+    expect(
+      wearing(DREAD.slice(0, 3)).defenses?.resistances.map((e) => [e.qualifier, e.total]),
+    ).toEqual([["fire", 5]]);
+
+    const four = wearing(DREAD.slice(0, 4));
+    expect(four.defenses?.resistances.map((e) => [e.qualifier, e.total])).toEqual([["fire", 10]]);
+    expect(four.defenses?.immunities).toBeUndefined();
+
+    const five = wearing(DREAD);
+    expect(five.defenses?.immunities?.map((i) => i.qualifier)).toEqual(["fire"]);
+    expect(intimidateFromSet(five)).toBe(1);
+  });
+
+  it("a second copy of one piece doesn't count twice, and unequipped pieces don't count", () => {
+    const doubled = wearing([...DREAD.slice(0, 4), DREAD[0]!]);
+    expect(doubled.defenses?.immunities).toBeUndefined();
+    const sheet = compute(
+      makeDoc([
+        ...DREAD.slice(0, 4).map((n) => ({ equipped: true, itemId: itemByName(n) })),
+        { equipped: false, itemId: itemByName(DREAD[4]!) },
+      ]),
+      ref,
+    );
+    expect(sheet.defenses?.immunities).toBeUndefined();
+  });
+
+  it("Pharasma's Command: four pieces raise both save bonuses to +2 instead of stacking (Chronicle of Legends p. 27)", () => {
+    const pieces = [
+      "Cassock of the Clergy",
+      "Deathwatch Eyes",
+      "Ring of the Grasping Grave",
+      "Spirit Blade",
+      "Staff of Souls",
+    ];
+    const base = compute(makeDoc([]), ref);
+    const four = wearing(pieces.slice(0, 4));
+    const death = four.saves.fort.conditionals?.find((c) => c.categories.includes("death"));
+    const drain = four.saves.fort.conditionals?.find((c) => c.categories.includes("energyDrain"));
+    expect(death?.total).toBe(base.saves.fort.total + 2);
+    expect(drain?.total).toBe(base.saves.fort.total + 2);
+    expect(four.defenses?.effectImmunities).toBeUndefined();
+
+    expect(wearing(pieces).defenses?.effectImmunities?.map((e) => e.qualifier)).toEqual([
+      "deathEffects",
+    ]);
+  });
+});

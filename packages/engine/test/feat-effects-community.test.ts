@@ -81,6 +81,17 @@ describe("community feat classification: extracted static effects", () => {
     expect(qualifiers).toContain("electricity");
   });
 
+  it("Inner Breath and Will of Giants: their narrow immunities, not the broad ones", () => {
+    const sheet = compute(
+      makeDoc({ feats: [featId("Inner Breath"), featId("Will of Giants")] }),
+      ref,
+    );
+    expect((sheet.defenses?.effectImmunities ?? []).map((e) => e.qualifier)).toEqual([
+      "humanoidEnchantments",
+      "inhaled",
+    ]);
+  });
+
   it("Noble Scion: +2 Knowledge (nobility) AND kno becomes a class skill (+3 with a rank)", () => {
     const base = compute(makeDoc({ skillRanks: { kno: 1 } }), ref);
     // Fighter: kno is not a class skill; 1 rank + 0 Int = 1.

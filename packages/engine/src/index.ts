@@ -913,6 +913,7 @@ export {
   isItemActivationPoolId,
   type ItemActivationDef,
 } from "./item-activations.js";
+export { ITEM_SETS, type ItemSetDef, type ItemSetTier } from "./item-sets.js";
 export { resourceTagSlug } from "./resource-tag.js";
 export type { ToggleBuffOption } from "./toggle-buffs.js";
 export {

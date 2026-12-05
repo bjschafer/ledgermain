@@ -723,6 +723,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
     confidence: "high",
     provenance: "You gain resistance 5 against negative energy damage",
   },
+  // Unconditional immunity to effects that require breathing; the text itself
+  // excludes cloudkill-style gases, which the narrower `inhaled` slug keeps.
+  "inner-breath": {
+    type: "static",
+    changes: [{ target: "immEffect.inhaled", type: "untyped", formula: "1" }],
+    confidence: "high",
+    provenance: "You are immune to effects that require breathing (such as inhaled poison).",
+  },
   // Unconditional Intimidate bonus, rank-gated from +2 to +4 at 10 ranks.
   "innocent-blood": {
     type: "static",
@@ -1536,6 +1544,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
       }
       return [];
     },
+  },
+  // Unconditional immunity to humanoid-only enchantments.
+  "will-of-giants": {
+    type: "static",
+    changes: [{ target: "immEffect.humanoidEnchantments", type: "untyped", formula: "1" }],
+    confidence: "high",
+    provenance:
+      "You gain immunity to enchantment effects that target only humanoids, such as charm person and hold person.",
   },
   // Unconditional rank-gated Perception bonus (the extra surprise-round-only bonus is left unmodeled as situational).
   "wilding-senses": {

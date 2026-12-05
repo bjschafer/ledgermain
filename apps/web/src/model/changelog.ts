@@ -18,7 +18,7 @@ const LAST_SEEN_KEY = "pf1-tracker:changelogLastSeen";
  * The id of the newest entry in `changelogEntries.ts`. Update it with every new
  * entry; `test/changelog.test.ts` fails, naming the value, if the two differ.
  */
-export const LATEST_ENTRY_ID = "2026-11-29-nonlethal-attacks";
+export const LATEST_ENTRY_ID = "2026-12-04-narrow-immunities";
 
 const MONTH_NAMES = [
   "Jan",

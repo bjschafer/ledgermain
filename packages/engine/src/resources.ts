@@ -906,8 +906,9 @@ function deriveItemActivationPools(doc: CharacterDoc, refData: RefData): Derived
     if (!item || !def) continue;
     const id = itemActivationPoolId(item.id);
     if (pools.some((p) => p.id === id)) continue;
+    const subType = def.buffSubType ?? "spell";
     const buff = Object.values(refData.buffs).find(
-      (b) => b.name === def.buff && b.subType === "spell",
+      (b) => b.name === def.buff && b.subType === subType,
     );
     if (!buff) continue;
     const casterLevel = item.cl ?? 1;
@@ -918,10 +919,13 @@ function deriveItemActivationPools(doc: CharacterDoc, refData: RefData): Derived
       restValue: def.perDay,
       per: "day",
       classTag: "item",
-      detail:
-        def.meter === "round"
-          ? `${buff.name} at CL ${casterLevel}, spent a round at a time while active`
-          : `${buff.name} at CL ${casterLevel}`,
+      // An item power is the item itself, so naming it again says nothing.
+      ...(subType === "spell" && {
+        detail:
+          def.meter === "round"
+            ? `${buff.name} at CL ${casterLevel}, spent a round at a time while active`
+            : `${buff.name} at CL ${casterLevel}`,
+      }),
       linkedBuffIds: [buff.id],
       itemActivation: {
         itemId: item.id,

@@ -214,6 +214,7 @@ const CONDITION_IMMUNITY_SLUG: Readonly<Record<string, string>> = {
   dazed: "dazed",
   dazzled: "dazzled",
   staggered: "staggered",
+  confused: "confusion",
 };
 
 /**

@@ -1,27 +1,34 @@
 /**
- * Worn magic items that switch on a spell effect when activated, and how much
- * of it they hold per day. Each entry becomes a resource pool while the item is
- * equipped (`resources.ts`), with the spell's vendored buff as its linked
- * Activate toggle.
+ * Worn magic items that switch on an effect when activated, and how much of
+ * it they hold per day. Each entry becomes a resource pool while the item is
+ * equipped (`resources.ts`), with the effect's buff as its linked Activate
+ * toggle: the spell's vendored buff, or for a power that is no spell, a buff
+ * the data pipeline authors for the item itself.
  *
  * Hand-authored because the vendored items carry nothing to derive it from:
  * Boots of Speed has no `uses` block and no reference to *haste*, only prose.
  * Keyed by item name: the vendored id can shift on a data-pipeline rebuild.
  *
- * Only items whose activation is the whole spell effect on the wearer are
- * listed. At-will items (Ring of Invisibility) have no budget to make a pool
- * from, and items that add more than the buff models (Phoenix Armor's fire
- * shield, Weirding Watch's age resistance) or gate it on a patron deity are
- * left as prose.
+ * Only items whose activation is the whole effect on the wearer are listed.
+ * At-will items (Ring of Invisibility) have no budget to make a pool from,
+ * and items that add more than the buff models (Phoenix Armor's fire shield,
+ * Weirding Watch's age resistance) or gate it on a patron deity are left as
+ * prose.
  *
  * Durations: an item that states its own (Winged Boots' "up to 5 minutes per
  * flight") carries `rounds`; the rest run for the spell's duration at the
- * item's vendored caster level.
+ * item's vendored caster level, and an item power with no fixed duration
+ * runs until switched off.
  */
 
 export interface ItemActivationDef {
-  /** Name of the vendored spell buff the item activates. */
+  /** Name of the buff the item activates. */
   buff: string;
+  /**
+   * `"item"` when the buff is the item's own power (a buff with
+   * `subType: "item"`) rather than a spell's vendored buff.
+   */
+  buffSubType?: "item";
   /** Daily budget: rounds for a `"round"` meter, activations for `"use"`. */
   perDay: number;
   /**
@@ -55,6 +62,14 @@ export const ITEM_ACTIVATIONS: Readonly<Record<string, ItemActivationDef>> = {
   "Vambraces of the Genie (Efreeti)": { buff: "Invisibility", perDay: 1, meter: "use" },
   "Cape of Effulgent Escape": { buff: "Invisibility", perDay: 2, meter: "use", rounds: 10 },
   "Sihedron Medallion": { buff: "False Life", perDay: 1, meter: "use" },
+  // Healer's Handbook p. 30: once per day, regenerate the damage that
+  // triggered it, immune to bleed while it runs.
+  "Ring of Resumption": {
+    buff: "Ring of Resumption",
+    buffSubType: "item",
+    perDay: 1,
+    meter: "use",
+  },
 };
 
 /** Pool-id prefix for an item activation, so the tracker can tell them apart from manual pools. */

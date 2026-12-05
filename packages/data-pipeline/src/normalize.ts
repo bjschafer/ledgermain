@@ -107,6 +107,7 @@ import {
   applyArchetypeFeatureLevelSupplements,
   applyArchetypeFeaturePairingSupplements,
   addHandAuthoredBuffs,
+  addItemPowerBuffs,
   applyBuffSupplements,
   applyClassFeatureChangesSupplements,
   applyClassFeatureEffectImmunitySupplements,
@@ -925,6 +926,7 @@ export function normalize(opts: NormalizeOptions): {
     items.push(imported);
   }
   applyItemChangeSupplements(items);
+  addItemPowerBuffs(buffs, items);
   const itemAbilities: ItemAbilityRef[] = magicItems.abilities;
 
   // --- armors & shields (mundane base gear; magic named suits excluded) ------

@@ -38,20 +38,13 @@ function makeDoc(gear: ItemInstance[], activeBuffs: ActiveBuff[] = []): Characte
 }
 
 describe("item activation pools", () => {
-  it("every table entry names a vendored item and a vendored spell buff", () => {
+  it("every table entry names a vendored item and a buff of its declared kind", () => {
     const itemNames = new Set(Object.values(ref.items).map((i) => i.name));
-    const spellBuffs = new Set(
-      Object.values(ref.buffs)
-        .filter((b) => b.subType === "spell")
-        .map((b) => b.name),
-    );
+    const buffKinds = new Set(Object.values(ref.buffs).map((b) => `${b.subType}:${b.name}`));
     for (const [item, def] of Object.entries(ITEM_ACTIVATIONS)) {
+      const key = `${def.buffSubType ?? "spell"}:${def.buff}`;
       expect({ item, found: itemNames.has(item) }).toEqual({ item, found: true });
-      expect({ item, buff: def.buff, found: spellBuffs.has(def.buff) }).toEqual({
-        item,
-        buff: def.buff,
-        found: true,
-      });
+      expect({ item, key, found: buffKinds.has(key) }).toEqual({ item, key, found: true });
     }
   });
 
@@ -114,5 +107,26 @@ describe("item activation pools", () => {
     expect(hasted.ac.normal - base.ac.normal).toBe(1);
     expect(hasted.saves.ref.total - base.saves.ref.total).toBe(1);
     expect(hasted.speeds.land).toBe((base.speeds.land ?? 0) + 30);
+  });
+
+  it("Ring of Resumption: one use a day, bleed immunity only while it's active (Healer's Handbook p. 30)", () => {
+    const ring = itemByName("Ring of Resumption");
+    const buff = Object.values(ref.buffs).find(
+      (b) => b.name === "Ring of Resumption" && b.subType === "item",
+    )!;
+    const worn = makeDoc([{ equipped: true, itemId: ring }]);
+    const pool = deriveResourcePools(worn, ref).find((p) => p.itemActivation?.itemId === ring);
+    expect(pool).toMatchObject({ max: 1, per: "day", linkedBuffIds: [buff.id] });
+    expect(pool?.detail).toBeUndefined();
+    expect(compute(worn, ref).defenses).toBeUndefined();
+
+    const active = compute(
+      makeDoc(
+        [{ equipped: true, itemId: ring }],
+        [{ instanceId: "r1", buffId: buff.id, name: buff.name, changes: buff.changes }],
+      ),
+      ref,
+    );
+    expect(active.defenses?.effectImmunities?.map((e) => e.qualifier)).toEqual(["bleed"]);
   });
 });

@@ -36015,7 +36015,23 @@
     "aura": {
       "school": "transmutation [evil]"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "nac",
+        "type": "natural"
+      },
+      {
+        "formula": "5",
+        "target": "eres.electricity",
+        "type": "untyped"
+      },
+      {
+        "formula": "1",
+        "target": "immEffect.contactPoison",
+        "type": "untyped"
+      }
+    ],
     "cl": 10,
     "contextNotes": [],
     "description": "<p><strong>Description</strong></p>\n<p>This rough, leathery hide is peeled from the body of a demon in strips - it may be scaly, warty, scabrous, or even covered in rank, greasy fur or feathers. To be grafted with demonhide, the recipient must first have its own skin flayed off, taking 1d4 points each of Dexterity, Constitution, and Charisma damage in the process. Once grafted, demonhide grants the wearer a +1 natural armor bonus to Armor Class and resistance 5 to electricity. In addition, the recipient is immune to contact poison and gains a +4 bonus on saving throws against poisons delivered by injury (including those delivered by a touch attacks).</p>",
@@ -44250,7 +44266,13 @@
     "aura": {
       "school": "abj"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.gases",
+        "type": "untyped"
+      }
+    ],
     "cl": 7,
     "contextNotes": [],
     "description": "<p>A frontovik's gas mask has the appearance of a typical Zelinsky-Kummant gas mask used by the Russian army: a rubberized cloth bag worn over the face, with two thick glass eyepieces and a rectangular filter canister. Named for the frontovik, the typical combat-hardened veteran of the front line, a frontovik's gas mask allows its wearer to breathe freely, even underwater or in a vacuum, as well as making its wearer immune to harmful gases and vapors, including inhaled diseases, poisons, and magic spells such as cloudkill and stinking cloud. In addition, the wearer can see through magical and normal clouds, fogs, mists, and similar effects that grant concealment, but only so long as the wearer is within the area of such concealment. A frontovik's gas mask does not grant any other kind of vision (such as darkvision or low-light vision). Wearing a gas mask imposes a -2 penalty on hearing- and sight-based Perception checks.</p>",
@@ -53763,7 +53785,19 @@
     "aura": {
       "school": "nec"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.disease.redAche",
+        "type": "untyped"
+      },
+      {
+        "formula": "4",
+        "saveCategories": ["disease"],
+        "target": "allSavingThrows",
+        "type": "resist"
+      }
+    ],
     "cl": 6,
     "contextNotes": [],
     "description": "<p>An infecting spike is a large, corroded armor spike. When carefully placed against a suit of armor without armor spikes as a full-round action, an infecting spike attaches itself firmly to the armor, which instantly sprouts +2 armor spikes that immediately inflict the red ache disease on any creature damaged by the spikes (Fortitude DC 15 negates; the onset period does not apply). Any creature that successfully saves against the red ache can't be infected by the armor spikes again for 24 hours. The armor's wearer is immune to red ache and gains a +4 resistance bonus on saving throws against other diseases.</p>\n<p>A suit of armor with an infecting spike attached slowly degrades, its joints rusting and seams tearing. Beginning 24 hours after the infecting spike is attached, the armor takes 1d4 points of damage each day. This damage bypasses the armor's hardness, and can be repaired or mended normally.</p>\n<p>Removing an infecting spike requires 1 minute of scraping and twisting before it comes free with a ragged tearing sound. As soon as the infecting spike is removed, the armor gains the broken condition; if it already had the broken condition, the armor is instead reduced to 0 hit points.</p>",
@@ -63119,7 +63153,13 @@
     "aura": {
       "school": "trs"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.gases",
+        "type": "untyped"
+      }
+    ],
     "cl": 7,
     "contextNotes": [],
     "description": "<p>This necklace is a heavy chain with a platinum medallion. The magic of the necklace wraps the wearer in a shell of fresh air, making him immune to all harmful vapors and gases (such as cloudkill and stinking cloud effects, as well as inhaled poisons) and allowing him to breathe, even underwater or in a vacuum.</p>",
@@ -63864,7 +63904,19 @@
     "aura": {
       "school": "div"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.inhaled",
+        "type": "untyped"
+      },
+      {
+        "formula": "4",
+        "saveCategories": ["gaze"],
+        "target": "allSavingThrows",
+        "type": "untyped"
+      }
+    ],
     "cl": 11,
     "contextNotes": [],
     "description": "<p>A black, horned nightgaunt mask has two eyeholes but no other facial features. When the mask is worn, even the eyeholes vanish, leaving the wearer with no visible face at all. The wearer gains the advantages shared by the faceless nightgaunts on which the mask is based. The entire face of the mask functions as a sort of \"eye,\" allowing the wearer to see normally. The wearer also gains a +4 bonus on all saving throws against gaze attacks, and does not breathe (and is thus immune to inhaled toxins and scent-based effects). However, the wearer can't speak, and therefore can't cast spells or use items that require verbal components or command words.</p>\n<p>Once per day, but only after wearing the mask for at least 1 hour, the wearer can summon 1d4+1 nightgaunts to do her bidding, as if by casting <em>summon monster VI.</em> These nightgaunts remain for 11 rounds. Alternatively, the wearer can summon a single nightgaunt that remains for 24 hours. She can communicate with and thus give orders to these nightgaunts via telepathy to a range of 100 feet. If the wearer removes the nightgaunt mask, any summoned nightgaunts immediately turn on her and attempt to carry her off and drop her from a great height before vanishing.</p>",
@@ -66608,6 +66660,11 @@
       {
         "formula": "1",
         "target": "immEffect.fear",
+        "type": "untyped"
+      },
+      {
+        "formula": "1",
+        "target": "immEffect.pain",
         "type": "untyped"
       }
     ],
@@ -91955,7 +92012,18 @@
     "aura": {
       "school": "trs"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.confusion",
+        "type": "untyped"
+      },
+      {
+        "formula": "-2",
+        "target": "wis",
+        "type": "untyped"
+      }
+    ],
     "cl": 15,
     "contextNotes": [],
     "description": "<p>Finely laid gold filigree lines these ornately worked talons. Once donned, the talons of Leng grant the wearer a natural claw attack with each hand that deal 1d4 points of damage for a Medium wearer, or 1d3 points of damage for a Small wearer. These claw attacks have a +3 enhancement bonus on attack and damage rolls. On a critical hit, the target must succeed at a DC 20 Will save or become permanently confused as per the <em>insanity</em> spell. This is a mind-affecting effect.</p>\n<p>The wearer of the talons of Leng is immune to effects that grant the confused condition. For as long as she wears the talons, however, her Wisdom is reduced by 2, as alien voices constantly whisper through her head. The talons of Leng do not interfere with spellcasting, the use of handheld items, or wielding weapons.</p>",
@@ -92523,7 +92591,18 @@
     "aura": {
       "school": "abj"
     },
-    "changes": [],
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.wisdomDamage",
+        "type": "untyped"
+      },
+      {
+        "formula": "1",
+        "target": "immEffect.confusion",
+        "type": "untyped"
+      }
+    ],
     "cl": 20,
     "contextNotes": [],
     "description": "<p>This sea-green statue is 18 inches tall and 12 inches wide, and depicts a muscular iguana with bulging eyes and a beard of tentacles underneath its jaw. The idol always appears wet and constantly drips water.</p>\n<p>The bearer of the Doom Idol of Ib is immune to Wisdom damage and confusion effects, although picking up the idol does not restore lost Wisdom or remove an ongoing confusion effect. Once per day, the bearer can use horrid wilting as a spell-like ability, using her own Hit Dice as the caster level of the effect, but the bearer must include herself among the spell's targets.</p>\n<p>The once-living, inhuman residents of the ruined city of Ib have a preternatural connection to the Doom Idol of Ib. Ib shades - ghosts of the past inhabitants of Ib - instinctively know the distance and direction to the Doom Idol of Ib, so long as it is on the same plane. The enigmatic creatures relentlessly pursue the idol, attempting to recover it and return it to their ruined city.</p>\n<p><strong>Destruction</strong></p>\n<p>The Doom Idol of Ib must be smashed against Bokrug's hide when the Great Old One is at least a mile from any natural body of water.</p>",

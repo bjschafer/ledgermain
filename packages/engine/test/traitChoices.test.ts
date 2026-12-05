@@ -365,3 +365,50 @@ describe("family-shaped trait choices: multi-family combo", () => {
     expect(sheet.skills["pro.sailor"]!.miscMod).toBe(2);
   });
 });
+
+describe("poison-immunity trait choices", () => {
+  // Boarded in Mediogalti (Serpent's Skull): "you can pick one type of poison
+  // listed below to be immune to: blue whinnis, giant wasp poison, medium
+  // spider venom, small centipede poison, or spider vine poison".
+  const BOARDED = "CgEWJ0bSx2W4XACb";
+  const immunities = (pick?: string) => {
+    const doc = makeDoc(pick ? { [`trait:${BOARDED}`]: pick } : undefined);
+    doc.build.traits = [BOARDED];
+    return compute(doc, ref).defenses?.effectImmunities?.map((e) => e.qualifier) ?? [];
+  };
+
+  it("offers exactly the trait's five poisons", () => {
+    const choice = TRAIT_CHOICES[BOARDED]!.choice;
+    expect("options" in choice && choice.options.map((o) => o.label)).toEqual([
+      "Blue whinnis",
+      "Giant wasp poison",
+      "Medium spider venom",
+      "Small centipede poison",
+      "Spider vine poison",
+    ]);
+  });
+
+  it("the pick grants immunity to that poison only, never poison in general", () => {
+    expect(immunities("blueWhinnis")).toEqual(["poison.blueWhinnis"]);
+    expect(immunities()).toEqual([]);
+  });
+
+  it("Poisoned Blade Resistance offers only injury poisons", () => {
+    const choice = TRAIT_CHOICES["sQ1P04eirsWi3I75"]!.choice;
+    const ids = "options" in choice ? choice.options.map((o) => o.id) : [];
+    expect(ids).toContain("deathblade");
+    expect(ids).not.toContain("arsenic");
+    expect(ids).not.toContain("burntOthurFumes");
+  });
+});
+
+describe("Varisian Immunity", () => {
+  it("immune to Vorel's phage and blood veil by name", () => {
+    const doc = makeDoc();
+    doc.build.traits = ["bjFmPEoQWUGYqy8e"];
+    expect(compute(doc, ref).defenses?.effectImmunities?.map((e) => e.qualifier)).toEqual([
+      "disease.bloodVeil",
+      "disease.vorelsPhage",
+    ]);
+  });
+});

@@ -31,6 +31,7 @@
 
 import type { Change } from "@pf1/schema";
 
+import { CORE_POISONS, NAMED_AFFLICTION_IMMUNITY_LABELS } from "./named-afflictions.js";
 import type { PickChoice } from "./rage-powers.js";
 
 export interface ExtractedTraitEntry {
@@ -457,6 +458,14 @@ export const TRAIT_EFFECTS_EXTRACTED: Readonly<Record<string, ExtractedTraitEntr
   KVXZlBpGnO8dyAsG: {
     classSkills: ["klo"],
     provenance: "You gain Knowledge (local) as a class skill.",
+  },
+  // Varisian Immunity (Curse of the Crimson Throne): Both named disease immunities promoted; the +1 vs. diseases rides the vendored save note.
+  bjFmPEoQWUGYqy8e: {
+    changes: [
+      { target: "immEffect.disease.vorelsPhage", type: "untyped", formula: "1" },
+      { target: "immEffect.disease.bloodVeil", type: "untyped", formula: "1" },
+    ],
+    provenance: "you are immune to the diseases Vorel’s phage and blood veil",
   },
   // Venicaan Medic (Qadira): Unconditional class skill grant promoted; +2 Heal stays prose (scoped to diseases/poisons).
   "2EkVPhPdBAK7oAoN": {
@@ -1440,7 +1449,48 @@ export const TRAIT_CHOICES: Readonly<Record<string, TraitChoiceEntry>> = {
     ],
     { classSkill: true },
   ),
+
+  // Boarded in Mediogalti: immunity to one poison from the trait's own list
+  // of five. The +2 vs. poison rides the vendored save note.
+  CgEWJ0bSx2W4XACb: poisonImmunityChoice([
+    "blueWhinnis",
+    "giantWaspPoison",
+    "mediumSpiderVenom",
+    "smallCentipedePoison",
+    "spiderVinePoison",
+  ]),
+
+  // Poisoned Blade Resistance: "immune to one specific nonmagical injury
+  // poison", offered from the Core Rulebook's injury poisons. The +2 Fort vs.
+  // injury poisons stays a vendored note.
+  sQ1P04eirsWi3I75: poisonImmunityChoice(
+    Object.keys(CORE_POISONS).filter((id) => CORE_POISONS[id]!.vector === "injury"),
+  ),
+
+  // Venom-Drenched: "immune to one specific non-magical poison", offered from
+  // the Core Rulebook's poisons. Dosing your blood is prose.
+  "5tEtqSwjLQFthSjS": poisonImmunityChoice(Object.keys(CORE_POISONS)),
 };
+
+/**
+ * A "pick one poison to be immune to" trait: one option per poison id
+ * (`named-afflictions.ts`), granting `immEffect.poison.<id>`. A poison
+ * outside the list stays a note on the sheet.
+ */
+function poisonImmunityChoice(ids: readonly string[]): TraitChoiceEntry {
+  const options = ids
+    .map((id) => {
+      const label = NAMED_AFFLICTION_IMMUNITY_LABELS[`poison.${id}`]!;
+      return { id, label: label.charAt(0).toUpperCase() + label.slice(1) };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+  return {
+    choice: { label: "Poison immunity", options },
+    choiceChanges: Object.fromEntries(
+      ids.map((id) => [id, [{ target: `immEffect.poison.${id}`, type: "untyped", formula: "1" }]]),
+    ),
+  };
+}
 
 /**
  * Prose-only traits that carry a genuinely unconditional published number

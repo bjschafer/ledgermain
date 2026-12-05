@@ -1184,6 +1184,49 @@ export function addHandAuthoredBuffs(buffs: Buff[], spellNames: ReadonlySet<stri
 }
 
 /**
+ * Buffs for a worn item's own activated power, for an item whose power is no
+ * spell the vendored buff pack could supply. Each is keyed to its item by
+ * exact name and linked from `@pf1/engine` `ITEM_ACTIVATIONS`, which finds
+ * it by buff name and `subType: "item"`.
+ *
+ * - Ring of Resumption (Healer's Handbook p. 30): "the wearer is immune to
+ *   bleed damage while the ring's regeneration is active". The regeneration
+ *   runs until the triggering damage is healed, so the buff has no duration.
+ */
+export const ITEM_POWER_BUFFS: readonly { item: string; buff: Buff }[] = [
+  {
+    item: "Ring of Resumption",
+    buff: {
+      id: "hand:item-ring-of-resumption",
+      uuid: "Local.pf1-clean-room.buffs.ring-of-resumption",
+      name: "Ring of Resumption",
+      subType: "item",
+      changes: [{ formula: "1", target: "immEffect.bleed", type: "untyped" }],
+      contextNotes: [
+        {
+          target: "fastHealing",
+          text: "Regain 5 hit points and recover 5 nonlethal damage per round, until you've healed the damage that activated the ring or reach full hit points. Not tracked automatically: apply it by hand, and switch this off when it ends.",
+        },
+      ],
+    },
+  },
+];
+
+/**
+ * Append {@link ITEM_POWER_BUFFS} to the buffs, throwing if one's item is
+ * missing or a buff already has its name. Runs after the item catalog is
+ * complete, since most items come from the magic-item import.
+ */
+export function addItemPowerBuffs(buffs: Buff[], items: readonly Item[]): void {
+  const buffNames = new Set(buffs.map((b) => b.name));
+  for (const { item, buff } of ITEM_POWER_BUFFS) {
+    uniqueItemByName(items, item, "item power buff");
+    if (buffNames.has(buff.name)) redundant(`item power buff "${buff.name}"`);
+    buffs.push(structuredClone(buff));
+  }
+}
+
+/**
  * Hand-authored fixed energy resistances for the six planetouched races,
  * prose-only upstream (races.json carries no mechanical `eres.*` changes for
  * any race). Values per the published Bestiary/Advanced Race Guide entries:
@@ -4502,12 +4545,14 @@ export const SUPPLEMENTAL_ITEM_CHANGES: Record<string, Change[]> = {
   "Bracers of Armor +8": [armorBonus(8)],
   ...energyResistanceRings(),
 
-  // Immunities use `imm.<damage type>` / `immEffect.<slug>`. Left out on
-  // purpose: grants narrower than any slug (one named poison, inhaled poisons
-  // only), activated or consumed grants, set bonuses, alignment- or
-  // ceremony-gated grants, and confusion, which has no slug. The Periapt of
-  // Proof Against Paralysis trades paralysis for fatigue rather than granting
-  // an immunity.
+  // Immunities use `imm.<damage type>` / `immEffect.<slug>`, and
+  // `immEffect.poison.<id>` / `immEffect.disease.<id>` for one named
+  // affliction. Left out on purpose: grants scoped to one creature or spell
+  // (a ghoul's paralysis, maze), consumed grants, and alignment-, ceremony-,
+  // or mythic-gated ones. Set bonuses live in `@pf1/engine` `item-sets.ts`,
+  // activated powers in its `item-activations.ts`. The Periapt of Proof
+  // Against Paralysis trades paralysis for fatigue rather than granting an
+  // immunity.
   "Periapt of Proof against Poison": flags("immEffect.poison"),
   "Gamboge Nodule": flags("immEffect.poison"),
   "Savith's Iron": flags("immEffect.poison"),
@@ -4515,8 +4560,23 @@ export const SUPPLEMENTAL_ITEM_CHANGES: Record<string, Change[]> = {
   "Grim Helm": flags("immEffect.fear"),
   // Only while held in hand.
   "Nightmare Rod": flags("immEffect.fear"),
-  // The pain immunity has no slug.
-  "Pendant of the First Tears": flags("immEffect.fear"),
+  "Pendant of the First Tears": flags("immEffect.fear", "immEffect.pain"),
+  // The claws need a natural-attack target items don't have.
+  "Talons of Leng": [...flags("immEffect.confusion"), bonus("wis", -2)],
+  "The Doom Idol of Ib": flags("immEffect.wisdomDamage", "immEffect.confusion"),
+  "Necklace of Adaptation": flags("immEffect.gases"),
+  "Frontovik's Gas Mask": flags("immEffect.gases"),
+  // The scent-based clause has no slug, and it can't speak.
+  "Nightgaunt Mask": [...flags("immEffect.inhaled"), saveBonusVs(4, "untyped", "gaze")],
+  // The +4 against injury poisons has no save category.
+  Demonhide: [
+    bonus("nac", 1, "natural"),
+    bonus("eres.electricity", 5),
+    ...flags("immEffect.contactPoison"),
+  ],
+  // "+4 resistance bonus on saving throws against other diseases"; red ache
+  // itself never gets a save, so all diseases is the same thing.
+  "Infecting Spike": [...flags("immEffect.disease.redAche"), saveBonusVs(4, "resist", "disease")],
   "Ring of Regeneration": flags("immEffect.bleed"),
   "Rimeheart Amulet": flags("immEffect.bleed"),
   "Quicksilver Blood": flags("immEffect.bleed"),

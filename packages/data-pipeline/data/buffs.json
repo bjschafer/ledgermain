@@ -4077,6 +4077,25 @@
     "subType": "feat",
     "uuid": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm"
   },
+  "hand:item-ring-of-resumption": {
+    "changes": [
+      {
+        "formula": "1",
+        "target": "immEffect.bleed",
+        "type": "untyped"
+      }
+    ],
+    "contextNotes": [
+      {
+        "target": "fastHealing",
+        "text": "Regain 5 hit points and recover 5 nonlethal damage per round, until you've healed the damage that activated the ring or reach full hit points. Not tracked automatically: apply it by hand, and switch this off when it ends."
+      }
+    ],
+    "id": "hand:item-ring-of-resumption",
+    "name": "Ring of Resumption",
+    "subType": "item",
+    "uuid": "Local.pf1-clean-room.buffs.ring-of-resumption"
+  },
   "hand:spell-tactical-acumen": {
     "changes": [],
     "contextNotes": [

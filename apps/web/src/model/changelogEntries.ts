@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-04-narrow-immunities",
+    date: "2026-12-04",
+    title: "More immunities on your sheet",
+    note: "Immunities to one named poison or disease, confusion, pain, contact poisons, and gases or effects you'd have to breathe now show up as chips under Damage Reduction & Resistances. Pick the poison for Boarded in Mediogalti, Poisoned Blade Resistance or Venom-Drenched in the trait's row. Wear more pieces of Dread Demonic Armor or Pharasma's Command and the set bonuses apply, up to fire or death effect immunity with all five. Activating a Ring of Resumption makes you immune to bleed while it heals you. A confused chip warns you when you're immune to confusion.",
+  },
+  {
     id: "2026-11-29-nonlethal-attacks",
     date: "2026-11-29",
     title: "Attack for nonlethal damage",
