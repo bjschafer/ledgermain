@@ -1709,7 +1709,7 @@
   },
   "kelizandris_tide": {
     "category": "Elemental",
-    "description": "<p><strong>Kelizandri's Tide:</strong> Once per day after attempting this maneuver, she can attack each adjacent creature as if using the Whirlwind Attack feat. If she has the Whirlwind Attack feat, she can also use it as a free action in this way one additional time per day. <em>Full-round action:</em> When the barbarian <em>rages,</em> enemies find it difficult to escape the vortex of her fury. The barbarian can attempt a single combat maneuver check against each creature within 10 feet of her. If her roll equals or exceeds a creature's CMD, she moves that creature 5 feet closer to her.</p>",
+    "description": "<p><strong>Kelizandri's Tide:</strong> When the barbarian <em>rages,</em> enemies find it difficult to escape the vortex of her fury. Once per day after attempting this maneuver, she can attack each adjacent creature as if using the Whirlwind Attack feat. If she has the Whirlwind Attack feat, she can also use it as a free action in this way one additional time per day. <em>Full-round action:</em> The barbarian can attempt a single combat maneuver check against each creature within 10 feet of her. If her roll equals or exceeds a creature's CMD, she moves that creature 5 feet closer to her.</p>",
     "id": "kelizandris_tide",
     "name": "Kelizandri's Tide",
     "nameSuffix": "(Su)",
