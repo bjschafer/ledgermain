@@ -33,28 +33,28 @@
   "0Ec3mH1ddh76cvYU": {
     "changes": [
       {
-        "formula": "max(5, floor(@attributes.speed.burrow.total / 2))",
+        "formula": "max(5, floor(@movement.burrow.total / 2))",
         "target": "burrowSpeed",
         "type": "untyped"
       },
       {
-        "formula": "max(5, floor(@attributes.speed.fly.total / 2))",
+        "formula": "max(5, floor(@movement.fly.total / 2))",
         "target": "flySpeed",
         "type": "untyped"
       },
       {
-        "formula": "max(5, floor(@attributes.speed.climb.total / 2))",
+        "formula": "max(5, floor(@movement.climb.total / 2))",
         "target": "climbSpeed",
         "type": "untyped"
       },
       {
-        "formula": "max(5, floor(@attributes.speed.land.total / 2))",
+        "formula": "max(5, floor(@movement.land.total / 2))",
         "operator": "set",
         "target": "landSpeed",
         "type": "untyped"
       },
       {
-        "formula": "max(5, floor(@attributes.speed.swim.total / 2))",
+        "formula": "max(5, floor(@movement.swim.total / 2))",
         "target": "swimSpeed",
         "type": "untyped"
       }
@@ -2203,12 +2203,12 @@
   "NWImcWGTjCtw1Zf0": {
     "changes": [
       {
-        "formula": "min(@attributes.speed.burrow.base, 30)",
+        "formula": "min(@movement.burrow.base, 30)",
         "target": "burrowSpeed",
         "type": "enh"
       },
       {
-        "formula": "min(@attributes.speed.climb.base, 30)",
+        "formula": "min(@movement.climb.base, 30)",
         "target": "climbSpeed",
         "type": "enh"
       },
@@ -2223,17 +2223,17 @@
         "type": "haste"
       },
       {
-        "formula": "min(@attributes.speed.swim.base, 30)",
+        "formula": "min(@movement.swim.base, 30)",
         "target": "swimSpeed",
         "type": "enh"
       },
       {
-        "formula": "min(@attributes.speed.land.base, 30)",
+        "formula": "min(@movement.land.base, 30)",
         "target": "landSpeed",
         "type": "enh"
       },
       {
-        "formula": "min(@attributes.speed.fly.base, 30)",
+        "formula": "min(@movement.fly.base, 30)",
         "target": "flySpeed",
         "type": "enh"
       },
@@ -2322,25 +2322,25 @@
   "OQQYaNxXsb974T8j": {
     "changes": [
       {
-        "formula": "if(gt(@attributes.speed.swim.total, 0), max(1, floor(@attributes.speed.swim.total / 5 / 2)) * 5)",
+        "formula": "if(gt(@movement.swim.total, 0), max(1, floor(@movement.swim.total / 5 / 2)) * 5)",
         "operator": "set",
         "target": "swimSpeed",
         "type": "untyped"
       },
       {
-        "formula": "if(gt(@attributes.speed.land.total, 0), max(1, floor(@attributes.speed.land.total / 5 / 2)) * 5)",
+        "formula": "if(gt(@movement.land.total, 0), max(1, floor(@movement.land.total / 5 / 2)) * 5)",
         "operator": "set",
         "target": "landSpeed",
         "type": "untyped"
       },
       {
-        "formula": "if(gt(@attributes.speed.burrow.total, 0), max(1, floor(@attributes.speed.burrow.total / 5 / 2)) * 5)",
+        "formula": "if(gt(@movement.burrow.total, 0), max(1, floor(@movement.burrow.total / 5 / 2)) * 5)",
         "operator": "set",
         "target": "burrowSpeed",
         "type": "untyped"
       },
       {
-        "formula": "if(gt(@attributes.speed.climb.total, 0), max(1, floor(@attributes.speed.climb.total / 5 / 2)) * 5)",
+        "formula": "if(gt(@movement.climb.total, 0), max(1, floor(@movement.climb.total / 5 / 2)) * 5)",
         "operator": "set",
         "target": "climbSpeed",
         "type": "untyped"
@@ -2356,7 +2356,7 @@
         "type": "untyped"
       },
       {
-        "formula": "if(gt(@attributes.speed.fly.total, 0), max(1, floor(@attributes.speed.fly.total / 5 / 2)) * 5)",
+        "formula": "if(gt(@movement.fly.total, 0), max(1, floor(@movement.fly.total / 5 / 2)) * 5)",
         "operator": "set",
         "target": "flySpeed",
         "type": "untyped"
@@ -3531,7 +3531,7 @@
   "aXNBwNX1qgp8GqzM": {
     "changes": [
       {
-        "formula": "if(@attributes.speed.fly.total, 10)",
+        "formula": "if(@movement.fly.total, 10)",
         "target": "flySpeed",
         "type": "enh"
       },
@@ -3541,17 +3541,17 @@
         "type": "enh"
       },
       {
-        "formula": "if(@attributes.speed.climb.total, 10)",
+        "formula": "if(@movement.climb.total, 10)",
         "target": "climbSpeed",
         "type": "enh"
       },
       {
-        "formula": "if(@attributes.speed.swim.total, 10)",
+        "formula": "if(@movement.swim.total, 10)",
         "target": "swimSpeed",
         "type": "enh"
       },
       {
-        "formula": "if(@attributes.speed.burrow.total, 10)",
+        "formula": "if(@movement.burrow.total, 10)",
         "target": "burrowSpeed",
         "type": "enh"
       }

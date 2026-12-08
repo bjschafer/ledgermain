@@ -69,8 +69,8 @@
     "witchPatrons": 61,
     "wizardSchools": 17
   },
-  "dataVersion": "11.11+8d74cff563fc",
-  "generatedAt": "2026-12-01T22:26:35+02:00",
+  "dataVersion": "11.11+fcceb8570153",
+  "generatedAt": "2026-12-08T04:01:48Z",
   "hashes": {
     "alchemist-discoveries.json": "812036552c7bd5597c4b65befef2742f755bc7ff6d5e0e9e6aaed2e7ca67948c",
     "arcanist-exploits.json": "0d5bae6d2188c2cee3290cbd5ba55802a2aed6778467b2e284feead0e7c8cdb8",
@@ -80,9 +80,9 @@
     "blessings.json": "f7c0f54df5488e5478111a9add0fe7e037cc2e869bab214183c4b47b5d55a491",
     "bloodline-spell-lists.json": "3c0e5a2c4f90d3760fb8520ddca198172c47cff5ce77a1f6a00e97980c1afaea",
     "bloodrager-bloodlines.json": "df33d41024014679c1bff5f73f845daa698b816fa37c2ecbdf7a24e12bbe49a6",
-    "buffs.json": "db661ed6ea1bbdf468294cccf6e6fc563707029a33f370f895e1fe288d6c3819",
+    "buffs.json": "abf5bca34e052e67876b0641602ad18ea00290dddc5a4f70aa72d86d034b1e93",
     "cavalier-orders.json": "a07b8bf54bcc0777b9c46ad225a3a2253832d25199bf17616a867245a1bc4a6a",
-    "class-features.json": "bd7394a67b338fbe3408c5941f280c71a930f2b3ac4f6a3fafa5ad3c12816366",
+    "class-features.json": "9836438da30806ff78adc71f3aa5fe78a4e26fe5d5779793f6ced3a5b82b3c9c",
     "classes.json": "28e2330897ddba2d38ea7aba8de90fd5fe5702763c477e17212d4f069df99e40",
     "domain-spell-lists.json": "442e3bd1a6330bfcdde1592d714db1769657149af8681940bb08278534cdeb66",
     "domains.json": "30be7c019eabe48c2382c0b3b29327b6ec10a4bbda4e85632f86b6260a75c12f",
@@ -137,11 +137,11 @@
   "schemaVersion": 31,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
-    "foundry": "8d74cff563fc1f73e140c3ab698d10d3c1e836c6",
+    "foundry": "fcceb85701538779d9da03d8f417b8c5a897d434",
     "pfContent": "c66bf333cafc451d817ead660473dd01d9846fb3",
     "pfData": "1324eb749cb46644af801cb7347f16f36e69ea96"
   },
   "sourceRepo": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git",
-  "sourceSha": "8d74cff563fc1f73e140c3ab698d10d3c1e836c6",
+  "sourceSha": "fcceb85701538779d9da03d8f417b8c5a897d434",
   "systemVersion": "11.11"
 }
