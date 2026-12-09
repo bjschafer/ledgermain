@@ -456,9 +456,7 @@ describe("Tidal Trickster: Wisdom of the Waves — swim speed, Swim, and Bluff (
     expect(swimSpeed!.target).toBe("swimSpeed");
     expect(swimSpeed!.type).toBe("base");
     expect(swimSpeed!.operator).toBe("set");
-    expect(
-      evaluateFormula(swimSpeed!.formula, { attributes: { speed: { land: { total: 30 } } } }),
-    ).toBe(30);
+    expect(evaluateFormula(swimSpeed!.formula, { movement: { land: { total: 30 } } })).toBe(30);
   });
 
   it("4+floor(unlevel/2) racial Swim, floor(unlevel/2) Bluff", () => {

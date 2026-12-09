@@ -39,7 +39,7 @@ export function totalLevel(doc: CharacterDoc): number {
   return doc.identity.classes.reduce((sum, c) => sum + c.level, 0);
 }
 
-/** Movement modes the engine tracks and exposes under `@attributes.speed.*`. */
+/** Movement modes the engine tracks and exposes under `@movement.*`. */
 const SPEED_MODES = ["land", "fly", "swim", "climb", "burrow"] as const;
 
 /**
@@ -52,7 +52,7 @@ const SPEED_MODES = ["land", "fly", "swim", "climb", "burrow"] as const;
  * — i.e. PRE-buff, pre-additive-modifier speeds. This is deliberately the
  * simple choice (race base only, not race + passive `landSpeed`-style
  * bonuses): some vendored buffs (Slow, Debilitating Injury) author their
- * formulas against `@attributes.speed.<mode>.total`, and evaluating those
+ * formulas against `@movement.<mode>.total`, and evaluating those
  * against the race baseline is enough to make them non-degenerate. Getting
  * passive bonuses folded in first would require an extra collect() pass
  * (collect → speeds → rollData → collect again) for a case the vendored data
@@ -121,10 +121,10 @@ export function buildRollData(
   const raceSpeeds = refData.races[doc.identity.race]?.speeds ?? { land: 30 };
   const baseSpeeds = speeds ?? raceSpeeds;
   // `base` is the race's speed before any modifier: Haste's "+30 ft., to no
-  // more than twice normal speed" is authored as `min(@attributes.speed.land.base, 30)`.
-  const speedAttr: Record<string, { total: number; base: number }> = {};
+  // more than twice normal speed" is authored as `min(@movement.land.base, 30)`.
+  const movement: Record<string, { total: number; base: number }> = {};
   for (const mode of SPEED_MODES) {
-    speedAttr[mode] = { total: baseSpeeds[mode] ?? 0, base: raceSpeeds[mode] ?? 0 };
+    movement[mode] = { total: baseSpeeds[mode] ?? 0, base: raceSpeeds[mode] ?? 0 };
   }
 
   // Burn currently held (kineticist) — `@attributes.burn.value`. A handful of
@@ -170,9 +170,9 @@ export function buildRollData(
       // see `compute.ts`; absent/off characters keep the historical hardcoded
       // 0 (no load ever gates a formula for them).
       encumbrance: { level: encumbranceLevel ?? 0 },
-      speed: speedAttr,
       burn: { value: currentBurn },
     },
+    movement,
     armor: { type: armorType },
     shield: { type: shieldType },
     item: { level: 0 },

@@ -693,7 +693,7 @@ const TALENT_LIST: VigilanteTalentEntry[] = buildTalent([
     name: "Rooftop Infiltrator",
     summary: "Gain a climb speed equal to half your base speed (full speed when climbing a rope).",
     changes: [
-      { formula: "floor(@attributes.speed.land.total / 2)", target: "climbSpeed", type: "untyped" },
+      { formula: "floor(@movement.land.total / 2)", target: "climbSpeed", type: "untyped" },
     ],
     contextNotes: [
       note(

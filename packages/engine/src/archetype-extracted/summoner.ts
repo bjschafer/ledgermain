@@ -822,7 +822,7 @@ export const SUMMONER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "summoner:storm-caller:storm-s-wings:6": {
     changes: [
       {
-        formula: "if(gte(@classes.summoner.level, 10), @attributes.speed.land.total, 0)",
+        formula: "if(gte(@classes.summoner.level, 10), @movement.land.total, 0)",
         target: "flySpeed",
         type: "base",
         operator: "set",

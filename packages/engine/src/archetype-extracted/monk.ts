@@ -2898,7 +2898,7 @@ export const MONK_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
     choiceChanges: {
       carp: [
         {
-          formula: "@attributes.speed.land.total",
+          formula: "@movement.land.total",
           target: "swimSpeed",
           type: "base",
           operator: "set",
@@ -2906,7 +2906,7 @@ export const MONK_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       ],
       "ki-rin": [
         {
-          formula: "@attributes.speed.land.total",
+          formula: "@movement.land.total",
           target: "flySpeed",
           type: "base",
           operator: "set",
@@ -2914,7 +2914,7 @@ export const MONK_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       ],
       monkey: [
         {
-          formula: "@attributes.speed.land.total",
+          formula: "@movement.land.total",
           target: "climbSpeed",
           type: "base",
           operator: "set",

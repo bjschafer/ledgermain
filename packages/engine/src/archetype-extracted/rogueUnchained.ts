@@ -2545,7 +2545,7 @@ export const ROGUE_UNCHAINED_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "rogueUnchained:tidal-trickster:wisdom-of-the-waves:1": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "swimSpeed",
         type: "base",
         operator: "set",

@@ -1492,7 +1492,7 @@ const BLOODRAGER_BLOODLINE_LIST: BloodragerBloodlineDef[] = [
         changes: [
           c("if(gte(@classes.bloodrager.level, 9), 8, 4)", "skill.clm", "untyped"),
           c(
-            "if(gte(@classes.bloodrager.level, 9), floor(@attributes.speed.land.total / 2), 0)",
+            "if(gte(@classes.bloodrager.level, 9), floor(@movement.land.total / 2), 0)",
             "climbSpeed",
             "base",
             "set",
@@ -1674,7 +1674,7 @@ const BLOODRAGER_BLOODLINE_LIST: BloodragerBloodlineDef[] = [
         // RAW states no bloodraging qualifier at all ("you can swim
         // sinuously, like a snake"). Modeled unconditionally, unlike the
         // "when entering a bloodrage" powers later in this bloodline.
-        changes: [c("@attributes.speed.land.total", "swimSpeed", "base", "set")],
+        changes: [c("@movement.land.total", "swimSpeed", "base", "set")],
       },
       {
         id: "nagaDefenses",

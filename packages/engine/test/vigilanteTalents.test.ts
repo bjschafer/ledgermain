@@ -151,7 +151,7 @@ describe("VIGILANTE_SOCIAL_TALENTS / VIGILANTE_TALENTS tables", () => {
   it("Rooftop Infiltrator carries a genuine climbSpeed Change", () => {
     const talent = VIGILANTE_TALENTS.rooftopInfiltrator;
     expect(talent?.changes).toEqual([
-      { formula: "floor(@attributes.speed.land.total / 2)", target: "climbSpeed", type: "untyped" },
+      { formula: "floor(@movement.land.total / 2)", target: "climbSpeed", type: "untyped" },
     ]);
   });
 
