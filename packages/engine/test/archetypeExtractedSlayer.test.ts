@@ -173,31 +173,25 @@ describe("Velvet Blade: Courtly Graces grants a flat, unconditional half-level K
 });
 
 describe("Spire Diver: Swift Swimmer grants a swim speed equal to base land speed", () => {
-  it("sets swimSpeed to @attributes.speed.land.total via a base/set Change", () => {
+  it("sets swimSpeed to @movement.land.total via a base/set Change", () => {
     const id = "slayer:spire-diver:swift-swimmer:11";
     const [change] = SLAYER_ARCHETYPE_EFFECTS_EXTRACTED[id]!.changes;
     expect(change!.target).toBe("swimSpeed");
     expect(change!.type).toBe("base");
     expect(change!.operator).toBe("set");
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 30 } } } }),
-    ).toBe(30);
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 20 } } } }),
-    ).toBe(20);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 30 } } })).toBe(30);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 20 } } })).toBe(20);
   });
 });
 
 describe("Woodland Sniper: Branchwalking grants a climb speed equal to base land speed", () => {
-  it("sets climbSpeed to @attributes.speed.land.total via a base/set Change", () => {
+  it("sets climbSpeed to @movement.land.total via a base/set Change", () => {
     const id = "slayer:woodland-sniper:branchwalking:11";
     const [change] = SLAYER_ARCHETYPE_EFFECTS_EXTRACTED[id]!.changes;
     expect(change!.target).toBe("climbSpeed");
     expect(change!.type).toBe("base");
     expect(change!.operator).toBe("set");
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 40 } } } }),
-    ).toBe(40);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 40 } } })).toBe(40);
   });
 });
 

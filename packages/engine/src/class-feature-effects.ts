@@ -499,13 +499,13 @@ const OCEANIC_SPIRIT: readonly Change[] = [
 /**
  * Wave Breaker (Storm Kindler, prestige, Faiths of Purity) 4th level: "a
  * Storm Kindler gains a swim speed equal to twice her base land speed."
- * `@attributes.speed.land.total` resolves to base (pre-buff) land speed, the
+ * `@movement.land.total` resolves to base (pre-buff) land speed, the
  * idiom this vocabulary uses for "base land speed" elsewhere (e.g. the
  * bloodrager Sea bloodline). The per-day water-breathing half has no target
  * and stays prose.
  */
 const WAVE_BREAKER: Change = {
-  formula: "2 * @attributes.speed.land.total",
+  formula: "2 * @movement.land.total",
   target: "swimSpeed",
   type: "base",
   operator: "set",

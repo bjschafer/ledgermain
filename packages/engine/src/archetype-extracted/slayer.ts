@@ -1148,7 +1148,7 @@ export const SLAYER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "slayer:spire-diver:swift-swimmer:11": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "swimSpeed",
         type: "base",
         operator: "set",
@@ -1168,7 +1168,7 @@ export const SLAYER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "slayer:woodland-sniper:branchwalking:11": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "climbSpeed",
         type: "base",
         operator: "set",

@@ -1110,7 +1110,7 @@ export const HUNTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "hunter:roof-runner:master-climber:20": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "climbSpeed",
         type: "base",
         operator: "set",
@@ -1137,7 +1137,7 @@ export const HUNTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "hunter:flood-flourisher:watery-stride:5": {
     changes: [
       {
-        formula: "min(30, @attributes.speed.land.total)",
+        formula: "min(30, @movement.land.total)",
         target: "swimSpeed",
         type: "base",
         operator: "set",
@@ -1162,7 +1162,7 @@ export const HUNTER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   // set-mod-interaction finding). The companion's own climb-speed
   // enhancement bonus is dropped (class note 1).
   "hunter:treestrider:brachiation:1": {
-    changes: [c("if(gte(@class.unlevel, 15), @attributes.speed.land.total, 0)", "climbSpeed")],
+    changes: [c("if(gte(@class.unlevel, 15), @movement.land.total, 0)", "climbSpeed")],
     detail: (level) =>
       level >= 15
         ? "climb speed = base land speed (unlimited duration from 15th)"

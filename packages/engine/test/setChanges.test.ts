@@ -3,7 +3,7 @@
  * targets (`landSpeed`/`flySpeed`/`swimSpeed`/`climbSpeed`/`burrowSpeed`).
  *
  * Set-changes REPLACE a speed mode's value rather than adding to it, and are
- * evaluated against `@attributes.speed.<mode>.total` seeded with the
+ * evaluated against `@movement.<mode>.total` seeded with the
  * character's race base speed (see rolldata.ts `buildRollData` doc comment).
  * When multiple set-changes target the same mode, the lowest wins (every
  * vendored set-change is a penalty — see compute.ts `applySpeedTarget`).
@@ -60,7 +60,7 @@ describe("speed set-changes (A3)", () => {
           operator: "set",
           type: "untyped",
           formula:
-            "if(gt(@attributes.speed.land.total, 0), max(1, floor(@attributes.speed.land.total / 5 / 2)) * 5)",
+            "if(gt(@movement.land.total, 0), max(1, floor(@movement.land.total / 5 / 2)) * 5)",
         },
       ],
     };
@@ -77,7 +77,7 @@ describe("speed set-changes (A3)", () => {
           target: "landSpeed",
           operator: "set",
           type: "untyped",
-          formula: "max(5, floor(@attributes.speed.land.total / 2))",
+          formula: "max(5, floor(@movement.land.total / 2))",
         },
       ],
     };
@@ -99,7 +99,7 @@ describe("speed set-changes (A3)", () => {
           target: "landSpeed",
           operator: "set",
           type: "untyped",
-          formula: "max(5, floor(@attributes.speed.land.total / 2))",
+          formula: "max(5, floor(@movement.land.total / 2))",
         },
       ],
     };

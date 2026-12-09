@@ -228,7 +228,7 @@ describe("Storm Caller's Storm's Wings: flight evolution grant at 10th level (nu
     expect(
       evaluateFormula(extracted.changes[0]!.formula, {
         classes: { summoner: { level: 10 } },
-        attributes: { speed: { land: { total: 30 } } },
+        movement: { land: { total: 30 } },
       }),
     ).toBe(30);
   });

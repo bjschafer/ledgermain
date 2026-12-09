@@ -2324,7 +2324,7 @@ export function compute(inputDoc: CharacterDoc, refData: RefData): DerivedSheet 
   const level = totalLevel(doc);
   const race = refData.races[doc.identity.race];
   // Pre-buff base speeds, threaded into rollData so set-formulas (Slow,
-  // Debilitating Injury, ...) that reference `@attributes.speed.<mode>.total`
+  // Debilitating Injury, ...) that reference `@movement.<mode>.total`
   // evaluate against real values instead of the missing-path default of 0.
   // Race base only (not race + passive bonuses) — see buildRollData's doc comment.
   const baseSpeeds = race?.speeds ?? { land: 30 };

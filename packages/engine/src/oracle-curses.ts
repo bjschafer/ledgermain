@@ -27,7 +27,7 @@
  *         vendored `changes[]`), but is cleanly expressible with this
  *         engine's existing `landSpeed` Change target (see the Sylph "Like
  *         the Wind" racial trait in `racial-traits.ts`) evaluated against
- *         `@attributes.speed.land.total` — `buildRollData` deliberately
+ *         `@movement.land.total` — `buildRollData` deliberately
  *         populates that path from the character's PRE-buff race base speed
  *         (see `rolldata.ts`'s doc comment), which is exactly the RAW "base
  *         land speed" this curse keys off of.
@@ -148,7 +148,7 @@ const CURSE_LIST: OracleCurseDef[] = [
     name: "Lame",
     summary:
       "Base land speed reduced by 10 ft. (5 ft. if base speed is already under 30 ft.); never reduced by encumbrance. At 5th: immune to fatigued. At 10th: speed never reduced by armor. At 15th: immune to exhausted.",
-    changes: [c("if(gte(@attributes.speed.land.total, 30), -10, -5)", "landSpeed")],
+    changes: [c("if(gte(@movement.land.total, 30), -10, -5)", "landSpeed")],
     contextNotes: [
       {
         target: "landSpeed",

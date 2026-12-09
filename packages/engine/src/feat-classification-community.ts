@@ -3207,7 +3207,7 @@ export const FEAT_CLASSIFICATION_COMMUNITY_NOTES: Readonly<Record<string, string
   "bag-of-bones":
     "Unconditional competence bonus on Escape Artist checks, tiered by Hit Dice. [flag: unsure - source text has the bonus drop from +5 to +4 at 10+ HD, which reads backwards; verify against original text before trusting the tier]",
   "barracuda-dash":
-    "Grants a swim speed equal to base land speed via @attributes.speed.land.total, wired unconditionally per the style-follow-up convention (the clause carries no 'while using this style' prefix).",
+    "Grants a swim speed equal to base land speed via @movement.land.total, wired unconditionally per the style-follow-up convention (the clause carries no 'while using this style' prefix).",
   "barracuda-style":
     "Unconditional Wisdom modifier added to Swim checks alongside the usual Strength modifier.",
   "battlefield-healer":

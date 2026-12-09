@@ -568,7 +568,7 @@ describe("Monk of the Four Winds: Aspect of the {Carp,Ki-Rin,Monkey,Owl,Oni,Tige
     expect(sheet.speeds.fly ?? 0).toBe(0);
   });
 
-  // "= land speed" is wired via @attributes.speed.land.total, the same
+  // "= land speed" is wired via @movement.land.total, the same
   // pre-Fast-Movement BASE land speed idiom hunter.ts's Watery Stride and
   // bloodrager-bloodlines.ts's Serpentine Swim use — a Human's base 30 ft.,
   // not the archetype's own Fast-Movement-boosted 40 ft. at 5th level.

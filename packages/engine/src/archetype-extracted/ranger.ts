@@ -2139,7 +2139,7 @@ export const RANGER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "ranger:abendego-diver:aquatic-adaptation:7": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "swimSpeed",
         type: "base",
         operator: "set",
@@ -2156,7 +2156,7 @@ export const RANGER_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "ranger:tidal-hunter:wave-rush:7": {
     changes: [
       {
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         target: "swimSpeed",
         type: "base",
         operator: "set",

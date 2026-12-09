@@ -16,7 +16,7 @@
  *
  * Two shapes in this table: a "gains a swim/climb/burrow/fly speed equal to
  * X" grant is wired as a `base`-type, `set`-operator Change on
- * `@attributes.speed.land.total` (the character's race-base land speed —
+ * `@movement.land.total` (the character's race-base land speed —
  * matching `bloodrager-bloodlines.ts`'s Serpentine Swim), never additive
  * (double-count trap); and a bonus keyed to the fighter Bravery class feature
  * reuses that hand-verified entry's own progression formula
@@ -173,14 +173,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
   // Style follow-up feat (lists Barracuda Style as a prerequisite): the swim-
   // speed clause carries no "while using this style" prefix, so per this
   // table's style-feat convention (see file header) it's unconditional.
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "barracuda-dash": {
     type: "static",
     changes: [
       {
         target: "swimSpeed",
         type: "base",
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         operator: "set",
       },
     ],
@@ -236,14 +236,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
     provenance: "You gain a +2 bonus on Craft (alchemy) and Profession (brewer) checks",
   },
   // Unconditional burrow speed set to half base land speed (floored).
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "burrowing-teeth": {
     type: "static",
     changes: [
       {
         target: "burrowSpeed",
         type: "base",
-        formula: "floor(@attributes.speed.land.total / 2)",
+        formula: "floor(@movement.land.total / 2)",
         operator: "set",
       },
     ],
@@ -562,20 +562,20 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
   },
   // Unconditional climb and swim speed set equal to base land speed; the
   // can't-be-tripped clause has no engine target.
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "fiendish-serpent": {
     type: "static",
     changes: [
       {
         target: "climbSpeed",
         type: "base",
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         operator: "set",
       },
       {
         target: "swimSpeed",
         type: "base",
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         operator: "set",
       },
     ],
@@ -584,14 +584,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
   },
   // Unconditional fly speed set equal to base land speed (the good-
   // maneuverability clause has no matching sheet field).
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "fiendish-wings": {
     type: "static",
     changes: [
       {
         target: "flySpeed",
         type: "base",
-        formula: "@attributes.speed.land.total",
+        formula: "@movement.land.total",
         operator: "set",
       },
     ],
@@ -847,14 +847,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
   // clause reducing the racial "+8 for having a swim speed" Swim-check bonus
   // to +2 has no engine target: that automatic +8 bonus isn't modeled
   // anywhere in the engine for it to reduce.
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "master-swimmer": {
     type: "static",
     changes: [
       {
         target: "swimSpeed",
         type: "base",
-        formula: "min(30, @attributes.speed.land.total)",
+        formula: "min(30, @movement.land.total)",
         operator: "set",
       },
     ],
@@ -1055,14 +1055,14 @@ export const FEAT_EFFECTS_EXTRACTED_COMMUNITY: Readonly<Record<string, Extracted
       "You get a +2 bonus on Sense Motive checks and Spellcraft checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill.",
   },
   // Unconditional burrow speed set to half base land speed (floored).
-  // @attributes.speed.land.total is the character's race-base land speed.
+  // @movement.land.total is the character's race-base land speed.
   "oread-burrower": {
     type: "static",
     changes: [
       {
         target: "burrowSpeed",
         type: "base",
-        formula: "floor(@attributes.speed.land.total / 2)",
+        formula: "floor(@movement.land.total / 2)",
         operator: "set",
       },
     ],

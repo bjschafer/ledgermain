@@ -60,7 +60,7 @@ Worked example: **oracle's curse** (`oracle-curses.ts`), specifically the **Lame
 1. **The doc field.** `CharacterDoc.build.oracleCurse?: string` (`packages/schema/src/character.ts`) is a plain string tag, set by the builder UI (`apps/web/src/model/doc.ts`'s `setOracleCurse`). No validation lives in the schema -- free-choice, matching the project's soft-warning posture (§3.3 below covers the harder-validated feat case).
 2. **The definition table.** `oracle-curses.ts` exports `ORACLE_CURSES: Record<string, OracleCurseDef>`, keyed by the same tag. Lame's entry:
    ```ts
-   changes: [c("if(gte(@attributes.speed.land.total, 30), -10, -5)", "landSpeed")],
+   changes: [c("if(gte(@movement.land.total, 30), -10, -5)", "landSpeed")],
    ```
    `c()` is a tiny local helper building a `{ formula, target, type }` `Change` literal -- most tables in this package define one. The formula reads the character's own base land speed off `RollData` (populated by `buildRollData`, §2.2) to decide whether the penalty is -10 or -5, per RAW.
 3. **Collection.** One function per build-choice field, each taking the shared `CollectContext` and pushing into its `out`; `collect.ts` holds nothing but the ordered `SUBSYSTEMS` list that calls them. `collectOracleCurse` (`collect/class-powers.ts`) is representative of the whole pattern:

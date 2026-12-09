@@ -136,18 +136,14 @@ describe("Patient Ambusher: Trapfinding grants a flat, unconditional half-level 
 });
 
 describe("Roof Runner: Master Climber grants a climb speed equal to base land speed", () => {
-  it("sets climbSpeed to @attributes.speed.land.total via a base/set Change", () => {
+  it("sets climbSpeed to @movement.land.total via a base/set Change", () => {
     const id = "hunter:roof-runner:master-climber:20";
     const [change] = HUNTER_ARCHETYPE_EFFECTS_EXTRACTED[id]!.changes;
     expect(change!.target).toBe("climbSpeed");
     expect(change!.type).toBe("base");
     expect(change!.operator).toBe("set");
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 30 } } } }),
-    ).toBe(30);
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 40 } } } }),
-    ).toBe(40);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 30 } } })).toBe(30);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 40 } } })).toBe(40);
   });
 
   it("replaces Master Hunter, which carries zero vendored changes — no double-count risk", () => {
@@ -169,12 +165,8 @@ describe("Flood Flourisher: Watery Stride grants a swim speed equal to base land
     expect(change!.target).toBe("swimSpeed");
     expect(change!.type).toBe("base");
     expect(change!.operator).toBe("set");
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 20 } } } }),
-    ).toBe(20);
-    expect(
-      evaluateFormula(change!.formula, { attributes: { speed: { land: { total: 40 } } } }),
-    ).toBe(30);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 20 } } })).toBe(20);
+    expect(evaluateFormula(change!.formula, { movement: { land: { total: 40 } } })).toBe(30);
   });
 });
 
@@ -216,19 +208,19 @@ describe("Treestrider: Brachiation grants a climb speed equal to base land speed
     expect(
       evaluateFormula(change!.formula, {
         class: { unlevel: 8 },
-        attributes: { speed: { land: { total: 30 } } },
+        movement: { land: { total: 30 } },
       }),
     ).toBe(0);
     expect(
       evaluateFormula(change!.formula, {
         class: { unlevel: 15 },
-        attributes: { speed: { land: { total: 30 } } },
+        movement: { land: { total: 30 } },
       }),
     ).toBe(30);
     expect(
       evaluateFormula(change!.formula, {
         class: { unlevel: 20 },
-        attributes: { speed: { land: { total: 40 } } },
+        movement: { land: { total: 40 } },
       }),
     ).toBe(40);
   });

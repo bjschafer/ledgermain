@@ -384,13 +384,13 @@ const KI_POWER_LIST: MonkKiPowerDef[] = [
     summary: "Gain a fly speed equal to your base land speed for 1 minute.",
     contextNotes: [note("1 ki point to activate; requires High Jump.")],
     spendToggle: {
-      // `@attributes.speed.land.total` resolves to base (pre-buff) land
+      // `@movement.land.total` resolves to base (pre-buff) land
       // speed (see `rolldata.ts`'s doc comment) — exactly the "base land
       // speed" RAW asks for here, not a live/buffed speed, so evaluation
       // order against other active toggles doesn't matter.
       changes: [
         {
-          formula: "@attributes.speed.land.total",
+          formula: "@movement.land.total",
           target: "flySpeed",
           type: "base",
           operator: "set",

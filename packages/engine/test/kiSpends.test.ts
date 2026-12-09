@@ -258,7 +258,7 @@ describe("kiSpendToggleOptions: monk unchained ki-power picks", () => {
       makeDoc({ classTag: "monkUnchained", level: 8, activeBuffs: [activeBuffFor(windJump)] }),
       ref,
     );
-    // `@attributes.speed.land.total` is the character's race BASE land speed
+    // `@movement.land.total` is the character's race BASE land speed
     // (30 ft for Human), deliberately unaffected by class features like Fast
     // Movement — the same value RAW's "equal to your base land speed" asks
     // for, not whatever `speeds.land` shows after every other buff/class

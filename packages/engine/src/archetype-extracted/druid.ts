@@ -2990,7 +2990,7 @@ export const DRUID_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
   "druid:aquatic-druid:natural-swimmer:3": {
     changes: [
       c(
-        "if(gte(@class.unlevel, 9), @attributes.speed.land.total, floor(@attributes.speed.land.total / 2))",
+        "if(gte(@class.unlevel, 9), @movement.land.total, floor(@movement.land.total / 2))",
         "swimSpeed",
       ),
     ],
@@ -3000,7 +3000,7 @@ export const DRUID_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       "At 3rd level, an aquatic druid gains a swim speed equal to half her land speed. [seaborn, 9th level:] a swim speed equal to her land speed. Folded into one formula spanning both thresholds — see the seaborn subsystem note explaining why seaborn itself does not also get a swimSpeed Change (two separate untyped swimSpeed Changes on the same archetype would sum instead of superseding, over-granting 1.5x land speed at 9th+).",
   },
   "druid:kraken-caller:beast-of-the-depths:13": {
-    changes: [c("@attributes.speed.land.total", "swimSpeed")],
+    changes: [c("@movement.land.total", "swimSpeed")],
     detail: () => "swim speed = land speed",
     confidence: "high",
     provenance:
