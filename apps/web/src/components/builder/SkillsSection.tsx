@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { sectionStep } from "../../model/buildSections.js";
 import { totalLevel } from "../../model/doc.js";
 import { signed, skillName } from "../../model/names.js";
 import { skillRankShortfall } from "../../model/skillRankFeasibility.js";
@@ -34,7 +35,7 @@ export function SkillsSection({ doc, sheet, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Skills"
-      step="vi"
+      step={sectionStep("section-skills")}
       icon={<BookIcon />}
       storageKey="panel:Skills"
       right={

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { sectionStep } from "../../model/buildSections.js";
 import {
   allTraitIds,
   chosenTraitCount,
@@ -64,7 +65,7 @@ export function TraitsSection(props: BuilderProps) {
   return (
     <Panel
       title="Traits"
-      step="iii½"
+      step={sectionStep("section-traits")}
       icon={<GemIcon />}
       storageKey="panel:Traits"
       right={

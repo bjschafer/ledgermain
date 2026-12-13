@@ -35,7 +35,7 @@ async function gotoBuild(page: Page) {
 /**
  * A `Panel`'s collapsible header carries `aria-label={title}` — the RAW
  * title, unlike its `<h2>` (which also renders the step marker glued onto
- * the title text, e.g. "Featsvii", making heading-name matching unreliable).
+ * the title text, e.g. "Featsviii", making heading-name matching unreliable).
  * That header's exact accessible name is the only precise way to find "the
  * one panel titled X": a plain `.panel` + substring `hasText` filter is NOT
  * safe here — Playwright's `hasText` is a case-insensitive substring match,

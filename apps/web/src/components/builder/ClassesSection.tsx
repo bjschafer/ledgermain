@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
 
 import { classAlignmentWarnings } from "../../model/alignment.js";
+import { sectionStep } from "../../model/buildSections.js";
 import { type ClassCategory, groupClassesByCategory } from "../../model/classCategory.js";
 import { evaluateClassPrereqs } from "../../model/classPrereqs.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
@@ -226,7 +227,7 @@ export function ClassesSection({ doc, sheet, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Classes"
-      step="iv"
+      step={sectionStep("section-classes")}
       icon={<ShieldIcon />}
       right={hasClass ? <span className="hint">total level {totalLevel}</span> : undefined}
       storageKey="panel:Classes"

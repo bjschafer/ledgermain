@@ -3,6 +3,7 @@
  * - average/max: shows computed max + breakdown summary, legacy override field.
  * - rolled: shows a per-level roll entry list (L1 read-only / always maxed).
  */
+import { sectionStep } from "../../model/buildSections.js";
 import { setHpRoll, setMaxHpOverride, totalLevel } from "../../model/doc.js";
 import { HeartIcon } from "../icons.js";
 import { NumberField } from "./NumberField.js";
@@ -25,7 +26,7 @@ export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) 
     <Panel
       resizable={false}
       title="Hit Points"
-      step="v"
+      step={sectionStep("section-hp")}
       icon={<HeartIcon />}
       storageKey="panel:HitPoints"
       right={

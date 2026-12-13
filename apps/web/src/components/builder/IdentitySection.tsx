@@ -9,6 +9,7 @@ import {
   setNotes,
   setWeight,
 } from "../../model/doc.js";
+import { sectionStep } from "../../model/buildSections.js";
 import { ALIGNMENT_LABELS } from "@pf1/engine";
 import { PersonIcon } from "../icons.js";
 import { Panel } from "./Panel.js";
@@ -22,7 +23,7 @@ export function IdentitySection({ doc, update }: BuilderProps) {
     <Panel
       resizable={false}
       title="Identity"
-      step="i"
+      step={sectionStep("section-identity")}
       icon={<PersonIcon />}
       storageKey="panel:Identity"
     >

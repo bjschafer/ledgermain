@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { scaleWeaponDamageDice } from "@pf1/engine";
 import type { RefData, SizeId, WeaponInstance, WeaponRef } from "@pf1/schema";
 
+import { sectionStep } from "../../model/buildSections.js";
 import { addWeapon, addWeaponFromRef, removeWeapon, replaceWeapon } from "../../model/doc.js";
 import {
   abilityNotes,
@@ -670,7 +671,7 @@ export function WeaponsSection({ doc, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Weapons"
-      step="ix"
+      step={sectionStep("section-weapons")}
       icon={<SwordIcon />}
       storageKey="panel:Weapons"
       defaultCollapsed={false}

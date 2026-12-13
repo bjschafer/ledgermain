@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import type { HomebrewClassFeature, RefData } from "@pf1/schema";
 
+import { sectionStep } from "../../model/buildSections.js";
 import { homebrewId, removeHomebrewAbility, upsertHomebrewAbility } from "../../model/homebrew.js";
 import {
   ABILITY_TYPE_OPTIONS,
@@ -85,7 +86,7 @@ export function CustomAbilitiesSection({ doc, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Custom Abilities"
-      step="vii½"
+      step={sectionStep("section-custom-abilities")}
       icon={<SparkleIcon />}
       storageKey="panel:CustomAbilities"
       right={entries.length > 0 ? <span className="hint">{entries.length}</span> : undefined}

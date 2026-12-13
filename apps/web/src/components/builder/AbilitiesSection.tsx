@@ -1,3 +1,4 @@
+import { sectionStep } from "../../model/buildSections.js";
 import {
   abilityIncreaseBudget,
   ABILITY_IDS,
@@ -36,7 +37,7 @@ export function AbilitiesSection({ doc, sheet, update }: BuilderProps) {
     <Panel
       resizable={false}
       title="Ability Scores"
-      step="ii"
+      step={sectionStep("section-abilities")}
       icon={<DumbbellIcon />}
       storageKey="panel:AbilityScores"
       right={<span className="hint">base scores · racial mods shown below</span>}

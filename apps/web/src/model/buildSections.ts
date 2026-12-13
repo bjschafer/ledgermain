@@ -24,24 +24,35 @@ export interface BuildSection {
   /** DOM id of the anchor `App.tsx`'s Workbench wraps the panel in. */
   id: string;
   label: string;
-  /** The step numeral the nav rail prints beside the label. */
+  /** The step numeral the nav rail and the panel header print. */
   step: string;
 }
 
+const ROMAN_NUMERALS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+
+/**
+ * Numbered by position. Spells is last and the only section that hides, so the
+ * visible steps stay consecutive without renumbering per character.
+ */
 export const BUILD_SECTIONS: readonly BuildSection[] = [
-  { id: "section-identity", label: "Identity", step: "i" },
-  { id: "section-abilities", label: "Abilities", step: "ii" },
-  { id: "section-race", label: "Race", step: "iii" },
-  { id: "section-traits", label: "Traits", step: "iii½" },
-  { id: "section-classes", label: "Classes", step: "iv" },
-  { id: "section-hp", label: "Hit Points", step: "v" },
-  { id: "section-skills", label: "Skills", step: "vi" },
-  { id: "section-feats", label: "Feats", step: "vii" },
-  { id: "section-custom-abilities", label: "Custom", step: "vii½" },
-  { id: "section-gear", label: "Gear", step: "viii" },
-  { id: "section-weapons", label: "Weapons", step: "ix" },
-  { id: "section-spells", label: "Spells", step: "x" },
-];
+  { id: "section-identity", label: "Identity" },
+  { id: "section-abilities", label: "Abilities" },
+  { id: "section-race", label: "Race" },
+  { id: "section-traits", label: "Traits" },
+  { id: "section-classes", label: "Classes" },
+  { id: "section-hp", label: "Hit Points" },
+  { id: "section-skills", label: "Skills" },
+  { id: "section-feats", label: "Feats" },
+  { id: "section-custom-abilities", label: "Custom" },
+  { id: "section-gear", label: "Gear" },
+  { id: "section-weapons", label: "Weapons" },
+  { id: "section-spells", label: "Spells" },
+].map((s, i) => ({ ...s, step: ROMAN_NUMERALS[i]! }));
+
+/** The numeral a section's panel header prints, matching the nav rail. */
+export function sectionStep(sectionId: string): string | undefined {
+  return BUILD_SECTIONS.find((s) => s.id === sectionId)?.step;
+}
 
 export type BadgeTone = "gold" | "dim" | "warn";
 

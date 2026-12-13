@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { sectionStep } from "../../model/buildSections.js";
 import { grantedFeatLabel } from "../../model/feats.js";
 import { FeatEntry, useFeatRenderContext } from "./FeatEntry.js";
 import { FeatManager } from "./FeatManager.js";
@@ -35,7 +36,7 @@ export function FeatsSection({ doc, sheet, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Feats"
-      step="vii"
+      step={sectionStep("section-feats")}
       icon={<StarIcon />}
       storageKey="panel:Feats"
       right={

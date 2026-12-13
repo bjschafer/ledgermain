@@ -100,4 +100,27 @@ describe("visibleBuildSections", () => {
     expect(ids).not.toContain("section-spells");
     expect(ids).toContain("section-feats");
   });
+
+  it("numbers the non-caster sections i through xi with no fractional steps", () => {
+    const shown = visibleBuildSections(fighter(4), ref).map((s) => [s.id, s.label, s.step]);
+    expect(shown).toEqual([
+      ["section-identity", "Identity", "i"],
+      ["section-abilities", "Abilities", "ii"],
+      ["section-race", "Race", "iii"],
+      ["section-traits", "Traits", "iv"],
+      ["section-classes", "Classes", "v"],
+      ["section-hp", "Hit Points", "vi"],
+      ["section-skills", "Skills", "vii"],
+      ["section-feats", "Feats", "viii"],
+      ["section-custom-abilities", "Custom", "ix"],
+      ["section-gear", "Gear", "x"],
+      ["section-weapons", "Weapons", "xi"],
+    ]);
+  });
+
+  it("gives a caster's Spells panel the next numeral, xii", () => {
+    const wizard = setClassLevel(addClass(createEmptyDoc("char-1"), "wizard"), "wizard", 1);
+    const spells = visibleBuildSections(wizard, ref).find((s) => s.id === "section-spells");
+    expect(spells?.step).toBe("xii");
+  });
 });

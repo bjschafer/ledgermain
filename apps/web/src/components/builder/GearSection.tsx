@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import type { ArmorRef, Change, Item, ItemInstance, WornArmor } from "@pf1/schema";
 import { armorPieceAcp, gearUnitWeight, unappliedChanges } from "@pf1/engine";
 
+import { sectionStep } from "../../model/buildSections.js";
 import {
   addCustomGearItem,
   addGearItem,
@@ -663,7 +664,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
   return (
     <Panel
       title="Gear & Inventory"
-      step="viii"
+      step={sectionStep("section-gear")}
       icon={<BagIcon />}
       storageKey="panel:Gear"
       defaultCollapsed={false}

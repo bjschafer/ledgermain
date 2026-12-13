@@ -8,6 +8,7 @@ import {
 } from "@pf1/engine";
 import { ABILITY_IDS } from "@pf1/schema";
 
+import { sectionStep } from "../../model/buildSections.js";
 import { setBonusLanguages, setFlexibleAbility, setRace } from "../../model/doc.js";
 import {
   racialTraitChoice,
@@ -163,7 +164,12 @@ export function RaceSection({ doc, sheet, refData, update }: BuilderProps) {
   }
 
   return (
-    <Panel title="Race" step="iii" icon={<LeafIcon />} storageKey="panel:Race">
+    <Panel
+      title="Race"
+      step={sectionStep("section-race")}
+      icon={<LeafIcon />}
+      storageKey="panel:Race"
+    >
       {showPicker ? (
         <>
           {selected ? (
