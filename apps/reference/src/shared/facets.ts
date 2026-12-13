@@ -19,8 +19,8 @@ import type {
   WeaponRef,
 } from "@pf1/schema";
 
+import type { ClassLevel } from "./indexCodec.js";
 import {
-  classLevels,
   formatCrit,
   formatPrice,
   joinDot,
@@ -29,17 +29,17 @@ import {
   signed,
 } from "./format.js";
 
-/** How many per-class levels a spell facet lists before giving up on room. */
-const MAX_CLASS_LEVELS = 4;
+/**
+ * e.g. `Evocation`. Levels are not baked in: a result row renders them from the
+ * row's `classLevels` so it can lead with the class the player filtered on.
+ */
+export function spellFacet(spell: Spell): string {
+  return schoolName(spell.school) ?? "Spell";
+}
 
-/** e.g. `Evocation 3 · sorcerer 3, wizard 3`. */
-export function spellFacet(spell: Spell, classNames: Record<string, string>): string {
-  const school = schoolName(spell.school);
-  const head = school ? `${school} ${spell.level}` : `Level ${spell.level}`;
-  const classes = classLevels(spell.learnedAt.class, classNames);
-  const shown = classes.slice(0, MAX_CLASS_LEVELS);
-  if (classes.length > MAX_CLASS_LEVELS) shown.push("…");
-  return joinDot([head, shown.length > 0 ? shown.join(", ") : null]);
+/** Every class that lists the spell with its level there, ordered by tag for a stable index. */
+export function spellClassLevels(spell: Spell): ClassLevel[] {
+  return Object.entries(spell.learnedAt.class).sort(([a], [b]) => a.localeCompare(b));
 }
 
 const FEAT_TAG_SEPARATOR = ", ";

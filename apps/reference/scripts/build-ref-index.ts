@@ -55,11 +55,17 @@ import {
   monsterFacet,
   monsterTemplateFacet,
   ruleFacet,
+  spellClassLevels,
   spellFacet,
   weaponFacet,
 } from "../src/shared/facets.js";
 import { slug } from "../src/shared/format.js";
-import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
+import {
+  encodeIndex,
+  type ClassLevel,
+  type IndexEntry,
+  type RefIndex,
+} from "../src/shared/indexCodec.js";
 import { classOptionDrafts } from "./classOptionDrafts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -118,6 +124,7 @@ function emit<T extends { id: string; name: string }>(
   entries: Record<string, T>,
   facet: (entry: T) => string,
   level?: (entry: T) => number,
+  classLevels?: (entry: T) => ClassLevel[],
 ): void {
   const ids = Object.keys(entries).sort();
   const numBuckets = bucketCount(ids.length);
@@ -127,13 +134,16 @@ function emit<T extends { id: string; name: string }>(
   for (const id of ids) {
     const entry = entries[id];
     if (!entry) continue;
-    indexEntries.push({
+    const row: IndexEntry = {
       id,
       name: entry.name,
       collection,
       facet: facet(entry),
       level: level ? level(entry) : -1,
-    });
+    };
+    const classes = classLevels?.(entry);
+    if (classes && classes.length > 0) row.classLevels = classes;
+    indexEntries.push(row);
     const shard = shards[bucketForId(id, numBuckets)];
     if (shard) shard[id] = entry;
   }
@@ -152,6 +162,7 @@ const spells = readBySlug<Spell>("spells.json").entries;
 const spellClassTags = new Set(
   Object.values(spells).flatMap((s) => Object.keys(s.learnedAt.class)),
 );
+const classTags = [...spellClassTags].sort();
 const classNames: Record<string, string> = {};
 for (const cls of Object.values(readCollection<{ tag: string; name: string }>("classes.json"))) {
   if (spellClassTags.has(cls.tag)) classNames[cls.tag] = cls.name;
@@ -169,12 +180,7 @@ for (const feat of Object.values(feats.entries)) {
   if (p.featsAnyOf) p.featsAnyOf = p.featsAnyOf.map((group) => group.map(featLink));
 }
 
-emit<Spell>(
-  "spells",
-  spells,
-  (spell) => spellFacet(spell, classNames),
-  (spell) => spell.level,
-);
+emit<Spell>("spells", spells, spellFacet, (spell) => spell.level, spellClassLevels);
 emit<Feat>("feats", feats.entries, featFacet);
 emit<WeaponRef>("weapons", readBySlug<WeaponRef>("weapons.json").entries, weaponFacet);
 emit<ArmorRef>("armors", readBySlug<ArmorRef>("armors.json").entries, armorFacet);
@@ -262,6 +268,7 @@ const index: RefIndex = {
   rulesRoot,
   rulesChapters: rules[rulesRoot]!.children.map((c) => c.id),
   classNames,
+  classTags,
 };
 
 const indexJson = JSON.stringify(encodeIndex(index));

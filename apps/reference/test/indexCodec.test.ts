@@ -15,6 +15,8 @@ const META = {
   generatedAt: "2026-01-01T00:00:00.000Z",
 };
 
+const TAGS = ["bard", "summonerUnchained", "wizard"];
+
 function index(entries: IndexEntry[]): RefIndex {
   return {
     meta: META,
@@ -24,12 +26,33 @@ function index(entries: IndexEntry[]): RefIndex {
     rulesRoot: "root",
     rulesChapters: ["rrr"],
     classNames: { summonerUnchained: "Summoner (Unchained)" },
+    classTags: TAGS,
   };
 }
 
 const ENTRIES: IndexEntry[] = [
-  { id: "aaa", name: "Fireball", collection: "spells", facet: "Evocation 3 · wiz 3", level: 3 },
-  { id: "bbb", name: "Mirror Image", collection: "spells", facet: "Illusion 2 · wiz 2", level: 2 },
+  {
+    id: "aaa",
+    name: "Fireball",
+    collection: "spells",
+    facet: "Evocation",
+    level: 3,
+    classLevels: [["wizard", 3]],
+  },
+  {
+    id: "bbb",
+    name: "Mirror Image",
+    collection: "spells",
+    facet: "Illusion",
+    level: 2,
+    classLevels: [
+      ["bard", 2],
+      ["summonerUnchained", 1],
+      ["wizard", 2],
+    ],
+  },
+  // A domain-only spell: no class lists it, so it carries no class data.
+  { id: "ddd", name: "Bolt of Glory", collection: "spells", facet: "Evocation", level: 6 },
   { id: "ccc", name: "Power Attack", collection: "feats", facet: "Combat", level: -1 },
   { id: "shaken", name: "Shaken", collection: "conditions", facet: "Condition", level: -1 },
   { id: "rrr", name: "Charge", collection: "rules", facet: "Combat Rules", level: -1 },
@@ -72,17 +95,43 @@ describe("encodeIndex / decodeIndex", () => {
 
   it("encodes columnar arrays, one slot per entry", () => {
     const encoded = encodeIndex(index(ENTRIES));
-    expect(encoded.ids).toEqual(["aaa", "bbb", "ccc", "shaken", "rrr", "rrr"]);
+    expect(encoded.ids).toEqual(["aaa", "bbb", "ddd", "ccc", "shaken", "rrr", "rrr"]);
     expect(encoded.names).toEqual([
       "Fireball",
       "Mirror Image",
+      "Bolt of Glory",
       "Power Attack",
       "Shaken",
       "Charge",
       "Holding the Charge",
     ]);
-    // spells (code 0) ×2, feats (code 1) ×1, conditions (code 5) ×1, rules (code 8) ×2
-    expect(encoded.coll).toEqual([0, 2, 1, 1, 5, 1, 8, 2]);
+    // spells (code 0) ×3, feats (code 1) ×1, conditions (code 5) ×1, rules (code 8) ×2
+    expect(encoded.coll).toEqual([0, 3, 1, 1, 5, 1, 8, 2]);
+  });
+
+  it("stores class levels as tag index plus level, only on rows that have them", () => {
+    const encoded = encodeIndex(index(ENTRIES));
+    expect(encoded.rowMeta).toEqual(["23", "02,11,22"]);
+    // Rows 0-1 carry meta; the domain-only spell and everything after do not.
+    expect(encoded.metaRuns).toEqual([1, 2, 0, 5]);
+  });
+
+  it("leaves a spell no class lists without class data", () => {
+    const wire = JSON.parse(JSON.stringify(encodeIndex(index(ENTRIES))));
+    const decoded = decodeIndex(wire).entries;
+    expect(decoded.find((e) => e.id === "ddd")?.classLevels).toBeUndefined();
+    expect(decoded.find((e) => e.id === "bbb")?.classLevels).toEqual([
+      ["bard", 2],
+      ["summonerUnchained", 1],
+      ["wizard", 2],
+    ]);
+  });
+
+  it("refuses a class tag or level the wire format cannot name", () => {
+    const strange = (classLevels: IndexEntry["classLevels"]) =>
+      index([{ ...ENTRIES[0]!, classLevels }]);
+    expect(() => encodeIndex(strange([["unlisted", 1]]))).toThrow("unlisted");
+    expect(() => encodeIndex(strange([["wizard", 10]]))).toThrow("level 10");
   });
 
   it("keeps anchors on exactly the rows that had them, across sparse gaps", () => {
@@ -99,7 +148,7 @@ describe("encodeIndex / decodeIndex", () => {
 
   it("drops rows whose collection code this build does not know", () => {
     const encoded = encodeIndex(index(ENTRIES));
-    encoded.coll = [0, 1, 99, 3, 8, 2];
+    encoded.coll = [0, 1, 99, 4, 8, 2];
     const decoded = decodeIndex(encoded);
     expect(decoded.entries.map((e) => e.id)).toEqual(["aaa", "rrr", "rrr"]);
     // Anchors stay pinned to their own rows when earlier rows are dropped.

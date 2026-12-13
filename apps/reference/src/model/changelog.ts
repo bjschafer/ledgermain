@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-spell-class-levels",
+    date: "2026-12-12",
+    title: "Spells by class level",
+    note: "Pick a class in spell search to filter and sort by that class's own spell level, so Haste shows up at summoner 2 and wizard 3.",
+  },
+  {
     id: "2026-11-28-class-options",
     date: "2026-11-28",
     title: "Class options",

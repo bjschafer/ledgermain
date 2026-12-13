@@ -10,6 +10,7 @@ import {
   itemFacet,
   monsterFacet,
   monsterTemplateFacet,
+  spellClassLevels,
   spellFacet,
   weaponFacet,
 } from "../src/shared/facets.js";
@@ -28,29 +29,30 @@ describe("spellFacet", () => {
     actions: [],
   };
 
-  it("leads with the full school name and level, then per-class levels", () => {
-    expect(spellFacet(fireball, {})).toBe("Evocation 3 · sorcerer 3, wizard 3");
+  it("is the full school name; levels live in the row's class data", () => {
+    expect(spellFacet(fireball)).toBe("Evocation");
   });
 
-  it("names classes rather than printing their tags", () => {
-    const summon: Spell = { ...fireball, learnedAt: { class: { summonerUnchained: 3 } } };
-    expect(spellFacet(summon, { summonerUnchained: "Summoner (Unchained)" })).toBe(
-      "Evocation 3 · summoner (unchained) 3",
-    );
+  it("falls back to a generic label when the school is missing", () => {
+    expect(spellFacet({ ...fireball, school: undefined })).toBe("Spell");
+  });
+});
+
+describe("spellClassLevels", () => {
+  const spell = {
+    learnedAt: { class: { wizard: 3, summonerUnchained: 3, bard: 2 }, domain: { Fire: 3 } },
+  } as unknown as Spell;
+
+  it("lists every class tag with its level, ordered by tag, ignoring domains", () => {
+    expect(spellClassLevels(spell)).toEqual([
+      ["bard", 2],
+      ["summonerUnchained", 3],
+      ["wizard", 3],
+    ]);
   });
 
-  it("elides a long class list rather than wrapping a result row", () => {
-    const wide: Spell = {
-      ...fireball,
-      learnedAt: { class: { bard: 1, cleric: 1, druid: 1, ranger: 1, wizard: 1 } },
-    };
-    expect(spellFacet(wide, {})).toBe("Evocation 3 · bard 1, cleric 1, druid 1, ranger 1, …");
-  });
-
-  it("falls back to a bare level when the school is missing", () => {
-    expect(spellFacet({ ...fireball, school: undefined, learnedAt: { class: {} } }, {})).toBe(
-      "Level 3",
-    );
+  it("is empty for a spell no class lists", () => {
+    expect(spellClassLevels({ learnedAt: { class: {} } } as unknown as Spell)).toEqual([]);
   });
 });
 

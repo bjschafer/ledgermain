@@ -443,6 +443,17 @@ code {
   color: var(--muted);
 }
 
+.spell-level-hit {
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+.filter-basis {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .badge {
   align-self: center;
   padding: 1px 6px;

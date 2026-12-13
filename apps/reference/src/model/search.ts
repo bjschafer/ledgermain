@@ -12,25 +12,20 @@ import type { CollectionId } from "../shared/collections.js";
 import { COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
+import { EMPTY_FACETS, matchesFacets, spellSortLevel, type FacetState } from "./searchFacets.js";
 
-/** `null` means "no restriction" for every facet. */
 export interface SearchFilter {
   query: string;
+  /** `null` means every collection. */
   collection: CollectionId | null;
-  /** Spell level; only meaningful while `collection === "spells"`. */
-  level: number | null;
-  /** One of `FEAT_TYPES`; only meaningful while `collection === "feats"`. */
-  featType: string | null;
-  /** A class-option kind label; only meaningful while `collection === "class-options"`. */
-  optionKind: string | null;
+  /** Per-collection dimensions; only the selected collection's apply. */
+  facets: FacetState;
 }
 
 export const EMPTY_FILTER: SearchFilter = {
   query: "",
   collection: null,
-  level: null,
-  featType: null,
-  optionKind: null,
+  facets: EMPTY_FACETS,
 };
 
 /** Rows per page: enough to scroll through, few enough to stay instant on every keystroke. */
@@ -118,8 +113,9 @@ function tieOrder(entry: IndexEntry): number {
 }
 
 /**
- * Filter by query/collection/level, then order: best match rank, then
- * `tieOrder`, then spell level, then name. Without a query every rank is 0,
+ * Filter by query, collection and that collection's facets, then order: best
+ * match rank, then `tieOrder`, then spell level (the chosen class's own when
+ * there is one), then name. Without a query every rank is 0,
  * which reduces this to the plain browse ordering the empty-query view wants.
  */
 export function searchIndex(
@@ -128,25 +124,23 @@ export function searchIndex(
   limit: number,
 ): SearchResult {
   const query = searchKey(filter.query);
-  const matches: { entry: IndexEntry; rank: number }[] = [];
+  const matches: { entry: IndexEntry; rank: number; level: number }[] = [];
 
   for (const entry of entries) {
     if (filter.collection !== null && entry.collection !== filter.collection) continue;
-    if (filter.level !== null && entry.level !== filter.level) continue;
-    if (filter.featType !== null && !featFacetTags(entry.facet).includes(filter.featType)) {
-      continue;
-    }
-    if (filter.optionKind !== null && optionFacetKind(entry.facet) !== filter.optionKind) continue;
+    if (!matchesFacets(entry, filter.collection, filter.facets)) continue;
     const rank = query ? rankKeys(nameKey(entry), query) : 0;
     if (rank < 0) continue;
-    matches.push({ entry, rank });
+    const level =
+      filter.collection === "spells" ? spellSortLevel(entry, filter.facets.spells) : entry.level;
+    matches.push({ entry, rank, level });
   }
 
   matches.sort(
     (a, b) =>
       a.rank - b.rank ||
       tieOrder(a.entry) - tieOrder(b.entry) ||
-      a.entry.level - b.entry.level ||
+      a.level - b.level ||
       a.entry.name.localeCompare(b.entry.name),
   );
 
@@ -162,13 +156,6 @@ export function countByCollection(
     if (entry.anchor === undefined) counts[entry.collection] = (counts[entry.collection] ?? 0) + 1;
   }
   return counts;
-}
-
-/** The spell levels present in the index, ascending. */
-export function spellLevels(entries: readonly IndexEntry[]): number[] {
-  const levels = new Set<number>();
-  for (const entry of entries) if (entry.collection === "spells") levels.add(entry.level);
-  return [...levels].sort((a, b) => a - b);
 }
 
 /** Each of `FEAT_TYPES` some feat carries, in that order, with its feat count. */

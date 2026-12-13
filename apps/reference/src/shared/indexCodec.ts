@@ -6,6 +6,12 @@
  * ~8,000 times costs more than the data. The two low-cardinality columns
  * (collection code, spell level) are run-length encoded, which is nearly free
  * because the generator emits entries grouped by collection.
+ *
+ * Structured per-row data rides in one sparse `rowMeta` column of short strings.
+ * A collection that grows a filterable dimension appends a `;`-separated field
+ * to its rows' strings and a decoder case below; the column, the presence
+ * runs, and the search path stay as they are. Fields hold stable ids (class
+ * tags), never display text.
  */
 
 import { type CollectionId, collectionAt, collectionCode } from "./collections.js";
@@ -25,7 +31,16 @@ export interface IndexEntry {
    * the detail page scrolls to.
    */
   anchor?: string;
+  /**
+   * Spells only: every class that lists the spell, with its level there, in
+   * `RefIndex.classTags` order. Absent when no class lists it (domain-only
+   * spells), in which case `level` is the only level there is.
+   */
+  classLevels?: ClassLevel[];
 }
+
+/** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
+export type ClassLevel = readonly [tag: string, level: number];
 
 export interface IndexMeta {
   /** Foundry content core version, e.g. "13.351". */
@@ -49,17 +64,20 @@ export interface RefIndex {
   rulesChapters: string[];
   /** Spellcasting class tag -> name ("summonerUnchained" -> "Summoner (Unchained)"). */
   classNames: Record<string, string>;
+  /** Every class tag a spell's `classLevels` can name, in the order the wire format numbers them. */
+  classTags: string[];
 }
 
 /** The on-disk shape. Field names are short because they ship uncompressed keys. */
 export interface EncodedIndex {
-  v: 1;
+  v: 2;
   meta: IndexMeta;
   buckets: Record<string, number>;
   ladders: string[][];
   rulesRoot: string;
   rulesChapters: string[];
   classNames: Record<string, string>;
+  classTags: string[];
   ids: string[];
   names: string[];
   facets: string[];
@@ -74,6 +92,53 @@ export interface EncodedIndex {
    */
   anchorGaps: number[];
   anchors: string[];
+  /** Run-length encoded 0/1: which rows have a `rowMeta` string. */
+  metaRuns: number[];
+  /** One string per row flagged in `metaRuns`, in row order. */
+  rowMeta: string[];
+}
+
+/** Largest level a spell class list can carry; one digit on the wire. */
+const MAX_WIRE_LEVEL = 9;
+
+/** Spell field 0: `<tag index, base 36><level>` per class, comma-separated. */
+function encodeClassLevels(levels: readonly ClassLevel[], tagIndex: Map<string, number>): string {
+  return levels
+    .map(([tag, level]) => {
+      const at = tagIndex.get(tag);
+      if (at === undefined) throw new Error(`class tag "${tag}" is missing from classTags`);
+      if (!Number.isInteger(level) || level < 0 || level > MAX_WIRE_LEVEL) {
+        throw new Error(`spell level ${level} for "${tag}" does not fit the wire format`);
+      }
+      return `${at.toString(36)}${level}`;
+    })
+    .join(",");
+}
+
+function decodeClassLevels(field: string, tags: readonly string[]): ClassLevel[] {
+  const levels: ClassLevel[] = [];
+  for (const part of field.split(",")) {
+    const tag = tags[Number.parseInt(part.slice(0, -1), 36)];
+    const level = Number.parseInt(part.slice(-1), 10);
+    if (tag !== undefined && Number.isInteger(level)) levels.push([tag, level]);
+  }
+  return levels;
+}
+
+/** The row's metadata string, or `null` for a row that carries none. */
+function encodeRowMeta(entry: IndexEntry, tagIndex: Map<string, number>): string | null {
+  if (entry.collection === "spells" && entry.classLevels && entry.classLevels.length > 0) {
+    return encodeClassLevels(entry.classLevels, tagIndex);
+  }
+  return null;
+}
+
+function applyRowMeta(entry: IndexEntry, meta: string, tags: readonly string[]): void {
+  const fields = meta.split(";");
+  if (entry.collection === "spells" && fields[0]) {
+    const levels = decodeClassLevels(fields[0], tags);
+    if (levels.length > 0) entry.classLevels = levels;
+  }
 }
 
 /** `[value, runLength, …]`. Values repeat far more often than they vary here. */
@@ -110,14 +175,17 @@ export function encodeIndex(index: RefIndex): EncodedIndex {
     anchors.push(e.anchor);
     previous = row;
   });
+  const tagIndex = new Map(index.classTags.map((tag, i) => [tag, i]));
+  const metas = index.entries.map((e) => encodeRowMeta(e, tagIndex));
   return {
-    v: 1,
+    v: 2,
     meta: index.meta,
     buckets: index.buckets,
     ladders: index.ladders,
     rulesRoot: index.rulesRoot,
     rulesChapters: index.rulesChapters,
     classNames: index.classNames,
+    classTags: index.classTags,
     ids: index.entries.map((e) => e.id),
     names: index.entries.map((e) => e.name),
     facets: index.entries.map((e) => e.facet),
@@ -125,6 +193,8 @@ export function encodeIndex(index: RefIndex): EncodedIndex {
     levels: rleEncode(index.entries.map((e) => e.level)),
     anchorGaps,
     anchors,
+    metaRuns: rleEncode(metas.map((m) => (m === null ? 0 : 1))),
+    rowMeta: metas.filter((m): m is string => m !== null),
   };
 }
 
@@ -136,6 +206,12 @@ export function decodeIndex(encoded: EncodedIndex): RefIndex {
   encoded.anchorGaps.forEach((gap, i) => {
     row += gap;
     anchorAt.set(row, encoded.anchors[i] ?? "");
+  });
+  const hasMeta = rleDecode(encoded.metaRuns);
+  const metaFor = new Map<number, string>();
+  let metaAt = 0;
+  hasMeta.forEach((flag, i) => {
+    if (flag === 1) metaFor.set(i, encoded.rowMeta[metaAt++] ?? "");
   });
   const entries: IndexEntry[] = [];
   for (let i = 0; i < encoded.ids.length; i++) {
@@ -152,6 +228,8 @@ export function decodeIndex(encoded: EncodedIndex): RefIndex {
     };
     const anchor = anchorAt.get(i);
     if (anchor !== undefined) entry.anchor = anchor;
+    const meta = metaFor.get(i);
+    if (meta !== undefined) applyRowMeta(entry, meta, encoded.classTags);
     entries.push(entry);
   }
   return {
@@ -162,5 +240,6 @@ export function decodeIndex(encoded: EncodedIndex): RefIndex {
     rulesRoot: encoded.rulesRoot,
     rulesChapters: encoded.rulesChapters,
     classNames: encoded.classNames,
+    classTags: encoded.classTags,
   };
 }

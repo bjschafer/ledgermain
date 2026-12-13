@@ -1,0 +1,183 @@
+/**
+ * The structured filter dimensions of each searchable collection. Every
+ * dimension is a plain value naming a stable id (a class tag, a feat type, a
+ * kind label), so the whole state serializes into a hash URL without a
+ * translation layer. A new dimension is one field on its
+ * collection's state, one clause in its matcher, and one control on the page.
+ */
+
+import { optionFacetKind } from "../shared/classOptions.js";
+import type { CollectionId } from "../shared/collections.js";
+import { featFacetTags } from "../shared/facets.js";
+import type { ClassLevel, IndexEntry } from "../shared/indexCodec.js";
+
+/** `null` means "no restriction" for every dimension. */
+export interface SpellFacets {
+  /** A class tag (`summonerUnchained`): filter and sort on that class's own level. */
+  class: string | null;
+  level: number | null;
+}
+
+export interface FeatFacets {
+  /** One of `FEAT_TYPES`. */
+  type: string | null;
+}
+
+export interface ClassOptionFacets {
+  /** A class-option kind label. */
+  kind: string | null;
+}
+
+/** Only collections with a filterable dimension appear here. */
+export interface FacetState {
+  spells: SpellFacets;
+  feats: FeatFacets;
+  "class-options": ClassOptionFacets;
+}
+
+export const EMPTY_FACETS: FacetState = {
+  spells: { class: null, level: null },
+  feats: { type: null },
+  "class-options": { kind: null },
+};
+
+/** Keep one collection's facets and reset every other's: leaving a collection clears its filters. */
+export function keepFacets(facets: FacetState, collection: CollectionId | null): FacetState {
+  return {
+    spells: collection === "spells" ? facets.spells : EMPTY_FACETS.spells,
+    feats: collection === "feats" ? facets.feats : EMPTY_FACETS.feats,
+    "class-options":
+      collection === "class-options" ? facets["class-options"] : EMPTY_FACETS["class-options"],
+  };
+}
+
+/** Whether `entry` (already known to be in `collection`) passes that collection's facets. */
+export function matchesFacets(
+  entry: IndexEntry,
+  collection: CollectionId | null,
+  facets: FacetState,
+): boolean {
+  switch (collection) {
+    case "spells":
+      return matchesSpell(entry, facets.spells);
+    case "feats":
+      return facets.feats.type === null || featFacetTags(entry.facet).includes(facets.feats.type);
+    case "class-options":
+      return (
+        facets["class-options"].kind === null ||
+        optionFacetKind(entry.facet) === facets["class-options"].kind
+      );
+    default:
+      return true;
+  }
+}
+
+/** The level a spell is filed under on `classTag`'s list, if that class lists it. */
+function levelFor(entry: IndexEntry, classTag: string): number | undefined {
+  return entry.classLevels?.find(([tag]) => tag === classTag)?.[1];
+}
+
+/**
+ * With a class: its own level (a spell it doesn't list is out). Without one:
+ * any listed level, and the general level only for a spell no class lists.
+ */
+function matchesSpell(entry: IndexEntry, { class: classTag, level }: SpellFacets): boolean {
+  if (classTag !== null) {
+    const own = levelFor(entry, classTag);
+    return own !== undefined && (level === null || own === level);
+  }
+  if (level === null) return true;
+  if (entry.classLevels && entry.classLevels.length > 0) {
+    return entry.classLevels.some(([, listed]) => listed === level);
+  }
+  return entry.level === level;
+}
+
+/** The level a spell row sorts by: the chosen class's, else the chosen level, else its general one. */
+export function spellSortLevel(entry: IndexEntry, { class: classTag, level }: SpellFacets): number {
+  if (classTag !== null) return levelFor(entry, classTag) ?? entry.level;
+  return level ?? entry.level;
+}
+
+/** Every level some spell is filed under, on any class list or generally, ascending. */
+export function spellLevelChoices(entries: readonly IndexEntry[]): number[] {
+  const levels = new Set<number>();
+  for (const entry of entries) {
+    if (entry.collection !== "spells") continue;
+    levels.add(entry.level);
+    for (const [, level] of entry.classLevels ?? []) levels.add(level);
+  }
+  return [...levels].sort((a, b) => a - b);
+}
+
+/** The classes some spell lists, as `{ tag, name }` ordered by name; an unnamed tag (the NPC adept) is capitalized. */
+export function spellClassChoices(
+  classTags: readonly string[],
+  classNames: Record<string, string>,
+): { tag: string; name: string }[] {
+  return classTags
+    .map((tag) => ({
+      tag,
+      name: classNames[tag] ?? `${tag.charAt(0).toUpperCase()}${tag.slice(1)}`,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** How many classes a result row names before folding the rest into "+N more". */
+const MAX_ROW_CLASSES = 4;
+
+export interface LevelPart {
+  text: string;
+  /** The part the active filter is about; the row leads with it. */
+  emphasis: boolean;
+}
+
+/**
+ * The level text of a spell result row, as parts the view can style. A chosen
+ * class shows only its own level. Otherwise each class is named with its level,
+ * those at the chosen level first, and a spell no class lists shows its general
+ * level.
+ */
+export function spellRowLevels(
+  entry: IndexEntry,
+  facets: SpellFacets,
+  classNames: Record<string, string>,
+): LevelPart[] {
+  const name = (tag: string) => (classNames[tag] ?? tag).toLowerCase();
+  const own = facets.class === null ? undefined : levelFor(entry, facets.class);
+  if (facets.class !== null && own !== undefined) {
+    return [{ text: `${name(facets.class)} ${own}`, emphasis: true }];
+  }
+  const classes = entry.classLevels ?? [];
+  if (classes.length === 0) return [{ text: `level ${entry.level}`, emphasis: false }];
+
+  const ordered = [...classes].sort(
+    (a: ClassLevel, b: ClassLevel) =>
+      Number(b[1] === facets.level) - Number(a[1] === facets.level) ||
+      a[1] - b[1] ||
+      name(a[0]).localeCompare(name(b[0])),
+  );
+  const parts = ordered.slice(0, MAX_ROW_CLASSES).map(([tag, level]) => ({
+    text: `${name(tag)} ${level}`,
+    emphasis: facets.level !== null && level === facets.level,
+  }));
+  if (ordered.length > MAX_ROW_CLASSES) {
+    parts.push({ text: `+${ordered.length - MAX_ROW_CLASSES} more`, emphasis: false });
+  }
+  return parts;
+}
+
+/** One sentence naming which level the spell results are filtered and sorted on, or `null` with no filter. */
+export function spellBasis(
+  { class: classTag, level }: SpellFacets,
+  classNames: Record<string, string>,
+): string | null {
+  if (classTag !== null) {
+    const name = (classNames[classTag] ?? classTag).toLowerCase();
+    return level === null
+      ? `Every spell on the ${name} list, ordered by its ${name} level.`
+      : `Spells on the ${name} list at ${name} level ${level}.`;
+  }
+  if (level === null) return null;
+  return `Spells any class lists at level ${level}. A spell no class lists uses its general level.`;
+}

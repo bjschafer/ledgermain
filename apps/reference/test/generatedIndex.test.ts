@@ -3,13 +3,14 @@
  * proves the index covers every in-scope entry, and that an id picked out of the
  * index actually lands in the shard the client would fetch for it.
  */
-import type { Feat, RefDataMeta, RuleEntry } from "@pf1/schema";
+import type { Feat, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
 import { beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { EMPTY_FACETS, type SpellFacets } from "../src/model/searchFacets.js";
 import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { CATALOGS } from "../scripts/classOptionDrafts.js";
@@ -177,7 +178,12 @@ describe("generated index", () => {
     expect(offered).toEqual([...FEAT_TYPES]);
     const combat = searchIndex(
       index.entries,
-      { ...EMPTY_FILTER, query: "power attack", collection: "feats", featType: "Combat" },
+      {
+        ...EMPTY_FILTER,
+        query: "power attack",
+        collection: "feats",
+        facets: { ...EMPTY_FACETS, feats: { type: "Combat" } },
+      },
       5,
     );
     expect(combat.entries[0]?.id).toBe("power-attack");
@@ -186,6 +192,63 @@ describe("generated index", () => {
   it("names every spellcasting class tag a spell lists", () => {
     expect(index.classNames.summonerUnchained).toBe("Summoner (Unchained)");
     expect(index.classNames.wizard).toBe("Wizard");
+  });
+
+  describe("spell class levels", () => {
+    const spells = (spells: Partial<SpellFacets>, query = "haste") =>
+      searchIndex(
+        index.entries,
+        {
+          ...EMPTY_FILTER,
+          query,
+          collection: "spells",
+          facets: { ...EMPTY_FACETS, spells: { ...EMPTY_FACETS.spells, ...spells } },
+        },
+        500,
+      ).entries.map((e) => e.id);
+
+    it("files Haste at summoner 2 and wizard 3, not wizard 2", () => {
+      expect(spells({ class: "summoner", level: 2 })).toContain("haste");
+      expect(spells({ class: "wizard", level: 3 })).toContain("haste");
+      expect(spells({ class: "wizard", level: 2 })).not.toContain("haste");
+      expect(spells({ level: 2 })).toContain("haste");
+      expect(spells({ level: 3 })).toContain("haste");
+    });
+
+    it("tells the unchained summoner's list from the original's", () => {
+      const haste = index.entries.find((e) => e.collection === "spells" && e.id === "haste");
+      const levels = Object.fromEntries(haste?.classLevels ?? []);
+      expect(levels.summoner).toBe(2);
+      expect(levels.summonerUnchained).toBe(3);
+      expect(index.classNames.summonerUnchained).toBe("Summoner (Unchained)");
+    });
+
+    it("reaches a class past the four a result row used to print", () => {
+      const haste = index.entries.find((e) => e.id === "haste" && e.collection === "spells");
+      expect((haste?.classLevels ?? []).length).toBeGreaterThan(4);
+      expect(spells({ class: "medium", level: 2 })).toContain("haste");
+    });
+
+    it("finds a cantrip on its class's level 0 and none on a class without cantrips", () => {
+      expect(spells({ class: "wizard", level: 0 }, "light")).toContain("light");
+      expect(spells({ class: "paladin", level: 0 }, "")).toEqual([]);
+    });
+
+    it("carries class data for every spell some class lists, and for no other", () => {
+      const raw = JSON.parse(readFileSync(join(dataDir, "spells.json"), "utf8")) as Record<
+        string,
+        Spell
+      >;
+      const listed = Object.values(raw).filter((s) => Object.keys(s.learnedAt.class).length > 0);
+      const withClasses = pages().filter(
+        (e) => e.collection === "spells" && (e.classLevels?.length ?? 0) > 0,
+      );
+      expect(withClasses).toHaveLength(listed.length);
+      expect(index.classTags).toContain("summonerUnchained");
+      for (const entry of withClasses) {
+        for (const [tag] of entry.classLevels ?? []) expect(index.classTags).toContain(tag);
+      }
+    });
   });
 
   it("carries the pinned dataset versions", () => {
