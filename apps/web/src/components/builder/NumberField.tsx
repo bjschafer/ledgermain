@@ -47,6 +47,12 @@ type BaseProps = {
    * "clamp mid-edit" problem does not apply.
    */
   commitOnChange?: boolean;
+  /**
+   * Report the raw text on every keystroke, before it commits. Lets a caller
+   * preview an uncommitted draft (the ability-score before/after block) while
+   * blur/Enter still performs the only real change.
+   */
+  onDraft?: (raw: string) => void;
 };
 
 /** Variant whose value is always a concrete number (the common case). */
@@ -106,6 +112,7 @@ export function NumberField(props: NumberFieldProps) {
     allowEmpty = false,
     readOnly = false,
     block = false,
+    onDraft,
     onCommit,
   } = props as BaseProps & {
     value: number | undefined;
@@ -166,6 +173,7 @@ export function NumberField(props: NumberFieldProps) {
       disabled={disabled}
       onChange={(e) => {
         setLocal(e.target.value);
+        onDraft?.(e.target.value);
         if (commitOnChange) commit(e.target.value);
       }}
       onFocus={() => {

@@ -76,6 +76,7 @@ import { NumberField } from "./NumberField.js";
 import { Panel } from "./Panel.js";
 import { SearchMiss } from "./SearchMiss.js";
 import type { BuilderProps } from "./types.js";
+import { DeltaList, DeltaToggle, useDeltaPreview } from "./DeltaList.js";
 import { ArmorForm, BLANK_ARMOR, ENHANCEMENT_OPTIONS } from "./gear/ArmorForm.js";
 import { GearForm } from "./gear/GearForm.js";
 
@@ -197,6 +198,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
   // panel, so the choice to track spending is made once.
   const [payFromPurse] = usePayFromPurse();
   const purchase = usePurchase(update);
+  const delta = useDeltaPreview(doc, refData);
 
   // Kit picker — class kits expand to their packed gear.
   const [showKitPicker, setShowKitPicker] = useState(false);
@@ -214,6 +216,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
             : null;
   /** Opens one add picker and closes the rest; `null` closes them all. */
   function openAdd(kind: GearAddKind | null) {
+    delta.close();
     setShowItemPicker(kind === "magic");
     setShowKitPicker(kind === "kit");
     setShowConsumablePicker(kind === "consumable");
@@ -519,6 +522,9 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
     const maxCharges = inst.charges ?? refMaxCharges;
     const chargesUsed = Math.min(inst.chargesUsed ?? 0, maxCharges ?? Infinity);
     const slot = gearItemSlot(inst, refData);
+    const previewKey = `gear:${i}`;
+    const canPreview = inst.armor != null || changes.length > 0;
+    const previewOpen = canPreview && delta.key === previewKey;
 
     if (editingGearIndex === i) {
       return (
@@ -560,7 +566,10 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
           <input
             type="checkbox"
             checked={inst.equipped}
-            onChange={(e) => update((d) => setGearEquipped(d, i, e.target.checked))}
+            onChange={(e) => {
+              delta.close();
+              update((d) => setGearEquipped(d, i, e.target.checked));
+            }}
           />
         </label>
         <div className="gear-main">
@@ -622,6 +631,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
               />
             </div>
           )}
+          {previewOpen && delta.preview ? <DeltaList preview={delta.preview} /> : null}
         </div>
         <div className="gear-actions">
           <label className="gear-qty" title="Quantity">
@@ -637,10 +647,24 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
               aria-label={`${displayName} quantity`}
             />
           </label>
+          {canPreview ? (
+            <DeltaToggle
+              open={previewOpen}
+              onToggle={() =>
+                delta.toggle(previewKey, (d) => setGearEquipped(d, i, !inst.equipped))
+              }
+              label={
+                inst.equipped
+                  ? `Preview unequipping ${displayName}`
+                  : `Preview equipping ${displayName}`
+              }
+            />
+          ) : null}
           <button
             type="button"
             className="pick-btn add"
             onClick={() => {
+              delta.close();
               setShowArmorPicker(false);
               setEditingGearIndex(i);
             }}
@@ -651,7 +675,10 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
           <button
             type="button"
             className="pick-btn drop"
-            onClick={() => update((d) => removeGear(d, i))}
+            onClick={() => {
+              delta.close();
+              update((d) => removeGear(d, i));
+            }}
             title="Remove from gear"
           >
             Remove
@@ -793,6 +820,14 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
               ) : (
                 filteredItems.map((item) => {
                   const meta = itemMeta(item);
+                  const previewKey = `item:${item.id}`;
+                  const canPreview =
+                    item.changes.length > 0 || (encumbrance != null && (item.weight ?? 0) > 0);
+                  const hints =
+                    item.changes.length > 0 &&
+                    unappliedChanges(item.changes).length === item.changes.length
+                      ? { noChange: "No number changes: the sheet does not apply this effect" }
+                      : undefined;
                   return (
                     <div key={item.id} className="pick-row">
                       <div className="pmain">
@@ -822,7 +857,23 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
                         {noteLines(item.contextNotes).map((text, i) => (
                           <RulesNote key={i} text={text} />
                         ))}
+                        {delta.key === previewKey && delta.preview ? (
+                          <DeltaList preview={delta.preview} />
+                        ) : null}
                       </div>
+                      {canPreview ? (
+                        <DeltaToggle
+                          open={delta.key === previewKey}
+                          onToggle={() =>
+                            delta.toggle(
+                              previewKey,
+                              (d) => addGearItem(d, item.id, { stack: true }),
+                              hints,
+                            )
+                          }
+                          label={`Preview adding ${item.name}`}
+                        />
+                      ) : null}
                       <button
                         type="button"
                         className="pick-btn add"
@@ -873,24 +924,46 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
               {filteredKits.length === 0 ? (
                 <div className="empty">No kits match.</div>
               ) : (
-                filteredKits.map((kit) => (
-                  <div key={kit.id} className="pick-row">
-                    <div className="pmain">
-                      <div className="pname">{kit.name}</div>
-                      <div className="preq">
-                        <span>{kitSummary(kit)}</span>
-                        <PriceTag quote={kitQuote(kit, refData.items)} />
+                filteredKits.map((kit) => {
+                  const previewKey = `kit:${kit.id}`;
+                  const canPreview = kit.contents.some((entry) => {
+                    const def = entry.itemId ? refData.items[entry.itemId] : undefined;
+                    const weight = def?.weight ?? entry.weight ?? 0;
+                    return (def?.changes.length ?? 0) > 0 || (encumbrance != null && weight > 0);
+                  });
+                  return (
+                    <div key={kit.id} className="pick-row">
+                      <div className="pmain">
+                        <div className="pname">{kit.name}</div>
+                        <div className="preq">
+                          <span>{kitSummary(kit)}</span>
+                          <PriceTag quote={kitQuote(kit, refData.items)} />
+                        </div>
+                        {delta.key === previewKey && delta.preview ? (
+                          <DeltaList preview={delta.preview} />
+                        ) : null}
                       </div>
+                      {canPreview ? (
+                        <DeltaToggle
+                          open={delta.key === previewKey}
+                          onToggle={() =>
+                            delta.toggle(previewKey, (d) =>
+                              addKit(d, kit.id, refData, { stack: true }),
+                            )
+                          }
+                          label={`Preview adding ${kit.name}`}
+                        />
+                      ) : null}
+                      <button
+                        type="button"
+                        className="pick-btn add"
+                        onClick={() => handleAddKit(kit)}
+                      >
+                        {addLabel(payFromPurse, kitQuote(kit, refData.items))}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      className="pick-btn add"
-                      onClick={() => handleAddKit(kit)}
-                    >
-                      {addLabel(payFromPurse, kitQuote(kit, refData.items))}
-                    </button>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           </div>
@@ -1185,29 +1258,54 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
                   {filteredArmors.length === 0 ? (
                     <div className="empty">No armor matches.</div>
                   ) : (
-                    filteredArmors.map((a) => (
-                      <div key={a.id} className="pick-row">
-                        <div className="pmain">
-                          <div className="pname">
-                            {armorEnhancement === 0 && armorMasterwork ? "Masterwork " : ""}
-                            {a.name}
-                            {armorEnhancement > 0 ? ` +${armorEnhancement}` : ""}
+                    filteredArmors.map((a) => {
+                      const previewKey = `armor:${a.id}:${armorEnhancement}:${armorMaterial}:${
+                        armorMasterwork ? 1 : 0
+                      }:${armorAbilities.join(",")}`;
+                      return (
+                        <div key={a.id} className="pick-row">
+                          <div className="pmain">
+                            <div className="pname">
+                              {armorEnhancement === 0 && armorMasterwork ? "Masterwork " : ""}
+                              {a.name}
+                              {armorEnhancement > 0 ? ` +${armorEnhancement}` : ""}
+                            </div>
+                            <div className="preq">
+                              <span>{armorRefMeta(a)}</span>
+                              <span className="ck-met">AC +{a.ac}</span>
+                              <PriceTag quote={armorRefQuote(a)} />
+                            </div>
+                            {delta.key === previewKey && delta.preview ? (
+                              <DeltaList preview={delta.preview} />
+                            ) : null}
                           </div>
-                          <div className="preq">
-                            <span>{armorRefMeta(a)}</span>
-                            <span className="ck-met">AC +{a.ac}</span>
-                            <PriceTag quote={armorRefQuote(a)} />
-                          </div>
+                          <DeltaToggle
+                            open={delta.key === previewKey}
+                            onToggle={() =>
+                              delta.toggle(previewKey, (d) =>
+                                addWornArmorFromRef(
+                                  d,
+                                  a,
+                                  armorEnhancement,
+                                  armorMaterial,
+                                  armorAbilities,
+                                  armorMasterwork,
+                                  armorAbilityInfo,
+                                ),
+                              )
+                            }
+                            label={`Preview adding ${armorPickName(a)}`}
+                          />
+                          <button
+                            type="button"
+                            className="pick-btn add"
+                            onClick={() => handleAddArmorRef(a)}
+                          >
+                            {addLabel(payFromPurse, armorRefQuote(a))}
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          className="pick-btn add"
-                          onClick={() => handleAddArmorRef(a)}
-                        >
-                          {addLabel(payFromPurse, armorRefQuote(a))}
-                        </button>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                   {Object.keys(refData.armors).length > 80 && filteredArmors.length === 80 ? (
                     <div className="empty">Showing first 80. Refine your search.</div>

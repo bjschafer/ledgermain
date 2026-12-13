@@ -1,3 +1,7 @@
+import { useEffect, useMemo, useState } from "react";
+
+import type { AbilityId } from "@pf1/schema";
+
 import { sectionStep } from "../../model/buildSections.js";
 import {
   abilityIncreaseBudget,
@@ -8,16 +12,38 @@ import {
 } from "../../model/doc.js";
 import { ABILITY_ABBR, signed } from "../../model/names.js";
 import { POINT_BUY_BUDGETS, totalPointBuyCost } from "../../model/pointBuy.js";
+import { previewDoc } from "../../model/sheetDelta.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
+import { DeltaList } from "./DeltaList.js";
 import { Explainer } from "../Explainer.js";
 import { DumbbellIcon } from "../icons.js";
 import { NumberField } from "./NumberField.js";
 import { Panel } from "./Panel.js";
 import type { BuilderProps } from "./types.js";
 
-export function AbilitiesSection({ doc, sheet, update }: BuilderProps) {
+export function AbilitiesSection({ doc, sheet, refData, update }: BuilderProps) {
   const allowed = abilityIncreaseBudget(doc);
+  // An uncommitted base-score edit: the field's local text, debounced so a
+  // typed number doesn't run a compute per keystroke. Blur/Enter still commits.
+  const [draft, setDraft] = useState<{ ability: AbilityId; raw: string } | null>(null);
+  const [settledDraft, setSettledDraft] = useState<typeof draft>(null);
+  useEffect(() => {
+    if (draft === null) {
+      setSettledDraft(null);
+      return;
+    }
+    const timer = setTimeout(() => setSettledDraft(draft), 120);
+    return () => clearTimeout(timer);
+  }, [draft]);
+  const draftPreview = useMemo(() => {
+    if (!settledDraft || settledDraft.raw.trim() === "") return null;
+    const parsed = Number(settledDraft.raw);
+    if (!Number.isFinite(parsed)) return null;
+    const value = Math.max(1, Math.min(50, Math.trunc(parsed)));
+    if (value === doc.abilities[settledDraft.ability]) return null;
+    return previewDoc(doc, refData, (d) => setAbility(d, settledDraft.ability, value));
+  }, [settledDraft, doc, refData]);
   const increases = doc.build.abilityIncreases ?? [];
   const assigned = increases.length;
   // Ability-score-increases subsection: default collapsed (only relevant every 4 levels)
@@ -59,7 +85,11 @@ export function AbilitiesSection({ doc, sheet, update }: BuilderProps) {
                 min={1}
                 max={50}
                 block
-                onCommit={(n) => update((d) => setAbility(d, id, n))}
+                onCommit={(n) => {
+                  setDraft(null);
+                  update((d) => setAbility(d, id, n));
+                }}
+                onDraft={(raw) => setDraft({ ability: id, raw })}
                 aria-label={`${ABILITY_ABBR[id]} base score`}
               />
               <div className="mod">
@@ -70,6 +100,8 @@ export function AbilitiesSection({ doc, sheet, update }: BuilderProps) {
           );
         })}
       </div>
+
+      {draftPreview ? <DeltaList preview={draftPreview} /> : null}
 
       <div className="point-buy-row">
         <label className="hint" htmlFor="point-buy-budget">

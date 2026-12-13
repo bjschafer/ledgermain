@@ -9,6 +9,35 @@ import { typeSearch } from "./search.js";
  * correctable in place rather than deleted and re-added.
  */
 
+const SAMPLE_ID = "sample-kordrek-ironvein";
+
+const benign = (t: string) =>
+  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+
+function guard(page: Page) {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error" && !benign(msg.text())) consoleErrors.push(msg.text());
+  });
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  return { consoleErrors, pageErrors };
+}
+
+const acValue = (page: Page) =>
+  page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
+
+/** Kordrek carries an active Bull's Strength, which is the suppression case. */
+async function gotoSampleGear(page: Page) {
+  await page.goto("/");
+  await expect(acValue(page)).toBeVisible({ timeout: 20_000 });
+  await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE_ID);
+  await page.reload();
+  await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Build" }).click();
+  return page.locator(".panel", { hasText: "Gear & Inventory" });
+}
+
 async function gotoGear(page: Page) {
   await page.goto("/");
   await expect(page.locator(".wordmark")).toContainText("Ledgermain");
@@ -175,4 +204,39 @@ test("a potion bought on Build is drunk from the Play tab", async ({ page }) => 
 
   await page.getByRole("tab", { name: /^Build/ }).click();
   await expect(panel.getByLabel(`${name} quantity`, { exact: true })).toHaveValue("1");
+});
+
+test("Δ previews a gear item against live buffs; the commit matches the projection (#258)", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const panel = await gotoSampleGear(page);
+
+  await panel.getByRole("button", { name: "Magic item", exact: true }).click();
+  const picker = panel.locator(".gear-picker");
+  await typeSearch(picker.getByPlaceholder("Search items…"), "Ring of Protection +1");
+  const ring = picker.locator(".pick-row", { hasText: "Ring of Protection +1" }).first();
+  await ring.getByRole("button", { name: "Preview adding Ring of Protection +1" }).click();
+  const ringPreview = ring.locator(".delta");
+  await expect(ringPreview).toContainText("with current buffs and conditions");
+  await expect(ringPreview).toContainText("AC");
+  await expect(ringPreview).toContainText("19 → 20");
+
+  // Committing the previewed choice lands the projected AC.
+  await ring.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(acValue(page)).toHaveText("20");
+  await expect(panel.locator(".gear-row", { hasText: "Ring of Protection +1" })).toBeVisible();
+
+  // The belt's +2 enhancement is beaten by the sample's active Bull's Strength.
+  await panel.getByRole("button", { name: "Magic item", exact: true }).click();
+  const picker2 = panel.locator(".gear-picker");
+  await typeSearch(picker2.getByPlaceholder("Search items…"), "Belt of Giant Strength +2");
+  const belt = picker2.locator(".pick-row", { hasText: "Belt of Giant Strength +2" }).first();
+  await belt.getByRole("button", { name: "Preview adding Belt of Giant Strength +2" }).click();
+  const beltPreview = belt.locator(".delta");
+  await expect(beltPreview).toContainText("No change");
+  await expect(beltPreview).toContainText("beaten by Bull's Strength (+4)");
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });

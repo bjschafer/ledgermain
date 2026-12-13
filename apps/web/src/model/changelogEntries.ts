@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-preview-changes",
+    date: "2026-12-13",
+    title: "See what a choice changes first",
+    note: "Tap the Δ beside a feat, a piece of gear, or an ability score you're typing to see which numbers it would change, with your current buffs and conditions applied, before you commit. When something you already have covers a bonus, it says so.",
+  },
+  {
     id: "2026-12-13-leads-to",
     date: "2026-12-13",
     title: "What your feats lead to",

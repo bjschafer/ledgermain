@@ -2066,6 +2066,96 @@ a:focus-visible,
   opacity: 0.5;
 }
 
+/* Explicit before/after preview: one Δ per candidate row, a compact ledger
+   block inside the row it belongs to. Quiet by default so a long picker
+   doesn't turn into a wall of controls. */
+.delta-btn {
+  flex-shrink: 0;
+  min-width: 28px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.delta-btn:hover,
+.delta-btn[aria-expanded="true"] {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+}
+
+.delta {
+  margin-top: 6px;
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--gold-dim);
+  font-size: 0.75rem;
+}
+
+.delta-head {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.delta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.75rem;
+}
+
+button.delta-line:hover .delta-label,
+button.delta-line[aria-expanded="true"] .delta-label {
+  color: var(--gold-2);
+}
+
+.delta-label {
+  font-weight: 600;
+}
+
+.delta-values,
+.delta-detail {
+  font-family: var(--mono);
+}
+
+.delta-detail {
+  color: var(--muted);
+}
+
+.delta-more {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.delta-message {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.delta-note {
+  margin: 4px 0 0;
+  color: var(--gold-dim-ink);
+  font-size: 0.6875rem;
+}
+
+.prov.delta-prov {
+  margin: 4px 0 2px;
+}
+
 /* Compendium row marker for a buff that's already active (issue: no double-add). */
 .buff-already-active {
   flex-shrink: 0;

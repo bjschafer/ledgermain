@@ -303,3 +303,66 @@ test("a taken feat's dependents turn met and unmet with the pick (#276)", async 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+test("Δ previews a feat's sheet changes; cancel is inert and Add matches the projection (#258)", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const panel = await gotoFighterFeats(page);
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+
+  const dialog = page.getByRole("dialog");
+  const catalog = dialog.locator(".spell-pane").first();
+  const chosen = dialog.locator(".spell-pane--known");
+  await typeSearch(dialog.getByLabel("Search feats"), "Toughness");
+
+  const row = featRow(catalog, page, "Toughness").first();
+  await row.getByRole("button", { name: "Preview adding Toughness" }).click();
+  const preview = row.locator(".delta");
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("with current buffs and conditions");
+  await expect(preview).toContainText("HP max");
+  await expect(preview).toContainText("10 → 13");
+
+  // Collapsing is the inert cancel: nothing was added.
+  await row.getByRole("button", { name: "Preview adding Toughness" }).click();
+  await expect(row.locator(".delta")).toHaveCount(0);
+  await expect(chosen).toContainText("Nothing here yet");
+
+  // The commit performs the same change the preview projected.
+  await row.getByRole("button", { name: "Preview adding Toughness" }).click();
+  await row.getByRole("button", { name: "Add Toughness" }).click();
+  const chosenRow = featRow(chosen, page, "Toughness");
+  await expect(chosenRow).toBeVisible();
+
+  // A taken feat's Δ projects the removal, which is the commit in reverse.
+  await chosenRow.getByRole("button", { name: "Preview removing Toughness" }).click();
+  await expect(chosenRow.locator(".delta")).toContainText("13 → 10");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator(".stat-hero-band .seal-foot")).toContainText("13 max");
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("the preview block wraps inside a 390px feat row (#258)", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const panel = await gotoFighterFeats(page);
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+
+  const dialog = page.getByRole("dialog");
+  const catalog = dialog.locator(".spell-pane").first();
+  await typeSearch(dialog.getByLabel("Search feats"), "Improved Initiative");
+  const row = featRow(catalog, page, "Improved Initiative").first();
+  await row.getByRole("button", { name: "Preview adding Improved Initiative" }).click();
+  await expect(row.locator(".delta")).toContainText("Initiative");
+  await expect(row.locator(".delta")).toContainText("+0 → +4");
+  expect(await row.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

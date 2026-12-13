@@ -54,6 +54,8 @@ import {
 
 import { parentBloodlineTagOf } from "./doc.js";
 import { SKILL_NAMES, skillName } from "./names.js";
+import type { PrereqResult } from "./prereqs.js";
+import type { PreviewHints } from "./sheetDelta.js";
 import { effectiveCombatStyleId } from "./ranger.js";
 import { suppressedRaceTargets } from "./racialTraits.js";
 
@@ -646,6 +648,58 @@ export function featChoiceDescriptor(featName: string): FeatChoiceDescriptor | n
   if (resolved && resolved.entry.type === "choice") return resolved.entry.choice;
   const slug = featNameSlug(featName);
   return MECHANICAL_FEAT_CHOICES[slug] ?? null;
+}
+
+/**
+ * What two derived sheets cannot say about a feat candidate: whether it is
+ * locked, needs a pick before it can move a number, or carries prose only.
+ * The preview panel uses this to distinguish those outcomes from a plain
+ * "no number changes".
+ */
+export function featPreviewHints(
+  feat: Feat,
+  res: Pick<PrereqResult, "blocked" | "checks">,
+  doc: CharacterDoc,
+  isSel: boolean,
+): PreviewHints {
+  if (!isSel && res.blocked) {
+    const unmet = res.checks.find((c) => !c.met);
+    return { prereq: unmet?.label ?? "a required feat" };
+  }
+  if (isSel) return {};
+  const choice = featChoiceDescriptor(feat.name);
+  if (choice) {
+    const noun =
+      choice.type === "weapon"
+        ? "a weapon"
+        : choice.type === "skill"
+          ? "a skill"
+          : choice.type === "school"
+            ? "a school"
+            : choice.type === "energy"
+              ? "an energy type"
+              : "an option";
+    return { missingInput: `Pick ${noun} to see the numbers` };
+  }
+  const resolved = resolveFeatEffect(featNameSlug(feat.name));
+  const changes = [
+    ...(feat.changes ?? []),
+    ...(resolved?.entry.type === "static" ? resolved.entry.changes : []),
+  ];
+  if (
+    (doc.build.weapons ?? []).length === 0 &&
+    changes.some(
+      (c) => c.target.startsWith("attack.weapon.") || c.target.startsWith("damage.weapon."),
+    )
+  ) {
+    return { missingInput: "Pick a weapon to see the numbers" };
+  }
+  const numeric =
+    changes.length > 0 ||
+    feat.uses?.maxFormula != null ||
+    (resolved?.entry.type === "static" && (resolved.entry.classSkills?.length ?? 0) > 0);
+  if (!numeric) return { rulesTextOnly: true };
+  return {};
 }
 
 /**

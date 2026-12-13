@@ -20,6 +20,7 @@ import {
   featContextNotes,
   featInstanceDisplayName,
   featInstances,
+  featPreviewHints,
   grantedFeats,
   setExtraFeatChoice,
   setFeatChoice,
@@ -33,6 +34,7 @@ import {
 } from "../../model/prereqs.js";
 import { isRepeatableFeat } from "../../model/repeatableFeats.js";
 import { HomebrewBadge } from "../HomebrewBadge.js";
+import { DeltaList, DeltaToggle, useDeltaPreview } from "./DeltaList.js";
 import { InfoTip } from "../InfoTip.js";
 import { RulesNote } from "../RulesNote.js";
 import { FeatureDescription } from "./ClassFeaturesList.js";
@@ -335,6 +337,16 @@ export function FeatEntry({
   const isSel = fx.selected.has(feat.id);
   const res = fx.prereqMap.get(feat.id)!;
   const blocked = res.blocked && !isSel;
+  const repeatable = isRepeatableFeat(feat.name);
+  const delta = useDeltaPreview(doc, refData);
+  const previewKey = `feat:${feat.id}:${isSel && !repeatable ? "remove" : "add"}`;
+  const previewOpen = delta.key === previewKey;
+  const previewHints = useMemo(
+    () => featPreviewHints(feat, res, doc, isSel),
+    [feat, res, doc, isSel],
+  );
+  const previewTransition = (d: CharacterDoc) =>
+    isSel && !repeatable ? removeFeatInstance(d, feat.id) : addFeatInstance(d, feat.id);
   // Already taken, but a structured prereq (usually a required feat) no longer
   // holds. Distinct from `blocked`, which only ever applies to not-yet-taken
   // feats.
@@ -372,7 +384,6 @@ export function FeatEntry({
   const prereqBlock = <PrereqChecklist res={res} />;
 
   const description = feat.description;
-  const repeatable = isRepeatableFeat(feat.name);
   const instances = isSel ? (fx.instancesByFeatId.get(feat.id) ?? []) : [];
 
   // a RAW-repeatable feat that's already taken renders one row PER instance
@@ -509,7 +520,13 @@ export function FeatEntry({
         <div className="pick-row feat-take-again-row">
           <div className="pmain">
             <span className="hint">Take {feat.name} again?</span>
+            {previewOpen && delta.preview ? <DeltaList preview={delta.preview} /> : null}
           </div>
+          <DeltaToggle
+            open={previewOpen}
+            onToggle={() => delta.toggle(previewKey, previewTransition, previewHints)}
+            label={`Preview another ${feat.name}`}
+          />
           <button
             type="button"
             className="pick-btn add"
@@ -611,11 +628,17 @@ export function FeatEntry({
         )}
         {prereqBlock}
         {isSel ? <FeatLeadsTo feat={feat} fx={fx} /> : null}
+        {previewOpen && delta.preview ? <DeltaList preview={delta.preview} /> : null}
         {featContextNotes(feat.name).map((n, i) => (
           <RulesNote key={i} text={n.text} />
         ))}
         {description ? <FeatureDescription html={description} /> : null}
       </div>
+      <DeltaToggle
+        open={previewOpen}
+        onToggle={() => delta.toggle(previewKey, previewTransition, previewHints)}
+        label={isSel ? `Preview removing ${feat.name}` : `Preview adding ${feat.name}`}
+      />
       <button
         type="button"
         className={`pick-btn ${isSel ? "remove" : "add"}`}
