@@ -367,7 +367,7 @@ describe("applyAdjustments: sizeStep shifts size-scaled skills and infers reach 
   });
 });
 
-describe("applyAdjustments: appendLine substitutes {hd}/{chaMod} and respects skipIfPresent", () => {
+describe("applyAdjustments: appendLine substitutes {hd}/{chaMod}/{chaBonus} and respects skipIfPresent", () => {
   // dog: hd "1d8+2" (1 HD), cha 6 (mod floor(6/2)-5 = -2), senses contain "scent".
   const dog = fixture("dog");
 
@@ -381,8 +381,63 @@ describe("applyAdjustments: appendLine substitutes {hd}/{chaMod} and respects sk
         ],
       },
     ]);
+    // {chaMod} is a true modifier: the -2 belongs in a DC, unlike a bonus-only smite.
     expect(result.monster.specialAttacks).toBe("howl (DC 10 + 1 + -2)");
     expect(result.changes).toContainEqual({ field: "specialAttacks", kind: "appended" });
+  });
+
+  it("substitutes {chaBonus} with no bonus when the Cha modifier is negative", () => {
+    // dog cha 6 -> mod -2: "Charisma bonus (if any)" grants nothing.
+    const result = applyAdjustments(dog, [
+      {
+        key: "smite",
+        label: "Smite",
+        ops: [
+          {
+            kind: "appendLine",
+            field: "specialAttacks",
+            text: "smite (adds {chaBonus} to attack rolls)",
+          },
+        ],
+      },
+    ]);
+    expect(result.monster.specialAttacks).toBe("smite (adds no Charisma bonus to attack rolls)");
+  });
+
+  it("substitutes {chaBonus} with no bonus when the Cha modifier is zero", () => {
+    // wolf cha 10 -> mod 0.
+    const result = applyAdjustments(fixture("wolf"), [
+      {
+        key: "smite",
+        label: "Smite",
+        ops: [
+          {
+            kind: "appendLine",
+            field: "specialAttacks",
+            text: "smite (adds {chaBonus} to attack rolls)",
+          },
+        ],
+      },
+    ]);
+    expect(result.monster.specialAttacks).toBe("smite (adds no Charisma bonus to attack rolls)");
+  });
+
+  it("substitutes {chaBonus} with the signed bonus when the Cha modifier is positive", () => {
+    // aasimar cha 14 -> mod +2.
+    const result = applyAdjustments(fixture("aasimar"), [
+      {
+        key: "smite",
+        label: "Smite",
+        ops: [
+          {
+            kind: "appendLine",
+            field: "specialAttacks",
+            text: "smite (adds {chaBonus} to attack rolls)",
+          },
+        ],
+      },
+    ]);
+    expect(result.monster.specialAttacks).toContain("smite (adds +2 to attack rolls)");
   });
 
   it("appends with a comma when the field already has content", () => {

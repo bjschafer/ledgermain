@@ -44,9 +44,10 @@ describe("celestial lion (Bestiary: lion CR 3, 5d8+10, Str 21/Con 15/Cha 6)", ()
 
   it("appends darkvision and the substituted smite line", () => {
     expect(result.monster.senses).toBe("low-light vision, scent; Perception +9, darkvision 60 ft.");
-    // {hd} = 5, {chaMod} = -2 (Cha 6): substituted verbatim, honesty over prettiness.
+    // {hd} = 5, Cha 6 gives a -2 modifier, but Bestiary p. 294 grants only the
+    // "Charisma bonus (if any)", so the penalty is not applied to attacks.
     expect(result.monster.specialAttacks).toContain(
-      "smite evil 1/day (swift action; adds -2 to attack rolls and 5 to damage rolls against evil foes",
+      "smite evil 1/day (swift action; adds no Charisma bonus to attack rolls and 5 to damage rolls against evil foes",
     );
   });
 
@@ -55,6 +56,60 @@ describe("celestial lion (Bestiary: lion CR 3, 5d8+10, Str 21/Con 15/Cha 6)", ()
     expect(result.monster.melee).toBe(lion.melee);
     expect(result.monster.fort).toBe(lion.fort);
     expect(result.monster.cmb).toBe(lion.cmb);
+  });
+});
+
+describe("smite takes only a positive Charisma bonus (Bestiary p. 294)", () => {
+  // "adds its Charisma bonus (if any) to its attack rolls". A Cha penalty
+  // (or a +0 modifier) is not a bonus, so it never touches the attack total.
+  // Fiendish shares the Bestiary wording; entropic/resolute cite Bestiary 2
+  // and counterpoised cites Champions of Balance p. 33, all "Cha bonus".
+  it("negative Cha (ape, Cha 7 = -2): no attack bonus or penalty, HD damage", () => {
+    const ape = monsters["ape_gorilla"]!;
+    expect(ape.abilityScores?.cha).toBe(7);
+    const r = applyAdjustments(ape, [celestial]);
+    expect(r.monster.specialAttacks).toContain(
+      "adds no Charisma bonus to attack rolls and 3 to damage rolls against evil foes",
+    );
+    // Celestial has no ability deltas, so the printed slam line is untouched.
+    expect(r.monster.melee).toBe("2 slams +3 (1d6+2)");
+  });
+
+  it("zero Cha modifier (aballonian, Cha 11): no bonus, HD damage", () => {
+    const aballonian = monsters["aballonian"]!;
+    expect(aballonian.abilityScores?.cha).toBe(11);
+    const r = applyAdjustments(aballonian, [celestial]);
+    expect(r.monster.specialAttacks).toContain(
+      "adds no Charisma bonus to attack rolls and 10 to damage rolls against evil foes",
+    );
+  });
+
+  it("positive Cha (aasimar, Cha 14 = +2): the bonus applies, HD damage", () => {
+    const aasimar = monsters["aasimar"]!;
+    expect(aasimar.abilityScores?.cha).toBe(14);
+    const r = applyAdjustments(aasimar, [celestial]);
+    expect(r.monster.specialAttacks).toContain(
+      "adds +2 to attack rolls and 1 to damage rolls against evil foes",
+    );
+  });
+
+  it("reads the adjusted Cha: advanced's +4 turns aphorite's Cha 8 (-1) into 12 (+1)", () => {
+    const aphorite = monsters["aphorite"]!;
+    expect(aphorite.abilityScores?.cha).toBe(8);
+    const r = applyAdjustments(aphorite, [statblockTemplate("advanced")!, celestial]);
+    expect(r.monster.abilityScores?.cha).toBe(12);
+    expect(r.monster.specialAttacks).toContain(
+      "adds +1 to attack rolls and 1 to damage rolls against evil foes",
+    );
+  });
+
+  it("fiendish, entropic, resolute, and counterpoised follow the same rule", () => {
+    const ape = monsters["ape_gorilla"]!;
+    for (const key of ["fiendish", "entropic", "resolute", "counterpoised"]) {
+      const r = applyAdjustments(ape, [statblockTemplate(key)!]);
+      expect(r.monster.specialAttacks).toContain("adds no Charisma bonus to attack rolls");
+      expect(r.monster.specialAttacks).not.toContain("adds -2");
+    }
   });
 });
 
@@ -185,7 +240,7 @@ describe("dark wolf and counterpoised lion", () => {
     expect(r.monster.resist).toBe("cold 10, electricity 10, fire 10");
     expect(r.monster.sr).toBe("9");
     expect(r.monster.specialAttacks).toContain(
-      "smite bias 1/day (swift action; adds -2 to attack rolls and 5 to damage rolls against a chaotic evil, chaotic good, lawful evil, or lawful good foe",
+      "smite bias 1/day (swift action; adds no Charisma bonus to attack rolls and 5 to damage rolls against a chaotic evil, chaotic good, lawful evil, or lawful good foe",
     );
   });
 });

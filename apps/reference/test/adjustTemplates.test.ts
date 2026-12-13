@@ -250,7 +250,8 @@ describe("counterpoised creature (Champions of Balance)", () => {
     const smite = appendLineFor(t, "specialAttacks");
     expect(smite?.text).toContain("smite bias 1/day");
     expect(smite?.text).toContain("chaotic evil, chaotic good, lawful evil, or lawful good");
-    expect(smite?.text).toContain("{chaMod}");
+    expect(smite?.text).toContain("{chaBonus}");
+    expect(smite?.text).not.toContain("{chaMod}");
     expect(smite?.text).toContain("{hd}");
   });
 });
@@ -362,10 +363,13 @@ describe("celestial creature (Pathfinder RPG Bestiary)", () => {
     ]);
   });
 
-  it("appends a smite evil special attack with the {hd}/{chaMod} placeholders", () => {
+  it("appends a smite evil special attack with the {hd}/{chaBonus} placeholders", () => {
+    // Bestiary p. 294: "adds its Charisma bonus (if any) to its attack rolls".
+    // A bonus, never a penalty, so the text uses {chaBonus}, not {chaMod}.
     const smite = appendLineFor(celestial, "specialAttacks");
     expect(smite?.text).toContain("smite evil");
-    expect(smite?.text).toContain("{chaMod}");
+    expect(smite?.text).toContain("{chaBonus}");
+    expect(smite?.text).not.toContain("{chaMod}");
     expect(smite?.text).toContain("{hd}");
   });
 
@@ -392,6 +396,8 @@ describe("fiendish creature is the cold/fire, good-DR, smite-good mirror of cele
     const smite = appendLineFor(fiendish, "specialAttacks");
     expect(smite?.text).toContain("smite good");
     expect(smite?.text).toContain("good foes");
+    expect(smite?.text).toContain("{chaBonus}");
+    expect(smite?.text).not.toContain("{chaMod}");
   });
 });
 
@@ -408,6 +414,8 @@ describe("entropic creature (Pathfinder RPG Bestiary 2)", () => {
     const smite = appendLineFor(entropic, "specialAttacks");
     expect(smite?.text).toContain("smite law");
     expect(smite?.text).toContain("lawful foes");
+    expect(smite?.text).toContain("{chaBonus}");
+    expect(smite?.text).not.toContain("{chaMod}");
   });
 });
 
@@ -426,6 +434,8 @@ describe("resolute creature (Pathfinder RPG Bestiary 2)", () => {
     const smite = appendLineFor(resolute, "specialAttacks");
     expect(smite?.text).toContain("smite chaos");
     expect(smite?.text).toContain("chaotic foes");
+    expect(smite?.text).toContain("{chaBonus}");
+    expect(smite?.text).not.toContain("{chaMod}");
   });
 });
 

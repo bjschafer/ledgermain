@@ -84,7 +84,7 @@ const CELESTIAL: StatblockAdjustment = {
     {
       kind: "appendLine",
       field: "specialAttacks",
-      text: "smite evil 1/day (swift action; adds {chaMod} to attack rolls and {hd} to damage rolls against evil foes; persists until the target is dead or the creature rests).",
+      text: "smite evil 1/day (swift action; adds {chaBonus} to attack rolls and {hd} to damage rolls against evil foes; persists until the target is dead or the creature rests).",
     },
   ],
   notes: OUTER_PLANE_NOTES,
@@ -132,7 +132,7 @@ const FIENDISH: StatblockAdjustment = {
     {
       kind: "appendLine",
       field: "specialAttacks",
-      text: "smite good 1/day (swift action; adds {chaMod} to attack rolls and {hd} to damage rolls against good foes; persists until the target is dead or the creature rests).",
+      text: "smite good 1/day (swift action; adds {chaBonus} to attack rolls and {hd} to damage rolls against good foes; persists until the target is dead or the creature rests).",
     },
   ],
   notes: OUTER_PLANE_NOTES,
@@ -179,7 +179,7 @@ const ENTROPIC: StatblockAdjustment = {
     {
       kind: "appendLine",
       field: "specialAttacks",
-      text: "smite law 1/day (swift action; adds {chaMod} to attack rolls and {hd} to damage rolls against lawful foes; persists until the target is dead or the creature rests).",
+      text: "smite law 1/day (swift action; adds {chaBonus} to attack rolls and {hd} to damage rolls against lawful foes; persists until the target is dead or the creature rests).",
     },
   ],
   notes: OUTER_PLANE_NOTES,
@@ -228,7 +228,7 @@ const RESOLUTE: StatblockAdjustment = {
     {
       kind: "appendLine",
       field: "specialAttacks",
-      text: "smite chaos 1/day (swift action; adds {chaMod} to attack rolls and {hd} to damage rolls against chaotic foes; persists until the target is dead or the creature rests).",
+      text: "smite chaos 1/day (swift action; adds {chaBonus} to attack rolls and {hd} to damage rolls against chaotic foes; persists until the target is dead or the creature rests).",
     },
   ],
   notes: OUTER_PLANE_NOTES,
@@ -358,7 +358,7 @@ const COUNTERPOISED: StatblockAdjustment = {
     {
       kind: "appendLine",
       field: "specialAttacks",
-      text: "smite bias 1/day (swift action; adds {chaMod} to attack rolls and {hd} to damage rolls against a chaotic evil, chaotic good, lawful evil, or lawful good foe; persists until the target is dead or the creature rests).",
+      text: "smite bias 1/day (swift action; adds {chaBonus} to attack rolls and {hd} to damage rolls against a chaotic evil, chaotic good, lawful evil, or lawful good foe; persists until the target is dead or the creature rests).",
     },
   ],
   notes: OUTER_PLANE_NOTES,

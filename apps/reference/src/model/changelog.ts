@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-smite-charisma",
+    date: "2026-12-12",
+    title: "Smite and low Charisma",
+    note: "A celestial or fiendish creature's smite adds only a Charisma bonus to attacks, so a creature with low Charisma no longer shows a smite penalty.",
+  },
+  {
     id: "2026-12-12-spell-class-levels",
     date: "2026-12-12",
     title: "Spells by class level",

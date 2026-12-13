@@ -1383,7 +1383,7 @@ function applyAppendLine(
     }
     substituted = substituted.replaceAll("{hd}", String(hd));
   }
-  if (substituted.includes("{chaMod}")) {
+  if (substituted.includes("{chaMod}") || substituted.includes("{chaBonus}")) {
     const cha = b.monster.abilityScores?.cha;
     if (cha === undefined) {
       b.manual(
@@ -1391,7 +1391,11 @@ function applyAppendLine(
       );
       return;
     }
-    substituted = substituted.replaceAll("{chaMod}", renderLeadingInt(abilityMod(cha), true));
+    const mod = abilityMod(cha);
+    substituted = substituted.replaceAll("{chaMod}", renderLeadingInt(mod, true));
+    // Bonus-only abilities ("adds its Charisma bonus (if any)"): a negative
+    // modifier is a penalty, and penalties never apply to a bonus.
+    substituted = substituted.replaceAll("{chaBonus}", mod > 0 ? `+${mod}` : "no Charisma bonus");
   }
 
   b.monster = { ...b.monster, [field]: current ? `${current}, ${substituted}` : substituted };

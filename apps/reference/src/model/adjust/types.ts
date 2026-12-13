@@ -28,9 +28,11 @@ export interface HdTier<T> {
 }
 
 /**
- * Text ops may embed `{hd}` (hit-dice count) and `{chaMod}` (signed Cha
- * modifier, "+2"/"-1"); the applier substitutes them, or downgrades the op to a
- * `manual` note when the statblock lacks the needed value.
+ * Text ops may embed `{hd}` (hit-dice count), `{chaMod}` (signed Cha
+ * modifier, "+2"/"-1"), and `{chaBonus}` (the Cha bonus alone: "+2", or "no
+ * Charisma bonus" when the modifier is zero or negative); the applier
+ * substitutes them, or downgrades the op to a `manual` note when the statblock
+ * lacks the needed value.
  */
 export type AdjustOp =
   | {
