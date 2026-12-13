@@ -7747,18 +7747,11 @@ button.prof-chip.damage-mode-chip {
   }
 }
 
-/* Anchor targets for BuildNav's scrollIntoView — a little breathing room on
-   desktop, and on phone/tablet enough clearance to surface from under the
-   sticky chip row above. */
+/* Anchor targets for the rails' scrollIntoView. `--section-scroll-offset` is
+   the measured height of the sticky header plus a little air, published by
+   `useActiveSection`; the fallback only covers the frame before it runs. */
 .build-col > [id^="section-"] {
-  scroll-margin-top: 16px;
-}
-
-@media (max-width: 940px) {
-  .build-col > [id^="section-"] {
-    /* Clears the taller two-row sticky header (stat strip + nav chips, ~100px). */
-    scroll-margin-top: 112px;
-  }
+  scroll-margin-top: var(--section-scroll-offset, 16px);
 }
 
 /* ============================================================================
@@ -7837,31 +7830,13 @@ button.prof-chip.damage-mode-chip {
 
 .play-section,
 .settings-section {
-  scroll-margin-top: 16px;
+  scroll-margin-top: var(--section-scroll-offset, 16px);
 }
 
 @media (max-width: 940px) {
   /* Chip row has no room for group labels; the ordering still groups visually. */
   .play-nav .play-nav-group {
     display: none;
-  }
-
-  .play-section {
-    /* Clears the taller two-row sticky header (stat strip + nav chips). */
-    scroll-margin-top: 112px;
-  }
-
-  .settings-section {
-    /* Settings' sticky header is the chip row alone — no stat strip above it. */
-    scroll-margin-top: 60px;
-  }
-}
-
-@media (max-width: 640px) {
-  .build-col > [id^="section-"],
-  .play-section {
-    /* The phone stat strip adds a row of numbers and scales with text size. */
-    scroll-margin-top: calc(64px + 4.25rem);
   }
 }
 

@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import {
   attentionBadges,
-  BUILD_SECTIONS,
   visibleBuildSections,
   type AttentionBadges,
 } from "../../model/buildSections.js";
-import { prefersReducedMotion } from "../../state/motion.js";
+import { useActiveSection } from "../../state/useActiveSection.js";
 import type { BuilderProps } from "./types.js";
 
 /**
@@ -16,9 +15,8 @@ import type { BuilderProps } from "./types.js";
  * "Build nav" section).
  *
  * Anchors are `id="section-<id>"` wrapper `div`s that `App.tsx`'s Workbench
- * places around each of the 12 build panels. Active-section tracking uses an
- * IntersectionObserver rather than scroll-position math so it stays correct
- * regardless of each panel's (highly variable) height.
+ * places around each of the 12 build panels. Active-section tracking and jump
+ * alignment are `useActiveSection`, shared with the Play and Settings rails.
  *
  * The section list and the badge counts are `model/buildSections.ts` — the
  * mode tab and the level-up toast read the same answers.
@@ -38,51 +36,18 @@ export function BuildNav({
   onActiveChange,
 }: BuilderProps & { onActiveChange?: (sectionId: string) => void }) {
   const badges = useAttentionBadges({ doc, refData });
-  const [active, setActive] = useState<string>(BUILD_SECTIONS[0]!.id);
+  const navRef = useRef<HTMLElement>(null);
 
   const sections = useMemo(() => visibleBuildSections(doc, refData), [doc, refData]);
-  const orderRef = useRef(sections.map((s) => s.id));
-  orderRef.current = sections.map((s) => s.id);
+  const ids = useMemo(() => sections.map((s) => s.id), [sections]);
+  const { active, jumpTo } = useActiveSection(navRef, ids);
 
   useEffect(() => {
-    const visible = new Set<string>();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        if (visible.size === 0) return;
-        // Topmost of the currently-visible sections, by document order.
-        const next = orderRef.current.find((id) => visible.has(id));
-        if (next) setActive(next);
-      },
-      // The "active zone" is a thin band near the top of the viewport — a
-      // section counts as current once its top has crossed into it, and
-      // stops once its bottom leaves it.
-      { rootMargin: "-96px 0px -70% 0px", threshold: 0 },
-    );
-
-    for (const section of sections) {
-      const el = document.getElementById(section.id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [sections]);
-
-  useEffect(() => {
-    onActiveChange?.(active);
+    if (active) onActiveChange?.(active);
   }, [active, onActiveChange]);
 
-  const onJump = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-  };
-
   return (
-    <nav className="build-nav" aria-label="Jump to build section">
+    <nav ref={navRef} className="build-nav" aria-label="Jump to build section">
       {sections.map((section) => {
         const badge = badges[section.id];
         return (
@@ -90,7 +55,7 @@ export function BuildNav({
             key={section.id}
             type="button"
             className={`build-nav-item${active === section.id ? " active" : ""}`}
-            onClick={() => onJump(section.id)}
+            onClick={() => jumpTo(section.id)}
             aria-current={active === section.id ? "true" : undefined}
             title={badge ? badge.title : section.label}
           >

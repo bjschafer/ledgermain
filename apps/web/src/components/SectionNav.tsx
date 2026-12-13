@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { prefersReducedMotion } from "../state/motion.js";
+import { useActiveSection } from "../state/useActiveSection.js";
 
 /**
  * Section-jump navigation driven by the DOM rather than a hand-maintained list
@@ -53,7 +53,7 @@ export function SectionNav({
   onActiveChange?: (sectionId: string) => void;
 }) {
   const [sections, setSections] = useState<Section[]>([]);
-  const [active, setActive] = useState<string>("");
+  const navRef = useRef<HTMLElement>(null);
 
   // Rescan on every revision change: a panel can appear or vanish live (summon
   // a familiar, drop the last prepared spell), and the panels commit before
@@ -72,35 +72,8 @@ export function SectionNav({
     setSections((prev) => (sameIds(prev, present) ? prev : present));
   }, [containerSelector, revision]);
 
-  const ids = sections.map((s) => s.id).join("|");
-
-  useEffect(() => {
-    const idList = ids ? ids.split("|") : [];
-    if (idList.length === 0) {
-      setActive("");
-      return;
-    }
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        if (visible.size === 0) return;
-        // Topmost of the currently-visible sections, by document order.
-        const next = idList.find((id) => visible.has(id));
-        if (next) setActive(next);
-      },
-      // A thin active band near the top of the viewport (matches BuildNav).
-      { rootMargin: "-96px 0px -70% 0px", threshold: 0 },
-    );
-    for (const id of idList) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [ids]);
+  const ids = useMemo(() => sections.map((s) => s.id), [sections]);
+  const { active, jumpTo } = useActiveSection(navRef, ids);
 
   useEffect(() => {
     if (active) onActiveChange?.(active);
@@ -121,14 +94,12 @@ export function SectionNav({
     return order.map((group) => ({ group, items: byGroup.get(group)! }));
   }, [sections]);
 
-  const onJump = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-  };
-
   return (
-    <nav className={`build-nav${className ? ` ${className}` : ""}`} aria-label={ariaLabel}>
+    <nav
+      ref={navRef}
+      className={`build-nav${className ? ` ${className}` : ""}`}
+      aria-label={ariaLabel}
+    >
       {groups.map(({ group, items }) => (
         <div className="play-nav-group-block" key={group}>
           {group ? <div className="play-nav-group">{group}</div> : null}
@@ -139,7 +110,7 @@ export function SectionNav({
                 key={section.id}
                 type="button"
                 className={`build-nav-item${active === section.id ? " active" : ""}`}
-                onClick={() => onJump(section.id)}
+                onClick={() => jumpTo(section.id)}
                 aria-current={active === section.id ? "true" : undefined}
                 title={badge ? badge.title : section.label}
               >

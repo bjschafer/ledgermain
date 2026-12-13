@@ -140,3 +140,260 @@ test("the masthead links out to the reference site in a new tab", async ({ page 
   await expect(link).toHaveAttribute("rel", /noopener/);
   await expect(link).toHaveAttribute("href", /^https?:\/\/.+/);
 });
+
+// --- section rail: active chip vs. the sticky header ------------------------
+
+const PLAY_RAIL = 'nav[aria-label="Jump to play section"]';
+const SETTINGS_RAIL = 'nav[aria-label="Jump to settings section"]';
+const BUILD_RAIL = 'nav[aria-label="Jump to build section"]';
+
+async function openSampleOn(page: Page, hash: string) {
+  await bootApp(page);
+  await page.evaluate(() =>
+    localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
+  );
+  await bootApp(page, hash);
+}
+
+/** Resolves once the page has stopped moving (smooth scrolls included). */
+async function settled(page: Page) {
+  let last = Number.NaN;
+  await expect
+    .poll(
+      async () => {
+        const y = await page.evaluate(() => window.scrollY);
+        const stable = y === last;
+        last = y;
+        await page.waitForTimeout(120);
+        return stable;
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
+}
+
+interface RailState {
+  /** Bottom of the sticky chrome over the page; 0 when the rail is a side column. */
+  headerBottom: number;
+  /** Ids of the chips marked both `.active` and `aria-current`, plus any disagreement. */
+  activeChips: string[];
+  activeId: string;
+  activeTop: number;
+  activeBottom: number;
+  nextTop: number | null;
+  atEnd: boolean;
+  offsetVar: number;
+}
+
+async function railState(page: Page, railSelector: string, anchorSelector: string) {
+  return page.evaluate(
+    ([rail, anchors]): RailState => {
+      const nav = document.querySelector(rail)!;
+      const header = nav.closest(".mobile-build-header") ?? nav;
+      const narrow = getComputedStyle(header).position === "sticky" && header.clientWidth > 300;
+      const labels = [...nav.querySelectorAll<HTMLElement>(".build-nav-item")];
+      const current = labels.filter((b) => b.getAttribute("aria-current") === "true");
+      const classed = labels.filter((b) => b.classList.contains("active"));
+      const sections = [...document.querySelectorAll<HTMLElement>(anchors)].filter((el) =>
+        el.querySelector(".panel"),
+      );
+      const names = sections.map((s) => s.dataset.navLabel ?? s.id);
+      const chipName = (b: HTMLElement) =>
+        b.querySelector(".build-nav-label")?.textContent?.trim() ?? "";
+      const activeChip = current[0];
+      const index = activeChip ? names.indexOf(chipName(activeChip)) : -1;
+      const active = sections[index];
+      const next = sections[index + 1];
+      return {
+        headerBottom: narrow
+          ? (parseFloat(getComputedStyle(header).top) || 0) + header.getBoundingClientRect().height
+          : 0,
+        activeChips: [
+          ...new Set(
+            [...current, ...classed].map(
+              (b) => `${chipName(b)}:${current.includes(b)}${classed.includes(b)}`,
+            ),
+          ),
+        ],
+        activeId: active?.id ?? "",
+        activeTop: active?.getBoundingClientRect().top ?? NaN,
+        activeBottom: active?.getBoundingClientRect().bottom ?? NaN,
+        nextTop: next ? next.getBoundingClientRect().top : null,
+        atEnd:
+          window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+        offsetVar: parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--section-scroll-offset"),
+        ),
+      };
+    },
+    [railSelector, anchorSelector] as const,
+  );
+}
+
+/** The section marked active is the one at the reading line, and highlight and aria-current agree. */
+async function expectReadingLine(page: Page, rail: string, anchors: string) {
+  await settled(page);
+  const s = await railState(page, rail, anchors);
+  expect(s.activeChips, "exactly one chip is active, in both class and aria-current").toHaveLength(
+    1,
+  );
+  expect(s.activeChips[0]).toMatch(/:truetrue$/);
+  expect(s.activeBottom, "active section is not hidden under the header").toBeGreaterThan(
+    s.headerBottom,
+  );
+  // At the page end a short last section can't reach the line; elsewhere the
+  // active section has reached it and the next one hasn't.
+  if (!s.atEnd) {
+    expect(s.activeTop).toBeLessThanOrEqual(s.headerBottom + 16);
+    if (s.nextTop !== null) expect(s.nextTop).toBeGreaterThan(s.headerBottom + 8);
+  }
+  // The active chip is kept inside the rail's own scroll area.
+  await expect
+    .poll(() =>
+      page.evaluate((r) => {
+        const nav = document.querySelector(r)!.getBoundingClientRect();
+        const chip = document.querySelector(`${r} [aria-current="true"]`)!.getBoundingClientRect();
+        return (
+          chip.left >= nav.left - 1 &&
+          chip.right <= nav.right + 1 &&
+          chip.top >= nav.top - 1 &&
+          chip.bottom <= nav.bottom + 1
+        );
+      }, rail),
+    )
+    .toBe(true);
+  return s;
+}
+
+async function tapChip(page: Page, rail: string, label: string) {
+  await page
+    .locator(`${rail} .build-nav-item`)
+    .filter({ has: page.locator(".build-nav-label", { hasText: new RegExp(`^${label}$`) }) })
+    .click();
+}
+
+const PLAY_ANCHORS = ".tracker-col [data-nav-label]";
+
+for (const viewport of [
+  { name: "phone", width: 390, height: 844 },
+  { name: "desktop", width: 1280, height: 900 },
+]) {
+  test(`${viewport.name}: Play rail highlights the section at the reading line`, async ({
+    page,
+  }) => {
+    const { consoleErrors, pageErrors } = guard(page);
+    await openSampleOn(page, "/");
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await expect(page.locator(PLAY_RAIL)).toBeVisible();
+
+    // Taps: the tapped chip wins, and its section sits just under the header.
+    for (const [label, id] of [
+      ["Buffs", "play-buffs"],
+      ["Spells", "play-spells"],
+      ["Resources", "play-resources"],
+      ["Stances", "play-stances"],
+      ["Hit Points", "play-hp"],
+    ] as const) {
+      await tapChip(page, PLAY_RAIL, label);
+      const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+      expect(s.activeId).toBe(id);
+      const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(s.headerBottom);
+      expect(top).toBeLessThanOrEqual(s.headerBottom + 20);
+      expect(s.offsetVar).toBeCloseTo(top, 0);
+    }
+
+    // Manual scroll in both directions lands on a self-consistent section.
+    for (const y of [900, 2400, 5200, 1500, 300]) {
+      await page.evaluate((to) => window.scrollTo(0, to), y);
+      await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+    }
+
+    // The very end of the page: whatever is last stays reachable and selected by tap.
+    const lastLabel = await page.locator(`${PLAY_RAIL} .build-nav-label`).last().innerText();
+    const lastId = await page
+      .locator(PLAY_ANCHORS)
+      .evaluateAll(
+        (els, label) => els.find((el) => (el as HTMLElement).dataset.navLabel === label)?.id,
+        lastLabel,
+      );
+    await tapChip(page, PLAY_RAIL, lastLabel);
+    await settled(page);
+    const end = await railState(page, PLAY_RAIL, PLAY_ANCHORS);
+    expect(end.activeId).toBe(lastId);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await settled(page);
+    expect((await railState(page, PLAY_RAIL, PLAY_ANCHORS)).atEnd).toBe(true);
+
+    expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+    expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  });
+}
+
+test("phone: the reading line follows the header when text size changes", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await openSampleOn(page, "/");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(PLAY_RAIL)).toBeVisible();
+
+  const before = await railState(page, PLAY_RAIL, PLAY_ANCHORS);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "125%";
+  });
+  await expect
+    .poll(async () => (await railState(page, PLAY_RAIL, PLAY_ANCHORS)).offsetVar)
+    .toBeGreaterThan(before.offsetVar);
+  const grown = await railState(page, PLAY_RAIL, PLAY_ANCHORS);
+  expect(grown.offsetVar).toBeGreaterThan(grown.headerBottom);
+
+  await tapChip(page, PLAY_RAIL, "Resources");
+  const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+  expect(s.activeId).toBe("play-resources");
+
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+});
+
+test("phone: toggling a panel and switching tabs keeps the rail honest", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await openSampleOn(page, "/");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(PLAY_RAIL)).toBeVisible();
+
+  await tapChip(page, PLAY_RAIL, "Resources");
+  await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+
+  // Enabling XP in Settings adds an Experience panel to Play, shifting the rail's sections.
+  await page.getByRole("tab", { name: /^Settings/ }).click();
+  await expect(page.locator(SETTINGS_RAIL)).toBeVisible();
+  await tapChip(page, SETTINGS_RAIL, "Experience");
+  await page.locator("#settings-xp").getByRole("button", { name: "Enabled", exact: true }).click();
+  await tapChip(page, SETTINGS_RAIL, "Not Covered");
+  const settings = await expectReadingLine(page, SETTINGS_RAIL, ".settings-col [data-nav-label]");
+  expect(settings.activeId).toBe("settings-coverage");
+
+  await page.getByRole("tab", { name: /^Build/ }).click();
+  await expect(page.locator(BUILD_RAIL)).toBeVisible();
+  await tapChip(page, BUILD_RAIL, "Skills");
+  await settled(page);
+  await expect(page.locator(`${BUILD_RAIL} [aria-current="true"]`)).toHaveText(/Skills/);
+  const gap = await page.evaluate(() => {
+    const header = document.querySelector(".mobile-build-header")!.getBoundingClientRect();
+    return document.getElementById("section-skills")!.getBoundingClientRect().top - header.bottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThanOrEqual(20);
+
+  await page.getByRole("tab", { name: "Play" }).click();
+  await expect(page.locator(PLAY_RAIL)).toBeVisible();
+  await expect(
+    page.locator(`${PLAY_RAIL} .build-nav-label`).filter({ hasText: /^Experience$/ }),
+  ).toBeVisible();
+  await tapChip(page, PLAY_RAIL, "Spells");
+  const play = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+  expect(play.activeId).toBe("play-spells");
+
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+});
