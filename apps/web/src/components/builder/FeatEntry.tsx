@@ -22,6 +22,7 @@ import {
 import {
   buildPrereqContext,
   evaluatePrereqs,
+  prereqVerdicts,
   unqualifiedSelectedFeats,
   type PrereqResult,
 } from "../../model/prereqs.js";
@@ -180,31 +181,31 @@ export function useFeatRenderContext(
 }
 
 /**
- * A feat's live prerequisite readout: ✓/✗ for every structured check, plus a
- * soft ⚠ for unverified prose (see `model/prereqs.ts`'s hybrid policy).
- * Renders nothing when `res` carries neither. Shared by `FeatEntry` and any
- * other surface that evaluates prereqs against the SAME `PrereqContext`
- * (the tracker's Martial Flexibility picker), so the checklist reads
- * identically everywhere a feat is offered.
+ * A feat's live prerequisite readout: one line per structured check (✓ met,
+ * ✗ failed) and a quiet `Check:` line for prose the engine can't verify. The
+ * prefix carries the verdict in text, so it survives without color or a
+ * tooltip. Renders nothing when there is neither. Shared by `FeatEntry` and
+ * every other surface that evaluates the same prereqs (the tracker's Martial
+ * Flexibility picker, the prestige-class and wild-talent pickers).
  */
-export function PrereqChecklist({ res }: { res: PrereqResult }) {
-  if (res.checks.length === 0 && !res.softText) return null;
+export function PrereqChecklist({
+  res,
+  prefix,
+}: {
+  res: Pick<PrereqResult, "checks" | "softText">;
+  /** Optional lead-in for surfaces where the readout isn't self-explanatory. */
+  prefix?: string;
+}) {
+  const verdicts = prereqVerdicts(res);
+  if (verdicts.length === 0) return null;
   return (
     <div className="preq">
-      {res.checks.map((c, i) => (
-        <span key={i} className={c.met ? "ck-met" : "ck-unmet"}>
-          {c.met ? "✓" : "✗"} {c.label}
-          {c.via ? ` (via ${c.via})` : null}
+      {prefix ? <span className="hint">{prefix}</span> : null}
+      {verdicts.map((v, i) => (
+        <span key={i} className={`ck-${v.kind}${v.kind === "manual" ? " desc-text" : ""}`}>
+          <span className="ck-mark">{v.mark}</span> {v.text}
         </span>
       ))}
-      {res.softText ? (
-        <InfoTip
-          className="desc-text"
-          content="Prerequisite text: verify manually (not auto-enforced)"
-        >
-          ⚠ {res.softText}
-        </InfoTip>
-      ) : null}
     </div>
   );
 }

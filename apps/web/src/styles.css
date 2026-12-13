@@ -1767,8 +1767,21 @@ a:focus-visible,
   color: var(--sage);
 }
 
+/* A failed structured check is the only verdict that gets strong treatment:
+   bold and oxblood. The ✗ already states it without color. */
 .preq .ck-unmet {
   color: var(--oxblood-ink);
+  font-weight: 600;
+}
+
+/* Prose the engine can't verify: a quiet prompt, not a warning. `.desc-text`
+   carries the body face and muted color for paragraph-length source text. */
+.preq .ck-manual {
+  color: var(--muted);
+}
+
+.preq .ck-mark {
+  font-weight: 600;
 }
 
 .preq .soft {

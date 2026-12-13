@@ -6,29 +6,24 @@
  *  - HARD-BLOCK only on STRUCTURED prerequisites we reliably parsed (ability
  *    minimums, BAB, caster level, character level, class levels, race,
  *    required feats, and "any one of these feats" groups).
- *  - NEVER hard-block on free-text prose. When a feat's prereqs are only prose
- *    (`prereqText` with no structured signals), surface a SOFT WARNING instead.
+ *  - NEVER hard-block on free-text prose. Prose the structured layer can't
+ *    verify is surfaced as a manual check, never as a failure.
  *
  * Ability scores, required feats and class levels are read through the
  * engine's prerequisite stand-ins (`prereqStandIns`): a brawler counts as a
  * fighter, a kinetic knight as having Combat Expertise. A check met only
  * through one names it in `via`.
  *
- * a feat like Dodge (structured `Dex 13` ability minimum, ALSO present
- * verbatim in `prereqText`: "Dex 13.") showed a satisfied ✓ check AND a
- * redundant "⚠ Dex 13" warning — confusing, since the two signals agree but
- * look contradictory at a glance. `filterProseFragments` strips prose
- * fragments (prose is comma/semicolon-separated, e.g. "Dex 13, Dodge, base
- * attack bonus +4") that a MET structured check already covers, leaving only
- * fragments the structured layer never verified (or that ARE unmet — unmet
- * fragments are left alone since their ✗ check and the prose already agree
- * there's no ambiguity to resolve). Conservative by construction: a fragment
- * is only ever dropped when it can be matched to a specific, satisfied
- * structured signal (ability/BAB/caster level/race/feat) via a narrow per-kind
- * regex/name match; anything that doesn't match — a skill rank, "proficient
- * with weapon", a class feature, alignment, etc. — always stays, so the
- * soft warning never silently hides prose the structured layer didn't actually
- * check.
+ * `filterProseFragments` drops prose fragments (prose is comma/semicolon-
+ * separated, e.g. "Dex 13, Dodge, base attack bonus +4") that a structured
+ * check already explains, met or not: a ✓ or ✗ line states the same
+ * requirement, so repeating it as prose adds nothing. Fragments no structured
+ * check can account for always stay. Conservative by construction: a fragment
+ * is only ever dropped when it matches a specific structured signal
+ * (ability/BAB/caster level/race/feat/class level) via a narrow per-kind
+ * regex or name match; a skill rank, "proficient with weapon", a class
+ * feature, alignment, etc. always survives, so mixed prose never loses the
+ * part the engine didn't check.
  */
 import type {
   AbilityId,
@@ -66,11 +61,11 @@ export interface PrereqCheck {
 export interface PrereqResult {
   /** True if any structured prerequisite is unmet — the feat cannot be taken. */
   blocked: boolean;
-  /** True if there are only unverifiable prose prereqs (advisory, not blocking). */
+  /** True if unverifiable prose prereqs remain (advisory, never blocking). */
   warn: boolean;
   /** Structured checks with live met/unmet status. */
   checks: PrereqCheck[];
-  /** Verbatim source prerequisite text (HTML stripped), for display. */
+  /** Verbatim prerequisite text no structured check accounts for (HTML stripped). */
   softText?: string;
   /**
    * True when a structured prerequisite was unmet but waived (`blocked` forced
@@ -174,13 +169,12 @@ function baseRaceName(name: string): string {
 
 /** A structured prerequisite signal, paired with a prose-fragment matcher. */
 interface StructuredSignal {
-  met: boolean;
   /** True if `fragment` (already trimmed) describes this exact signal. */
   test: (fragment: string) => boolean;
 }
 
 /**
- * True when `fragment` is the prose form of a met race requirement — i.e. it
+ * True when `fragment` is the prose form of a race requirement — i.e. it
  * names nothing but races drawn from `races`, in any of the shapes the source
  * writes them: "dwarf", "half-orc or orc", "or halfling (see Special)". Mirrors
  * the data-pipeline's `parseRaceFragment`, which built `races` from exactly
@@ -274,13 +268,11 @@ function splitProseFragments(text: string): string[] {
 }
 
 /**
- * Drops fragments of `text` that match a MET structured signal (see
- * `StructuredSignal`), returning `undefined` if nothing remains. A fragment
- * tied to an UNMET signal is always kept — its ✗ check and the prose already
- * agree, so there's no confusing contradiction to resolve (is specifically
- * about a ✓ check next to a warning that looks like a ✗). Fragments this
- * function can't tie to any structured signal are always kept too, met or not
- * — never invented, never hidden.
+ * Drops fragments of `text` that a structured signal already explains,
+ * returning `undefined` if nothing remains. A fragment tied to a structured
+ * check is dropped whether that check is met or not: its ✓ or ✗ line states
+ * the same requirement. Fragments this function can't tie to any structured
+ * signal always stay, so prose the engine never checked is never hidden.
  */
 function filterProseFragments(
   text: string | undefined,
@@ -289,7 +281,7 @@ function filterProseFragments(
   if (!text) return undefined;
   const fragments = splitProseFragments(text);
   if (fragments.length === 0) return undefined;
-  const remaining = fragments.filter((frag) => !signals.some((s) => s.met && s.test(frag)));
+  const remaining = fragments.filter((frag) => !signals.some((s) => s.test(frag)));
   if (remaining.length === fragments.length) return text.trim();
   if (remaining.length === 0) return undefined;
   return `${remaining.join(", ")}.`;
@@ -308,7 +300,7 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const races = p.races;
     const met = races.some((r) => raceIdentity.has(r.toLowerCase()));
     checks.push({ label: races.join(" or "), met });
-    signals.push({ met, test: (frag) => raceFragmentMatches(frag, races) });
+    signals.push({ test: (frag) => raceFragmentMatches(frag, races) });
   }
 
   const combat = isCombatFeat(feat);
@@ -320,7 +312,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const via = own < a.min && met ? score?.via.join(", ") : undefined;
     checks.push({ label: `${ABILITY_ABBR[a.ability]} ${a.min}`, met, ...(via ? { via } : {}) });
     signals.push({
-      met,
       test: (frag) => {
         const m = ABILITY_FRAGMENT_RE.exec(frag);
         return !!m && m[1]?.toLowerCase() === a.ability && Number(m[2]) === a.min;
@@ -333,7 +324,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = ctx.bab >= bab;
     checks.push({ label: `BAB +${bab}`, met });
     signals.push({
-      met,
       test: (frag) => {
         const m = BAB_FRAGMENT_RE.exec(frag);
         return !!m && Number(m[1]) === bab;
@@ -346,7 +336,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = ctx.casterLevel >= casterLevel;
     checks.push({ label: `Caster level ${casterLevel}`, met });
     signals.push({
-      met,
       test: (frag) => {
         const m = CASTER_LEVEL_FRAGMENT_RE.exec(frag);
         return !!m && Number(m[1]) === casterLevel;
@@ -359,7 +348,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = ctx.characterLevel >= characterLevel;
     checks.push({ label: `Character level ${characterLevel}`, met });
     signals.push({
-      met,
       test: (frag) => {
         const m = CHARACTER_LEVEL_FRAGMENT_RE.exec(frag);
         return !!m && Number(m[1]) === characterLevel;
@@ -372,7 +360,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = ctx.casterKinds.has(casterType);
     checks.push({ label: `Ability to cast ${casterType} spells`, met });
     signals.push({
-      met,
       test: (frag) => {
         const m = CASTER_TYPE_FRAGMENT_RE.exec(frag);
         const kind = m?.[1] ?? m?.[2];
@@ -392,7 +379,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = ctx.selectedFeats.has(ref.id) || via !== undefined;
     checks.push({ label: name, met, ...(via ? { via } : {}) });
     signals.push({
-      met,
       test: (frag) => frag.toLowerCase() === name.trim().toLowerCase(),
     });
   }
@@ -412,7 +398,6 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     const met = owned || via !== undefined;
     checks.push({ label, met, ...(via ? { via } : {}) });
     signals.push({
-      met,
       test: (frag) => {
         const stripped = frag
           .replace(/^or\s+/i, "")
@@ -451,7 +436,7 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
       via ??= level.via.join(", ");
     }
     checks.push({ label: classLevelLabel(ctx.refData, group), met, ...(via ? { via } : {}) });
-    signals.push({ met, test: (frag) => classLevelFragmentMatches(frag, group, ctx.refData) });
+    signals.push({ test: (frag) => classLevelFragmentMatches(frag, group, ctx.refData) });
   }
 
   const structurallyBlocked = checks.some((c) => !c.met);
@@ -461,12 +446,38 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
     structurallyBlocked && (ctx.bypassBlockedSlugs?.has(featNameSlug(feat.name)) ?? false);
   const blocked = structurallyBlocked && !bypassed;
   const softText = filterProseFragments(p.prereqText?.trim() || undefined, signals);
-  // Soft warning: prose prereqs exist that our structured parse didn't cover
-  // or that aren't yet met, whether or not there are also structured checks
-  // (which still drive `blocked`).
+  // Prose no structured check accounts for stays advisory, whether or not
+  // structured checks are also present (those still drive `blocked`).
   const warn = !blocked && softText != null;
 
   return { blocked, warn, checks, softText, bypassed };
+}
+
+/** How one line of a prerequisite readout reads: met, failed, or manual. */
+export type PrereqVerdictKind = "met" | "unmet" | "manual";
+
+export interface PrereqVerdict {
+  kind: PrereqVerdictKind;
+  /** Prefix that states the verdict in text, so it never depends on color. */
+  mark: "✓" | "✗" | "Check:";
+  /** The requirement: a check label (with `via`), or the leftover source prose. */
+  text: string;
+}
+
+/**
+ * The lines a surface shows for a prereq result: one per structured check,
+ * then one manual `Check:` for prose the structured layer can't verify. Kept
+ * here so feat rows, the Martial Flexibility picker and the prerequisite tree
+ * (#276) read the same verdicts with the same words.
+ */
+export function prereqVerdicts(res: Pick<PrereqResult, "checks" | "softText">): PrereqVerdict[] {
+  const verdicts: PrereqVerdict[] = res.checks.map((c) => ({
+    kind: c.met ? "met" : "unmet",
+    mark: c.met ? "✓" : "✗",
+    text: c.via ? `${c.label} (via ${c.via})` : c.label,
+  }));
+  if (res.softText) verdicts.push({ kind: "manual", mark: "Check:", text: res.softText });
+  return verdicts;
 }
 
 /**

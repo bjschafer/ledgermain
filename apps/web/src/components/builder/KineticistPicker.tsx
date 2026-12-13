@@ -31,8 +31,8 @@ import {
 import { SKILL_NAMES } from "../../model/names.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
-import { InfoTip } from "../InfoTip.js";
 import { FeatureDescription } from "./ClassFeaturesList.js";
+import { PrereqChecklist } from "./FeatEntry.js";
 import { PickFold } from "./PickFold.js";
 
 type Updater = (fn: (doc: CharacterDoc) => CharacterDoc) => void;
@@ -463,24 +463,7 @@ function WildTalentSection({
                           {t.summary} ({t.burn} burn)
                         </span>
                       </div>
-                      {t.requirement && (
-                        <div className="preq">
-                          <span className="hint">Requires</span>
-                          {t.requirement.checks.map((c, i) => (
-                            <span key={i} className={c.met ? "ck-met" : "ck-unmet"}>
-                              {c.met ? "✓" : "✗"} {c.label}
-                            </span>
-                          ))}
-                          {t.requirement.softText ? (
-                            <InfoTip
-                              className="desc-text"
-                              content="Prerequisite text: verify manually (not auto-enforced)"
-                            >
-                              ⚠ {t.requirement.softText}
-                            </InfoTip>
-                          ) : null}
-                        </div>
-                      )}
+                      {t.requirement && <PrereqChecklist res={t.requirement} prefix="Requires" />}
                       {t.description ? <FeatureDescription html={t.description} /> : null}
                     </div>
                     <button

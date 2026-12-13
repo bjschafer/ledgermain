@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-feat-checks",
+    date: "2026-12-12",
+    title: "Feat prerequisites read calmer",
+    note: "Prerequisites the sheet can't verify now read as a quiet Check: line with the original wording, and only a requirement you demonstrably miss is marked as failed. Prestige class and wild talent pickers use the same wording.",
+  },
+  {
     id: "2026-12-12-sections-index",
     date: "2026-12-12",
     title: "Jump to any section on a phone",

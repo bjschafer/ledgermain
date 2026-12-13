@@ -56,10 +56,11 @@ import { PatronPicker } from "./PatronPicker.js";
 import { PhrenicAmplificationPicker } from "./PhrenicAmplificationPicker.js";
 import { FamiliarPicker } from "./FamiliarPicker.js";
 import { PhantomPicker } from "./PhantomPicker.js";
+import { PrereqChecklist } from "./FeatEntry.js";
 import { ShifterAspectPicker } from "./ShifterAspectPicker.js";
 import { SlayerTalentPicker } from "./SlayerTalentPicker.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
-import { InfoTip, TipButton } from "../InfoTip.js";
+import { TipButton } from "../InfoTip.js";
 import { ShieldIcon } from "../icons.js";
 import { NumberField } from "./NumberField.js";
 import { OrderPicker } from "./OrderPicker.js";
@@ -350,23 +351,7 @@ export function ClassesSection({ doc, sheet, refData, update }: BuilderProps) {
                         >
                           <div className="pmain">
                             <div className="pname">{c.name}</div>
-                            {res && (res.checks.length > 0 || res.softText) && (
-                              <div className="preq">
-                                {res.checks.map((chk, i) => (
-                                  <span key={i} className={chk.met ? "ck-met" : "ck-unmet"}>
-                                    {chk.met ? "✓" : "✗"} {chk.label}
-                                  </span>
-                                ))}
-                                {res.softText ? (
-                                  <InfoTip
-                                    className="desc-text"
-                                    content="Prerequisite text: verify manually (not auto-enforced)"
-                                  >
-                                    ⚠ {res.softText}
-                                  </InfoTip>
-                                ) : null}
-                              </div>
-                            )}
+                            {res && <PrereqChecklist res={res} />}
                           </div>
                           <button
                             type="button"

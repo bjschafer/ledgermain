@@ -7,6 +7,7 @@ import { createEmptyDoc, setRace } from "../src/model/doc.js";
 import {
   buildPrereqContext,
   evaluatePrereqs,
+  prereqVerdicts,
   unqualifiedSelectedFeats,
   type PrereqContext,
 } from "../src/model/prereqs.js";
@@ -76,7 +77,7 @@ describe("feat prereq gating", () => {
     expect(res.warn).toBe(false);
   });
 
-  it("issue #49: Dodge KEEPS the prose warning when Dex 13 is unmet (✗ and prose agree)", () => {
+  it("issue #251: Dodge drops the prose duplicate when Dex 13 is unmet (the ✗ check explains it)", () => {
     const dodge = featByName("Dodge");
     const res = evaluatePrereqs(
       dodge,
@@ -84,9 +85,27 @@ describe("feat prereq gating", () => {
     );
     expect(res.checks).toEqual([{ label: "DEX 13", met: false }]);
     expect(res.blocked).toBe(true);
-    // blocked=true already forces warn=false regardless of softText — the
-    // "Locked" button + ✗ check is the signal, not a soft warning.
-    expect(res.softText).toBe("Dex 13.");
+    expect(res.softText).toBeUndefined();
+    expect(res.warn).toBe(false);
+  });
+
+  it("issue #251: Selective Channeling keeps only the prose no check explains", () => {
+    // prereqText is "Cha 13, channel energy class feature." — the CHA fragment
+    // is the structured check, so only the class feature stays as a manual
+    // check, whether the CHA minimum passes or fails.
+    const selective = featByName("Selective Channeling");
+    const strongCha = { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 15 };
+    const met = evaluatePrereqs(selective, ctx({ abilityTotals: strongCha }));
+    expect(met.checks).toEqual([{ label: "CHA 13", met: true }]);
+    expect(met.softText).toBe("channel energy class feature.");
+    expect(met.warn).toBe(true);
+    expect(met.blocked).toBe(false);
+
+    const weakCha = { ...strongCha, cha: 10 };
+    const unmet = evaluatePrereqs(selective, ctx({ abilityTotals: weakCha }));
+    expect(unmet.checks).toEqual([{ label: "CHA 13", met: false }]);
+    expect(unmet.softText).toBe("channel energy class feature.");
+    expect(unmet.blocked).toBe(true);
   });
 
   it("issue #49: Mobility strips BOTH covered fragments (Dex 13 ability + Dodge feat) once met", () => {
@@ -127,6 +146,33 @@ describe("feat prereq gating", () => {
     expect(res.warn).toBe(true);
     expect(res.checks).toHaveLength(0);
     expect(res.softText).toBeTruthy();
+  });
+});
+
+describe("prereqVerdicts() — wording that carries the verdict", () => {
+  it("labels met, failed and manual lines without relying on color", () => {
+    expect(
+      prereqVerdicts({
+        checks: [
+          { label: "CHA 13", met: true },
+          { label: "Fighter level 4", met: true, via: "Martial Training" },
+          { label: "BAB +6", met: false },
+        ],
+        softText: "channel energy class feature.",
+      }),
+    ).toEqual([
+      { kind: "met", mark: "✓", text: "CHA 13" },
+      { kind: "met", mark: "✓", text: "Fighter level 4 (via Martial Training)" },
+      { kind: "unmet", mark: "✗", text: "BAB +6" },
+      { kind: "manual", mark: "Check:", text: "channel energy class feature." },
+    ]);
+  });
+
+  it("has no manual line when every requirement is structured", () => {
+    expect(prereqVerdicts({ checks: [{ label: "Dodge", met: true }] })).toEqual([
+      { kind: "met", mark: "✓", text: "Dodge" },
+    ]);
+    expect(prereqVerdicts({ checks: [] })).toEqual([]);
   });
 });
 
@@ -260,7 +306,7 @@ describe("casterType prerequisite (e.g. Arcane Strike's 'ability to cast arcane 
     const res = evaluatePrereqs(arcaneStrike, ctx({ casterKinds: new Set(["divine"]) }));
     expect(res.blocked).toBe(true);
     expect(res.checks).toEqual([{ label: "Ability to cast arcane spells", met: false }]);
-    expect(res.softText).toBe("Ability to cast arcane spells.");
+    expect(res.softText).toBeUndefined();
   });
 
   it("BLOCKS Arcane Strike for a non-caster", () => {

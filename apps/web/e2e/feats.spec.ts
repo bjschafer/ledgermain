@@ -117,10 +117,131 @@ test("the category chips and hide-ineligible toggle narrow the catalog", async (
   await dialog.getByRole("button", { name: "Combat", exact: true }).click();
   await expect(featRow(catalog, page, "Empower Spell")).toHaveCount(0);
 
-  // Power Attack requires Str 13 / BAB 1 — a level-1 fighter qualifies, so it
-  // survives the hide-ineligible filter; a high-BAB feat should not.
+  // Power Attack needs Str 13, which a fresh fighter (all 10s) lacks, so it is
+  // excluded too; Greater Weapon Focus stands in for any high-level feat.
   await dialog.getByRole("button", { name: /Hide ineligible/ }).click();
   await expect(featRow(catalog, page, "Greater Weapon Focus")).toHaveCount(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+/**
+ * Kordrek, the bundled cleric, has Selective Channeling chosen: CHA 13 is
+ * satisfied and "channel energy class feature" is prose the engine can't
+ * verify.
+ */
+async function gotoKordrekFeats(page: Page) {
+  const ac = page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
+  await page.goto("/");
+  await expect(ac).toBeVisible({ timeout: 20_000 });
+  await page.evaluate(
+    (id) => localStorage.setItem("pf1-tracker:activeCharacterId", id),
+    "sample-kordrek-ironvein",
+  );
+  await page.reload();
+  await expect(ac).not.toHaveText("10", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Build" }).click();
+  return page.locator(".panel").filter({ has: page.getByRole("heading", { name: "Feats" }) });
+}
+
+test("manual checks read as Check:, structured failures as ✗ (#251)", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const panel = await gotoFighterFeats(page);
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+
+  const dialog = page.getByRole("dialog");
+  const catalog = dialog.locator(".spell-pane").first();
+  const search = dialog.getByLabel("Search feats");
+
+  // Prose only: a quiet manual check, never a warning, and the pick is open.
+  await typeSearch(search, "Boon Companion");
+  const boon = featRow(catalog, page, "Boon Companion").first();
+  await expect(boon.locator(".ck-manual")).toHaveText(
+    "Check: Animal companion class feature or familiar class feature.",
+  );
+  await expect(boon.locator(".ck-unmet")).toHaveCount(0);
+  await expect(boon.getByRole("button", { name: "Add Boon Companion" })).toBeEnabled();
+
+  // Failed ability: the ✗ line explains the requirement, so the matching
+  // source prose is not repeated as a second manual line, and the pick locks.
+  await typeSearch(search, "Power Attack");
+  const powerAttack = featRow(catalog, page, "Power Attack").first();
+  await expect(powerAttack.locator(".ck-unmet")).toHaveText("✗ STR 13");
+  await expect(powerAttack.locator(".ck-met")).toHaveText("✓ BAB +1");
+  await expect(powerAttack.locator(".ck-manual")).toHaveCount(0);
+  await expect(powerAttack.getByRole("button", { name: /prerequisites not met/ })).toBeDisabled();
+
+  // Hide ineligible excludes only the structured failure.
+  await dialog.getByRole("button", { name: /Hide ineligible/ }).click();
+  await expect(featRow(catalog, page, "Power Attack")).toHaveCount(0);
+  await typeSearch(search, "Boon Companion");
+  await expect(featRow(catalog, page, "Boon Companion")).toHaveCount(1);
+  await dialog.getByRole("button", { name: /Hide ineligible/ }).click();
+
+  // A satisfied OR group is one ✓ line next to the failed BAB; the prose for
+  // both is fully covered by those checks, so no Check: line remains.
+  await typeSearch(search, "Catch Off-Guard");
+  await featRow(catalog, page, "Catch Off-Guard")
+    .first()
+    .getByRole("button", { name: "Add Catch Off-Guard" })
+    .click();
+  await typeSearch(search, "Improvised Weapon Mastery");
+  const mastery = featRow(catalog, page, "Improvised Weapon Mastery").first();
+  await expect(mastery.locator(".ck-met")).toHaveText("✓ Catch Off-Guard or Throw Anything");
+  await expect(mastery.locator(".ck-unmet")).toHaveText("✗ BAB +8");
+  await expect(mastery.locator(".ck-manual")).toHaveCount(0);
+  await expect(mastery.getByRole("button", { name: /prerequisites not met/ })).toBeDisabled();
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("a chosen feat uses the same verdict wording as the catalog (#251)", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const panel = await gotoKordrekFeats(page);
+
+  const chosen = featRow(panel, page, "Selective Channeling").first();
+  await expect(chosen.locator(".ck-met")).toHaveText("✓ CHA 13");
+  await expect(chosen.locator(".ck-manual")).toHaveText("Check: channel energy class feature.");
+  await expect(chosen.locator(".ck-unmet")).toHaveCount(0);
+
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+  const dialog = page.getByRole("dialog");
+  await typeSearch(dialog.getByLabel("Search feats"), "Selective Channeling");
+  const catalogRow = featRow(
+    dialog.locator(".spell-pane").first(),
+    page,
+    "Selective Channeling",
+  ).first();
+  const takenRow = featRow(
+    dialog.locator(".spell-pane--known"),
+    page,
+    "Selective Channeling",
+  ).first();
+  await expect(catalogRow.locator(".ck-manual")).toHaveText("Check: channel energy class feature.");
+  await expect(takenRow.locator(".ck-manual")).toHaveText("Check: channel energy class feature.");
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("verdict lines stay readable at 390px (#251)", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const panel = await gotoFighterFeats(page);
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+
+  const dialog = page.getByRole("dialog");
+  const catalog = dialog.locator(".spell-pane").first();
+  await typeSearch(dialog.getByLabel("Search feats"), "Improved Critical");
+  const row = featRow(catalog, page, "Improved Critical").first();
+  await expect(row.locator(".ck-unmet")).toHaveText("✗ BAB +8");
+  await expect(row.locator(".ck-manual")).toHaveText("Check: Proficient with weapon.");
+  await expect(row.locator(".ck-manual")).toBeVisible();
+  // The verdicts wrap inside the row instead of widening it.
+  expect(await row.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
