@@ -1,4 +1,13 @@
-import { useLayoutEffect, useMemo, useRef, useState, type Ref } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+  type Ref,
+} from "react";
 
 import { detailHref } from "../hooks/useHashRoute.js";
 import { useSearchRestore } from "../hooks/useSearchRestore.js";
@@ -30,6 +39,82 @@ import {
   type CollectionId,
 } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
+
+const PHONE_QUERY = "(max-width: 640px)";
+
+function subscribePhone(notify: () => void) {
+  const query = window.matchMedia(PHONE_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+function usePhoneWidth(): boolean {
+  return useSyncExternalStore(
+    subscribePhone,
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
+}
+
+/** One collection's secondary facets: the controls, and what is active as short labels. */
+interface FacetPanel {
+  controls: ReactNode;
+  active: string[];
+}
+
+/**
+ * The phone's home for any collection's secondary facets: a toggle that always
+ * shows what is active, a clear action beside it, and the controls beneath.
+ */
+function FiltersDisclosure({
+  active,
+  onClear,
+  children,
+}: {
+  active: string[];
+  onClear: () => void;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  return (
+    <>
+      <button
+        type="button"
+        className="filters-toggle"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        <span>Filters{active.length > 0 && ` (${active.length})`}</span>
+        <span className="filters-caret" aria-hidden="true">
+          {open ? "▴" : "▾"}
+        </span>
+      </button>
+      {active.length > 0 && (
+        <div className="filters-active">
+          <span className="filters-summary">{active.join(" · ")}</span>
+          <button type="button" className="chip filters-clear" onClick={onClear}>
+            Clear
+          </button>
+        </div>
+      )}
+      <div
+        id={panelId}
+        className="filters-panel"
+        hidden={!open}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        {children}
+      </div>
+    </>
+  );
+}
 
 export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
   const { setFilter, saveSnapshot } = search;
@@ -81,6 +166,125 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const spells = filter.facets.spells;
   const basis = spellBasis(spells, index.classNames);
 
+  const panel = ((): FacetPanel | null => {
+    switch (filter.collection) {
+      case "spells":
+        return {
+          active: [
+            ...(spells.class === null
+              ? []
+              : [spellClasses.find((c) => c.tag === spells.class)?.name ?? spells.class]),
+            ...(spells.level === null ? [] : [`level ${spells.level}`]),
+          ],
+          controls: (
+            <>
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by class"
+                  value={spells.class ?? ""}
+                  onChange={(e) => setSpells({ class: e.target.value || null })}
+                >
+                  <option value="">All classes</option>
+                  {spellClasses.map(({ tag, name }) => (
+                    <option key={tag} value={tag}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="chip-row" role="group" aria-label="Filter by spell level">
+                <button
+                  type="button"
+                  className="chip is-small"
+                  aria-pressed={spells.level === null}
+                  onClick={() => setSpells({ level: null })}
+                >
+                  Any level
+                </button>
+                {levels.map((level) => (
+                  <button
+                    key={level}
+                    type="button"
+                    className="chip is-small"
+                    aria-pressed={spells.level === level}
+                    onClick={() => setSpells({ level })}
+                  >
+                    {level}
+                  </button>
+                ))}
+              </div>
+              {basis && <p className="filter-basis">{basis}</p>}
+            </>
+          ),
+        };
+      case "feats":
+        return {
+          active: filter.facets.feats.type === null ? [] : [filter.facets.feats.type],
+          controls: (
+            <div className="chip-row" role="group" aria-label="Filter by feat type">
+              <button
+                type="button"
+                className="chip is-small"
+                aria-pressed={filter.facets.feats.type === null}
+                onClick={() => setFeatType(null)}
+              >
+                Any type
+              </button>
+              {featTypes.map(({ featType, count }) => (
+                <button
+                  key={featType}
+                  type="button"
+                  className="chip is-small"
+                  aria-pressed={filter.facets.feats.type === featType}
+                  onClick={() => setFeatType(featType)}
+                >
+                  {featType}
+                  <span className="chip-count">{count}</span>
+                </button>
+              ))}
+            </div>
+          ),
+        };
+      case "class-options": {
+        const kind = filter.facets["class-options"].kind;
+        return {
+          active: kind === null ? [] : [kind],
+          controls: (
+            <div className="chip-row">
+              <select
+                className="kind-filter"
+                aria-label="Filter by kind"
+                value={kind ?? ""}
+                onChange={(e) =>
+                  setFilter((f) => ({
+                    ...f,
+                    facets: { ...f.facets, "class-options": { kind: e.target.value || null } },
+                  }))
+                }
+              >
+                <option value="">Every kind</option>
+                {optionKinds.map(({ label, plural, count }) => (
+                  <option key={label} value={label}>
+                    {plural} ({count})
+                  </option>
+                ))}
+              </select>
+            </div>
+          ),
+        };
+      }
+      default:
+        return null;
+    }
+  })();
+  const clearFacets = () => setFilter((f) => ({ ...f, facets: keepFacets(f.facets, null) }));
+
+  // A phone keeps the full collection grid for the fresh board and gives the
+  // room back to results as soon as there is a query or a scope.
+  const phone = usePhoneWidth();
+  const compact = phone && !browsing;
+
   return (
     <div className="search-page">
       <input
@@ -99,117 +303,53 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
         aria-label="Search the reference"
       />
 
-      <div className="chip-row" role="group" aria-label="Filter by collection">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={filter.collection === null}
-          onClick={() => setCollection(null)}
-        >
-          All
-        </button>
-        {COLLECTIONS.map((collection) => (
-          <button
-            key={collection}
-            type="button"
-            className="chip"
-            aria-pressed={filter.collection === collection}
-            onClick={() => setCollection(collection)}
-          >
-            {COLLECTION_LABEL[collection]}
-            <span className="chip-count">{counts[collection] ?? 0}</span>
-          </button>
-        ))}
-      </div>
-
-      {filter.collection === "spells" && (
-        <>
-          <div className="chip-row">
-            <select
-              className="kind-filter"
-              aria-label="Filter by class"
-              value={spells.class ?? ""}
-              onChange={(e) => setSpells({ class: e.target.value || null })}
-            >
-              <option value="">All classes</option>
-              {spellClasses.map(({ tag, name }) => (
-                <option key={tag} value={tag}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="chip-row" role="group" aria-label="Filter by spell level">
-            <button
-              type="button"
-              className="chip is-small"
-              aria-pressed={spells.level === null}
-              onClick={() => setSpells({ level: null })}
-            >
-              Any level
-            </button>
-            {levels.map((level) => (
-              <button
-                key={level}
-                type="button"
-                className="chip is-small"
-                aria-pressed={spells.level === level}
-                onClick={() => setSpells({ level })}
-              >
-                {level}
-              </button>
-            ))}
-          </div>
-          {basis && <p className="filter-basis">{basis}</p>}
-        </>
-      )}
-
-      {filter.collection === "feats" && (
-        <div className="chip-row" role="group" aria-label="Filter by feat type">
-          <button
-            type="button"
-            className="chip is-small"
-            aria-pressed={filter.facets.feats.type === null}
-            onClick={() => setFeatType(null)}
-          >
-            Any type
-          </button>
-          {featTypes.map(({ featType, count }) => (
-            <button
-              key={featType}
-              type="button"
-              className="chip is-small"
-              aria-pressed={filter.facets.feats.type === featType}
-              onClick={() => setFeatType(featType)}
-            >
-              {featType}
-              <span className="chip-count">{count}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {filter.collection === "class-options" && (
-        <div className="chip-row">
+      {compact ? (
+        <div className="compact-bar">
           <select
-            className="kind-filter"
-            aria-label="Filter by kind"
-            value={filter.facets["class-options"].kind ?? ""}
-            onChange={(e) =>
-              setFilter((f) => ({
-                ...f,
-                facets: { ...f.facets, "class-options": { kind: e.target.value || null } },
-              }))
-            }
+            className="kind-filter compact-collection"
+            aria-label="Filter by collection"
+            value={filter.collection ?? ""}
+            onChange={(e) => setCollection((e.target.value || null) as CollectionId | null)}
           >
-            <option value="">Every kind</option>
-            {optionKinds.map(({ label, plural, count }) => (
-              <option key={label} value={label}>
-                {plural} ({count})
+            <option value="">All collections</option>
+            {COLLECTIONS.map((collection) => (
+              <option key={collection} value={collection}>
+                {COLLECTION_LABEL[collection]} ({counts[collection] ?? 0})
               </option>
             ))}
           </select>
+          {panel && (
+            <FiltersDisclosure key={filter.collection} active={panel.active} onClear={clearFacets}>
+              {panel.controls}
+            </FiltersDisclosure>
+          )}
         </div>
+      ) : (
+        <>
+          <div className="chip-row" role="group" aria-label="Filter by collection">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={filter.collection === null}
+              onClick={() => setCollection(null)}
+            >
+              All
+            </button>
+            {COLLECTIONS.map((collection) => (
+              <button
+                key={collection}
+                type="button"
+                className="chip"
+                aria-pressed={filter.collection === collection}
+                onClick={() => setCollection(collection)}
+              >
+                {COLLECTION_LABEL[collection]}
+                <span className="chip-count">{counts[collection] ?? 0}</span>
+              </button>
+            ))}
+          </div>
+          {panel?.controls}
+        </>
       )}
 
       {browsing ? (

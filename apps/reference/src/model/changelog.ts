@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-phone-search-room",
+    date: "2026-12-12",
+    title: "More room for results on a phone",
+    note: "Once you type or pick a collection on a phone, the collection grid shrinks to a picker and filters fold into a Filters menu, with whatever is active always shown above the results.",
+  },
+  {
     id: "2026-12-12-shareable-searches",
     date: "2026-12-12",
     title: "Shareable searches",
