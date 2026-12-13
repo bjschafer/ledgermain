@@ -460,84 +460,87 @@ export function PreparedView({
                             />
                           )}
                         </div>
-                        {spellData && (
-                          <ApplyBuffButton
-                            spell={spellData}
-                            refData={refData}
-                            doc={doc}
-                            update={update}
-                            casterLevel={casterLevel}
-                            onCast={(d) =>
-                              isCantrip
-                                ? d
-                                : spendFreeMetamagic(
+                        <div className="prep-controls">
+                          {spellData && (
+                            <ApplyBuffButton
+                              spell={spellData}
+                              refData={refData}
+                              doc={doc}
+                              update={update}
+                              casterLevel={casterLevel}
+                              spends={!isCantrip && !r.expended}
+                              onCast={(d) =>
+                                isCantrip
+                                  ? d
+                                  : spendFreeMetamagic(
+                                      setExpendedAt(d, r.index, true),
+                                      derivedPools,
+                                      r.freePlan,
+                                    )
+                              }
+                            />
+                          )}
+                          {!isCantrip && !r.expended && (
+                            <ConversionCastMenu
+                              doc={doc}
+                              refData={refData}
+                              update={update}
+                              casterTag={casterTag}
+                              index={r.index}
+                              maxLevel={r.baseLevel}
+                            />
+                          )}
+                          {isCantrip ? (
+                            <span className="prep-atwill">at will</span>
+                          ) : r.expended ? (
+                            <button
+                              type="button"
+                              className={`pick-btn add prep-cast${
+                                confirmRecover === r.index ? " prep-confirm" : ""
+                              }`}
+                              onClick={() => {
+                                if (confirmRecover === r.index) {
+                                  update((d) => setExpendedAt(d, r.index, false));
+                                  setConfirmRecover(null);
+                                } else {
+                                  setConfirmRecover(r.index);
+                                }
+                              }}
+                              onBlur={() => setConfirmRecover((i) => (i === r.index ? null : i))}
+                            >
+                              {confirmRecover === r.index ? "Confirm?" : "Recover"}
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="pick-btn remove prep-cast"
+                              title={freeMetamagicCastTitle(r.name, r.freePlan, undefined)}
+                              onClick={() => {
+                                const msg = freeMetamagicSpendMessage(r.freePlan);
+                                update((d) =>
+                                  spendFreeMetamagic(
                                     setExpendedAt(d, r.index, true),
                                     derivedPools,
                                     r.freePlan,
-                                  )
-                            }
-                          />
-                        )}
-                        {!isCantrip && !r.expended && (
-                          <ConversionCastMenu
-                            doc={doc}
-                            refData={refData}
-                            update={update}
-                            casterTag={casterTag}
-                            index={r.index}
-                            maxLevel={r.baseLevel}
-                          />
-                        )}
-                        {isCantrip ? (
-                          <span className="prep-atwill">at will</span>
-                        ) : r.expended ? (
-                          <button
-                            type="button"
-                            className={`pick-btn add prep-cast${
-                              confirmRecover === r.index ? " prep-confirm" : ""
-                            }`}
-                            onClick={() => {
-                              if (confirmRecover === r.index) {
-                                update((d) => setExpendedAt(d, r.index, false));
+                                  ),
+                                );
+                                if (msg) showToast({ message: msg });
                                 setConfirmRecover(null);
-                              } else {
-                                setConfirmRecover(r.index);
-                              }
-                            }}
-                            onBlur={() => setConfirmRecover((i) => (i === r.index ? null : i))}
-                          >
-                            {confirmRecover === r.index ? "Confirm?" : "Recover"}
-                          </button>
-                        ) : (
+                              }}
+                            >
+                              Cast
+                            </button>
+                          )}
                           <button
                             type="button"
-                            className="pick-btn remove prep-cast"
-                            title={freeMetamagicCastTitle(r.name, r.freePlan, undefined)}
-                            onClick={() => {
-                              const msg = freeMetamagicSpendMessage(r.freePlan);
-                              update((d) =>
-                                spendFreeMetamagic(
-                                  setExpendedAt(d, r.index, true),
-                                  derivedPools,
-                                  r.freePlan,
-                                ),
-                              );
-                              if (msg) showToast({ message: msg });
-                              setConfirmRecover(null);
-                            }}
+                            className="btn-ghost prep-x"
+                            title="Unprepare: frees the slot"
+                            aria-label={`unprepare ${r.name}`}
+                            onClick={() => update((d) => removePreparedAt(d, r.index))}
                           >
-                            Cast
+                            ✕
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          className="btn-ghost prep-x"
-                          title="Unprepare: frees the slot"
-                          aria-label={`unprepare ${r.name}`}
-                          onClick={() => update((d) => removePreparedAt(d, r.index))}
-                        >
-                          ✕
-                        </button>
+                        </div>
                       </div>
                     );
                   })}
@@ -577,47 +580,49 @@ export function PreparedView({
                               />
                             )}
                           </div>
-                          {count > 0 && (
-                            <span className="prep-have">
-                              {isCantrip ? "prepared" : `×${count}`}
-                            </span>
-                          )}
-                          {count > 0 && (
-                            <button
-                              type="button"
-                              className="pick-btn remove"
-                              aria-label={`unprepare one ${sp.name}`}
+                          <div className="prep-controls">
+                            {count > 0 && (
+                              <span className="prep-have">
+                                {isCantrip ? "prepared" : `×${count}`}
+                              </span>
+                            )}
+                            {count > 0 && (
+                              <button
+                                type="button"
+                                className="pick-btn remove"
+                                aria-label={`unprepare one ${sp.name}`}
+                                onClick={() =>
+                                  update((d) => unprepareSpell(d, sp.id, undefined, classTag))
+                                }
+                              >
+                                −
+                              </button>
+                            )}
+                            <TipButton
+                              className="pick-btn add"
+                              aria-label={`prepare ${sp.name}`}
+                              disabled={wontFit || cantripPrepared}
+                              disabledReason={
+                                cantripPrepared
+                                  ? "Cantrips cast at will. No need to prepare more than one."
+                                  : cost === 2
+                                    ? `${sp.name} is an opposition-school spell and costs 2 slots: only ${remaining} remaining.`
+                                    : `All ${total} level-${level} slot${total === 1 ? "" : "s"} are filled. Unprepare one first.`
+                              }
                               onClick={() =>
-                                update((d) => unprepareSpell(d, sp.id, undefined, classTag))
+                                update((d) =>
+                                  prepareSpell(
+                                    d,
+                                    sp.id,
+                                    classTag,
+                                    domainSecretMetamagicFor(d, sp.id),
+                                  ),
+                                )
                               }
                             >
-                              −
-                            </button>
-                          )}
-                          <TipButton
-                            className="pick-btn add"
-                            aria-label={`prepare ${sp.name}`}
-                            disabled={wontFit || cantripPrepared}
-                            disabledReason={
-                              cantripPrepared
-                                ? "Cantrips cast at will. No need to prepare more than one."
-                                : cost === 2
-                                  ? `${sp.name} is an opposition-school spell and costs 2 slots: only ${remaining} remaining.`
-                                  : `All ${total} level-${level} slot${total === 1 ? "" : "s"} are filled. Unprepare one first.`
-                            }
-                            onClick={() =>
-                              update((d) =>
-                                prepareSpell(
-                                  d,
-                                  sp.id,
-                                  classTag,
-                                  domainSecretMetamagicFor(d, sp.id),
-                                ),
-                              )
-                            }
-                          >
-                            Prepare
-                          </TipButton>
+                              Prepare
+                            </TipButton>
+                          </div>
                         </div>
                       );
                     })}

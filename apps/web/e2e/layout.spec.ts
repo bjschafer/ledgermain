@@ -145,3 +145,117 @@ for (const viewport of [
     expect(findings, findings.join("\n")).toEqual([]);
   });
 }
+
+/**
+ * Findings for every prepared-spell row: a control (buff, cast/recover,
+ * conversion menu, unprepare, prepare) painting over the name or a stat chip,
+ * a row whose name column was squeezed unreadable, or anything past the row's
+ * edge. Runs in the page, so it must stay self-contained.
+ */
+function auditSpellRows(): string[] {
+  const findings: string[] = [];
+  const visible = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const hits = (a: DOMRect, b: DOMRect) =>
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+
+  for (const row of document.querySelectorAll(".prep-row, .prep-add-row")) {
+    if (!visible(row)) continue;
+    const name = row.querySelector(".prep-name")?.textContent?.trim() ?? "?";
+    const rowBox = row.getBoundingClientRect();
+    const main = row.querySelector(":scope > .prep-row-main");
+    if (main && main.getBoundingClientRect().width < 120) {
+      findings.push(
+        `${name}: name column squeezed to ${Math.round(main.getBoundingClientRect().width)}px`,
+      );
+    }
+    const meta = [
+      ...row.querySelectorAll(
+        ":scope > .prep-row-main .prep-name, .spell-chip, .spell-detail-summary",
+      ),
+    ].filter(visible);
+    const controls = [...row.querySelectorAll("button, summary, .prep-atwill, .prep-have")]
+      .filter(visible)
+      // The name column's own controls and the menus that open as overlays
+      // are not part of the action cluster.
+      .filter((c) => !c.closest(".prep-row-main, .buff-apply-list, .conversion-cast-list"));
+    for (const c of controls) {
+      const cb = c.getBoundingClientRect();
+      const what = (c.getAttribute("aria-label") ?? c.textContent ?? "").trim();
+      if (cb.right > rowBox.right + 1 || cb.left < rowBox.left - 1) {
+        findings.push(`${name}: "${what}" sticks out of its row`);
+      }
+      for (const m of meta) {
+        if (hits(cb, m.getBoundingClientRect())) {
+          findings.push(`${name}: "${what}" covers "${(m.textContent ?? "").trim().slice(0, 30)}"`);
+        }
+      }
+      for (const o of controls) {
+        if (o !== c && hits(cb, o.getBoundingClientRect())) {
+          const ow = (o.getAttribute("aria-label") ?? o.textContent ?? "").trim();
+          findings.push(`${name}: "${what}" overlaps "${ow}"`);
+        }
+      }
+    }
+    for (const m of meta) {
+      if (m.getBoundingClientRect().right > rowBox.right + 1) {
+        findings.push(
+          `${name}: "${(m.textContent ?? "").trim().slice(0, 30)}" sticks out of its row`,
+        );
+      }
+    }
+  }
+  const doc = document.documentElement;
+  if (doc.scrollWidth > doc.clientWidth + 1) {
+    findings.push(`page scrolls horizontally (${doc.scrollWidth} > ${doc.clientWidth})`);
+  }
+  return [...new Set(findings)];
+}
+
+// The tracker column is narrow well above phone widths (372px of row at
+// 1024), so the rows have to wrap on their own width, not the viewport's.
+for (const { width, textSize } of [
+  { width: 390, textSize: "default" },
+  { width: 940, textSize: "default" },
+  { width: 1024, textSize: "default" },
+  { width: 1366, textSize: "default" },
+  { width: 390, textSize: "xlarge" },
+  { width: 1024, textSize: "xlarge" },
+]) {
+  test(`prepared spell actions leave the name and chips readable (${width}px, ${textSize} text)`, async ({
+    page,
+  }) => {
+    await gotoSample(page);
+    await page.evaluate((size) => localStorage.setItem("lm:textSize", size), textSize);
+    await page.reload();
+    await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("tab", { name: "Play" }).click();
+    await expandPanels(page);
+    // Prepare-from lists are collapsed by default and carry their own rows.
+    for (const add of await page.locator("details.prep-add").all()) {
+      await add.locator(":scope > summary").click();
+    }
+    await page.waitForTimeout(400);
+
+    const audit = async (stage: string) => {
+      const findings = await page.evaluate(auditSpellRows);
+      expect(findings, `${stage}\n${findings.join("\n")}`).toEqual([]);
+    };
+    await audit("ready");
+
+    // The ready row beside "Cast on self", "Cure/Inflict", Cast and unprepare.
+    const row = page
+      .locator(".prep-row")
+      .filter({ has: page.locator(".prep-name", { hasText: /^Divine Favor$/ }) })
+      .first();
+    await expect(row.getByRole("button", { name: "Cast on self: Divine Favor" })).toBeVisible();
+    await row.getByRole("button", { name: "Cast", exact: true }).click();
+    await audit("after cast");
+    await row.getByRole("button", { name: "Recover", exact: true }).click();
+    await audit("after recover");
+  });
+}

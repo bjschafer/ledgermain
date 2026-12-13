@@ -312,11 +312,13 @@ export function MetamagicControl({
 // ---------------------------------------------------------------------------
 
 /**
- * The "＋ Buff" control on a castable spell row: it means *cast this on myself*.
- * A single click spends a slot (via the row's own `onCast`, the same transform
- * its Cast button runs) AND applies the buff — the Cast button stays for casting
- * on someone else (slot only, no self-buff). Dropping the buff (✓ Buff → click)
- * removes it but never refunds the slot: the spell was still cast.
+ * "Cast on self" beside a prepared or known spell's own Cast button. It spends
+ * the same slot the row's Cast button would (`onCast`, the exact transform
+ * Cast runs) AND applies the buff on yourself; Cast stays for casting on
+ * someone else (slot only, no self-buff). When a tap would spend nothing more
+ * (an at-will cantrip, or a prepared spell already cast) the button reads
+ * "Apply" instead. An active buff reads "End buff": it removes the effect but
+ * never refunds the slot, because the spell was still cast.
  *
  * Only rendered when the spell maps to a compendium buff (see
  * `model/spellBuffs.ts`); a spell with several variants (Resist Energy's energy
@@ -332,6 +334,7 @@ export function ApplyBuffButton({
   update,
   casterLevel,
   onCast,
+  spends = true,
   castExhausted = false,
   wording = SPELL_WORDING,
   logAs,
@@ -343,7 +346,9 @@ export function ApplyBuffButton({
   casterLevel: number;
   /** Spend a slot for this row — the exact transform its Cast button runs. */
   onCast: (d: CharacterDoc) => CharacterDoc;
-  /** No slot left to cast: applying (but not dropping) is blocked. */
+  /** False when `onCast` would spend nothing more (a cantrip, or a spell already cast). */
+  spends?: boolean;
+  /** No slot left to cast: applying (but not ending) is blocked. */
   castExhausted?: boolean;
   wording?: ApplyBuffWording;
   /** The session-log line for applying `buff`, when the default description won't do. */
@@ -352,21 +357,28 @@ export function ApplyBuffButton({
   const buffs = useMemo(() => buffsForSpell(spell, refData), [spell, refData]);
   if (buffs.length === 0) return null;
 
+  const subject = wording.subject ?? spell.name;
+  const applyLabel = spends ? `${wording.verb} on self` : "Apply";
+  const blocked = spends && castExhausted;
   const activeByBuffId = new Map(
     doc.live.activeBuffs
       .filter((b) => b.buffId !== undefined)
       .map((b) => [b.buffId as string, b] as const),
   );
 
-  // Apply = cast on self: spend a slot, then add the buff. Drop = remove only
+  // Apply = cast on self: spend a slot, then add the buff. End = remove only
   // (the spell was still cast, so the slot stays spent).
   const apply = (buff: Buff) => {
     const remainingRounds = suggestRounds(buff, casterLevel);
-    update((d) => addBuff(onCast(d), makeActiveBuff(buff, { casterLevel, remainingRounds })), {
-      logAs: logAs?.(buff, remainingRounds),
-    });
+    update(
+      (d) =>
+        addBuff(spends ? onCast(d) : d, makeActiveBuff(buff, { casterLevel, remainingRounds })),
+      {
+        logAs: logAs?.(buff, remainingRounds),
+      },
+    );
   };
-  const drop = (instanceId: string) => update((d) => removeBuff(d, instanceId));
+  const end = (instanceId: string) => update((d) => removeBuff(d, instanceId));
 
   if (buffs.length === 1) {
     const buff = buffs[0]!;
@@ -374,13 +386,19 @@ export function ApplyBuffButton({
     return (
       <TipButton
         className={`pick-btn buff-apply${active ? " is-active" : ""}`}
-        aria-pressed={active !== undefined}
-        disabled={active === undefined && castExhausted}
+        aria-label={active ? `End buff: ${subject}` : `${applyLabel}: ${subject}`}
+        disabled={active === undefined && blocked}
         disabledReason={wording.exhausted}
-        title={active ? wording.drop(buff.name) : wording.apply(buff.name)}
-        onClick={() => (active ? drop(active.instanceId) : apply(buff))}
+        title={
+          active
+            ? `${buff.name} is active: ends it (${wording.kept})`
+            : spends
+              ? `${wording.verb} ${subject} on yourself: ${wording.cost} and applies ${buff.name}`
+              : `Applies ${buff.name}; spends nothing more`
+        }
+        onClick={() => (active ? end(active.instanceId) : apply(buff))}
       >
-        {active ? "✓ Buff" : "+ Buff"}
+        {active ? "End buff" : applyLabel}
       </TipButton>
     );
   }
@@ -390,11 +408,19 @@ export function ApplyBuffButton({
     <details className="buff-apply-menu">
       <summary
         className={`pick-btn buff-apply${activeCount > 0 ? " is-active" : ""}`}
-        title={wording.choose(spell.name)}
+        aria-label={`${activeCount > 0 ? `Active (${activeCount})` : applyLabel}: ${subject}, choose a variant`}
+        title={
+          spends
+            ? `${wording.verb} ${subject} on yourself: ${wording.cost}. Choose a variant.`
+            : `Applies a variant of ${subject}; spends nothing more`
+        }
       >
-        {activeCount > 0 ? `✓ Buff (${activeCount})` : "+ Buff"}
+        {activeCount > 0 ? `✓ Active (${activeCount})` : `${applyLabel}…`}
       </summary>
       <div className="buff-apply-list">
+        <p className="hint buff-apply-hint">
+          {spends ? `${wording.verb} on self (${wording.cost})` : "Apply (spends nothing more)"}
+        </p>
         {buffs.map((buff) => {
           const active = activeByBuffId.get(buff.id);
           return (
@@ -402,11 +428,15 @@ export function ApplyBuffButton({
               key={buff.id}
               type="button"
               className={`buff-apply-item${active ? " is-active" : ""}`}
-              aria-pressed={active !== undefined}
-              disabled={active === undefined && castExhausted}
-              onClick={() => (active ? drop(active.instanceId) : apply(buff))}
+              aria-label={
+                active
+                  ? `End buff: ${buff.name} (${subject})`
+                  : `${applyLabel}: ${buff.name} (${subject})`
+              }
+              disabled={active === undefined && blocked}
+              onClick={() => (active ? end(active.instanceId) : apply(buff))}
             >
-              {buff.name}
+              {active ? `End ${buff.name}` : buff.name}
             </button>
           );
         })}
@@ -415,18 +445,23 @@ export function ApplyBuffButton({
   );
 }
 
-/** Tooltip copy for {@link ApplyBuffButton}, which differs by what applying costs. */
+/** Copy for {@link ApplyBuffButton}, which differs by what applying costs. */
 export interface ApplyBuffWording {
-  apply: (buffName: string) => string;
-  drop: (buffName: string) => string;
-  choose: (spellName: string) => string;
+  /** "Cast" or "Use": the button reads "{verb} on self". */
+  verb: string;
+  /** What applying spends, finishing "{verb} X on yourself: ___ and applies Y". */
+  cost: string;
+  /** What stays spent when the buff is ended. */
+  kept: string;
+  /** The accessible name's subject when it isn't the spell (a potion, a wand). */
+  subject?: string;
   exhausted: string;
 }
 
 const SPELL_WORDING: ApplyBuffWording = {
-  apply: (b) => `Cast ${b} on yourself: spends a slot and applies the buff`,
-  drop: (b) => `${b} is active: click to drop it (you still cast the spell)`,
-  choose: (s) => `Cast ${s} on yourself: choose a variant`,
+  verb: "Cast",
+  cost: "spends a slot",
+  kept: "you still cast the spell",
   exhausted: "No slot left to cast this.",
 };
 

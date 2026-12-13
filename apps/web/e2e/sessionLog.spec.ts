@@ -247,3 +247,39 @@ test("the log records more than hit points, and a rest writes one line for the w
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+test("Cast on self logs the slot and the effect as one step that undo takes back together", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await page.goto("/");
+  await expect(sealValue(page, "Armor Class")).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() =>
+    localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
+  );
+  await page.reload();
+  await expect(sealValue(page, "Armor Class")).not.toHaveText("10", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Play" }).click();
+
+  const row = page
+    .locator(".prep-row")
+    .filter({ has: page.locator(".prep-name", { hasText: /^Divine Favor$/ }) })
+    .first();
+  await row.getByRole("button", { name: "Cast on self: Divine Favor" }).click();
+  await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toBeVisible();
+  await expect(row).toHaveClass(/is-expended/);
+
+  // One tap, one line: the slot and the effect are a single transaction.
+  await page.locator("#play-log").scrollIntoViewIfNeeded();
+  await expect(logRows(page)).toHaveCount(1);
+  await expect(logRows(page).first()).toContainText("Divine Favor");
+
+  await page.locator("#play-log").getByRole("button", { name: "Undo" }).click();
+  await expect(row).not.toHaveClass(/is-expended/);
+  await expect(row.getByRole("button", { name: "Cast on self: Divine Favor" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toHaveCount(0);
+  await expect(page.locator(".session-log")).toHaveCount(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

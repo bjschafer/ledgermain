@@ -311,3 +311,154 @@ test("an air elementalist opposes Earth and fills the school slot from Air's lis
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+/**
+ * Kordrek, the bundled cleric: Divine Favor is ready, Resistance is a cantrip,
+ * and Bless is already cast with its effect running.
+ */
+async function gotoKordrekSpells(page: Page) {
+  const ac = page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
+  await page.goto("/");
+  // The sample is seeded after first paint; switch to it once the app is up.
+  await expect(ac).toBeVisible({ timeout: 20_000 });
+  await page.evaluate(() =>
+    localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
+  );
+  await page.reload();
+  // Kordrek is AC 19; the blank character that loads first is 10.
+  await expect(ac).not.toHaveText("10", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Play" }).click();
+  const spells = page.locator(".panel").filter({
+    has: page.getByRole("heading", { name: "Spells" }),
+  });
+  const rowFor = (name: string) =>
+    spells
+      .locator(".prep-row")
+      .filter({ has: page.locator(".prep-name", { hasText: new RegExp(`^${name}$`) }) })
+      .first();
+  return { spells, rowFor };
+}
+
+test("a buff that spends a slot says Cast on self, and ending it never refunds the slot", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { rowFor } = await gotoKordrekSpells(page);
+  const row = rowFor("Divine Favor");
+
+  // Spending a slot is spelled out on the button, apart from the plain Cast.
+  const self = row.getByRole("button", { name: "Cast on self: Divine Favor" });
+  await expect(self).toHaveText("Cast on self");
+  await expect(row.getByRole("button", { name: "Cast", exact: true })).toBeVisible();
+  await expect(row).not.toHaveClass(/is-expended/);
+
+  // One tap: the slot is spent and the effect is on.
+  // aria-disabled, not disabled: tapping explains why and does nothing else.
+  await self.click({ force: true });
+  await expect(row).toHaveClass(/is-expended/);
+  await expect(row.getByRole("button", { name: "Recover", exact: true })).toBeVisible();
+  const end = row.getByRole("button", { name: "End buff: Divine Favor" });
+  await expect(end).toHaveText("End buff");
+
+  // Ending the effect removes only the effect.
+  await end.click();
+  await expect(row).toHaveClass(/is-expended/);
+  // The spell is already cast, so applying it again spends nothing more.
+  const reapply = row.getByRole("button", { name: "Apply: Divine Favor" });
+  await expect(reapply).toHaveText("Apply");
+  await reapply.click();
+  await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Recover", exact: true })).toHaveCount(1);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("a plain Cast spends the slot without applying the buff", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { rowFor } = await gotoKordrekSpells(page);
+  const row = rowFor("Divine Favor");
+
+  await row.getByRole("button", { name: "Cast", exact: true }).click();
+  await expect(row).toHaveClass(/is-expended/);
+  await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toHaveCount(0);
+  await expect(row.getByRole("button", { name: "Apply: Divine Favor" })).toBeVisible();
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("an at-will cantrip says Apply and an active buff says End buff", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { spells, rowFor } = await gotoKordrekSpells(page);
+
+  const cantrip = rowFor("Resistance");
+  const readyBefore = await spells.locator(".prep-count", { hasText: /ready/ }).first().innerText();
+  const apply = cantrip.getByRole("button", { name: "Apply: Resistance" });
+  await expect(apply).toHaveText("Apply");
+  await expect(cantrip.getByRole("button", { name: /Cast on self/ })).toHaveCount(0);
+  await apply.click();
+  await expect(cantrip.getByRole("button", { name: "End buff: Resistance" })).toHaveText(
+    "End buff",
+  );
+  // Nothing was spent: no slot count moved.
+  await expect(spells.locator(".prep-count", { hasText: /ready/ }).first()).toHaveText(readyBefore);
+
+  // Bless is already running and already cast: ending it is the only offer.
+  const bless = rowFor("Bless");
+  await expect(bless.getByRole("button", { name: "End buff: Bless" })).toBeVisible();
+  await expect(bless.getByRole("button", { name: /Cast on self/ })).toHaveCount(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("a spontaneous caster with no slots left can still see, but not use, Cast on self", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await page.goto("/");
+  await expect(page.locator(".wordmark")).toContainText("Ledgermain");
+  await page.getByRole("tab", { name: "Build" }).click();
+  await page
+    .locator(".panel", { hasText: "Classes" })
+    .first()
+    .getByRole("button", { name: "Sorcerer", exact: true })
+    .click();
+  const panel = page.locator(".panel").filter({
+    has: page.getByRole("heading", { name: "Spells Known" }),
+  });
+  await panel.getByRole("button", { name: "Edit spellbook" }).click();
+  const dialog = page.getByRole("dialog");
+  await typeSearch(dialog.getByLabel("Search spells"), "mage armor");
+  await spellRow(dialog.locator(".spell-pane").first(), page, "Mage Armor")
+    .getByRole("button", { name: "Add" })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await page.getByRole("tab", { name: "Play" }).click();
+  const level1 = page
+    .locator("section.prep-level")
+    .filter({ has: page.locator(".prep-head-label", { hasText: /^Level 1$/ }) });
+  const row = level1.locator(".prep-row").filter({ hasText: "Mage Armor" });
+  const cast = row.getByRole("button", { name: "Cast", exact: true });
+  const self = row.getByRole("button", { name: "Cast on self: Mage Armor" });
+
+  // Spend every level-1 slot with plain casts.
+  const remaining = level1.locator(".prep-count");
+  for (let i = 0; i < 9 && !/^0\//.test((await remaining.innerText()).trim()); i++) {
+    await cast.click();
+  }
+  await expect(remaining).toContainText(/^0\//);
+
+  // Still labeled, so the player sees why: it is a cast, and none is left.
+  await expect(self).toBeVisible();
+  await expect(self).toHaveAttribute("aria-disabled", "true");
+  // aria-disabled, not disabled: tapping explains why and does nothing else.
+  await self.click({ force: true });
+  await expect(row.getByRole("button", { name: "End buff: Mage Armor" })).toHaveCount(0);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

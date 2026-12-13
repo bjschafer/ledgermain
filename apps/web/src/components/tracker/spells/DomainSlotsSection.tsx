@@ -158,42 +158,45 @@ export function DomainSlotsSection({
                           />
                         )}
                       </div>
-                      {spellData && (
-                        <ApplyBuffButton
-                          spell={spellData}
-                          refData={refData}
-                          doc={doc}
-                          update={update}
-                          casterLevel={casterLevel}
-                          onCast={(d) => setExpendedAt(d, r.index, true)}
-                        />
-                      )}
-                      {r.expended ? (
+                      <div className="prep-controls">
+                        {spellData && (
+                          <ApplyBuffButton
+                            spell={spellData}
+                            refData={refData}
+                            doc={doc}
+                            update={update}
+                            casterLevel={casterLevel}
+                            onCast={(d) => setExpendedAt(d, r.index, true)}
+                            spends={!r.expended}
+                          />
+                        )}
+                        {r.expended ? (
+                          <button
+                            type="button"
+                            className="pick-btn add prep-cast"
+                            onClick={() => update((d) => setExpendedAt(d, r.index, false))}
+                          >
+                            Recover
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="pick-btn remove prep-cast"
+                            onClick={() => update((d) => setExpendedAt(d, r.index, true))}
+                          >
+                            Cast
+                          </button>
+                        )}
                         <button
                           type="button"
-                          className="pick-btn add prep-cast"
-                          onClick={() => update((d) => setExpendedAt(d, r.index, false))}
+                          className="btn-ghost prep-x"
+                          title="Unprepare: frees the slot"
+                          aria-label={`unprepare ${r.name}`}
+                          onClick={() => update((d) => removePreparedAt(d, r.index))}
                         >
-                          Recover
+                          ✕
                         </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="pick-btn remove prep-cast"
-                          onClick={() => update((d) => setExpendedAt(d, r.index, true))}
-                        >
-                          Cast
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        className="btn-ghost prep-x"
-                        title="Unprepare: frees the slot"
-                        aria-label={`unprepare ${r.name}`}
-                        onClick={() => update((d) => removePreparedAt(d, r.index))}
-                      >
-                        ✕
-                      </button>
+                      </div>
                     </div>
                   );
                 })}
@@ -225,25 +228,27 @@ export function DomainSlotsSection({
                             />
                           )}
                         </div>
-                        {count > 0 && <span className="prep-have">prepared</span>}
-                        <TipButton
-                          className="pick-btn add"
-                          aria-label={`prepare ${sp.name} in the domain slot`}
-                          disabled={full}
-                          disabledReason="Domain slot is filled. Unprepare the current spell first."
-                          onClick={() =>
-                            update((d) =>
-                              prepareDomainSpell(
-                                d,
-                                sp.id,
-                                classTag,
-                                domainSecretMetamagicFor(d, sp.id),
-                              ),
-                            )
-                          }
-                        >
-                          Prepare
-                        </TipButton>
+                        <div className="prep-controls">
+                          {count > 0 && <span className="prep-have">prepared</span>}
+                          <TipButton
+                            className="pick-btn add"
+                            aria-label={`prepare ${sp.name} in the domain slot`}
+                            disabled={full}
+                            disabledReason="Domain slot is filled. Unprepare the current spell first."
+                            onClick={() =>
+                              update((d) =>
+                                prepareDomainSpell(
+                                  d,
+                                  sp.id,
+                                  classTag,
+                                  domainSecretMetamagicFor(d, sp.id),
+                                ),
+                              )
+                            }
+                          >
+                            Prepare
+                          </TipButton>
+                        </div>
                       </div>
                     );
                   })}

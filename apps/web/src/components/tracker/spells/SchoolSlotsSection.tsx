@@ -146,42 +146,45 @@ export function SchoolSlotsSection({
                           />
                         )}
                       </div>
-                      {spellData && (
-                        <ApplyBuffButton
-                          spell={spellData}
-                          refData={refData}
-                          doc={doc}
-                          update={update}
-                          casterLevel={casterLevel}
-                          onCast={(d) => setExpendedAt(d, r.index, true)}
-                        />
-                      )}
-                      {r.expended ? (
+                      <div className="prep-controls">
+                        {spellData && (
+                          <ApplyBuffButton
+                            spell={spellData}
+                            refData={refData}
+                            doc={doc}
+                            update={update}
+                            casterLevel={casterLevel}
+                            spends={!r.expended}
+                            onCast={(d) => setExpendedAt(d, r.index, true)}
+                          />
+                        )}
+                        {r.expended ? (
+                          <button
+                            type="button"
+                            className="pick-btn add prep-cast"
+                            onClick={() => update((d) => setExpendedAt(d, r.index, false))}
+                          >
+                            Recover
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="pick-btn remove prep-cast"
+                            onClick={() => update((d) => setExpendedAt(d, r.index, true))}
+                          >
+                            Cast
+                          </button>
+                        )}
                         <button
                           type="button"
-                          className="pick-btn add prep-cast"
-                          onClick={() => update((d) => setExpendedAt(d, r.index, false))}
+                          className="btn-ghost prep-x"
+                          title="Unprepare: frees the slot"
+                          aria-label={`unprepare ${r.name}`}
+                          onClick={() => update((d) => removePreparedAt(d, r.index))}
                         >
-                          Recover
+                          ✕
                         </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="pick-btn remove prep-cast"
-                          onClick={() => update((d) => setExpendedAt(d, r.index, true))}
-                        >
-                          Cast
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        className="btn-ghost prep-x"
-                        title="Unprepare: frees the slot"
-                        aria-label={`unprepare ${r.name}`}
-                        onClick={() => update((d) => removePreparedAt(d, r.index))}
-                      >
-                        ✕
-                      </button>
+                      </div>
                     </div>
                   );
                 })}
@@ -213,16 +216,18 @@ export function SchoolSlotsSection({
                             />
                           )}
                         </div>
-                        {count > 0 && <span className="prep-have">prepared</span>}
-                        <TipButton
-                          className="pick-btn add"
-                          aria-label={`prepare ${sp.name} in the school slot`}
-                          disabled={full}
-                          disabledReason="School slot is filled. Unprepare the current spell first."
-                          onClick={() => update((d) => prepareSchoolSpell(d, sp.id, classTag))}
-                        >
-                          Prepare
-                        </TipButton>
+                        <div className="prep-controls">
+                          {count > 0 && <span className="prep-have">prepared</span>}
+                          <TipButton
+                            className="pick-btn add"
+                            aria-label={`prepare ${sp.name} in the school slot`}
+                            disabled={full}
+                            disabledReason="School slot is filled. Unprepare the current spell first."
+                            onClick={() => update((d) => prepareSchoolSpell(d, sp.id, classTag))}
+                          >
+                            Prepare
+                          </TipButton>
+                        </div>
                       </div>
                     );
                   })}

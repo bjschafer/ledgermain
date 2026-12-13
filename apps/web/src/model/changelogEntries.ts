@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-cast-on-self",
+    date: "2026-12-12",
+    title: "Cast on self, said plainly",
+    note: "A buff spell's button now says what a tap does: Cast on self when it spends the slot and applies the effect, Apply when there is nothing left to spend, and End buff while it's running. Long spell rows move their buttons onto a second line instead of covering the casting time.",
+  },
+  {
     id: "2026-12-04-narrow-immunities",
     date: "2026-12-04",
     title: "More immunities on your sheet",

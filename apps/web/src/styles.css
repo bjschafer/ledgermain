@@ -2049,6 +2049,12 @@ a:focus-visible,
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
+.buff-apply-hint {
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 0.6875rem;
+}
+
 .buff-apply-item {
   padding: 6px 8px;
   text-align: left;
@@ -5268,8 +5274,9 @@ input[type="text"].saved-roll-name:focus {
 .prep-row {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 6px 12px;
   border-top: 1px solid var(--line-soft);
 }
@@ -5300,9 +5307,13 @@ input[type="text"].saved-roll-name:focus {
   font-size: 0.875rem;
 }
 
-/* prep-row-main: wraps name + inline spell detail expander */
+/* prep-row-main: wraps name + inline spell detail expander. Its basis is the
+   least width the name and meta chips stay readable in: when the actions
+   beside it would squeeze it below that, they wrap onto their own line as a
+   group, so wrapping follows the row's usable width (a narrow tracker column,
+   a resized panel, larger text), not the viewport. */
 .prep-row-main {
-  flex: 1;
+  flex: 1 1 10rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -5314,7 +5325,20 @@ input[type="text"].saved-roll-name:focus {
   text-decoration: line-through;
 }
 
+/* The controls after a row's name column: one unit, so a wrapped row moves
+   them together and keeps them against the right edge. */
+.prep-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  margin-left: auto;
+  max-width: 100%;
+}
+
 .prep-atwill {
+  margin-left: auto;
   font-size: 0.625rem;
   font-family: var(--mono);
   letter-spacing: 0.08em;
@@ -5387,8 +5411,9 @@ input[type="text"].saved-roll-name:focus {
 
 .prep-add-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   padding: 5px 12px;
 }
 
@@ -7409,21 +7434,6 @@ button.prof-chip.damage-mode-chip {
   }
 
   .buff-main {
-    flex-basis: 100%;
-  }
-
-  /* And for the prepared-spell rows, where the buttons (a buff toggle, Cast,
-     the unprepare ✕; Prepare on an add row) can take the whole line between
-     them: the name column has `min-width: 0` so it yields all of it, and the
-     nowrap meta chips inside it then paint out of the row and under the
-     buttons. */
-  .prep-row,
-  .prep-add-row {
-    flex-wrap: wrap;
-  }
-
-  .prep-row > .prep-row-main,
-  .prep-add-row > .prep-row-main {
     flex-basis: 100%;
   }
 

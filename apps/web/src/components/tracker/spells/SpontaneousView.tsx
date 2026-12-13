@@ -381,37 +381,39 @@ export function SpontaneousView({
                             onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
                           />
                         </div>
-                        {spellData && (
-                          <ApplyBuffButton
-                            spell={spellData}
-                            refData={refData}
-                            doc={doc}
-                            update={update}
-                            casterLevel={casterLevel}
-                            castExhausted={castExhausted}
-                            onCast={castSpend}
-                          />
-                        )}
-                        <TipButton
-                          className="pick-btn remove prep-cast"
-                          disabled={castExhausted}
-                          disabledReason={`No level-${castLevel} slots remaining`}
-                          title={freeMetamagicCastTitle(
-                            sp.name,
-                            freePlan,
-                            castLevel === level
-                              ? `Cast ${sp.name} (spend 1 level-${level} slot)`
-                              : `Cast ${sp.name} with metamagic (spend 1 level-${castLevel} slot)`,
-                            `1 level-${castLevel} slot`,
+                        <div className="prep-controls">
+                          {spellData && (
+                            <ApplyBuffButton
+                              spell={spellData}
+                              refData={refData}
+                              doc={doc}
+                              update={update}
+                              casterLevel={casterLevel}
+                              castExhausted={castExhausted}
+                              onCast={castSpend}
+                            />
                           )}
-                          onClick={() => {
-                            const msg = freeMetamagicSpendMessage(freePlan);
-                            update(castSpend);
-                            if (msg) showToast({ message: msg });
-                          }}
-                        >
-                          Cast
-                        </TipButton>
+                          <TipButton
+                            className="pick-btn remove prep-cast"
+                            disabled={castExhausted}
+                            disabledReason={`No level-${castLevel} slots remaining`}
+                            title={freeMetamagicCastTitle(
+                              sp.name,
+                              freePlan,
+                              castLevel === level
+                                ? `Cast ${sp.name} (spend 1 level-${level} slot)`
+                                : `Cast ${sp.name} with metamagic (spend 1 level-${castLevel} slot)`,
+                              `1 level-${castLevel} slot`,
+                            )}
+                            onClick={() => {
+                              const msg = freeMetamagicSpendMessage(freePlan);
+                              update(castSpend);
+                              if (msg) showToast({ message: msg });
+                            }}
+                          >
+                            Cast
+                          </TipButton>
+                        </div>
                       </div>
                     );
                   })}
