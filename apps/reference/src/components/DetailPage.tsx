@@ -12,7 +12,9 @@ import type {
 import { useEffect, useMemo, useState } from "react";
 
 import type { SearchState } from "../hooks/useSearchState.js";
+import { recordSavedRecent } from "../hooks/useSaved.js";
 import { loadEntry, type AnyEntry } from "../data/loader.js";
+import { savedEntryRef } from "../model/savedStore.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
 import type { RefIndex } from "../shared/indexCodec.js";
@@ -22,6 +24,7 @@ import { FeatView } from "./FeatView.js";
 import { ArmorView, ItemView, WeaponView } from "./GearView.js";
 import { MonsterDetail, MonsterTemplateView } from "./MonsterView.js";
 import { RuleTrail, RuleView } from "./RuleView.js";
+import { SaveToggle } from "./SaveToggle.js";
 import { SpellView } from "./SpellView.js";
 
 type State =
@@ -76,6 +79,15 @@ export function DetailPage({
   const state: State =
     loaded.status !== "loading" && loaded.route !== route ? { status: "loading" } : loaded;
 
+  // A recent is a lookup that actually opened: missing and failed loads leave no trace.
+  // The rules contents page is a browse board, not an entry, so it stays out of the list.
+  const rulesRoot = collection === "rules" && id === index.rulesRoot;
+  const readyEntry = state.status === "ready" ? state.entry : null;
+  useEffect(() => {
+    if (readyEntry === null || rulesRoot) return;
+    recordSavedRecent(savedEntryRef(index, collection, id, section, readyEntry.name));
+  }, [readyEntry, index, collection, id, section, rulesRoot]);
+
   if (state.status === "loading") return <p className="notice">Loading…</p>;
   if (state.status === "missing") {
     return (
@@ -93,6 +105,9 @@ export function DetailPage({
 
   // A rules page carries its own place in the book; the trail replaces the back link.
   const rule = collection === "rules" && id !== index.rulesRoot ? (state.entry as RuleEntry) : null;
+  const saveRef = rulesRoot
+    ? null
+    : savedEntryRef(index, collection, id, section, state.entry.name);
 
   return (
     <article className="detail">
@@ -103,12 +118,17 @@ export function DetailPage({
           ← Search
         </a>
       )}
-      <h1 className="detail-title">
-        {state.entry.name}
-        {collection !== "rules" && (
-          <span className={`badge is-${collection}`}>{COLLECTION_BADGE[collection]}</span>
+      <div className="detail-head">
+        <h1 className="detail-title">
+          {state.entry.name}
+          {collection !== "rules" && (
+            <span className={`badge is-${collection}`}>{COLLECTION_BADGE[collection]}</span>
+          )}
+        </h1>
+        {saveRef !== null && (
+          <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
         )}
-      </h1>
+      </div>
       <DetailBody
         collection={collection}
         entry={state.entry}

@@ -43,6 +43,7 @@ import {
   type CollectionId,
 } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
+import { SavedStrip } from "./SavedStrip.js";
 
 const PHONE_QUERY = "(max-width: 640px)";
 
@@ -576,6 +577,7 @@ function BrowseBoards({ index }: { index: RefIndex }) {
 
   return (
     <>
+      <SavedStrip index={index} />
       <Board title="Rules">
         {chapters.map((chapter) => (
           <BoardTile key={chapter.id} href={detailHref("rules", chapter.id)} name={chapter.name} />

@@ -18,6 +18,9 @@
  * A detail route may carry `?s=<section>`, the `data-section` id of a rules
  * page's heading or paragraph to scroll to: the deep link a search hit on
  * "Use a Scroll" opens. An unknown section just opens the page at the top.
+ *
+ * `#/saved` is the device-local favorites and recents page; `#/saved/<id>` is
+ * reserved for a named collection, so that shape must not fall back to search.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -43,6 +46,7 @@ export type Route =
   | { kind: "search"; filter: SearchFilter }
   | { kind: "rules" }
   | { kind: "whats-new" }
+  | { kind: "saved"; collectionId?: string }
   | { kind: "detail"; collection: CollectionId; id: string; section?: string }
   | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams };
 
@@ -90,6 +94,9 @@ export function parseHash(hash: string): Route {
   }
   if (head === "rules" && !second) return { kind: "rules" };
   if (head === "whats-new" && !second) return { kind: "whats-new" };
+  if (head === "saved" && !third) {
+    return second ? { kind: "saved", collectionId: safeDecode(second) } : { kind: "saved" };
+  }
   if (head && second && isCollectionId(head)) {
     const section = new URLSearchParams(query).get("s") || undefined;
     return { kind: "detail", collection: head, id: safeDecode(second), section };

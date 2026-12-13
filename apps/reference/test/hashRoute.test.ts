@@ -30,6 +30,10 @@ describe("parseHash", () => {
     expect(parseHash("#/")).toEqual({ kind: "search", filter: EMPTY_FILTER });
     expect(parseHash("#")).toEqual({ kind: "search", filter: EMPTY_FILTER });
     expect(parseHash("#/whats-new")).toEqual({ kind: "whats-new" });
+    expect(parseHash("#/saved")).toEqual({ kind: "saved" });
+    expect(parseHash("#/saved/tonight")).toEqual({ kind: "saved", collectionId: "tonight" });
+    expect(parseHash("#/saved/tonight?x=1")).toEqual({ kind: "saved", collectionId: "tonight" });
+    expect(parseHash("#/saved/a/b")).toEqual({ kind: "search", filter: EMPTY_FILTER });
     expect(parseHash("#/spells/fireball")).toEqual({
       kind: "detail",
       collection: "spells",

@@ -22,9 +22,10 @@
  */
 
 import type { Monster } from "@pf1/schema";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { loadEntry } from "../data/loader.js";
+import { recordSavedRecent } from "../hooks/useSaved.js";
 import {
   detailHref,
   isPlainClick,
@@ -63,10 +64,12 @@ import {
   type SummonSpell,
 } from "../model/summonLists.js";
 import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
+import { savedSummonRef } from "../model/savedStore.js";
 import { originState, type SummonOrigin } from "../model/summonOrigin.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
+import { SaveToggle } from "./SaveToggle.js";
 import { TrackPanel } from "./TrackPanel.js";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
@@ -317,13 +320,38 @@ function SummonLevelPage({
   const entries = SUMMON_LISTS[spell][level] ?? [];
   const lowerLevels = Array.from({ length: level - 1 }, (_, i) => level - 1 - i);
   const durationLine = params.cl ? `Duration: ${params.cl} rounds` : "1 round per caster level";
+  const creatureEntry = params.creature
+    ? findSummonEntry(spell, level, params.creature, altLists)?.entry
+    : undefined;
+  // A printed row marks templated creatures with an asterisk; the saved name is the creature.
+  const creatureLabel = creatureEntry?.label.replace(/\*+$/, "");
+  const templateLabel = params.template ? statblockTemplate(params.template)?.label : undefined;
+  const saveLabel =
+    `${SUMMON_SPELL_LABEL[spell]} ${romanLevel(level)}` +
+    (creatureLabel ? `: ${creatureLabel}` : "") +
+    (templateLabel ? ` (${templateLabel})` : "");
+  const saveRef = savedSummonRef(
+    spell,
+    level,
+    {
+      feats,
+      template: params.template,
+      creature: params.creature,
+      cl: params.cl,
+      evo: params.evo,
+    },
+    saveLabel,
+  );
 
   return (
     <div className="summon-page">
       <SummonBackLink origin={origin} />
-      <h2 className="summon-spell-title">
-        {SUMMON_SPELL_LABEL[spell]} {romanLevel(level)}
-      </h2>
+      <div className="summon-head">
+        <h2 className="summon-spell-title">
+          {SUMMON_SPELL_LABEL[spell]} {romanLevel(level)}
+        </h2>
+        <SaveToggle savedRef={saveRef} name={saveLabel} />
+      </div>
 
       <div className="summon-feats adjust-picker-grid" role="group" aria-label="Feats">
         {FEAT_OPTIONS[spell].map((opt) => {
@@ -440,6 +468,7 @@ function SummonLevelPage({
           featSet={featSet}
           altLists={altLists}
           evo={params.evo}
+          cl={params.cl}
           onSetTemplate={(key) => navigate({ template: key })}
           onSetEvo={(slugs) => navigate({ evo: slugs })}
         />
@@ -606,6 +635,7 @@ function SummonCreaturePanel({
   featSet,
   altLists,
   evo,
+  cl,
   onSetTemplate,
   onSetEvo,
 }: {
@@ -617,10 +647,12 @@ function SummonCreaturePanel({
   featSet: ReadonlySet<string>;
   altLists: readonly SummonAltList[];
   evo: readonly string[];
+  cl: number | undefined;
   onSetTemplate: (key: string | undefined) => void;
   onSetEvo: (slugs: string[]) => void;
 }) {
   const [state, setState] = useState<CreatureState>({ status: "loading" });
+  const recorded = useRef(false);
   const group = useTrackGroup(creatureId);
   const track = group.states[group.activeIndex] ?? group.states[0]!;
 
@@ -641,6 +673,28 @@ function SummonCreaturePanel({
       live = false;
     };
   }, [index, creatureId]);
+
+  // A summon recent is a creature that actually opened, with the configuration
+  // that opened it. Toggling a template or feat on the same creature is not a
+  // new lookup, so it records once per panel.
+  useEffect(() => {
+    if (state.status !== "ready" || recorded.current) return;
+    recorded.current = true;
+    recordSavedRecent(
+      savedSummonRef(
+        spell,
+        uptoLevel,
+        {
+          feats: [...featSet],
+          template: templateKey,
+          creature: creatureId,
+          cl,
+          evo: [...evo],
+        },
+        `${SUMMON_SPELL_LABEL[spell]} ${romanLevel(uptoLevel)}: ${state.monster.name}`,
+      ),
+    );
+  }, [state, spell, uptoLevel, creatureId, templateKey, cl, featSet, evo]);
 
   const found = useMemo(
     () => findSummonEntry(spell, uptoLevel, creatureId, altLists),

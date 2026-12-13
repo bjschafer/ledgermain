@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-saved",
+    date: "2026-12-13",
+    title: "Saved pages and recent lookups",
+    note: "Save any page or summon setup with its Save button, find it again under Saved or on the front page, and see what you looked up recently. Clearing recents leaves your saved pages alone, and everything stays on this device.",
+  },
+  {
     id: "2026-12-13-summon-back-to-spell",
     date: "2026-12-13",
     title: "Back to the spell from the summon helper",

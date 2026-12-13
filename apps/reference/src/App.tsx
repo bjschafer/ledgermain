@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 import { DetailPage } from "./components/DetailPage.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
+import { SavedNotice } from "./components/SavedNotice.js";
+import { SavedPage } from "./components/SavedPage.js";
 import { SearchPage } from "./components/SearchPage.js";
 import { SummonPage } from "./components/SummonPage.js";
 import { WhatsNewPage } from "./components/WhatsNewPage.js";
@@ -64,10 +66,14 @@ export function App() {
           <a href="#/summon" aria-current={route.kind === "summon" ? "page" : undefined}>
             Summons
           </a>
+          <a href="#/saved" aria-current={route.kind === "saved" ? "page" : undefined}>
+            Saved
+          </a>
         </nav>
       </header>
 
       <main className="app-main">
+        <SavedNotice />
         {route.kind === "whats-new" ? (
           <WhatsNewPage />
         ) : (
@@ -89,6 +95,8 @@ export function App() {
                 <DetailPage index={index} collection="rules" id={index.rulesRoot} search={search} />
               ) : route.kind === "summon" ? (
                 <SummonPage index={index} route={route} origin={readOrigin(historyState)} />
+              ) : route.kind === "saved" ? (
+                <SavedPage index={index} collectionId={route.collectionId} />
               ) : (
                 <SearchPage key={navigation} index={index} search={search} />
               ))}
