@@ -110,32 +110,36 @@ export function BuffsPanel({ doc, sheet, refData, update }: BuilderProps) {
       storageKey="panel:Buffs"
       right={
         <div className="round-ctl">
-          <span className="round-now">
-            Round <span className="num">{round}</span>
+          <span className="round-clock">
+            <span className="round-now">
+              Round <span className="num">{round}</span>
+            </span>
+            {round > 1 && (
+              <button
+                type="button"
+                className="round-reset"
+                onClick={() => update(resetRound)}
+                title="End combat (back to round 1)"
+                aria-label="End combat: back to round 1"
+              >
+                <RotateIcon />
+              </button>
+            )}
           </span>
-          <button type="button" className="btn-act round" onClick={() => tick(step)}>
-            Advance {step === 1 ? "round" : `${step} rds`}
-          </button>
-          <NumberField
-            className="num"
-            size={2}
-            value={step}
-            min={1}
-            commitOnChange
-            onCommit={(n) => setStep(n)}
-            aria-label="Rounds per advance"
-          />
-          {round > 1 && (
-            <button
-              type="button"
-              className="round-reset"
-              onClick={() => update(resetRound)}
-              title="End combat (back to round 1)"
-              aria-label="End combat: back to round 1"
-            >
-              <RotateIcon />
+          <span className="round-advance-group">
+            <button type="button" className="btn-act round" onClick={() => tick(step)}>
+              Advance {step === 1 ? "round" : `${step} rds`}
             </button>
-          )}
+            <NumberField
+              className="num"
+              size={2}
+              value={step}
+              min={1}
+              commitOnChange
+              onCommit={(n) => setStep(n)}
+              aria-label="Rounds per advance"
+            />
+          </span>
         </div>
       }
     >

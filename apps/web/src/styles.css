@@ -4069,12 +4069,29 @@ a:focus-visible,
 /* buffs */
 .round-ctl {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  /* Prevent the panel header's flex layout from compressing this block —
-	   the stepper inside has flex-shrink:0 but the outer container does not,
-	   which lets it overflow the panel's overflow:hidden boundary. */
+  /* Wrap whole groups rather than letting the panel header's flex layout
+	   compress this block past the panel's overflow:hidden boundary. */
+}
+
+/* The clock/reset pair stays on one line; only whole groups wrap. The advance
+   group splits as a last resort on a narrow desktop window, where the header
+   cannot give the control a row of its own. */
+.round-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.round-advance-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 /* Round clock readout in the Buffs panel header; the Play tab's stat strip
@@ -7402,6 +7419,43 @@ button.prof-chip.damage-mode-chip {
   .panel > header {
     flex-wrap: wrap;
     row-gap: 6px;
+  }
+
+  /* The round control is wider than a phone header leaves beside the title,
+     so give it a full-width row of its own and keep the disclosure caret on
+     the title row instead of stranding it on a line below the controls. */
+  .panel > header:has(.round-ctl) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "title size caret"
+      "round round round";
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+
+  .panel > header:has(.round-ctl) h2 {
+    grid-area: title;
+  }
+
+  .panel > header:has(.round-ctl) > .btn-ghost {
+    grid-area: size;
+  }
+
+  .panel > header:has(.round-ctl) .panel-caret-btn {
+    grid-area: caret;
+    margin-left: 0;
+  }
+
+  .panel > header:has(.round-ctl) .round-ctl {
+    grid-area: round;
+  }
+
+  /* Tighten the advance stepper's inline padding so the two-digit step plus
+     its buttons still fit the panel's row at 320px with extra-large text. The
+     buttons keep their full tap size. */
+  .round-advance-group .stepper input[type="number"] {
+    padding-inline: 4px;
   }
 
   /* "Hit Die dN" is flavor, not a control — drop it so the class row's
