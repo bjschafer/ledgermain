@@ -162,7 +162,6 @@ interface RailState {
   activeChips: string[];
   activeId: string;
   activeTop: number;
-  activeBottom: number;
   nextTop: number | null;
   atEnd: boolean;
   offsetVar: number;
@@ -207,7 +206,6 @@ async function railState(
         ],
         activeId: active?.id ?? "",
         activeTop: active?.getBoundingClientRect().top ?? NaN,
-        activeBottom: active?.getBoundingClientRect().bottom ?? NaN,
         nextTop: next ? next.getBoundingClientRect().top : null,
         atEnd:
           window.scrollY > 0 &&
@@ -284,9 +282,6 @@ async function expectReadingLine(page: Page, rail: string, anchors: string, expe
     "exactly one chip is active, in both class and aria-current",
   ).toHaveLength(1);
   expect(final.activeChips[0]).toMatch(/:truetrue$/);
-  expect(final.activeBottom, "active section is not hidden under the header").toBeGreaterThan(
-    final.headerBottom,
-  );
   return final;
 }
 

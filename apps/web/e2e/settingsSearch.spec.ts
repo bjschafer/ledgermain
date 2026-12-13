@@ -3,10 +3,39 @@ import { expect, test, type Page } from "@playwright/test";
 const SAMPLE = "sample-kordrek-ironvein";
 
 async function openSettings(page: Page) {
+  // The sample is seeded before a fresh store picks its mode. Even then the
+  // first load can re-mark its blank character active after the id is
+  // written (StrictMode runs that load twice), so retry until the sample is
+  // the one open.
   await page.goto("/");
-  await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE);
-  await page.goto("/#/settings");
+  await expect(page.getByRole("tab", { name: /^Build/ })).toHaveAttribute("aria-selected", "true", {
+    timeout: 20_000,
+  });
+  await expect(async () => {
+    await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE);
+    await page.reload();
+    await expect(page.getByRole("banner").getByRole("button", { name: /Kordrek/ })).toBeVisible({
+      timeout: 5_000,
+    });
+  }).toPass({ timeout: 30_000 });
+  await page.getByRole("tab", { name: "Settings" }).click();
   await expect(page.locator("#settings-xp")).toBeVisible({ timeout: 30_000 });
+  // Loading autosaves the active character after a 300ms debounce, and the
+  // first page's save can land late: snapshots taken before then read a store
+  // that is still changing on its own.
+  let last = await storedCharacters(page);
+  await expect
+    .poll(
+      async () => {
+        await page.waitForTimeout(500);
+        const now = await storedCharacters(page);
+        const settled = now === last;
+        last = now;
+        return settled;
+      },
+      { timeout: 15_000 },
+    )
+    .toBe(true);
 }
 
 /** Every stored character, serialized: a search must leave it byte-identical. */

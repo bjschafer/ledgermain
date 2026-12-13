@@ -88,12 +88,14 @@ test("correcting an entry makes it disappear and the panel reads all set", async
   const review = REVIEW(page);
   await expect(review).toContainText("Spell slots not yet prepared");
 
-  // Fill the open slot on the Play tab (the sample cleric has one level-2 slot
-  // open), come back: the entry is gone and the header reads the quiet clear.
+  // Fill the open slot from the Cast view's open-slot link (the sample cleric
+  // has one level-2 slot open), come back: the entry is gone and the header
+  // reads the quiet clear.
   await goEntry(page, "Spell slots not yet prepared");
   await expect(page).toHaveURL(/#\/play/, { timeout: 15_000 });
   const level2 = page.locator("#play-spells .prep-level").filter({ hasText: "Level 2" });
-  await level2.locator(".prep-add > summary").click();
+  await level2.getByRole("button", { name: "1 open" }).click();
+  await expect(level2.locator(".prep-add")).toHaveAttribute("open", "");
   await level2
     .locator(".prep-add-row")
     .first()

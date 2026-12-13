@@ -30,7 +30,8 @@ async function gotoWizardPrepare(page: Page) {
   const classes = page.locator(".panel", { hasText: "Classes" }).first();
   await classes.getByRole("button", { name: "Wizard", exact: true }).click();
   const stepper = classes.locator(".stepper").filter({ has: page.getByLabel("Wizard level") });
-  for (let i = 0; i < 4; i++) await stepper.getByRole("button", { name: "increment" }).click();
+  for (let i = 0; i < 4; i++)
+    await stepper.getByRole("button", { name: "Increase Wizard level" }).click();
 
   const panel = page.locator(".panel").filter({
     has: page.getByRole("heading", { name: "Spellbook" }),
@@ -124,7 +125,9 @@ test("save a loadout, then re-apply it after clearing", async ({ page }) => {
     levelSection(page, spells, "Level 3").locator(".prep-rows .prep-name", { hasText: "Fireball" }),
   ).toBeVisible();
   await expect(
-    levelSection(page, spells, "Level 1").locator(".prep-rows .prep-name", { hasText: "Magic Missile" }),
+    levelSection(page, spells, "Level 1").locator(".prep-rows .prep-name", {
+      hasText: "Magic Missile",
+    }),
   ).toBeVisible();
 
   // The recipe survives a reload. Autosave is debounced 300ms; give the
@@ -162,7 +165,7 @@ test("a spent slot disables Apply: pick it at New day", async ({ page }) => {
   // Cast it: the slot is spent, so mid-day apply is refused with the reason.
   await spells.getByRole("tab", { name: "Cast" }).click();
   await levelSection(page, spells, "Level 1")
-    .getByRole("button", { name: "Cast", exact: true })
+    .getByRole("button", { name: "Cast Magic Missile" })
     .click();
   await spells.getByRole("tab", { name: /^Prepare/ }).click();
   await recipes.open();
@@ -176,7 +179,9 @@ test("a spent slot disables Apply: pick it at New day", async ({ page }) => {
   await page.getByRole("button", { name: "Start day" }).click();
   await spells.getByRole("tab", { name: /^Prepare/ }).click();
   await expect(
-    levelSection(page, spells, "Level 1").locator(".prep-rows .prep-name", { hasText: "Magic Missile" }),
+    levelSection(page, spells, "Level 1").locator(".prep-rows .prep-name", {
+      hasText: "Magic Missile",
+    }),
   ).toBeVisible();
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
@@ -233,7 +238,9 @@ test("a stale entry is explained in the preview, and Cancel changes nothing", as
   await recipes.menu.getByRole("button", { name: "Apply", exact: true }).click();
   await recipes.menu.getByRole("button", { name: "Apply", exact: true }).click();
   await expect(spells.locator(".prep-rows .prep-name", { hasText: "Fireball" })).toBeVisible();
-  await expect(spells.locator(".prep-rows .prep-name", { hasText: "Magic Missile" })).toHaveCount(0);
+  await expect(spells.locator(".prep-rows .prep-name", { hasText: "Magic Missile" })).toHaveCount(
+    0,
+  );
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
