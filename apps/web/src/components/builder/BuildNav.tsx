@@ -5,6 +5,7 @@ import {
   visibleBuildSections,
   type AttentionBadges,
 } from "../../model/buildSections.js";
+import { SectionIndex } from "../SectionIndex.js";
 import { useActiveSection } from "../../state/useActiveSection.js";
 import type { BuilderProps } from "./types.js";
 
@@ -48,6 +49,21 @@ export function BuildNav({
 
   return (
     <nav ref={navRef} className="build-nav" aria-label="Jump to build section">
+      <SectionIndex
+        groups={[
+          {
+            label: "",
+            entries: sections.map((s) => ({
+              id: s.id,
+              label: s.label,
+              step: s.step,
+              badge: badges[s.id],
+            })),
+          },
+        ]}
+        active={active}
+        onJump={jumpTo}
+      />
       {sections.map((section) => {
         const badge = badges[section.id];
         return (

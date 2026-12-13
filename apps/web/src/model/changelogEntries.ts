@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-sections-index",
+    date: "2026-12-12",
+    title: "Jump to any section on a phone",
+    note: "On a phone, the Sections button at the start of the chip row lists every section of Build, Play or Settings, grouped as on the rail, and jumps straight to the one you pick. The rail also highlights the section you're actually reading under the sticky header.",
+  },
+  {
     id: "2026-12-12-welcome",
     date: "2026-12-12",
     title: "A proper welcome",

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useActiveSection } from "../state/useActiveSection.js";
+import { SectionIndex, type IndexGroup } from "./SectionIndex.js";
 
 /**
  * Section-jump navigation driven by the DOM rather than a hand-maintained list
@@ -24,7 +25,7 @@ export interface NavBadge {
   title: string;
 }
 
-interface Section {
+export interface Section {
   id: string;
   label: string;
   group: string;
@@ -32,6 +33,48 @@ interface Section {
 
 function sameIds(a: readonly Section[], b: readonly Section[]): boolean {
   return a.length === b.length && a.every((s, i) => s.id === b[i]!.id);
+}
+
+/**
+ * The destinations currently rendered under `containerSelector`, in document
+ * order. Also the list the Settings search reads.
+ */
+export function useNavSections(containerSelector: string, revision: unknown): Section[] {
+  const [sections, setSections] = useState<Section[]>([]);
+
+  // Rescan on every revision change: a panel can appear or vanish live (summon
+  // a familiar, drop the last prepared spell), and the panels commit before
+  // this effect runs, so the DOM already reflects the new set.
+  useEffect(() => {
+    const nodes = document.querySelectorAll<HTMLElement>(containerSelector);
+    const present: Section[] = [];
+    for (const el of nodes) {
+      if (!el.querySelector(".panel")) continue;
+      present.push({
+        id: el.id,
+        label: el.dataset.navLabel ?? el.id,
+        group: el.dataset.navGroup ?? "",
+      });
+    }
+    setSections((prev) => (sameIds(prev, present) ? prev : present));
+  }, [containerSelector, revision]);
+
+  return sections;
+}
+
+export function groupSections(sections: readonly Section[]) {
+  const order: string[] = [];
+  const byGroup = new Map<string, Section[]>();
+  for (const section of sections) {
+    let bucket = byGroup.get(section.group);
+    if (!bucket) {
+      bucket = [];
+      byGroup.set(section.group, bucket);
+      order.push(section.group);
+    }
+    bucket.push(section);
+  }
+  return order.map((group) => ({ group, items: byGroup.get(group)! }));
 }
 
 export function SectionNav({
@@ -52,25 +95,8 @@ export function SectionNav({
   /** Notified as the reader scrolls, so the app can remember the place. */
   onActiveChange?: (sectionId: string) => void;
 }) {
-  const [sections, setSections] = useState<Section[]>([]);
+  const sections = useNavSections(containerSelector, revision);
   const navRef = useRef<HTMLElement>(null);
-
-  // Rescan on every revision change: a panel can appear or vanish live (summon
-  // a familiar, drop the last prepared spell), and the panels commit before
-  // this effect runs, so the DOM already reflects the new set.
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>(containerSelector);
-    const present: Section[] = [];
-    for (const el of nodes) {
-      if (!el.querySelector(".panel")) continue;
-      present.push({
-        id: el.id,
-        label: el.dataset.navLabel ?? el.id,
-        group: el.dataset.navGroup ?? "",
-      });
-    }
-    setSections((prev) => (sameIds(prev, present) ? prev : present));
-  }, [containerSelector, revision]);
 
   const ids = useMemo(() => sections.map((s) => s.id), [sections]);
   const { active, jumpTo } = useActiveSection(navRef, ids);
@@ -79,20 +105,15 @@ export function SectionNav({
     if (active) onActiveChange?.(active);
   }, [active, onActiveChange]);
 
-  const groups = useMemo(() => {
-    const order: string[] = [];
-    const byGroup = new Map<string, Section[]>();
-    for (const section of sections) {
-      let bucket = byGroup.get(section.group);
-      if (!bucket) {
-        bucket = [];
-        byGroup.set(section.group, bucket);
-        order.push(section.group);
-      }
-      bucket.push(section);
-    }
-    return order.map((group) => ({ group, items: byGroup.get(group)! }));
-  }, [sections]);
+  const groups = useMemo(() => groupSections(sections), [sections]);
+  const indexGroups = useMemo<IndexGroup[]>(
+    () =>
+      groups.map(({ group, items }) => ({
+        label: group,
+        entries: items.map((s) => ({ id: s.id, label: s.label, badge: badges?.[s.id] })),
+      })),
+    [groups, badges],
+  );
 
   return (
     <nav
@@ -100,6 +121,7 @@ export function SectionNav({
       className={`build-nav${className ? ` ${className}` : ""}`}
       aria-label={ariaLabel}
     >
+      <SectionIndex groups={indexGroups} active={active} onJump={jumpTo} />
       {groups.map(({ group, items }) => (
         <div className="play-nav-group-block" key={group}>
           {group ? <div className="play-nav-group">{group}</div> : null}

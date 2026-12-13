@@ -79,12 +79,14 @@ function usePlayBadges({
 export function PlayNav({
   doc,
   sheet,
+  sessionLog,
   onActiveChange,
 }: BuilderProps & { onActiveChange?: (sectionId: string) => void }) {
   const badges = usePlayBadges({ doc, sheet });
-  // Crossing the layout breakpoint adds or drops the phone-only panels.
+  // Crossing the layout breakpoint adds or drops the phone-only panels; the
+  // Session Log panel exists only once the device-local log has a line.
   const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
-  const revision = useMemo(() => [doc, narrow], [doc, narrow]);
+  const revision = useMemo(() => [doc, narrow, sessionLog], [doc, narrow, sessionLog]);
 
   return (
     <SectionNav

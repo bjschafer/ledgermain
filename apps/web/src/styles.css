@@ -7874,6 +7874,94 @@ button.prof-chip.damage-mode-chip {
   }
 }
 
+/* Narrow-layout "Sections" control: pinned to the start of the chip row, its
+   list is portalled under the sticky header (components/SectionIndex.tsx). */
+.section-index-toggle {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  background: var(--bg);
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--gold-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.section-index-toggle:focus-visible,
+.section-index-item:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: -2px;
+}
+
+.section-index-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+}
+
+.section-index {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 4px 0;
+}
+
+.section-index-heading {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  padding: 8px 12px 2px;
+}
+
+.section-index-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.section-index-item.active {
+  border-left-color: var(--gold);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.section-index-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-index-hint {
+  flex-shrink: 1;
+  min-width: 0;
+  color: var(--faint);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
 /* Anchor targets for the rails' scrollIntoView. `--section-scroll-offset` is
    the measured height of the sticky header plus a little air, published by
    `useActiveSection`; the fallback only covers the frame before it runs. */
