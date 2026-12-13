@@ -1,0 +1,101 @@
+export interface ChangelogEntry {
+  /** `YYYY-MM-DD-slug`: the entry's own date, then a short name. Never rewrite a shipped id. */
+  id: string;
+  /** ISO date, `YYYY-MM-DD`. */
+  date: string;
+  title: string;
+  note: string;
+}
+
+/** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
+export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    id: "2026-11-28-class-options",
+    date: "2026-11-28",
+    title: "Class options",
+    note: "Look up domains, bloodlines, mysteries, hexes, rage powers, and more. Choose Class Options to browse by kind, or search for a named power to jump straight to its text.",
+  },
+  {
+    id: "2026-11-28-feat-types",
+    date: "2026-11-28",
+    title: "Feat types",
+    note: "Choose Feats, then narrow the list to Combat, Teamwork, Style, Metamagic, and other feat types.",
+  },
+  {
+    id: "2026-11-28-more-search-results",
+    date: "2026-11-28",
+    title: "More search results",
+    note: "Use Show more to keep browsing past the first 50 results. The longer list stays in place when you open a result and come back.",
+  },
+  {
+    id: "2026-11-26-readable-links",
+    date: "2026-11-26",
+    title: "Readable links",
+    note: "Rules, spells, feats, and gear have URLs based on their names. If an older bookmark no longer opens, find the entry again in Search.",
+  },
+  {
+    id: "2026-11-26-spell-class-names",
+    date: "2026-11-26",
+    title: "Spell class names",
+    note: "Spell entries show the full class names next to their spell levels, including unchained classes.",
+  },
+  {
+    id: "2026-11-23-game-rules",
+    date: "2026-11-23",
+    title: "Game rules",
+    note: "Browse chapters from Rules or the Search home page. Searching for a topic like “Use a Scroll” can take you straight to the relevant paragraph.",
+  },
+  {
+    id: "2026-11-23-easier-search-navigation",
+    date: "2026-11-23",
+    title: "Easier search navigation",
+    note: "Press Enter in the search box to focus the first result. Your query and filters are still there when you return from an entry.",
+  },
+  {
+    id: "2026-11-23-feedback",
+    date: "2026-11-23",
+    title: "Feedback",
+    note: "Use Send feedback in the footer to report a problem or suggest a lookup improvement without leaving Reference.",
+  },
+];
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/**
+ * `2026-07-24` -> `July 24, 2026`. Built from the string parts: `Date` parses an
+ * ISO date as midnight UTC and would show the previous day west of UTC.
+ */
+export function formatEntryDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const name = match ? MONTH_NAMES[Number(match[2]) - 1] : undefined;
+  return match && name ? `${name} ${Number(match[3])}, ${match[1]}` : iso;
+}
+
+export interface ChangelogDay {
+  date: string;
+  entries: ChangelogEntry[];
+}
+
+/** Consecutive entries sharing a date, in list order. */
+export function groupByDate(entries: readonly ChangelogEntry[]): ChangelogDay[] {
+  const days: ChangelogDay[] = [];
+  for (const entry of entries) {
+    const last = days[days.length - 1];
+    if (last?.date === entry.date) last.entries.push(entry);
+    else days.push({ date: entry.date, entries: [entry] });
+  }
+  return days;
+}
