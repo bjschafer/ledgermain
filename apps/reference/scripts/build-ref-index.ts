@@ -25,6 +25,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { CONDITIONS, CONDITION_LADDERS } from "../../../packages/engine/src/conditions.js";
+import { featPrereqEdges } from "@pf1/schema";
 import type {
   ArmorRef,
   Feat,
@@ -47,6 +48,7 @@ import {
   type ClassOptionEntry,
 } from "../src/shared/classOptions.js";
 import type { CollectionId } from "../src/shared/collections.js";
+import type { FeatGraph } from "../src/shared/featGraph.js";
 import {
   armorFacet,
   conditionFacet,
@@ -163,9 +165,11 @@ const spellClassTags = new Set(
   Object.values(spells).flatMap((s) => Object.keys(s.learnedAt.class)),
 );
 const classTags = [...spellClassTags].sort();
+// Every class name, not just spellcasters: feat prerequisites name class
+// levels too ("Dragon Disciple"), and a tag alone reads badly on a feat page.
 const classNames: Record<string, string> = {};
 for (const cls of Object.values(readCollection<{ tag: string; name: string }>("classes.json"))) {
-  if (spellClassTags.has(cls.tag)) classNames[cls.tag] = cls.name;
+  classNames[cls.tag] = cls.name;
 }
 
 const feats = readBySlug<Feat>("feats.json");
@@ -179,6 +183,32 @@ for (const feat of Object.values(feats.entries)) {
   p.feats = p.feats.map(featLink);
   if (p.featsAnyOf) p.featsAnyOf = p.featsAnyOf.map((group) => group.map(featLink));
 }
+
+/**
+ * Invert the rewritten prerequisite refs once, here, so the client never needs
+ * a feat's dependents' shards. Sorted keys and values keep the file byte-stable
+ * across runs.
+ */
+function invertFeatEdges(): FeatGraph {
+  const required: Record<string, string[]> = {};
+  const anyOf: Record<string, string[]> = {};
+  for (const feat of Object.values(feats.entries)) {
+    for (const edge of featPrereqEdges(feat.prerequisites)) {
+      const bucket = edge.kind === "required" ? required : anyOf;
+      (bucket[edge.id] ??= []).push(feat.id);
+    }
+  }
+  const sorted = (record: Record<string, string[]>): Record<string, string[]> => {
+    const out: Record<string, string[]> = {};
+    for (const id of Object.keys(record).sort()) out[id] = [...record[id]!].sort();
+    return out;
+  };
+  return { v: 1, required: sorted(required), anyOf: sorted(anyOf) };
+}
+
+const featGraph = invertFeatEdges();
+const featGraphJson = JSON.stringify(featGraph);
+writeFileSync(join(refDir, "feat-graph.json"), featGraphJson);
 
 emit<Spell>("spells", spells, spellFacet, (spell) => spell.level, spellClassLevels);
 emit<Feat>("feats", feats.entries, featFacet);
@@ -282,4 +312,10 @@ for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 console.log(`[build-ref-index] ${indexEntries.length} entries, ${shardsWritten} shards`);
 console.log(`[build-ref-index] index.json ${kb(Buffer.byteLength(indexJson))} -> ${refDir}`);
+const featEdges =
+  Object.values(featGraph.required).reduce((n, ids) => n + ids.length, 0) +
+  Object.values(featGraph.anyOf).reduce((n, ids) => n + ids.length, 0);
+console.log(
+  `[build-ref-index] feat-graph.json ${kb(Buffer.byteLength(featGraphJson))} (${featEdges} edges) -> ${refDir}`,
+);
 console.log(`[build-ref-index] also copied OGL.txt, NOTICE.md, LICENSE -> ${publicDir}`);

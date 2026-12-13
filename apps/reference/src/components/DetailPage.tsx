@@ -130,6 +130,7 @@ export function DetailPage({
         )}
       </div>
       <DetailBody
+        index={index}
         collection={collection}
         entry={state.entry}
         ladders={index.ladders}
@@ -147,6 +148,7 @@ export function DetailPage({
  * generator wrote into that collection's shards.
  */
 function DetailBody({
+  index,
   collection,
   entry,
   ladders,
@@ -154,6 +156,7 @@ function DetailBody({
   classNames,
   section,
 }: {
+  index: RefIndex;
   collection: CollectionId;
   entry: AnyEntry;
   ladders: string[][];
@@ -166,7 +169,8 @@ function DetailBody({
       // Keyed so a caster-level edit belongs to the spell it was typed on.
       return <SpellView key={entry.id} spell={entry as Spell} classNames={classNames} />;
     case "feats":
-      return <FeatView feat={entry as Feat} />;
+      // Keyed so the "Show all" expansion belongs to the feat it was opened on.
+      return <FeatView key={entry.id} feat={entry as Feat} index={index} />;
     case "weapons":
       return <WeaponView weapon={entry as WeaponRef} />;
     case "armors":

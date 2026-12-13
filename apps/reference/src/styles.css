@@ -1081,6 +1081,49 @@ code {
   font-size: 0.75rem;
 }
 
+/* A feat's direct dependents: links into their own pages, in two columns on
+   desktop so a long list (Power Attack has 105) stays scannable. */
+.feat-dependents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 18px;
+}
+
+.feat-dependents li {
+  break-inside: avoid;
+  padding: 1px 0;
+}
+
+.feat-dependents-more {
+  margin-top: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--gold-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.feat-dependents-note {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .feat-dependents {
+    columns: 1;
+  }
+
+  .feat-dependents-more {
+    min-height: 44px;
+  }
+}
+
 /* ------------------------------------------------------------- release notes -- */
 
 .release-notes {

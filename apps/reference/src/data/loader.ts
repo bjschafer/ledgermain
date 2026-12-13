@@ -20,6 +20,7 @@ import type {
 import { bucketForId, shardPath } from "../shared/bucketing.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
+import type { FeatGraph } from "../shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../shared/indexCodec.js";
 
 const BASE = `${import.meta.env.BASE_URL}ref`;
@@ -38,6 +39,20 @@ export function loadIndex(): Promise<RefIndex> {
     indexCache = getJson<EncodedIndex>("index.json").then(decodeIndex);
   }
   return indexCache;
+}
+
+let featGraphCache: Promise<FeatGraph> | undefined;
+
+/**
+ * Load (and memoise) the feat prerequisite graph. Fetched only by feat pages
+ * and #263's requires filter: it is ~17 KB gzipped that every other visitor
+ * would otherwise pay for.
+ */
+export function loadFeatGraph(): Promise<FeatGraph> {
+  if (!featGraphCache) {
+    featGraphCache = getJson<FeatGraph>("feat-graph.json");
+  }
+  return featGraphCache;
 }
 
 /** The full entry shape for each collection, keyed by collection id. */

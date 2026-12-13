@@ -4,6 +4,7 @@
  * index actually lands in the shard the client would fetch for it.
  */
 import type { Feat, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
+import { featPrereqEdges } from "@pf1/schema";
 import { beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -18,6 +19,7 @@ import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
 import type { ClassOptionEntry } from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
+import type { FeatGraph } from "../src/shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -285,6 +287,13 @@ describe("generated index", () => {
     expect(index.classNames.wizard).toBe("Wizard");
   });
 
+  it("names non-spellcasting classes too, for feat class-level prerequisites", () => {
+    // Dragon Disciple has no spell list, so it is not a classTags entry; feat
+    // prerequisites still need its display name.
+    expect(index.classNames.dragonDisciple).toBe("Dragon Disciple");
+    expect(index.classTags).not.toContain("dragonDisciple");
+  });
+
   describe("spell class levels", () => {
     const spells = (spells: Partial<SpellFacets>, query = "haste") =>
       searchIndex(
@@ -380,6 +389,71 @@ describe("generated index", () => {
     );
     for (const ladder of index.ladders) {
       for (const id of ladder) expect(ids.has(id)).toBe(true);
+    }
+  });
+});
+
+describe("feat graph", () => {
+  const graph = () =>
+    JSON.parse(readFileSync(join(refDir, "feat-graph.json"), "utf8")) as FeatGraph;
+
+  let feats: Map<string, Feat> | undefined;
+  /** Every feat shard, keyed by URL id — the graph's ids and names' source. */
+  const allFeats = () => {
+    if (feats) return feats;
+    feats = new Map();
+    for (let bucket = 0; bucket < (index.buckets.feats ?? 1); bucket++) {
+      const shard = JSON.parse(
+        readFileSync(join(refDir, shardPath("feats", bucket)), "utf8"),
+      ) as Record<string, Feat>;
+      for (const [id, feat] of Object.entries(shard)) feats.set(id, feat);
+    }
+    return feats;
+  };
+
+  it("inverts every resolved feat prerequisite, both ways", () => {
+    const g = graph();
+    const entries = allFeats();
+    let edges = 0;
+    for (const [id, feat] of entries) {
+      for (const edge of featPrereqEdges(feat.prerequisites)) {
+        edges++;
+        expect(g[edge.kind][edge.id]).toContain(id);
+      }
+    }
+    const listed =
+      Object.values(g.required).reduce((n, ids) => n + ids.length, 0) +
+      Object.values(g.anyOf).reduce((n, ids) => n + ids.length, 0);
+    expect(listed).toBe(edges);
+    for (const kind of ["required", "anyOf"] as const) {
+      for (const [target, dependents] of Object.entries(g[kind])) {
+        expect(entries.has(target)).toBe(true);
+        for (const dependent of dependents) expect(entries.has(dependent)).toBe(true);
+      }
+    }
+  });
+
+  it("keeps an any-one group as an alternative, not a requirement", () => {
+    const g = graph();
+    expect(g.anyOf["catch-off-guard"]).toContain("improvised-weapon-mastery");
+    expect(g.anyOf["throw-anything"]).toContain("improvised-weapon-mastery");
+    expect(g.required["catch-off-guard"] ?? []).not.toContain("improvised-weapon-mastery");
+  });
+
+  it("links the Power Attack -> Cleave -> Great Cleave chain", () => {
+    const g = graph();
+    expect(g.required["power-attack"]).toContain("cleave");
+    expect(g.required["cleave"]).toContain("great-cleave");
+    // Great Cleave names both feats, so it is a direct dependent of each.
+    expect(g.required["power-attack"]).toContain("great-cleave");
+  });
+
+  it("has no self edges", () => {
+    const g = graph();
+    for (const kind of ["required", "anyOf"] as const) {
+      for (const [target, dependents] of Object.entries(g[kind])) {
+        expect(dependents).not.toContain(target);
+      }
     }
   });
 });

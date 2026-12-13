@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-leads-to",
+    date: "2026-12-13",
+    title: "What your feats lead to",
+    note: "Each feat you've taken has a Leads to list: the feats that need it, each checked against your build, and opening one shows its full prerequisites.",
+  },
+  {
     id: "2026-12-13-phone-chip-rows",
     date: "2026-12-13",
     title: "Chip rows that show they scroll",

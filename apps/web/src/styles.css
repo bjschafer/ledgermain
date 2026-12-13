@@ -1803,6 +1803,79 @@ a:focus-visible,
   font-style: normal;
 }
 
+/* A taken feat's direct dependents: collapsed by default, one hop deep, and
+   read-only. The status line states the verdict in text (owned / granted /
+   the first ✗ or Check:) so it never depends on color. */
+.feat-leads-to {
+  margin-top: 6px;
+}
+
+.feat-leads-to > summary {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold-dim-ink);
+  cursor: pointer;
+}
+
+.feat-leads-to-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+}
+
+.feat-leads-to-item > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feat-leads-to-name {
+  font-weight: 600;
+}
+
+.feat-leads-to-status {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.feat-leads-to-status.is-owned,
+.feat-leads-to-status.is-granted,
+.feat-leads-to-status.is-met {
+  color: var(--sage);
+}
+
+.feat-leads-to-status.is-unmet {
+  color: var(--oxblood-ink);
+  font-weight: 600;
+}
+
+.feat-leads-to-status.is-manual {
+  color: var(--muted);
+}
+
+.feat-leads-to-item .preq {
+  margin-left: 14px;
+}
+
+@media (max-width: 640px) {
+  .feat-leads-to > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .feat-leads-to-item > summary {
+    min-height: 36px;
+  }
+}
+
 /* Wrapper around always-on class-granted feats (no feat slot used) — sits
    above the searchable feat list, so it needs separation from the filter
    controls above it. */

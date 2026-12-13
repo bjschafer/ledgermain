@@ -251,3 +251,55 @@ test("verdict lines stay readable at 390px (#251)", async ({ page }) => {
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
 });
+
+test("a taken feat's dependents turn met and unmet with the pick (#276)", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const panel = await gotoFighterFeats(page);
+
+  // Power Attack needs STR 13; a fresh fighter starts at 10.
+  const abilities = page.locator(".panel").filter({
+    has: page.getByRole("heading", { name: "Ability Scores" }),
+  });
+  const str = abilities.getByRole("spinbutton", { name: "STR base score" });
+  const raise = abilities.getByRole("button", { name: "Increase STR base score" });
+  await raise.click();
+  await raise.click();
+  await raise.click();
+  await expect(str).toHaveValue("13");
+
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+  const dialog = page.getByRole("dialog");
+  const catalog = dialog.locator(".spell-pane").first();
+  const taken = dialog.locator(".spell-pane--known");
+  const search = dialog.getByLabel("Search feats");
+
+  await typeSearch(search, "Power Attack");
+  await featRow(catalog, page, "Power Attack")
+    .first()
+    .getByRole("button", { name: "Add Power Attack" })
+    .click();
+
+  // Cleave's only missing prerequisite was Power Attack: its row turns ✓.
+  await typeSearch(search, "Cleave");
+  const cleave = featRow(catalog, page, "Cleave").first();
+  await expect(cleave.locator(".ck-met", { hasText: "Power Attack" })).toBeVisible();
+  await expect(cleave.locator(".ck-unmet")).toHaveCount(0);
+
+  // The taken row's one-hop disclosure states the same verdict on its link.
+  const powerAttack = featRow(taken, page, "Power Attack").first();
+  await powerAttack.getByText(/^Leads to \(\d+\)$/).click();
+  const cleaveDependent = powerAttack
+    .locator(".feat-leads-to-item")
+    .filter({ has: page.locator(".feat-leads-to-name", { hasText: /^Cleave$/ }) });
+  await expect(cleaveDependent.locator(".feat-leads-to-status")).toHaveText("✓");
+
+  // Removing the prerequisite turns the same row ✗ and locks Add again.
+  await powerAttack.getByRole("button", { name: "Remove Power Attack" }).click();
+  await expect(cleave.locator(".ck-unmet", { hasText: "Power Attack" })).toHaveText(
+    "✗ Power Attack",
+  );
+  await expect(cleave.getByRole("button", { name: /prerequisites not met/ })).toBeDisabled();
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
@@ -7,6 +7,11 @@ import { featNameSlug, resolveFeatEffect } from "@pf1/engine";
 import { combatStyleFeatSlugs } from "../../model/ranger.js";
 import { addFeatInstance, removeFeatInstance, setFeatSlotPin } from "../../model/doc.js";
 import { assignFeatsToSlots, featEligibleForSlot, slotTypeBadge } from "../../model/featSlots.js";
+import {
+  dependentStatus,
+  featDependents,
+  type FeatDependents,
+} from "../../model/featDependents.js";
 import {
   chosenFeatCountExcludingGranted,
   expectedFeatCount,
@@ -56,6 +61,8 @@ export interface FeatRenderContext {
   selected: Set<string>;
   prereqMap: Map<string, PrereqResult>;
   unqualified: Set<string>;
+  /** Direct dependents per feat id — the "Leads to" disclosure's one-hop map. */
+  dependents: FeatDependents;
   granted: ReturnType<typeof grantedFeats>;
   grantedIds: Set<string>;
   styleSlugs: ReadonlySet<string>;
@@ -104,6 +111,10 @@ export function useFeatRenderContext(
   }, [doc]);
 
   const ctx = useMemo(() => buildPrereqContext(doc, sheet, refData), [doc, sheet, refData]);
+
+  // The catalog is already loaded, so the reverse graph costs one pass and no
+  // fetch; keyed by prerequisite feat id for the taken rows' "Leads to".
+  const dependents = useMemo(() => featDependents(refData), [refData]);
 
   const prereqMap = useMemo(() => {
     const map = new Map<string, PrereqResult>();
@@ -163,6 +174,7 @@ export function useFeatRenderContext(
     selected,
     prereqMap,
     unqualified,
+    dependents,
     granted,
     grantedIds,
     styleSlugs,
@@ -207,6 +219,46 @@ export function PrereqChecklist({
         </span>
       ))}
     </div>
+  );
+}
+
+/**
+ * A taken feat's direct dependents, collapsed behind "Leads to (n)". Each row
+ * states what the current build already satisfies (owned, granted, or the
+ * first failing check) and opens that feat's own checklist in place. There is
+ * no Add button: the normal catalog remains the only purchase path, and the
+ * list is one hop deep because the next hop lives on the dependent's own page.
+ */
+function FeatLeadsTo({ feat, fx }: { feat: Feat; fx: FeatRenderContext }) {
+  const [open, setOpen] = useState(false);
+  const dependents = fx.dependents.get(feat.id);
+  if (!dependents || dependents.length === 0) return null;
+
+  return (
+    <details className="feat-leads-to" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>Leads to ({dependents.length})</summary>
+      {open ? (
+        <ul className="feat-leads-to-list">
+          {dependents.map((dependent) => {
+            const res = fx.prereqMap.get(dependent.id);
+            const owned = fx.selected.has(dependent.id);
+            const granted = !owned && fx.grantedIds.has(dependent.id);
+            const status = dependentStatus(res, owned, granted);
+            return (
+              <li key={dependent.id}>
+                <details className="feat-leads-to-item">
+                  <summary>
+                    <span className="feat-leads-to-name">{dependent.name}</span>
+                    <span className={`feat-leads-to-status is-${status.kind}`}>{status.text}</span>
+                  </summary>
+                  {res ? <PrereqChecklist res={res} /> : null}
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </details>
   );
 }
 
@@ -434,6 +486,7 @@ export function FeatEntry({
                   />
                 )}
                 {idx === 0 ? prereqBlock : null}
+                {idx === 0 ? <FeatLeadsTo feat={feat} fx={fx} /> : null}
                 {idx === 0 &&
                   featContextNotes(feat.name).map((n, i) => <RulesNote key={i} text={n.text} />)}
                 {idx === 0 && description ? <FeatureDescription html={description} /> : null}
@@ -557,6 +610,7 @@ export function FeatEntry({
           />
         )}
         {prereqBlock}
+        {isSel ? <FeatLeadsTo feat={feat} fx={fx} /> : null}
         {featContextNotes(feat.name).map((n, i) => (
           <RulesNote key={i} text={n.text} />
         ))}
