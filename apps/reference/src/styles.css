@@ -687,10 +687,6 @@ code {
   margin: 0 0 14px;
 }
 
-.spell-summon-link {
-  font-size: 0.75rem;
-}
-
 @media (max-width: 640px), (pointer: coarse) {
   .spell-summon-link {
     min-height: 44px;
