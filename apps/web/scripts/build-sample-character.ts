@@ -139,12 +139,10 @@ for (const name of ["Cure Moderate Wounds", "Align Weapon"]) {
 for (const name of ["Cure Serious Wounds", "Dispel Magic"]) {
   doc = prepareSpell(doc, spellId(ref, name));
 }
+// One domain slot per spell level, filled from either domain.
 doc = prepareDomainSpell(doc, spellId(ref, "Magic Weapon")); // War, L1
-doc = prepareDomainSpell(doc, spellId(ref, "Enlarge Person")); // Strength, L1
-doc = prepareDomainSpell(doc, spellId(ref, "Spiritual Weapon")); // War, L2
 doc = prepareDomainSpell(doc, spellId(ref, "Bull's Strength")); // Strength, L2
 doc = prepareDomainSpell(doc, spellId(ref, "Magic Vestment")); // War, L3
-doc = prepareDomainSpell(doc, spellId(ref, "Magic Vestment")); // Strength, L3 (same spell, separate domain slot)
 
 // Mark a couple already cast, so the tracker opens mid-adventuring-day rather
 // than freshly rested.
@@ -158,7 +156,8 @@ doc = prepareDomainSpell(doc, spellId(ref, "Magic Vestment")); // Strength, L3 (
   };
   expendFirst(spellId(ref, "Cure Light Wounds"));
   expendFirst(spellId(ref, "Bless"));
-  expendFirst(spellId(ref, "Magic Weapon"), "domain");
+  // Its active buff below is the cast, so the domain slot is already spent.
+  expendFirst(spellId(ref, "Bull's Strength"), "domain");
 }
 
 // Fixed instanceIds for the same reason `updatedAt` is pinned below: this
