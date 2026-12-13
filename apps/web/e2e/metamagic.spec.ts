@@ -61,12 +61,12 @@ async function pickClass(page: Page, className: string) {
 
 /**
  * Class levels render as a read-only stepper (no fillable input), so levelling
- * means clicking that row's own increment `times` times.
+ * means clicking that row's own Increase button `times` times.
  */
 async function levelUp(page: Page, scope: Locator, className: string, times: number) {
   const stepper = scope.locator(".stepper").filter({ has: page.getByLabel(`${className} level`) });
   for (let i = 0; i < times; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: `Increase ${className} level` }).click();
   }
 }
 
@@ -207,7 +207,7 @@ test("empowering a prepared spell re-buckets it two slot levels up", async ({ pa
   );
 
   // Cast takes the empowered copy's own slot and leaves the plain one ready.
-  await variant.getByRole("button", { name: "Cast", exact: true }).click();
+  await variant.getByRole("button", { name: "Cast Magic Missile (Empower Spell)" }).click();
   await expect(variant).toHaveClass(/is-expended/);
   await expect(plain).not.toHaveClass(/is-expended/);
   await expect(levelSection(spells, page, "Level 3").locator(".prep-count")).toContainText(
@@ -261,7 +261,7 @@ test("extending a spontaneous cast spends the higher slot until Magical Lineage 
   await expect(level2.locator(".prep-count")).toContainText("3/3 remaining");
 
   const row = spellRow(level1, page, "Mage Armor");
-  const cast = row.getByRole("button", { name: "Cast", exact: true });
+  const cast = row.getByRole("button", { name: "Cast Mage Armor" });
   await expect(cast).toHaveAttribute("title", "Cast Mage Armor (spend 1 level-1 slot)");
   const castingTime = row.locator(".spell-strip .spell-chip").first();
   await expect(castingTime).toHaveText("Standard action");
@@ -349,7 +349,7 @@ test("a magus empowers one spell a day from the arcanum, not a higher slot", asy
   // Casting is the Cast tab's job; the free application armed here still applies.
   await spells.getByRole("tab", { name: "Cast" }).click();
   const castRow = spellRow(levelSection(spells, page, "Level 1"), page, "Shocking Grasp");
-  await expect(castRow.getByRole("button", { name: "Cast", exact: true })).toHaveAttribute(
+  await expect(castRow.getByRole("button", { name: "Cast Shocking Grasp" })).toHaveAttribute(
     "title",
     "Cast Shocking Grasp with metamagic via Empowered Magic (spend 1 use)",
   );

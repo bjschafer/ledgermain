@@ -5275,7 +5275,9 @@ input[type="text"].saved-roll-name:focus {
 }
 
 .spell-mode-btn.is-active {
-  background: var(--gold-dim);
+  /* --gold-dim behind --ink is 3.6:1; darkening the fill clears 4.5:1 for
+     this 11px uppercase label while keeping the bronze active state. */
+  background: color-mix(in srgb, var(--gold-dim) 35%, var(--surface-2));
   border-color: var(--gold);
   color: var(--ink);
 }

@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-named-controls",
+    date: "2026-12-12",
+    title: "Buttons that say what they touch",
+    note: "For screen reader and voice control users, every stepper and repeated button now names its target: Increase Strength, Cast Divine Favor, Spend Channel Energy, Remove Bull's Strength. Identical stacks, copies and same-named pools are told apart in the name.",
+  },
+  {
     id: "2026-12-12-picker-panes",
     date: "2026-12-12",
     title: "Browse and Chosen on a phone",

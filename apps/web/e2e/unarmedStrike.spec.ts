@@ -28,9 +28,12 @@ function classesPanel(page: Page) {
 /** The class level is a read-only stepper: level up by clicking `+`. */
 async function levelUp(page: Page, to: number) {
   const classes = classesPanel(page);
-  const value = classes.getByLabel("Brawler level");
+  const value = classes.getByLabel("Brawler level", { exact: true });
   while (Number(await value.innerText()) < to) {
-    await classes.locator(".stepper").getByRole("button", { name: "increment" }).click();
+    await classes
+      .locator(".stepper")
+      .getByRole("button", { name: "Increase Brawler level" })
+      .click();
   }
 }
 

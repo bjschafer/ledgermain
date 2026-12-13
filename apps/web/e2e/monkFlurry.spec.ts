@@ -31,9 +31,12 @@ async function monk(page: Page, level: number) {
   const classes = panel(page, "Classes");
   await expect(classes).toBeVisible({ timeout: 15_000 });
   await classes.getByRole("button", { name: "Monk (Unchained)", exact: true }).click();
-  const value = classes.getByLabel("Monk (Unchained) level");
+  const value = classes.getByLabel("Monk (Unchained) level", { exact: true });
   while (Number(await value.innerText()) < level) {
-    await classes.locator(".stepper").getByRole("button", { name: "increment" }).click();
+    await classes
+      .locator(".stepper")
+      .getByRole("button", { name: "Increase Monk (Unchained) level" })
+      .click();
   }
 
   const weapons = panel(page, "Weapons");

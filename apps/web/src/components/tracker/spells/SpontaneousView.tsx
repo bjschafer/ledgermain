@@ -324,7 +324,11 @@ export function SpontaneousView({
                     key={i}
                     type="button"
                     className={`spontaneous-pip${i < used ? " is-used" : ""}`}
-                    aria-label={i < used ? `restore slot ${i + 1}` : `slot ${i + 1} available`}
+                    aria-label={
+                      i < used
+                        ? `restore slot ${i + 1} at level ${level}`
+                        : `slot ${i + 1} at level ${level} available`
+                    }
                     title={i < used ? "Click to restore slot (undo cast)" : "Slot available"}
                     onClick={() => {
                       if (i < used) {
@@ -430,6 +434,7 @@ export function SpontaneousView({
                             />
                           )}
                           <TipButton
+                            aria-label={`Cast ${sp.name}`}
                             className="pick-btn remove prep-cast"
                             disabled={castExhausted}
                             disabledReason={`No level-${castLevel} slots remaining`}

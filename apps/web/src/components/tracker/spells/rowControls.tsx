@@ -518,6 +518,7 @@ export function ConversionCastMenu({
   casterTag,
   index,
   maxLevel,
+  spellName,
 }: {
   doc: CharacterDoc;
   refData: RefData;
@@ -525,6 +526,8 @@ export function ConversionCastMenu({
   casterTag: string;
   index: number;
   maxLevel: number;
+  /** The prepared spell this menu would replace, for its accessible name. */
+  spellName: string;
 }) {
   const options = useMemo(
     () => spontaneousConversionOptions(doc, refData, casterTag, maxLevel),
@@ -539,6 +542,7 @@ export function ConversionCastMenu({
     <details className="conversion-cast-menu">
       <summary
         className="pick-btn conversion-cast-summary"
+        aria-label={`${summaryLabel.replace("⇄ ", "")} for ${spellName}`}
         title="Spontaneous Casting exception: lose this prepared spell to cast one of these instead, of the same level or lower."
       >
         {summaryLabel}

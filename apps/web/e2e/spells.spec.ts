@@ -351,14 +351,14 @@ test("a buff that spends a slot says Cast on self, and ending it never refunds t
   // Spending a slot is spelled out on the button, apart from the plain Cast.
   const self = row.getByRole("button", { name: "Cast on self: Divine Favor" });
   await expect(self).toHaveText("Cast on self");
-  await expect(row.getByRole("button", { name: "Cast", exact: true })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Cast Divine Favor" })).toBeVisible();
   await expect(row).not.toHaveClass(/is-expended/);
 
   // One tap: the slot is spent and the effect is on.
   // aria-disabled, not disabled: tapping explains why and does nothing else.
   await self.click({ force: true });
   await expect(row).toHaveClass(/is-expended/);
-  await expect(row.getByRole("button", { name: "Recover", exact: true })).toBeVisible();
+  await expect(row.getByRole("button", { name: "Recover Divine Favor" })).toBeVisible();
   const end = row.getByRole("button", { name: "End buff: Divine Favor" });
   await expect(end).toHaveText("End buff");
 
@@ -370,7 +370,7 @@ test("a buff that spends a slot says Cast on self, and ending it never refunds t
   await expect(reapply).toHaveText("Apply");
   await reapply.click();
   await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toBeVisible();
-  await expect(row.getByRole("button", { name: "Recover", exact: true })).toHaveCount(1);
+  await expect(row.getByRole("button", { name: "Recover Divine Favor" })).toHaveCount(1);
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
@@ -381,7 +381,7 @@ test("a plain Cast spends the slot without applying the buff", async ({ page }) 
   const { rowFor } = await gotoKordrekSpells(page);
   const row = rowFor("Divine Favor");
 
-  await row.getByRole("button", { name: "Cast", exact: true }).click();
+  await row.getByRole("button", { name: "Cast Divine Favor" }).click();
   await expect(row).toHaveClass(/is-expended/);
   await expect(row.getByRole("button", { name: "End buff: Divine Favor" })).toHaveCount(0);
   await expect(row.getByRole("button", { name: "Apply: Divine Favor" })).toBeVisible();
@@ -446,7 +446,7 @@ test("a spontaneous caster with no slots left can still see, but not use, Cast o
     .locator("section.prep-level")
     .filter({ has: page.locator(".prep-head-label", { hasText: /^Level 1$/ }) });
   const row = level1.locator(".prep-row").filter({ hasText: "Mage Armor" });
-  const cast = row.getByRole("button", { name: "Cast", exact: true });
+  const cast = row.getByRole("button", { name: "Cast Mage Armor" });
   const self = row.getByRole("button", { name: "Cast on self: Mage Armor" });
 
   // Spend every level-1 slot with plain casts.
@@ -492,7 +492,7 @@ test("identical prepared copies read as one row with a ready count", async ({ pa
   await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · ready/]);
 
   // Group Cast takes the ready copy; the row then offers Recover for the group.
-  await row.getByRole("button", { name: "Cast", exact: true }).click();
+  await row.getByRole("button", { name: "Cast Cure Light Wounds" }).click();
   await expect(count).toHaveText(/0\/2 ready/);
   await expect(row).toHaveClass(/is-expended/);
   await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · cast/]);
@@ -500,8 +500,11 @@ test("identical prepared copies read as one row with a ready count", async ({ pa
   // Recover asks twice, and brings back exactly the copy it was pressed on.
   const second = copies.getByRole("button", { name: "Recover copy 2 of Cure Light Wounds" });
   await second.click();
-  await expect(second).toHaveText("Confirm?");
-  await second.click();
+  const confirm = copies.getByRole("button", {
+    name: "Confirm recover copy 2 of Cure Light Wounds",
+  });
+  await expect(confirm).toHaveText("Confirm?");
+  await confirm.click();
   await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · ready/]);
   await expect(count).toHaveText(/1\/2 ready/);
 

@@ -62,6 +62,20 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
 
   const { spend, restore } = itemActions(update);
 
+  // Two stacks can share a display name (same potion bought at a different
+  // price); the stack number keeps their Use/Add buttons apart.
+  const nameCounts = new Map<string, number>();
+  for (const item of items) nameCounts.set(item.name, (nameCounts.get(item.name) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  const spokenNames = new Map<number, string>();
+  for (const item of items) {
+    const n = (seen.get(item.name) ?? 0) + 1;
+    seen.set(item.name, n);
+    if ((nameCounts.get(item.name) ?? 0) > 1) {
+      spokenNames.set(item.index, `${item.name} (stack ${n})`);
+    }
+  }
+
   return (
     <Panel title="Items" icon={<BagIcon />} storageKey="panel:Items">
       {items.length === 0 ? (
@@ -100,7 +114,7 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
                   className="btn-ghost"
                   onClick={() => spend(item)}
                   disabled={item.left <= 0}
-                  aria-label={`use ${item.name}`}
+                  aria-label={`use ${spokenNames.get(item.index) ?? item.name}`}
                   title={item.track === "charges" ? "Use a charge" : "Use one"}
                 >
                   −
@@ -110,7 +124,7 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
                   className="btn-ghost"
                   onClick={() => restore(item)}
                   disabled={item.max != null && item.left >= item.max}
-                  aria-label={`${item.track === "charges" ? "restore" : "add"} ${item.name}`}
+                  aria-label={`${item.track === "charges" ? "restore" : "add"} ${spokenNames.get(item.index) ?? item.name}`}
                   title={item.track === "charges" ? "Restore a charge" : "Add one"}
                 >
                   +

@@ -32,9 +32,12 @@ async function swashbuckler(page: Page, level: number) {
   const classes = panel(page, "Classes");
   await expect(classes).toBeVisible({ timeout: 15_000 });
   await classes.getByRole("button", { name: "Swashbuckler", exact: true }).click();
-  const value = classes.getByLabel("Swashbuckler level");
+  const value = classes.getByLabel("Swashbuckler level", { exact: true });
   while (Number(await value.innerText()) < level) {
-    await classes.locator(".stepper").getByRole("button", { name: "increment" }).click();
+    await classes
+      .locator(".stepper")
+      .getByRole("button", { name: "Increase Swashbuckler level" })
+      .click();
   }
 
   const weapons = panel(page, "Weapons");

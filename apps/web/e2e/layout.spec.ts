@@ -249,9 +249,9 @@ for (const { width, textSize } of [
       .filter({ has: page.locator(".prep-name", { hasText: /^Divine Favor$/ }) })
       .first();
     await expect(row.getByRole("button", { name: "Cast on self: Divine Favor" })).toBeVisible();
-    await row.getByRole("button", { name: "Cast", exact: true }).click();
+    await row.getByRole("button", { name: "Cast Divine Favor" }).click();
     await audit("after cast");
-    await row.getByRole("button", { name: "Recover", exact: true }).click();
+    await row.getByRole("button", { name: "Recover Divine Favor" }).click();
     await audit("after recover");
 
     // The Prepare view carries the per-instance rows and the pickers.

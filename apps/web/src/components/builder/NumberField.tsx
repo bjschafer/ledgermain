@@ -19,7 +19,8 @@ type BaseProps = {
   placeholder?: string;
   /** Applied to the underlying `<input>` (e.g. `"num"` for the mono font). */
   className?: string;
-  "aria-label"?: string;
+  /** Names the input and both steppers ("Increase <label>" / "Decrease <label>"). */
+  "aria-label": string;
   /** Render the `−` / `+` buttons (default `true`). Set `false` for tight or ∞-semantic fields. */
   stepper?: boolean;
   /** Disable the entire field. */
@@ -195,7 +196,7 @@ export function NumberField(props: NumberFieldProps) {
     <span className={block ? "stepper stepper-block" : "stepper"}>
       <button
         type="button"
-        aria-label="decrement"
+        aria-label={`Decrease ${ariaLabel}`}
         disabled={disabled || minusDisabled || (min != null && (value ?? min) <= min)}
         onClick={() => bump(-step)}
       >
@@ -204,7 +205,7 @@ export function NumberField(props: NumberFieldProps) {
       {display}
       <button
         type="button"
-        aria-label="increment"
+        aria-label={`Increase ${ariaLabel}`}
         disabled={disabled || plusDisabled || (max != null && (value ?? min ?? 0) >= max)}
         onClick={() => bump(step)}
       >

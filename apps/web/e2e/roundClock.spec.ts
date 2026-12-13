@@ -100,10 +100,10 @@ test("the round controls stay inside the Buffs panel with extra-large text", asy
     expect(spills, `${width}px`).toEqual([]);
   }
 
-  // The increment button sits at the row's end, where clipping lands first;
+  // The Increase button sits at the row's end, where clipping lands first;
   // a real click must still reach it.
   await page.setViewportSize({ width: 320, height: 740 });
-  await control.getByRole("button", { name: "increment" }).click();
+  await control.getByRole("button", { name: "Increase Rounds per advance" }).click();
   await expect(step).toHaveValue("11");
 });
 

@@ -43,7 +43,7 @@ test("a kineticist's air blast choice decides which air+water composite blast un
     has: page.getByLabel("Kineticist level"),
   });
   for (let i = 0; i < 6; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: "Increase Kineticist level" }).click();
   }
 
   const focus = page.locator(".subsection", {

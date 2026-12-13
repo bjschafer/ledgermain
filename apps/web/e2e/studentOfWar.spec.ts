@@ -40,12 +40,12 @@ function pickRow(scope: Locator, page: Page, name: string) {
 
 /**
  * Class levels render as a read-only stepper (no fillable input), so levelling
- * means clicking that row's own increment `times` times.
+ * means clicking that row's own Increase button `times` times.
  */
 async function levelUp(page: Page, scope: Locator, className: string, times: number) {
   const stepper = scope.locator(".stepper").filter({ has: page.getByLabel(`${className} level`) });
   for (let i = 0; i < times; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: `Increase ${className} level` }).click();
   }
 }
 
@@ -85,8 +85,8 @@ test("Student of War gates on entry, grants a chosen class skill, and substitute
     ["INT base score", "20"],
     ["DEX base score", "14"],
   ] as const) {
-    await abilities.getByLabel(label).fill(score);
-    await abilities.getByLabel(label).press("Enter");
+    await abilities.getByLabel(label, { exact: true }).fill(score);
+    await abilities.getByLabel(label, { exact: true }).press("Enter");
   }
 
   // Fighter 5 clears BAB +5 — but the feat requirements are still unmet, so the

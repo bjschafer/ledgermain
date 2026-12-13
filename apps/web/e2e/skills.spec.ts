@@ -51,8 +51,8 @@ test("a rank spent in the manager lands in the panel's summary", async ({ page }
   await expect(dialog).toBeVisible();
 
   const stealth = skillRow(dialog, page, "Stealth");
-  await stealth.getByLabel("Stealth ranks").fill("1");
-  await stealth.getByLabel("Stealth ranks").blur();
+  await stealth.getByLabel("Stealth ranks", { exact: true }).fill("1");
+  await stealth.getByLabel("Stealth ranks", { exact: true }).blur();
 
   // Budget in the header decrements as ranks are spent.
   await expect(dialog.locator(".dialog-subtitle")).toContainText("1");
@@ -89,14 +89,14 @@ test("the Background Skills variant splits the panel into two rank pools", async
   const dialog = page.getByRole("dialog");
   const appraise = skillRow(dialog, page, "Appraise");
   await expect(appraise).toContainText("background");
-  await appraise.getByLabel("Appraise ranks").fill("1");
-  await appraise.getByLabel("Appraise ranks").blur();
+  await appraise.getByLabel("Appraise ranks", { exact: true }).fill("1");
+  await appraise.getByLabel("Appraise ranks", { exact: true }).blur();
   await expect(dialog.locator(".dialog-subtitle")).toContainText("background 1 / 2");
 
   // Stealth is an adventuring skill and leaves the background pool alone.
   const stealth = skillRow(dialog, page, "Stealth");
-  await stealth.getByLabel("Stealth ranks").fill("1");
-  await stealth.getByLabel("Stealth ranks").blur();
+  await stealth.getByLabel("Stealth ranks", { exact: true }).fill("1");
+  await stealth.getByLabel("Stealth ranks", { exact: true }).blur();
   await expect(dialog.locator(".dialog-subtitle")).toContainText("ranks 1 / 8");
   await expect(dialog.locator(".dialog-subtitle")).toContainText("background 1 / 2");
 

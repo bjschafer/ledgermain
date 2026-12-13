@@ -28,9 +28,9 @@ async function rogueWithDagger(page: Page, level: number) {
   const classes = panel(page, "Classes");
   await expect(classes).toBeVisible({ timeout: 15_000 });
   await classes.getByRole("button", { name: "Rogue", exact: true }).click();
-  const value = classes.getByLabel("Rogue level");
+  const value = classes.getByLabel("Rogue level", { exact: true });
   while (Number(await value.innerText()) < level) {
-    await classes.locator(".stepper").getByRole("button", { name: "increment" }).click();
+    await classes.locator(".stepper").getByRole("button", { name: "Increase Rogue level" }).click();
   }
   const weapons = panel(page, "Weapons");
   await weapons.scrollIntoViewIfNeeded();

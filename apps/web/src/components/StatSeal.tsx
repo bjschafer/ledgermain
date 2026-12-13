@@ -45,6 +45,7 @@ export function StatSeal({
   numericValue,
   copy,
   situationalNotes,
+  ariaLabel,
 }: {
   label: string;
   value: string | number;
@@ -74,6 +75,12 @@ export function StatSeal({
   numericValue?: number;
   /** Hand-apply reminders from active sources that modify this stat. */
   situationalNotes?: SituationalNote[];
+  /**
+   * Names the expand button when the visible label repeats across a list
+   * (two weapons both reading "Attack"). The visible label and value must stay
+   * in this name for speech control.
+   */
+  ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -137,6 +144,7 @@ export function StatSeal({
           type="button"
           className={sealClass}
           data-expandable="true"
+          aria-label={ariaLabel}
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}

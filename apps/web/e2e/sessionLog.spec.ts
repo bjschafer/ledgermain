@@ -44,8 +44,8 @@ async function levelUpFighter(page: Page) {
   const classes = page.locator(".panel", { hasText: "Classes" }).first();
   await classes.getByRole("button", { name: "Fighter", exact: true }).click();
   // The class-level field is stepper-only (NumberField `readOnly`), so 2nd
-  // level is a click on its increment.
-  await classes.getByRole("button", { name: "increment" }).first().click();
+  // level is a click on its Increase button.
+  await classes.getByRole("button", { name: "Increase Fighter level" }).first().click();
 }
 
 const logRows = (page: Page) => page.locator(".session-log-row");
@@ -234,7 +234,7 @@ test("the log records more than hit points, and a rest writes one line for the w
   // Afflictions ships collapsed (`defaultCollapsed`).
   const caret = afflictions.locator(".panel-caret-btn");
   if ((await caret.getAttribute("aria-expanded")) === "false") await caret.click();
-  await afflictions.getByLabel("Points").fill("4");
+  await afflictions.getByLabel("Points", { exact: true }).fill("4");
   await afflictions.getByRole("button", { name: "Add 4 Strength damage" }).click();
 
   await page.locator("#play-log").scrollIntoViewIfNeeded();

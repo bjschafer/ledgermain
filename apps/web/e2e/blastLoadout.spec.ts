@@ -47,7 +47,7 @@ test("an infusion loaded in the tracker rewrites the blast line, and clearing it
     has: page.getByLabel("Kineticist level"),
   });
   for (let i = 0; i < 3; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: "Increase Kineticist level" }).click();
   }
 
   const focus = page.locator(".subsection", {

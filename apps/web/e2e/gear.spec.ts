@@ -28,7 +28,7 @@ test("a wand's charge cap and spent charges are editable after creation", async 
 
   await row.getByRole("button", { name: /^Edit/ }).click();
   await panel.getByLabel("Max charges").fill("50");
-  await panel.getByLabel("Charges used").fill("3");
+  await panel.getByLabel("Charges used", { exact: true }).fill("3");
   await panel.getByRole("button", { name: "Save changes" }).click();
 
   await expect(row.locator(".gear-charges")).toContainText("charges: 47/50");
@@ -58,7 +58,7 @@ test("adding a class kit expands it into the gear it packs", async ({ page }) =>
 test("buying the same potion twice stacks the row and pays for both", async ({ page }) => {
   const panel = await gotoGear(page);
 
-  await panel.getByLabel("gp (coins)").fill("1000");
+  await panel.getByLabel("gp (coins)", { exact: true }).fill("1000");
 
   await panel.getByRole("button", { name: "Potion / scroll / wand", exact: true }).click();
   const picker = panel.locator(".gear-picker");
@@ -79,21 +79,25 @@ test("buying the same potion twice stacks the row and pays for both", async ({ p
   await buyCureModerate();
   const row = panel.locator(".gear-row", { hasText: "Potion of Cure Moderate Wounds" });
   await expect(row).toHaveCount(1);
-  await expect(row.getByLabel("Potion of Cure Moderate Wounds quantity")).toHaveValue("1");
-  await expect(panel.getByLabel("gp (coins)")).toHaveValue("700");
+  await expect(
+    row.getByLabel("Potion of Cure Moderate Wounds quantity", { exact: true }),
+  ).toHaveValue("1");
+  await expect(panel.getByLabel("gp (coins)", { exact: true })).toHaveValue("700");
 
   await panel.getByRole("button", { name: "Potion / scroll / wand", exact: true }).click();
   await buyCureModerate();
 
   // The second one joins the first rather than opening its own row.
   await expect(row).toHaveCount(1);
-  await expect(row.getByLabel("Potion of Cure Moderate Wounds quantity")).toHaveValue("2");
-  await expect(panel.getByLabel("gp (coins)")).toHaveValue("400");
+  await expect(
+    row.getByLabel("Potion of Cure Moderate Wounds quantity", { exact: true }),
+  ).toHaveValue("2");
+  await expect(panel.getByLabel("gp (coins)", { exact: true })).toHaveValue("400");
 });
 
 test("every add flow offers the same purchase, sharing one toggle", async ({ page }) => {
   const panel = await gotoGear(page);
-  await panel.getByLabel("gp (coins)").fill("500");
+  await panel.getByLabel("gp (coins)", { exact: true }).fill("500");
 
   // The toggle is ticked once, in the item picker.
   await panel.getByRole("button", { name: "Magic item", exact: true }).click();
@@ -106,7 +110,7 @@ test("every add flow offers the same purchase, sharing one toggle", async ({ pag
     .first();
   await expect(flask).toContainText("20 gp");
   await flask.getByRole("button", { name: "Buy" }).click();
-  await expect(panel.getByLabel("gp (coins)")).toHaveValue("480");
+  await expect(panel.getByLabel("gp (coins)", { exact: true })).toHaveValue("480");
 
   // ...and is still on in the armor picker, which prices the suit it is
   // configured to build: masterwork studded leather is 25 + 150 gp.
@@ -121,7 +125,7 @@ test("every add flow offers the same purchase, sharing one toggle", async ({ pag
     .first();
   await expect(suit).toContainText("175 gp");
   await suit.getByRole("button", { name: "Buy" }).click();
-  await expect(panel.getByLabel("gp (coins)")).toHaveValue("305");
+  await expect(panel.getByLabel("gp (coins)", { exact: true })).toHaveValue("305");
 
   // A second flask joins the first rather than opening a second row.
   await panel.getByRole("button", { name: "Magic item", exact: true }).click();
@@ -137,8 +141,8 @@ test("every add flow offers the same purchase, sharing one toggle", async ({ pag
     .click();
   const flaskRow = panel.locator(".gear-row", { hasText: "Alchemist's Fire" });
   await expect(flaskRow).toHaveCount(1);
-  await expect(flaskRow.getByLabel("Alchemist's Fire quantity")).toHaveValue("2");
-  await expect(panel.getByLabel("gp (coins)")).toHaveValue("285");
+  await expect(flaskRow.getByLabel("Alchemist's Fire quantity", { exact: true })).toHaveValue("2");
+  await expect(panel.getByLabel("gp (coins)", { exact: true })).toHaveValue("285");
 });
 
 test("a potion bought on Build is drunk from the Play tab", async ({ page }) => {
@@ -158,7 +162,7 @@ test("a potion bought on Build is drunk from the Play tab", async ({ page }) => 
   }
   await addPotion();
   await addPotion();
-  await expect(panel.getByLabel(`${name} quantity`)).toHaveValue("2");
+  await expect(panel.getByLabel(`${name} quantity`, { exact: true })).toHaveValue("2");
 
   await page.getByRole("tab", { name: "Play" }).click();
   const items = page.locator(".panel", { has: page.getByRole("heading", { name: "Items" }) });
@@ -170,5 +174,5 @@ test("a potion bought on Build is drunk from the Play tab", async ({ page }) => 
   await expect(page.getByText(`Used ${name} (1 left)`)).toBeVisible();
 
   await page.getByRole("tab", { name: /^Build/ }).click();
-  await expect(panel.getByLabel(`${name} quantity`)).toHaveValue("1");
+  await expect(panel.getByLabel(`${name} quantity`, { exact: true })).toHaveValue("1");
 });

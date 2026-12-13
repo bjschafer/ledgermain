@@ -38,7 +38,7 @@ async function takeScribeScroll(page: Page) {
   await classes.getByRole("button", { name: "Cleric", exact: true }).click();
   const stepper = classes.locator(".stepper").filter({ has: page.getByLabel("Cleric level") });
   for (let i = 0; i < 4; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: "Increase Cleric level" }).click();
   }
 
   const feats = page.locator(".panel").filter({

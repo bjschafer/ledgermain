@@ -647,6 +647,7 @@ export function Sheet({
               const dmgStr =
                 [atk.damageDice, bonusStr].filter(Boolean).join("") ||
                 signed(atk.damageBonus.total);
+              const attackStr = signedSequence(atk.attack.total, atk.attack.iteratives);
               // build.weapons is untouched by baselineSheet's live-only strip, so
               // the attacks array lines up index-for-index with `sheet.attacks`.
               const baseAtk = baseline.attacks[i];
@@ -669,7 +670,8 @@ export function Sheet({
                   <div className="weapon-attack-stats">
                     <StatSeal
                       label="Attack"
-                      value={signedSequence(atk.attack.total, atk.attack.iteratives)}
+                      value={attackStr}
+                      ariaLabel={`${atk.name} Attack ${attackStr}`}
                       components={atk.attack.components}
                       provTitle={`${atk.name} attack`}
                       className="seal--compact"
@@ -684,6 +686,7 @@ export function Sheet({
                     <StatSeal
                       label="Dmg"
                       value={dmgStr}
+                      ariaLabel={`${atk.name} Dmg ${dmgStr}`}
                       components={
                         atk.damageBonus.components.length > 0
                           ? atk.damageBonus.components
@@ -829,6 +832,7 @@ export function Sheet({
                     <StatSeal
                       label="Attack"
                       value={signed(atk.attackBonus)}
+                      ariaLabel={`${naturalAttackName(atk)} Attack ${signed(atk.attackBonus)}`}
                       components={atk.attackComponents}
                       provTitle={`${atk.name} attack`}
                       className="seal--compact"
@@ -843,6 +847,7 @@ export function Sheet({
                     <StatSeal
                       label="Dmg"
                       value={dmgStr}
+                      ariaLabel={`${naturalAttackName(atk)} Dmg ${dmgStr}`}
                       components={
                         atk.damageComponents.length > 0 ? atk.damageComponents : undefined
                       }
@@ -936,6 +941,7 @@ export function Sheet({
                     <StatSeal
                       label={blast.touch ? "Touch Atk" : "Attack"}
                       value={signed(blast.attack.total)}
+                      ariaLabel={`${blast.name} ${blast.touch ? "Touch Atk" : "Attack"} ${signed(blast.attack.total)}`}
                       components={blast.attack.components}
                       provTitle={`${blast.name} attack`}
                       className="seal--compact"
@@ -950,6 +956,7 @@ export function Sheet({
                     <StatSeal
                       label="Dmg"
                       value={dmgStr}
+                      ariaLabel={`${blast.name} Dmg ${dmgStr}`}
                       components={blast.damageBonus.components}
                       provTitle={`${blast.name} damage`}
                       className="seal--compact"

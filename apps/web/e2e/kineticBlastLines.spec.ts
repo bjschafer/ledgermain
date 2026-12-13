@@ -44,7 +44,7 @@ test("blast lines land on the sheet, and burn raises them while costing hit poin
     has: page.getByLabel("Kineticist level"),
   });
   for (let i = 0; i < 3; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: "Increase Kineticist level" }).click();
   }
 
   const focus = page.locator(".subsection", {

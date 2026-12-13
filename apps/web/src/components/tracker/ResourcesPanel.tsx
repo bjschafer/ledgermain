@@ -77,6 +77,12 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
   // derived (they rest and sync like any pool), just not rendered twice.
   const slaClaimed = slaClaimedPoolIds(sheet.spellLikeAbilities);
   const visiblePools = derived.filter((pool) => !slaClaimed.has(pool.id));
+  // A multiclass character can carry two pools with the same display name
+  // (cleric and paladin Channel Energy); the class tag keeps their actions apart.
+  const poolNameCounts = new Map<string, number>();
+  for (const pool of visiblePools) {
+    poolNameCounts.set(pool.name, (poolNameCounts.get(pool.name) ?? 0) + 1);
+  }
   // An item pool outlives unequipping the item, so swapping boots can't
   // refill it; it just isn't shown until the item is back on.
   const manualEntries = Object.entries(doc.live.resources).filter(
@@ -127,6 +133,11 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
               <div key={pool.id} className="res-group">
                 <ResourceRow
                   name={pool.name}
+                  spokenName={
+                    (poolNameCounts.get(pool.name) ?? 0) > 1
+                      ? `${pool.name} (${pool.classTag})`
+                      : undefined
+                  }
                   sub={poolCadenceLabel(pool.per)}
                   detail={pool.detail}
                   description={
@@ -235,7 +246,7 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
           min={0}
           commitOnChange
           onCommit={(n) => setPoolMax(n)}
-          aria-label="Max"
+          aria-label="New pool max"
         />
         <button
           type="button"
@@ -254,6 +265,7 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
 
 function ResourceRow({
   name,
+  spokenName,
   sub,
   detail,
   description,
@@ -273,6 +285,8 @@ function ResourceRow({
   pin,
 }: {
   name: string;
+  /** Disambiguates action names when another pool shares this display name. */
+  spokenName?: string;
   /** Short cadence label ("per day", "manual"), rendered as a chip beside the name. Null for none. */
   sub: string | null;
   /**
@@ -309,6 +323,7 @@ function ResourceRow({
       ? { refData, activeBuffs, update }
       : null;
   const hasBody = Boolean(detail || description || toggleCtx);
+  const actionName = spokenName ?? name;
   return (
     <div className="res-row pool-row">
       <div className="res-head">
@@ -330,7 +345,7 @@ function ResourceRow({
           className="btn-ghost"
           onClick={onDrain}
           disabled={left <= 0}
-          aria-label={`spend ${name}`}
+          aria-label={`spend ${actionName}`}
         >
           −
         </button>
@@ -339,7 +354,7 @@ function ResourceRow({
           className="btn-ghost"
           onClick={onRestore}
           disabled={left >= max}
-          aria-label={`restore ${name}`}
+          aria-label={`restore ${actionName}`}
         >
           +
         </button>
@@ -348,7 +363,7 @@ function ResourceRow({
             type="button"
             className="btn-ghost"
             onClick={onRemove}
-            aria-label={`remove ${name}`}
+            aria-label={`remove ${actionName}`}
           >
             ✕
           </button>
@@ -644,6 +659,7 @@ function ElementalDefensePanel({
               applyGrantedTempHp(d, setKineticistDefenseBurn(d, Math.min(v, ceiling)), refData),
             )
           }
+          aria-label="Burn spent here"
         />
         <span className="hint">
           of {burnHeld} held
@@ -786,6 +802,7 @@ function PhrenicAmplificationActionRow({
               className="pick-btn"
               disabled={left < (action.cost ?? 0)}
               onClick={() => onSpend(action.cost!)}
+              aria-label={`Spend ${action.cost} ${action.cost === 1 ? "point" : "points"} on ${action.name}`}
             >
               Spend {action.cost} {action.cost === 1 ? "point" : "points"}
             </button>
@@ -806,6 +823,7 @@ function PhrenicAmplificationActionRow({
                 className="pick-btn"
                 disabled={left < amount}
                 onClick={() => onSpend(amount)}
+                aria-label={`Spend ${action.name}`}
               >
                 Spend
               </button>
@@ -905,6 +923,7 @@ function ArcanistExploitActionRow({
               className="pick-btn"
               disabled={left < (action.cost ?? 0)}
               onClick={() => onSpend(action.cost!)}
+              aria-label={`Spend ${action.cost} ${action.cost === 1 ? "point" : "points"} on ${action.name}`}
             >
               Spend {action.cost} {action.cost === 1 ? "point" : "points"}
             </button>
@@ -925,6 +944,7 @@ function ArcanistExploitActionRow({
                 className="pick-btn"
                 disabled={left < amount}
                 onClick={() => onSpend(amount)}
+                aria-label={`Spend ${action.name}`}
               >
                 Spend
               </button>
@@ -994,6 +1014,7 @@ function MentalFocusInvestmentPanel({
               value={invested}
               min={0}
               onCommit={(v) => update((d) => setOccultistFocusInvested(d, tag, v))}
+              aria-label={`${school.name} focus invested`}
             />
           </div>
         );

@@ -62,6 +62,7 @@ function CastButton({
   env,
   index,
   plan,
+  spokenName,
   label = "Cast",
   copy,
 }: {
@@ -69,6 +70,8 @@ function CastButton({
   env: CastEnv;
   index: number;
   plan: FreeMetamagicPlan;
+  /** The spell (and metamagic variant) this button casts, for its accessible name. */
+  spokenName: string;
   label?: string;
   /** Set on an individual copy, which says which one in its accessible name. */
   copy?: number;
@@ -77,7 +80,7 @@ function CastButton({
     <button
       type="button"
       className="pick-btn remove prep-cast"
-      aria-label={copy === undefined ? undefined : `Cast copy ${copy} of ${group.name}`}
+      aria-label={copy === undefined ? `Cast ${spokenName}` : `Cast copy ${copy} of ${spokenName}`}
       title={freeMetamagicCastTitle(group.name, plan, undefined)}
       onClick={() => {
         const msg = freeMetamagicSpendMessage(plan);
@@ -92,25 +95,27 @@ function CastButton({
 
 /** Recover asks twice: a stray tap would hand back a slot the table already spent. */
 function RecoverButton({
-  group,
   env,
   index,
+  spokenName,
   confirming,
   setConfirming,
   copy,
 }: {
-  group: SpellGroup<PreparedRow>;
   env: CastEnv;
   index: number;
+  /** The spell (and metamagic variant) this button recovers, for its accessible name. */
+  spokenName: string;
   confirming: boolean;
   setConfirming: (confirming: boolean) => void;
   copy?: number;
 }) {
+  const target = copy === undefined ? spokenName : `copy ${copy} of ${spokenName}`;
   return (
     <button
       type="button"
       className={`pick-btn add prep-cast${confirming ? " prep-confirm" : ""}`}
-      aria-label={copy === undefined ? undefined : `Recover copy ${copy} of ${group.name}`}
+      aria-label={confirming ? `Confirm recover ${target}` : `Recover ${target}`}
       onClick={() => {
         if (confirming) {
           env.update((d) => setExpendedAt(d, index, false));
@@ -156,6 +161,9 @@ export function CastGroupRow({
   const mmNames = metamagicNames(applied);
   // A variant's own slot is the point of listing it apart from its plain spell.
   const label = nested ? mmNames : group.name;
+  // The plain spell plus the variant that changes which slot it spends, so two
+  // Cast buttons for one spell never share a name.
+  const spokenName = nested ? `${group.name} (${mmNames})` : group.name;
   const canArm = env.toggleArmed !== undefined && applied.length > 0;
 
   return (
@@ -220,6 +228,7 @@ export function CastGroupRow({
           )}
           {!atWill && nextReady !== undefined && (
             <ConversionCastMenu
+              spellName={spokenName}
               doc={env.doc}
               refData={env.refData}
               update={env.update}
@@ -231,12 +240,18 @@ export function CastGroupRow({
           {atWill ? (
             <span className="prep-atwill">at will</span>
           ) : nextReady !== undefined ? (
-            <CastButton group={group} env={env} index={nextReady} plan={plan} />
-          ) : (
-            <RecoverButton
+            <CastButton
               group={group}
               env={env}
+              index={nextReady}
+              plan={plan}
+              spokenName={spokenName}
+            />
+          ) : (
+            <RecoverButton
+              env={env}
               index={nextSpent!}
+              spokenName={spokenName}
               confirming={confirming === nextSpent}
               setConfirming={(c) => setConfirming(c ? nextSpent! : null)}
             />
@@ -254,15 +269,22 @@ export function CastGroupRow({
                 </span>
                 {spent ? (
                   <RecoverButton
-                    group={group}
                     env={env}
                     index={row.index}
+                    spokenName={spokenName}
                     confirming={confirming === row.index}
                     setConfirming={(c) => setConfirming(c ? row.index : null)}
                     copy={i + 1}
                   />
                 ) : (
-                  <CastButton group={group} env={env} index={row.index} plan={plan} copy={i + 1} />
+                  <CastButton
+                    group={group}
+                    env={env}
+                    index={row.index}
+                    plan={plan}
+                    spokenName={spokenName}
+                    copy={i + 1}
+                  />
                 )}
               </li>
             );

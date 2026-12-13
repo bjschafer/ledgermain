@@ -64,7 +64,7 @@ test("creating a homebrew race with a fixed +2 Str updates the sheet's Strength"
 
   await racePanel.getByLabel("Name").fill("Stoneborn");
   await racePanel.getByRole("button", { name: "Fixed modifiers" }).click();
-  const strMod = racePanel.getByLabel("STR modifier");
+  const strMod = racePanel.getByLabel("STR modifier", { exact: true });
   await strMod.fill("2");
   await strMod.press("Enter"); // commit before Create (NumberField commits on blur/Enter)
 
@@ -137,7 +137,7 @@ test("creating a custom ability adds it to the class-feature timeline and a use 
 
   await abilitiesPanel.getByLabel("Name").fill("Mark of the Storm Herald");
   await abilitiesPanel.getByLabel("Description").fill("Lightning answers you.");
-  const level = abilitiesPanel.getByLabel("Level gained");
+  const level = abilitiesPanel.getByLabel("Level gained", { exact: true });
   await level.fill("3");
   await level.press("Enter"); // NumberField commits on blur/Enter
   const uses = abilitiesPanel.getByLabel("Uses", { exact: true });
@@ -171,7 +171,7 @@ test("a typed-bonus row keeps its amount stepper clear of the Remove button", as
   await abilitiesPanel.getByRole("button", { name: "+ Add modifier" }).click();
 
   const row = abilitiesPanel.locator(".hb-change-row:not(.hb-change-head)");
-  const plus = await row.getByRole("button", { name: "increment" }).boundingBox();
+  const plus = await row.getByRole("button", { name: "Increase Bonus value" }).boundingBox();
   const remove = await row.getByRole("button", { name: "Remove" }).boundingBox();
   expect(plus && remove).toBeTruthy();
   expect(plus!.x + plus!.width).toBeLessThanOrEqual(remove!.x);

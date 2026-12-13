@@ -600,6 +600,7 @@ function BuffRow({
         type="button"
         className="btn-ghost"
         onClick={() => update((d) => removeBuff(d, buff.instanceId))}
+        aria-label={`Remove ${buff.element ? `${buff.name} (${buff.element})` : buff.name}`}
       >
         Remove
       </button>

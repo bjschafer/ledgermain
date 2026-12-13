@@ -43,7 +43,7 @@ test("burn spent on Shroud of Water raises armor class, and a rest gives it back
     has: page.getByLabel("Kineticist level"),
   });
   for (let i = 0; i < 5; i++) {
-    await stepper.getByRole("button", { name: "increment" }).click();
+    await stepper.getByRole("button", { name: "Increase Kineticist level" }).click();
   }
 
   const focus = page.locator(".subsection", {
@@ -65,13 +65,13 @@ test("burn spent on Shroud of Water raises armor class, and a rest gives it back
   await burnRow.getByRole("button", { name: "spend Burn" }).click();
   await burnRow.getByRole("button", { name: "spend Burn" }).click();
 
-  await defense.getByRole("button", { name: "increment" }).click();
+  await defense.getByRole("button", { name: "Increase Burn spent here" }).click();
   await expect(ac).toHaveText("16");
-  await defense.getByRole("button", { name: "increment" }).click();
+  await defense.getByRole("button", { name: "Increase Burn spent here" }).click();
   await expect(ac).toHaveText("17");
 
   // Cap is half the base (+2 here), so a third point does nothing at all.
-  await expect(defense.getByRole("button", { name: "increment" })).toBeDisabled();
+  await expect(defense.getByRole("button", { name: "Increase Burn spent here" })).toBeDisabled();
 
   // Reshaping it into a shield drops to the smaller base (+3, cap +1).
   await defense.locator("select").selectOption("shield");
