@@ -2,6 +2,11 @@ import type { Spell } from "@pf1/schema";
 import { useState } from "react";
 
 import {
+  commitCasterLevelEdit,
+  displayedCasterLevel,
+  startCasterLevelEdit,
+} from "../model/casterLevel.js";
+import {
   formatCastingTime,
   formatSpellCoverage,
   formatSpellComponents,
@@ -9,6 +14,8 @@ import {
   formatSpellRange,
   spellDamageParts,
 } from "../model/spellStats.js";
+import { loadStoredFeats } from "../model/summonFeatMemory.js";
+import { summonSpellHelper } from "../model/summonSpellLink.js";
 import { classLevels, joinDot, schoolName } from "../shared/format.js";
 import { Chip, Description, Row, Sources } from "./parts.js";
 
@@ -25,15 +32,6 @@ function saveText(spell: Spell): string | null {
   return null;
 }
 
-/**
- * The caster level a full caster first gets this spell at (1st level at CL 1,
- * 3rd at CL 5, …). It's the honest default for "what does this do when someone
- * casts it at me", and the input lets you dial in the actual caster.
- */
-function defaultCasterLevel(spell: Spell): number {
-  return Math.max(1, spell.level * 2 - 1);
-}
-
 /** `"yes (harmless)"` -> `"Yes (harmless)"` — matches the printed stat block's capitalization. */
 function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -46,7 +44,9 @@ export function SpellView({
   spell: Spell;
   classNames: Record<string, string>;
 }) {
-  const [cl, setCl] = useState(() => defaultCasterLevel(spell));
+  const [clEdit, setClEdit] = useState(() => startCasterLevelEdit(spell));
+  const cl = displayedCasterLevel(clEdit);
+  const helper = summonSpellHelper(spell.name, cl, loadStoredFeats());
 
   const damage = spellDamageParts(spell, cl);
   const save = saveText(spell);
@@ -80,11 +80,23 @@ export function SpellView({
           type="number"
           min={1}
           max={40}
-          value={cl}
-          onChange={(e) => setCl(Math.max(1, Number(e.target.value) || 1))}
+          value={clEdit.draft}
+          onChange={(e) => setClEdit((edit) => ({ ...edit, draft: e.target.value }))}
+          onBlur={() => setClEdit(commitCasterLevelEdit)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") setClEdit(commitCasterLevelEdit);
+          }}
         />
-        <span className="cl-hint">caster level — rescales range, duration, and damage</span>
+        <span className="cl-hint">caster level: rescales range, duration, and damage</span>
       </label>
+
+      {helper && (
+        <p className="spell-summon-row">
+          <a className="summon-level-link spell-summon-link" href={helper.href}>
+            Open the {helper.label} helper
+          </a>
+        </p>
+      )}
 
       <div className="rows">
         <Row label="Components">{formatSpellComponents(spell)}</Row>

@@ -60,6 +60,7 @@ import {
   type SummonListEntry,
   type SummonSpell,
 } from "../model/summonLists.js";
+import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
@@ -69,27 +70,6 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 
 function romanLevel(level: number): string {
   return ROMAN[level - 1] ?? String(level);
-}
-
-const STORAGE_KEY = "summon-feats";
-
-function loadStoredFeats(): string[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveStoredFeats(feats: string[]): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(feats));
-  } catch {
-    // Private browsing / blocked storage: feats just won't persist across visits.
-  }
 }
 
 const AUGMENT_SUMMONING_SLUG = AUGMENT_SUMMONING.key;

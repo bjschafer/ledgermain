@@ -10,6 +10,18 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-summon-from-spell",
+    date: "2026-12-12",
+    title: "Summon helper from the spell",
+    note: "Summon Monster and Summon Nature's Ally pages link straight to their level's summon helper, carrying the caster level you set and your remembered feats.",
+  },
+  {
+    id: "2026-12-12-caster-level-editing",
+    date: "2026-12-12",
+    title: "Caster level editing",
+    note: "Clearing the caster level box and typing a new number works as expected: range, duration and damage update once the number is valid, and the level settles when you leave the box or press Enter.",
+  },
+  {
     id: "2026-12-12-smite-charisma",
     date: "2026-12-12",
     title: "Smite and low Charisma",

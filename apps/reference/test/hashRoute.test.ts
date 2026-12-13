@@ -104,6 +104,17 @@ describe("parseHash", () => {
     expect(summonRoute(summonHref("sm", 5, { cl: 9 })).params.cl).toBe(9);
   });
 
+  it("round-trips the helper link a spell page builds", () => {
+    const href = summonHref("sna", 4, { cl: 8 });
+    expect(href).toBe("#/summon/sna/4?cl=8");
+    expect(parseHash(href)).toEqual({
+      kind: "summon",
+      spell: "sna",
+      level: 4,
+      params: { feats: [], template: undefined, creature: undefined, cl: 8, evo: [] },
+    });
+  });
+
   it("round-trips through summonHref", () => {
     const href = summonHref("sm", 5, {
       feats: ["augment-summoning"],

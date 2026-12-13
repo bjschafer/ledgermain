@@ -138,7 +138,8 @@ function DetailBody({
 }) {
   switch (collection) {
     case "spells":
-      return <SpellView spell={entry as Spell} classNames={classNames} />;
+      // Keyed so a caster-level edit belongs to the spell it was typed on.
+      return <SpellView key={entry.id} spell={entry as Spell} classNames={classNames} />;
     case "feats":
       return <FeatView feat={entry as Feat} />;
     case "weapons":

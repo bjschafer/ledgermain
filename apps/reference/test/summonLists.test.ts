@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { parseHash } from "../src/hooks/useHashRoute.js";
 import {
   ALTERNATIVE_SUMMONING_OPTIONS_SLUG,
   SUMMON_ALT_LIST_ORDER,
@@ -20,6 +21,7 @@ import {
   SUMMON_SPELL_LABEL,
   type SummonSpell,
 } from "../src/model/summonLists.js";
+import { summonSpellHelper } from "../src/model/summonSpellLink.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = join(here, "..");
@@ -29,6 +31,15 @@ const monsters = JSON.parse(readFileSync(join(dataDir, "monsters.json"), "utf8")
   string,
   unknown
 >;
+
+const spellRecords = Object.values(
+  JSON.parse(readFileSync(join(dataDir, "spells.json"), "utf8")) as Record<
+    string,
+    { name: string }
+  >,
+);
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"] as const;
 
 const SPELLS: readonly SummonSpell[] = ["sm", "sna"];
 
@@ -265,5 +276,78 @@ describe("SUMMON_ALT_LISTS (Summon Good/Neutral/Evil Monster, Alternative Summon
       "summon-neutral-monster",
       "summon-evil-monster",
     ]);
+  });
+});
+
+// Every canonical name, checked against the real vendored spell records rather
+// than a hand-written list, so a renamed or missing record fails here.
+const CANONICAL_SUMMON_NAMES = SPELLS.flatMap((list) =>
+  ROMAN.map((numeral) => `${SUMMON_SPELL_LABEL[list]} ${numeral}`),
+);
+
+describe("summonSpellHelper", () => {
+  it("links every canonical summoning spell record to its own helper at the displayed CL", () => {
+    const missing = CANONICAL_SUMMON_NAMES.filter(
+      (name) => !spellRecords.some((spell) => spell.name === name),
+    );
+    expect(missing).toEqual([]);
+
+    for (const [i, name] of CANONICAL_SUMMON_NAMES.entries()) {
+      const list = i < 9 ? "sm" : "sna";
+      const level = (i % 9) + 1;
+      expect(summonSpellHelper(name, 8, []), name).toEqual({
+        list,
+        level,
+        label: name,
+        href: `#/summon/${list}/${level}?cl=8`,
+      });
+    }
+  });
+
+  it("links no other spell record in the vendored data", () => {
+    const linked = spellRecords
+      .filter((spell) => summonSpellHelper(spell.name, 8, []) !== null)
+      .map((spell) => spell.name);
+    expect(new Set(linked)).toEqual(new Set(CANONICAL_SUMMON_NAMES));
+  });
+
+  it("accepts curly and straight apostrophes", () => {
+    expect(summonSpellHelper("Summon Nature's Ally IV", 8, [])?.href).toBe("#/summon/sna/4?cl=8");
+    expect(summonSpellHelper("Summon Nature’s Ally IV", 8, [])?.href).toBe("#/summon/sna/4?cl=8");
+    expect(summonSpellHelper("Summon Nature‘s Ally IX", 8, [])?.href).toBe("#/summon/sna/9?cl=8");
+  });
+
+  it("does not link similarly named spells", () => {
+    for (const name of [
+      "Summon Minor Monster",
+      "Summon Monster X",
+      "Summon Monster IIII",
+      "Summon Monster 3",
+      "Summon Monster III (greater)",
+      "Summon Monster",
+      "Summon Nature's Ally",
+      "Summon Giant Ally II",
+      "Summoner Conduit",
+    ]) {
+      expect(summonSpellHelper(name, 8, []), name).toBeNull();
+    }
+  });
+
+  it("carries the caster level, not the spell level, and no invented feats", () => {
+    const helper = summonSpellHelper("Summon Monster III", 8, []);
+    expect(helper?.href).toBe("#/summon/sm/3?cl=8");
+    expect(helper?.href).not.toContain("feats=");
+    expect(parseHash(helper?.href ?? "")).toMatchObject({
+      kind: "summon",
+      spell: "sm",
+      level: 3,
+      params: { cl: 8, feats: [] },
+    });
+    expect(summonSpellHelper("Summon Nature's Ally II", 7, [])?.href).toBe("#/summon/sna/2?cl=7");
+  });
+
+  it("keeps the reader's remembered feats, since any query makes the helper read feats from the URL", () => {
+    const href = summonSpellHelper("Summon Monster III", 8, ["augment-summoning"])?.href ?? "";
+    expect(parseHash(href)).toMatchObject({ params: { cl: 8, feats: ["augment-summoning"] } });
   });
 });
