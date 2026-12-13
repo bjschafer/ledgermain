@@ -9499,3 +9499,95 @@ button.prof-chip.damage-mode-chip {
   gap: 8px 12px;
   margin-top: 12px;
 }
+
+/* Pinned strip (Play) and the quiet Pin/Unpin buttons on the rows it mirrors */
+.pin-btn {
+  background: none;
+  border: 0;
+  padding: 2px 6px;
+  font-size: 0.6875rem;
+  color: var(--faint);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.pin-btn:hover,
+.pin-btn[aria-pressed="true"] {
+  color: var(--gold-dim-ink);
+}
+
+.res-btns .pin-btn {
+  width: auto;
+  align-self: center;
+}
+
+.pinned-cap {
+  padding: 4px 12px 0;
+}
+
+.pinned-row {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.pinned-row:last-child {
+  border-bottom: 0;
+}
+
+.pinned-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.pinned-name {
+  flex: 1 1 8rem;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.pinned-name .res-sub {
+  margin-left: 6px;
+}
+
+.pinned-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-left: auto;
+}
+
+.pinned-num {
+  white-space: nowrap;
+}
+
+.pinned-row.is-stale .pinned-name,
+.pinned-row.is-spent .pinned-name {
+  color: var(--faint);
+}
+
+.pinned-row .copy-btn--row {
+  opacity: 1;
+}
+
+.pinned-details {
+  margin-top: 6px;
+}
+
+.pinned-edit {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .pinned-edit .btn-ghost,
+  .pinned-remove {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+}

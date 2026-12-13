@@ -767,6 +767,13 @@ export interface CharacterDoc {
      */
     savedRolls?: SavedRoll[];
     /**
+     * The Play tab's Pinned strip: ordered references to things the player
+     * wants at hand. Pure references (never totals), so each re-resolves
+     * against the live sheet; a reference whose source is gone stays listed as
+     * unavailable until the player removes it. Absent = nothing pinned.
+     */
+    pins?: Pin[];
+    /**
      * A tracked familiar (PF1 arcane familiar) — independent of `arcaneBond`
      * above (which only models the Wizard class feature's master-SIDE bonus
      * choice between a familiar-kind and a bonded object). This field models
@@ -2709,6 +2716,32 @@ export interface AppliedMetamagic {
 }
 
 /**
+ * One entry of `build.pins`. Items carry a `pinId` stamped on the weapon or
+ * gear instance when first pinned, so identical items stay distinct and array
+ * shifts never retarget a pin. A spell pin names a variant (class, slot kind,
+ * metamagic) and matches any ready prepared copy.
+ */
+export type Pin = PinRef & {
+  /** The name at pin time, shown only if the source later disappears. */
+  label?: string;
+};
+
+/** What a {@link Pin} points at. */
+export type PinRef =
+  | { kind: "attack"; pinId: string }
+  | { kind: "consumable"; pinId: string }
+  | { kind: "resource"; key: string }
+  | { kind: "skill"; skillId: SkillId }
+  | { kind: "roll"; id: string }
+  | {
+      kind: "spell";
+      spellId: string;
+      classTag?: string;
+      slotKind?: "normal" | "domain" | "school";
+      metamagic?: string[];
+    };
+
+/**
  * A player-curated bookmark into one already-computed `DerivedSheet` number
  * (see `build.savedRolls`). `label` is user-editable display text, seeded
  * from the source's default name at add-time.
@@ -2960,6 +2993,8 @@ export interface ActiveBuff {
  * present (e.g. a named magical suit).
  */
 export interface ItemInstance {
+  /** Stable identity for a Play-tab pin, stamped when first pinned. Never copied to a duplicate. */
+  pinId?: string;
   /** Reference into RefData.items. Optional for purely mundane gear. */
   itemId?: string;
   /**
@@ -3110,6 +3145,8 @@ export interface WornArmor {
  * stored for display; the engine never rolls.
  */
 export interface WeaponInstance {
+  /** Stable identity for a Play-tab pin, stamped when first pinned. Never copied to a duplicate. */
+  pinId?: string;
   /** Display name (e.g. "Longsword +1"). */
   name: string;
   /**

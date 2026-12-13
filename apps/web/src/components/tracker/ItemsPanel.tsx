@@ -1,16 +1,10 @@
 import { FeatureDescription } from "../builder/ClassFeaturesList.js";
 import { Panel } from "../builder/Panel.js";
 import { BagIcon } from "../icons.js";
+import { PinToggle } from "./PinToggle.js";
+import { itemActions } from "./itemActions.js";
 import { ApplyBuffButton, type ApplyBuffWording } from "./spells/rowControls.js";
-import {
-  playItems,
-  restoreItem,
-  restoreItemLine,
-  selfUseLine,
-  spendItem,
-  spendItemLine,
-  type PlayItem,
-} from "../../model/playItems.js";
+import { playItems, selfUseLine, spendItem, type PlayItem } from "../../model/playItems.js";
 import { buffsForSpell } from "../../model/spellBuffs.js";
 import type { BuilderProps } from "../builder/types.js";
 
@@ -25,6 +19,37 @@ function selfUseWording(item: PlayItem): ApplyBuffWording {
   };
 }
 
+/** "Use on self" for a generated consumable whose spell has a buff; nothing otherwise. */
+export function ItemSelfUse({
+  item,
+  doc,
+  refData,
+  update,
+}: Pick<BuilderProps, "doc" | "refData" | "update"> & { item: PlayItem }) {
+  if (!item.castsSpell || buffsForSpell(item.castsSpell.spell, refData).length === 0) return null;
+  return (
+    <div className="res-body">
+      <div className="res-linked-buffs">
+        <ApplyBuffButton
+          spell={item.castsSpell.spell}
+          refData={refData}
+          doc={doc}
+          update={update}
+          casterLevel={item.castsSpell.casterLevel}
+          onCast={(d) => spendItem(d, item)}
+          castExhausted={item.left <= 0}
+          wording={selfUseWording(item)}
+          logAs={(buff, rounds) => ({
+            text: selfUseLine(item, buff.name, rounds),
+            tone: "neutral",
+            kind: "item",
+          })}
+        />
+      </div>
+    </div>
+  );
+}
+
 /**
  * Potions, scrolls, wands, and the rest of the carried gear that gets used up,
  * spent straight from the inventory (`model/playItems.ts`). Adding or removing
@@ -35,14 +60,7 @@ function selfUseWording(item: PlayItem): ApplyBuffWording {
 export function ItemsPanel({ doc, refData, update }: BuilderProps) {
   const items = playItems(doc, refData);
 
-  const spend = (item: PlayItem) =>
-    update((d) => spendItem(d, item), {
-      logAs: { text: spendItemLine(item), tone: "neutral", kind: "item" },
-    });
-  const restore = (item: PlayItem) =>
-    update((d) => restoreItem(d, item), {
-      logAs: { text: restoreItemLine(item), tone: "neutral", kind: "item" },
-    });
+  const { spend, restore } = itemActions(update);
 
   return (
     <Panel title="Items" icon={<BagIcon />} storageKey="panel:Items">
@@ -58,6 +76,12 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
               <div className="res-head">
                 <span className="res-name">{item.name}</span>
                 {item.per ? <span className="res-sub">per {item.per}</span> : null}
+                <PinToggle
+                  doc={doc}
+                  update={update}
+                  target={{ kind: "consumable", index: item.index }}
+                  name={item.name}
+                />
               </div>
               <div className="res-count num">
                 {item.left}
@@ -92,27 +116,7 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
                   +
                 </button>
               </div>
-              {item.castsSpell && buffsForSpell(item.castsSpell.spell, refData).length > 0 ? (
-                <div className="res-body">
-                  <div className="res-linked-buffs">
-                    <ApplyBuffButton
-                      spell={item.castsSpell.spell}
-                      refData={refData}
-                      doc={doc}
-                      update={update}
-                      casterLevel={item.castsSpell.casterLevel}
-                      onCast={(d) => spendItem(d, item)}
-                      castExhausted={item.left <= 0}
-                      wording={selfUseWording(item)}
-                      logAs={(buff, rounds) => ({
-                        text: selfUseLine(item, buff.name, rounds),
-                        tone: "neutral",
-                        kind: "item",
-                      })}
-                    />
-                  </div>
-                </div>
-              ) : null}
+              <ItemSelfUse item={item} doc={doc} refData={refData} update={update} />
               {item.description ? (
                 <div className="res-body">
                   <FeatureDescription html={item.description} />

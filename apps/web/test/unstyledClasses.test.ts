@@ -23,6 +23,7 @@ const APPS = [
       "sk-name",
       "mm-levels-label",
       "buff-element",
+      "pinned-label",
     ]),
   },
   {

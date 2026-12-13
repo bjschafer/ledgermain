@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
 import type { SavedRoll, SavedRollFeatRef, SavedRollRangerRef, SavedRollTwf } from "@pf1/schema";
 
@@ -33,6 +33,7 @@ import { Explainer } from "../Explainer.js";
 import { Provenance } from "../Provenance.js";
 import type { BuilderProps } from "../builder/types.js";
 import { Caret } from "../Caret.js";
+import { PinToggle } from "./PinToggle.js";
 
 /**
  * Saved rolls — the owner-decided "no dice roller" answer: pin a name to a
@@ -102,6 +103,14 @@ export function SavedRollsPanel({ doc, sheet, refData, update }: BuilderProps) {
               onSetTwf={(twf) => update((d) => setSavedRollTwf(d, roll.id, twf))}
               onSetFlurry={(on) => update((d) => setSavedRollFlurry(d, roll.id, on))}
               onRemove={() => update((d) => removeSavedRoll(d, roll.id))}
+              pin={
+                <PinToggle
+                  doc={doc}
+                  update={update}
+                  target={{ kind: "roll", id: roll.id }}
+                  name={roll.label}
+                />
+              }
               onAddFeat={(ref) => update((d) => addSavedRollFeat(d, roll.id, ref))}
               onRemoveFeat={(slug) => update((d) => removeSavedRollFeat(d, roll.id, slug))}
               onSetFeatOption={(slug, option) =>
@@ -192,6 +201,7 @@ function SavedRollRow({
   onSetFeatOption,
   onAddRanger,
   onRemoveRanger,
+  pin,
 }: {
   roll: SavedRoll;
   resolved: ResolvedSavedRoll;
@@ -209,6 +219,8 @@ function SavedRollRow({
   onSetFeatOption: (slug: string, option: string | undefined) => void;
   onAddRanger: (ref: SavedRollRangerRef) => void;
   onRemoveRanger: (kind: SavedRollRangerRef["kind"], type: string) => void;
+  /** The row's Pin/Unpin button. */
+  pin: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -313,6 +325,7 @@ function SavedRollRow({
           ) : null}
         </div>
         <div className="res-btns">
+          {pin}
           <button
             type="button"
             className="btn-ghost"

@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-pinned",
+    date: "2026-12-12",
+    title: "Pin what you use every fight",
+    note: "Pin a weapon attack, skill, resource, saved roll or potion and it sits in a Pinned section at the top of Play, with its live number and its everyday action. Spend from either place and both stay in step. Edit lets you reorder or remove pins without dragging.",
+  },
+  {
     id: "2026-12-12-feat-checks",
     date: "2026-12-12",
     title: "Feat prerequisites read calmer",

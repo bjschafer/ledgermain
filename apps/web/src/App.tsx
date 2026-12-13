@@ -12,6 +12,7 @@ import {
 
 import { attentionTotal } from "./model/buildSections.js";
 import { toggleDamageMode } from "./model/doc.js";
+import { togglePin, type PinTarget } from "./model/pins.js";
 import { getWelcomeDismissed, shouldShowWelcome } from "./model/welcome.js";
 import { useAttentionBadges } from "./components/builder/BuildNav.js";
 import type { BuilderProps } from "./components/builder/types.js";
@@ -477,6 +478,10 @@ function Workbench({
     (weaponName: string) => update((d) => toggleDamageMode(d, weaponName)),
     [update],
   );
+  const onPin = useCallback(
+    (target: PinTarget, name: string) => update((d) => togglePin(d, target, name)),
+    [update],
+  );
   const onSettingsSection = useCallback(
     (id: string) => onActiveSection("settings", id),
     [onActiveSection],
@@ -527,6 +532,7 @@ function Workbench({
               sheet={props.sheet}
               refData={props.refData}
               onToggleDamageMode={onToggleDamageMode}
+              onPin={onPin}
             />
           </div>
         </div>
@@ -547,6 +553,7 @@ function Workbench({
                 refData={props.refData}
                 hideName
                 onToggleDamageMode={onToggleDamageMode}
+                onPin={onPin}
               />
             </div>
           </Dialog>

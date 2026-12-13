@@ -21,6 +21,7 @@ import { MediumSpiritPanel } from "./MediumSpiritPanel.js";
 import { NewDayBar } from "./NewDayBar.js";
 import { PatronDrawbackPanel } from "./PatronDrawbackPanel.js";
 import { PhantomPanel } from "./PhantomPanel.js";
+import { PinnedPanel } from "./PinnedPanel.js";
 import { PreparedSpellsPanel } from "./PreparedSpellsPanel.js";
 import { ResourcesPanel } from "./ResourcesPanel.js";
 import { SavedRollsPanel } from "./SavedRollsPanel.js";
@@ -75,6 +76,9 @@ export function Tracker(props: BuilderProps) {
       name: "Combat",
       action: <NewDayBar {...props} />,
       sections: [
+        ...(props.doc.build.pins?.length
+          ? [{ id: "play-pinned", label: "Pinned", node: <PinnedPanel {...props} /> }]
+          : []),
         { id: "play-hp", label: "Hit Points", node: <HpPanel {...props} /> },
         { id: "play-buffs", label: "Buffs", node: <BuffsPanel {...props} /> },
         { id: "play-conditions", label: "Conditions", node: <ConditionsPanel {...props} /> },

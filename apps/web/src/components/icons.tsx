@@ -173,6 +173,15 @@ export function BookmarkIcon() {
   );
 }
 
+export function PinIcon() {
+  return (
+    <Icon>
+      <path d="M9 3H15L14 10L17 13H7L10 10Z" />
+      <path d="M12 13V21" />
+    </Icon>
+  );
+}
+
 export function DropletIcon() {
   return (
     <Icon>

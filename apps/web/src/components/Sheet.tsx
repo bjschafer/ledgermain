@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useId, useMemo, useState } from "react";
 
 import {
@@ -54,12 +54,14 @@ import {
   weaponManeuverLine,
 } from "../model/weaponAttackDisplay.js";
 import { AbilityDcList } from "./AbilityDcList.js";
+import { isPinned, type PinTarget } from "../model/pins.js";
 import { CopyButton } from "./CopyButton.js";
 import { HomebrewBadge } from "./HomebrewBadge.js";
 import { InfoTip } from "./InfoTip.js";
 import { PrecisionRiders } from "./PrecisionRiders.js";
 import { Provenance } from "./Provenance.js";
 import { StatSeal } from "./StatSeal.js";
+import { PinButton } from "./tracker/PinToggle.js";
 import { Caret } from "./Caret.js";
 import { SituationalNoteButton, SituationalNoteList } from "./SituationalNotes.js";
 
@@ -81,10 +83,12 @@ function SkillRow({
   s,
   resetKey,
   situationalNotes,
+  pin,
 }: {
   s: DerivedSkill;
   resetKey: string | number;
   situationalNotes?: SituationalNote[];
+  pin?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -126,6 +130,7 @@ function SkillRow({
           text={d20Formula([s.total])}
           label={`${skillName(s.id)} check`}
         />
+        {pin}
         {situationalNotes?.length ? (
           <SituationalNoteButton
             count={situationalNotes.length}
@@ -158,6 +163,7 @@ export function Sheet({
   refData,
   hideName = false,
   onToggleDamageMode,
+  onPin,
 }: {
   doc: CharacterDoc;
   sheet: DerivedSheet;
@@ -166,6 +172,8 @@ export function Sheet({
   hideName?: boolean;
   /** Switches a weapon line between lethal and nonlethal damage; omitted on a read-only sheet. */
   onToggleDamageMode?: (weaponName: string) => void;
+  /** Pins or unpins an attack or skill; omitted on a read-only sheet, which then shows no Pin buttons. */
+  onPin?: (target: PinTarget, name: string) => void;
 }) {
   // Unconditioned baseline (no conditions/buffs/ability damage/negative
   // levels) — cheap, same "recompute rather than memoize cleverly" posture as
@@ -650,6 +658,13 @@ export function Sheet({
                   <span className="weapon-attack-name">
                     {atk.name}
                     {subLine && <span className="hint blast-line-sub">{subLine}</span>}
+                    {onPin ? (
+                      <PinButton
+                        pinned={isPinned(doc, { kind: "attack", index: i })}
+                        name={atk.name}
+                        onToggle={() => onPin({ kind: "attack", index: i }, atk.name)}
+                      />
+                    ) : null}
                   </span>
                   <div className="weapon-attack-stats">
                     <StatSeal
@@ -1083,6 +1098,15 @@ export function Sheet({
               s={s}
               resetKey={doc.id}
               situationalNotes={notesBySurface.get(`skill:${s.id}`)}
+              pin={
+                onPin ? (
+                  <PinButton
+                    pinned={isPinned(doc, { kind: "skill", skillId: s.id })}
+                    name={skillName(s.id)}
+                    onToggle={() => onPin({ kind: "skill", skillId: s.id }, skillName(s.id))}
+                  />
+                ) : undefined
+              }
             />
           ))}
           {skillView.foldedCount > 0 || (foldUntrained && showUntrained && !skillQuery.trim()) ? (

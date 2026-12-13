@@ -1,11 +1,10 @@
-import { useMemo, useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import {
   BLOODRAGE_BUFF,
   BLOODRAGE_BUFF_ID,
   classFeatureLevel,
   COGNATOGEN_BUFFS,
-  deriveResourcePools,
   isItemActivationPoolId,
   OCCULTIST_PHYSICAL_ABILITIES,
   OCCULTIST_SCHOOLS,
@@ -31,7 +30,9 @@ import {
   setKineticistDefenseBurn,
   setKineticistShroudMode,
 } from "../../model/kineticistBuild.js";
-import { applyGrantedTempHp, isImmuneToNonlethal } from "../../model/hp.js";
+import { applyGrantedTempHp } from "../../model/hp.js";
+import { PinToggle } from "./PinToggle.js";
+import { useResourceActions } from "./resourceActions.js";
 import { MartialFlexibilityDialog } from "./MartialFlexibilityDialog.js";
 import { newDaySummary } from "../../model/rest.js";
 import { showToast } from "../../state/toast.js";
@@ -51,15 +52,10 @@ import {
 } from "../../model/psychicAmplifications.js";
 import {
   addManualPool,
-  drainResource,
   poolCadenceLabel,
   remaining,
   removePool,
   restAllResourcesWithRecovery,
-  restorePool,
-  restoreResource,
-  spendPool,
-  syncDerivedPools,
 } from "../../model/resources.js";
 import type { BuilderProps } from "../builder/types.js";
 
@@ -70,10 +66,12 @@ import type { BuilderProps } from "../builder/types.js";
  * prepared spell slots have their own panel ({@link PreparedSpellsPanel}).
  */
 export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: BuilderProps) {
-  const derived = useMemo(
-    () => deriveResourcePools(doc, refData, sheet.abilities, sheet.abilityDCs),
-    [doc, refData, sheet.abilities, sheet.abilityDCs],
-  );
+  const { derived, drain, restore, spendAmount, drainManual, restoreManual } = useResourceActions({
+    doc,
+    sheet,
+    refData,
+    update,
+  });
   const derivedIds = new Set(derived.map((p) => p.id));
   // Pools whose uses counter lives on the Spell-Like Abilities panel — still
   // derived (they rest and sync like any pool), just not rendered twice.
@@ -91,23 +89,6 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
 
   const [label, setLabel] = useState("");
   const [poolMax, setPoolMax] = useState(4);
-
-  // A pool that damages its owner to use (the kineticist's Burn) moves hit
-  // points as well as its counter — see `spendPool`. Manual pools never do.
-  const immuneToNonlethal = isImmuneToNonlethal(sheet);
-  const drain = (pool: DerivedResourcePool) =>
-    update((d) => spendPool(syncDerivedPools(d, derived), pool, 1, { immuneToNonlethal }));
-  const restore = (pool: DerivedResourcePool) =>
-    update((d) => restorePool(syncDerivedPools(d, derived), pool, 1));
-  // Same generic spend as `drain` above but for a caller-chosen amount — the
-  // Phrenic Pool row's amplification actions spend a variable number of
-  // points per use, not always 1.
-  const spendAmount = (pool: DerivedResourcePool, n: number) =>
-    update((d) => spendPool(syncDerivedPools(d, derived), pool, n, { immuneToNonlethal }));
-  const drainManual = (id: string) =>
-    update((d) => drainResource(syncDerivedPools(d, derived), id, 1));
-  const restoreManual = (id: string) =>
-    update((d) => restoreResource(syncDerivedPools(d, derived), id, 1));
 
   const hasAny = visiblePools.length > 0 || manualEntries.length > 0;
 
@@ -165,6 +146,14 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
                   casterLevel={pool.itemActivation?.casterLevel ?? casterLevel}
                   itemPool={pool.itemActivation ? pool : undefined}
                   update={update}
+                  pin={
+                    <PinToggle
+                      doc={doc}
+                      update={update}
+                      target={{ kind: "resource", key: pool.id }}
+                      name={pool.name}
+                    />
+                  }
                 />
                 {pool.name === "Martial Flexibility" && (
                   <MartialFlexibilityPicker
@@ -218,6 +207,14 @@ export function ResourcesPanel({ doc, sheet, refData, update, undoLast }: Builde
               onDrain={() => drainManual(id)}
               onRestore={() => restoreManual(id)}
               onRemove={() => update((d) => removePool(d, id))}
+              pin={
+                <PinToggle
+                  doc={doc}
+                  update={update}
+                  target={{ kind: "resource", key: id }}
+                  name={id}
+                />
+              }
             />
           ))}
         </div>
@@ -273,6 +270,7 @@ function ResourceRow({
   casterLevel,
   itemPool,
   update,
+  pin,
 }: {
   name: string;
   /** Short cadence label ("per day", "manual"), rendered as a chip beside the name. Null for none. */
@@ -302,6 +300,8 @@ function ResourceRow({
   /** Set for a magic item's pool, whose Activate spends the pool (see `toggleItemBuff`). */
   itemPool?: DerivedResourcePool;
   update?: (fn: (d: CharacterDoc) => CharacterDoc) => void;
+  /** The row's Pin/Unpin button. */
+  pin?: ReactNode;
 }) {
   // Manual pools carry no toggles, so none of this context is passed for them.
   const toggleCtx =
@@ -317,6 +317,7 @@ function ResourceRow({
           <AbilityTypeTag abilityType={abilityType} />
         </span>
         {sub ? <span className="res-sub">{sub}</span> : null}
+        {pin}
       </div>
       <div className="res-count num">
         {left}
