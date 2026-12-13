@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-spoken-names",
+    date: "2026-12-12",
+    title: "Search the way you say it",
+    note: "Search finds spells by their spoken names (lesser restoration, mass cure light wounds, summon monster 3), table shorthand like CLW, AoO and DR, and small misspellings such as magic missle.",
+  },
+  {
     id: "2026-12-12-phone-search-room",
     date: "2026-12-12",
     title: "More room for results on a phone",

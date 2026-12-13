@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 import { EMPTY_FACETS, type SpellFacets } from "../src/model/searchFacets.js";
 import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
+import { SEARCH_ALIASES } from "../src/model/searchAliases.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
@@ -141,6 +142,73 @@ describe("generated index", () => {
     // Run-in powers: a bloodline's, and an oracle revelation.
     expect(find("Acidic Ray")).toEqual(["aberrant-sorcerer-bloodline#acidic-ray-sp"]);
     expect(find("Sacred Council")).toEqual(["ancestor-oracle-mystery#sacred-council-su"]);
+  });
+
+  it("resolves every search alias to a real entry", () => {
+    const keys = new Set(index.entries.map((e) => `${e.collection}/${e.id}/${e.anchor ?? ""}`));
+    for (const alias of SEARCH_ALIASES) {
+      for (const target of alias.targets) {
+        expect(keys.has(`${target.collection}/${target.id}/${target.anchor ?? ""}`)).toBe(true);
+      }
+    }
+  });
+
+  it("finds the spoken names and shorthands in the real index", () => {
+    const top = (query: string) =>
+      searchIndex(index.entries, { ...EMPTY_FILTER, query }, 10).entries;
+    expect(top("lesser restoration")[0]?.id).toBe("restoration-lesser");
+    expect(top("mass cure light wounds")[0]?.id).toBe("cure-light-wounds-mass");
+    expect(top("greater invisibility").map((e) => e.id)).toContain("invisibility-greater");
+    expect(top("strength bull")[0]?.id).toBe("bull-s-strength");
+    expect(top("fire ball")[0]?.id).toBe("fireball");
+    expect(top("5 ft step")[0]?.id).toBe("take-5-foot-step");
+    expect(top("summon monster 3")[0]?.id).toBe("summon-monster-iii");
+    expect(top("CLW")[0]?.id).toBe("cure-light-wounds");
+    expect(top("magic missle")[0]?.id).toBe("magic-missile");
+  });
+
+  it("puts shorthand targets ahead of unrelated substrings", () => {
+    const names = (query: string) =>
+      searchIndex(index.entries, { ...EMPTY_FILTER, query }, 50).entries.map(
+        (e) => `${e.collection}/${e.id}${e.anchor ? `#${e.anchor}` : ""}`,
+      );
+    expect(names("DR")[0]).toBe("rules/damage-reduction");
+    expect(names("DR")).toContain("rules/common-terms#damage-reduction-dr");
+    expect(names("DR").indexOf("rules/drag")).toBeGreaterThan(0);
+    expect(names("SR")[0]).toBe("rules/special-abilities-spell-resistance");
+    expect(names("CMD")[0]).toBe("rules/special-attacks-combat-maneuvers#combat-maneuver-defense");
+    expect(names("AoO")[0]).toBe("rules/attacks-of-opportunity");
+    expect(names("TWF").slice(0, 2)).toEqual([
+      "rules/two-weapon-fighting",
+      "feats/two-weapon-fighting",
+    ]);
+    const sneak = names("sneak");
+    expect(sneak).toContain("rules/stealth");
+    expect(sneak).toContain("class-options/order-of-the-blossom#sneak-attack-ex");
+    expect(sneak.indexOf("class-options/order-of-the-blossom#sneak-attack-ex")).toBeLessThan(
+      sneak.indexOf("rules/stealth"),
+    );
+  });
+
+  it("returns nothing for nonsense and keeps a Spells-only query", () => {
+    expect(searchIndex(index.entries, { ...EMPTY_FILTER, query: "asdfqwerzxcv" }, 50).total).toBe(
+      0,
+    );
+    const spells = searchIndex(
+      index.entries,
+      { ...EMPTY_FILTER, query: "lesser restoration", collection: "spells" },
+      50,
+    );
+    expect(spells.entries[0]?.id).toBe("restoration-lesser");
+    expect(spells.total).toBe(1);
+  });
+
+  it("puts exact Fireball ahead of Delayed Blast Fireball", () => {
+    const ids = searchIndex(index.entries, { ...EMPTY_FILTER, query: "fireball" }, 50).entries.map(
+      (e) => e.id,
+    );
+    expect(ids[0]).toBe("fireball");
+    expect(ids.indexOf("fireball")).toBeLessThan(ids.indexOf("delayed-blast-fireball"));
   });
 
   it("keeps a name shared across kinds on distinct URLs", () => {

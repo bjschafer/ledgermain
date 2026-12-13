@@ -50,6 +50,15 @@ function feat(name: string): IndexEntry {
   };
 }
 
+function page(
+  collection: IndexEntry["collection"],
+  name: string,
+  id = name.toLowerCase().replace(/\W+/g, "-"),
+  anchor?: string,
+): IndexEntry {
+  return { id, name, collection, facet: "", level: -1, ...(anchor ? { anchor } : {}) };
+}
+
 const ENTRIES: IndexEntry[] = [
   spell("Fireball", 3),
   spell("Delayed Blast Fireball", 7),
@@ -59,6 +68,52 @@ const ENTRIES: IndexEntry[] = [
   spell("Wall of Mirrors", 5),
   feat("Fireball Focus"),
   { id: "shaken", name: "Shaken", collection: "conditions", facet: "Condition", level: -1 },
+];
+
+const SPOKEN: IndexEntry[] = [
+  spell("Restoration", 4),
+  spell("Restoration, Greater", 4),
+  spell("Restoration, Lesser", 2),
+  spell("Invisibility", 2),
+  spell("Invisibility, Greater", 4),
+  page(
+    "class-options",
+    "Greater Invisibility (major)",
+    "trickery-warpriest-blessing",
+    "greater-invisibility-major",
+  ),
+  spell("Cure Light Wounds", 1),
+  spell("Cure Light Wounds, Mass", 5),
+  spell("Bull's Strength", 2),
+  spell("Bull's Strength, Mass", 6),
+  spell("Summon Monster II", 2),
+  spell("Summon Monster III", 3),
+  page("rules", "Take 5-Foot Step", "take-5-foot-step"),
+  spell("Fireball", 3),
+  spell("Delayed Blast Fireball", 7),
+  spell("Magic Missile", 1),
+  page("rules", "Damage Reduction", "damage-reduction"),
+  page("rules", "Damage Reduction (DR)", "common-terms", "damage-reduction-dr"),
+  page("rules", "Drag", "drag"),
+  page("rules", "Attacks of Opportunity", "attacks-of-opportunity"),
+  page("rules", "Combat Actions (AoO)", "combat-actions-aoo"),
+  page(
+    "rules",
+    "Combat Maneuver Defense",
+    "special-attacks-combat-maneuvers",
+    "combat-maneuver-defense",
+  ),
+  page("rules", "Combat Maneuver Defense (CMD)", "common-terms", "combat-maneuver-defense-cmd"),
+  page("rules", "CMB and CMD", "cmb-and-cmd"),
+  page("rules", "Two-Weapon Fighting", "two-weapon-fighting"),
+  feat("Two-Weapon Fighting"),
+  page("rules", "Stealth", "stealth"),
+  feat("Sneaking Critical"),
+  page("class-options", "Sneak Attack (Ex)", "order-of-the-blossom", "sneak-attack-ex"),
+  page("rules", "Spell Resistance", "special-abilities-spell-resistance"),
+  page("rules", "Spell Resistance (SR)", "common-terms", "spell-resistance-sr"),
+  spell("Spell Resistance", 5),
+  page("rules", "Akhana (SR 23)", "akhana-sr-23"),
 ];
 
 const filter = (overrides: Partial<SearchFilter>): SearchFilter => ({
@@ -380,5 +435,130 @@ describe("spellRowLevels / spellBasis", () => {
       "Spells on the summoner (unchained) list at summoner (unchained) level 2.",
     );
     expect(spellBasis({ class: "wizard", level: null }, NAMES)).toContain("ordered by its wizard");
+  });
+});
+
+describe("matchRank for spoken names, numbers and typos", () => {
+  it("ranks all query words present in any order below contiguous matches", () => {
+    expect(matchRank("Restoration, Lesser", "lesser restoration")).toBe(4);
+    expect(matchRank("Invisibility, Greater", "greater invisibility")).toBe(4);
+    expect(matchRank("Cure Light Wounds, Mass", "mass cure light wounds")).toBe(4);
+    expect(matchRank("Bull's Strength", "strength bull")).toBe(4);
+  });
+
+  it("joins split words and reads a number as a spell suffix", () => {
+    expect(matchRank("Fireball", "fire ball")).toBe(0);
+    expect(matchRank("Take 5-Foot Step", "5 ft step")).toBe(2);
+    expect(matchRank("Summon Monster III", "summon monster 3")).toBe(4);
+    expect(matchRank("Summon Monster II", "summon monster 3")).toBe(-1);
+  });
+
+  it("recovers slips only on long words, below exact matches", () => {
+    expect(matchRank("Magic Missle", "magic missle")).toBe(0);
+    expect(matchRank("Magic Missile", "magic missle")).toBe(6);
+    expect(matchRank("Fireball", "fyre")).toBe(-1);
+  });
+
+  it("treats apostrophes as absent in every mode", () => {
+    expect(matchRank("Bull's Strength", "bulls strength")).toBe(0);
+    expect(matchRank("Bull's Strength", "bull strength")).toBe(4);
+  });
+});
+
+const spoken = (query: string, overrides: Partial<SearchFilter> = {}): IndexEntry[] =>
+  searchIndex(SPOKEN, filter({ query, ...overrides }), 50).entries;
+
+const spokenNames = (query: string, overrides: Partial<SearchFilter> = {}): string[] =>
+  spoken(query, overrides).map((entry) => entry.name);
+
+describe("searchIndex for spoken names, shorthand and typos", () => {
+  it("finds a spell whose book name puts the adjective second", () => {
+    expect(spokenNames("lesser restoration")).toEqual(["Restoration, Lesser"]);
+    expect(spokenNames("greater invisibility")).toEqual([
+      "Greater Invisibility (major)",
+      "Invisibility, Greater",
+    ]);
+    expect(spokenNames("mass cure light wounds")).toEqual(["Cure Light Wounds, Mass"]);
+    expect(spokenNames("strength bull")).toEqual(["Bull's Strength", "Bull's Strength, Mass"]);
+  });
+
+  it("puts the exact spell ahead of a name that merely contains it", () => {
+    const names = spokenNames("fire ball");
+    expect(names[0]).toBe("Fireball");
+    expect(names.indexOf("Fireball")).toBeLessThan(names.indexOf("Delayed Blast Fireball"));
+  });
+
+  it("reads a bare number as a roman-numeral spell suffix and no other number", () => {
+    expect(spokenNames("summon monster 3")).toEqual(["Summon Monster III"]);
+    expect(spokenNames("summon monster 3")).not.toContain("Summon Monster II");
+  });
+
+  it("expands 5 ft to Take 5-Foot Step", () => {
+    expect(spokenNames("5 ft step")).toEqual(["Take 5-Foot Step"]);
+  });
+
+  it("puts table shorthand ahead of unrelated substrings", () => {
+    expect(spokenNames("CLW")[0]).toBe("Cure Light Wounds");
+    expect(spokenNames("DR")[0]).toBe("Damage Reduction");
+    expect(spokenNames("DR")).toContain("Damage Reduction (DR)");
+    expect(spokenNames("DR").indexOf("Drag")).toBeGreaterThan(0);
+    expect(spokenNames("SR")[0]).toBe("Spell Resistance");
+    expect(spokenNames("CMD")[0]).toBe("Combat Maneuver Defense");
+    expect(spokenNames("AoO")[0]).toBe("Attacks of Opportunity");
+    expect(spokenNames("AoO").indexOf("Combat Actions (AoO)")).toBeGreaterThan(0);
+    expect(spokenNames("TWF")).toEqual(["Two-Weapon Fighting", "Two-Weapon Fighting"]);
+  });
+
+  it("adds a related term without losing the literal names", () => {
+    const names = spokenNames("sneak");
+    expect(names).toContain("Stealth");
+    expect(names).toContain("Sneak Attack (Ex)");
+    expect(names.indexOf("Sneak Attack (Ex)")).toBeLessThan(names.indexOf("Stealth"));
+  });
+
+  it("recovers a one-letter slip below strong matches", () => {
+    expect(spokenNames("magic missle")).toEqual(["Magic Missile"]);
+    expect(matchRank("Magic Missile", "magic missle")).toBe(6);
+    expect(matchRank("Magic Missle", "magic missle")).toBe(0);
+  });
+
+  it("returns nothing for nonsense", () => {
+    const { entries, total } = searchIndex(SPOKEN, filter({ query: "asdfqwerzxcv" }), 50);
+    expect(entries).toEqual([]);
+    expect(total).toBe(0);
+  });
+
+  it("keeps a Spells-only filter through reordered matches and aliases", () => {
+    const spells = searchIndex(
+      SPOKEN,
+      filter({ query: "mass cure light wounds", collection: "spells" }),
+      50,
+    );
+    expect(spells.entries.map((e) => e.name)).toEqual(["Cure Light Wounds, Mass"]);
+    expect(spells.total).toBe(1);
+    const dr = searchIndex(SPOKEN, filter({ query: "DR", collection: "spells" }), 50);
+    expect(dr.entries).toEqual([]);
+  });
+
+  it("reports the true total when a reordered match is capped", () => {
+    const { entries, total } = searchIndex(SPOKEN, filter({ query: "restoration" }), 1);
+    expect(entries).toHaveLength(1);
+    expect(total).toBe(3);
+  });
+
+  it("never lists an entry twice for a multi-target alias", () => {
+    const keys = spoken("TWF").map((e) => `${e.collection}/${e.id}/${e.anchor ?? ""}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    const srKeys = spoken("SR").map((e) => `${e.collection}/${e.id}/${e.anchor ?? ""}`);
+    expect(new Set(srKeys).size).toBe(srKeys.length);
+  });
+
+  it("keeps anchors and a deterministic order", () => {
+    const first = spoken("CMD");
+    expect(first[0]?.anchor).toBe("combat-maneuver-defense");
+    const again = spoken("CMD");
+    expect(again.map((e) => `${e.id}/${e.anchor ?? ""}`)).toEqual(
+      first.map((e) => `${e.id}/${e.anchor ?? ""}`),
+    );
   });
 });
