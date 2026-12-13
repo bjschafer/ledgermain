@@ -368,17 +368,23 @@ function useJumpTarget(setMode: (mode: Mode) => void): JumpRequest | null {
  * the restore, this one animates — the reader asked to be taken somewhere, and
  * the movement is what tells them they went.
  */
-function SectionJump({ request }: { request: JumpRequest | null }) {
-  const section = request?.section;
-  const id = request?.id;
+function SectionJump({ request, mode }: { request: JumpRequest | null; mode: Mode }) {
+  // The request renders once before the mode switch it asks for, so the
+  // scroll waits for that mode; a later return to the mode must not replay it.
+  const target = request?.mode === mode ? request : null;
+  const done = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!section) return;
+    if (!target?.section || done.current === target.id) return;
+    const { id, section } = target;
     let cancelled = false;
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         if (cancelled) return;
-        document.getElementById(section)?.scrollIntoView({
+        const el = document.getElementById(section);
+        if (!el) return;
+        done.current = id;
+        el.scrollIntoView({
           block: "start",
           behavior: prefersReducedMotion() ? "auto" : "smooth",
         });
@@ -388,9 +394,7 @@ function SectionJump({ request }: { request: JumpRequest | null }) {
       cancelled = true;
       cancelAnimationFrame(frame);
     };
-    // `id` is in the deps on purpose: a repeat request for the same section is
-    // still a request to go there.
-  }, [section, id]);
+  }, [target]);
 
   return null;
 }
@@ -496,7 +500,7 @@ function Workbench({
               scroll target arrives in. */}
           <Suspense fallback={<ModeFallback />}>
             <SectionRestore sectionId={restoreSection} />
-            <SectionJump request={jumpTarget} />
+            <SectionJump request={jumpTarget} mode={mode} />
             {mode === "build" ? (
               <BuildMode {...props} onActiveSection={onBuildSection} />
             ) : mode === "settings" ? (
