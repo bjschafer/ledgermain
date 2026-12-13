@@ -13,6 +13,8 @@ import { useEffect, useMemo, useState } from "react";
 
 import type { SearchState } from "../hooks/useSearchState.js";
 import { recordSavedRecent } from "../hooks/useSaved.js";
+import { printHref } from "../hooks/useHashRoute.js";
+import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { loadEntry, type AnyEntry } from "../data/loader.js";
 import { savedEntryRef } from "../model/savedStore.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
@@ -23,6 +25,7 @@ import { conditionNames, ConditionView } from "./ConditionView.js";
 import { FeatView } from "./FeatView.js";
 import { ArmorView, ItemView, WeaponView } from "./GearView.js";
 import { MonsterDetail, MonsterTemplateView } from "./MonsterView.js";
+import { PrintLink } from "./PrintLink.js";
 import { RuleTrail, RuleView } from "./RuleView.js";
 import { SaveToggle } from "./SaveToggle.js";
 import { SpellView } from "./SpellView.js";
@@ -78,6 +81,7 @@ export function DetailPage({
   // with the current route is still loading, whatever it says.
   const state: State =
     loaded.status !== "loading" && loaded.route !== route ? { status: "loading" } : loaded;
+  usePrintReturn(state.status === "ready", window.location.hash);
 
   // A recent is a lookup that actually opened: missing and failed loads leave no trace.
   // The rules contents page is a browse board, not an entry, so it stays out of the list.
@@ -127,6 +131,16 @@ export function DetailPage({
         </h1>
         {saveRef !== null && (
           <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+        )}
+        {collection !== "spells" && (
+          <PrintLink
+            href={printHref({
+              kind: "entry",
+              collection,
+              id,
+              section: collection === "rules" ? section : undefined,
+            })}
+          />
         )}
       </div>
       <DetailBody

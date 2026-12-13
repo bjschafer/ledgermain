@@ -100,7 +100,16 @@ function FeatDependents({ feat, index }: { feat: Feat; index: RefIndex }) {
   );
 }
 
-export function FeatView({ feat, index }: { feat: Feat; index: RefIndex }) {
+export function FeatView({
+  feat,
+  index,
+  dependents = true,
+}: {
+  feat: Feat;
+  index: RefIndex;
+  /** Off on a print card: a link list and its Show all button mean nothing on paper. */
+  dependents?: boolean;
+}) {
   const p = feat.prerequisites;
   const abilities = p.abilities.map((a) => `${ABILITY_LABEL[a.ability] ?? a.ability} ${a.min}`);
   const skills = p.skills.map((s) => s.raw);
@@ -151,7 +160,7 @@ export function FeatView({ feat, index }: { feat: Feat; index: RefIndex }) {
         </p>
       )}
 
-      <FeatDependents feat={feat} index={index} />
+      {dependents && <FeatDependents feat={feat} index={index} />}
 
       <Description html={feat.description} />
       <Sources sources={feat.sources} />

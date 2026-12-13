@@ -1,7 +1,7 @@
 import type { Spell } from "@pf1/schema";
 import { useState } from "react";
 
-import { detailHref, isPlainClick, navigateHash } from "../hooks/useHashRoute.js";
+import { detailHref, isPlainClick, navigateHash, printHref } from "../hooks/useHashRoute.js";
 import {
   commitCasterLevelEdit,
   displayedCasterLevel,
@@ -9,35 +9,20 @@ import {
 } from "../model/casterLevel.js";
 import {
   formatCastingTime,
-  formatSpellCoverage,
   formatSpellComponents,
+  formatSpellCoverage,
+  formatSpellDamagePart,
   formatSpellDuration,
   formatSpellRange,
+  formatSpellSave,
   spellDamageParts,
 } from "../model/spellStats.js";
 import { loadStoredFeats } from "../model/summonFeatMemory.js";
 import { originState } from "../model/summonOrigin.js";
 import { summonSpellHelper } from "../model/summonSpellLink.js";
-import { classLevels, joinDot, schoolName } from "../shared/format.js";
+import { capitalize, classLevels, joinDot, schoolName } from "../shared/format.js";
 import { Chip, Description, Row, Sources } from "./parts.js";
-
-const SAVE_LABEL: Record<string, string> = { fort: "Fortitude", ref: "Reflex", will: "Will" };
-
-/** The save line, preferring the vendored prose ("Reflex half") over the bare type. */
-function saveText(spell: Spell): string | null {
-  for (const action of spell.actions) {
-    const save = action.save;
-    if (!save) continue;
-    if (save.description?.trim()) return save.description.trim();
-    if (save.type) return SAVE_LABEL[save.type] ?? save.type;
-  }
-  return null;
-}
-
-/** `"yes (harmless)"` -> `"Yes (harmless)"` — matches the printed stat block's capitalization. */
-function capitalize(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
+import { PrintLink } from "./PrintLink.js";
 
 export function SpellView({
   spell,
@@ -51,7 +36,7 @@ export function SpellView({
   const helper = summonSpellHelper(spell.name, cl, loadStoredFeats());
 
   const damage = spellDamageParts(spell, cl);
-  const save = saveText(spell);
+  const save = formatSpellSave(spell);
   const levels = classLevels(spell.learnedAt.class, classNames);
 
   return (
@@ -70,27 +55,29 @@ export function SpellView({
         {save && <Chip tone="save">{save}</Chip>}
         {damage.map((part) => (
           <Chip key={`${part.text}-${part.types.join()}`} tone="damage">
-            {part.count && part.count > 1 ? `${part.text} ×${part.count}` : part.text}
-            {part.types.length > 0 ? ` ${part.types.join("/")}` : ""}
+            {formatSpellDamagePart(part)}
           </Chip>
         ))}
       </div>
 
-      <label className="cl-input">
-        CL
-        <input
-          type="number"
-          min={1}
-          max={40}
-          value={clEdit.draft}
-          onChange={(e) => setClEdit((edit) => ({ ...edit, draft: e.target.value }))}
-          onBlur={() => setClEdit(commitCasterLevelEdit)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") setClEdit(commitCasterLevelEdit);
-          }}
-        />
-        <span className="cl-hint">caster level: rescales range, duration, and damage</span>
-      </label>
+      <div className="spell-controls">
+        <label className="cl-input">
+          CL
+          <input
+            type="number"
+            min={1}
+            max={40}
+            value={clEdit.draft}
+            onChange={(e) => setClEdit((edit) => ({ ...edit, draft: e.target.value }))}
+            onBlur={() => setClEdit(commitCasterLevelEdit)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") setClEdit(commitCasterLevelEdit);
+            }}
+          />
+          <span className="cl-hint">caster level: rescales range, duration, and damage</span>
+        </label>
+        <PrintLink href={printHref({ kind: "entry", collection: "spells", id: spell.id, cl })} />
+      </div>
 
       {helper && (
         <p className="spell-summon-row">

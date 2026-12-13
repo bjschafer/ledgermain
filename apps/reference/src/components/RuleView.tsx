@@ -12,14 +12,7 @@ import { SectionedProse, Sources } from "./parts.js";
  */
 export function RuleView({ rule, section }: { rule: RuleEntry; section?: string }) {
   // The pipeline marks cross-page links as `data-rule`; only this site knows its routes.
-  const html = useMemo(
-    () =>
-      rule.html.replace(
-        /<a data-rule="([^"]+)">/g,
-        (_, id: string) => `<a href="${detailHref("rules", id)}">`,
-      ),
-    [rule],
-  );
+  const html = useMemo(() => resolveRuleLinks(rule), [rule]);
 
   return (
     <>
@@ -30,32 +23,46 @@ export function RuleView({ rule, section }: { rule: RuleEntry; section?: string 
         href={(id) => detailHref("rules", rule.id, id)}
       />
 
-      {rule.children.length > 0 && (
-        <nav className="rule-children" aria-label={rule.html ? "In this section" : "Contents"}>
-          {rule.html && <h2 className="rule-children-title">In this section</h2>}
-          <ul>
-            {rule.children.map((child) => (
-              <li key={child.id}>
-                <a className="rule-child" href={detailHref("rules", child.id)}>
-                  {child.name}
-                </a>
-                {child.children && (
-                  <ul className="rule-grandchildren">
-                    {child.children.map((grand) => (
-                      <li key={grand.id}>
-                        <a href={detailHref("rules", grand.id)}>{grand.name}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <RuleContents rule={rule} />
 
       <Sources sources={rule.sources} />
     </>
+  );
+}
+
+/** The pipeline marks cross-page links as `data-rule`; only this site knows its routes. */
+export function resolveRuleLinks(rule: RuleEntry): string {
+  return rule.html.replace(
+    /<a data-rule="([^"]+)">/g,
+    (_, id: string) => `<a href="${detailHref("rules", id)}">`,
+  );
+}
+
+/** The pages filed under this one, two levels deep: a chapter doubles as its own contents. */
+export function RuleContents({ rule }: { rule: RuleEntry }) {
+  if (rule.children.length === 0) return null;
+  return (
+    <nav className="rule-children" aria-label={rule.html ? "In this section" : "Contents"}>
+      {rule.html && <h2 className="rule-children-title">In this section</h2>}
+      <ul>
+        {rule.children.map((child) => (
+          <li key={child.id}>
+            <a className="rule-child" href={detailHref("rules", child.id)}>
+              {child.name}
+            </a>
+            {child.children && (
+              <ul className="rule-grandchildren">
+                {child.children.map((grand) => (
+                  <li key={grand.id}>
+                    <a href={detailHref("rules", grand.id)}>{grand.name}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 

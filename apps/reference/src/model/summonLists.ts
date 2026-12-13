@@ -1004,3 +1004,21 @@ export const SUMMON_ALT_LIST_ORDER: readonly SummonAltList[] = [
   "ap-sm",
   "ap-sna",
 ];
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+
+/** Spell level as the tables print it: Summon Monster V. */
+export function romanLevel(level: number): string {
+  return ROMAN[level - 1] ?? String(level);
+}
+
+/** The alternate lists this spell's ticked feats and toggles unlock, in table order. */
+export function activeSummonAltLists(
+  spell: SummonSpell,
+  feats: ReadonlySet<string>,
+): SummonAltList[] {
+  return SUMMON_ALT_LIST_ORDER.filter((key) => {
+    const def = SUMMON_ALT_LISTS[key];
+    return def.spell === spell && feats.has(def.toggleSlug);
+  });
+}

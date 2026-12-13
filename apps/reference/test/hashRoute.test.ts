@@ -9,6 +9,7 @@ import {
   detailHref,
   isPlainClick,
   parseHash,
+  printHref,
   summonHref,
   type Route,
 } from "../src/hooks/useHashRoute.js";
@@ -151,6 +152,90 @@ describe("parseHash", () => {
     });
     expect(summonHref()).toBe("#/summon");
     expect(summonHref("sna", 2)).toBe("#/summon/sna/2");
+  });
+});
+
+describe("print route", () => {
+  const printRoute = (hash: string) => {
+    const route = parseHash(hash);
+    if (route.kind !== "print") throw new Error(`expected a print route, got ${route.kind}`);
+    return route;
+  };
+
+  it("parses a single entry with its caster level and card size", () => {
+    expect(parseHash("#/print/spells/fireball?cl=7&size=a6")).toMatchObject({
+      kind: "print",
+      ref: { kind: "entry", collection: "spells", id: "fireball", cl: 7 },
+      card: "a6",
+    });
+    expect(parseHash("#/print/rules/charge?s=movement-during-a-charge&size=letter")).toMatchObject({
+      kind: "print",
+      ref: {
+        kind: "entry",
+        collection: "rules",
+        id: "charge",
+        section: "movement-during-a-charge",
+      },
+      card: "letter",
+    });
+  });
+
+  it("round-trips every print href shape", () => {
+    const entry = { kind: "entry" as const, collection: "spells" as const, id: "fireball", cl: 7 };
+    expect(printHref(entry)).toBe("#/print/spells/fireball?cl=7");
+    expect(parseHash(printHref(entry, "index-card"))).toMatchObject({
+      kind: "print",
+      ref: { collection: "spells", id: "fireball", cl: 7 },
+      card: "index-card",
+    });
+
+    const summon = {
+      kind: "summon" as const,
+      spell: "sm" as const,
+      level: 5,
+      creature: "dog",
+      feats: ["augment-summoning"],
+      template: "celestial",
+      cl: 9,
+      evo: ["bite"],
+    };
+    const href = printHref(summon, "half-letter");
+    expect(href).toBe(
+      "#/print/summon/sm/5?feats=augment-summoning&template=celestial&creature=dog&cl=9&evo=bite&size=half-letter",
+    );
+    expect(parseHash(href)).toMatchObject({
+      kind: "print",
+      ref: {
+        kind: "summon",
+        spell: "sm",
+        level: 5,
+        creature: "dog",
+        feats: ["augment-summoning"],
+        template: "celestial",
+        cl: 9,
+        evo: ["bite"],
+      },
+    });
+  });
+
+  it("keeps the card size optional so the type default applies", () => {
+    expect(printRoute("#/print/rules/charge").card).toBeUndefined();
+    expect(printRoute("#/print/spells/fireball?size=nonsense").card).toBeUndefined();
+  });
+
+  it("falls back to search for malformed print links", () => {
+    expect(parseHash("#/print")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    expect(parseHash("#/print/nope/x")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    // A summon print needs the creature it should render.
+    expect(parseHash("#/print/summon/sm/5")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    expect(parseHash("#/print/summon/xx/5?creature=dog")).toEqual({
+      kind: "search",
+      filter: EMPTY_FILTER,
+    });
+    expect(parseHash("#/print/summon/sm/12?creature=dog")).toEqual({
+      kind: "search",
+      filter: EMPTY_FILTER,
+    });
   });
 });
 

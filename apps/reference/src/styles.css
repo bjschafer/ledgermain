@@ -2262,3 +2262,513 @@ code {
 .cond-notes b a {
   color: inherit;
 }
+
+/* ------------------------------------------------------------- print view -- */
+/* A light sheet on the dark desk the app normally is. The print route replaces
+   the app shell (see App.tsx), so nothing else needs a print override; the
+   `@page` rule comes from the card-size picker's inline style. */
+
+.print-route {
+  --paper-w: 5.5in;
+  --paper-h: 8.5in;
+  --paper-pad: 10mm;
+  --paper-font: 12px;
+  min-height: 100vh;
+  padding: 16px 16px 48px;
+  background: #2a2a28;
+}
+
+.print-route[data-card="a6"] {
+  --paper-w: 105mm;
+  --paper-h: 148mm;
+  --paper-pad: 8mm;
+  --paper-font: 11px;
+}
+
+.print-route[data-card="index-card"] {
+  --paper-w: 3in;
+  --paper-h: 5in;
+  --paper-pad: 5mm;
+  --paper-font: 10.5px;
+}
+
+.print-route[data-card="letter"] {
+  --paper-w: 8.5in;
+  --paper-h: 11in;
+  --paper-pad: 15mm;
+  --paper-font: 13px;
+}
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  max-width: var(--paper-w);
+  margin: 0 auto 16px;
+  padding: 10px 0;
+  background: #2a2a28;
+  border-bottom: 1px solid #4a4a44;
+}
+
+.print-back {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.print-back:hover {
+  color: var(--gold-2);
+}
+
+.print-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.print-size select {
+  width: auto;
+  padding: 3px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.print-size-dims {
+  color: var(--faint);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.print-go {
+  padding: 6px 14px;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: #201a05;
+  font: 600 0.8125rem var(--body);
+  cursor: pointer;
+}
+
+.print-go:hover:not(:disabled) {
+  background: var(--gold-2);
+}
+
+.print-go:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.print-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* The sheet's aspect ratio is a preferred height: content taller than the
+   paper grows the preview rather than clipping it. */
+.print-paper {
+  width: 100%;
+  max-width: var(--paper-w);
+  aspect-ratio: var(--paper-w) / var(--paper-h);
+  padding: var(--paper-pad);
+  background: #f7f4ea;
+  color: #1c1a14;
+  border: 1px solid #cfc7ab;
+  border-radius: 2px;
+  font-size: var(--paper-font);
+  line-height: 1.4;
+}
+
+.print-card-head {
+  border-bottom: 2px solid #4a3f1e;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.print-card-title {
+  font-size: 1.4em;
+  line-height: 1.15;
+  color: #1c1a14;
+}
+
+.print-card-sub {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  color: #4a3f1e;
+}
+
+.print-card-assume {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 0.72em;
+  color: #5c5540;
+}
+
+.print-card-foot {
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1px solid #cfc7ab;
+  font-size: 0.68em;
+  color: #5c5540;
+}
+
+.print-card-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.print-facts {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 8px;
+  font-size: 0.95em;
+}
+
+.print-fact {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 6px;
+  break-inside: avoid;
+}
+
+.print-fact dt {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c5540;
+}
+
+.print-fact dd {
+  margin: 0;
+  color: #1c1a14;
+}
+
+.print-notice {
+  padding: 24px;
+}
+
+.print-miss {
+  padding: var(--paper-pad);
+  font-size: 0.95em;
+}
+
+.print-miss a {
+  color: #4a3f1e;
+}
+
+/* Reused detail views were authored for the dark app; on paper every value
+   reads as ink, and no color carries meaning. */
+.print-paper a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.print-paper .detail-sub {
+  margin-top: 0;
+  color: #5c5540;
+}
+
+.print-paper .rows {
+  border-color: #cfc7ab;
+  padding: 0 0 6px;
+}
+
+.print-paper .row {
+  font-size: 0.95em;
+}
+
+.print-paper .row-label {
+  min-width: 6.5em;
+  color: #5c5540;
+}
+
+.print-paper .row-value {
+  color: #1c1a14;
+}
+
+.print-paper .prose {
+  margin-top: 8px;
+  font-size: 1em;
+  line-height: 1.42;
+  color: #2c2820;
+}
+
+.print-paper .prose p {
+  margin-bottom: 6px;
+}
+
+.print-paper .prose table {
+  display: table;
+  font-size: 0.92em;
+}
+
+.print-paper .prose td,
+.print-paper .prose th {
+  border-color: #cfc7ab;
+}
+
+.print-paper .sectioned-prose h2,
+.print-paper .sectioned-prose h3,
+.print-paper .sectioned-prose h4,
+.print-paper .sectioned-prose strong {
+  color: #1c1a14;
+}
+
+.print-paper .jump-list {
+  display: none;
+}
+
+.print-paper .sources {
+  margin-top: 8px;
+  color: #5c5540;
+}
+
+.print-paper .muted-note,
+.print-paper .muted-note-label {
+  color: #5c5540;
+}
+
+.print-paper .stat-strip {
+  border-color: #cfc7ab;
+  margin-bottom: 8px;
+}
+
+.print-paper .stat-chip {
+  padding: 3px 0;
+  color: #1c1a14;
+}
+
+.print-paper .stat-chip.is-save,
+.print-paper .stat-chip.is-damage {
+  color: #1c1a14;
+}
+
+.print-paper .condition-summary {
+  margin-top: 0;
+  font-size: 1em;
+  color: #1c1a14;
+}
+
+.print-paper .ladder {
+  background: #efe9d8;
+  border-color: #cfc7ab;
+}
+
+.print-paper .ladder-label,
+.print-paper .ladder-note {
+  color: #5c5540;
+}
+
+.print-paper .ladder-chain .is-current {
+  color: #1c1a14;
+}
+
+.print-paper .ladder-chain li + li::before {
+  color: #8a8265;
+}
+
+.print-paper .note-list {
+  color: #2c2820;
+}
+
+.print-paper .sb-applied {
+  color: #4a3f1e;
+}
+
+.print-paper .sb-typeline,
+.print-paper .sb-cr,
+.print-paper .sb-label,
+.print-paper .sb-section-legend {
+  color: #1c1a14;
+}
+
+.print-paper .sb-line {
+  color: #2c2820;
+}
+
+.print-paper .sb-section-legend::before {
+  background: #4a3f1e;
+}
+
+.print-paper .sb-section-rule {
+  background: #cfc7ab;
+}
+
+.print-paper .sb-seals {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.print-paper .sb-seal,
+.print-paper .sb-pip {
+  background: #efe9d8;
+  border-color: #cfc7ab;
+}
+
+.print-paper .sb-seal-label,
+.print-paper .sb-seal-foot,
+.print-paper .sb-pip-score {
+  color: #5c5540;
+}
+
+.print-paper .sb-seal-value,
+.print-paper .sb-pip-mod {
+  color: #1c1a14;
+}
+
+.print-paper .sb-pip-abbr {
+  color: #4a3f1e;
+}
+
+.print-paper .adjust-note-list {
+  margin-top: 6px;
+}
+
+.print-paper .adjust-note {
+  border-left-color: #cfc7ab;
+  color: #2c2820;
+}
+
+.print-paper .adjust-note.is-manual {
+  border-left-color: #4a3f1e;
+  color: #1c1a14;
+}
+
+.print-paper .rule-children > ul > li {
+  padding: 4px 2px;
+  border-color: #cfc7ab;
+}
+
+.print-paper .rule-children-title,
+.print-paper .rule-child {
+  color: #1c1a14;
+}
+
+.print-paper .rule-grandchildren a {
+  color: #2c2820;
+}
+
+@media (max-width: 640px) {
+  .print-route {
+    padding: 8px 8px 32px;
+  }
+
+  .print-toolbar {
+    gap: 8px 10px;
+  }
+
+  .print-size-dims {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  /* Dark color-scheme paints Chromium's page margins with its dark canvas. */
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  .print-route {
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .print-pages {
+    display: block;
+  }
+
+  .print-paper {
+    width: auto;
+    max-width: none;
+    aspect-ratio: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .print-card {
+    break-before: page;
+  }
+
+  .print-card:first-child {
+    break-before: auto;
+  }
+
+  .print-card-head {
+    break-after: avoid;
+  }
+
+  .print-card-foot,
+  .print-fact,
+  .row,
+  .sb-line,
+  .sb-seals,
+  .sb-seal,
+  .sb-pips,
+  .sb-pip,
+  .sources,
+  .ladder,
+  .adjust-note {
+    break-inside: avoid;
+  }
+
+  .sb-section-head,
+  .print-paper h2,
+  .print-paper h3,
+  .print-paper h4 {
+    break-after: avoid;
+  }
+
+  /* A standalone bold line ("Description") is a heading in prose clothing. */
+  .prose p:has(> strong:only-child) {
+    break-after: avoid;
+  }
+
+  .prose {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .prose thead {
+    display: table-header-group;
+  }
+
+  .prose tr {
+    break-inside: avoid;
+  }
+
+  /* A table's group label row ("One Day (Overland)") keeps its first data row. */
+  .prose tr:has(> td:first-child > strong:only-child) {
+    break-after: avoid;
+  }
+}

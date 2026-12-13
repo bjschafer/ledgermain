@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { DetailPage } from "./components/DetailPage.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
@@ -12,6 +12,11 @@ import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useSearchState } from "./hooks/useSearchState.js";
 import { readOrigin } from "./model/summonOrigin.js";
 import type { RefIndex } from "./shared/indexCodec.js";
+
+/** The paper view is its own chunk: a reader who never prints never downloads it. */
+const PrintPage = lazy(() =>
+  import("./components/PrintPage.js").then((module) => ({ default: module.PrintPage })),
+);
 
 export function App() {
   const { route, navigation, historyState } = useHashRoute();
@@ -33,6 +38,23 @@ export function App() {
   }, [onWhatsNew]);
 
   const inRules = route.kind === "detail" && route.collection === "rules";
+
+  // The print route is the paper view alone: no header, footer, feedback, or nav.
+  if (route.kind === "print") {
+    return (
+      <Suspense fallback={<p className="notice print-notice">Preparing the print view…</p>}>
+        {error ? (
+          <p className="notice is-error print-notice">
+            Could not load the reference index: {error}
+          </p>
+        ) : !index ? (
+          <p className="notice print-notice">Loading the reference index…</p>
+        ) : (
+          <PrintPage index={index} route={route} historyState={historyState} />
+        )}
+      </Suspense>
+    );
+  }
 
   return (
     <div className="app">

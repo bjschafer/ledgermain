@@ -40,6 +40,46 @@ export function copiesStorageKey(monsterId: string): string {
   return `track:${monsterId}:copies`;
 }
 
+/** The copy the worksheet last showed; session-scoped like the records themselves. */
+export function activeCopyStorageKey(monsterId: string): string {
+  return `track:${monsterId}:active`;
+}
+
+/** Clamp a stored active-copy index to the records that exist. */
+export function decodeActiveCopy(raw: string | null, copies: number): number {
+  const n = Number(raw);
+  if (raw === null || !Number.isInteger(n) || n < 0) return 0;
+  return Math.min(n, copies - 1);
+}
+
+export interface StoredWorksheet {
+  /** Copy 0's record; templates and feats apply to every copy on the page. */
+  adjustments: string[];
+  /** The active copy's conditions, the ones the reader has marked. */
+  conditions: string[];
+}
+
+/**
+ * The worksheet the bestiary page last showed, for the printed card. It reads
+ * the same records `useTrackGroup` does: adjustments from copy 0, conditions
+ * from the copy the reader had active.
+ */
+export function readStoredWorksheet(
+  storage: Pick<Storage, "getItem">,
+  monsterId: string,
+): StoredWorksheet {
+  try {
+    const copies = clampCopies(Number(storage.getItem(copiesStorageKey(monsterId)) ?? 1));
+    const active = decodeActiveCopy(storage.getItem(activeCopyStorageKey(monsterId)), copies);
+    return {
+      adjustments: decodeTrackState(storage.getItem(trackStorageKey(monsterId, 0))).adjustments,
+      conditions: decodeTrackState(storage.getItem(trackStorageKey(monsterId, active))).conditions,
+    };
+  } catch {
+    return { adjustments: [], conditions: [] };
+  }
+}
+
 /** Hard ceiling on copies per page: a summon yields at most 1d4+1 (+1 Superior Summoning) of a kind. */
 export const MAX_COPIES = 12;
 

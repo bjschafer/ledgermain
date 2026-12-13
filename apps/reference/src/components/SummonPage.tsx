@@ -30,31 +30,31 @@ import {
   detailHref,
   isPlainClick,
   navigateHash,
+  printHref,
   summonHref,
   type Route,
   type SummonRouteParams,
 } from "../hooks/useHashRoute.js";
+import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { useTrackGroup } from "../hooks/useTrackState.js";
-import { applyAdjustments } from "../model/adjust/apply.js";
-import { conditionAdjustments } from "../model/adjust/conditions.js";
 import {
-  AUGMENT_SUMMONING,
-  COUNTERPOISED_KEY,
+  AUGMENT_SUMMONING_SLUG,
+  EVOLVED_SLUG,
+  findSummonEntry,
+  summonWorksheet,
+  VERSATILE_SM_SLUG,
+  VERSATILE_SNA_SLUG,
+} from "../model/adjust/summon.js";
+import {
   MOONLIGHT_SUMMONS,
   STARLIGHT_SUMMONS,
   statblockTemplate,
-  SUMMON_GOOD_DIEHARD,
-  SUMMON_NEUTRAL_WILL,
-  SUMMON_TEMPLATE_KEYS,
-  templateIneligibility,
-  VERSATILE_SM_TEMPLATE_KEYS,
-  VERSATILE_SNA_TEMPLATE_KEYS,
 } from "../model/adjust/templates.js";
-import type { AdjustNote, StatblockAdjustment } from "../model/adjust/types.js";
-import { attackEvolutionsAllowed, evolutionBySlug, EVOLUTIONS } from "../model/evolutions.js";
+import { EVOLUTIONS } from "../model/evolutions.js";
 import {
+  activeSummonAltLists,
   ALTERNATIVE_SUMMONING_OPTIONS_SLUG,
-  SUMMON_ALT_LIST_ORDER,
+  romanLevel,
   SUMMON_ALT_LISTS,
   SUMMON_COUNTS,
   SUMMON_LISTS,
@@ -70,15 +70,8 @@ import type { RefIndex } from "../shared/indexCodec.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
 import { SaveToggle } from "./SaveToggle.js";
+import { PrintLink } from "./PrintLink.js";
 import { TrackPanel } from "./TrackPanel.js";
-
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
-
-function romanLevel(level: number): string {
-  return ROMAN[level - 1] ?? String(level);
-}
-
-const AUGMENT_SUMMONING_SLUG = AUGMENT_SUMMONING.key;
 
 /**
  * Superior Summoning (feat). Pathfinder RPG Ultimate Magic. Prerequisites:
@@ -99,30 +92,6 @@ const SUPERIOR_SUMMONING_SLUG = "superior-summoning";
  * casting time of 1 round." A casting-time note; nothing on the statblock.
  */
 const SACRED_SUMMONS_SLUG = "sacred-summons";
-
-/** Versatile Summon Monster (Monster Summoner's Handbook pg. 18): swap the alignment template for an elemental-plane one. */
-const VERSATILE_SM_SLUG = "versatile-summon-monster";
-
-/**
- * Versatile Summon Nature's Ally (Monster Summoner's Handbook pg. 18):
- * "When you summon one or more animals, humanoids, or vermin using a summon
- * nature's ally spell ..., instead of granting them the benefit from Augment
- * Summoning, you can instead apply one of the following templates to them:
- * aerial, aqueous, chthonic, fiery, or primordial." Slug matches the sheet's
- * featNameSlug of the feat name (the apostrophe becomes "-s-").
- */
-const VERSATILE_SNA_SLUG = "versatile-summon-nature-s-ally";
-const VERSATILE_SNA_TYPES = new Set(["animal", "humanoid", "vermin"]);
-
-/**
- * Evolved Summoned Monster (Advanced Class Guide pg. 146): "Each time you
- * cast a summon monster spell, you can select a 1-point evolution other than
- * pounce or reach from those available to a summoner's eidolon. ... If you
- * summon more than one creature with a single spell, only one creature gains
- * this evolution." Taken more than once, more picks. Note-tier: see
- * model/evolutions.ts.
- */
-const EVOLVED_SLUG = "evolved-summoned-monster";
 
 interface FeatOption {
   slug: string;
@@ -249,14 +218,6 @@ function SpellLevelPicker({ spell }: { spell: SummonSpell }) {
   );
 }
 
-/** The alternate lists this spell's ticked feats and toggles unlock, in table order. */
-function activeAltLists(spell: SummonSpell, featSet: ReadonlySet<string>): SummonAltList[] {
-  return SUMMON_ALT_LIST_ORDER.filter((key) => {
-    const def = SUMMON_ALT_LISTS[key];
-    return def.spell === spell && featSet.has(def.toggleSlug);
-  });
-}
-
 /** Not a feat: a campaign-level switch for the Adventure Path alternative lists, kept in the same URL slot. */
 const LIST_OPTIONS: readonly FeatOption[] = [
   { slug: ALTERNATIVE_SUMMONING_OPTIONS_SLUG, label: "Alternative Summoning Options" },
@@ -285,7 +246,7 @@ function SummonLevelPage({
   );
   const featSet = useMemo(() => new Set(feats), [feats]);
   const superiorOn = featSet.has(SUPERIOR_SUMMONING_SLUG);
-  const altLists = useMemo(() => activeAltLists(spell, featSet), [spell, featSet]);
+  const altLists = useMemo(() => activeSummonAltLists(spell, featSet), [spell, featSet]);
 
   function navigate(patch: Partial<SummonRouteParams>): void {
     navigateHash(
@@ -584,42 +545,6 @@ function SummonEntryRow({
   );
 }
 
-interface SummonEntryMatch {
-  entry: SummonListEntry;
-  /** Which table the row came from: the standard one, or an unlocked alignment list. */
-  list: "standard" | SummonAltList;
-}
-
-/**
- * Search every list from level 1 up to the chosen level for the row (or
- * variant) matching this id. Unlocked alignment lists are searched first: a
- * creature printed on both (lantern archon, say) is taken from the feat's
- * list, since that is what earns it the feat's rider.
- */
-function findSummonEntry(
-  spell: SummonSpell,
-  uptoLevel: number,
-  creatureId: string,
-  altLists: readonly SummonAltList[],
-): SummonEntryMatch | undefined {
-  for (const key of altLists) {
-    for (let lvl = 1; lvl <= uptoLevel; lvl++) {
-      for (const entry of SUMMON_ALT_LISTS[key].levels[lvl] ?? []) {
-        if (entry.monsterId === creatureId) return { entry, list: key };
-      }
-    }
-  }
-  for (let lvl = 1; lvl <= uptoLevel; lvl++) {
-    for (const entry of SUMMON_LISTS[spell][lvl] ?? []) {
-      if (entry.monsterId === creatureId) return { entry, list: "standard" };
-      if (entry.variants?.some((v) => v.monsterId === creatureId)) {
-        return { entry, list: "standard" };
-      }
-    }
-  }
-  return undefined;
-}
-
 type CreatureState =
   | { status: "loading" }
   | { status: "missing" }
@@ -673,6 +598,7 @@ function SummonCreaturePanel({
       live = false;
     };
   }, [index, creatureId]);
+  usePrintReturn(state.status === "ready", window.location.hash);
 
   // A summon recent is a creature that actually opened, with the configuration
   // that opened it. Toggling a template or feat on the same creature is not a
@@ -695,93 +621,27 @@ function SummonCreaturePanel({
       ),
     );
   }, [state, spell, uptoLevel, creatureId, templateKey, cl, featSet, evo]);
-
-  const found = useMemo(
-    () => findSummonEntry(spell, uptoLevel, creatureId, altLists),
-    [spell, uptoLevel, creatureId, altLists],
-  );
-  const entry = found?.entry;
-  const monster = state.status === "ready" ? state.monster : undefined;
-
-  const augmentOn = featSet.has(AUGMENT_SUMMONING_SLUG);
   const neutralOn = altLists.includes("neutral");
   const versatileSmOn = spell === "sm" && featSet.has(VERSATILE_SM_SLUG);
   const versatileSnaOn = spell === "sna" && featSet.has(VERSATILE_SNA_SLUG);
   const evolvedOn = spell === "sm" && featSet.has(EVOLVED_SLUG);
 
-  // The row is printed with its template ("Celestial dog", "Young frost
-  // giant"): applied, not picked. An asterisk on the same row still offers
-  // the alignment picker on top.
-  const forcedTemplate = entry?.template ? statblockTemplate(entry.template) : undefined;
-
-  // Which templates this row may pick from, gated by each template's own rules.
-  const templateOptions = useMemo<StatblockAdjustment[]>(() => {
-    const keys: string[] = [];
-    if (entry?.templated) {
-      keys.push(...SUMMON_TEMPLATE_KEYS);
-      if (spell === "sm" && neutralOn) keys.push(COUNTERPOISED_KEY);
-      if (versatileSmOn) keys.push(...VERSATILE_SM_TEMPLATE_KEYS);
-    }
-    if (
-      versatileSnaOn &&
-      monster &&
-      VERSATILE_SNA_TYPES.has((monster.creatureType ?? "").toLowerCase())
-    ) {
-      keys.push(...VERSATILE_SNA_TEMPLATE_KEYS);
-    }
-    return keys
-      .map((key) => statblockTemplate(key))
-      .filter((t): t is StatblockAdjustment => t !== undefined);
-  }, [spell, entry, neutralOn, versatileSmOn, versatileSnaOn, monster]);
-
-  const disabledTemplates = useMemo(() => {
-    const map = new Map<string, string>();
-    if (!monster) return map;
-    for (const option of templateOptions) {
-      const why = templateIneligibility(option.key, monster);
-      if (why) map.set(option.key, why);
-    }
-    return map;
-  }, [templateOptions, monster]);
-
-  const pickedTemplate =
-    templateKey && !disabledTemplates.has(templateKey)
-      ? templateOptions.find((t) => t.key === templateKey)
-      : undefined;
-
-  // Versatile Summon Nature's Ally trades the Augment Summoning benefit for the template.
-  const versatileSnaSwap = versatileSnaOn && pickedTemplate !== undefined;
-
-  const adjustments = useMemo<StatblockAdjustment[]>(() => {
-    const list: StatblockAdjustment[] = [];
-    if (forcedTemplate) list.push(forcedTemplate);
-    if (pickedTemplate) list.push(pickedTemplate);
-    if (augmentOn && !versatileSnaSwap) list.push(AUGMENT_SUMMONING);
-    if (found?.list === "good") list.push(SUMMON_GOOD_DIEHARD);
-    if (found?.list === "neutral" || pickedTemplate?.key === COUNTERPOISED_KEY) {
-      list.push(SUMMON_NEUTRAL_WILL);
-    }
-    if (spell === "sna") {
-      if (featSet.has(MOONLIGHT_SUMMONS.key)) list.push(MOONLIGHT_SUMMONS);
-      if (featSet.has(STARLIGHT_SUMMONS.key)) list.push(STARLIGHT_SUMMONS);
-    }
-    list.push(...conditionAdjustments(track.conditions));
-    return list;
-  }, [
-    forcedTemplate,
-    pickedTemplate,
-    augmentOn,
-    versatileSnaSwap,
-    found,
-    spell,
-    featSet,
-    track.conditions,
-  ]);
-
-  const evolutions = useMemo(
+  const worksheet = useMemo(
     () =>
-      evolvedOn ? evo.map((slug) => evolutionBySlug(slug)).filter((e) => e !== undefined) : [],
-    [evolvedOn, evo],
+      state.status === "ready"
+        ? summonWorksheet({
+            spell,
+            uptoLevel,
+            creatureId,
+            monster: state.monster,
+            feats: featSet,
+            altLists,
+            templateKey,
+            evo,
+            conditions: track.conditions,
+          })
+        : null,
+    [state, spell, uptoLevel, creatureId, featSet, altLists, templateKey, evo, track.conditions],
   );
 
   if (state.status === "loading") return <p className="notice">Loading…</p>;
@@ -795,46 +655,18 @@ function SummonCreaturePanel({
   if (state.status === "error") {
     return <p className="notice is-error">Could not load that creature: {state.message}</p>;
   }
+  if (!worksheet) return null;
 
-  const result = applyAdjustments(state.monster, adjustments);
-
-  const extraNotes: AdjustNote[] = [];
-  if (versatileSnaSwap) {
-    extraNotes.push({
-      severity: "info",
-      text: "Versatile Summon Nature's Ally: the template replaces the Augment Summoning benefit, so the +4 Str/Con is not applied.",
-    });
-  }
-  if (found?.list === "evil") {
-    extraNotes.push({
-      severity: "info",
-      text: "Summon Evil Monster: cast as a standard action; the creature cannot act until your next turn but is not flat-footed and may make attacks of opportunity.",
-    });
-  }
-  const attacksAllowed = attackEvolutionsAllowed(state.monster.size);
-  for (const evolution of evolutions) {
-    const parts = [evolution.text];
-    if (evolution.requires) parts.push(`Requires ${evolution.requires}.`);
-    extraNotes.push({
-      severity: evolution.attack && !attacksAllowed ? "manual" : "info",
-      text:
-        `Evolution (${evolution.name}): ${parts.join(" ")}` +
-        (evolution.attack && !attacksAllowed
-          ? " Attack evolutions need a Medium or larger creature; this one is smaller."
-          : ""),
-    });
-  }
-  if (evolutions.length > 0) {
-    extraNotes.push({
-      severity: "info",
-      text: "When one casting summons several creatures, only one of them gains the evolutions (or they are split between creatures).",
-    });
-  }
-
-  const appliedLabels = [
-    ...adjustments.map((adj) => adj.label),
-    ...evolutions.map((e) => `Evolution: ${e.name}`),
-  ];
+  const entry = worksheet.found?.entry;
+  const result = worksheet.result;
+  const {
+    found,
+    forcedTemplate,
+    templateOptions,
+    disabledTemplates,
+    pickedTemplate,
+    attacksAllowed,
+  } = worksheet;
 
   return (
     <section className="summon-creature-panel">
@@ -845,6 +677,18 @@ function SummonCreaturePanel({
       <a className="summon-open-link" href={detailHref("monsters", creatureId)}>
         Open in the bestiary
       </a>
+      <PrintLink
+        href={printHref({
+          kind: "summon",
+          spell,
+          level: uptoLevel,
+          creature: creatureId,
+          feats: [...featSet],
+          template: templateKey,
+          cl,
+          evo,
+        })}
+      />
 
       {forcedTemplate && found && found.list !== "standard" && (
         <p className="summon-template-footnote">
@@ -899,8 +743,8 @@ function SummonCreaturePanel({
 
       <MonsterView
         monster={result.monster}
-        appliedLabels={appliedLabels}
-        notes={[...result.notes, ...extraNotes]}
+        appliedLabels={worksheet.appliedLabels}
+        notes={[...result.notes, ...worksheet.notes]}
       />
     </section>
   );

@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-print-cards",
+    date: "2026-12-13",
+    title: "Print cards",
+    note: "Any entry prints as a paper card in half letter, A6, index card or Letter size, and a summoned creature prints with your feats, template and marked conditions applied.",
+  },
+  {
     id: "2026-12-13-feat-chains",
     date: "2026-12-13",
     title: "Feat chains",

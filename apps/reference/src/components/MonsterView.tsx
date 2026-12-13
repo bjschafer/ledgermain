@@ -3,9 +3,9 @@ import { useMemo } from "react";
 
 import { useTrackGroup } from "../hooks/useTrackState.js";
 import { applyAdjustments } from "../model/adjust/apply.js";
-import { conditionAdjustments } from "../model/adjust/conditions.js";
 import { AUGMENT_SUMMONING, STATBLOCK_TEMPLATES } from "../model/adjust/templates.js";
-import type { AdjustNote, StatblockAdjustment } from "../model/adjust/types.js";
+import type { AdjustNote } from "../model/adjust/types.js";
+import { ADJUSTMENT_OPTIONS, worksheetAdjustments } from "../model/adjust/worksheet.js";
 import { AdjustmentNotes, AdjustmentPicker } from "./AdjustPanel.js";
 import { Chip, Description, Sources } from "./parts.js";
 import { TrackPanel } from "./TrackPanel.js";
@@ -275,12 +275,6 @@ export function MonsterView({
   );
 }
 
-/** Every togglable adjustment, in the fixed order `applyAdjustments` should see them applied in. */
-const ADJUSTMENT_OPTIONS: readonly StatblockAdjustment[] = [
-  ...STATBLOCK_TEMPLATES,
-  AUGMENT_SUMMONING,
-];
-
 /**
  * Wraps `MonsterView` with the "Adjust statblock" picker and the encounter
  * tracker: templates and Augment Summoning stack against the printed
@@ -308,11 +302,10 @@ export function MonsterDetail({ monster }: { monster: Monster }) {
     () => ADJUSTMENT_OPTIONS.filter((option) => selected.has(option.key)),
     [selected],
   );
-  const condAdjs = useMemo(
-    () => conditionAdjustments(activeState.conditions),
-    [activeState.conditions],
+  const adjustments = useMemo(
+    () => worksheetAdjustments(primary.adjustments, activeState.conditions),
+    [primary.adjustments, activeState.conditions],
   );
-  const adjustments = useMemo(() => [...applied, ...condAdjs], [applied, condAdjs]);
 
   const result = useMemo(
     () => (adjustments.length > 0 ? applyAdjustments(monster, adjustments) : null),

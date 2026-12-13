@@ -221,6 +221,19 @@ export function formatSpellComponents(spell: Spell): string | null {
   return parts.length > 0 ? parts.join(", ") : null;
 }
 
+const SAVE_LABEL: Record<string, string> = { fort: "Fortitude", ref: "Reflex", will: "Will" };
+
+/** The save line, preferring the vendored prose ("Reflex half") over the bare type. */
+export function formatSpellSave(spell: Spell): string | null {
+  for (const action of spell.actions) {
+    const save = action.save;
+    if (!save) continue;
+    if (save.description?.trim()) return save.description.trim();
+    if (save.type) return SAVE_LABEL[save.type] ?? save.type;
+  }
+  return null;
+}
+
 export interface SpellDamage {
   /** Resolved dice/number for `cl`, e.g. `"4d6"`, `"1d8+4"`, `"1d4+1"`. */
   text: string;
@@ -274,4 +287,11 @@ export function spellDamageParts(spell: Spell, cl: number): SpellDamage[] {
     out.push({ text, types: part.types, count });
   }
   return out;
+}
+
+/** One damage part as printed: dice, an `×N` volley note, and its types. */
+export function formatSpellDamagePart(part: SpellDamage): string {
+  const count = part.count && part.count > 1 ? ` ×${part.count}` : "";
+  const types = part.types.length > 0 ? ` ${part.types.join("/")}` : "";
+  return `${part.text}${count}${types}`;
 }

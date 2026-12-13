@@ -1,0 +1,121 @@
+/**
+ * The print route's pure half: paper defaults, the ordered plan with its
+ * misses, and the rules-section slice. The view is exercised through the
+ * browser; these pin the decisions a PDF check would otherwise have to
+ * rediscover.
+ */
+import { describe, expect, it } from "bun:test";
+
+import {
+  CARD_SIZE_SPECS,
+  defaultCardSize,
+  isCardSize,
+  pageRule,
+  planCards,
+  printRefKey,
+  printRefLabel,
+  resolveCardSize,
+  sliceRuleHtml,
+  type PrintRef,
+} from "../src/model/printPlan.js";
+
+const fireball: PrintRef = { kind: "entry", collection: "spells", id: "fireball" };
+const charge: PrintRef = {
+  kind: "entry",
+  collection: "rules",
+  id: "charge",
+  section: "movement-during-a-charge",
+};
+const summon: PrintRef = {
+  kind: "summon",
+  spell: "sm",
+  level: 3,
+  creature: "dog",
+  feats: ["augment-summoning"],
+  evo: [],
+};
+
+describe("card sizes", () => {
+  it("defaults rules and class options to Letter, everything else to half letter", () => {
+    expect(defaultCardSize(fireball)).toBe("half-letter");
+    expect(defaultCardSize(charge)).toBe("letter");
+    expect(defaultCardSize({ kind: "entry", collection: "class-options", id: "fire-domain" })).toBe(
+      "letter",
+    );
+    expect(defaultCardSize(summon)).toBe("half-letter");
+  });
+
+  it("lets an explicit pick win over the type default", () => {
+    expect(resolveCardSize(fireball, "index-card")).toBe("index-card");
+    expect(resolveCardSize(charge, "a6")).toBe("a6");
+    expect(resolveCardSize(charge, undefined)).toBe("letter");
+  });
+
+  it("rejects unknown sizes and writes a physical page rule", () => {
+    expect(isCardSize("a6")).toBe(true);
+    expect(isCardSize("a5")).toBe(false);
+    expect(isCardSize(null)).toBe(false);
+    for (const spec of Object.values(CARD_SIZE_SPECS)) {
+      const rule = pageRule(spec.id);
+      expect(rule).toContain(`size: ${spec.size}`);
+      expect(rule).toContain(`margin: ${spec.margin}`);
+    }
+  });
+});
+
+describe("print plan", () => {
+  it("keeps the asked-for order and reports misses in order", () => {
+    const entries = new Map<string, { name: string }>([
+      ["entry:spells/fireball", { name: "Fireball" }],
+      ["summon:sm/3/dog", { name: "Dog" }],
+    ]);
+    const plan = planCards([fireball, charge, summon], (ref) => entries.get(printRefKey(ref)));
+    expect(plan.cards.map((card) => card.entry.name)).toEqual(["Fireball", "Dog"]);
+    expect(plan.cards.map((card) => printRefKey(card.ref))).toEqual([
+      "entry:spells/fireball",
+      "summon:sm/3/dog",
+    ]);
+    expect(plan.misses).toEqual([charge]);
+  });
+
+  it("names a missing entry for the notice", () => {
+    expect(printRefLabel(fireball)).toBe('a spell with id "fireball"');
+    expect(printRefLabel(summon)).toBe('the creature "dog"');
+  });
+});
+
+const RULES_HTML = [
+  '<h2 data-section="one">One</h2>',
+  "<p>First section.</p>",
+  '<p data-section="run-in"><strong>Run-in:</strong> second section.</p>',
+  '<h3 data-section="three">Three</h3>',
+  "<p>Third section.</p>",
+].join("");
+
+describe("rules section slice", () => {
+  it("cuts from a heading to the next stamp", () => {
+    expect(sliceRuleHtml(RULES_HTML, "one")).toEqual({
+      html: '<h2 data-section="one">One</h2><p>First section.</p>',
+      sliced: true,
+    });
+  });
+
+  it("cuts a run-in head through to the next heading", () => {
+    expect(sliceRuleHtml(RULES_HTML, "run-in")).toEqual({
+      html: '<p data-section="run-in"><strong>Run-in:</strong> second section.</p>',
+      sliced: true,
+    });
+  });
+
+  it("prints the last section to the end of the page", () => {
+    expect(sliceRuleHtml(RULES_HTML, "three")).toEqual({
+      html: '<h3 data-section="three">Three</h3><p>Third section.</p>',
+      sliced: true,
+    });
+  });
+
+  it("prints the whole page when no section was asked for or the id is stale", () => {
+    expect(sliceRuleHtml(RULES_HTML)).toEqual({ html: RULES_HTML, sliced: false });
+    expect(sliceRuleHtml(RULES_HTML, "gone")).toEqual({ html: RULES_HTML, sliced: false });
+  });
+});

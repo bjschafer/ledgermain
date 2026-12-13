@@ -1,8 +1,10 @@
 import { useCallback, useState } from "react";
 
 import {
+  activeCopyStorageKey,
   clampCopies,
   copiesStorageKey,
+  decodeActiveCopy,
   decodeTrackState,
   EMPTY_TRACK,
   encodeTrackState,
@@ -47,6 +49,27 @@ function writeCopies(monsterId: string, copies: number): void {
   }
 }
 
+function readActive(monsterId: string): number {
+  try {
+    return decodeActiveCopy(
+      sessionStorage.getItem(activeCopyStorageKey(monsterId)),
+      readCopies(monsterId),
+    );
+  } catch {
+    return 0;
+  }
+}
+
+function writeActive(monsterId: string, index: number): void {
+  try {
+    const key = activeCopyStorageKey(monsterId);
+    if (index <= 0) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, String(index));
+  } catch {
+    // As above.
+  }
+}
+
 export interface TrackGroup {
   /** One record per copy of the creature on this page; `states.length` is the copy count. */
   states: readonly TrackState[];
@@ -75,13 +98,15 @@ export function useTrackGroup(monsterId: string): TrackGroup {
   const [states, setStates] = useState<TrackState[]>(() =>
     Array.from({ length: readCopies(monsterId) }, (_, i) => readState(monsterId, i)),
   );
-  const [activeIndex, setActive] = useState(0);
+  const [activeIndex, setActive] = useState(() => readActive(monsterId));
 
   const setActiveIndex = useCallback(
     (index: number) => {
-      setActive(Math.max(0, Math.min(states.length - 1, index)));
+      const next = Math.max(0, Math.min(states.length - 1, index));
+      writeActive(monsterId, next);
+      setActive(next);
     },
-    [states.length],
+    [monsterId, states.length],
   );
 
   const update = useCallback(
@@ -114,10 +139,12 @@ export function useTrackGroup(monsterId: string): TrackGroup {
       const dropped = prev.length - 1;
       writeState(monsterId, dropped, EMPTY_TRACK);
       writeCopies(monsterId, dropped);
-      setActive((a) => Math.min(a, dropped - 1));
+      const nextActive = Math.min(activeIndex, dropped - 1);
+      writeActive(monsterId, nextActive);
+      setActive(nextActive);
       return prev.slice(0, dropped);
     });
-  }, [monsterId]);
+  }, [monsterId, activeIndex]);
 
   const resetAll = useCallback(() => {
     setStates((prev) => {
@@ -125,6 +152,7 @@ export function useTrackGroup(monsterId: string): TrackGroup {
       writeCopies(monsterId, 1);
       const first: TrackState = { ...(prev[0] ?? EMPTY_TRACK), damage: 0, conditions: [] };
       writeState(monsterId, 0, first);
+      writeActive(monsterId, 0);
       setActive(0);
       return [first];
     });

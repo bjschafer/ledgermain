@@ -21,11 +21,17 @@
  *
  * `#/saved` is the device-local favorites and recents page; `#/saved/<id>` is
  * reserved for a named collection, so that shape must not fall back to search.
+ * The print route (`#/print/<collection>/<id>`, or `#/print/summon/...`) is
+ * built from the same ids and opens the paper view for one entry. It is not
+ * part of the external deep-link contract; its shapes only have to stay
+ * readable, not permanent.
  */
 
 import { useEffect, useRef, useState } from "react";
 
 import { isCollectionId, type CollectionId } from "../shared/collections.js";
+import { isCardSize, type CardSize, type PrintRef } from "../model/printPlan.js";
+import { clearPrintReturnUnless } from "../model/printReturn.js";
 import { EMPTY_FILTER, type SearchFilter } from "../model/search.js";
 import { parseSearchQuery } from "../model/searchUrl.js";
 
@@ -48,7 +54,8 @@ export type Route =
   | { kind: "whats-new" }
   | { kind: "saved"; collectionId?: string }
   | { kind: "detail"; collection: CollectionId; id: string; section?: string }
-  | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams };
+  | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams }
+  | { kind: "print"; ref: PrintRef; card?: CardSize };
 
 const SEARCH: Route = { kind: "search", filter: EMPTY_FILTER };
 
@@ -72,13 +79,58 @@ function parseSummonParams(query: string): SummonRouteParams {
   return { feats, template, creature, cl, evo };
 }
 
+/**
+ * `#/print/<collection>/<id>` and `#/print/summon/<sm|sna>/<level>?creature=…`
+ * both leave `#/print/collection/<id>` free for a saved selection. Junk falls
+ * through to the search page like any other unknown route.
+ */
+function parsePrintRoute(
+  second: string | undefined,
+  third: string | undefined,
+  fourth: string | undefined,
+  query: URLSearchParams,
+): Extract<Route, { kind: "print" }> | null {
+  const size = query.get("size");
+  const card = isCardSize(size) ? size : undefined;
+
+  if (second === "summon") {
+    const spell = third === "sm" || third === "sna" ? third : undefined;
+    const level = fourth ? Number.parseInt(fourth, 10) : undefined;
+    const creature = query.get("creature") ?? "";
+    if (!spell || !creature) return null;
+    if (level === undefined || !Number.isInteger(level) || level < 1 || level > 9) return null;
+    const params = parseSummonParams(query.toString());
+    return {
+      kind: "print",
+      ref: { kind: "summon", spell, level, ...params, creature },
+      card,
+    };
+  }
+
+  if (second && isCollectionId(second) && third) {
+    const section = query.get("s") || undefined;
+    const clRaw = Number.parseInt(query.get("cl") ?? "", 10);
+    const cl = Number.isInteger(clRaw) && clRaw >= 1 && clRaw <= 40 ? clRaw : undefined;
+    return {
+      kind: "print",
+      ref: { kind: "entry", collection: second, id: safeDecode(third), section, cl },
+      card,
+    };
+  }
+
+  return null;
+}
+
 export function parseHash(hash: string): Route {
   const stripped = hash.replace(/^#\/?/, "");
   const queryAt = stripped.indexOf("?");
   const path = queryAt === -1 ? stripped : stripped.slice(0, queryAt);
   const query = queryAt === -1 ? "" : stripped.slice(queryAt + 1);
   if (!path) return { kind: "search", filter: parseSearchQuery(query) };
-  const [head, second, third] = path.split("/");
+  const [head, second, third, fourth] = path.split("/");
+  if (head === "print") {
+    return parsePrintRoute(second, third, fourth, new URLSearchParams(query)) ?? SEARCH;
+  }
   if (head === "summon") {
     const spell = second === "sm" || second === "sna" ? second : undefined;
     const level = third ? Number.parseInt(third, 10) : undefined;
@@ -130,10 +182,35 @@ export function summonHref(
 /** Fired after `replaceHash` rewrites the URL, which raises no browser event of its own. */
 const ROUTE_REPLACED = "lm:route-replaced";
 
-/** Rewrite the current entry's URL (and drop its history state) without adding a history entry. */
-export function replaceHash(hash: string): void {
-  window.history.replaceState(null, "", hash);
+/**
+ * Rewrite the current entry's URL without adding a history entry. `state`
+ * defaults to dropping it; a view that rewrites its own URL (the print card
+ * size) passes the current state so a reload keeps its return target.
+ */
+export function replaceHash(hash: string, state: unknown = null): void {
+  window.history.replaceState(state, "", hash);
   window.dispatchEvent(new Event(ROUTE_REPLACED));
+}
+
+/** The print route for `ref`, with `card` only when the reader picked one. */
+export function printHref(ref: PrintRef, card?: CardSize): string {
+  const search = new URLSearchParams();
+  let path: string;
+  if (ref.kind === "entry") {
+    path = `#/print/${ref.collection}/${encodeURIComponent(ref.id)}`;
+    if (ref.section) search.set("s", ref.section);
+    if (ref.cl !== undefined) search.set("cl", String(ref.cl));
+  } else {
+    path = `#/print/summon/${ref.spell}/${ref.level}`;
+    if (ref.feats.length > 0) search.set("feats", ref.feats.join(","));
+    if (ref.template) search.set("template", ref.template);
+    search.set("creature", ref.creature);
+    if (ref.cl !== undefined) search.set("cl", String(ref.cl));
+    if (ref.evo.length > 0) search.set("evo", ref.evo.join(","));
+  }
+  if (card) search.set("size", card);
+  const query = search.toString();
+  return query ? `${path}?${query}` : path;
 }
 
 /** Push a new entry for `hash` carrying `state`. Callers must pass a hash that differs from the current one. */
@@ -180,11 +257,15 @@ export function useHashRoute(): HashRoute {
     // The search page puts its own scroll back; the browser's competing restore would land first and wrong.
     window.history.scrollRestoration = "manual";
     const update = (navigated: boolean) => {
+      const route = parseHash(window.location.hash);
       setState((prev) => ({
-        route: parseHash(window.location.hash),
+        route,
         navigation: prev.navigation + (navigated ? 1 : 0),
         historyState: window.history.state,
       }));
+      // A print return is consumed by the origin page after its entry loads;
+      // anywhere else means the reader moved on, so the marker is stale.
+      if (route.kind !== "print") clearPrintReturnUnless(window.location.hash);
       // Query-only changes (a feat toggle rewriting the summon URL) keep the
       // scroll position; only a path change is a navigation.
       const path = pathOf(window.location.hash);

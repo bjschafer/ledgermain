@@ -77,6 +77,11 @@ export function signed(n: number): string {
   return n < 0 ? String(n) : `+${n}`;
 }
 
+/** `"yes (harmless)"` -> `"Yes (harmless)"`, the printed stat block's capitalization. */
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** Join the non-empty parts with the site's separator dot. */
 export function joinDot(parts: (string | null | undefined)[]): string {
   return parts.filter((p): p is string => Boolean(p)).join(" · ");
