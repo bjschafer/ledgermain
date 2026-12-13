@@ -2,10 +2,11 @@
 /**
  * Git pre-push hook body (installed by `bun install` via `.githooks/`).
  *
- * Pushing `main` deploys, so the commits being pushed must pass the same gates
- * CI runs. They are checked out into a throwaway worktree first: the working
- * tree may hold unstaged edits or another agent's work, and a green run there
- * says nothing about what was committed.
+ * CI deploys `main` only when it passes, so a red push blocks every deploy
+ * until it's fixed. The commits being pushed must pass the same gates CI
+ * runs, checked out into a throwaway worktree first: the working tree may hold
+ * unstaged edits or another agent's work, and a green run there says nothing
+ * about what was committed.
  *
  * Escape hatches, for the one push that has to land anyway:
  * - LM_PUSH_ON_RED=1: push to a `main` whose latest CI run failed (the fix).

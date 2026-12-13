@@ -7,13 +7,11 @@ import { defineConfig } from "vite";
 /**
  * Short SHA of the build, baked in as `__APP_VERSION__` and attached to in-app
  * feedback submissions — it's the one field that says whether a report is
- * against current code or a stale cached bundle. Workers Builds sets
- * `WORKERS_CI_COMMIT_SHA`; locally we ask git; if neither answers (a tarball
- * build, say) "unknown" is honest and harmless.
+ * against current code or a stale cached bundle. CI's checkout and a local
+ * clone both answer git; if git can't (a tarball build, say) "unknown" is
+ * honest and harmless.
  */
 function appVersion(): string {
-  const ci = process.env.WORKERS_CI_COMMIT_SHA;
-  if (ci) return ci.slice(0, 7);
   try {
     return execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
   } catch {

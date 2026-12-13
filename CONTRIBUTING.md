@@ -52,20 +52,19 @@ and the root script picks it up automatically.
 
 There is no deploy command. All three Workers -- `apps/web`
 (ledgermain.app), `apps/api` (api.ledgermain.app), and
-`apps/reference` (ref.ledgermain.app) -- deploy through **Cloudflare
-Workers Builds**, a git-connected build configured in the Cloudflare dashboard
-rather than in this repo. A merge to `main` is the deploy.
-`.github/workflows/ci.yml` runs the gates only; it has no deploy step. Don't run
-`wrangler deploy`.
+`apps/reference` (ref.ledgermain.app) -- deploy from the `deploy` job in
+`.github/workflows/ci.yml`, which runs only on a push to `main` and only after
+the Checks and E2E jobs pass. A red run deploys nothing. When runs finish out
+of order, only the commit still at `main`'s tip deploys. Don't run
+`wrangler deploy` by hand.
 
-The dashboard's deploy command is `npx wrangler deploy --config
-apps/web/wrangler.jsonc` (a preview `wrangler versions upload` on PR branches),
-run from the repo root. bun's isolated linker keeps a workspace's dependencies
-inside that workspace, so `wrangler` must stay a **root** devDependency or the
-build fails with `wrangler: not found` after a green build step.
-
-The real error for a red "Workers Builds" check is visible only in the
-Cloudflare dashboard build log (the check's details link).
+The job builds with the public `VITE_API_URL` and `VITE_TURNSTILE_SITEKEY` set
+in the workflow, then runs the root `wrangler` against each app's
+`wrangler.jsonc`. bun's isolated linker keeps a workspace's dependencies inside
+that workspace, so `wrangler` must stay a **root** devDependency. Its
+credential is the repo secret `CLOUDFLARE_API_TOKEN`, an account token defined
+in the Cloudflare Terraform repo (`ledgermain_deploy.tf`) and scoped to these
+Workers and their custom-domain zones.
 
 ## Where code goes
 

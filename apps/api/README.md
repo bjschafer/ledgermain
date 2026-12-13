@@ -169,8 +169,8 @@ The Worker is already deployed and live. The KV namespaces,
 `apps/web`'s `ledgermain.app`), Discord Application, and
 `DISCORD_CLIENT_SECRET` are all in place. This section records how the pieces
 fit — for reference, a fresh redeploy, or a forker standing up their own copy.
-Steps 1–2 are the Cloudflare-account/Discord setup (done once); a routine
-redeploy is just `wrangler deploy`.
+Steps 1–2 are the Cloudflare-account/Discord setup (done once); routine
+deploys come from CI's `deploy` job after a push to `main` passes.
 
 1. **Register a Discord Application** (discord.com/developers/applications →
    New Application → OAuth2 tab):
@@ -191,24 +191,20 @@ redeploy is just `wrangler deploy`.
    that skips this step exposes no handles rather than all of them. Not a
    secret, hence a `var` and not `wrangler secret put`: holding the id grants
    nothing without a session for that account.
-3. **Deploy**: `wrangler deploy` (from `apps/api/`).
+3. **Deploy**: push to `main`; CI's `deploy` job runs `wrangler deploy` for
+   this Worker once Checks and E2E pass. A forker deploys with
+   `wrangler deploy` from `apps/api/`.
 4. **Wire the web app** — set `apps/web`'s API-base env var (`VITE_API_URL`,
    see `apps/web/src/sync/config.ts`) to `https://api.ledgermain.app`.
    This is a **build-time** value: Vite inlines `import.meta.env.VITE_API_URL`
    when `vite build` runs, so it must be present in the build environment, not
-   the runtime one. For the auto-deploy (Workers Builds on push to `main`),
-   set it as a **Build variable** in the Cloudflare dashboard: the
-   `ledgermain` Worker → **Settings → Build → Build variables and secrets** →
-   add `VITE_API_URL=https://api.ledgermain.app`, then re-run the
-   latest build (or push a commit) so the next bundle picks it up. It is
-   deliberately **not** committed and **not** in `wrangler.jsonc`: wrangler
-   `vars` are runtime bindings (wrong layer — the bundle is already frozen by
-   the time the Worker runs), and keeping it out of the repo means a forker's
-   build defaults to safe local-only mode. Leaving it unset keeps the app in
-   local-only mode — the intended default (see that module's doc comment).
-   (For a one-off _manual_ deploy from a laptop, instead run
-   `VITE_API_URL=https://api.ledgermain.app bun run --filter @pf1/web build`
-   then `wrangler deploy` from `apps/web/`.)
+   the runtime one. Production sets it in the deploy job's `env` in
+   `.github/workflows/ci.yml`. It is deliberately **not** in a committed `.env`
+   and **not** in `wrangler.jsonc`: wrangler `vars` are runtime bindings
+   (wrong layer — the bundle is already frozen by the time the Worker runs),
+   and keeping it out of the app's own config means a forker's build defaults
+   to safe local-only mode. Leaving it unset keeps the app in local-only mode
+   — the intended default (see that module's doc comment).
 
 ## In-app feedback (`POST /api/feedback`)
 
@@ -252,10 +248,10 @@ The web app and the reference site each hide their feedback button unless both
      can't distinguish from a real one — which is the whole basis of the
      endpoint's "came from our app" check. Local dev normally leaves
      `VITE_TURNSTILE_SITEKEY` unset, so the feedback button is hidden.
-   - Copy the **Site Key** → set it as the build var `VITE_TURNSTILE_SITEKEY`
-     (same place as `VITE_API_URL`: Workers Builds → Settings → Build → Build
-     variables) on **both** the `ledgermain` and `ledgermain-reference` Workers,
-     each with `VITE_API_URL` too. The site key is public.
+   - Copy the **Site Key** → set `VITE_TURNSTILE_SITEKEY` next to
+     `VITE_API_URL` in the deploy job's `env` (`.github/workflows/ci.yml`);
+     both the sheet and the reference site build with it. The site key is
+     public.
    - Copy the **Secret Key** → `wrangler secret put TURNSTILE_SECRET` (from
      `apps/api/`), interactively, from a terminal you trust.
 2. **Register a GitHub App** (github.com/settings/apps → New GitHub App):

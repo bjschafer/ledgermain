@@ -1,6 +1,6 @@
 /**
  * The feedback form's config and its one request. Both build-time values come
- * from Workers Builds build variables (see `.env.example`); with either unset
+ * from the deploy job's env in CI (see `.env.example`); with either unset
  * the form is hidden rather than offered without a way to verify a submit.
  */
 import type { FeedbackRequest } from "../model/feedback.js";

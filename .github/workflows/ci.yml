@@ -117,3 +117,61 @@ jobs:
           name: playwright-report
           path: apps/web/playwright-report/
           retention-days: 7
+
+  # The only path to production: runs after both gates pass on a push to main.
+  deploy:
+    name: Deploy (Workers)
+    needs: [checks, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One deploy at a time; a newer push's deploy waits instead of racing.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Build-time values Vite inlines; both are public. Set here, not in a
+      # committed .env, so a fork's own builds stay in local-only mode.
+      VITE_API_URL: https://api.ledgermain.app
+      VITE_TURNSTILE_SITEKEY: 0x4AAAAAAD21BvpDAwahrmy6
+    steps:
+      - uses: actions/checkout@v7
+
+      # Runs finish out of order: a slower run for an older commit must not
+      # deploy over a newer one. Only main's current tip deploys; a newer
+      # push's own run deploys that.
+      - name: Check this is still main's tip
+        id: tip
+        run: |
+          tip=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$tip" != "$GITHUB_SHA" ]; then
+            echo "::notice::main moved on to ${tip:0:8}; that commit's run deploys it."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.tip.outputs.stale != 'true'
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install dependencies
+        if: steps.tip.outputs.stale != 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        if: steps.tip.outputs.stale != 'true'
+        run: bun run build
+
+      # API first, so a new front end never talks to an old API.
+      - name: Deploy ledgermain-api
+        if: steps.tip.outputs.stale != 'true'
+        run: node_modules/.bin/wrangler deploy --config apps/api/wrangler.jsonc
+
+      - name: Deploy ledgermain
+        if: steps.tip.outputs.stale != 'true'
+        run: node_modules/.bin/wrangler deploy --config apps/web/wrangler.jsonc
+
+      - name: Deploy ledgermain-reference
+        if: steps.tip.outputs.stale != 'true'
+        run: node_modules/.bin/wrangler deploy --config apps/reference/wrangler.jsonc
