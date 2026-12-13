@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-find-setting",
+    date: "2026-12-12",
+    title: "Find a setting by name",
+    note: "Settings now has a search box. Type a rule, a preference or an action (XP, rest, export, delete) and jump straight to it; searching changes nothing until you act.",
+  },
+  {
     id: "2026-12-12-next-expiry",
     date: "2026-12-12",
     title: "See what runs out next",

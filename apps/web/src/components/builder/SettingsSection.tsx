@@ -995,6 +995,7 @@ export function SettingsSection({
               id={section.id}
               data-nav-label={section.label}
               data-nav-group={group.name}
+              tabIndex={-1}
               key={section.id}
             >
               {section.node}

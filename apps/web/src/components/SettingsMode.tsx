@@ -2,6 +2,7 @@ import type { CharacterDoc } from "@pf1/schema";
 
 import type { TextSize } from "../state/useTextSize.js";
 
+import { SettingsSearch } from "./builder/SettingsSearch.js";
 import { SettingsNav } from "./builder/SettingsNav.js";
 import { SettingsSection } from "./builder/SettingsSection.js";
 import type { BuilderProps } from "./builder/types.js";
@@ -40,6 +41,7 @@ export function SettingsMode({
     <>
       <SettingsNav doc={props.doc} onActiveChange={onActiveSection} />
       <div className="build-col">
+        <SettingsSearch revision={props.doc} />
         <SettingsSection
           {...props}
           onImportCharacter={onImportCharacter}
