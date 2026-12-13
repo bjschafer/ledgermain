@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-phone-chip-rows",
+    date: "2026-12-13",
+    title: "Chip rows that show they scroll",
+    note: "On a phone, the section rail and the feat and trait category chips fade at the edge instead of cutting a word in half. Hide ineligible shows whether it's on the same way a picked chip does.",
+  },
+  {
     id: "2026-12-13-jumps-open-panels",
     date: "2026-12-13",
     title: "Jumps open what they point at",

@@ -7192,7 +7192,7 @@ input[type="text"].saved-roll-name:focus {
 
 .filter-toggle {
   background: var(--surface-2);
-  border: 1px solid var(--gold-dim);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 5px 12px;
   font-size: 0.75rem;
@@ -8290,10 +8290,20 @@ button.prof-chip.damage-mode-chip {
     overflow-x: auto;
     overflow-y: visible;
     gap: 4px;
-    padding: 0;
+    /* With no visible scrollbar, a chip sliced at the edge reads as a stray
+       word. Fade the edge so it reads as "more this way" (same treatment as
+       `.stat-strip-scroll`); the end padding lets the last chip scroll clear
+       of the fade. `--rail-fade` is read back by useActiveSection so the
+       active chip is revealed fully opaque. */
+    --rail-fade: 28px;
+    padding: 0 var(--rail-fade) 0 0;
     margin: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
+    mask-image:
+      linear-gradient(to right, #000 calc(100% - var(--rail-fade)), transparent),
+      /* The fade must not take the rail's hairline with it. */
+      linear-gradient(to bottom, transparent calc(100% - 1px), #000 calc(100% - 1px));
     z-index: 5;
     -webkit-overflow-scrolling: touch;
   }
@@ -9678,12 +9688,20 @@ button.prof-chip.damage-mode-chip {
     flex-basis: 100%;
   }
 
-  /* One row of chips that scrolls sideways instead of wrapping into a block. */
+  /* One row of chips that scrolls sideways instead of wrapping into a block.
+     With the scrollbar hidden, a chip sliced at the edge reads as broken, so
+     the edge fades as the section rail's does; the end padding lets the last
+     chip scroll clear of the fade. */
   .feat-manager-filters .chips {
     flex: 1 1 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
+    --chips-fade: 28px;
+    padding-right: var(--chips-fade);
+    /* Keyboard focus scrolls a chip clear of the fade it would otherwise sit in. */
+    scroll-padding-inline: var(--chips-fade);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--chips-fade)), transparent);
   }
 
   .feat-manager-filters .chip {

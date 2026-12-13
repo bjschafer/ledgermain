@@ -4,6 +4,7 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { useIncrementalReveal } from "../../hooks/useIncrementalReveal.js";
 import { Dialog } from "../Dialog.js";
+import { FilterToggle } from "../FilterToggle.js";
 import { PickerPanes, usePickerPanes } from "../PickerPanes.js";
 import { FeatEntry, type FeatRenderContext } from "./FeatEntry.js";
 import { SearchMiss } from "./SearchMiss.js";
@@ -108,14 +109,9 @@ export function FeatManager({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="filter-toggle"
-            aria-pressed={hideIneligible}
-            onClick={() => setHideIneligible((v) => !v)}
-          >
-            {hideIneligible ? "▪ Hide ineligible" : "▫ Hide ineligible"}
-          </button>
+          <FilterToggle pressed={hideIneligible} onPressedChange={setHideIneligible}>
+            Hide ineligible
+          </FilterToggle>
         </div>
 
         <PickerPanes

@@ -12,6 +12,7 @@ import { FeatureDescription } from "../builder/ClassFeaturesList.js";
 import { PrereqChecklist } from "../builder/FeatEntry.js";
 import { SearchMiss } from "../builder/SearchMiss.js";
 import { Dialog } from "../Dialog.js";
+import { FilterToggle } from "../FilterToggle.js";
 import { TipButton } from "../InfoTip.js";
 
 /**
@@ -89,14 +90,9 @@ export function MartialFlexibilityDialog({
             aria-label="Search combat feats"
             autoFocus
           />
-          <button
-            type="button"
-            className="filter-toggle"
-            aria-pressed={hideIneligible}
-            onClick={() => setHideIneligible((v) => !v)}
-          >
-            {hideIneligible ? "▪ Hide ineligible" : "▫ Hide ineligible"}
-          </button>
+          <FilterToggle pressed={hideIneligible} onPressedChange={setHideIneligible}>
+            Hide ineligible
+          </FilterToggle>
         </div>
         <div className="spell-manager-panes is-single">
           <section className="spell-pane" aria-label="Combat feats">

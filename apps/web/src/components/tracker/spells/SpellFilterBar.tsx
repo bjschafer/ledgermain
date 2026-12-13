@@ -8,6 +8,7 @@
 import { useCallback, useState, type ReactNode } from "react";
 
 import { prefersReducedMotion } from "../../../state/motion.js";
+import { FilterToggle } from "../../FilterToggle.js";
 
 export type SpellMode = "cast" | "prepare";
 
@@ -130,14 +131,9 @@ export function SpellFilterBar({
           value={filter.query}
           onChange={(e) => filter.setQuery(e.target.value)}
         />
-        <button
-          type="button"
-          className="filter-toggle"
-          aria-pressed={filter.readyOnly}
-          onClick={() => filter.setReadyOnly(!filter.readyOnly)}
-        >
+        <FilterToggle pressed={filter.readyOnly} onPressedChange={filter.setReadyOnly}>
           Ready only
-        </button>
+        </FilterToggle>
       </div>
       {jumps.length > 1 && (
         <nav className="spell-jump-chips" aria-label="Jump to spell level">

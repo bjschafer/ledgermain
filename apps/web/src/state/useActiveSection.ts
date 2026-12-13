@@ -269,12 +269,17 @@ function useRevealActiveChip(navRef: RefObject<HTMLElement | null>, active: stri
       const n = nav.getBoundingClientRect();
       const c = chip.getBoundingClientRect();
       const pad = 8;
+      // The narrow chip row fades its right edge (`.build-nav`'s `--rail-fade`);
+      // a chip revealed under that fade would be half transparent.
+      const fade = parseFloat(getComputedStyle(nav).getPropertyValue("--rail-fade")) || 0;
       const shift = (lo: number, hi: number, cLo: number, cHi: number) =>
         cLo < lo + pad ? cLo - lo - pad : cHi > hi - pad ? cHi - hi + pad : 0;
       // A control pinned to the rail's start (the Sections button) covers the chips scrolled under it.
       const lead = nav.querySelector<HTMLElement>("[data-nav-lead]")?.offsetWidth ?? 0;
       const left =
-        nav.scrollWidth > nav.clientWidth ? shift(n.left + lead, n.right, c.left, c.right) : 0;
+        nav.scrollWidth > nav.clientWidth
+          ? shift(n.left + lead, n.right - fade, c.left, c.right)
+          : 0;
       const top = nav.scrollHeight > nav.clientHeight ? shift(n.top, n.bottom, c.top, c.bottom) : 0;
       if (!left && !top) return false;
       if (performance.now() - lastManual.current < MANUAL_RAIL_MS) {

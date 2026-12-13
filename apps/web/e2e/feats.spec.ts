@@ -119,7 +119,12 @@ test("the category chips and hide-ineligible toggle narrow the catalog", async (
 
   // Power Attack needs Str 13, which a fresh fighter (all 10s) lacks, so it is
   // excluded too; Greater Weapon Focus stands in for any high-level feat.
-  await dialog.getByRole("button", { name: /Hide ineligible/ }).click();
+  // The toggle names itself plainly and carries its state on aria-pressed;
+  // a leading glyph would make the accessible name say which state is on.
+  const hideIneligible = dialog.getByRole("button", { name: "Hide ineligible", exact: true });
+  await expect(hideIneligible).toHaveAttribute("aria-pressed", "false");
+  await hideIneligible.click();
+  await expect(hideIneligible).toHaveAttribute("aria-pressed", "true");
   await expect(featRow(catalog, page, "Greater Weapon Focus")).toHaveCount(0);
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
