@@ -188,6 +188,97 @@ function stampSections(html: string): { html: string; sections: RuleSection[] } 
   return { html: stamped, sections };
 }
 
+interface SectionMark {
+  id: string;
+  /** Heading level; run-in heads sit below every heading (they never contain a section). */
+  level: number;
+  start: number;
+  end: number;
+  /** A run-in paragraph: its body sits after the `<strong>` label inside the same element. */
+  runIn: boolean;
+}
+
+/** Every `data-section` marker in stamped HTML, in document order. */
+function sectionMarks(html: string): SectionMark[] {
+  const marks: SectionMark[] = [];
+  const re =
+    /<h([2-4]) data-section="([^"]+)">[\s\S]*?<\/h\1>|<p data-section="([^"]+)">[\s\S]*?<\/p>/g;
+  for (const m of html.matchAll(re)) {
+    marks.push({
+      id: m[2] ?? m[3]!,
+      level: m[1] ? Number(m[1]) : 5,
+      start: m.index!,
+      end: m.index! + m[0].length,
+      runIn: m[3] !== undefined,
+    });
+  }
+  return marks;
+}
+
+/**
+ * Drop section markers that show nothing: a heading whose only content was an
+ * image (stripped as Foundry-local or third-party), or one heading directly
+ * followed by another. A heading with no text of its own but a content-bearing
+ * subsection stays, since it is the only link to that subsection. Ids are
+ * claimed before pruning, so a surviving duplicate keeps the anchor it already
+ * had rather than being renumbered.
+ */
+function pruneEmptySections(
+  html: string,
+  sections: RuleSection[],
+): { html: string; sections: RuleSection[] } {
+  const marks = sectionMarks(html);
+  const body = (i: number): string => {
+    const mark = marks[i]!;
+    const next = marks[i + 1];
+    const after = html.slice(mark.end, next ? next.start : html.length);
+    if (!mark.runIn) return after;
+    const element = html.slice(mark.start, mark.end);
+    return element.slice(element.indexOf("</strong>") + "</strong>".length) + after;
+  };
+  const filled = marks.map((_, i) => stripHtml(body(i)) !== "");
+
+  const survives = [...filled];
+  for (let i = marks.length - 1; i >= 0; i--) {
+    const mark = marks[i]!;
+    if (survives[i] || mark.runIn) continue;
+    for (let j = i + 1; j < marks.length; j++) {
+      const next = marks[j]!;
+      if (next.level <= mark.level) break;
+      if (survives[j]) {
+        survives[i] = true;
+        break;
+      }
+    }
+  }
+
+  const dropped = marks.filter((_, i) => !survives[i]).sort((a, b) => b.start - a.start);
+  let pruned = html;
+  for (const mark of dropped) pruned = pruned.slice(0, mark.start) + pruned.slice(mark.end);
+  const kept = new Set(marks.filter((_, i) => survives[i]).map((mark) => mark.id));
+  return { html: pruned, sections: sections.filter((section) => kept.has(section.id)) };
+}
+
+/**
+ * One page's body as rendered HTML plus its deep-linkable sections. Sanitizing
+ * drops images and source-only paragraphs, so a heading whose whole content was
+ * one of those would otherwise remain as an empty jump-list entry and search
+ * hit.
+ */
+export function sectionedBody(
+  raw: string,
+  pageName: string,
+): { html: string; sections: RuleSection[] } {
+  let html = cleanMarkup(raw);
+  // A leading heading that repeats the page's own name.
+  const lead = /^<h2>([\s\S]*?)<\/h2>/.exec(html);
+  if (lead && sectionTitle(lead[1]!).toLowerCase() === pageName.toLowerCase()) {
+    html = html.slice(lead[0].length).trim();
+  }
+  const stamped = stampSections(html);
+  return pruneEmptySections(stamped.html, stamped.sections);
+}
+
 function readPfRules(dir: string): Draft[] {
   const drafts: Draft[] = [];
   for (const { doc } of readPack(dir)) {
@@ -453,18 +544,13 @@ export function transformRules(
     let sources: SourceRef[] | undefined;
     if (!d.isIndex) {
       sources = collectSources(d.body);
-      let body = cleanMarkup(
+      ({ html, sections } = sectionedBody(
         resolveFoundryMarkup(resolveLinks(d.body.replace(SOURCE_PARA_RE, "")), (uuid) => {
           const target = linkTarget("UUID", uuid);
           return target ? nameOf(target) : undefined;
         }),
-      );
-      // A leading heading that repeats the page's own name.
-      const lead = /^<h2>([\s\S]*?)<\/h2>/.exec(body);
-      if (lead && sectionTitle(lead[1]!).toLowerCase() === d.name.toLowerCase()) {
-        body = body.slice(lead[0].length).trim();
-      }
-      ({ html, sections } = stampSections(body));
+        d.name,
+      ));
       sectionCount += sections.length;
     }
 

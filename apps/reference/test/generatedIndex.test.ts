@@ -86,16 +86,39 @@ describe("generated index", () => {
     for (const entry of sections) {
       const anchor = entry.anchor ?? "";
       if (entry.collection === "rules") {
-        expect(readEntry<RuleEntry>("rules", entry.id)?.sections).toContainEqual({
-          id: anchor,
-          title: entry.name,
-        });
+        const rule = readEntry<RuleEntry>("rules", entry.id);
+        expect(rule?.sections).toContainEqual({ id: anchor, title: entry.name });
+        expect(rule?.html).toContain(`data-section="${anchor}"`);
         continue;
       }
       const option = readEntry<ClassOptionEntry>("class-options", entry.id);
       expect(option?.sections.find((s) => s.id === anchor)?.title).toBe(entry.name);
       expect(option?.html).toContain(`data-section="${anchor}"`);
     }
+  });
+
+  it("lists exactly the sections each rules page stamps into its html", () => {
+    for (const entry of pages().filter((e) => e.collection === "rules")) {
+      const rule = readEntry<RuleEntry>("rules", entry.id)!;
+      const markers = [...rule.html.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]!);
+      expect(markers).toEqual(rule.sections.map((s) => s.id));
+    }
+  });
+
+  it("drops the image-only Grapple Flow Chart section and keeps the actionable one", () => {
+    const grapple = readEntry<RuleEntry>("rules", "grapple");
+    expect(grapple).toBeDefined();
+    expect(grapple!.sections.map((s) => s.id)).not.toContain("grapple-flow-chart");
+    expect(grapple!.html).not.toContain("grapple-flow-chart");
+    expect(grapple!.sections).toContainEqual({
+      id: "if-you-are-grappled",
+      title: "If You Are Grappled",
+    });
+    // The old search row and its deep link are gone with the heading; the page itself remains.
+    expect(index.entries.some((e) => e.id === "grapple" && e.anchor === "grapple-flow-chart")).toBe(
+      false,
+    );
+    expect(pages().some((e) => e.collection === "rules" && e.id === "grapple")).toBe(true);
   });
 
   it("stamps every listed power into its page, indexed or not", () => {

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { loadRefData, OUTPUT_DIR } from "../src/index.js";
+import { sectionedBody } from "../src/transform/rules.js";
 
 /** The vendored rules sidecar (`rules.json`), read only by the reference site. */
 
@@ -93,5 +94,86 @@ describe("rules.json (sidecar)", () => {
     const [aoo] = byName("Combat Actions (AoO)");
     expect(aoo!.path.map((link) => link.name)).toEqual(["Quick Reference"]);
     expect(aoo!.html).toContain("Provokes an Attack of Opportunity");
+  });
+
+  it("drops the image-only Grapple Flow Chart section and keeps the actionable one", () => {
+    const [grapple] = byName("Grapple");
+    expect(grapple!.sections.map((section) => section.id)).not.toContain("grapple-flow-chart");
+    expect(grapple!.html).not.toContain("grapple-flow-chart");
+    expect(grapple!.sections).toContainEqual({
+      id: "if-you-are-grappled",
+      title: "If You Are Grappled",
+    });
+  });
+
+  it("renders no images, so no remote or unlicensed illustration is fetched", () => {
+    for (const rule of all) expect(rule.html).not.toContain("<img");
+  });
+});
+
+describe("sectionedBody: empty sections", () => {
+  it("drops a trailing heading whose only content was an image", () => {
+    const { html, sections } = sectionedBody(
+      `<p>Intro.</p><h2>Grapple Flow Chart</h2><img src="https://example.invalid/chart.png" alt="Grapple Flow Chart">`,
+      "Grapple",
+    );
+    expect(html).toBe("<p>Intro.</p>");
+    expect(sections).toEqual([]);
+  });
+
+  it("drops adjacent headings with nothing between or under them", () => {
+    const { html, sections } = sectionedBody("<h2>One</h2><h3>Two</h3>", "Page");
+    expect(html).toBe("");
+    expect(sections).toEqual([]);
+  });
+
+  it("keeps a heading whose only content is a deeper heading with text", () => {
+    const { html, sections } = sectionedBody("<h2>Parent</h2><h3>Child</h3><p>Body.</p>", "Page");
+    expect(sections).toEqual([
+      { id: "parent", title: "Parent" },
+      { id: "child", title: "Child" },
+    ]);
+    expect(html).toContain('<h2 data-section="parent">');
+    expect(html).toContain('<h3 data-section="child">');
+  });
+
+  it("drops an empty nested section without touching its siblings", () => {
+    const { html, sections } = sectionedBody(
+      "<h2>Parent</h2><h3>Kept</h3><p>Body.</p><h3>Dropped</h3><h4>Also dropped</h4>",
+      "Page",
+    );
+    expect(sections.map((section) => section.title)).toEqual(["Parent", "Kept"]);
+    expect(html).not.toContain("Dropped");
+  });
+
+  it("keeps a heading followed by real table content", () => {
+    const { html, sections } = sectionedBody(
+      "<h2>Actions</h2><table><tbody><tr><td>Provokes</td></tr></tbody></table>",
+      "Page",
+    );
+    expect(sections).toEqual([{ id: "actions", title: "Actions" }]);
+    expect(html).toContain("<table>");
+  });
+
+  it("keeps a run-in head whose body is the paragraph after it", () => {
+    const { html, sections } = sectionedBody(
+      "<p><strong>Method 1, The Static Assignment:</strong></p><p>All ioun stones react.</p>",
+      "Page",
+    );
+    expect(sections).toEqual([
+      { id: "method-1-the-static-assignment", title: "Method 1, The Static Assignment" },
+    ]);
+    expect(html).toContain("All ioun stones react.");
+  });
+
+  it("drops a run-in head with no body", () => {
+    const { html, sections } = sectionedBody("<p><strong>Dangling:</strong></p>", "Page");
+    expect(html).toBe("");
+    expect(sections).toEqual([]);
+  });
+
+  it("keeps the anchor a surviving duplicate was already assigned", () => {
+    const { sections } = sectionedBody("<h2>Check</h2><h2>Check</h2><p>Body.</p>", "Page");
+    expect(sections).toEqual([{ id: "check-2", title: "Check" }]);
   });
 });
