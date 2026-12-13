@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-summon-back-to-spell",
+    date: "2026-12-13",
+    title: "Back to the spell from the summon helper",
+    note: "Open the summon helper from a Summon Monster or Summon Nature's Ally page and its back link returns to that spell, through feat changes and creature picks. A helper link opened on its own still backs out to Summons.",
+  },
+  {
     id: "2026-12-12-empty-results",
     date: "2026-12-12",
     title: "A way out of no results",

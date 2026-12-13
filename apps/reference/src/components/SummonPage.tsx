@@ -27,6 +27,8 @@ import { useEffect, useMemo, useState } from "react";
 import { loadEntry } from "../data/loader.js";
 import {
   detailHref,
+  isPlainClick,
+  navigateHash,
   summonHref,
   type Route,
   type SummonRouteParams,
@@ -61,6 +63,7 @@ import {
   type SummonSpell,
 } from "../model/summonLists.js";
 import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
+import { originState, type SummonOrigin } from "../model/summonOrigin.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
@@ -146,15 +149,57 @@ const FEAT_OPTIONS: Record<SummonSpell, readonly FeatOption[]> = {
 export function SummonPage({
   index,
   route,
+  origin,
 }: {
   index: RefIndex;
   route: Extract<Route, { kind: "summon" }>;
+  /** The spell page the reader opened the helper from; null for a fresh deep link. */
+  origin: SummonOrigin | null;
 }) {
+  useOriginPreservingLinks(origin);
   if (!route.spell) return <SummonLanding />;
-  if (!route.level) return <SummonSpellLanding spell={route.spell} />;
+  if (!route.level) return <SummonSpellLanding spell={route.spell} origin={origin} />;
   return (
-    <SummonLevelPage index={index} spell={route.spell} level={route.level} params={route.params} />
+    <SummonLevelPage
+      index={index}
+      spell={route.spell}
+      level={route.level}
+      params={route.params}
+      origin={origin}
+    />
   );
+}
+
+/** Back to the spell page the helper was opened from; a fresh deep link backs out to the summon landing. */
+function SummonBackLink({ origin }: { origin: SummonOrigin | null }) {
+  return (
+    <a className="back-link" href={origin?.href ?? "#/summon"}>
+      ← {origin?.name ?? "Summons"}
+    </a>
+  );
+}
+
+/**
+ * Every link inside the helper is a plain anchor, which would push an entry
+ * with no state and drop the spell back link, so stamp the origin onto any
+ * link that stays inside the helper. A modified click still opens a fresh tab.
+ */
+function useOriginPreservingLinks(origin: SummonOrigin | null): void {
+  const href = origin?.href;
+  const name = origin?.name;
+  useEffect(() => {
+    if (!href || !name) return;
+    const onClick = (event: MouseEvent) => {
+      if (!isPlainClick(event)) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      const target = link?.getAttribute("href");
+      if (!target?.startsWith("#/summon") || !link?.closest(".summon-page")) return;
+      event.preventDefault();
+      navigateHash(target, originState({ href, name }));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [href, name]);
 }
 
 function SummonLanding() {
@@ -170,12 +215,16 @@ function SummonLanding() {
   );
 }
 
-function SummonSpellLanding({ spell }: { spell: SummonSpell }) {
+function SummonSpellLanding({
+  spell,
+  origin,
+}: {
+  spell: SummonSpell;
+  origin: SummonOrigin | null;
+}) {
   return (
     <div className="summon-page">
-      <a className="back-link" href="#/summon">
-        ← Summons
-      </a>
+      <SummonBackLink origin={origin} />
       <SpellLevelPicker spell={spell} />
     </div>
   );
@@ -215,11 +264,13 @@ function SummonLevelPage({
   spell,
   level,
   params,
+  origin,
 }: {
   index: RefIndex;
   spell: SummonSpell;
   level: number;
   params: SummonRouteParams;
+  origin: SummonOrigin | null;
 }) {
   // No query string at all means a fresh link -- seed feats from localStorage
   // rather than the URL. Any query at all (even just ?cl=5) means the URL is
@@ -234,14 +285,17 @@ function SummonLevelPage({
   const altLists = useMemo(() => activeAltLists(spell, featSet), [spell, featSet]);
 
   function navigate(patch: Partial<SummonRouteParams>): void {
-    location.hash = summonHref(spell, level, {
-      feats,
-      template: params.template,
-      creature: params.creature,
-      cl: params.cl,
-      evo: params.evo,
-      ...patch,
-    });
+    navigateHash(
+      summonHref(spell, level, {
+        feats,
+        template: params.template,
+        creature: params.creature,
+        cl: params.cl,
+        evo: params.evo,
+        ...patch,
+      }),
+      origin ? originState(origin) : null,
+    );
   }
 
   function toggleFeat(slug: string): void {
@@ -266,9 +320,7 @@ function SummonLevelPage({
 
   return (
     <div className="summon-page">
-      <a className="back-link" href="#/summon">
-        ← Summons
-      </a>
+      <SummonBackLink origin={origin} />
       <h2 className="summon-spell-title">
         {SUMMON_SPELL_LABEL[spell]} {romanLevel(level)}
       </h2>

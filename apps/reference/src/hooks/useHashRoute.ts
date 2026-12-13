@@ -1,7 +1,8 @@
 /**
- * Hash routing. The URL carries everything a link should reproduce; the one
- * thing kept in `history.state` is the search page's return snapshot
- * (`model/searchHistory.ts`), which is private to the browsing session.
+ * Hash routing. The URL carries everything a link should reproduce; where the
+ * reader came from lives in `history.state`, private to the browsing session:
+ * the search page's return snapshot (`model/searchHistory.ts`) and the spell
+ * page a summon visit was opened from (`model/summonOrigin.ts`).
  *
  * The summon route is a stable deep-link contract for external callers (the
  * character sheet will eventually link a cast of Summon Monster straight into a
@@ -135,6 +136,17 @@ export function navigateHash(hash: string, state: unknown): void {
   window.history.replaceState(state, "");
 }
 
+/** A left click with no modifier: one that should navigate in place, not open a new tab. */
+export function isPlainClick(event: {
+  button: number;
+  metaKey: boolean;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+}): boolean {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
 /** The hash without its query; the empty hash and `#` are the search root, same as `#/`. */
 function pathOf(hash: string): string {
   const path = hash.split("?")[0] ?? "";
@@ -145,12 +157,15 @@ export interface HashRoute {
   route: Route;
   /** Changes on every navigation (link, Back, Forward, typed URL) but not on `replaceHash`. */
   navigation: number;
+  /** `history.state` of the current entry, as `navigateHash` set it. */
+  historyState: unknown;
 }
 
 export function useHashRoute(): HashRoute {
   const [state, setState] = useState(() => ({
     route: parseHash(window.location.hash),
     navigation: 0,
+    historyState: window.history.state as unknown,
   }));
   const lastPath = useRef(pathOf(window.location.hash));
 
@@ -161,6 +176,7 @@ export function useHashRoute(): HashRoute {
       setState((prev) => ({
         route: parseHash(window.location.hash),
         navigation: prev.navigation + (navigated ? 1 : 0),
+        historyState: window.history.state,
       }));
       // Query-only changes (a feat toggle rewriting the summon URL) keep the
       // scroll position; only a path change is a navigation.

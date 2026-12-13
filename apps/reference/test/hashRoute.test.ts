@@ -5,11 +5,18 @@
  */
 import { describe, expect, it } from "bun:test";
 
-import { detailHref, parseHash, summonHref, type Route } from "../src/hooks/useHashRoute.js";
+import {
+  detailHref,
+  isPlainClick,
+  parseHash,
+  summonHref,
+  type Route,
+} from "../src/hooks/useHashRoute.js";
 import { EMPTY_FILTER } from "../src/model/search.js";
 import { EMPTY_FACETS } from "../src/model/searchFacets.js";
 import { parseSearchQuery, reconcileFilter, searchHref } from "../src/model/searchUrl.js";
 import { readSnapshot, snapshotState } from "../src/model/searchHistory.js";
+import { originState, readOrigin } from "../src/model/summonOrigin.js";
 
 function summonRoute(hash: string): Extract<Route, { kind: "summon" }> {
   const route = parseHash(hash);
@@ -263,5 +270,35 @@ describe("search history snapshot", () => {
     expect(readSnapshot("x", "#/")).toBeNull();
     expect(readSnapshot({ lmSearch: { ...snapshot, limit: "50" } }, snapshot.href)).toBeNull();
     expect(readSnapshot({ lmSearch: { ...snapshot, scrollY: NaN } }, snapshot.href)).toBeNull();
+  });
+});
+
+describe("summon origin", () => {
+  const origin = { href: "#/spells/summon-monster-iii", name: "Summon Monster III" };
+
+  it("reads back the spell page a helper visit came from", () => {
+    expect(readOrigin(originState(origin))).toEqual(origin);
+  });
+
+  it("ignores malformed or foreign state, so a fresh deep link keeps the summon landing", () => {
+    expect(readOrigin(null)).toBeNull();
+    expect(readOrigin("x")).toBeNull();
+    expect(readOrigin({})).toBeNull();
+    expect(readOrigin({ lmSummonFrom: { href: origin.href } })).toBeNull();
+    expect(readOrigin({ lmSummonFrom: { ...origin, name: "" } })).toBeNull();
+    expect(readOrigin({ lmSummonFrom: { ...origin, href: "https://example.com/" } })).toBeNull();
+  });
+});
+
+describe("isPlainClick", () => {
+  const click = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false };
+
+  it("takes only an unmodified left click as an in-place navigation", () => {
+    expect(isPlainClick(click)).toBe(true);
+    expect(isPlainClick({ ...click, button: 1 })).toBe(false);
+    expect(isPlainClick({ ...click, metaKey: true })).toBe(false);
+    expect(isPlainClick({ ...click, ctrlKey: true })).toBe(false);
+    expect(isPlainClick({ ...click, shiftKey: true })).toBe(false);
+    expect(isPlainClick({ ...click, altKey: true })).toBe(false);
   });
 });

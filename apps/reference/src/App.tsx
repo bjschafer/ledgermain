@@ -8,10 +8,11 @@ import { WhatsNewPage } from "./components/WhatsNewPage.js";
 import { loadIndex } from "./data/loader.js";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useSearchState } from "./hooks/useSearchState.js";
+import { readOrigin } from "./model/summonOrigin.js";
 import type { RefIndex } from "./shared/indexCodec.js";
 
 export function App() {
-  const { route, navigation } = useHashRoute();
+  const { route, navigation, historyState } = useHashRoute();
   const onWhatsNew = route.kind === "whats-new";
   const [index, setIndex] = useState<RefIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,7 +88,7 @@ export function App() {
               ) : route.kind === "rules" ? (
                 <DetailPage index={index} collection="rules" id={index.rulesRoot} search={search} />
               ) : route.kind === "summon" ? (
-                <SummonPage index={index} route={route} />
+                <SummonPage index={index} route={route} origin={readOrigin(historyState)} />
               ) : (
                 <SearchPage key={navigation} index={index} search={search} />
               ))}

@@ -1,6 +1,7 @@
 import type { Spell } from "@pf1/schema";
 import { useState } from "react";
 
+import { detailHref, isPlainClick, navigateHash } from "../hooks/useHashRoute.js";
 import {
   commitCasterLevelEdit,
   displayedCasterLevel,
@@ -15,6 +16,7 @@ import {
   spellDamageParts,
 } from "../model/spellStats.js";
 import { loadStoredFeats } from "../model/summonFeatMemory.js";
+import { originState } from "../model/summonOrigin.js";
 import { summonSpellHelper } from "../model/summonSpellLink.js";
 import { classLevels, joinDot, schoolName } from "../shared/format.js";
 import { Chip, Description, Row, Sources } from "./parts.js";
@@ -92,7 +94,19 @@ export function SpellView({
 
       {helper && (
         <p className="spell-summon-row">
-          <a className="summon-level-link spell-summon-link" href={helper.href}>
+          <a
+            className="summon-level-link spell-summon-link"
+            href={helper.href}
+            onClick={(event) => {
+              // Carry this spell page so the helper's back link returns here.
+              if (!isPlainClick(event)) return;
+              event.preventDefault();
+              navigateHash(
+                helper.href,
+                originState({ href: detailHref("spells", spell.id), name: spell.name }),
+              );
+            }}
+          >
             Open the {helper.label} helper
           </a>
         </p>

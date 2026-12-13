@@ -3,7 +3,7 @@ import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { EMPTY_FILTER, type SearchFilter } from "../model/search.js";
 import { snapshotState, type SearchSnapshot } from "../model/searchHistory.js";
 import { searchHref } from "../model/searchUrl.js";
-import { navigateHash, parseHash, replaceHash, type Route } from "./useHashRoute.js";
+import { isPlainClick, navigateHash, parseHash, replaceHash, type Route } from "./useHashRoute.js";
 
 export interface SearchState {
   filter: SearchFilter;
@@ -49,8 +49,7 @@ export function useSearchState(route: Route): SearchState {
 
   const returnToSearch = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
-      if (event.defaultPrevented || event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || !isPlainClick(event)) return;
       if (parseHash(window.location.hash).kind === "search") return;
       event.preventDefault();
       const remembered = snapshot.current?.href === href ? snapshot.current : null;
