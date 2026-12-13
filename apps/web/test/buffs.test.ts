@@ -1,11 +1,13 @@
 import { describe, expect, it } from "bun:test";
 import { deriveResourcePools, type ToggleBuffOption } from "@pf1/engine";
-import type { Buff, CharacterDoc } from "@pf1/schema";
+import type { ActiveBuff, Buff, CharacterDoc } from "@pf1/schema";
 import { loadRefData } from "@pf1/data-pipeline";
 
 import {
   advanceRound,
+  expiryPreview,
   formatDuration,
+  formatRoundsLeft,
   hasNoModeledEffect,
   isBuffOnMaster,
   roundsToDisplay,
@@ -18,6 +20,7 @@ import {
   toggleTableBuff,
   toRounds,
 } from "../src/model/buffs.js";
+import { activateCondition } from "../src/model/conditions.js";
 import { addGearItem, createEmptyDoc } from "../src/model/doc.js";
 
 function buffWithDuration(units: string, value: string): Buff {
@@ -135,6 +138,16 @@ describe("formatDuration", () => {
   });
 });
 
+describe("formatRoundsLeft", () => {
+  it("uses the singular for one round", () => {
+    expect(formatRoundsLeft(1)).toBe("1 rd");
+  });
+
+  it("stays in rounds rather than borrowing formatDuration's min/hr units", () => {
+    expect(formatRoundsLeft(40)).toBe("40 rds");
+  });
+});
+
 describe("suggestRounds", () => {
   it("treats @item.level as per-level (existing behavior)", () => {
     // duration "@item.level" minutes at CL4 → 4 * 10 = 40 rounds.
@@ -232,6 +245,120 @@ function makeDoc(activeBuffs: CharacterDoc["live"]["activeBuffs"] = []): Charact
     },
   };
 }
+
+function timedBuff(name: string, remainingRounds?: number, extra: Partial<ActiveBuff> = {}) {
+  return { instanceId: name, name, changes: [], remainingRounds, ...extra };
+}
+
+describe("expiryPreview", () => {
+  it("is null when nothing is timed", () => {
+    expect(expiryPreview(makeDoc())).toBeNull();
+  });
+
+  it("shows the nearest countdown even when it is several rounds away", () => {
+    const doc = makeDoc([timedBuff("Bless", 6), timedBuff("Bull's Strength", 42)]);
+    expect(expiryPreview(doc)).toEqual({
+      effects: [{ kind: "buff", key: "Bless", name: "Bless", roundsLeft: 6 }],
+      inStep: false,
+    });
+  });
+
+  it("follows Kordrek's 6/42 through 1/37 to Bless running out", () => {
+    const doc = makeDoc([timedBuff("Bless", 6), timedBuff("Bull's Strength", 42)]);
+
+    const afterFive = advanceRound(doc, 5).doc;
+    expect(afterFive.live.activeBuffs.map((buff) => [buff.name, buff.remainingRounds])).toEqual([
+      ["Bless", 1],
+      ["Bull's Strength", 37],
+    ]);
+    expect(expiryPreview(afterFive)).toMatchObject({
+      effects: [{ name: "Bless", roundsLeft: 1 }],
+      inStep: true,
+    });
+
+    const afterSix = advanceRound(afterFive).doc;
+    expect(expiryPreview(afterSix)).toMatchObject({
+      effects: [{ name: "Bull's Strength", roundsLeft: 36 }],
+      inStep: false,
+    });
+  });
+
+  it("lists every effect tied at the shortest countdown", () => {
+    const doc = makeDoc([timedBuff("Shield", 3), timedBuff("Bless", 3), timedBuff("Haste", 9)]);
+    expect(expiryPreview(doc)?.effects.map((effect) => effect.name)).toEqual(["Bless", "Shield"]);
+  });
+
+  it("treats a timed condition and a live buff as one countdown", () => {
+    const doc = activateCondition(makeDoc([timedBuff("Bless", 3)]), "shaken", 3);
+    expect(expiryPreview(doc)?.effects).toEqual([
+      { kind: "buff", key: "Bless", name: "Bless", roundsLeft: 3 },
+      { kind: "condition", key: "shaken", name: "Shaken", roundsLeft: 3 },
+    ]);
+  });
+
+  it("ignores indefinite buffs and untimed conditions", () => {
+    const doc = activateCondition(makeDoc([timedBuff("Mage Armor")]), "blinded");
+    expect(expiryPreview(doc)).toBeNull();
+  });
+
+  it("ignores a paused buff's countdown", () => {
+    const doc = makeDoc([timedBuff("Haste", 2, { paused: true })]);
+    expect(expiryPreview(doc)).toBeNull();
+  });
+
+  it("ignores countdowns already at zero, NaN, and stale condition entries", () => {
+    const doc = activateCondition(
+      makeDoc([timedBuff("Bless", 0), timedBuff("Shield", NaN)]),
+      "shaken",
+      3,
+    );
+    const stale: CharacterDoc = {
+      ...doc,
+      live: {
+        ...doc.live,
+        conditions: [],
+        conditionRounds: { ...doc.live.conditionRounds, blinded: 2 },
+      },
+    };
+    expect(expiryPreview(stale)).toBeNull();
+  });
+
+  it("a one-round advance lists only the effects that round ends", () => {
+    const doc = makeDoc([timedBuff("Bless", 1), timedBuff("Shield", 3)]);
+    expect(expiryPreview(doc)).toEqual({
+      effects: [{ kind: "buff", key: "Bless", name: "Bless", roundsLeft: 1 }],
+      inStep: true,
+    });
+  });
+
+  it("a multi-round advance lists everything that step ends, soonest first", () => {
+    const doc = makeDoc([
+      timedBuff("Bless", 6),
+      timedBuff("Shield", 3),
+      timedBuff("Bull's Strength", 42),
+    ]);
+    expect(expiryPreview(doc, 6)).toEqual({
+      effects: [
+        { kind: "buff", key: "Shield", name: "Shield", roundsLeft: 3 },
+        { kind: "buff", key: "Bless", name: "Bless", roundsLeft: 6 },
+      ],
+      inStep: true,
+    });
+  });
+
+  it("a multi-round advance that ends nothing falls back to the nearest countdown", () => {
+    const doc = makeDoc([timedBuff("Bless", 6)]);
+    expect(expiryPreview(doc, 5)).toEqual({
+      effects: [{ kind: "buff", key: "Bless", name: "Bless", roundsLeft: 6 }],
+      inStep: false,
+    });
+  });
+
+  it("counts a countdown exactly equal to the step as ending", () => {
+    const doc = makeDoc([timedBuff("Bless", 5)]);
+    expect(expiryPreview(doc, 5)).toMatchObject({ inStep: true });
+  });
+});
 
 // `toggleLinkedBuff` is the pure decision logic behind `ResourcesPanel`'s
 // linked-buff toggle (`deriveResourcePools`'s `linkedBuffIds`: Rage, Inspire

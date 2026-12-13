@@ -4107,6 +4107,53 @@ a:focus-visible,
   min-width: 0;
 }
 
+/* Next timed effect(s) due to run out, wrapped under the round controls so the
+   warning survives the Buffs body collapsing. Names are quiet inline links to
+   the panel that can edit the effect. */
+.round-next {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.round-next-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.round-next-effect {
+  white-space: nowrap;
+}
+
+.round-next-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-dim-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.round-next-name:hover,
+.round-next-name:focus-visible {
+  color: var(--gold-2);
+  text-decoration-color: var(--gold-2);
+}
+
+.round-next-rds {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Round clock readout in the Buffs panel header; the Play tab's stat strip
    shows the same number (StatStrip.tsx) on the viewports where it exists. */
 .round-now {

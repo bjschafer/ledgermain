@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-next-expiry",
+    date: "2026-12-12",
+    title: "See what runs out next",
+    note: "The Buffs round control names the timed buff or condition that ends next and how many rounds it has left, even with Buffs collapsed. Advancing several rounds at once lists everything that step will end.",
+  },
+  {
     id: "2026-12-12-pinned",
     date: "2026-12-12",
     title: "Pin what you use every fight",

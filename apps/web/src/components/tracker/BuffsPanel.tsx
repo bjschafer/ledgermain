@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 
 import type { ActiveBuff, Buff, CharacterDoc, Change, ContextNote } from "@pf1/schema";
 import {
@@ -17,11 +17,14 @@ import { ChangeTargetSelect, ChangeTypeSelect } from "../builder/ChangeListEdito
 import { SearchMiss } from "../builder/SearchMiss.js";
 import { RulesNote } from "../RulesNote.js";
 import { BuffRollDataScope } from "../../state/rollData.js";
+import { requestJump } from "../../state/navigation.js";
 import {
   addBuff,
   advanceRound,
   canPauseBuff,
   currentRound,
+  expiryPreview,
+  formatRoundsLeft,
   hasNoModeledEffect,
   isBuffOnMaster,
   makeActiveBuff,
@@ -140,6 +143,7 @@ export function BuffsPanel({ doc, sheet, refData, update }: BuilderProps) {
               aria-label="Rounds per advance"
             />
           </span>
+          <NextExpiry doc={doc} step={step} />
         </div>
       }
     >
@@ -261,6 +265,51 @@ export function BuffsPanel({ doc, sheet, refData, update }: BuilderProps) {
         }
       />
     </Panel>
+  );
+}
+
+/**
+ * The next timed effect(s) the round control will run out. Lives in the panel
+ * header, so it stays readable with the Buffs body collapsed; every name opens
+ * its own panel (buffs here, conditions beside it) for a duration edit.
+ */
+function NextExpiry({ doc, step }: { doc: CharacterDoc; step: number }) {
+  const preview = expiryPreview(doc, step);
+  if (!preview) return null;
+  const first = preview.effects[0]!;
+  // One shared countdown reads quieter than repeating it per tied effect.
+  const tied = preview.effects.every((effect) => effect.roundsLeft === first.roundsLeft);
+
+  return (
+    <div className="round-next">
+      <span className="round-next-label">{preview.inStep ? "Ends" : "Next"}</span>{" "}
+      {preview.effects.map((effect, index) => (
+        <Fragment key={`${effect.kind}:${effect.key}`}>
+          <span className="round-next-effect">
+            <button
+              type="button"
+              className="round-next-name"
+              title={`Edit in ${effect.kind === "buff" ? "Buffs" : "Conditions"}`}
+              onClick={() =>
+                requestJump({
+                  mode: "play",
+                  section: effect.kind === "buff" ? "play-buffs" : "play-conditions",
+                })
+              }
+            >
+              {effect.name}
+            </button>
+            {tied ? null : (
+              <span className="round-next-rds"> ({formatRoundsLeft(effect.roundsLeft)})</span>
+            )}
+          </span>
+          {index < preview.effects.length - 1 ? ", " : null}
+        </Fragment>
+      ))}
+      {tied ? (
+        <span className="round-next-rds"> ({formatRoundsLeft(first.roundsLeft)})</span>
+      ) : null}
+    </div>
   );
 }
 

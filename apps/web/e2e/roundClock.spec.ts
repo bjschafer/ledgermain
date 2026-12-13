@@ -106,3 +106,156 @@ test("the round controls stay inside the Buffs panel with extra-large text", asy
   await control.getByRole("button", { name: "increment" }).click();
   await expect(step).toHaveValue("11");
 });
+
+/**
+ * The next-expiry line rides in the Buffs panel header, beside the round
+ * control, so it has to agree with both clocks and survive the panel body
+ * being collapsed. Kordrek is the fixture that makes the countdowns concrete:
+ * Bless starts at 6 rounds, Bull's Strength at 42.
+ */
+const kordrek = (page: Page) =>
+  page.locator(".panel").filter({ has: page.getByRole("heading", { name: "Buffs" }) });
+
+const summary = (page: Page) => kordrek(page).locator(".round-next");
+
+async function gotoKordrek(page: Page) {
+  await gotoPlay(page);
+  await page.evaluate(() =>
+    localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
+  );
+  await page.reload();
+  // Kordrek is AC 19; the blank character that loads first is 10.
+  await expect(
+    page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value"),
+  ).not.toHaveText("10", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Play" }).click();
+}
+
+test("the next-expiry line follows Kordrek's countdown to an empty clock", async ({ page }) => {
+  await gotoKordrek(page);
+  const panel = kordrek(page);
+  const line = summary(page);
+  const advanceRound = panel.getByRole("button", { name: /^Advance/ });
+  const step = panel.getByRole("spinbutton", { name: "Rounds per advance" });
+
+  await expect(line).toHaveText("Next Bless (6 rds)");
+
+  // Five rounds later Bless is on its last round; the line says the advance
+  // will end it.
+  await step.fill("5");
+  await step.blur();
+  await expect(advanceRound).toHaveText("Advance 5 rds");
+  await advanceRound.click();
+  await expect(line).toHaveText("Ends Bless (1 rd)");
+
+  // One more round and Bless is gone; Bull's Strength is next.
+  await step.fill("1");
+  await step.blur();
+  await advanceRound.click();
+  await expect(line).toHaveText("Next Bull's Strength (36 rds)");
+
+  // A duration edit on the buff row moves the line with it.
+  const duration = panel
+    .locator(".buff-row")
+    .filter({ hasText: "Bull's Strength" })
+    .getByRole("spinbutton", { name: "Bull's Strength duration" });
+  await duration.fill("20");
+  await duration.blur();
+  await expect(line).toHaveText("Next Bull's Strength (20 rds)");
+
+  // A multi-round skip names what the step takes; the last effect leaving
+  // hides the line.
+  await step.fill("40");
+  await step.blur();
+  await expect(line).toHaveText("Ends Bull's Strength (20 rds)");
+  await advanceRound.click();
+  await expect(line).toHaveCount(0);
+});
+
+test("tied effects share the line, and each name links to its panel", async ({ page }) => {
+  await gotoKordrek(page);
+  const panel = kordrek(page);
+  const conditions = page
+    .locator(".panel")
+    .filter({ has: page.getByRole("heading", { name: "Conditions" }) });
+
+  await conditions.getByRole("button", { name: /^Shaken/ }).click();
+  const rounds = conditions.getByRole("spinbutton", { name: "Shaken rounds left" });
+  await rounds.fill("6");
+  await rounds.blur();
+
+  await expect(summary(page)).toHaveText("Next Bless, Shaken (6 rds)");
+
+  // Collapsed Buffs still shows the warning, and the condition name jumps to
+  // the panel that edits it.
+  await panel.getByRole("button", { name: "Buffs", exact: true }).click();
+  await expect(summary(page)).toBeVisible();
+  await summary(page).getByRole("button", { name: "Shaken" }).click();
+  await expect
+    .poll(() => page.locator("#play-conditions").evaluate((el) => el.getBoundingClientRect().top))
+    .toBeLessThan(120);
+
+  // Turning the condition off drops it from the line immediately.
+  await conditions.getByRole("button", { name: /^Shaken/ }).click();
+  await expect(summary(page)).toHaveText("Next Bless (6 rds)");
+});
+
+test("the next-expiry line fits the header at phone width and on desktop", async ({ page }) => {
+  await gotoKordrek(page);
+  const panel = kordrek(page);
+  const line = summary(page);
+
+  const spills = (width: number) =>
+    panel.locator("header").evaluate((header) => {
+      const cs = getComputedStyle(header);
+      const box = header.getBoundingClientRect();
+      const left = box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
+      const right = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      return [...header.querySelectorAll("button, input")].flatMap((node) => {
+        const r = node.getBoundingClientRect();
+        if (r.left >= left - 1.5 && r.right <= right + 1.5) return [];
+        const name = node.getAttribute("aria-label") ?? node.textContent?.trim();
+        return [`${width}px: ${name} at ${r.left}-${r.right}, panel content ${left}-${right}`];
+      });
+    });
+
+  // Extra-large text is the tight case: the longest fixture names have to wrap
+  // rather than spill past the panel's clipped edge.
+  await page.evaluate(() => localStorage.setItem("lm:textSize", "xlarge"));
+  await page.reload();
+  await page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value").waitFor({
+    timeout: 20_000,
+  });
+  await page.getByRole("tab", { name: "Play" }).click();
+  await page.setViewportSize({ width: 360, height: 740 });
+
+  const step = panel.getByRole("spinbutton", { name: "Rounds per advance" });
+  await step.fill("50");
+  await step.blur();
+  await expect(line).toHaveText("Ends Bless (6 rds), Bull's Strength (42 rds)");
+  expect(await spills(360)).toEqual([]);
+
+  // The strip's clock drives the same doc, so the line ticks with it.
+  await page.getByRole("button", { name: /Advance to round/ }).click();
+  await expect(line).toContainText("Bless (5 rds)");
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(line).toBeVisible();
+  expect(await spills(1280)).toEqual([]);
+});
+
+test("the next-expiry line follows a character switch", async ({ page }) => {
+  await gotoKordrek(page);
+  await expect(summary(page)).toHaveText("Next Bless (6 rds)");
+
+  const switchTo = async (name: string) => {
+    await page.locator(".char-switcher-trigger").click();
+    await page.locator(".char-switcher-list").getByRole("option").filter({ hasText: name }).click();
+  };
+
+  await switchTo("New Adventurer");
+  await expect(summary(page)).toHaveCount(0);
+
+  await switchTo("Kordrek Ironvein");
+  await expect(summary(page)).toHaveText("Next Bless (6 rds)");
+});

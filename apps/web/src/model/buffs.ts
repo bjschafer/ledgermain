@@ -6,10 +6,12 @@
  */
 
 import {
+  CONDITIONS,
   advanceConditionRounds,
   advanceRounds,
   buffInstanceState,
   elementTarget,
+  isBuffLive,
   rageFatigueOnEnd,
   type DerivedResourcePool,
   type ToggleBuffOption,
@@ -391,6 +393,60 @@ export function currentRound(doc: CharacterDoc): number {
   return Math.max(1, Math.floor(doc.live.round ?? 1));
 }
 
+export interface ExpiringEffect {
+  /** Which panel owns the effect, so the summary can link to its editor. */
+  kind: "buff" | "condition";
+  /** Stable identity: an active buff's `instanceId`, or a condition id. */
+  key: string;
+  name: string;
+  roundsLeft: number;
+}
+
+export interface ExpiryPreview {
+  /** Effects the advance ends, soonest first (ties broken by name). */
+  effects: ExpiringEffect[];
+  /** True when advancing the step really ends every listed effect. */
+  inStep: boolean;
+}
+
+/**
+ * What the next round advance is about to run out, derived from the current
+ * live state on every call (there is no second clock). Timed conditions and
+ * live buffs compete on the same countdown; indefinite effects, paused buffs,
+ * and countdowns already at zero are never listed.
+ *
+ * Advancing more than one round lists everything that step ends. The common
+ * one-round advance instead shows the nearest countdown, even when it is
+ * several rounds away, so the warning arrives before the last round rather
+ * than only on it. `inStep` distinguishes the two readings for the caller.
+ */
+export function expiryPreview(doc: CharacterDoc, rounds = 1): ExpiryPreview | null {
+  const step = Math.max(1, Math.trunc(rounds));
+  const timed: ExpiringEffect[] = [];
+
+  for (const buff of doc.live.activeBuffs) {
+    if (!isBuffLive(buff)) continue;
+    const left = buff.remainingRounds;
+    if (left === undefined || !Number.isFinite(left) || left <= 0) continue;
+    timed.push({ kind: "buff", key: buff.instanceId, name: buff.name, roundsLeft: left });
+  }
+
+  const active = new Set(doc.live.conditions);
+  for (const [id, left] of Object.entries(doc.live.conditionRounds ?? {})) {
+    if (!active.has(id) || !Number.isFinite(left) || left <= 0) continue;
+    timed.push({ kind: "condition", key: id, name: CONDITIONS[id]?.name ?? id, roundsLeft: left });
+  }
+
+  if (timed.length === 0) return null;
+  timed.sort((a, b) => a.roundsLeft - b.roundsLeft || a.name.localeCompare(b.name));
+
+  const ending = timed.filter((effect) => effect.roundsLeft <= step);
+  if (ending.length > 0) return { effects: ending, inStep: true };
+
+  const soonest = timed[0]!.roundsLeft;
+  return { effects: timed.filter((effect) => effect.roundsLeft === soonest), inStep: false };
+}
+
 /**
  * End combat: put the clock back to round 1. Only the counter — buffs and
  * timed conditions keep their remaining rounds, since an encounter ending is
@@ -479,4 +535,13 @@ export function formatDuration(rounds: number | undefined): string {
   // d is always defined here (rounds !== undefined), but guard for TypeScript
   if (!d) return `${rounds} rds`;
   return `${d.value} ${d.unit}`;
+}
+
+/**
+ * Rounds-left label for the next-expiry summary. Always in rounds (the unit
+ * the round control advances), unlike {@link formatDuration}'s coarser
+ * min/hr reading, with a singular that reads correctly.
+ */
+export function formatRoundsLeft(rounds: number): string {
+  return `${rounds} ${rounds === 1 ? "rd" : "rds"}`;
 }
