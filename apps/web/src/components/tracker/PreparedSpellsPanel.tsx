@@ -23,7 +23,7 @@ import { SpontaneousView } from "./spells/SpontaneousView.js";
  * views, which share almost nothing below the spell row and so live in
  * `./spells/` alongside the row controls they do share.
  */
-export function PreparedSpellsPanel({ doc, sheet, refData, update }: BuilderProps) {
+export function PreparedSpellsPanel({ doc, sheet, refData, update, undoLast }: BuilderProps) {
   const casters = useMemo(() => casterClassesOf(doc, refData), [doc, refData]);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const casterTag =
@@ -79,10 +79,12 @@ export function PreparedSpellsPanel({ doc, sheet, refData, update }: BuilderProp
   if (model.preparation === "spontaneous") {
     return (
       <SpontaneousView
+        key={casterTag}
         doc={doc}
         sheet={sheet}
         refData={refData}
         update={update}
+        undoLast={undoLast}
         casterTag={casterTag}
         model={model}
         classSwitcher={classSwitcher}
@@ -93,10 +95,12 @@ export function PreparedSpellsPanel({ doc, sheet, refData, update }: BuilderProp
   if (model.preparation === "hybrid") {
     return (
       <HybridView
+        key={casterTag}
         doc={doc}
         sheet={sheet}
         refData={refData}
         update={update}
+        undoLast={undoLast}
         casterTag={casterTag}
         model={model}
         classSwitcher={classSwitcher}
@@ -106,10 +110,12 @@ export function PreparedSpellsPanel({ doc, sheet, refData, update }: BuilderProp
 
   return (
     <PreparedView
+      key={casterTag}
       doc={doc}
       sheet={sheet}
       refData={refData}
       update={update}
+      undoLast={undoLast}
       casterTag={casterTag}
       model={model}
       classSwitcher={classSwitcher}

@@ -163,6 +163,7 @@ test("empowering a prepared spell re-buckets it two slot levels up", async ({ pa
   await addFeat(page, "Dazing Spell");
 
   await page.getByRole("tab", { name: "Play" }).click();
+  await spells.getByRole("tab", { name: "Prepare" }).click();
   await row.locator("details.prep-metamagic > summary").click();
 
   // Dazing Spell (a long-tail registry entry) is offered as an owned chip —
@@ -185,6 +186,33 @@ test("empowering a prepared spell re-buckets it two slot levels up", async ({ pa
   // The point of applying the feat: the damage line carries Empower's half
   // again, alongside the three missiles a CL-5 caster fires.
   await expect(movedRow.locator(".spell-chip.is-damage")).toHaveText("1d4+1 +50% force ×3");
+
+  // A second, plain copy: the Cast view lists the empowered one beneath it,
+  // never merged into its count, and says which slot level it fills.
+  const picker = level1.locator("details.prep-add");
+  if (!(await picker.evaluate((d) => (d as HTMLDetailsElement).open))) {
+    await picker.locator(":scope > summary").click();
+  }
+  await level1.getByRole("button", { name: "prepare Magic Missile", exact: true }).click();
+  await spells.getByRole("tab", { name: "Cast" }).click();
+  const castLevel1 = levelSection(spells, page, "Level 1");
+  const plain = spellRow(castLevel1, page, "Magic Missile");
+  await expect(plain).toHaveCount(1);
+  await expect(plain.locator(".prep-ready-count")).toHaveCount(0);
+  const variant = castLevel1.locator(".prep-variants .prep-row");
+  await expect(variant.locator(".prep-name")).toHaveText("Empower Spell");
+  await expect(variant).toContainText("L3 slot");
+  await expect(levelSection(spells, page, "Level 3")).toContainText(
+    "listed under Magic Missile in level 1",
+  );
+
+  // Cast takes the empowered copy's own slot and leaves the plain one ready.
+  await variant.getByRole("button", { name: "Cast", exact: true }).click();
+  await expect(variant).toHaveClass(/is-expended/);
+  await expect(plain).not.toHaveClass(/is-expended/);
+  await expect(levelSection(spells, page, "Level 3").locator(".prep-count")).toContainText(
+    "0/1 ready",
+  );
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
@@ -317,11 +345,15 @@ test("a magus empowers one spell a day from the arcanum, not a higher slot", asy
   // consumed, and the day's single use is what the Cast button spends.
   await expect(spellRow(level1, page, "Shocking Grasp")).toBeVisible();
   await expect(levelSection(spells, page, "Level 3")).toHaveCount(0);
-  await expect(row.getByRole("button", { name: "Cast", exact: true })).toHaveAttribute(
+
+  // Casting is the Cast tab's job; the free application armed here still applies.
+  await spells.getByRole("tab", { name: "Cast" }).click();
+  const castRow = spellRow(levelSection(spells, page, "Level 1"), page, "Shocking Grasp");
+  await expect(castRow.getByRole("button", { name: "Cast", exact: true })).toHaveAttribute(
     "title",
     "Cast Shocking Grasp with metamagic via Empowered Magic (spend 1 use)",
   );
-  await expect(row.locator(".spell-chip.is-damage")).toContainText("+50%");
+  await expect(castRow.locator(".spell-chip.is-damage")).toContainText("+50%");
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);

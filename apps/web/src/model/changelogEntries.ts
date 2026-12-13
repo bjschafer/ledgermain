@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-cast-prepare",
+    date: "2026-12-12",
+    title: "A Cast view for spell slots",
+    note: "The Spells section now splits Cast from Prepare. Cast shows one line per spell with a ready count, a name search, a Ready only toggle and level jumps, and cantrips collapse out of the way. Prepare keeps per-slot preparation, with paid metamagic there and free applications still one tap in Cast.",
+  },
+  {
     id: "2026-12-12-build-review",
     date: "2026-12-12",
     title: "One list of what your build still owes you",

@@ -5304,6 +5304,163 @@ input[type="text"].saved-roll-name:focus {
   gap: 10px;
 }
 
+/* Level sections are jump targets: land them under the sticky chrome. */
+.prep-level,
+.domain-slots,
+.school-slots,
+.spirit-magic-slots {
+  scroll-margin-top: var(--section-scroll-offset, 12px);
+}
+
+/* Cast view: name search, Ready only, level jump chips. */
+.spell-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spell-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spell-filter-search {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.spell-filter-row .filter-toggle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.spell-jump-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.spell-jump {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.spell-jump:hover {
+  border-color: var(--gold-dim);
+  color: var(--ink);
+}
+
+/* An inline text action ("2 open", "Prepare spells"): reads as a link, not a button. */
+.spell-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-dim-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.spell-link:hover {
+  color: var(--gold-2);
+}
+
+.spell-filter-miss {
+  margin: 0;
+}
+
+/* The cantrips line: a section header that is itself the disclosure button. */
+.spell-cantrips-toggle {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.spell-cantrips-toggle:hover .prep-head-label {
+  color: var(--gold-2);
+}
+
+/* A grouped row: the name with its count and metamagic tags on one wrapping line. */
+.prep-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.prep-row .prep-name-line .prep-name {
+  flex: 0 1 auto;
+}
+
+.prep-ready-count {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--gold-2);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+.prep-ready-count:hover,
+.prep-ready-count[aria-expanded="true"] {
+  border-color: var(--gold-dim);
+}
+
+.prep-spent-tag {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Metamagic variants nest under their plain spell, indented off a rule. */
+.prep-variants {
+  margin-left: 12px;
+  border-left: 2px solid var(--line-soft);
+}
+
+.prep-copies {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 12px 8px 24px;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.prep-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.prep-copy.is-expended .prep-copy-label {
+  color: var(--faint);
+}
+
+.prep-displaced {
+  font-style: italic;
+}
+
 .prep-level {
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
@@ -5344,6 +5501,8 @@ input[type="text"].saved-roll-name:focus {
 }
 
 .prep-rows {
+  /* A column, but not always section-wide: the Cast view also names a family
+     block with it (a spell and its nested variants). */
   display: flex;
   flex-direction: column;
 }
@@ -7461,6 +7620,12 @@ button.prof-chip.damage-mode-chip {
   .res-btns .btn-ghost,
   .prep-x {
     min-height: var(--tap-min);
+  }
+
+  .spell-jump,
+  .prep-ready-count {
+    min-height: var(--tap-min);
+    padding-inline: 12px;
   }
 
   .chip,

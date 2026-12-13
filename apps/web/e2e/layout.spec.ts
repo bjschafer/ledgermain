@@ -235,10 +235,6 @@ for (const { width, textSize } of [
     await page.setViewportSize({ width, height: 900 });
     await page.getByRole("tab", { name: "Play" }).click();
     await expandPanels(page);
-    // Prepare-from lists are collapsed by default and carry their own rows.
-    for (const add of await page.locator("details.prep-add").all()) {
-      await add.locator(":scope > summary").click();
-    }
     await page.waitForTimeout(400);
 
     const audit = async (stage: string) => {
@@ -257,5 +253,14 @@ for (const { width, textSize } of [
     await audit("after cast");
     await row.getByRole("button", { name: "Recover", exact: true }).click();
     await audit("after recover");
+
+    // The Prepare view carries the per-instance rows and the pickers.
+    await page.getByRole("tab", { name: /^Prepare/ }).click();
+    // Prepare-from lists are collapsed by default and carry their own rows.
+    for (const add of await page.locator("details.prep-add").all()) {
+      await add.locator(":scope > summary").click();
+    }
+    await page.waitForTimeout(400);
+    await audit("prepare view");
   });
 }

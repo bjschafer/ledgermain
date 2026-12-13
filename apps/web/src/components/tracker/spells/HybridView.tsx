@@ -60,6 +60,16 @@ import { TipButton } from "../../InfoTip.js";
 import { SparklesIcon } from "../../icons.js";
 import { SpellDetail } from "../../SpellDetail.js";
 import {
+  CantripsLine,
+  nameMatches,
+  SpellFilterBar,
+  SpellFilterMiss,
+  SpellModeToggle,
+  spellSectionId,
+  useSpellFilter,
+  type SpellMode,
+} from "./SpellFilterBar.js";
+import {
   ApplyBuffButton,
   freeMetamagicCastTitle,
   MetamagicControl,
@@ -255,7 +265,24 @@ export function HybridView({
   // kills the old double-nested "Prepare (from spellbook) › Prepare from
   // spellbook…" disclosure and most of the panel's scrolling. Default to
   // Prepare when nothing is readied yet (a fresh loadout), else Cast.
-  const [mode, setMode] = useState<"cast" | "prepare">(totalPrepared === 0 ? "prepare" : "cast");
+  const [mode, setMode] = useState<SpellMode>(totalPrepared === 0 ? "prepare" : "cast");
+  const filter = useSpellFilter();
+  const [cantripsOpen, setCantripsOpen] = useState(false);
+  const preparedAt = (level: number) =>
+    (preparedIdsByLevel.get(level) ?? []).filter((sp) => nameMatches(sp.name, filter.query));
+  // Ready only keeps the levels with a slot left to spend; a search keeps the
+  // levels with a match.
+  const visibleCast = castSlots.filter(({ level, total }) => {
+    const remaining = castStatusByLevel.get(level)?.remaining ?? total;
+    return (
+      (!filter.readyOnly || remaining > 0) && (!filter.searching || preparedAt(level).length > 0)
+    );
+  });
+  const shownCantrips = preparedCantrips.filter((r) => nameMatches(r.name, filter.query));
+  const openSlots = preparedCapacity.reduce(
+    (n, { level, limit }) => n + Math.max(0, limit - (preparedByLevel.get(level)?.length ?? 0)),
+    0,
+  );
 
   return (
     <Panel
@@ -293,29 +320,12 @@ export function HybridView({
         </p>
       </Explainer>
 
-      {/* Cast vs. Prepare: two modes, one visible at a time (see the `mode`
-          state's comment above). */}
-      <div className="spell-mode-toggle" role="tablist" aria-label="Spell mode">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "cast"}
-          className={`spell-mode-btn${mode === "cast" ? " is-active" : ""}`}
-          onClick={() => setMode("cast")}
-        >
-          Cast
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "prepare"}
-          className={`spell-mode-btn${mode === "prepare" ? " is-active" : ""}`}
-          onClick={() => setMode("prepare")}
-        >
-          Prepare
-          {totalPrepared > 0 && <span className="spell-mode-count">{totalPrepared}</span>}
-        </button>
-      </div>
+      <SpellModeToggle
+        mode={mode}
+        onMode={setMode}
+        prepareBadge={openSlots > 0 ? `${openSlots} open` : undefined}
+        prepareBadgeTitle={`${openSlots} slot${openSlots === 1 ? "" : "s"} still to prepare`}
+      />
 
       {mode === "cast" ? (
         <div className="spell-mode-panel is-cast">
@@ -326,15 +336,24 @@ export function HybridView({
             </p>
           )}
 
+          <SpellFilterBar
+            filter={filter}
+            jumps={visibleCast.map((s) => ({
+              id: spellSectionId("cast", casterTag, `L${s.level}`),
+              label: `L${s.level}`,
+            }))}
+          />
+
           {/* Prepared cantrips cast at will (no slot); readied over in Prepare. */}
-          {preparedCantrips.length > 0 && (
-            <section className="prep-level">
-              <header className="prep-head">
-                <span className="prep-head-label">Cantrips</span>
-                <span className="prep-count">at will</span>
-              </header>
+          {shownCantrips.length > 0 && (
+            <CantripsLine
+              id={spellSectionId("cast", casterTag, "L0")}
+              count={preparedCantrips.length}
+              open={cantripsOpen || filter.searching}
+              onToggle={() => setCantripsOpen((v) => !v)}
+            >
               <div className="prep-rows">
-                {preparedCantrips.map((r) => (
+                {shownCantrips.map((r) => (
                   <div key={r.index} className="prep-row">
                     <div className="prep-row-main">
                       <span className="prep-name">{r.name}</span>
@@ -351,20 +370,31 @@ export function HybridView({
                   </div>
                 ))}
               </div>
-            </section>
+            </CantripsLine>
           )}
 
+          {totalPrepared > 0 &&
+            filter.active &&
+            visibleCast.length === 0 &&
+            shownCantrips.length === 0 && (
+              <SpellFilterMiss filter={filter} what="prepared spells" />
+            )}
+
           <div className="prep-levels">
-            {castSlots.map(({ level, total }) => {
+            {visibleCast.map(({ level, total }) => {
               const status = castStatusByLevel.get(level);
               const used = status?.used ?? 0;
               const remaining = status?.remaining ?? total;
               const bonus = castBonusByLevel.get(level) ?? 0;
               const isExhausted = remaining === 0;
-              const preparedHere = preparedIdsByLevel.get(level) ?? [];
+              const preparedHere = preparedAt(level);
 
               return (
-                <section key={level} className="prep-level">
+                <section
+                  key={level}
+                  id={spellSectionId("cast", casterTag, `L${level}`)}
+                  className="prep-level"
+                >
                   <header className="prep-head">
                     <span className="prep-head-label">Level {level}</span>
                     <span className={`prep-count${isExhausted ? " is-over" : ""}`}>

@@ -29,6 +29,7 @@ export function SpiritMagicSlotsSection({
   update,
   shamanLevel,
   effectiveClassLevel,
+  sectionId,
 }: {
   doc: BuilderProps["doc"];
   refData: RefData;
@@ -37,6 +38,7 @@ export function SpiritMagicSlotsSection({
   shamanLevel: number;
   /** Advancement-aware class level — which slot LEVELS exist follows the same table lookup as her ordinary per-day slots. */
   effectiveClassLevel: number;
+  sectionId?: string;
 }) {
   const status = shamanSpiritMagicSlotStatus(doc, effectiveClassLevel);
   const spiritSpellsByLevel = useMemo(() => {
@@ -50,13 +52,12 @@ export function SpiritMagicSlotsSection({
   if (status.length === 0) return null;
 
   return (
-    <div className="spirit-magic-slots">
+    <div id={sectionId} className="spirit-magic-slots">
       <header className="domain-slots-head">
         <h4 className="domain-slots-title">Spirit Magic</h4>
         <p className="hint domain-slots-hint">
           One bonus spontaneous slot per spell level you can cast, filled from your spirit's Spirit
-          Magic list (see the Spirit picker in the builder); doesn't touch your prepared loadout
-          above.
+          Magic list (see the Spirit picker in the builder). Separate from your prepared slots.
         </p>
       </header>
       {status.map(({ level, remaining }) => {

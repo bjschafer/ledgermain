@@ -255,6 +255,8 @@ test("an arcanist's prepared cantrips show as at-will in the Cast tab", async ({
   const castCantrips = spells
     .locator(".spell-mode-panel.is-cast section.prep-level")
     .filter({ has: page.locator(".prep-head-label", { hasText: /^Cantrips$/ }) });
+  await expect(castCantrips.locator(".prep-name")).toHaveCount(0);
+  await castCantrips.getByRole("button", { name: /^Cantrips/ }).click();
   await expect(castCantrips.locator(".prep-name", { hasText: "Acid Splash" })).toBeVisible();
   await expect(castCantrips.locator(".prep-atwill").first()).toHaveText("at will");
 
@@ -392,6 +394,8 @@ test("an at-will cantrip says Apply and an active buff says End buff", async ({ 
   const { consoleErrors, pageErrors } = guard(page);
   const { spells, rowFor } = await gotoKordrekSpells(page);
 
+  // Cantrips sit behind one collapsed line until asked for.
+  await spells.getByRole("button", { name: /^Cantrips/ }).click();
   const cantrip = rowFor("Resistance");
   const readyBefore = await spells.locator(".prep-count", { hasText: /ready/ }).first().innerText();
   const apply = cantrip.getByRole("button", { name: "Apply: Resistance" });
@@ -458,6 +462,119 @@ test("a spontaneous caster with no slots left can still see, but not use, Cast o
   // aria-disabled, not disabled: tapping explains why and does nothing else.
   await self.click({ force: true });
   await expect(row.getByRole("button", { name: "End buff: Mage Armor" })).toHaveCount(0);
+
+  // Ready only keeps levels with a slot left, so the emptied level goes, and
+  // showing everything brings it back.
+  await page.getByRole("button", { name: "Ready only" }).click();
+  await expect(level1).toHaveCount(0);
+  await page.getByRole("button", { name: "Show everything" }).click();
+  await expect(level1).toHaveCount(1);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+/**
+ * Kordrek keeps two Cure Light Wounds prepared, one already cast. The Cast
+ * view reads them as one row, and Cast/Recover land on the right copy.
+ */
+test("identical prepared copies read as one row with a ready count", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { spells, rowFor } = await gotoKordrekSpells(page);
+  const row = rowFor("Cure Light Wounds");
+  const count = row.locator(".prep-ready-count");
+  await expect(count).toHaveText(/1\/2 ready/);
+  await expect(spells.locator(".prep-name", { hasText: /^Cure Light Wounds$/ })).toHaveCount(1);
+
+  // The copies stay reachable: the spent one recovers on its own.
+  await count.click();
+  const copies = spells.getByRole("list", { name: "Cure Light Wounds copies" });
+  await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · ready/]);
+
+  // Group Cast takes the ready copy; the row then offers Recover for the group.
+  await row.getByRole("button", { name: "Cast", exact: true }).click();
+  await expect(count).toHaveText(/0\/2 ready/);
+  await expect(row).toHaveClass(/is-expended/);
+  await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · cast/]);
+
+  // Recover asks twice, and brings back exactly the copy it was pressed on.
+  const second = copies.getByRole("button", { name: "Recover copy 2 of Cure Light Wounds" });
+  await second.click();
+  await expect(second).toHaveText("Confirm?");
+  await second.click();
+  await expect(copies.getByRole("listitem")).toHaveText([/Copy 1 · cast/, /Copy 2 · ready/]);
+  await expect(count).toHaveText(/1\/2 ready/);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("switching views, searching and filtering never spend or restore a slot", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { spells } = await gotoKordrekSpells(page);
+  const headers = () => spells.locator(".prep-head").allInnerTexts();
+  const before = await headers();
+  expect(before.some((h) => /LEVEL 1\s+2\/4 ready/i.test(h))).toBe(true);
+
+  await spells.getByRole("tab", { name: /^Prepare/ }).click();
+  await expect(spells.locator(".spell-mode-panel.is-prepare")).toBeVisible();
+  await spells.getByRole("tab", { name: "Cast" }).click();
+  await spells.getByLabel("Search spells").fill("zzz");
+  await expect(spells.getByText('No prepared spells match "zzz"')).toBeVisible();
+  await spells.getByRole("button", { name: "Show everything" }).click();
+  await spells.getByRole("button", { name: "Ready only" }).click();
+  await spells.getByRole("button", { name: "Ready only" }).click();
+
+  expect(await headers()).toEqual(before);
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("a name search narrows the levels and Ready only hides what is spent", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { spells, rowFor } = await gotoKordrekSpells(page);
+  const names = spells.locator(".prep-row .prep-name");
+
+  await spells.getByLabel("Search spells").fill("cure");
+  await expect(names).toHaveText([
+    "Cure Light Wounds",
+    "Cure Moderate Wounds",
+    "Cure Serious Wounds",
+  ]);
+  await spells.getByLabel("Search spells").fill("");
+
+  // Bless and Bull's Strength are already cast; nothing else is.
+  await expect(rowFor("Bless")).toBeVisible();
+  await spells.getByRole("button", { name: "Ready only" }).click();
+  await expect(rowFor("Bless")).toHaveCount(0);
+  await expect(rowFor("Bull's Strength")).toHaveCount(0);
+  await expect(rowFor("Divine Favor")).toBeVisible();
+  // A group with a ready copy stays, spent copy and all.
+  await expect(rowFor("Cure Light Wounds")).toContainText("1/2 ready");
+
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+});
+
+test("an open slot in the Cast view leads to its picker in Prepare", async ({ page }) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  const { spells } = await gotoKordrekSpells(page);
+
+  await spells.getByRole("button", { name: "1 open" }).click();
+  await expect(spells.getByRole("tab", { name: /^Prepare/ })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  const level2 = spells
+    .locator("section.prep-level")
+    .filter({ has: page.locator(".prep-head-label", { hasText: /^Level 2$/ }) });
+  await expect(level2.locator("details.prep-add")).toHaveJSProperty("open", true);
+  // Level 1 is full, so its picker stays shut.
+  const level1 = spells
+    .locator("section.prep-level")
+    .filter({ has: page.locator(".prep-head-label", { hasText: /^Level 1$/ }) });
+  await expect(level1.locator("details.prep-add")).toHaveJSProperty("open", false);
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);

@@ -30,17 +30,15 @@ import {
   NO_METAMAGIC_DISCOUNT,
 } from "../../../model/metamagic.js";
 import { buffsForSpell } from "../../../model/spellBuffs.js";
+import type { GroupableRow } from "../../../model/spellRows.js";
 import { showToast } from "../../../state/toast.js";
 import type { UpdateOptions } from "../../../state/useCharacter.js";
 import type { BuilderProps } from "../../builder/types.js";
 import { TipButton } from "../../InfoTip.js";
 
-export interface PreparedRow {
+export interface PreparedRow extends GroupableRow {
   /** Index into `doc.live.spells.prepared` (stable within this render). */
   index: number;
-  spellId: string;
-  name: string;
-  expended: boolean;
   /**
    * Normal-slot cost of this instance: 1 normally, 2 when the spell is one of
    * the wizard's chosen opposition schools (see `oppositionCost`). 1 for every
@@ -181,8 +179,6 @@ export function MetamagicControl({
     plan.offers.find(
       (o) => o.armed && o.source.waivesSlot && (o.source.featSlugs?.has(slug) ?? true),
     )?.source;
-  const visibleOffers = plan.offers.filter((o) => o.remaining > 0 || o.armed);
-
   return (
     <details className="prep-metamagic">
       <summary className="prep-metamagic-summary">
@@ -194,35 +190,7 @@ export function MetamagicControl({
           {discount.amount === 1 ? "level" : "levels"} less (never below level {baseLevel}).
         </p>
       )}
-      {visibleOffers.map((offer) => (
-        <div key={offer.source.id} className="prep-metamagic-free">
-          <button
-            type="button"
-            className={`mm-chip mm-chip-free${offer.armed ? " is-active" : ""}`}
-            aria-pressed={offer.armed}
-            title={offer.source.note}
-            onClick={() => onToggleFree?.(offer.source.id)}
-          >
-            {offer.source.waivesSlot ? "Free" : "No added time"} via {offer.source.label}
-            {offer.cost !== null && ` (${offer.cost} ${pluralUnit(offer.source, offer.cost)})`}
-          </button>
-          <span className="hint mm-free-remaining">
-            {offer.remaining} {pluralUnit(offer.source, offer.remaining)} left
-          </span>
-          {offer.armed && offer.blocked && <p className="hint mm-free-note">{offer.blocked}</p>}
-          {offer.armed && !offer.blocked && offer.cost === null && (
-            <p className="hint mm-free-note">
-              {offer.source.featSlugs
-                ? `Pick ${[...offer.source.featSlugs]
-                    .map((s) => metamagicDef(s)?.name ?? s)
-                    .join(" or ")} below to apply it free.`
-                : offer.source.waivesSlot
-                  ? "Pick one metamagic feat below to apply it free."
-                  : "Pick one metamagic feat below to cast it with no added time."}
-            </p>
-          )}
-        </div>
-      ))}
+      <FreeMetamagicOffers plan={plan} onToggleFree={onToggleFree} pickBelow />
       <div className="prep-metamagic-list">
         {chips.map(({ def, grantedBy, permanent }) => {
           const active = appliedBySlug.get(def.slug);
@@ -305,6 +273,67 @@ export function MetamagicControl({
       </div>
     </details>
   );
+}
+
+/**
+ * One "Free via <ability>" chip per free-application source with uses left (or
+ * armed). Shared by the metamagic picker (`pickBelow`, where the feats to pick
+ * are right beneath) and by the Cast view, which has no picker and so offers
+ * the chip alone.
+ */
+export function FreeMetamagicOffers({
+  plan,
+  onToggleFree,
+  pickBelow = false,
+}: {
+  plan: FreeMetamagicPlan;
+  onToggleFree?: (sourceId: string) => void;
+  pickBelow?: boolean;
+}) {
+  const visibleOffers = plan.offers.filter((o) => o.remaining > 0 || o.armed);
+  return (
+    <>
+      {visibleOffers.map((offer) => (
+        <div key={offer.source.id} className="prep-metamagic-free">
+          <button
+            type="button"
+            className={`mm-chip mm-chip-free${offer.armed ? " is-active" : ""}`}
+            aria-pressed={offer.armed}
+            title={offer.source.note}
+            onClick={() => onToggleFree?.(offer.source.id)}
+          >
+            {offer.source.waivesSlot ? "Free" : "No added time"} via {offer.source.label}
+            {offer.cost !== null && ` (${offer.cost} ${pluralUnit(offer.source, offer.cost)})`}
+          </button>
+          <span className="hint mm-free-remaining">
+            {offer.remaining} {pluralUnit(offer.source, offer.remaining)} left
+          </span>
+          {offer.armed && offer.blocked && <p className="hint mm-free-note">{offer.blocked}</p>}
+          {pickBelow && offer.armed && !offer.blocked && offer.cost === null && (
+            <p className="hint mm-free-note">
+              {offer.source.featSlugs
+                ? `Pick ${[...offer.source.featSlugs]
+                    .map((s) => metamagicDef(s)?.name ?? s)
+                    .join(" or ")} below to apply it free.`
+                : offer.source.waivesSlot
+                  ? "Pick one metamagic feat below to apply it free."
+                  : "Pick one metamagic feat below to cast it with no added time."}
+            </p>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Display name of each applied metamagic feat, with a variable feat's chosen levels. */
+export function metamagicNames(applied: readonly AppliedMetamagic[]): string {
+  return applied
+    .map((a) => {
+      const name = metamagicDef(a.slug)?.name ?? a.slug;
+      return a.levels === undefined ? name : `${name} +${a.levels}`;
+    })
+    .join(", ");
 }
 
 // ---------------------------------------------------------------------------

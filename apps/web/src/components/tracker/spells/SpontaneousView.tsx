@@ -55,6 +55,14 @@ import { TipButton } from "../../InfoTip.js";
 import { SparklesIcon } from "../../icons.js";
 import { SpellDetail } from "../../SpellDetail.js";
 import {
+  CantripsLine,
+  nameMatches,
+  SpellFilterBar,
+  SpellFilterMiss,
+  spellSectionId,
+  useSpellFilter,
+} from "./SpellFilterBar.js";
+import {
   ApplyBuffButton,
   freeMetamagicCastTitle,
   MetamagicControl,
@@ -195,6 +203,17 @@ export function SpontaneousView({
     ? grantedCantrips(refData, casterTag)
     : (knownByLevel.get(0) ?? []);
 
+  const filter = useSpellFilter();
+  const [cantripsOpen, setCantripsOpen] = useState(false);
+  const knownAt = (level: number) =>
+    (knownByLevel.get(level) ?? []).filter((sp) => nameMatches(sp.name, filter.query));
+  // Ready only keeps the levels with a slot left to spend; a search keeps the
+  // levels with a match.
+  const visibleStatus = status.filter(
+    (s) =>
+      (!filter.readyOnly || s.remaining > 0) && (!filter.searching || knownAt(s.level).length > 0),
+  );
+  const shownCantrips = cantripList.filter((c) => nameMatches(c.name, filter.query));
   return (
     <Panel
       title="Spells"
@@ -228,15 +247,24 @@ export function SpontaneousView({
         </p>
       </div>
 
+      <SpellFilterBar
+        filter={filter}
+        jumps={visibleStatus.map((s) => ({
+          id: spellSectionId("cast", casterTag, `L${s.level}`),
+          label: `L${s.level}`,
+        }))}
+      />
+
       {/* Cantrips: at-will, no slot tracking */}
-      {cantripList.length > 0 && (
-        <section className="prep-level">
-          <header className="prep-head">
-            <span className="prep-head-label">Cantrips</span>
-            <span className="prep-count">at will</span>
-          </header>
+      {shownCantrips.length > 0 && (
+        <CantripsLine
+          id={spellSectionId("cast", casterTag, "L0")}
+          count={cantripList.length}
+          open={cantripsOpen || filter.searching}
+          onToggle={() => setCantripsOpen((v) => !v)}
+        >
           <div className="prep-rows">
-            {cantripList.map((c) => {
+            {shownCantrips.map((c) => {
               const spellData = refData.spells[c.id];
               return (
                 <div key={c.id} className="prep-row">
@@ -256,18 +284,26 @@ export function SpontaneousView({
               );
             })}
           </div>
-        </section>
+        </CantripsLine>
+      )}
+
+      {filter.active && visibleStatus.length === 0 && shownCantrips.length === 0 && (
+        <SpellFilterMiss filter={filter} what="known spells" />
       )}
 
       {/* Spell levels 1–9: slot pools + known spells */}
       <div className="prep-levels">
-        {status.map(({ level, used, total, remaining }) => {
+        {visibleStatus.map(({ level, used, total, remaining }) => {
           const bonus = slotBonusByLevel.get(level) ?? 0;
-          const knownHere = knownByLevel.get(level) ?? [];
+          const knownHere = knownAt(level);
           const isExhausted = remaining === 0;
 
           return (
-            <section key={level} className="prep-level">
+            <section
+              key={level}
+              id={spellSectionId("cast", casterTag, `L${level}`)}
+              className="prep-level"
+            >
               <header className="prep-head">
                 <span className="prep-head-label">Level {level}</span>
                 <span className={`prep-count${isExhausted ? " is-over" : ""}`}>
