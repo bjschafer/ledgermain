@@ -17,6 +17,7 @@ import {
 } from "../../model/spellSearch.js";
 import { Dialog } from "../Dialog.js";
 import { PaneScrollTop } from "../PaneScrollTop.js";
+import { PickerPanes, usePickerPanes } from "../PickerPanes.js";
 import { SpellDetail } from "../SpellDetail.js";
 import { SearchMiss } from "./SearchMiss.js";
 import { Caret } from "../Caret.js";
@@ -33,6 +34,7 @@ const levelName = (level: number) => (level === 0 ? "Cantrips" : `Level ${level}
  * `onToggle` is undefined for a caster that prepares from the whole class list
  * (cleric, druid): there's nothing to add or remove, so the known pane is
  * dropped and the browse pane takes the full width as a reference view.
+ * Narrow screens show one pane at a time (see `PickerPanes`).
  */
 export function SpellManager({
   casterTag,
@@ -75,6 +77,7 @@ export function SpellManager({
 }) {
   const [filter, setFilter] = useState<SpellFilter>(EMPTY_SPELL_FILTER);
   const editable = onToggle !== undefined;
+  const panes = usePickerPanes();
   const browseBody = useRef<HTMLDivElement>(null);
   const knownBody = useRef<HTMLDivElement>(null);
 
@@ -151,128 +154,150 @@ export function SpellManager({
           )}
         </div>
 
-        <div className={`spell-manager-panes${editable ? "" : " is-single"}`}>
-          <section className="spell-pane" aria-label="Spell list">
-            <div className="spell-pane-head">
-              <span className="spell-pane-title">{filtered ? "Matches" : "Spell list"}</span>
-              <span className="spell-pane-count">{matches.length}</span>
-            </div>
-            <div className="spell-pane-body" ref={browseBody}>
-              {browseGroups.length === 0 ? (
-                filter.query.trim() ? (
-                  <SearchMiss query={filter.query.trim()} picker="spells" />
-                ) : (
-                  <div className="empty">No spells match.</div>
-                )
-              ) : (
-                browseGroups.map((g) => (
-                  <ManagerLevelGroup
-                    key={g.level}
-                    storageKey={`spell-manager:browse:${casterTag}:${g.level}`}
-                    label={levelName(g.level)}
-                    count={g.entries.length}
-                  >
-                    {g.entries.map((sp) => {
-                      const isKnown = known.has(sp.id);
-                      // A level absent from `knownLimits` for a spontaneous
-                      // caster is above her current max castable level (the
-                      // class table hasn't reached it yet) — distinct from
-                      // merely being at/over the soft known-spell cap below,
-                      // this one hard-blocks adding: prepared casters may plan
-                      // ahead onto a future spellbook page, but a spontaneous
-                      // caster can't learn a spell she can't yet cast at all.
-                      const locked = isSpontaneous && !isKnown && !knownLimits.has(sp.level);
-                      return (
-                        <SpellRow
-                          key={sp.id}
-                          spell={sp}
-                          refData={refData}
-                          abilityMod={abilityMod}
-                          casterLevel={casterLevel}
-                          isKnown={isKnown}
-                          onToggle={onToggle}
-                          locked={locked}
-                          lockedHint={
-                            locked
-                              ? lockedHint(casterName, unlockClassLevelByLevel.get(sp.level))
-                              : undefined
-                          }
-                          overLimit={
-                            isSpontaneous &&
-                            !isKnown &&
-                            !locked &&
-                            (knownCountByLevel.get(sp.level) ?? 0) >=
-                              (knownLimits.get(sp.level) ?? 0)
-                          }
-                          limitNote={limitNote(
-                            sp.level,
-                            knownCountByLevel.get(sp.level) ?? 0,
-                            knownLimits.get(sp.level),
-                          )}
-                        />
-                      );
-                    })}
-                  </ManagerLevelGroup>
-                ))
-              )}
-            </div>
-            <PaneScrollTop targetRef={browseBody} label="Back to top of the spell list" />
-          </section>
-
-          {editable && (
-            <section className="spell-pane spell-pane--known" aria-label={knownLabel}>
+        <PickerPanes
+          state={panes}
+          chosenCount={known.size}
+          browseLabel="Spell list"
+          chosenLabel={knownLabel}
+          browse={
+            <>
               <div className="spell-pane-head">
-                <span className="spell-pane-title">{knownLabel}</span>
-                <span className="spell-pane-count">{known.size}</span>
+                <span className="spell-pane-title">{filtered ? "Matches" : "Spell list"}</span>
+                <span className="spell-pane-count">{matches.length}</span>
               </div>
-              <div className="spell-pane-body" ref={knownBody}>
-                {knownGroups.length === 0 ? (
-                  <div className="empty">Nothing here yet. Search on the left and add a spell.</div>
+              <div className="spell-pane-body" ref={browseBody}>
+                {browseGroups.length === 0 ? (
+                  filter.query.trim() ? (
+                    <SearchMiss query={filter.query.trim()} picker="spells" />
+                  ) : (
+                    <div className="empty">No spells match.</div>
+                  )
                 ) : (
-                  knownGroups.map((g) => {
-                    const limit = knownLimits.get(g.level);
-                    const count = knownCountByLevel.get(g.level) ?? g.entries.length;
-                    return (
-                      <ManagerLevelGroup
-                        key={g.level}
-                        storageKey={`spell-manager:known:${casterTag}:${g.level}`}
-                        label={levelName(g.level)}
-                        count={g.entries.length}
-                        badge={
-                          isSpontaneous && limit !== undefined ? (
-                            <span
-                              className={`spell-known-count${
-                                count > limit ? " is-over" : count >= limit ? " is-full" : ""
-                              }`}
-                            >
-                              {count}/{limit} known
-                            </span>
-                          ) : null
-                        }
-                      >
-                        {g.entries.map((sp) => (
+                  browseGroups.map((g) => (
+                    <ManagerLevelGroup
+                      key={g.level}
+                      storageKey={`spell-manager:browse:${casterTag}:${g.level}`}
+                      label={levelName(g.level)}
+                      count={g.entries.length}
+                    >
+                      {g.entries.map((sp) => {
+                        const isKnown = known.has(sp.id);
+                        // A level absent from `knownLimits` for a spontaneous
+                        // caster is above her current max castable level (the
+                        // class table hasn't reached it yet) — distinct from
+                        // merely being at/over the soft known-spell cap below,
+                        // this one hard-blocks adding: prepared casters may plan
+                        // ahead onto a future spellbook page, but a spontaneous
+                        // caster can't learn a spell she can't yet cast at all.
+                        const locked = isSpontaneous && !isKnown && !knownLimits.has(sp.level);
+                        return (
                           <SpellRow
                             key={sp.id}
                             spell={sp}
                             refData={refData}
                             abilityMod={abilityMod}
                             casterLevel={casterLevel}
-                            isKnown
+                            isKnown={isKnown}
                             onToggle={onToggle}
+                            locked={locked}
+                            lockedHint={
+                              locked
+                                ? lockedHint(casterName, unlockClassLevelByLevel.get(sp.level))
+                                : undefined
+                            }
+                            overLimit={
+                              isSpontaneous &&
+                              !isKnown &&
+                              !locked &&
+                              (knownCountByLevel.get(sp.level) ?? 0) >=
+                                (knownLimits.get(sp.level) ?? 0)
+                            }
+                            limitNote={limitNote(
+                              sp.level,
+                              knownCountByLevel.get(sp.level) ?? 0,
+                              knownLimits.get(sp.level),
+                            )}
                           />
-                        ))}
-                      </ManagerLevelGroup>
-                    );
-                  })
+                        );
+                      })}
+                    </ManagerLevelGroup>
+                  ))
                 )}
               </div>
-              <PaneScrollTop
-                targetRef={knownBody}
-                label={`Back to top of ${knownLabel.toLowerCase()}`}
-              />
-            </section>
-          )}
-        </div>
+              <PaneScrollTop targetRef={browseBody} label="Back to top of the spell list" />
+            </>
+          }
+          chosen={
+            editable ? (
+              <>
+                <div className="spell-pane-head">
+                  <span className="spell-pane-title">{knownLabel}</span>
+                  <span className="spell-pane-count">{known.size}</span>
+                </div>
+                <div className="spell-pane-body" ref={knownBody}>
+                  {knownGroups.length === 0 ? (
+                    <div className="empty">
+                      {panes.narrow ? (
+                        <>
+                          Nothing chosen yet.{" "}
+                          <button
+                            type="button"
+                            className="btn-ghost"
+                            onClick={() => panes.setPane("browse")}
+                          >
+                            Browse spells
+                          </button>
+                        </>
+                      ) : (
+                        "Nothing here yet. Search on the left and add a spell."
+                      )}
+                    </div>
+                  ) : (
+                    knownGroups.map((g) => {
+                      const limit = knownLimits.get(g.level);
+                      const count = knownCountByLevel.get(g.level) ?? g.entries.length;
+                      return (
+                        <ManagerLevelGroup
+                          key={g.level}
+                          storageKey={`spell-manager:known:${casterTag}:${g.level}`}
+                          label={levelName(g.level)}
+                          count={g.entries.length}
+                          badge={
+                            isSpontaneous && limit !== undefined ? (
+                              <span
+                                className={`spell-known-count${
+                                  count > limit ? " is-over" : count >= limit ? " is-full" : ""
+                                }`}
+                              >
+                                {count}/{limit} known
+                              </span>
+                            ) : null
+                          }
+                        >
+                          {g.entries.map((sp) => (
+                            <SpellRow
+                              key={sp.id}
+                              spell={sp}
+                              refData={refData}
+                              abilityMod={abilityMod}
+                              casterLevel={casterLevel}
+                              isKnown
+                              onToggle={onToggle}
+                            />
+                          ))}
+                        </ManagerLevelGroup>
+                      );
+                    })
+                  )}
+                </div>
+                <PaneScrollTop
+                  targetRef={knownBody}
+                  label={`Back to top of ${knownLabel.toLowerCase()}`}
+                />
+              </>
+            ) : undefined
+          }
+        />
       </div>
     </Dialog>
   );

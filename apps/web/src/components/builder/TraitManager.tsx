@@ -7,6 +7,7 @@ import { mergedTraits } from "@pf1/engine";
 import { useIncrementalReveal } from "../../hooks/useIncrementalReveal.js";
 import { catalogCategories, chosenTraitCount, expectedTraitCount } from "../../model/traits.js";
 import { Dialog } from "../Dialog.js";
+import { PickerPanes, usePickerPanes } from "../PickerPanes.js";
 import { SearchMiss } from "./SearchMiss.js";
 import { TraitRow } from "./TraitRow.js";
 
@@ -64,6 +65,8 @@ export function TraitManager({
 
   const taken = useMemo(() => all.filter((tr) => selected.has(tr.id)), [all, selected]);
 
+  const panes = usePickerPanes();
+
   return (
     <Dialog
       title="Traits"
@@ -105,62 +108,84 @@ export function TraitManager({
           </div>
         </div>
 
-        <div className="spell-manager-panes">
-          <section className="spell-pane" aria-label="Trait catalog">
-            <div className="spell-pane-head">
-              <span className="spell-pane-title">Catalog</span>
-              <span className="spell-pane-count">{matches.length}</span>
-            </div>
-            <div className="spell-pane-body" ref={rootRef}>
-              {matches.length === 0 ? (
-                query.trim() ? (
-                  <SearchMiss query={query.trim()} picker="traits" />
+        <PickerPanes
+          state={panes}
+          chosenCount={taken.length}
+          browseLabel="Trait catalog"
+          chosenLabel="Your traits"
+          browse={
+            <>
+              <div className="spell-pane-head">
+                <span className="spell-pane-title">Catalog</span>
+                <span className="spell-pane-count">{matches.length}</span>
+              </div>
+              <div className="spell-pane-body" ref={rootRef}>
+                {matches.length === 0 ? (
+                  query.trim() ? (
+                    <SearchMiss query={query.trim()} picker="traits" />
+                  ) : (
+                    <div className="empty">No traits match.</div>
+                  )
                 ) : (
-                  <div className="empty">No traits match.</div>
-                )
-              ) : (
-                matches
-                  .slice(0, visibleCount)
-                  .map((tr) => (
+                  matches
+                    .slice(0, visibleCount)
+                    .map((tr) => (
+                      <TraitRow
+                        key={tr.id}
+                        trait={tr}
+                        selected={selected.has(tr.id)}
+                        update={update}
+                        doc={doc}
+                        refData={refData}
+                      />
+                    ))
+                )}
+                {visibleCount < matches.length ? (
+                  <div ref={sentinelRef} className="picker-load-more-sentinel" aria-hidden="true" />
+                ) : null}
+              </div>
+            </>
+          }
+          chosen={
+            <>
+              <div className="spell-pane-head">
+                <span className="spell-pane-title">Your traits</span>
+                <span className="spell-pane-count">{taken.length}</span>
+              </div>
+              <div className="spell-pane-body">
+                {taken.length === 0 ? (
+                  <div className="empty">
+                    {panes.narrow ? (
+                      <>
+                        Nothing chosen yet.{" "}
+                        <button
+                          type="button"
+                          className="btn-ghost"
+                          onClick={() => panes.setPane("browse")}
+                        >
+                          Browse traits
+                        </button>
+                      </>
+                    ) : (
+                      "Nothing here yet. Search on the left and add a trait."
+                    )}
+                  </div>
+                ) : (
+                  taken.map((tr) => (
                     <TraitRow
                       key={tr.id}
                       trait={tr}
-                      selected={selected.has(tr.id)}
+                      selected
                       update={update}
                       doc={doc}
                       refData={refData}
                     />
                   ))
-              )}
-              {visibleCount < matches.length ? (
-                <div ref={sentinelRef} className="picker-load-more-sentinel" aria-hidden="true" />
-              ) : null}
-            </div>
-          </section>
-
-          <section className="spell-pane spell-pane--known" aria-label="Your traits">
-            <div className="spell-pane-head">
-              <span className="spell-pane-title">Your traits</span>
-              <span className="spell-pane-count">{taken.length}</span>
-            </div>
-            <div className="spell-pane-body">
-              {taken.length === 0 ? (
-                <div className="empty">Nothing here yet. Search on the left and add a trait.</div>
-              ) : (
-                taken.map((tr) => (
-                  <TraitRow
-                    key={tr.id}
-                    trait={tr}
-                    selected
-                    update={update}
-                    doc={doc}
-                    refData={refData}
-                  />
-                ))
-              )}
-            </div>
-          </section>
-        </div>
+                )}
+              </div>
+            </>
+          }
+        />
       </div>
     </Dialog>
   );

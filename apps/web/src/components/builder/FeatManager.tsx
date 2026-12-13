@@ -4,6 +4,7 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { useIncrementalReveal } from "../../hooks/useIncrementalReveal.js";
 import { Dialog } from "../Dialog.js";
+import { PickerPanes, usePickerPanes } from "../PickerPanes.js";
 import { FeatEntry, type FeatRenderContext } from "./FeatEntry.js";
 import { SearchMiss } from "./SearchMiss.js";
 
@@ -64,6 +65,10 @@ export function FeatManager({
     [refData.feats, fx.selected, fx.grantedIds],
   );
 
+  // Repeatable feats take one row per instance, so count instances, not feats.
+  const chosenCount = taken.reduce((n, f) => n + (fx.instancesByFeatId.get(f.id)?.length ?? 1), 0);
+  const panes = usePickerPanes();
+
   return (
     <Dialog
       title="Feats"
@@ -113,23 +118,70 @@ export function FeatManager({
           </button>
         </div>
 
-        <div className="spell-manager-panes">
-          <section className="spell-pane" aria-label="Feat catalog">
-            <div className="spell-pane-head">
-              <span className="spell-pane-title">Catalog</span>
-              <span className="spell-pane-count">{matches.length}</span>
-            </div>
-            <div className="spell-pane-body" ref={rootRef}>
-              {matches.length === 0 ? (
-                query.trim() ? (
-                  <SearchMiss query={query.trim()} picker="feats" />
+        <PickerPanes
+          state={panes}
+          chosenCount={chosenCount}
+          browseLabel="Feat catalog"
+          chosenLabel="Your feats"
+          browse={
+            <>
+              <div className="spell-pane-head">
+                <span className="spell-pane-title">Catalog</span>
+                <span className="spell-pane-count">{matches.length}</span>
+              </div>
+              <div className="spell-pane-body" ref={rootRef}>
+                {matches.length === 0 ? (
+                  query.trim() ? (
+                    <SearchMiss query={query.trim()} picker="feats" />
+                  ) : (
+                    <div className="empty">No feats match.</div>
+                  )
                 ) : (
-                  <div className="empty">No feats match.</div>
-                )
-              ) : (
-                matches
-                  .slice(0, visibleCount)
-                  .map((feat) => (
+                  matches
+                    .slice(0, visibleCount)
+                    .map((feat) => (
+                      <FeatEntry
+                        key={feat.id}
+                        feat={feat}
+                        fx={fx}
+                        doc={doc}
+                        refData={refData}
+                        update={update}
+                      />
+                    ))
+                )}
+                {visibleCount < matches.length ? (
+                  <div ref={sentinelRef} className="picker-load-more-sentinel" aria-hidden="true" />
+                ) : null}
+              </div>
+            </>
+          }
+          chosen={
+            <>
+              <div className="spell-pane-head">
+                <span className="spell-pane-title">Your feats</span>
+                <span className="spell-pane-count">{chosenCount}</span>
+              </div>
+              <div className="spell-pane-body">
+                {taken.length === 0 ? (
+                  <div className="empty">
+                    {panes.narrow ? (
+                      <>
+                        Nothing chosen yet.{" "}
+                        <button
+                          type="button"
+                          className="btn-ghost"
+                          onClick={() => panes.setPane("browse")}
+                        >
+                          Browse feats
+                        </button>
+                      </>
+                    ) : (
+                      "Nothing here yet. Search on the left and add a feat."
+                    )}
+                  </div>
+                ) : (
+                  taken.map((feat) => (
                     <FeatEntry
                       key={feat.id}
                       feat={feat}
@@ -139,36 +191,11 @@ export function FeatManager({
                       update={update}
                     />
                   ))
-              )}
-              {visibleCount < matches.length ? (
-                <div ref={sentinelRef} className="picker-load-more-sentinel" aria-hidden="true" />
-              ) : null}
-            </div>
-          </section>
-
-          <section className="spell-pane spell-pane--known" aria-label="Your feats">
-            <div className="spell-pane-head">
-              <span className="spell-pane-title">Your feats</span>
-              <span className="spell-pane-count">{taken.length}</span>
-            </div>
-            <div className="spell-pane-body">
-              {taken.length === 0 ? (
-                <div className="empty">Nothing here yet. Search on the left and add a feat.</div>
-              ) : (
-                taken.map((feat) => (
-                  <FeatEntry
-                    key={feat.id}
-                    feat={feat}
-                    fx={fx}
-                    doc={doc}
-                    refData={refData}
-                    update={update}
-                  />
-                ))
-              )}
-            </div>
-          </section>
-        </div>
+                )}
+              </div>
+            </>
+          }
+        />
       </div>
     </Dialog>
   );

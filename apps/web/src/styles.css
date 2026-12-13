@@ -9282,14 +9282,16 @@ button.prof-chip.damage-mode-chip {
 .spell-manager-panes {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   gap: 1px;
   background: var(--line);
   flex: 1;
   min-height: 0;
 }
 
-.spell-manager-panes.is-single {
-  grid-template-columns: 1fr;
+.spell-manager-panes.is-single,
+.spell-manager-panes.is-tabbed {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .spell-pane {
@@ -9357,6 +9359,7 @@ button.prof-chip.damage-mode-chip {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 /* School/level and the details toggle share a line. The meta is floated rather
@@ -9391,21 +9394,93 @@ button.prof-chip.damage-mode-chip {
   line-height: inherit;
 }
 
-/* Below the two-column breakpoint the panes stack; each keeps its own scroll
-   so the known list stays reachable without scrolling past the whole class
-   list. */
-@media (max-width: 940px) {
-  .spell-manager-panes {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-  }
+/* Below the two-column breakpoint `PickerPanes` collapses to one pane behind
+   Browse / Chosen tabs. Both panes stay in the same grid cell so the hidden
+   one keeps its scroll position, expanded rows and open editors. */
+.pane-tabs {
+  display: flex;
+  gap: 4px;
+  margin: var(--space-2) var(--space-3);
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  flex: none;
+}
 
+.pane-tab {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pane-tab:hover {
+  color: var(--ink);
+}
+
+.pane-tab.is-active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.spell-manager-panes.is-tabbed > .spell-pane {
+  grid-area: 1 / 1;
+}
+
+.spell-manager-panes.is-tabbed > .spell-pane.is-inactive {
+  visibility: hidden;
+}
+
+.spell-manager-panes.is-tabbed .spell-pane-head {
+  display: none;
+}
+
+.spell-pane:focus {
+  outline: none;
+}
+
+@media (max-width: 940px) {
   .spell-manager-filters {
     flex-wrap: wrap;
   }
 
   .spell-manager-filters .search {
     flex-basis: 100%;
+  }
+
+  /* One row of chips that scrolls sideways instead of wrapping into a block. */
+  .feat-manager-filters .chips {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .feat-manager-filters .chip {
+    flex: none;
+  }
+
+  .dialog-backdrop {
+    padding: var(--space-2);
+  }
+
+  .dialog-header {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .dialog-esc-hint {
+    display: none;
   }
 }
 

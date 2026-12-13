@@ -3,6 +3,40 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 /**
+ * Last element focused outside any dialog. Tracked by an always-on module
+ * listener: by the time a dialog's mount effect runs, `autoFocus` on its
+ * search input has already moved focus inside, so `document.activeElement`
+ * can no longer name the opener to restore to on close.
+ */
+let lastOutsideDialog: HTMLElement | null = null;
+document.addEventListener("focusin", (e) => {
+  const el = e.target as HTMLElement | null;
+  if (el && !el.closest(".dialog-surface")) lastOutsideDialog = el;
+});
+
+const FOCUSABLE =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex]:not([tabindex="-1"])';
+
+/** Keeps Tab/Shift+Tab inside the surface by wrapping at its first and last control. */
+function trapTab(e: KeyboardEvent, surface: HTMLElement | null) {
+  if (!surface) return;
+  const controls = Array.from(surface.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) => el.checkVisibility?.({ visibilityProperty: true }) ?? true,
+  );
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (!first || !last) return;
+  const active = document.activeElement;
+  if (e.shiftKey && (active === first || active === surface)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && active === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
+/**
  * A full-screen modal surface: portalled to `document.body`, closed by Escape,
  * by a backdrop click, or by the header's ✕. While open, the page behind is
  * scroll-locked and focus is moved into the dialog, then restored to whatever
@@ -33,13 +67,19 @@ export function Dialog({
   compact?: boolean;
 }) {
   const surfaceRef = useRef<HTMLDivElement>(null);
+  // Callers pass an inline `onClose`; depending on it directly would re-run the
+  // mount effect on every parent render, yanking focus back to the surface.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused = lastOutsideDialog;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        onCloseRef.current();
+      } else if (e.key === "Tab") {
+        trapTab(e, surfaceRef.current);
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -54,7 +94,7 @@ export function Dialog({
       document.body.style.overflow = prevOverflow;
       previouslyFocused?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
     <div

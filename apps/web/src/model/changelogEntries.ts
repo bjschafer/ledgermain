@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-picker-panes",
+    date: "2026-12-12",
+    title: "Browse and Chosen on a phone",
+    note: "On a narrow screen, the feat, trait and spellbook pickers show one list at a time with Browse and Chosen tabs, so each list gets the full height. Your search, scroll position and open rows survive the switch.",
+  },
+  {
     id: "2026-12-12-cast-prepare",
     date: "2026-12-12",
     title: "A Cast view for spell slots",
