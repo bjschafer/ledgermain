@@ -293,6 +293,32 @@ async function tapChip(page: Page, rail: string, label: string) {
 }
 
 const PLAY_ANCHORS = ".tracker-col [data-nav-label]";
+const BUILD_ANCHORS = ".build-col [id^='section-']";
+
+/** The Build rail's active chip, its hash, and where the target sits, read as one frame. */
+async function buildState(page: Page, id: string) {
+  return page.evaluate(
+    ([rail, target]) => {
+      const nav = document.querySelector(rail)!;
+      const label = (b: HTMLElement) =>
+        b.querySelector(".build-nav-label")?.textContent?.trim() ?? "";
+      const el = document.getElementById(target);
+      return {
+        current: [...nav.querySelectorAll<HTMLElement>('[aria-current="true"]')].map(label),
+        classed: [...nav.querySelectorAll<HTMLElement>(".build-nav-item.active")].map(label),
+        hash: window.location.hash,
+        top: el?.getBoundingClientRect().top ?? null,
+        line: parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--section-scroll-offset"),
+        ),
+        atEnd:
+          window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+      };
+    },
+    [BUILD_RAIL, id] as const,
+  );
+}
 
 for (const viewport of [
   { name: "phone", width: 390, height: 844 },
@@ -355,6 +381,57 @@ for (const viewport of [
     await expect
       .poll(async () => (await railState(page, PLAY_RAIL, PLAY_ANCHORS)).atEnd)
       .toBe(true);
+
+    expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+    expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+  });
+
+  test(`${viewport.name}: every Build chip jump leaves its own section active`, async ({
+    page,
+  }) => {
+    const { consoleErrors, pageErrors } = guard(page);
+    await openSampleOn(page, "/");
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.getByRole("tab", { name: /^Build/ }).click();
+    await expect(page.locator(BUILD_RAIL)).toBeVisible();
+
+    const chips = page.locator(`${BUILD_RAIL} .build-nav-item`);
+    const ids = await page
+      .locator(BUILD_ANCHORS)
+      .evaluateAll((els) => els.filter((el) => el.querySelector(".panel")).map((el) => el.id));
+    expect(ids.length).toBeGreaterThan(0);
+    expect(await chips.count()).toBe(ids.length);
+
+    for (let i = 0; i < ids.length; i++) {
+      const label = (await chips.nth(i).locator(".build-nav-label").innerText()).trim();
+      const id = ids[i]!;
+      await tapChip(page, BUILD_RAIL, label);
+      // The target settles on the reading line; the short tail can only reach
+      // the end of the page, where the pin keeps it active.
+      await expect
+        .poll(
+          async () => {
+            const s = await buildState(page, id);
+            return (
+              (s.top !== null && Math.abs(s.top - s.line) <= 2) ||
+              (s.atEnd && s.top !== null && s.top > s.line)
+            );
+          },
+          { timeout: 10_000 },
+        )
+        .toBe(true);
+      // The hash is written a frame after the spy's active change, so read the
+      // three together rather than one-shot after the scroll.
+      await expect
+        .poll(
+          async () => {
+            const now = await buildState(page, id);
+            return { current: now.current, classed: now.classed, hash: now.hash };
+          },
+          { timeout: 10_000 },
+        )
+        .toEqual({ current: [label], classed: [label], hash: `#/build/${id}` });
+    }
 
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
     expect(pageErrors, pageErrors.join("\n")).toEqual([]);
