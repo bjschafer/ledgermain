@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-empty-results",
+    date: "2026-12-12",
+    title: "A way out of no results",
+    note: "When a search finds nothing, Reference says which filter or collection got in the way and offers a one-tap way to widen it, plus a spelling suggestion when a name is close.",
+  },
+  {
     id: "2026-12-12-spoken-names",
     date: "2026-12-12",
     title: "Search the way you say it",

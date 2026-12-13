@@ -5,19 +5,23 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type MouseEvent,
   type ReactNode,
-  type Ref,
+  type RefObject,
 } from "react";
 
-import { detailHref } from "../hooks/useHashRoute.js";
+import { detailHref, navigateHash } from "../hooks/useHashRoute.js";
 import { useSearchRestore } from "../hooks/useSearchRestore.js";
 import type { SearchState } from "../hooks/useSearchState.js";
 import {
   countByCollection,
+  explainEmptyResults,
   featTypeCounts,
   optionKindCounts,
   RESULT_PAGE,
   searchIndex,
+  type EmptySearch,
+  type SearchFilter,
 } from "../model/search.js";
 import { readSnapshot, rowKey } from "../model/searchHistory.js";
 import { reconcileFilter, searchHref } from "../model/searchUrl.js";
@@ -41,6 +45,9 @@ import {
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
 
 const PHONE_QUERY = "(max-width: 640px)";
+
+/** Marks the history entry a recovery link opens so its first result takes focus. */
+const RECOVERY_STATE = { lmRecovery: true };
 
 function subscribePhone(notify: () => void) {
   const query = window.matchMedia(PHONE_QUERY);
@@ -152,6 +159,16 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   }
   const showMore = () => setShown({ href, limit: limit + RESULT_PAGE });
   useSearchRestore({ arrival, href, limit, save: saveSnapshot });
+
+  // A recovery link marks its entry; the first row then takes focus, so a
+  // keyboard reader lands on the results instead of losing focus with the link.
+  // Consume the mark so Back and Forward do not focus again.
+  useLayoutEffect(() => {
+    const state = window.history.state as { lmRecovery?: boolean } | null;
+    if (state?.lmRecovery !== true) return;
+    window.history.replaceState(null, "");
+    firstResultRef.current?.focus();
+  }, [firstResultRef]);
 
   const results = useMemo(() => searchIndex(index.entries, filter, limit), [index, filter, limit]);
 
@@ -358,6 +375,8 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
         <ResultList
           entries={results.entries}
           total={results.total}
+          filter={filter}
+          index={index}
           firstResultRef={firstResultRef}
           spells={filter.collection === "spells" ? spells : EMPTY_SPELL_FACETS}
           classNames={index.classNames}
@@ -371,6 +390,8 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
 function ResultList({
   entries,
   total,
+  filter,
+  index,
   firstResultRef,
   spells,
   classNames,
@@ -378,47 +399,131 @@ function ResultList({
 }: {
   entries: IndexEntry[];
   total: number;
-  firstResultRef: Ref<HTMLAnchorElement>;
+  filter: SearchFilter;
+  index: RefIndex;
+  firstResultRef: RefObject<HTMLAnchorElement | null>;
   /** The active spell facets, which decide how a spell row words its levels. */
   spells: SpellFacets;
   classNames: Record<string, string>;
   showMore: () => void;
 }) {
-  if (entries.length === 0) return <p className="notice">No matches.</p>;
+  const empty = useMemo(
+    () => (total === 0 ? explainEmptyResults(index.entries, filter, index.classNames) : null),
+    [total, index, filter],
+  );
+  const recover = (event: MouseEvent<HTMLAnchorElement>, next: SearchFilter) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    navigateHash(searchHref(next), RECOVERY_STATE);
+  };
+
+  const query = filter.query.trim();
+  const summary =
+    empty === null
+      ? `${total} ${total === 1 ? "result" : "results"}${query === "" ? "" : ` for “${query}”`}.`
+      : empty.message +
+        (empty.suggestion === null ? "" : ` Did you mean “${empty.suggestion.name}”?`) +
+        (empty.hint === null ? "" : ` ${empty.hint}`);
+
   return (
     <>
-      <ul className="result-list">
-        {entries.map((entry, i) => (
-          <li key={rowKey(entry)}>
-            <a
-              className="result"
-              href={detailHref(entry.collection, entry.id, entry.anchor)}
-              data-restore={rowKey(entry)}
-              ref={i === 0 ? firstResultRef : undefined}
-            >
-              <span className="result-name">{entry.name}</span>
-              <span className={`badge is-${entry.collection}`}>
-                {COLLECTION_BADGE[entry.collection]}
-              </span>
-              <span className="result-facet">
-                {entry.facet}
-                {entry.collection === "spells" && !entry.anchor && (
-                  <SpellLevels entry={entry} spells={spells} classNames={classNames} />
-                )}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {total > entries.length && (
-        <p className="notice more-row">
-          <button type="button" className="btn-ghost" onClick={showMore}>
-            Show {Math.min(RESULT_PAGE, total - entries.length)} more
-          </button>
-          {total - entries.length} left. Typing narrows it down.
-        </p>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {summary}
+      </p>
+      {empty !== null ? (
+        <EmptyResults empty={empty} onRecover={recover} />
+      ) : (
+        <>
+          <ul className="result-list">
+            {entries.map((entry, i) => (
+              <li key={rowKey(entry)}>
+                <a
+                  className="result"
+                  href={detailHref(entry.collection, entry.id, entry.anchor)}
+                  data-restore={rowKey(entry)}
+                  ref={i === 0 ? firstResultRef : undefined}
+                >
+                  <span className="result-name">{entry.name}</span>
+                  <span className={`badge is-${entry.collection}`}>
+                    {COLLECTION_BADGE[entry.collection]}
+                  </span>
+                  <span className="result-facet">
+                    {entry.facet}
+                    {entry.collection === "spells" && !entry.anchor && (
+                      <SpellLevels entry={entry} spells={spells} classNames={classNames} />
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {total > entries.length && (
+            <p className="notice more-row">
+              <button type="button" className="btn-ghost" onClick={showMore}>
+                Show {Math.min(RESULT_PAGE, total - entries.length)} more
+              </button>
+              {total - entries.length} left. Typing narrows it down.
+            </p>
+          )}
+        </>
       )}
     </>
+  );
+}
+
+function EmptyResults({
+  empty,
+  onRecover,
+}: {
+  empty: EmptySearch;
+  onRecover: (event: MouseEvent<HTMLAnchorElement>, next: SearchFilter) => void;
+}) {
+  const suggestion = empty.suggestion;
+  return (
+    <div className="empty-results">
+      <p className="empty-message">{empty.message}</p>
+      {empty.actions.length > 0 && (
+        <div className="chip-row empty-actions" role="group" aria-label="Ways to widen the search">
+          {empty.actions.map((action) => (
+            <a
+              key={action.label}
+              className="chip"
+              href={searchHref(action.filter)}
+              onClick={(event) => onRecover(event, action.filter)}
+            >
+              {action.label}
+              {action.count !== undefined && <span className="chip-count">{action.count}</span>}
+            </a>
+          ))}
+        </div>
+      )}
+      {suggestion !== null && (
+        <p className="empty-hint">
+          Did you mean{" "}
+          <a
+            className="empty-suggestion"
+            href={searchHref(suggestion.filter)}
+            onClick={(event) => onRecover(event, suggestion.filter)}
+          >
+            “{suggestion.name}”
+          </a>
+          ?{" "}
+          <span className="empty-count">
+            {suggestion.count} {suggestion.count === 1 ? "result" : "results"}
+          </span>
+        </p>
+      )}
+      {empty.hint !== null && <p className="empty-hint">{empty.hint}</p>}
+    </div>
   );
 }
 

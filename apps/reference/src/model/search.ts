@@ -9,11 +9,18 @@
 
 import { KIND_INFO, optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
-import { COLLECTIONS, collectionCode } from "../shared/collections.js";
+import { COLLECTION_LABEL, COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
 import { SEARCH_ALIASES, TOKEN_ALIASES, type SearchAlias } from "./searchAliases.js";
-import { EMPTY_FACETS, matchesFacets, spellSortLevel, type FacetState } from "./searchFacets.js";
+import {
+  classDisplayName,
+  EMPTY_FACETS,
+  keepFacets,
+  matchesFacets,
+  spellSortLevel,
+  type FacetState,
+} from "./searchFacets.js";
 
 export interface SearchFilter {
   query: string;
@@ -184,12 +191,12 @@ function allTokensMatch(
   return true;
 }
 
-/** Reused by the typo pass: `withinEditDistance` is synchronous and never re-enters. */
+/** Reused by the typo pass: `boundedEditDistance` is synchronous and never re-enters. */
 const editRow: number[] = [];
 
-/** Bounded Levenshtein, giving up as soon as every path exceeds `max`. */
-function withinEditDistance(a: string, b: string, max: number): boolean {
-  if (Math.abs(a.length - b.length) > max) return false;
+/** Levenshtein distance, giving up as soon as every path exceeds `max`; then `max + 1`. */
+function boundedEditDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
   const short = a.length <= b.length ? a : b;
   const long = a.length <= b.length ? b : a;
   // A single edit cannot change both ends of a word of two letters or more.
@@ -199,7 +206,7 @@ function withinEditDistance(a: string, b: string, max: number): boolean {
     short[0] !== long[0] &&
     short[short.length - 1] !== long[long.length - 1]
   ) {
-    return false;
+    return max + 1;
   }
   editRow.length = long.length + 1;
   for (let j = 0; j <= long.length; j++) editRow[j] = j;
@@ -215,9 +222,10 @@ function withinEditDistance(a: string, b: string, max: number): boolean {
       diagonal = above;
       if (value < rowMin) rowMin = value;
     }
-    if (rowMin > max) return false;
+    if (rowMin > max) return max + 1;
   }
-  return (editRow[long.length] ?? max + 1) <= max;
+  const distance = editRow[long.length] ?? max + 1;
+  return distance <= max ? distance : max + 1;
 }
 
 function typoTokenMatches(
@@ -226,10 +234,11 @@ function typoTokenMatches(
 ): boolean {
   for (const queryToken of queryTokens) {
     const text = queryToken.text;
+    const max = text.length >= TWO_EDIT_LENGTH ? 2 : 1;
     const matched = nameTokens.some((nameToken) => {
       if (tokenMatches(nameToken, queryToken)) return true;
       if (text.length < MIN_TYPO_LENGTH || nameToken.length < MIN_TYPO_LENGTH) return false;
-      return withinEditDistance(nameToken, text, text.length >= TWO_EDIT_LENGTH ? 2 : 1);
+      return boundedEditDistance(nameToken, text, max) <= max;
     });
     if (!matched) return false;
   }
@@ -300,17 +309,14 @@ function entryMap(entries: readonly IndexEntry[]): Map<string, IndexEntry> {
   return map;
 }
 
-/**
- * Filter by query, collection and that collection's facets, then order: best
- * match rank, then `tieOrder`, then spell level (the chosen class's own when
- * there is one), then name. Without a query every rank is 0,
- * which reduces this to the plain browse ordering the empty-query view wants.
- */
-export function searchIndex(
-  entries: readonly IndexEntry[],
-  filter: SearchFilter,
-  limit: number,
-): SearchResult {
+interface RankedMatch {
+  entry: IndexEntry;
+  rank: number;
+  level: number;
+}
+
+/** Every match for `filter`, ranked but unsorted; `searchIndex` orders and slices, the empty-state diagnosis reuses them without sorting. */
+function collectMatches(entries: readonly IndexEntry[], filter: SearchFilter): RankedMatch[] {
   const query = planQuery(filter.query);
   const alias = query.key === "" ? undefined : aliasesByQuery.get(query.key);
   const aliasRanks = new Map<IndexEntry, number>();
@@ -324,7 +330,7 @@ export function searchIndex(
     }
   }
 
-  const matches: { entry: IndexEntry; rank: number; level: number }[] = [];
+  const matches: RankedMatch[] = [];
   let strong = false;
 
   for (const entry of entries) {
@@ -357,6 +363,21 @@ export function searchIndex(
     }
   }
 
+  return matches;
+}
+
+/**
+ * Filter by query, collection and that collection's facets, then order: best
+ * match rank, then `tieOrder`, then spell level (the chosen class's own when
+ * there is one), then name. Without a query every rank is 0,
+ * which reduces this to the plain browse ordering the empty-query view wants.
+ */
+export function searchIndex(
+  entries: readonly IndexEntry[],
+  filter: SearchFilter,
+  limit: number,
+): SearchResult {
+  const matches = collectMatches(entries, filter);
   matches.sort(
     (a, b) =>
       a.rank - b.rank ||
@@ -364,8 +385,282 @@ export function searchIndex(
       a.level - b.level ||
       a.entry.name.localeCompare(b.entry.name),
   );
-
   return { entries: matches.slice(0, limit).map((m) => m.entry), total: matches.length };
+}
+
+/** One step out of an empty search: a link that keeps the query and drops one constraint. */
+export interface SearchRelaxation {
+  /** What the link says; the view shows `count` beside it. */
+  label: string;
+  /** The filter the link opens. */
+  filter: SearchFilter;
+  /** Results the link opens with; absent when it opens the browse view instead. */
+  count?: number;
+}
+
+/** A credible near name for a query nothing matched. */
+export interface SearchSuggestion {
+  name: string;
+  filter: SearchFilter;
+  count: number;
+}
+
+/** Why a search is empty, and the ways out that keep the query. */
+export interface EmptySearch {
+  /** Which constraint emptied the results, or that the query matched no name anywhere. */
+  kind: "facets" | "collection" | "miss" | "empty-collection";
+  /** One sentence naming the query and the constraint. */
+  message: string;
+  /** One-step relaxations, most specific first. */
+  actions: SearchRelaxation[];
+  /** A near name to offer instead; only for a genuine miss. */
+  suggestion: SearchSuggestion | null;
+  /** A practical line when there is no credible correction. */
+  hint: string | null;
+}
+
+const MISS_HINT = "Try a shorter word from the name. Shorthand like CLW, DR or AoO works too.";
+
+interface Constraint {
+  /** Reads after the collection: "on the Wizard list at level 4". */
+  phrase: string;
+  prep: "on" | "at" | "with" | "of";
+}
+
+/** The active facets of `filter` as one sentence fragment, or `null` when none apply. */
+function constraintOf(filter: SearchFilter, classNames: Record<string, string>): Constraint | null {
+  switch (filter.collection) {
+    case "spells": {
+      const { class: tag, level } = filter.facets.spells;
+      const parts: string[] = [];
+      if (tag !== null) parts.push(`the ${classDisplayName(tag, classNames)} list`);
+      if (level !== null) parts.push(`level ${level}`);
+      if (parts.length === 0) return null;
+      return { phrase: parts.join(" at "), prep: tag !== null ? "on" : "at" };
+    }
+    case "feats": {
+      const { type } = filter.facets.feats;
+      return type === null ? null : { phrase: `the ${type} type`, prep: "with" };
+    }
+    case "class-options": {
+      const { kind } = filter.facets["class-options"];
+      return kind === null ? null : { phrase: `the ${kind} kind`, prep: "of" };
+    }
+    default:
+      return null;
+  }
+}
+
+/** Each active facet cleared on its own, keeping the others, when that finds anything. */
+function facetRelaxations(
+  entries: readonly IndexEntry[],
+  filter: SearchFilter,
+  classNames: Record<string, string>,
+): SearchRelaxation[] {
+  const relaxations: SearchRelaxation[] = [];
+  const drop = (label: string, next: SearchFilter) => {
+    const count = collectMatches(entries, next).length;
+    if (count > 0) relaxations.push({ label, filter: next, count });
+  };
+  switch (filter.collection) {
+    case "spells": {
+      const { class: tag, level } = filter.facets.spells;
+      if (tag !== null) {
+        drop(`Clear ${classDisplayName(tag, classNames)}`, {
+          ...filter,
+          facets: { ...filter.facets, spells: { ...filter.facets.spells, class: null } },
+        });
+      }
+      if (level !== null) {
+        drop(`Clear level ${level}`, {
+          ...filter,
+          facets: { ...filter.facets, spells: { ...filter.facets.spells, level: null } },
+        });
+      }
+      break;
+    }
+    case "feats": {
+      const { type } = filter.facets.feats;
+      if (type !== null) {
+        drop(`Clear ${type}`, { ...filter, facets: { ...filter.facets, feats: { type: null } } });
+      }
+      break;
+    }
+    case "class-options": {
+      const { kind } = filter.facets["class-options"];
+      if (kind !== null) {
+        drop(`Clear ${kind}`, {
+          ...filter,
+          facets: { ...filter.facets, "class-options": { kind: null } },
+        });
+      }
+      break;
+    }
+  }
+  return relaxations;
+}
+
+/** The one name nearest the whole query, offered only when no other name ties it. */
+function nearName(entries: readonly IndexEntry[], filter: SearchFilter): SearchSuggestion | null {
+  const key = searchKey(filter.query);
+  const words = key === "" ? [] : key.split(" ");
+  // A single token keeps the ranker's typo pass for ordinary slips; the whole
+  // name only adds a missing space ("magicmissile"), so keep names that start
+  // with the token. A multi-word query keeps names holding its anchor word.
+  const prefix = words.length === 1 ? key.slice(0, 4) : null;
+  const anchor = planQuery(filter.query).anchor;
+  const max = key.length >= TWO_EDIT_LENGTH ? 2 : 1;
+  let best = max + 1;
+  let name: string | null = null;
+  let tied = false;
+  for (const entry of entries) {
+    const prepared = preparedName(entry);
+    if (prefix !== null) {
+      if (!prepared.key.startsWith(prefix)) continue;
+    } else if (anchor !== null && anchor.length >= 3 && !prepared.key.includes(anchor)) {
+      continue;
+    }
+    const distance = boundedEditDistance(prepared.key, key, max);
+    if (distance > max) continue;
+    if (distance < best) {
+      best = distance;
+      name = entry.name;
+      tied = false;
+    } else if (distance === best && entry.name !== name) {
+      tied = true;
+    }
+  }
+  if (name === null || tied) return null;
+  const scoped: SearchFilter = { ...filter, query: name };
+  const scopedCount = collectMatches(entries, scoped).length;
+  if (scopedCount > 0) return { name, filter: scoped, count: scopedCount };
+  const everywhere: SearchFilter = { query: name, collection: null, facets: EMPTY_FACETS };
+  const everywhereCount = collectMatches(entries, everywhere).length;
+  return everywhereCount > 0 ? { name, filter: everywhere, count: everywhereCount } : null;
+}
+
+/**
+ * Why the result list is empty, computed only on that path: a facet hiding
+ * matches, a query that lives in another collection, or a name that matches
+ * nowhere. Every action keeps the query and names the results it will open.
+ * Call only when `searchIndex` returned no rows.
+ */
+export function explainEmptyResults(
+  entries: readonly IndexEntry[],
+  filter: SearchFilter,
+  classNames: Record<string, string>,
+): EmptySearch {
+  const query = filter.query.trim();
+  const quoted = `“${query}”`;
+  const collection = filter.collection;
+  const label = collection === null ? null : COLLECTION_LABEL[collection];
+  const constraint = constraintOf(filter, classNames);
+  const clearFilters: SearchFilter = { ...filter, facets: keepFacets(filter.facets, null) };
+  const withClearFilters = (actions: SearchRelaxation[], count: number): SearchRelaxation[] => {
+    const best = actions.reduce((most, action) => Math.max(most, action.count ?? 0), 0);
+    if (count > best) actions.push({ label: "Clear filters", filter: clearFilters, count });
+    return actions;
+  };
+
+  if (query === "") {
+    if (collection === null || label === null) {
+      return { kind: "miss", message: "No matches.", actions: [], suggestion: null, hint: null };
+    }
+    const scoped = collectMatches(entries, { ...filter, facets: EMPTY_FACETS });
+    if (scoped.length === 0) {
+      return {
+        kind: "empty-collection",
+        message: `No pages in ${label}.`,
+        actions: [{ label: "Browse all collections", filter: EMPTY_FILTER }],
+        suggestion: null,
+        hint: null,
+      };
+    }
+    return {
+      kind: "facets",
+      message:
+        constraint === null
+          ? `No ${label.toLowerCase()} with these filters.`
+          : `No ${label.toLowerCase()} ${constraint.prep} ${constraint.phrase}.`,
+      actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
+      suggestion: null,
+      hint: null,
+    };
+  }
+
+  const anywhere = collectMatches(entries, {
+    query: filter.query,
+    collection: null,
+    facets: EMPTY_FACETS,
+  });
+  if (anywhere.length === 0) {
+    const suggestion = nearName(entries, filter);
+    return {
+      kind: "miss",
+      message: `No matches anywhere for ${quoted}.`,
+      actions: [],
+      suggestion,
+      hint: suggestion === null ? MISS_HINT : null,
+    };
+  }
+  if (collection === null || label === null) {
+    return {
+      kind: "miss",
+      message: `No matches anywhere for ${quoted}.`,
+      actions: [],
+      suggestion: null,
+      hint: MISS_HINT,
+    };
+  }
+
+  const scoped = collectMatches(entries, { ...filter, facets: EMPTY_FACETS });
+  if (scoped.length > 0) {
+    return {
+      kind: "facets",
+      message:
+        constraint === null
+          ? `No matches in ${label} for ${quoted} with these filters.`
+          : `No matches in ${label} for ${quoted} ${constraint.prep} ${constraint.phrase}.`,
+      actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
+      suggestion: null,
+      hint: null,
+    };
+  }
+
+  const counts = new Map<CollectionId, number>();
+  for (const match of anywhere) {
+    const id = match.entry.collection;
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  const ordered = [...counts].sort(
+    ([a, aCount], [b, bCount]) => bCount - aCount || collectionCode(a) - collectionCode(b),
+  );
+  const actions = ordered.slice(0, 3).flatMap(([id]): SearchRelaxation[] => {
+    const next: SearchFilter = { ...filter, collection: id, facets: keepFacets(filter.facets, id) };
+    const count = collectMatches(entries, next).length;
+    return count === 0 ? [] : [{ label: `Search ${COLLECTION_LABEL[id]}`, filter: next, count }];
+  });
+  if (actions.length === 0 || ordered.length > 1) {
+    actions.push({
+      label: "Search all collections",
+      filter: { ...filter, collection: null, facets: keepFacets(filter.facets, null) },
+      count: anywhere.length,
+    });
+  }
+  const names = ordered.map(([id]) => COLLECTION_LABEL[id]);
+  const listed =
+    names.length === 1
+      ? names[0]
+      : names.length === 2
+        ? `${names[0]} and ${names[1]}`
+        : `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+  return {
+    kind: "collection",
+    message: `No matches in ${label} for ${quoted}. It appears in ${listed}.`,
+    actions,
+    suggestion: null,
+    hint: null,
+  };
 }
 
 /** How many entries each collection holds, for the empty-query overview. Sections aren't entries. */

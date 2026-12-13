@@ -110,16 +110,18 @@ export function spellLevelChoices(entries: readonly IndexEntry[]): number[] {
   return [...levels].sort((a, b) => a - b);
 }
 
+/** The display name for a class tag; an unnamed tag (the NPC adept) is capitalized. */
+export function classDisplayName(tag: string, classNames: Record<string, string>): string {
+  return classNames[tag] ?? `${tag.charAt(0).toUpperCase()}${tag.slice(1)}`;
+}
+
 /** The classes some spell lists, as `{ tag, name }` ordered by name; an unnamed tag (the NPC adept) is capitalized. */
 export function spellClassChoices(
   classTags: readonly string[],
   classNames: Record<string, string>,
 ): { tag: string; name: string }[] {
   return classTags
-    .map((tag) => ({
-      tag,
-      name: classNames[tag] ?? `${tag.charAt(0).toUpperCase()}${tag.slice(1)}`,
-    }))
+    .map((tag) => ({ tag, name: classDisplayName(tag, classNames) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

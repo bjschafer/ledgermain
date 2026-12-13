@@ -3,6 +3,7 @@ import { describe, expect, it } from "bun:test";
 import {
   countByCollection,
   EMPTY_FILTER,
+  explainEmptyResults,
   featTypeCounts,
   matchRank,
   optionKindCounts,
@@ -560,5 +561,181 @@ describe("searchIndex for spoken names, shorthand and typos", () => {
     expect(again.map((e) => `${e.id}/${e.anchor ?? ""}`)).toEqual(
       first.map((e) => `${e.id}/${e.anchor ?? ""}`),
     );
+  });
+});
+
+const spellQuery = (query: string, patch: Partial<SpellFacets>): SearchFilter => ({
+  ...spellsWith(patch),
+  query,
+});
+
+describe("explainEmptyResults", () => {
+  const opens = (filter: SearchFilter, entries: IndexEntry[] = CLASSED) =>
+    searchIndex(entries, filter, 50);
+
+  const promised = (
+    action: { filter: SearchFilter; count?: number },
+    entries: IndexEntry[] = CLASSED,
+  ) => {
+    const result = opens(action.filter, entries);
+    if (action.count !== undefined) expect(result.total).toBe(action.count);
+    return result.entries.map((entry) => entry.name);
+  };
+
+  it("names the level that hides a spell and clears only that level", () => {
+    const empty = explainEmptyResults(CLASSED, spellQuery("haste", { level: 4 }), NAMES);
+    expect(empty.kind).toBe("facets");
+    expect(empty.message).toBe("No matches in Spells for “haste” at level 4.");
+    const clear = empty.actions.find((action) => action.label === "Clear level 4");
+    expect(clear).toBeDefined();
+    expect(clear?.count).toBe(1);
+    expect(clear?.filter.query).toBe("haste");
+    expect(clear?.filter.facets.spells).toEqual({ class: null, level: null });
+    expect(promised(clear!)).toEqual(["Haste"]);
+  });
+
+  it("names a class and level together and keeps the other choice in each action", () => {
+    const empty = explainEmptyResults(
+      CLASSED,
+      spellQuery("haste", { class: "wizard", level: 2 }),
+      NAMES,
+    );
+    expect(empty.message).toBe("No matches in Spells for “haste” on the Wizard list at level 2.");
+    const clearLevel = empty.actions.find((action) => action.label === "Clear level 2");
+    const clearClass = empty.actions.find((action) => action.label === "Clear Wizard");
+    expect(clearLevel?.filter.facets.spells).toEqual({ class: "wizard", level: null });
+    expect(clearClass?.filter.facets.spells).toEqual({ class: null, level: 2 });
+    expect(promised(clearLevel!)).toEqual(["Haste"]);
+    expect(promised(clearClass!)).toEqual(["Haste"]);
+  });
+
+  it("falls back to clearing every filter when no single facet is enough", () => {
+    const empty = explainEmptyResults(
+      CLASSED,
+      spellQuery("haste", { class: "paladin", level: 9 }),
+      NAMES,
+    );
+    expect(empty.actions.map((action) => action.label)).toEqual(["Clear filters"]);
+    expect(empty.actions[0]?.count).toBe(1);
+    expect(promised(empty.actions[0]!)).toEqual(["Haste"]);
+  });
+
+  it("points a spell scoped to the wrong collection at the collection that has it", () => {
+    const empty = explainEmptyResults(
+      SPOKEN,
+      { ...EMPTY_FILTER, query: "magic missile", collection: "armors" },
+      NAMES,
+    );
+    expect(empty.kind).toBe("collection");
+    expect(empty.message).toBe("No matches in Armor for “magic missile”. It appears in Spells.");
+    expect(empty.actions.map((action) => action.label)).toEqual(["Search Spells"]);
+    expect(promised(empty.actions[0]!, SPOKEN)).toEqual(["Magic Missile"]);
+  });
+
+  it("offers the collections with matches plus all of them", () => {
+    const empty = explainEmptyResults(
+      ENTRIES,
+      { ...EMPTY_FILTER, query: "fire", collection: "armors" },
+      {},
+    );
+    expect(empty.actions.map((action) => action.label)).toEqual([
+      "Search Spells",
+      "Search Feats",
+      "Search all collections",
+    ]);
+    expect(empty.actions.map((action) => action.count)).toEqual([4, 1, 5]);
+    for (const action of empty.actions) promised(action, ENTRIES);
+  });
+
+  it("offers a unique near name for a miss and searches it", () => {
+    const empty = explainEmptyResults(SPOKEN, { ...EMPTY_FILTER, query: "magic missel" }, NAMES);
+    expect(empty.kind).toBe("miss");
+    expect(empty.message).toBe("No matches anywhere for “magic missel”.");
+    expect(empty.hint).toBeNull();
+    expect(empty.suggestion?.name).toBe("Magic Missile");
+    expect(empty.suggestion?.count).toBe(1);
+    expect(promised(empty.suggestion!, SPOKEN)).toEqual(["Magic Missile"]);
+  });
+
+  it("gives a practical hint instead of inventing a correction for nonsense", () => {
+    const empty = explainEmptyResults(SPOKEN, { ...EMPTY_FILTER, query: "asdfqwerzxcv" }, NAMES);
+    expect(empty.kind).toBe("miss");
+    expect(empty.message).toBe("No matches anywhere for “asdfqwerzxcv”.");
+    expect(empty.actions).toEqual([]);
+    expect(empty.suggestion).toBeNull();
+    expect(empty.hint).toContain("shorter word");
+  });
+
+  it("explains empty filtered browsing and keeps the level when clearing the class", () => {
+    const empty = explainEmptyResults(CLASSED, spellsWith({ class: "paladin", level: 3 }), NAMES);
+    expect(empty.kind).toBe("facets");
+    expect(empty.message).toBe("No spells on the Paladin list at level 3.");
+    const clearClass = empty.actions.find((action) => action.label === "Clear Paladin");
+    expect(clearClass?.filter.facets.spells).toEqual({ class: null, level: 3 });
+    expect(promised(clearClass!)).toEqual(["Haste"]);
+    expect(empty.actions.map((action) => action.label)).toEqual(["Clear Paladin", "Clear filters"]);
+  });
+
+  it("clears every filter for empty browsing no single facet can rescue", () => {
+    const empty = explainEmptyResults(CLASSED, spellsWith({ class: "paladin", level: 9 }), NAMES);
+    expect(empty.actions.map((action) => action.label)).toEqual(["Clear filters"]);
+    expect(empty.actions[0]?.count).toBe(5);
+    expect(promised(empty.actions[0]!)).toEqual([
+      "Mage Hand",
+      "Cure Light Wounds",
+      "Mirror Image",
+      "Haste",
+      "Bolt of Glory",
+    ]);
+  });
+
+  it("offers browsing when the chosen collection is empty", () => {
+    const empty = explainEmptyResults(
+      [feat("Toughness")],
+      { ...EMPTY_FILTER, collection: "armors" },
+      {},
+    );
+    expect(empty.kind).toBe("empty-collection");
+    expect(empty.message).toBe("No pages in Armor.");
+    expect(empty.actions.map((action) => action.label)).toEqual(["Browse all collections"]);
+    expect(empty.actions[0]?.filter).toEqual(EMPTY_FILTER);
+  });
+
+  it("names a feat type in the same way", () => {
+    const entries: IndexEntry[] = [{ ...feat("Power Attack"), facet: "Combat" }];
+    const empty = explainEmptyResults(
+      entries,
+      {
+        ...EMPTY_FILTER,
+        query: "power",
+        collection: "feats",
+        facets: { ...EMPTY_FACETS, feats: { type: "Metamagic" } },
+      },
+      {},
+    );
+    expect(empty.message).toBe("No matches in Feats for “power” with the Metamagic type.");
+    expect(empty.actions.map((action) => action.label)).toEqual(["Clear Metamagic"]);
+    expect(promised(empty.actions[0]!, entries)).toEqual(["Power Attack"]);
+  });
+});
+
+describe("explainEmptyResults near names", () => {
+  it("recovers a missing space in a single-token spell name", () => {
+    expect(searchIndex(SPOKEN, { ...EMPTY_FILTER, query: "magicmissile" }, 50).total).toBe(0);
+    const empty = explainEmptyResults(SPOKEN, { ...EMPTY_FILTER, query: "magicmissile" }, NAMES);
+    expect(empty.suggestion?.name).toBe("Magic Missile");
+    expect(empty.suggestion?.count).toBe(1);
+    expect(searchIndex(SPOKEN, empty.suggestion!.filter, 50).entries.map((e) => e.name)).toEqual([
+      "Magic Missile",
+    ]);
+  });
+
+  it("does not guess when two names are equally near", () => {
+    const entries: IndexEntry[] = [spell("Foo Bar", 1), spell("Foo Baz", 1)];
+    expect(searchIndex(entries, { ...EMPTY_FILTER, query: "foo bax" }, 50).total).toBe(0);
+    const empty = explainEmptyResults(entries, { ...EMPTY_FILTER, query: "foo bax" }, NAMES);
+    expect(empty.kind).toBe("miss");
+    expect(empty.suggestion).toBeNull();
+    expect(empty.hint).not.toBeNull();
   });
 });
