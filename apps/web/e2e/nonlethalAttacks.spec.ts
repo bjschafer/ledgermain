@@ -27,7 +27,7 @@ function panel(page: Page, name: string) {
 
 /** The Weapons panel itself: a Fighter's weapon-training panel has "Weapons" in its heading too. */
 const weaponsPanel = (page: Page) =>
-  page.locator(".panel").filter({ has: page.getByRole("heading", { name: /^Weapons ix/ }) });
+  page.locator(".panel").filter({ has: page.getByRole("heading", { name: /^Weapons/ }) });
 
 async function fighterWithWeapons(page: Page) {
   await page.goto("/");
