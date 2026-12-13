@@ -11,6 +11,9 @@ if (!webkitRunsHere && process.env.TEST_WORKER_INDEX === undefined) {
   );
 }
 
+// Must match vite.config.ts; LM_WEB_PORT moves both so worktrees don't collide.
+const origin = `http://localhost:${process.env.LM_WEB_PORT ?? 5173}`;
+
 /**
  * E2E config. Specs live in ./e2e and are named *.spec.ts so the bun unit-test
  * runner (scoped to ./test) never picks them up. Playwright boots the Vite dev
@@ -27,7 +30,7 @@ export default defineConfig({
   // uploaded directory and embeds the traces as attachments.
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: origin,
     trace: "on-first-retry",
   },
   // Chromium and Firefox both run the whole suite. WebKit runs only the layout
@@ -53,7 +56,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "bun run dev",
-    url: "http://localhost:5173",
+    url: origin,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

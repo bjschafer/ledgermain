@@ -171,6 +171,11 @@ tree, and nothing tells you.
   with `strictPort: true` it now **fails loudly** ("port already in use")
   instead of silently testing the wrong code if 5173 is occupied, and
   otherwise boots a fresh server from your actual worktree.
+- Parallel worktrees: give each its own port with `LM_WEB_PORT` (and
+  `LM_REF_PORT` for the Reference dev server). Vite and Playwright both read
+  it, so `LM_WEB_PORT=5181 CI=1 bun run e2e` boots and tests a private
+  server. Different port means a different origin and an empty IndexedDB,
+  which is what a test run wants anyway.
 - The `dev`/`build` npm-lifecycle `predev`/`prebuild` hooks (which copy
   vendored RefData into `public/data/`) fire automatically when Playwright's
   `webServer` runs `bun run dev`, so you don't need to run

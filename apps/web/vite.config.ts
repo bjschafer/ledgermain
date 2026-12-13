@@ -30,6 +30,7 @@ function appVersion(): string {
  * browser — the app loads RefData over `fetch` instead (see src/refdata/loader.ts).
  */
 const pkg = (rel: string) => fileURLToPath(new URL(rel, import.meta.url));
+const webPort = Number(process.env.LM_WEB_PORT ?? 5173);
 
 export default defineConfig({
   plugins: [react()],
@@ -37,8 +38,9 @@ export default defineConfig({
   // Pin the port so the origin (and thus the IndexedDB store) is stable across
   // restarts. strictPort fails loudly if 5173 is taken instead of silently
   // moving to 5174 (which would look like an empty app — different origin).
-  server: { port: 5173, strictPort: true },
-  preview: { port: 5173, strictPort: true },
+  // LM_WEB_PORT lets parallel worktrees run their own server and e2e suite.
+  server: { port: webPort, strictPort: true },
+  preview: { port: webPort, strictPort: true },
   resolve: {
     alias: {
       "@pf1/engine": pkg("../../packages/engine/src/index.ts"),

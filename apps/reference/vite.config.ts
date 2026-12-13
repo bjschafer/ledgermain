@@ -36,14 +36,16 @@ function appVersion(): string {
  * change here in `tsconfig.json`'s `paths`.
  */
 const pkg = (rel: string) => fileURLToPath(new URL(rel, import.meta.url));
+const refPort = Number(process.env.LM_REF_PORT ?? 5174);
 
 export default defineConfig({
   plugins: [react()],
   define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   // 5173 belongs to @pf1/web; strictPort fails loudly rather than drifting to
-  // yet another port when something is already listening.
-  server: { port: 5174, strictPort: true },
-  preview: { port: 5174, strictPort: true },
+  // yet another port when something is already listening. LM_REF_PORT lets
+  // parallel worktrees run their own server.
+  server: { port: refPort, strictPort: true },
+  preview: { port: refPort, strictPort: true },
   resolve: {
     alias: [
       { find: "@pf1/engine/formula", replacement: pkg("../../packages/engine/src/formula.ts") },
