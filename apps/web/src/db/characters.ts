@@ -81,16 +81,26 @@ function rememberActive(doc: CharacterDoc): CharacterDoc {
   return doc;
 }
 
+/** Id of the bundled sample character; its identity, never its name, marks it as the original. */
+export const SAMPLE_ID: string = sampleCharacterJson.id;
+
+export interface LoadedActive {
+  doc: CharacterDoc;
+  /** The store was empty when this load began: nobody has used this browser yet. */
+  firstVisit: boolean;
+}
+
 // Concurrent calls (e.g. React StrictMode's mount→unmount→remount double-invoke
 // of the load effect) would otherwise race the read-then-create below and each
 // create their own blank character. Share one in-flight promise so a second
 // caller awaits the first instead of creating a duplicate.
-let activeLoadPromise: Promise<CharacterDoc> | null = null;
+let activeLoadPromise: Promise<LoadedActive> | null = null;
 
 /** Load the most-recently-updated document, creating one if the store is empty. */
-export async function loadOrCreateActive(): Promise<CharacterDoc> {
+export async function loadActive(): Promise<LoadedActive> {
   if (!activeLoadPromise) {
     activeLoadPromise = (async () => {
+      const firstVisit = (await db.characters.count()) === 0;
       const storedId = getStoredActiveId();
       const stored = storedId ? await db.characters.get(storedId) : undefined;
       const active = stored
@@ -99,15 +109,10 @@ export async function loadOrCreateActive(): Promise<CharacterDoc> {
             const existing = await db.characters.orderBy("updatedAt").last();
             return existing ? rememberActive(migrateDoc(existing)) : createCharacter();
           })();
-      // Backfill the bundled sample character if it isn't in this store yet —
-      // not just on a genuinely empty store. A device/deployment that already
-      // had its own character(s) before this feature shipped would otherwise
-      // never pass through the empty-store branch and would never see it.
-      // Runs after `active` is resolved so it can't be mistaken for the
-      // most-recently-updated document above; never touches the active-id
-      // pointer.
-      await ensureSampleCharacterSeeded();
-      return active;
+      // Runs after `active` is resolved so the sample can't be mistaken for the
+      // most-recently-updated document above; never touches the active-id pointer.
+      await ensureSampleCharacterSeeded(firstVisit);
+      return { doc: active, firstVisit };
     })().finally(() => {
       activeLoadPromise = null;
     });
@@ -115,19 +120,22 @@ export async function loadOrCreateActive(): Promise<CharacterDoc> {
   return activeLoadPromise;
 }
 
+export async function loadOrCreateActive(): Promise<CharacterDoc> {
+  return (await loadActive()).doc;
+}
+
 /**
- * Insert the bundled sample character if it isn't already present, or
- * re-seed it if the stored copy is still exactly as shipped (`version` starts
- * at `1` and only real edits through `update()`/`undoLast()` bump it). This
- * lets a fix to the bundled sample (new content having invalidated it, a
- * corrected build script, etc.) reach sessions that seeded an earlier copy,
- * without ever clobbering a player's own in-progress changes to their copy.
+ * Seed the bundled sample into a store that had no characters, so a player who
+ * deleted it isn't handed it back while they have others. A stored copy still
+ * exactly as shipped (`version` starts at `1` and only real edits through
+ * `update()`/`undoLast()` bump it) is refreshed, so a fix to the bundled sample
+ * reaches sessions that seeded an earlier copy without clobbering a player's
+ * own changes to theirs.
  */
-async function ensureSampleCharacterSeeded(): Promise<void> {
-  const existing = await db.characters.get(sampleCharacterJson.id);
-  if (existing && existing.version > 1) return;
-  const sample = parseImportedDoc(sampleCharacterJson);
-  await db.characters.put(sample);
+async function ensureSampleCharacterSeeded(storeWasEmpty: boolean): Promise<void> {
+  const existing = await db.characters.get(SAMPLE_ID);
+  if (existing ? existing.version > 1 : !storeWasEmpty) return;
+  await db.characters.put(parseImportedDoc(sampleCharacterJson));
 }
 
 /** Lightweight summary for the character switcher — avoids shipping full docs around. */
@@ -153,7 +161,7 @@ export async function listCharacters(): Promise<CharacterSummary[]> {
  */
 export async function charactersToMove(): Promise<CharacterDoc[]> {
   const all = await db.characters.orderBy("updatedAt").reverse().toArray();
-  return all.filter((doc) => isWorthMoving(doc, sampleCharacterJson.id));
+  return all.filter((doc) => isWorthMoving(doc, SAMPLE_ID));
 }
 
 /**
@@ -221,7 +229,7 @@ export async function addMovedCharacters(
     const existing = await db.characters.bulkGet(docs.map((d) => d.id));
     const fresh = docs.filter((_, i) => {
       const here = existing[i];
-      return here === undefined || !isWorthMoving(here, sampleCharacterJson.id);
+      return here === undefined || !isWorthMoving(here, SAMPLE_ID);
     });
     await db.characters.bulkPut(fresh.map((d) => stampLocalSave(d)));
     return fresh.map((d) => d.id);

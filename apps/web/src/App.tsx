@@ -12,18 +12,19 @@ import {
 
 import { attentionTotal } from "./model/buildSections.js";
 import { toggleDamageMode } from "./model/doc.js";
+import { getWelcomeDismissed, shouldShowWelcome } from "./model/welcome.js";
 import { useAttentionBadges } from "./components/builder/BuildNav.js";
 import type { BuilderProps } from "./components/builder/types.js";
 import { CharacterSwitcher } from "./components/CharacterSwitcher.js";
 import { Dialog } from "./components/Dialog.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
 import { FloatingControls } from "./components/FloatingControls.js";
-import { PreviewNotice } from "./components/PreviewNotice.js";
 import { ReferenceLink } from "./components/ReferenceLink.js";
 import { ScrollTopButton } from "./components/ScrollTopButton.js";
 import { Sheet } from "./components/Sheet.js";
 import { SyncBanner, SyncStatus } from "./components/SyncStatus.js";
 import { ToastHost } from "./components/ToastHost.js";
+import { Welcome } from "./components/Welcome.js";
 import { PlayNav } from "./components/tracker/PlayNav.js";
 import { StatStrip } from "./components/tracker/StatStrip.js";
 import { Tracker } from "./components/tracker/Tracker.js";
@@ -146,6 +147,17 @@ export function App() {
   const [textSize, setTextSize] = useTextSize();
   const changelogUnseen = useChangelogCue(mode, store.status === "ready");
   const jumpTarget = useJumpTarget(setMode);
+  // Decided once from the URL as it arrived: our own fragment replaces it as soon as the app settles.
+  const [arrivedHash] = useState(() => window.location.hash);
+  const [welcomeAnswered, setWelcomeAnswered] = useState(false);
+  const welcomeOpen =
+    !welcomeAnswered &&
+    store.status === "ready" &&
+    shouldShowWelcome({
+      firstVisit: store.firstVisit,
+      dismissed: getWelcomeDismissed(),
+      hash: arrivedHash,
+    });
 
   if (printOpen && store.doc && store.sheet && store.refData) {
     return (
@@ -162,7 +174,21 @@ export function App() {
 
   return (
     <div className="app">
-      <PreviewNotice />
+      {welcomeOpen && store.refData && store.doc && (
+        <Welcome
+          refData={store.refData}
+          activeId={store.doc.id}
+          onSwitch={store.switchCharacter}
+          onImport={store.importCharacter}
+          onClose={(destination) => {
+            setWelcomeAnswered(true);
+            setMode(destination);
+            requestAnimationFrame(() =>
+              document.getElementById(`mode-tab-${destination}`)?.focus(),
+            );
+          }}
+        />
+      )}
       <ToastHost />
       <header className="masthead masthead--workbench">
         <div className="masthead-brand">

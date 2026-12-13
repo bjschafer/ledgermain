@@ -17,6 +17,7 @@ import {
   importCharacter as importCharacterDb,
   listCharacters,
   loadCharacter as loadCharacterDb,
+  loadActive,
   loadOrCreateActive,
   resetAllCharacters,
 } from "../db/characters.js";
@@ -112,6 +113,8 @@ export interface CharacterStore {
   refData?: RefData;
   doc?: CharacterDoc;
   sheet?: DerivedSheet;
+  /** This browser held no characters when the app loaded. */
+  firstVisit: boolean;
   /** Saved characters on this device, most-recently-active first. */
   characters: CharacterSummary[];
   /** True while a character-management action (below) is in flight. */
@@ -190,6 +193,7 @@ export function useCharacter(): CharacterStore {
   const [rawRefData, setRawRefData] = useState<RefData>();
   const [doc, setDoc] = useState<CharacterDoc>();
   const [characters, setCharacters] = useState<CharacterSummary[]>([]);
+  const [firstVisit, setFirstVisit] = useState(false);
   const [actionPending, setActionPending] = useState(false);
   const [actionError, setActionError] = useState<string>();
   // Seeded synchronously (no flash of "disabled" then "signed-out") — the
@@ -222,10 +226,11 @@ export function useCharacter(): CharacterStore {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([loadRefData(), loadOrCreateActive()])
-      .then(([ref, loaded]) => {
+    Promise.all([loadRefData(), loadActive()])
+      .then(([ref, { doc: loaded, firstVisit: first }]) => {
         if (!alive) return;
         setRawRefData(ref);
+        setFirstVisit(first);
         // `loaded` is already migrateDoc'd by the loader; reconcile strips any
         // granted cantrips a pre-change doc may have stored in `known`/`prepared`
         // (cantrips are now derived from the class list, not stored).
@@ -1027,6 +1032,7 @@ export function useCharacter(): CharacterStore {
     refData,
     doc,
     sheet,
+    firstVisit,
     characters,
     actionPending,
     actionError,

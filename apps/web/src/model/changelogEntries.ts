@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-welcome",
+    date: "2026-12-12",
+    title: "A proper welcome",
+    note: "A first visit now offers three ways in: try the sample character in Play, start a blank build, or import a file straight away. The character picker marks which character is the sample, and a sample you delete stays deleted.",
+  },
+  {
     id: "2026-12-12-cast-on-self",
     date: "2026-12-12",
     title: "Cast on self, said plainly",

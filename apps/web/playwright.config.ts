@@ -15,6 +15,20 @@ if (!webkitRunsHere && process.env.TEST_WORKER_INDEX === undefined) {
 const origin = `http://localhost:${process.env.LM_WEB_PORT ?? 5173}`;
 
 /**
+ * Specs start as a returning visitor so the first-visit welcome stays out of
+ * the way; welcome.spec.ts overrides this with empty storage.
+ */
+const returningVisitor = {
+  cookies: [],
+  origins: [
+    {
+      origin,
+      localStorage: [{ name: "pf1-tracker:previewNoticeDismissed", value: "1" }],
+    },
+  ],
+};
+
+/**
  * E2E config. Specs live in ./e2e and are named *.spec.ts so the bun unit-test
  * runner (scoped to ./test) never picks them up. Playwright boots the Vite dev
  * server itself and reuses one if it's already running.
@@ -31,6 +45,7 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: origin,
+    storageState: returningVisitor,
     trace: "on-first-retry",
   },
   // Chromium and Firefox both run the whole suite. WebKit runs only the layout

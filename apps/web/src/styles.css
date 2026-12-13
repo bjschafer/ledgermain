@@ -42,7 +42,7 @@
      tooltip is open and should never be hidden by either. */
   --z-floating-controls: 90;
   --z-dropdown: 40;
-  --z-preview-notice: 100;
+  --z-welcome: 100;
   --z-feedback: 110;
   --z-dialog: 120;
   --z-tooltip: 150;
@@ -7035,41 +7035,104 @@ button.prof-chip.damage-mode-chip {
 
 /* ---------------------------------------------------------- preview notice -- */
 
-.preview-notice-backdrop {
+.welcome-backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--z-preview-notice);
+  z-index: var(--z-welcome);
   display: grid;
   place-items: center;
   background: rgba(10, 11, 14, 0.72);
   padding: 16px;
+  overflow-y: auto;
 }
 
-.preview-notice {
-  max-width: 440px;
+.welcome {
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--gold-dim);
   border-radius: var(--radius);
-  padding: 20px 24px;
+  padding: 18px 20px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
-.preview-notice-title {
+.welcome-title {
   font-family: var(--display);
   font-size: 1.125rem;
+  font-weight: normal;
   color: var(--gold);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.preview-notice p {
+.welcome p {
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.5;
   margin-bottom: 12px;
 }
 
-.preview-notice .btn-ghost {
-  float: right;
+.welcome-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.welcome-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.welcome-choice:hover:not(:disabled),
+.welcome-choice:focus-visible {
+  border-color: var(--gold-dim);
+}
+
+.welcome-choice:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.welcome-choice-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.welcome-choice-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.welcome .welcome-error {
+  color: var(--oxblood-ink);
+  margin: 8px 0 0;
+}
+
+.welcome-skip {
+  display: block;
+  margin: 12px 0 0 auto;
+}
+
+.welcome-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .welcome-choices {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* External-import mapped/unmapped report (Settings). Previously styled
@@ -8237,6 +8300,14 @@ button.prof-chip.damage-mode-chip {
   color: var(--gold);
 }
 
+.char-switcher-tag {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .char-switcher-opt.is-new {
   border-top: 1px solid var(--line-soft);
   margin-top: var(--space-1);
@@ -8625,7 +8696,7 @@ button.prof-chip.damage-mode-chip {
 }
 
 /* ---------------------------------------------------------- feedback modal -- */
-/* Mirrors the preview-notice modal's backdrop/surface vocabulary so the
+/* Mirrors the welcome modal's backdrop/surface vocabulary so the
    feedback dialog reads as a sibling of the app's other overlays. */
 .feedback-open {
   white-space: nowrap;

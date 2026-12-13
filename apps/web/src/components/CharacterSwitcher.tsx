@@ -23,7 +23,7 @@
    list container (aria-activedescendant), not per option. */
 import { useEffect, useRef, useState } from "react";
 
-import type { CharacterSummary } from "../db/characters.js";
+import { SAMPLE_ID, type CharacterSummary } from "../db/characters.js";
 
 const NEW_CHARACTER = "__new__";
 
@@ -173,6 +173,7 @@ export function CharacterSwitcher({
                 {o.id === activeId ? "✓" : ""}
               </span>
               {o.label}
+              {o.id === SAMPLE_ID ? <span className="char-switcher-tag">sample</span> : null}
             </li>
           ))}
         </ul>
