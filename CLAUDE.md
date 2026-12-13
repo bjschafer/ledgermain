@@ -82,5 +82,6 @@ The engine is a **clean-room reimplementation** from the published PF1 rules. Th
 ## Git
 
 - This is a personal project: **commit directly to `main` by default** — no feature branch or PR needed unless explicitly asked. **Commit working changes by default** once they typecheck (don't leave the tree dirty waiting to be asked). This applies to subagents too. Do not add `Co-Authored-By` trailers.
+- **Pushing `main` deploys, so a push is gated twice.** `bun install` installs a pre-push hook (`.githooks/pre-push` → `scripts/pre-push.ts`) that runs typecheck, lint, fmt:check, unit tests and, when `apps/web` or `packages/` changed, the full e2e suite against the exact commits being pushed, in a throwaway worktree (about 4 minutes). It also refuses to push onto a `main` whose latest CI run failed, unless `LM_PUSH_ON_RED=1` marks the push as that fix. Never bypass it with `--no-verify`. After pushing, `gh run watch` the run; a push isn't done until CI on it is green. A subagent's targeted specs passing in its own worktree don't count: other specs pin the text, names and layout it changed.
 - Issues are tracked and viewable on GitHub via the `gh` CLI tool.
 - Do not respond directly to issues or PRs without user confirmation.

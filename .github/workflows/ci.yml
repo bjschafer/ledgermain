@@ -5,9 +5,11 @@ name: CI
     branches: [main]
   pull_request:
 
-# Cancel superseded runs on the same PR/branch; keep every push to main.
+# Cancel superseded runs on the same PR/branch. Each push to main gets its own
+# group: GitHub drops a pending run when a newer one joins its group, and an
+# untested commit on main leaves a later red run blaming the wrong change.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:

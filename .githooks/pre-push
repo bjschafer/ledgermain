@@ -1,0 +1,2 @@
+#!/bin/sh
+exec bun "$(git rev-parse --show-toplevel)/scripts/pre-push.ts" "$@"

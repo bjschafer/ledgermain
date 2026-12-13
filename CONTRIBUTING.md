@@ -37,6 +37,12 @@ Run `bun run fmt` before committing. If you disagree with a formatting result,
 change your code; don't fight the tool or hand-format around it.
 `bun run lint:fix` auto-fixes the safe lint rules.
 
+`bun install` points git at `.githooks/`, whose pre-push hook runs every gate
+above (e2e only when `apps/web` or `packages/` changed) against the commits
+being pushed, in a throwaway worktree, and refuses the push if any fail. It
+also refuses to push onto a `main` whose latest CI run is red; set
+`LM_PUSH_ON_RED=1` for the push that fixes it.
+
 One wrinkle in `bun run test`: everything runs on `bun test` except `apps/api`,
 whose Worker routes need a real Workers runtime
 (`@cloudflare/vitest-plugin`). Its test script shells out to `vitest run`,
