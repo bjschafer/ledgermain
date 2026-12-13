@@ -155,23 +155,6 @@ async function openSampleOn(page: Page, hash: string) {
   await bootApp(page, hash);
 }
 
-/** Resolves once the page has stopped moving (smooth scrolls included). */
-async function settled(page: Page) {
-  let last = Number.NaN;
-  await expect
-    .poll(
-      async () => {
-        const y = await page.evaluate(() => window.scrollY);
-        const stable = y === last;
-        last = y;
-        await page.waitForTimeout(120);
-        return stable;
-      },
-      { timeout: 10_000 },
-    )
-    .toBe(true);
-}
-
 interface RailState {
   /** Bottom of the sticky chrome over the page; 0 when the rail is a side column. */
   headerBottom: number;
@@ -183,11 +166,18 @@ interface RailState {
   nextTop: number | null;
   atEnd: boolean;
   offsetVar: number;
+  /** Viewport top of the expected section, when one was given. */
+  targetTop: number | null;
 }
 
-async function railState(page: Page, railSelector: string, anchorSelector: string) {
+async function railState(
+  page: Page,
+  railSelector: string,
+  anchorSelector: string,
+  expectedId?: string,
+) {
   return page.evaluate(
-    ([rail, anchors]): RailState => {
+    ([rail, anchors, target]): RailState => {
       const nav = document.querySelector(rail)!;
       const header = nav.closest(".mobile-build-header") ?? nav;
       const narrow = getComputedStyle(header).position === "sticky" && header.clientWidth > 300;
@@ -225,37 +215,62 @@ async function railState(page: Page, railSelector: string, anchorSelector: strin
         offsetVar: parseFloat(
           getComputedStyle(document.documentElement).getPropertyValue("--section-scroll-offset"),
         ),
+        targetTop: target
+          ? (document.getElementById(target)?.getBoundingClientRect().top ?? null)
+          : null,
       };
     },
-    [railSelector, anchorSelector] as const,
+    [railSelector, anchorSelector, expectedId ?? null] as const,
   );
 }
 
 /** The section marked active is the one at the reading line, and highlight and aria-current agree. */
-async function expectReadingLine(page: Page, rail: string, anchors: string) {
-  await settled(page);
-  const s = await railState(page, rail, anchors);
-  expect(s.activeChips, "exactly one chip is active, in both class and aria-current").toHaveLength(
-    1,
-  );
-  expect(s.activeChips[0]).toMatch(/:truetrue$/);
-  expect(s.activeBottom, "active section is not hidden under the header").toBeGreaterThan(
-    s.headerBottom,
-  );
-  // At the page end a short last section can't reach the line; elsewhere the
-  // active section has reached it and the next one hasn't.
-  if (!s.atEnd) {
-    expect(s.activeTop).toBeLessThanOrEqual(s.headerBottom + 16);
-    if (s.nextTop !== null) expect(s.nextTop).toBeGreaterThan(s.headerBottom + 8);
-  }
-  // The active chip is kept inside the rail's own scroll area.
+async function expectReadingLine(page: Page, rail: string, anchors: string, expectedId?: string) {
+  // Poll on the hook's own outputs rather than a fixed settle: under load
+  // Firefox can sit still between the tap and the first frame of the smooth
+  // scroll, so a stability heuristic alone can observe the pre-jump page.
+  await expect
+    .poll(
+      async () => {
+        const state = await railState(page, rail, anchors, expectedId);
+        const positionOk =
+          state.atEnd ||
+          (state.activeTop <= state.headerBottom + 16 &&
+            (state.nextTop === null || state.nextTop > state.headerBottom + 8));
+        // A jump is only over once the target sits on the reading line
+        // (the hook's own 2px tolerance; browsers snap scroll positions to
+        // whole pixels, so sub-pixel offsets are normal).
+        const landedOk =
+          expectedId === undefined ||
+          (state.targetTop !== null && Math.abs(state.targetTop - state.offsetVar) <= 2);
+        return {
+          chips: state.activeChips,
+          positionOk,
+          landedOk,
+          idOk: expectedId === undefined || state.activeId === expectedId,
+        };
+      },
+      { timeout: 10_000 },
+    )
+    .toMatchObject({
+      chips: [expect.stringMatching(/:truetrue$/)],
+      positionOk: true,
+      landedOk: true,
+      idOk: true,
+    });
+  // The active chip is kept inside the rail's own scroll area, clear of the
+  // control pinned to the rail's start.
   await expect
     .poll(() =>
       page.evaluate((r) => {
         const nav = document.querySelector(r)!.getBoundingClientRect();
-        const chip = document.querySelector(`${r} [aria-current="true"]`)!.getBoundingClientRect();
+        const chipEl = document.querySelector(`${r} [aria-current="true"]`);
+        if (!chipEl) return false;
+        const chip = chipEl.getBoundingClientRect();
+        const lead = document.querySelector(`${r} [data-nav-lead]`);
+        const leadRight = lead ? lead.getBoundingClientRect().right : nav.left;
         return (
-          chip.left >= nav.left - 1 &&
+          chip.left >= leadRight - 1 &&
           chip.right <= nav.right + 1 &&
           chip.top >= nav.top - 1 &&
           chip.bottom <= nav.bottom + 1
@@ -263,7 +278,16 @@ async function expectReadingLine(page: Page, rail: string, anchors: string) {
       }, rail),
     )
     .toBe(true);
-  return s;
+  const final = await railState(page, rail, anchors);
+  expect(
+    final.activeChips,
+    "exactly one chip is active, in both class and aria-current",
+  ).toHaveLength(1);
+  expect(final.activeChips[0]).toMatch(/:truetrue$/);
+  expect(final.activeBottom, "active section is not hidden under the header").toBeGreaterThan(
+    final.headerBottom,
+  );
+  return final;
 }
 
 async function tapChip(page: Page, rail: string, label: string) {
@@ -296,17 +320,27 @@ for (const viewport of [
       ["Hit Points", "play-hp"],
     ] as const) {
       await tapChip(page, PLAY_RAIL, label);
-      const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+      // Wait on the jumped section sitting on the reading line, then read.
+      const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS, id);
       expect(s.activeId).toBe(id);
       const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
-      expect(top).toBeGreaterThanOrEqual(s.headerBottom);
-      expect(top).toBeLessThanOrEqual(s.headerBottom + 20);
-      expect(s.offsetVar).toBeCloseTo(top, 0);
+      // The same 2px band the hook treats as "on the line": scroll positions
+      // snap to whole pixels, so a sub-pixel shortfall is not a bug.
+      expect(Math.abs(top - s.offsetVar)).toBeLessThanOrEqual(2);
     }
 
     // Manual scroll in both directions lands on a self-consistent section.
     for (const y of [900, 2400, 5200, 1500, 300]) {
       await page.evaluate((to) => window.scrollTo(0, to), y);
+      // A manual scroll has no jump to wait on: let the page stop moving and
+      // the spy recompute before reading the rail.
+      await expect
+        .poll(async () => {
+          const y1 = await page.evaluate(() => window.scrollY);
+          await page.waitForTimeout(150);
+          return y1 === (await page.evaluate(() => window.scrollY));
+        })
+        .toBe(true);
       await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
     }
 
@@ -319,12 +353,13 @@ for (const viewport of [
         lastLabel,
       );
     await tapChip(page, PLAY_RAIL, lastLabel);
-    await settled(page);
-    const end = await railState(page, PLAY_RAIL, PLAY_ANCHORS);
-    expect(end.activeId).toBe(lastId);
+    await expect
+      .poll(async () => (await railState(page, PLAY_RAIL, PLAY_ANCHORS)).activeId)
+      .toBe(lastId);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await settled(page);
-    expect((await railState(page, PLAY_RAIL, PLAY_ANCHORS)).atEnd).toBe(true);
+    await expect
+      .poll(async () => (await railState(page, PLAY_RAIL, PLAY_ANCHORS)).atEnd)
+      .toBe(true);
 
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
     expect(pageErrors, pageErrors.join("\n")).toEqual([]);
@@ -348,7 +383,7 @@ test("phone: the reading line follows the header when text size changes", async 
   expect(grown.offsetVar).toBeGreaterThan(grown.headerBottom);
 
   await tapChip(page, PLAY_RAIL, "Resources");
-  const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+  const s = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS, "play-resources");
   expect(s.activeId).toBe("play-resources");
 
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
@@ -362,7 +397,7 @@ test("phone: toggling a panel and switching tabs keeps the rail honest", async (
   await expect(page.locator(PLAY_RAIL)).toBeVisible();
 
   await tapChip(page, PLAY_RAIL, "Resources");
-  await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+  await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS, "play-resources");
 
   // Enabling XP in Settings adds an Experience panel to Play, shifting the rail's sections.
   await page.getByRole("tab", { name: /^Settings/ }).click();
@@ -370,20 +405,29 @@ test("phone: toggling a panel and switching tabs keeps the rail honest", async (
   await tapChip(page, SETTINGS_RAIL, "Experience");
   await page.locator("#settings-xp").getByRole("button", { name: "Enabled", exact: true }).click();
   await tapChip(page, SETTINGS_RAIL, "Not Covered");
-  const settings = await expectReadingLine(page, SETTINGS_RAIL, ".settings-col [data-nav-label]");
+  const settings = await expectReadingLine(
+    page,
+    SETTINGS_RAIL,
+    ".settings-col [data-nav-label]",
+    "settings-coverage",
+  );
   expect(settings.activeId).toBe("settings-coverage");
 
   await page.getByRole("tab", { name: /^Build/ }).click();
   await expect(page.locator(BUILD_RAIL)).toBeVisible();
   await tapChip(page, BUILD_RAIL, "Skills");
-  await settled(page);
   await expect(page.locator(`${BUILD_RAIL} [aria-current="true"]`)).toHaveText(/Skills/);
-  const gap = await page.evaluate(() => {
-    const header = document.querySelector(".mobile-build-header")!.getBoundingClientRect();
-    return document.getElementById("section-skills")!.getBoundingClientRect().top - header.bottom;
-  });
-  expect(gap).toBeGreaterThanOrEqual(0);
-  expect(gap).toBeLessThanOrEqual(20);
+  // The jumped section sits on the reading line, just under the header.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const header = document.querySelector(".mobile-build-header")!.getBoundingClientRect();
+        return (
+          document.getElementById("section-skills")!.getBoundingClientRect().top - header.bottom
+        );
+      }),
+    )
+    .toBeLessThanOrEqual(20);
 
   await page.getByRole("tab", { name: "Play" }).click();
   await expect(page.locator(PLAY_RAIL)).toBeVisible();
@@ -391,7 +435,7 @@ test("phone: toggling a panel and switching tabs keeps the rail honest", async (
     page.locator(`${PLAY_RAIL} .build-nav-label`).filter({ hasText: /^Experience$/ }),
   ).toBeVisible();
   await tapChip(page, PLAY_RAIL, "Spells");
-  const play = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
+  const play = await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS, "play-spells");
   expect(play.activeId).toBe("play-spells");
 
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
-import { prefersReducedMotion } from "./motion.js";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./useMediaQuery.js";
 
 /**
@@ -135,20 +134,36 @@ export function useActiveSection(
     const onScroll = () => {
       schedule();
       window.clearTimeout(settle);
-      settle = window.setTimeout(() => {
-        if (jumping.current) realign();
-        jumping.current = false;
-        schedule();
-      }, SETTLE_MS);
+      armSettle();
     };
     // A smooth scroll aims at where the target was when it started; panels
     // above it that grew in the meantime leave it short of the line.
-    const realign = () => {
-      const el = pinned.current ? document.getElementById(pinned.current) : null;
-      if (!el) return;
-      const delta = el.getBoundingClientRect().top - (obscuredTop(nav, narrow) + GAP_PX);
-      if (Math.abs(delta) <= TOLERANCE_PX || (delta > 0 && atPageEnd())) return;
-      window.scrollBy({ top: delta, behavior: "auto" });
+    let lastCorrectionY = -1;
+    const armSettle = () => {
+      settle = window.setTimeout(() => {
+        if (!jumping.current) {
+          schedule();
+          return;
+        }
+        const el = pinned.current ? document.getElementById(pinned.current) : null;
+        const delta = el ? el.getBoundingClientRect().top - (obscuredTop(nav, narrow) + GAP_PX) : 0;
+        // Short at the very end of the page is as close as the section can get.
+        if (!el || Math.abs(delta) <= TOLERANCE_PX || (delta > 0 && atPageEnd())) {
+          jumping.current = false;
+        } else {
+          // A load-induced gap in the scroll event stream is indistinguishable
+          // from the scroll being over, so correct toward the line and keep
+          // watching; a correction that cannot move the page ends the jump.
+          window.scrollBy({ top: delta, behavior: "auto" });
+          if (window.scrollY !== lastCorrectionY) {
+            lastCorrectionY = window.scrollY;
+            armSettle();
+          } else {
+            jumping.current = false;
+          }
+        }
+        schedule();
+      }, SETTLE_MS);
     };
     // The reader taking over mid-jump cancels it; never drag them back.
     const abandon = () => {
@@ -178,16 +193,24 @@ export function useActiveSection(
     };
   }, [navRef, idKey, narrow]);
 
-  const jumpTo = useCallback((id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    pinned.current = id;
-    jumping.current = true;
-    setActive(id);
-    el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-    // A jump to where the page already is fires no scroll event to end it.
-    wake.current();
-  }, []);
+  const jumpTo = useCallback(
+    (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      pinned.current = id;
+      jumping.current = true;
+      setActive(id);
+      // Instant: a smooth scroll can stall before its first scroll event and
+      // cannot be cancelled once a settle correction fires alongside it, so
+      // under load the two compound and the jump overshoots. A snap lands.
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+      // A jump to where the page already is fires no scroll event to end it.
+      const nav = navRef.current;
+      const line = nav ? obscuredTop(nav, narrow) + GAP_PX : 0;
+      if (Math.abs(el.getBoundingClientRect().top - line) <= TOLERANCE_PX) wake.current();
+    },
+    [navRef, narrow],
+  );
 
   useRevealActiveChip(navRef, active);
 
@@ -201,48 +224,71 @@ export function useActiveSection(
  */
 function useRevealActiveChip(navRef: RefObject<HTMLElement | null>, active: string) {
   const lastManual = useRef(-Infinity);
-  const ownScrollUntil = useRef(0);
-  const revealed = useRef(false);
+  // Where the rail scroll our own reveal is headed, so its events are not
+  // misread as the reader panning; arrival ends ownership.
+  const own = useRef<{ left: number; top: number } | null>(null);
+  // Set while the latest reveal was suppressed as a possible manual pan; the
+  // pending retry clears it if the chip turns out to need showing after all.
+  const retry = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
     const manual = () => {
+      own.current = null;
       lastManual.current = performance.now();
     };
     const onScroll = () => {
-      if (performance.now() > ownScrollUntil.current) manual();
+      const target = own.current;
+      // An unowned rail scroll is the reader panning (or our own event
+      // arriving so late that owning it is indistinguishable); either way
+      // the reader is in control of the rail for now.
+      own.current = null;
+      if (target) return;
+      lastManual.current = performance.now();
     };
     nav.addEventListener("wheel", manual, { passive: true });
     nav.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       nav.removeEventListener("wheel", manual);
       nav.removeEventListener("scroll", onScroll);
+      window.clearTimeout(retry.current);
     };
   }, [navRef]);
 
   useEffect(() => {
     const nav = navRef.current;
     if (!nav || !active) return;
-    const chip = nav.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!chip) return;
-    const first = !revealed.current;
-    revealed.current = true;
-    if (performance.now() - lastManual.current < MANUAL_RAIL_MS) return;
-
-    const n = nav.getBoundingClientRect();
-    const c = chip.getBoundingClientRect();
-    const pad = 8;
-    const shift = (lo: number, hi: number, cLo: number, cHi: number) =>
-      cLo < lo + pad ? cLo - lo - pad : cHi > hi - pad ? cHi - hi + pad : 0;
-    // A control pinned to the rail's start (the Sections button) covers the chips scrolled under it.
-    const lead = nav.querySelector<HTMLElement>("[data-nav-lead]")?.offsetWidth ?? 0;
-    const left =
-      nav.scrollWidth > nav.clientWidth ? shift(n.left + lead, n.right, c.left, c.right) : 0;
-    const top = nav.scrollHeight > nav.clientHeight ? shift(n.top, n.bottom, c.top, c.bottom) : 0;
-    if (!left && !top) return;
-    const smooth = !first && !prefersReducedMotion();
-    ownScrollUntil.current = performance.now() + (smooth ? 600 : 100);
-    nav.scrollBy({ left, top, behavior: smooth ? "smooth" : "auto" });
+    const show = () => {
+      const chip = nav.querySelector<HTMLElement>('[aria-current="true"]');
+      if (!chip) return false;
+      const n = nav.getBoundingClientRect();
+      const c = chip.getBoundingClientRect();
+      const pad = 8;
+      const shift = (lo: number, hi: number, cLo: number, cHi: number) =>
+        cLo < lo + pad ? cLo - lo - pad : cHi > hi - pad ? cHi - hi + pad : 0;
+      // A control pinned to the rail's start (the Sections button) covers the chips scrolled under it.
+      const lead = nav.querySelector<HTMLElement>("[data-nav-lead]")?.offsetWidth ?? 0;
+      const left =
+        nav.scrollWidth > nav.clientWidth ? shift(n.left + lead, n.right, c.left, c.right) : 0;
+      const top = nav.scrollHeight > nav.clientHeight ? shift(n.top, n.bottom, c.top, c.bottom) : 0;
+      if (!left && !top) return false;
+      if (performance.now() - lastManual.current < MANUAL_RAIL_MS) {
+        // A reveal that ran into the manual window is retried once the window
+        // closes, so a misclassified scroll event cannot strand the chip.
+        window.clearTimeout(retry.current);
+        retry.current = window.setTimeout(() => {
+          retry.current = undefined;
+          show();
+        }, MANUAL_RAIL_MS);
+        return false;
+      }
+      // Instant, never gliding: a rail that moves under a pointer lands the
+      // tap on the wrong chip.
+      own.current = { left: nav.scrollLeft + left, top: nav.scrollTop + top };
+      nav.scrollBy({ left, top, behavior: "auto" });
+      return true;
+    };
+    show();
   }, [navRef, active]);
 }
