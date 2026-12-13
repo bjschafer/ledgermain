@@ -5,6 +5,7 @@ import { compute, deriveResourcePools } from "@pf1/engine";
 import type { CharacterDoc, WeaponInstance } from "@pf1/schema";
 
 import {
+  addClass,
   addCustomGearItem,
   addWeapon,
   createEmptyDoc,
@@ -13,12 +14,29 @@ import {
 } from "../src/model/doc.js";
 import { toggleCondition } from "../src/model/conditions.js";
 import { migrateDoc } from "../src/model/migrations.js";
-import { isPinned, movePin, removePinAt, resolvePins, togglePin } from "../src/model/pins.js";
+import {
+  isPinned,
+  movePin,
+  removePinAt,
+  resolvePins,
+  togglePin,
+  type ResolvedSpellPin,
+} from "../src/model/pins.js";
+import {
+  prepareDomainSpell,
+  prepareSpell,
+  removePreparedAt,
+  setExpendedAt,
+} from "../src/model/preparedSpells.js";
 import { addManualPool, removePool } from "../src/model/resources.js";
 import { spendItem, playItems } from "../src/model/playItems.js";
 import { addSavedRoll, removeSavedRoll } from "../src/model/savedRolls.js";
 
 const ref = loadRefData();
+
+// Real ids from the vendored slice: Cure Light Wounds and Magic Weapon.
+const clw = "xoc3vhg3btmfjauq";
+const mw = "cvv6oimqks9n62vy";
 
 function resolve(doc: CharacterDoc) {
   const sheet = compute(doc, ref);
@@ -28,6 +46,12 @@ function resolve(doc: CharacterDoc) {
     ref,
     deriveResourcePools(doc, ref, sheet.abilities, sheet.abilityDCs),
   );
+}
+
+/** The resolved spell view of a doc's first pin, or undefined when it isn't one. */
+function spellView(doc: CharacterDoc): ResolvedSpellPin | undefined {
+  const view = resolve(doc)[0]!.view;
+  return view?.kind === "spell" ? view.view : undefined;
 }
 
 const mace = (name: string): WeaponInstance => ({ name, attackAbility: "str", damageDice: "1d8" });
@@ -117,5 +141,146 @@ describe("pins", () => {
     if (before?.kind !== "skill" || after?.kind !== "skill") throw new Error("expected skills");
     // Shaken: -2 on skill checks (CRB, Conditions).
     expect(after.skill.total - before.skill.total).toBe(-2);
+  });
+  it("resolves a spell pin through the prepared group: ok, depleted, stale", () => {
+    // Cure Light Wounds twice, one copy already cast (CRB cleric list).
+    let doc = addClass(createEmptyDoc("t"), "cleric");
+    doc = prepareSpell(doc, clw);
+    doc = prepareSpell(doc, clw);
+    doc = setExpendedAt(doc, 0, true);
+    doc = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "" } },
+      "Cure Light Wounds",
+    );
+
+    const first = resolve(doc)[0]!;
+    expect(first.status).toBe("ok");
+    expect(first.label).toBe("Cure Light Wounds");
+    const view = spellView(doc)!;
+    expect(view.ready).toBe(1);
+    expect(view.next).toBe(1);
+
+    // A second cast drains the pin to depleted; the count and cast index
+    // follow the group, never a spent copy.
+    doc = setExpendedAt(doc, view.next!, true);
+    const spent = resolve(doc)[0]!;
+    expect(spent.status).toBe("depleted");
+    expect(spellView(doc)!.next).toBeUndefined();
+    expect(spellView(doc)!.ready).toBe(0);
+
+    // Removing the last prepared copy leaves the pin stale but removable.
+    doc = removePreparedAt(doc, 0);
+    doc = removePreparedAt(doc, 0);
+    const gone = resolve(doc)[0]!;
+    expect(gone.status).toBe("stale");
+    expect(gone.label).toBe("Cure Light Wounds");
+    const unpinned = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "" } },
+      "Cure Light Wounds",
+    );
+    expect(unpinned.build.pins).toBeUndefined();
+  });
+
+  it("normalizes a legacy flat spell pin at read time and writes the new shape", () => {
+    let doc = addClass(createEmptyDoc("t"), "cleric");
+    doc = prepareSpell(doc, clw);
+    // A hand-edited doc carrying the earlier flat spell-pin shape.
+    doc = {
+      ...doc,
+      build: {
+        ...doc.build,
+        pins: [
+          {
+            kind: "spell",
+            spellId: clw,
+            slotKind: "normal",
+            label: "old shape",
+          },
+        ],
+      },
+    } as unknown as CharacterDoc;
+    const [r] = resolve(doc);
+    expect(r!.status).toBe("ok");
+    expect(r!.label).toBe("Cure Light Wounds");
+
+    // Unpinning matches the legacy pin through normalization; re-pinning
+    // writes the variant shape.
+    const off = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "" } },
+      "Cure Light Wounds",
+    );
+    expect(off.build.pins).toBeUndefined();
+    const on = togglePin(
+      off,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "" } },
+      "Cure Light Wounds",
+    );
+    expect(on.build.pins).toEqual([
+      {
+        kind: "spell",
+        variant: { kind: "normal", spellId: clw, metamagic: "" },
+        label: "Cure Light Wounds",
+      },
+    ]);
+  });
+
+  it("a domain pin matches only the domain copy of the same spell", () => {
+    let doc = addClass(createEmptyDoc("t"), "cleric");
+    doc = prepareSpell(doc, mw);
+    doc = prepareDomainSpell(doc, mw);
+    doc = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "domain", spellId: mw, metamagic: "" } },
+      "Magic Weapon",
+    );
+
+    const view = spellView(doc)!;
+    expect(view.ready).toBe(1);
+    // The domain pin's cast spends the domain copy (index 1), not the
+    // normal-slot copy.
+    expect(view.next).toBe(1);
+
+    // A normal-slot pin of the same spell is a different pin entirely.
+    expect(
+      isPinned(doc, {
+        kind: "spell",
+        variant: { kind: "normal", spellId: mw, metamagic: "" },
+      }),
+    ).toBe(false);
+  });
+
+  it("a metamagic variant pin matches only the modified copies", () => {
+    let doc = addClass(createEmptyDoc("t"), "cleric");
+    doc = prepareSpell(doc, clw);
+    doc = prepareSpell(doc, clw, undefined, [{ slug: "empower-spell" }]);
+    doc = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "empower-spell" } },
+      "Cure Light Wounds (Empower Spell)",
+    );
+
+    const first = resolve(doc)[0]!;
+    // The strip label names the metamagic so two pins of one spell stay apart.
+    expect(first.label).toBe("Cure Light Wounds (Empower Spell)");
+    const view = spellView(doc)!;
+    expect(view.ready).toBe(1);
+    // Only the empowered copy (index 1) is this pin's to spend.
+    expect(view.next).toBe(1);
+    expect(view.metamagicLabel).toContain("Empower Spell");
+
+    doc = setExpendedAt(doc, 1, true);
+    expect(resolve(doc)[0]!.status).toBe("depleted");
+    // The plain copy is untouched: the variant pin never spends a neighbour.
+    const plainLeft = doc.live.spells!.prepared.filter(
+      (p) =>
+        p.spellId === clw &&
+        !p.expended &&
+        (p.kind ?? "normal") === "normal" &&
+        !(p.metamagic ?? []).length,
+    ).length;
+    expect(plainLeft).toBe(1);
   });
 });

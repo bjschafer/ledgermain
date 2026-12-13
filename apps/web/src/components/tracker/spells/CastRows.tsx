@@ -8,11 +8,12 @@
  * Every mutation here is the one the Prepare view uses (`setExpendedAt`), so a
  * cast logs and undoes exactly once however the row was reached.
  */
-
 import { useState } from "react";
 
 import type { DerivedResourcePool } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
+
+import { isPinned, togglePin } from "../../../model/pins.js";
 
 import {
   freeMetamagicSpendMessage,
@@ -25,6 +26,7 @@ import { spellKeyId, type SpellFamily, type SpellGroup } from "../../../model/sp
 import { showToast } from "../../../state/toast.js";
 import type { BuilderProps } from "../../builder/types.js";
 import { SpellDetail } from "../../SpellDetail.js";
+import { PinButton } from "../PinToggle.js";
 import {
   ApplyBuffButton,
   ConversionCastMenu,
@@ -176,6 +178,17 @@ export function CastGroupRow({
         <div className="prep-row-main">
           <div className="prep-name-line">
             <span className="prep-name">{label}</span>
+            {!atWill && (
+              <PinButton
+                pinned={isPinned(env.doc, { kind: "spell", variant: group.variant })}
+                name={spokenName}
+                onToggle={() =>
+                  env.update((d) =>
+                    togglePin(d, { kind: "spell", variant: group.variant }, spokenName),
+                  )
+                }
+              />
+            )}
             {total > 1 && !atWill && (
               <button
                 type="button"

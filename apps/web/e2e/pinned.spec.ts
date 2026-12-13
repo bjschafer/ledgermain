@@ -151,3 +151,105 @@ test("pin one of each kind, reorder, reload, spend from both places", async ({ p
     .click();
   await expect(pinned(page).locator(".pinned-row")).toHaveCount(4);
 });
+
+/**
+ * Spell pins ride the Cast view's grouping. Kordrek already carries the exact
+ * fixture: Cure Light Wounds twice with one spent (so the pin reads "1
+ * left"), a domain Magic Weapon, and a seeded empowered CLW variant for the
+ * metamagic case.
+ */
+test("spell pins track the prepared group across surfaces, reload and character switch", async ({
+  page,
+}) => {
+  await gotoSamplePlay(page);
+
+  await page.evaluate(() => {
+    const { promise, resolve, reject } = Promise.withResolvers<void>();
+    const open = indexedDB.open("pf1-tracker");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction("characters", "readwrite");
+      tx.onerror = () => reject(tx.error);
+      tx.oncomplete = () => resolve();
+      const get = tx.objectStore("characters").get("sample-kordrek-ironvein");
+      get.onsuccess = () => {
+        const doc = get.result;
+        doc.live.spells.prepared.push({
+          spellId: "xoc3vhg3btmfjauq",
+          expended: false,
+          metamagic: [{ slug: "empower-spell" }],
+        });
+        doc.version = (doc.version ?? 1) + 1;
+        tx.objectStore("characters").put(doc);
+      };
+    };
+    return promise;
+  });
+  await page.reload();
+  await page.getByRole("tab", { name: "Play" }).click();
+
+  const spells = page.locator("#play-spells");
+  await expect(spells).toBeVisible();
+  const prepRow = (name: string) =>
+    spells
+      .locator(".prep-row")
+      .filter({ has: page.locator(".prep-name", { hasText: new RegExp(`^${name}$`) }) })
+      .first();
+
+  // The plain group: two copies, one already spent.
+  await expect(prepRow("Cure Light Wounds").locator(".prep-ready-count")).toContainText(
+    "1/2 ready",
+  );
+
+  const pinRow = (label: string | RegExp) =>
+    pinned(page)
+      .locator(".pinned-row")
+      .filter({ has: page.locator(".pinned-label", { hasText: label }) })
+      .first();
+  const clwPin = pinRow(/^Cure Light Wounds$/);
+  const mwPin = pinRow(/^Magic Weapon$/);
+  const variantPin = pinRow("Cure Light Wounds (Empower Spell)");
+
+  // Pin the plain group, a domain slot, and a metamagic variant.
+  await spells.getByRole("button", { name: "Pin Cure Light Wounds", exact: true }).click();
+  await spells.getByRole("button", { name: "Pin Magic Weapon", exact: true }).click();
+  await spells
+    .getByRole("button", { name: "Pin Cure Light Wounds (Empower Spell)", exact: true })
+    .click();
+
+  await expect(clwPin).toContainText("1 left");
+
+  // Cast from the pin: both surfaces agree, and the spell's other pinned
+  // variants and neighbours are untouched.
+  await clwPin.getByRole("button", { name: "cast Cure Light Wounds" }).click();
+  await expect(clwPin).toContainText("none left");
+  await expect(clwPin.getByRole("button", { name: "cast Cure Light Wounds" })).toBeDisabled();
+  await expect(prepRow("Cure Light Wounds").locator(".prep-ready-count")).toContainText(
+    "0/2 ready",
+  );
+  await expect(mwPin).toContainText("1 left");
+
+  // Reload: all three spell pins survive with their live counts.
+  await page.waitForTimeout(800); // autosave is debounced
+  await page.reload();
+  await page.getByRole("tab", { name: "Play" }).click();
+  await expect(pinned(page).locator(".pinned-row")).toHaveCount(3);
+  await expect(pinned(page).locator(".pinned-row").filter({ hasText: "none left" })).toHaveCount(1);
+
+  // Switch to the blank character and back: the pins are per-character.
+  const switchTo = async (name: string) => {
+    await page.locator(".char-switcher-trigger").click();
+    await page.locator(".char-switcher-list").getByRole("option").filter({ hasText: name }).click();
+  };
+  await switchTo("New Adventurer");
+  await expect(pinned(page)).toHaveCount(0);
+  await switchTo("Kordrek Ironvein");
+  await expect(pinned(page).locator(".pinned-row")).toHaveCount(3);
+
+  // The variant pin still has its own copy to spend, and spending it never
+  // touches the plain group's spent copies.
+  await expect(variantPin).toContainText("1 left");
+  await variantPin.getByRole("button", { name: /^cast / }).click();
+  await expect(variantPin).toContainText("none left");
+  await expect(variantPin.getByRole("button", { name: /^cast / })).toBeDisabled();
+});

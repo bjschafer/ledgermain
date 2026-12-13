@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
 
+import type { RefData } from "@pf1/schema";
+
 import { d20Formula, d20FormulaFor, damageFormula } from "../../model/rollFormula.js";
 import {
   movePin,
@@ -7,7 +9,9 @@ import {
   removePinAt,
   resolvePins,
   type ResolvedPin,
+  type ResolvedSpellPin,
 } from "../../model/pins.js";
+import { setExpendedAt } from "../../model/preparedSpells.js";
 import { signed, signedSequence } from "../../model/names.js";
 import { skillBreakdownComponents } from "../../model/skillBreakdown.js";
 import { FeatureDescription } from "../builder/ClassFeaturesList.js";
@@ -16,11 +20,18 @@ import type { BuilderProps } from "../builder/types.js";
 import { CopyButton } from "../CopyButton.js";
 import { PinIcon } from "../icons.js";
 import { Provenance } from "../Provenance.js";
+import { SpellDetail } from "../SpellDetail.js";
 import { itemActions } from "./itemActions.js";
 import { ItemSelfUse } from "./ItemsPanel.js";
 import { useResourceActions } from "./resourceActions.js";
+import { ApplyBuffButton } from "./spells/rowControls.js";
 
-const OWNING_SECTION = { resource: "play-resources", consumable: "play-items", roll: "play-rolls" };
+const OWNING_SECTION = {
+  resource: "play-resources",
+  consumable: "play-items",
+  roll: "play-rolls",
+  spell: "play-spells",
+};
 
 function jumpTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ block: "start" });
@@ -264,6 +275,19 @@ function PinnedRow({
         {item.description ? <FeatureDescription html={item.description} /> : null}
       </>
     );
+  } else if (view?.kind === "spell") {
+    section = OWNING_SECTION.spell;
+    value = (
+      <SpellPinValue v={view.view} spent={spent} update={update} doc={doc} refData={refData} />
+    );
+    details = view.view.spell ? (
+      <SpellDetail
+        spell={view.view.spell}
+        spellLevel={0}
+        abilityMod={view.view.abilityMod}
+        casterLevel={view.view.casterLevel}
+      />
+    ) : null;
   }
 
   const stale = r.status === "stale";
@@ -342,5 +366,60 @@ function PinnedRow({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * A spell pin's inline action: the exact Cast the grouped Cast row runs
+ * (spend the group's first ready copy, resolved at click time so it can never
+ * spend a neighbour), plus the same Apply/End-buff offer when the spell has
+ * an activatable effect. The ready count is the number, not a formula.
+ */
+function SpellPinValue({
+  v,
+  spent,
+  update,
+  doc,
+  refData,
+}: {
+  v: ResolvedSpellPin;
+  spent: boolean;
+  update: BuilderProps["update"];
+  doc: BuilderProps["doc"];
+  refData: RefData;
+}) {
+  return (
+    <>
+      <span className="pinned-num num">
+        {v.ready}
+        <span className="res-slash">{" left"}</span>
+      </span>
+      <span className="res-btns">
+        {v.spell ? (
+          <ApplyBuffButton
+            spell={v.spell}
+            refData={refData}
+            doc={doc}
+            update={update}
+            casterLevel={v.casterLevel}
+            spends={!spent}
+            castExhausted={spent}
+            onCast={(d) => (v.next === undefined ? d : setExpendedAt(d, v.next, true))}
+          />
+        ) : null}
+        <button
+          type="button"
+          className="btn-ghost"
+          disabled={spent}
+          aria-label={`cast ${v.name}`}
+          onClick={() => {
+            if (v.next === undefined) return;
+            update((d) => setExpendedAt(d, v.next!, true));
+          }}
+        >
+          Cast
+        </button>
+      </span>
+    </>
   );
 }

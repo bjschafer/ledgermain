@@ -2718,13 +2718,31 @@ export interface AppliedMetamagic {
 /**
  * One entry of `build.pins`. Items carry a `pinId` stamped on the weapon or
  * gear instance when first pinned, so identical items stay distinct and array
- * shifts never retarget a pin. A spell pin names a variant (class, slot kind,
- * metamagic) and matches any ready prepared copy.
+ * shifts never retarget a pin. A spell pin names one variant key (class, slot
+ * kind, metamagic) and matches any ready prepared copy (see apps/web
+ * `model/spellRows.ts`, whose `SpellVariantKey` this mirrors).
  */
 export type Pin = PinRef & {
   /** The name at pin time, shown only if the source later disappears. */
   label?: string;
 };
+
+/**
+ * The identity of one prepared-spell variant, mirrored from apps/web
+ * `model/spellRows.ts` (re-declared rather than imported so the schema package
+ * stays free of app dependencies). Two copies are the same variant only when
+ * every field matches; the slot level is derived, so it is not part of the
+ * key. `metamagic` is the canonical `metamagicSignature` string: `slug` or
+ * `slug:levels` terms sorted and joined with `+`; `""` for the plain spell.
+ */
+export interface SpellVariantKey {
+  /** Stored class tag (`PreparedSpell.classTag`): absent for the primary caster class. */
+  classTag?: string;
+  /** The slot pool the copy occupies. */
+  kind: "normal" | "domain" | "school";
+  spellId: string;
+  metamagic: string;
+}
 
 /** What a {@link Pin} points at. */
 export type PinRef =
@@ -2733,13 +2751,7 @@ export type PinRef =
   | { kind: "resource"; key: string }
   | { kind: "skill"; skillId: SkillId }
   | { kind: "roll"; id: string }
-  | {
-      kind: "spell";
-      spellId: string;
-      classTag?: string;
-      slotKind?: "normal" | "domain" | "school";
-      metamagic?: string[];
-    };
+  | { kind: "spell"; variant: SpellVariantKey };
 
 /**
  * A player-curated bookmark into one already-computed `DerivedSheet` number
