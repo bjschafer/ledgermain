@@ -1,6 +1,7 @@
-import { useMemo, useRef, type Ref } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type Ref } from "react";
 
 import { detailHref } from "../hooks/useHashRoute.js";
+import { useSearchRestore } from "../hooks/useSearchRestore.js";
 import type { SearchState } from "../hooks/useSearchState.js";
 import {
   countByCollection,
@@ -9,6 +10,8 @@ import {
   RESULT_PAGE,
   searchIndex,
 } from "../model/search.js";
+import { readSnapshot, rowKey } from "../model/searchHistory.js";
+import { reconcileFilter, searchHref } from "../model/searchUrl.js";
 import {
   keepFacets,
   spellBasis,
@@ -29,7 +32,7 @@ import {
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
 
 export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
-  const { filter, setFilter, limit, showMore } = search;
+  const { setFilter, saveSnapshot } = search;
   const firstResultRef = useRef<HTMLAnchorElement>(null);
 
   const counts = useMemo(() => countByCollection(index.entries), [index]);
@@ -37,6 +40,34 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const spellClasses = useMemo(() => spellClassChoices(index.classTags, index.classNames), [index]);
   const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
   const optionKinds = useMemo(() => optionKindCounts(index.entries), [index]);
+
+  // A facet value the index doesn't know came from a stale link: show the
+  // search without it and rewrite the URL to match.
+  const filter = useMemo(
+    () =>
+      reconcileFilter(search.filter, {
+        classTags: index.classTags,
+        optionKinds: optionKinds.map((kind) => kind.label),
+      }),
+    [search.filter, index, optionKinds],
+  );
+  useLayoutEffect(() => {
+    if (filter !== search.filter) setFilter(() => filter);
+  }, [filter, search.filter, setFilter]);
+
+  const href = searchHref(filter);
+  // Present only when this entry was shown before (Back, Forward, a Search
+  // link from a detail page, a reload): a return, which must not grab focus.
+  const [arrival] = useState(() => readSnapshot(window.history.state, href));
+  const [shown, setShown] = useState({ href, limit: arrival?.limit ?? RESULT_PAGE });
+  let limit = shown.limit;
+  if (shown.href !== href) {
+    limit = RESULT_PAGE;
+    setShown({ href, limit });
+  }
+  const showMore = () => setShown({ href, limit: limit + RESULT_PAGE });
+  useSearchRestore({ arrival, href, limit, save: saveSnapshot });
+
   const results = useMemo(() => searchIndex(index.entries, filter, limit), [index, filter, limit]);
 
   const browsing = filter.query.trim() === "" && filter.collection === null;
@@ -55,7 +86,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
       <input
         className="search-box"
         type="search"
-        autoFocus
+        autoFocus={arrival === null}
         placeholder="Search rules, spells, feats, gear, monsters…"
         value={filter.query}
         onChange={(e) => setFilter((f) => ({ ...f, query: e.target.value }))}
@@ -218,10 +249,11 @@ function ResultList({
     <>
       <ul className="result-list">
         {entries.map((entry, i) => (
-          <li key={`${entry.collection}/${entry.id}/${entry.anchor ?? ""}`}>
+          <li key={rowKey(entry)}>
             <a
               className="result"
               href={detailHref(entry.collection, entry.id, entry.anchor)}
+              data-restore={rowKey(entry)}
               ref={i === 0 ? firstResultRef : undefined}
             >
               <span className="result-name">{entry.name}</span>
@@ -325,7 +357,7 @@ function Board({ title, children }: { title: string; children: React.ReactNode }
 function BoardTile({ href, name }: { href: string; name: string }) {
   return (
     <li>
-      <a className="board-tile" href={href}>
+      <a className="board-tile" href={href} data-restore={href}>
         {name}
       </a>
     </li>

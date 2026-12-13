@@ -11,6 +11,7 @@ import type {
 } from "@pf1/schema";
 import { useEffect, useMemo, useState } from "react";
 
+import type { SearchState } from "../hooks/useSearchState.js";
 import { loadEntry, type AnyEntry } from "../data/loader.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
@@ -34,11 +35,13 @@ export function DetailPage({
   collection,
   id,
   section,
+  search,
 }: {
   index: RefIndex;
   collection: CollectionId;
   id: string;
   section?: string;
+  search: SearchState;
 }) {
   const route = `${collection}/${id}`;
   const [loaded, setLoaded] = useState<State>({ status: "loading" });
@@ -78,7 +81,9 @@ export function DetailPage({
     return (
       <p className="notice is-error">
         No {COLLECTION_BADGE[collection].toLowerCase()} with id <code>{id}</code>.{" "}
-        <a href="#/">Back to search</a>
+        <a href={search.returnHref} onClick={search.returnToSearch}>
+          Back to search
+        </a>
       </p>
     );
   }
@@ -94,7 +99,7 @@ export function DetailPage({
       {rule ? (
         <RuleTrail path={rule.path} />
       ) : (
-        <a className="back-link" href="#/">
+        <a className="back-link" href={search.returnHref} onClick={search.returnToSearch}>
           ← Search
         </a>
       )}

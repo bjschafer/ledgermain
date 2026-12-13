@@ -1,5 +1,7 @@
 /**
- * Hash routing without history state.
+ * Hash routing. The URL carries everything a link should reproduce; the one
+ * thing kept in `history.state` is the search page's return snapshot
+ * (`model/searchHistory.ts`), which is private to the browsing session.
  *
  * The summon route is a stable deep-link contract for external callers (the
  * character sheet will eventually link a cast of Summon Monster straight into a
@@ -7,6 +9,10 @@
  * Every piece of helper state lives in the URL, unknown query params and
  * unknown slugs are ignored, and existing param names never change meaning —
  * additions only.
+ *
+ * The search route's query string is the search itself (`model/searchUrl.ts`
+ * lists the parameters, `#/?q=fire&c=spells&level=3`); it is rewritten with
+ * `replaceHash` as the reader types, so Back leaves the page, not each keystroke.
  *
  * A detail route may carry `?s=<section>`, the `data-section` id of a rules
  * page's heading or paragraph to scroll to: the deep link a search hit on
@@ -16,6 +22,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { isCollectionId, type CollectionId } from "../shared/collections.js";
+import { EMPTY_FILTER, type SearchFilter } from "../model/search.js";
+import { parseSearchQuery } from "../model/searchUrl.js";
 
 export interface SummonRouteParams {
   /** Feat slugs, comma-separated in the URL ("augment-summoning"). Unknown slugs ignored. */
@@ -31,13 +39,22 @@ export interface SummonRouteParams {
 }
 
 export type Route =
-  | { kind: "search" }
+  | { kind: "search"; filter: SearchFilter }
   | { kind: "rules" }
   | { kind: "whats-new" }
   | { kind: "detail"; collection: CollectionId; id: string; section?: string }
   | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams };
 
-const SEARCH: Route = { kind: "search" };
+const SEARCH: Route = { kind: "search", filter: EMPTY_FILTER };
+
+/** `decodeURIComponent` that keeps a malformed escape as typed instead of throwing. */
+function safeDecode(text: string): string {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
 
 function parseSummonParams(query: string): SummonRouteParams {
   const search = new URLSearchParams(query);
@@ -55,7 +72,7 @@ export function parseHash(hash: string): Route {
   const queryAt = stripped.indexOf("?");
   const path = queryAt === -1 ? stripped : stripped.slice(0, queryAt);
   const query = queryAt === -1 ? "" : stripped.slice(queryAt + 1);
-  if (!path) return SEARCH;
+  if (!path) return { kind: "search", filter: parseSearchQuery(query) };
   const [head, second, third] = path.split("/");
   if (head === "summon") {
     const spell = second === "sm" || second === "sna" ? second : undefined;
@@ -74,7 +91,7 @@ export function parseHash(hash: string): Route {
   if (head === "whats-new" && !second) return { kind: "whats-new" };
   if (head && second && isCollectionId(head)) {
     const section = new URLSearchParams(query).get("s") || undefined;
-    return { kind: "detail", collection: head, id: decodeURIComponent(second), section };
+    return { kind: "detail", collection: head, id: safeDecode(second), section };
   }
   return SEARCH;
 }
@@ -102,22 +119,64 @@ export function summonHref(
   return query ? `${path}?${query}` : path;
 }
 
-export function useHashRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
-  const lastPath = useRef(window.location.hash.split("?")[0]);
+/** Fired after `replaceHash` rewrites the URL, which raises no browser event of its own. */
+const ROUTE_REPLACED = "lm:route-replaced";
+
+/** Rewrite the current entry's URL (and drop its history state) without adding a history entry. */
+export function replaceHash(hash: string): void {
+  window.history.replaceState(null, "", hash);
+  window.dispatchEvent(new Event(ROUTE_REPLACED));
+}
+
+/** Push a new entry for `hash` carrying `state`. Callers must pass a hash that differs from the current one. */
+export function navigateHash(hash: string, state: unknown): void {
+  window.location.hash = hash;
+  // The hashchange listener runs after this returns, so it already sees `state`.
+  window.history.replaceState(state, "");
+}
+
+/** The hash without its query; the empty hash and `#` are the search root, same as `#/`. */
+function pathOf(hash: string): string {
+  const path = hash.split("?")[0] ?? "";
+  return path === "" || path === "#" ? "#/" : path;
+}
+
+export interface HashRoute {
+  route: Route;
+  /** Changes on every navigation (link, Back, Forward, typed URL) but not on `replaceHash`. */
+  navigation: number;
+}
+
+export function useHashRoute(): HashRoute {
+  const [state, setState] = useState(() => ({
+    route: parseHash(window.location.hash),
+    navigation: 0,
+  }));
+  const lastPath = useRef(pathOf(window.location.hash));
 
   useEffect(() => {
-    const onChange = () => {
-      setRoute(parseHash(window.location.hash));
+    // The search page puts its own scroll back; the browser's competing restore would land first and wrong.
+    window.history.scrollRestoration = "manual";
+    const update = (navigated: boolean) => {
+      setState((prev) => ({
+        route: parseHash(window.location.hash),
+        navigation: prev.navigation + (navigated ? 1 : 0),
+      }));
       // Query-only changes (a feat toggle rewriting the summon URL) keep the
       // scroll position; only a path change is a navigation.
-      const path = window.location.hash.split("?")[0];
+      const path = pathOf(window.location.hash);
       if (path !== lastPath.current) window.scrollTo(0, 0);
       lastPath.current = path;
     };
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+    const onHashChange = () => update(true);
+    const onReplaced = () => update(false);
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener(ROUTE_REPLACED, onReplaced);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener(ROUTE_REPLACED, onReplaced);
+    };
   }, []);
 
-  return route;
+  return state;
 }

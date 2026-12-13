@@ -6,6 +6,10 @@
 import { describe, expect, it } from "bun:test";
 
 import { detailHref, parseHash, summonHref, type Route } from "../src/hooks/useHashRoute.js";
+import { EMPTY_FILTER } from "../src/model/search.js";
+import { EMPTY_FACETS } from "../src/model/searchFacets.js";
+import { parseSearchQuery, reconcileFilter, searchHref } from "../src/model/searchUrl.js";
+import { readSnapshot, snapshotState } from "../src/model/searchHistory.js";
 
 function summonRoute(hash: string): Extract<Route, { kind: "summon" }> {
   const route = parseHash(hash);
@@ -15,15 +19,16 @@ function summonRoute(hash: string): Extract<Route, { kind: "summon" }> {
 
 describe("parseHash", () => {
   it("recognizes top-level pages and entries, with search as the fallback", () => {
-    expect(parseHash("")).toEqual({ kind: "search" });
-    expect(parseHash("#/")).toEqual({ kind: "search" });
+    expect(parseHash("")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    expect(parseHash("#/")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    expect(parseHash("#")).toEqual({ kind: "search", filter: EMPTY_FILTER });
     expect(parseHash("#/whats-new")).toEqual({ kind: "whats-new" });
     expect(parseHash("#/spells/fireball")).toEqual({
       kind: "detail",
       collection: "spells",
       id: "fireball",
     });
-    expect(parseHash("#/not-a-collection/x")).toEqual({ kind: "search" });
+    expect(parseHash("#/not-a-collection/x")).toEqual({ kind: "search", filter: EMPTY_FILTER });
   });
 
   it("parses the rules contents page and a section deep link", () => {
@@ -135,5 +140,128 @@ describe("parseHash", () => {
     });
     expect(summonHref()).toBe("#/summon");
     expect(summonHref("sna", 2)).toBe("#/summon/sna/2");
+  });
+});
+
+describe("search route", () => {
+  const filterOf = (hash: string) => {
+    const route = parseHash(hash);
+    if (route.kind !== "search") throw new Error(`expected a search route, got ${route.kind}`);
+    return route.filter;
+  };
+
+  it("reads the query and collection from the search root", () => {
+    expect(filterOf("#/?q=fire+ball&c=spells")).toEqual({
+      query: "fire ball",
+      collection: "spells",
+      facets: EMPTY_FACETS,
+    });
+    expect(filterOf("#?q=x").query).toBe("x");
+    expect(filterOf("#/?q=%E2%9C%93%20%26%20%3D").query).toBe("\u2713 & =");
+  });
+
+  it("round-trips every facet and punctuation-heavy queries", () => {
+    const filters = [
+      { query: "nature's ally + 5-foot step?", collection: null, facets: EMPTY_FACETS },
+      {
+        query: "  spaced  ",
+        collection: "spells" as const,
+        facets: { ...EMPTY_FACETS, spells: { class: "summonerUnchained", level: 0 } },
+      },
+      {
+        query: "",
+        collection: "feats" as const,
+        facets: { ...EMPTY_FACETS, feats: { type: "Item Creation" } },
+      },
+      {
+        query: "#/summon?x=1",
+        collection: "class-options" as const,
+        facets: { ...EMPTY_FACETS, "class-options": { kind: "Rage Power" } },
+      },
+    ];
+    for (const filter of filters) expect(filterOf(searchHref(filter))).toEqual(filter);
+    expect(searchHref(EMPTY_FILTER)).toBe("#/");
+  });
+
+  it("writes parameters in a fixed order so equal searches share a URL", () => {
+    const filter = {
+      query: "fire",
+      collection: "spells" as const,
+      facets: { ...EMPTY_FACETS, spells: { class: "wizard", level: 3 } },
+    };
+    expect(searchHref(filter)).toBe("#/?q=fire&c=spells&class=wizard&level=3");
+    expect(filterOf("#/?level=3&class=wizard&c=spells&q=fire")).toEqual(filter);
+  });
+
+  it("drops invalid, misplaced and unknown values instead of failing", () => {
+    expect(filterOf("#/?c=nonsense&q=a")).toEqual({
+      query: "a",
+      collection: null,
+      facets: EMPTY_FACETS,
+    });
+    // Facets of a collection other than the selected one are ignored.
+    expect(filterOf("#/?c=feats&level=3&class=wizard&type=combat").facets).toEqual({
+      ...EMPTY_FACETS,
+      feats: { type: "Combat" },
+    });
+    expect(filterOf("#/?level=3&class=wizard").facets).toEqual(EMPTY_FACETS);
+    for (const level of ["", "x", "10", "-1", "2.5", "1e1"]) {
+      expect(filterOf(`#/?c=spells&level=${level}`).facets.spells.level).toBeNull();
+    }
+    expect(filterOf("#/?c=spells&class=%3Cb%3E").facets.spells.class).toBeNull();
+    expect(filterOf("#/?c=feats&type=Nope").facets.feats.type).toBeNull();
+    expect(filterOf("#/?q=%E0%A4%A&c=spells&future=thing").collection).toBe("spells");
+  });
+
+  it("clears facet values the loaded index does not know", () => {
+    const stale = parseSearchQuery("c=spells&class=gone&level=2");
+    const known = { classTags: ["wizard"], optionKinds: ["Rage Power"] };
+    expect(reconcileFilter(stale, known).facets.spells).toEqual({ class: null, level: 2 });
+    const fresh = parseSearchQuery("c=spells&class=wizard");
+    expect(reconcileFilter(fresh, known)).toBe(fresh);
+    const kind = parseSearchQuery("c=class-options&kind=Gone");
+    expect(reconcileFilter(kind, known).facets["class-options"].kind).toBeNull();
+  });
+
+  it("leaves detail section links and summon routes alone", () => {
+    expect(parseHash("#/rules/charge?s=x&q=fire")).toEqual({
+      kind: "detail",
+      collection: "rules",
+      id: "charge",
+      section: "x",
+    });
+    expect(parseHash("#/summon/sm/3?q=fire&c=spells")).toMatchObject({
+      kind: "summon",
+      spell: "sm",
+      level: 3,
+    });
+    expect(parseHash("#/whats-new?q=fire")).toEqual({ kind: "whats-new" });
+  });
+
+  it("survives a malformed escape in a detail id", () => {
+    expect(parseHash("#/spells/50%")).toEqual({ kind: "detail", collection: "spells", id: "50%" });
+  });
+});
+
+describe("search history snapshot", () => {
+  const snapshot = {
+    href: "#/?q=fire",
+    limit: 100,
+    row: "spells/fireball/",
+    rowTop: 120,
+    focus: true,
+    scrollY: 4000,
+  };
+
+  it("reads back what was stored for the same search", () => {
+    expect(readSnapshot(snapshotState(snapshot), "#/?q=fire")).toEqual(snapshot);
+  });
+
+  it("ignores a snapshot from another search or a malformed state", () => {
+    expect(readSnapshot(snapshotState(snapshot), "#/?q=ice")).toBeNull();
+    expect(readSnapshot(null, "#/")).toBeNull();
+    expect(readSnapshot("x", "#/")).toBeNull();
+    expect(readSnapshot({ lmSearch: { ...snapshot, limit: "50" } }, snapshot.href)).toBeNull();
+    expect(readSnapshot({ lmSearch: { ...snapshot, scrollY: NaN } }, snapshot.href)).toBeNull();
   });
 });

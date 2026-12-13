@@ -11,11 +11,11 @@ import { useSearchState } from "./hooks/useSearchState.js";
 import type { RefIndex } from "./shared/indexCodec.js";
 
 export function App() {
-  const route = useHashRoute();
+  const { route, navigation } = useHashRoute();
   const onWhatsNew = route.kind === "whats-new";
   const [index, setIndex] = useState<RefIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const search = useSearchState();
+  const search = useSearchState(route);
 
   useEffect(() => {
     if (onWhatsNew) return;
@@ -42,7 +42,8 @@ export function App() {
         </a>
         <nav className="app-nav" aria-label="Reference">
           <a
-            href="#/"
+            href={search.returnHref}
+            onClick={search.returnToSearch}
             aria-current={
               route.kind === "search"
                 ? "page"
@@ -81,13 +82,14 @@ export function App() {
                   collection={route.collection}
                   id={route.id}
                   section={route.section}
+                  search={search}
                 />
               ) : route.kind === "rules" ? (
-                <DetailPage index={index} collection="rules" id={index.rulesRoot} />
+                <DetailPage index={index} collection="rules" id={index.rulesRoot} search={search} />
               ) : route.kind === "summon" ? (
                 <SummonPage index={index} route={route} />
               ) : (
-                <SearchPage index={index} search={search} />
+                <SearchPage key={navigation} index={index} search={search} />
               ))}
           </>
         )}
