@@ -59,6 +59,7 @@ import { Explainer } from "../../Explainer.js";
 import { TipButton } from "../../InfoTip.js";
 import { SparklesIcon } from "../../icons.js";
 import { SpellDetail } from "../../SpellDetail.js";
+import { PrepRecipes } from "./PrepRecipes.js";
 import {
   CantripsLine,
   nameMatches,
@@ -538,6 +539,13 @@ export function HybridView({
           </p>
 
           <div className="prep-actions">
+            <PrepRecipes
+              doc={doc}
+              sheet={sheet}
+              refData={refData}
+              update={update}
+              casterTag={casterTag}
+            />
             {totalPrepared > 0 &&
               (confirmClear ? (
                 <>

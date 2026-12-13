@@ -474,7 +474,21 @@ export interface CharacterDoc {
      * `model/spellcasting.ts`'s `knownSpellsFor`/`setKnownSpellsFor` are the
      * only code that should read or write either field.
      */
-    spells: { known: string[]; byClass?: Record<string, { known: string[] }> };
+    /**
+     * Named daily preparation recipes ("Travel", "Dungeon"): saved loadouts a
+     * prepared or hybrid caster can re-apply at a new day instead of
+     * rebuilding every level by hand. Lives under `build` (not `live`) because
+     * a recipe outlives any one day's loadout; the loadout itself and all
+     * spent-state stay in `live.spells`. A recipe never stores `expended`,
+     * armed free metamagic, slot levels or capacities — those are re-derived
+     * against the current character at apply time. Additive/optional, so
+     * documents predating this feature are unchanged.
+     */
+    spells: {
+      known: string[];
+      byClass?: Record<string, { known: string[] }>;
+      recipes?: PrepRecipe[];
+    };
     gear: ItemInstance[];
     /**
      * Manually-entered weapons. Optional for back-compat: existing documents without
@@ -2695,6 +2709,43 @@ export interface PreparedSpell {
    * every metamagic EXCEPT Heighten (`raisesEffectiveLevel`).
    */
   metamagic?: AppliedMetamagic[];
+}
+
+/**
+ * One saved daily preparation recipe (see `build.spells.recipes`). One entry
+ * per prepared instance at save time; multiplicity (the same spell prepared
+ * into several slots) is preserved by repeating entries, never by a `count`.
+ */
+export interface PrepRecipeEntry {
+  /** Spell id (key into `RefData.spells`). */
+  spellId: string;
+  /** Which slot kind the instance occupied; omitted = `"normal"`. */
+  kind?: "normal" | "domain" | "school";
+  /**
+   * Metamagic feats saved with the instance, verbatim from the prepared
+   * instance's `metamagic`. Variable feats keep their chosen `levels`.
+   * Domain Secret's always-on applications are re-derived at apply time, so
+   * they are not copied into a recipe and not saved here.
+   */
+  metamagic?: AppliedMetamagic[];
+}
+
+/**
+ * A named, per-caster preparation loadout: what one caster class's Prepare
+ * tab held the day it was saved. `casterTag` is always the EXPLICIT class tag
+ * (`identity.classes[].tag`), never the primary-implied `undefined` a
+ * `PreparedSpell.classTag` uses for the primary caster class — so a recipe
+ * keeps pointing at the same class even if class order later changes. Apply
+ * maps it through `model/spellcasting.ts`'s `storedClassTag`.
+ */
+export interface PrepRecipe {
+  /** Unique within the document's recipe list; stable across renames. */
+  id: string;
+  /** Player-chosen name ("Travel", "Dungeon"). */
+  name: string;
+  /** The class tag this recipe belongs to (see above). */
+  casterTag: string;
+  entries: PrepRecipeEntry[];
 }
 
 /**

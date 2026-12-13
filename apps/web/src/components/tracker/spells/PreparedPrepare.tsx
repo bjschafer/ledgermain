@@ -6,7 +6,7 @@
 
 import { useState, type ReactNode } from "react";
 
-import type { CharacterDoc, RefData } from "@pf1/schema";
+import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
 import { domainSecretMetamagicFor } from "../../../model/freeMetamagic.js";
 import { metamagicEffectiveIncrease } from "../../../model/metamagic.js";
@@ -27,9 +27,11 @@ import { SpellDetail } from "../../SpellDetail.js";
 import { MetamagicControl, metamagicChips } from "./rowControls.js";
 import { spellSectionId } from "./SpellFilterBar.js";
 import type { PreparedCaster } from "./usePreparedCaster.js";
+import { PrepRecipes } from "./PrepRecipes.js";
 
 export function PreparedPrepare({
   doc,
+  sheet,
   refData,
   update,
   casterTag,
@@ -39,6 +41,7 @@ export function PreparedPrepare({
   extra,
 }: {
   doc: CharacterDoc;
+  sheet: DerivedSheet;
   refData: RefData;
   update: BuilderProps["update"];
   casterTag: string;
@@ -83,6 +86,13 @@ export function PreparedPrepare({
 
       {/* Wipe the loadout to re-prepare from scratch */}
       <div className="prep-actions">
+        <PrepRecipes
+          doc={doc}
+          sheet={sheet}
+          refData={refData}
+          update={update}
+          casterTag={casterTag}
+        />
         {caster.totalPrepared > 0 &&
           (confirmClear ? (
             <>

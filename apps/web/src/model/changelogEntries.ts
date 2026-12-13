@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-prep-recipes",
+    date: "2026-12-12",
+    title: "Named preparation recipes",
+    note: "In Prepare, save the day's spell loadout as a named recipe (Travel, Dungeon) per caster, then re-apply it after a rest instead of rebuilding every level. Applying previews what will land, says why anything can't, and the New day button can start the day straight into a recipe.",
+  },
+  {
     id: "2026-12-12-named-controls",
     date: "2026-12-12",
     title: "Buttons that say what they touch",

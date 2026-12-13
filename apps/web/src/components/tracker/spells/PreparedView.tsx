@@ -151,6 +151,7 @@ export function PreparedView({
       ) : (
         <PreparedPrepare
           doc={doc}
+          sheet={sheet}
           refData={refData}
           update={update}
           casterTag={casterTag}
