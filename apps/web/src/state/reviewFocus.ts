@@ -15,7 +15,7 @@
 import { useSyncExternalStore } from "react";
 
 import type { ReviewTarget } from "../model/buildReview.js";
-import { expandCollapsed } from "./reviewExpand.js";
+import { expandCollapsed } from "./panelExpand.js";
 
 /**
  * Storage keys (`Panel`'s `storageKey` / `useCollapsed`'s key) that a jump

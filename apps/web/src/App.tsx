@@ -33,6 +33,7 @@ import { RollDataProvider } from "./state/rollData.js";
 import { SpellBonusesProvider } from "./state/spellBonuses.js";
 import { prefersReducedMotion } from "./state/motion.js";
 import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
+import { expandPanelsIn } from "./state/panelExpand.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
 import { useTextSize, type TextSize } from "./state/useTextSize.js";
@@ -378,6 +379,10 @@ function SectionJump({ request, mode }: { request: JumpRequest | null; mode: Mod
     if (!target?.section || done.current === target.id) return;
     const { id, section } = target;
     let cancelled = false;
+    // Open a collapsed target before the frames below measure the page: a
+    // jump requested from inside a panel header (the round control's expiry
+    // line) would otherwise land on that panel's closed header.
+    expandPanelsIn(section);
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         if (cancelled) return;

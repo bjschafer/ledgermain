@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./useMediaQuery.js";
+import { expandPanelsIn } from "./panelExpand.js";
 
 /**
  * Scroll-spy and jump alignment for the section rails (Play, Build, Settings).
@@ -197,6 +198,9 @@ export function useActiveSection(
     (id: string) => {
       const el = document.getElementById(id);
       if (!el) return;
+      // A jump to a collapsed panel lands on its closed header; open it
+      // before scrolling so the reader sees what they asked for.
+      expandPanelsIn(id);
       pinned.current = id;
       jumping.current = true;
       setActive(id);

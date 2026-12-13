@@ -113,10 +113,20 @@ test("the round controls stay inside the Buffs panel with extra-large text", asy
  * being collapsed. Kordrek is the fixture that makes the countdowns concrete:
  * Bless starts at 6 rounds, Bull's Strength at 42.
  */
-const kordrek = (page: Page) =>
+const buffsPanel = (page: Page) =>
   page.locator(".panel").filter({ has: page.getByRole("heading", { name: "Buffs" }) });
 
-const summary = (page: Page) => kordrek(page).locator(".round-next");
+const summary = (page: Page) => buffsPanel(page).locator(".round-next");
+
+/** The section's top edge sits on the line the rails' scroll-spy calls reading. */
+const atReadingLine = (page: Page, id: string) =>
+  page.evaluate((sectionId) => {
+    const offset = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--section-scroll-offset"),
+    );
+    const top = document.getElementById(sectionId)?.getBoundingClientRect().top ?? NaN;
+    return Math.abs(top - offset) <= 2;
+  }, id);
 
 async function gotoKordrek(page: Page) {
   await gotoPlay(page);
@@ -133,7 +143,7 @@ async function gotoKordrek(page: Page) {
 
 test("the next-expiry line follows Kordrek's countdown to an empty clock", async ({ page }) => {
   await gotoKordrek(page);
-  const panel = kordrek(page);
+  const panel = buffsPanel(page);
   const line = summary(page);
   const advanceRound = panel.getByRole("button", { name: /^Advance/ });
   const step = panel.getByRole("spinbutton", { name: "Rounds per advance" });
@@ -174,7 +184,7 @@ test("the next-expiry line follows Kordrek's countdown to an empty clock", async
 
 test("tied effects share the line, and each name links to its panel", async ({ page }) => {
   await gotoKordrek(page);
-  const panel = kordrek(page);
+  const panel = buffsPanel(page);
   const conditions = page
     .locator(".panel")
     .filter({ has: page.getByRole("heading", { name: "Conditions" }) });
@@ -200,9 +210,61 @@ test("tied effects share the line, and each name links to its panel", async ({ p
   await expect(summary(page)).toHaveText("Next Bless (6 rds)");
 });
 
+test("a collapsed Buffs opens when its buff is tapped in the next-expiry line", async ({
+  page,
+}) => {
+  await gotoPlay(page);
+  const panel = buffsPanel(page);
+  const line = summary(page);
+
+  // A timed custom buff gives a blank sheet a name for the header line.
+  await panel.locator("summary", { hasText: "Custom buff" }).click();
+  await panel.getByPlaceholder("Name").fill("Haste");
+  const duration = panel.getByRole("spinbutton", { name: "Duration value" });
+  await duration.fill("3");
+  await duration.blur();
+  await panel.locator(".custom-buff").getByRole("button", { name: "Add", exact: true }).click();
+  await expect(line).toHaveText("Next Haste (3 rds)");
+
+  const caret = panel.getByRole("button", { name: "Buffs", exact: true });
+  await caret.click();
+  await expect(caret).toHaveAttribute("aria-expanded", "false");
+
+  // Tapping the name opens the panel and lands its header on the line.
+  await line.getByRole("button", { name: "Haste" }).click();
+  await expect(caret).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(() => atReadingLine(page, "play-buffs")).toBe(true);
+  // Opened for real: the buff's own row is there to edit.
+  await expect(panel.locator(".buff-row").filter({ hasText: "Haste" })).toBeVisible();
+});
+
+test("a collapsed Conditions opens when its condition is tapped in the next-expiry line", async ({
+  page,
+}) => {
+  await gotoKordrek(page);
+  const conditions = page
+    .locator(".panel")
+    .filter({ has: page.getByRole("heading", { name: "Conditions" }) });
+
+  await conditions.getByRole("button", { name: /^Shaken/ }).click();
+  const rounds = conditions.getByRole("spinbutton", { name: "Shaken rounds left" });
+  await rounds.fill("6");
+  await rounds.blur();
+  await expect(summary(page)).toHaveText("Next Bless, Shaken (6 rds)");
+
+  const caret = conditions.getByRole("button", { name: "Conditions", exact: true });
+  await caret.click();
+  await expect(caret).toHaveAttribute("aria-expanded", "false");
+
+  await summary(page).getByRole("button", { name: "Shaken" }).click();
+  await expect(caret).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(() => atReadingLine(page, "play-conditions")).toBe(true);
+  await expect(conditions.getByRole("button", { name: /^Shaken/ })).toBeVisible();
+});
+
 test("the next-expiry line fits the header at phone width and on desktop", async ({ page }) => {
   await gotoKordrek(page);
-  const panel = kordrek(page);
+  const panel = buffsPanel(page);
   const line = summary(page);
 
   const spills = (width: number) =>

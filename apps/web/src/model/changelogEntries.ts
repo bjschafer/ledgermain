@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-jumps-open-panels",
+    date: "2026-12-13",
+    title: "Jumps open what they point at",
+    note: "Tapping a buff or condition in the round control's expiry line, or a section in the rail, opens that panel if you had it collapsed.",
+  },
+  {
     id: "2026-12-12-prep-recipes",
     date: "2026-12-12",
     title: "Named preparation recipes",

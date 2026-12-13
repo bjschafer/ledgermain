@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { useCallback, useRef } from "react";
 
-import { useCollapsed } from "../../state/useCollapsed.js";
+import { useCollapsibleKey } from "../../state/panelExpand.js";
 import { useResizableHeight } from "../../state/useResizableHeight.js";
 import { Caret } from "../Caret.js";
 
@@ -41,7 +41,7 @@ export function Panel({
   /** False for a short, fixed panel: no grip, and any stored height is ignored. */
   resizable?: boolean;
 }) {
-  const [collapsed, toggle] = useCollapsed(storageKey ?? "", defaultCollapsed);
+  const [collapsed, toggle] = useCollapsibleKey(storageKey ?? "", defaultCollapsed);
   const isCollapsible = storageKey != null;
 
   const [storedHeight, setHeight, resetHeight] = useResizableHeight(storageKey ?? title);
@@ -124,6 +124,7 @@ export function Panel({
   return (
     <section
       className={`panel${isCollapsible ? " collapsible" : ""}${isCollapsible && collapsed ? " is-collapsed" : ""}`}
+      data-collapse-key={storageKey}
     >
       {header}
       {bodyVisible ? (
