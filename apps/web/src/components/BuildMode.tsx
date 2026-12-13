@@ -1,4 +1,5 @@
 import { AbilitiesSection } from "./builder/AbilitiesSection.js";
+import { BuildReviewPanel } from "./builder/BuildReviewPanel.js";
 import { BuildNav } from "./builder/BuildNav.js";
 import { ClassesSection } from "./builder/ClassesSection.js";
 import { CustomAbilitiesSection } from "./builder/CustomAbilitiesSection.js";
@@ -38,6 +39,7 @@ export function BuildMode({
         <BuildNav {...props} onActiveChange={onActiveSection} />
       </div>
       <div className="build-col">
+        <BuildReviewPanel {...props} onActiveSection={onActiveSection} />
         <div id="section-identity">
           <IdentitySection {...props} />
         </div>

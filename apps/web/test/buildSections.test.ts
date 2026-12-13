@@ -28,9 +28,12 @@ function fighter(level: number): CharacterDoc {
 }
 
 describe("attentionBadges", () => {
-  it("flags nothing on a character with no class levels to spend for", () => {
+  it("flags only the missing race and class on a blank build", () => {
     const badges = attentionBadges(createEmptyDoc("char-1"), ref);
-    expect(attentionTotal(badges)).toBe(0);
+    expect(badges["section-race"]?.tone).toBe("gold");
+    expect(badges["section-classes"]?.tone).toBe("gold");
+    // The traits reminder is deliberately quiet: optional items never count.
+    expect(attentionTotal(badges)).toBe(2);
   });
 
   it("flags open feat slots and unspent skill ranks once there are levels", () => {
@@ -42,11 +45,10 @@ describe("attentionBadges", () => {
 
   it("flags the ability score increase a 4th level brings", () => {
     expect(attentionBadges(fighter(3), ref)["section-abilities"]).toBeUndefined();
-    expect(attentionBadges(fighter(4), ref)["section-abilities"]).toEqual({
-      count: 1,
-      tone: "gold",
-      title: "1 ability score increase unassigned",
-    });
+    const badge = attentionBadges(fighter(4), ref)["section-abilities"];
+    expect(badge?.count).toBe(1);
+    expect(badge?.tone).toBe("gold");
+    expect(badge?.title).toBe("Ability score increases unassigned");
   });
 
   it("keys every badge to a real section id", () => {

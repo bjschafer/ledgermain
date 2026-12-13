@@ -201,16 +201,19 @@ test("levelling up offers a jump to the first thing left to spend", async ({ pag
   await expect(spend).toBeVisible();
   await spend.click();
 
-  // Lands on the topmost section that is actually flagged as outstanding. For a
-  // 2nd-level fighter that is Skills: ranks arrive every level, the 4th-level
-  // ability increase has not happened yet, and Feats sits below Skills.
-  // Gold/warn only: the dim Traits badge is informational, and deliberately not
-  // somewhere a level-up sends anyone.
+  // Lands on the topmost section that is actually flagged as outstanding. For
+  // a 2nd-level fighter with no race picked that is Race: the review counts a
+  // missing race as an outstanding decision and it sits above Skills (ranks
+  // arrive every level, the 4th-level ability increase has not happened yet,
+  // and Feats sits below Skills). Gold/warn only: the dim Traits badge is
+  // informational, and deliberately not somewhere a level-up sends anyone.
   const flagged = page.locator(".build-nav-item", {
     has: page.locator(".build-nav-badge--gold, .build-nav-badge--warn"),
   });
-  await expect(flagged.first()).toContainText("Skills");
-  await expect(page.locator("#section-skills")).toBeInViewport();
+  await expect(flagged.first()).toContainText("Race");
+  await expect(page.locator("#section-race")).toBeInViewport();
+  // The skills ranks the level just earned are flagged one chip down.
+  await expect(flagged.nth(1)).toContainText("Skills");
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);

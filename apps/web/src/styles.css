@@ -9732,3 +9732,119 @@ button.prof-chip.damage-mode-chip {
     min-width: var(--tap-min);
   }
 }
+
+/* ============================================================================
+   Build review panel (components/builder/BuildReviewPanel.tsx, #248) — one
+   actionable list of outstanding choices at the top of the Build tab, grouped
+   problems / decisions / reminders. Ledger-quiet: kind markers are small
+   fixed-shape bullets, not warning icons, and the reminder group is the
+   faintest thing on the list on purpose.
+   ========================================================================== */
+
+.review-count,
+.review-count-clear {
+  white-space: nowrap;
+}
+
+.review-count-problems {
+  color: var(--warn-ink, var(--muted));
+}
+
+.review-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.review-group,
+.review-group--problem,
+.review-group--decision,
+.review-group--reminder {
+  display: block;
+}
+
+.review-group-head {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+}
+
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.review-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.review-kind {
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  margin-top: 0.3125rem;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.review-kind--problem {
+  border-color: currentColor;
+}
+
+.review-kind--decision {
+  background: var(--gold-dim-ink);
+  border-color: var(--gold-dim-ink);
+}
+
+.review-kind--reminder {
+  border-color: var(--line-soft);
+}
+
+.review-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-title {
+  font-size: 0.8125rem;
+}
+
+.review-detail {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.review-group--reminder .review-title,
+.review-group--reminder .review-detail {
+  color: var(--faint);
+}
+
+.review-go {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .review-go {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+}
+
+.review-clear {
+  margin: 4px 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.review-footnote {
+  margin: 0;
+}

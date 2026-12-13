@@ -328,3 +328,13 @@ export function RotateIcon() {
     </Icon>
   );
 }
+
+export function ClipboardCheckIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 2.5h6" />
+      <path d="M8.5 12.5L11 15L15.5 10.5" />
+    </Icon>
+  );
+}

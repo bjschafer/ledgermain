@@ -21,6 +21,7 @@ import {
   loadOrCreateActive,
   resetAllCharacters,
 } from "../db/characters.js";
+import { parseLocationHash } from "../model/appLocation.js";
 import { attentionBadges, firstAttentionSection } from "../model/buildSections.js";
 import {
   abilityIncreasesByLevel,
@@ -847,7 +848,13 @@ export function useCharacter(): CharacterStore {
     // Where to send a player who wants to spend what they just earned. The
     // toast is raised from here, above the router, so the jump goes out through
     // `state/navigation.ts` rather than a callback threaded down for one button.
-    const openSection = refData ? firstAttentionSection(attentionBadges(doc, refData)) : undefined;
+    // The Build review panel lists everything this toast could point at, so
+    // "Spend it" goes straight to the first section with something to pick.
+    // Only offered while the reader is already on Build: a toast that yanks
+    // someone off the Play tab mid-fight is worse than no button.
+    const inBuild = parseLocationHash(window.location.hash)?.mode === "build";
+    const openSection =
+      inBuild && refData ? firstAttentionSection(attentionBadges(doc, refData)) : undefined;
 
     showToast({
       message: `Level ${level}!${classSummary ? ` ${classSummary}` : ""}${

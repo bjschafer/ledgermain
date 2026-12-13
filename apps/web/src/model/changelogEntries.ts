@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-build-review",
+    date: "2026-12-12",
+    title: "One list of what your build still owes you",
+    note: "A Character review at the top of Build gathers everything outstanding: problems, picks you still owe (ranks, feat slots, ability increases, unfilled spell slots), and quiet reminders for optional things. Each has a Go button that takes you to the right control.",
+  },
+  {
     id: "2026-12-12-find-setting",
     date: "2026-12-12",
     title: "Find a setting by name",

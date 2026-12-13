@@ -8,7 +8,7 @@ import { useCallback, useState } from "react";
 
 const PREFIX = "lm:collapsed:";
 
-function readStorage(key: string, defaultVal: boolean): boolean {
+export function readStorage(key: string, defaultVal: boolean): boolean {
   try {
     const raw = localStorage.getItem(PREFIX + key);
     if (raw === null) return defaultVal;
@@ -18,7 +18,7 @@ function readStorage(key: string, defaultVal: boolean): boolean {
   }
 }
 
-function writeStorage(key: string, val: boolean): void {
+export function writeStorage(key: string, val: boolean): void {
   try {
     localStorage.setItem(PREFIX + key, val ? "1" : "0");
   } catch {
