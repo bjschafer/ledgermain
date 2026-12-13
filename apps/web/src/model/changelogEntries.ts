@@ -51,7 +51,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-12-12-named-controls",
     date: "2026-12-12",
     title: "Buttons that say what they touch",
-    note: "Pin a weapon attack, spell, skill, resource, saved roll or potion and it sits in a Pinned section at the top of Play, with its live number and its everyday action. A pinned spell shows its copies left and spends the right slot. Spend from either place and both stay in step.",
+    note: "For screen reader and voice control users, every stepper and repeated button now names its target: Increase Strength, Cast Divine Favor, Spend Channel Energy, Remove Bull's Strength. Identical stacks, copies and same-named pools are told apart in the name.",
   },
   {
     id: "2026-12-12-picker-panes",
@@ -87,7 +87,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-12-12-pinned",
     date: "2026-12-12",
     title: "Pin what you use every fight",
-    note: "Pin a weapon attack, skill, resource, saved roll or potion and it sits in a Pinned section at the top of Play, with its live number and its everyday action. Spend from either place and both stay in step. Edit lets you reorder or remove pins without dragging.",
+    note: "Pin a weapon attack, spell, skill, resource, saved roll or potion and it sits in a Pinned section at the top of Play, with its live number and its everyday action. A pinned spell shows its copies left and spends the right slot. Spend from either place and both stay in step.",
   },
   {
     id: "2026-12-12-feat-checks",
