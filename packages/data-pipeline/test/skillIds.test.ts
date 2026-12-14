@@ -3,7 +3,11 @@ import { describe, expect, it } from "bun:test";
 import { normalizeSkillId } from "@pf1/schema";
 
 import { loadRefData } from "../src/index.js";
-import { normalizeClassSkills, normalizeSkillTarget } from "../src/transform/common.js";
+import {
+  normalizeClassSkills,
+  normalizeSkillFormula,
+  normalizeSkillTarget,
+} from "../src/transform/common.js";
 
 describe("normalizeSkillId", () => {
   it("maps Foundry's full-name keys to the short ids", () => {
@@ -43,6 +47,21 @@ describe("normalizeSkillId", () => {
     expect(normalizeSkillTarget("skills")).toBe("skills");
     expect(normalizeSkillTarget("attack")).toBe("attack");
   });
+
+  it("rewrites long skill ids in formula paths, subskills included", () => {
+    expect(normalizeSkillFormula("if(gte(@skills.acrobatics.rank, 3), 1) + 2")).toBe(
+      "if(gte(@skills.acr.rank, 3), 1) + 2",
+    );
+    expect(
+      normalizeSkillFormula("@skills.knowledge.arcana.rank + @skills.craft.alchemy.rank"),
+    ).toBe("@skills.kar.rank + @skills.crf.alchemy.rank");
+  });
+
+  it("leaves short ids that prefix a long one alone", () => {
+    expect(normalizeSkillFormula("@skills.int.rank + @skills.per.rank")).toBe(
+      "@skills.int.rank + @skills.per.rank",
+    );
+  });
 });
 
 // A skill key upstream renames that the map above doesn't know passes through
@@ -68,6 +87,20 @@ describe("vendored skill ids", () => {
           if (!c.target.startsWith("skill.")) continue;
           const id = c.target.slice(6);
           if (id !== "knowledge" && !isShort(id)) bad.add(c.target);
+        }
+      }
+    }
+    expect([...bad]).toEqual([]);
+  });
+
+  it("every @skills path in a change formula uses a short id", () => {
+    const bad = new Set<string>();
+    for (const collection of [ref.buffs, ref.classFeatures, ref.items, ref.races, ref.feats]) {
+      for (const entry of Object.values(collection)) {
+        for (const c of entry.changes ?? []) {
+          for (const [path, id] of c.formula.matchAll(/@skills\.([A-Za-z]+)/g)) {
+            if (!isShort(id!)) bad.add(path);
+          }
         }
       }
     }
