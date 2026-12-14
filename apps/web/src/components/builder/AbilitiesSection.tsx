@@ -40,10 +40,11 @@ export function AbilitiesSection({ doc, sheet, refData, update }: BuilderProps) 
     if (!settledDraft || settledDraft.raw.trim() === "") return null;
     const parsed = Number(settledDraft.raw);
     if (!Number.isFinite(parsed)) return null;
-    const value = Math.max(1, Math.min(50, Math.trunc(parsed)));
-    if (value === doc.abilities[settledDraft.ability]) return null;
-    return previewDoc(doc, refData, (d) => setAbility(d, settledDraft.ability, value));
-  }, [settledDraft, doc, refData]);
+    const { ability } = settledDraft;
+    const transition = (d: typeof doc) => setAbility(d, ability, parsed);
+    if (transition(doc).abilities[ability] === doc.abilities[ability]) return null;
+    return previewDoc(doc, refData, transition, {}, { before: sheet });
+  }, [settledDraft, doc, sheet, refData]);
   const increases = doc.build.abilityIncreases ?? [];
   const assigned = increases.length;
   // Ability-score-increases subsection: default collapsed (only relevant every 4 levels)

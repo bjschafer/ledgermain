@@ -48,6 +48,7 @@ import {
   resolveArchetypeFeatureEffect,
   resolveFeatEffect,
   ROGUE_TALENTS,
+  SITUATIONAL_FEAT_EFFECTS,
   type RollData,
   tryEvaluateFormula,
 } from "@pf1/engine";
@@ -660,13 +661,12 @@ export function featPreviewHints(
   feat: Feat,
   res: Pick<PrereqResult, "blocked" | "checks">,
   doc: CharacterDoc,
-  isSel: boolean,
+  removing: boolean,
 ): PreviewHints {
-  if (!isSel && res.blocked) {
-    const unmet = res.checks.find((c) => !c.met);
-    return { prereq: unmet?.label ?? "a required feat" };
+  if (removing) return {};
+  if (res.blocked) {
+    return { prereq: res.checks.find((c) => !c.met)!.label };
   }
-  if (isSel) return {};
   const choice = featChoiceDescriptor(feat.name);
   if (choice) {
     const noun =
@@ -681,7 +681,11 @@ export function featPreviewHints(
               : "an option";
     return { missingInput: `Pick ${noun} to see the numbers` };
   }
-  const resolved = resolveFeatEffect(featNameSlug(feat.name));
+  const slug = featNameSlug(feat.name);
+  if (SITUATIONAL_FEAT_EFFECTS[slug]) {
+    return { noChange: "No standing change: it applies when you turn it on for a roll" };
+  }
+  const resolved = resolveFeatEffect(slug);
   const changes = [
     ...(feat.changes ?? []),
     ...(resolved?.entry.type === "static" ? resolved.entry.changes : []),

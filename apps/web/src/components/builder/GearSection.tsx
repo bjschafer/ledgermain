@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { ArmorRef, Change, Item, ItemInstance, WornArmor } from "@pf1/schema";
 import { armorPieceAcp, gearUnitWeight, unappliedChanges } from "@pf1/engine";
@@ -198,7 +198,14 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
   // panel, so the choice to track spending is made once.
   const [payFromPurse] = usePayFromPurse();
   const purchase = usePurchase(update);
-  const delta = useDeltaPreview(doc, refData);
+  const delta = useDeltaPreview(doc, sheet, refData);
+  // An armor preview is for the options it was opened with; changing one hides
+  // that block, so drop the candidate instead of recomputing it unseen.
+  const closeDelta = delta.close;
+  useEffect(() => {
+    closeDelta();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [armorEnhancement, armorMaterial, armorAbilities, armorMasterwork]);
 
   // Kit picker — class kits expand to their packed gear.
   const [showKitPicker, setShowKitPicker] = useState(false);
@@ -325,6 +332,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
       quote: itemQuote(item),
       add: (d) => addGearItem(d, item.id, { stack: true }),
     });
+    delta.close();
     setShowItemPicker(false);
     setItemQuery("");
   }
@@ -335,6 +343,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
       quote: kitQuote(kit, refData.items),
       add: (d) => addKit(d, kit.id, refData, { stack: true }),
     });
+    delta.close();
     setShowKitPicker(false);
     setKitQuery("");
   }
@@ -404,6 +413,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
   }
 
   function closeArmorPicker() {
+    delta.close();
     setShowArmorPicker(false);
     setArmorMode("select");
     setArmorQuery("");
@@ -802,6 +812,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
                 type="button"
                 className="btn-ghost"
                 onClick={() => {
+                  delta.close();
                   setShowItemPicker(false);
                   setItemQuery("");
                 }}
@@ -912,6 +923,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
                 type="button"
                 className="btn-ghost"
                 onClick={() => {
+                  delta.close();
                   setShowKitPicker(false);
                   setKitQuery("");
                 }}

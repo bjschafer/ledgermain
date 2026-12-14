@@ -10,6 +10,7 @@
 import { compute, deriveResourcePools, type DerivedResourcePool } from "@pf1/engine";
 import type {
   AbilityId,
+  AcComponent,
   CharacterDoc,
   ConditionalTotal,
   DerivedSheet,
@@ -97,6 +98,8 @@ export interface SheetPreview {
 
 export interface PreviewOptions {
   cap?: number;
+  /** The current sheet, when the caller already has it; computed otherwise. */
+  before?: DerivedSheet;
 }
 
 /**
@@ -111,7 +114,7 @@ export function previewDoc(
   hints: PreviewHints = {},
   opts: PreviewOptions = {},
 ): SheetPreview {
-  const before = compute(doc, refData);
+  const before = opts.before ?? compute(doc, refData);
   const candidate = transition(doc);
   const after = candidate === doc ? before : compute(candidate, refData);
 
@@ -200,7 +203,8 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
   }
 
   // Armor Class
-  const acComponents = componentDelta(before.ac.components, after.ac.components);
+  const acDelta = (keep: (c: AcComponent) => boolean) =>
+    componentDelta(before.ac.components.filter(keep), after.ac.components.filter(keep));
   pushNumber(
     lines,
     "ac:normal",
@@ -208,7 +212,7 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
     before.ac.normal,
     after.ac.normal,
     undefined,
-    acComponents,
+    acDelta(() => true),
     true,
   );
   pushNumber(
@@ -218,7 +222,7 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
     before.ac.touch,
     after.ac.touch,
     undefined,
-    acComponents,
+    acDelta((c) => !TOUCH_EXCLUDED[c.category]),
     true,
   );
   pushNumber(
@@ -228,13 +232,22 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
     before.ac.flatFooted,
     after.ac.flatFooted,
     undefined,
-    acComponents,
+    acDelta((c) => !FLAT_FOOTED_EXCLUDED[c.category]),
     true,
   );
-  conditionalLines("ac", "AC", before.ac.conditionals, after.ac.conditionals, lines, true);
+  conditionalLines(
+    "ac",
+    "AC",
+    [before.ac.normal, after.ac.normal],
+    before.ac.conditionals,
+    after.ac.conditionals,
+    lines,
+    true,
+  );
   conditionalLines(
     "ac:touch",
     "Touch AC",
+    [before.ac.touch, after.ac.touch],
     before.ac.touchConditionals,
     after.ac.touchConditionals,
     lines,
@@ -255,7 +268,14 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
       undefined,
       componentDelta(b.components, a.components),
     );
-    conditionalLines(`save:${key}`, SAVE_NAMES[key], b.conditionals, a.conditionals, lines);
+    conditionalLines(
+      `save:${key}`,
+      SAVE_NAMES[key],
+      [b.total, a.total],
+      b.conditionals,
+      a.conditionals,
+      lines,
+    );
     collectSuppressed(SAVE_NAMES[key], b.components, a.components, suppressed);
   }
 
@@ -279,8 +299,23 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
   // CMB / CMD (bare totals on the sheet, so no provenance)
   pushNumber(lines, "cmb", "CMB", before.cmb, after.cmb);
   pushNumber(lines, "cmd", "CMD", before.cmd, after.cmd, undefined, undefined, true);
-  conditionalLines("cmb", "CMB", before.cmbConditionals, after.cmbConditionals, lines);
-  conditionalLines("cmd", "CMD", before.cmdConditionals, after.cmdConditionals, lines, true);
+  conditionalLines(
+    "cmb",
+    "CMB",
+    [before.cmb, after.cmb],
+    before.cmbConditionals,
+    after.cmbConditionals,
+    lines,
+  );
+  conditionalLines(
+    "cmd",
+    "CMD",
+    [before.cmd, after.cmd],
+    before.cmdConditionals,
+    after.cmdConditionals,
+    lines,
+    true,
+  );
 
   // Weapon attack lines
   for (const [i, b, a] of matchWeapons(before.attacks, after.attacks)) {
@@ -474,6 +509,16 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
 
 const ABILITY_ORDER: AbilityId[] = ["str", "dex", "con", "int", "wis", "cha"];
 const SAVE_KEYS = ["fort", "ref", "will"] as const;
+/** AC buckets touch AC drops, and the ones flat-footed AC drops. */
+const TOUCH_EXCLUDED: Partial<Record<AcComponent["category"], true>> = {
+  armor: true,
+  shield: true,
+  natural: true,
+};
+const FLAT_FOOTED_EXCLUDED: Partial<Record<AcComponent["category"], true>> = {
+  dex: true,
+  dodge: true,
+};
 
 function pushNumber(
   lines: DeltaLine[],
@@ -490,10 +535,15 @@ function pushNumber(
   lines.push({ key, label, before: format(before), after: format(after), detail, components });
 }
 
-/** Situational totals, one line per category whose total moved. */
+/**
+ * Situational totals, one line per category whose total moved. The engine
+ * omits a category whose total equals the headline, so a missing side reads as
+ * the headline: that is how a feat's first "+2 vs poison" shows up at all.
+ */
 function conditionalLines(
   keyPrefix: string,
   statLabel: string,
+  [beforeHeadline, afterHeadline]: [number, number],
   before: ConditionalTotal[] | undefined,
   after: ConditionalTotal[] | undefined,
   lines: DeltaLine[],
@@ -501,16 +551,16 @@ function conditionalLines(
 ): void {
   const b = conditionalMap(before);
   const a = conditionalMap(after);
+  const format = unsigned ? String : signed;
   for (const category of unionKeys(b, a)) {
-    const bv = b[category];
-    const av = a[category];
-    if (!bv || !av || bv.total === av.total) continue;
-    const format = unsigned ? String : signed;
+    const bt = b[category]?.total ?? beforeHeadline;
+    const at = a[category]?.total ?? afterHeadline;
+    if (bt === at) continue;
     lines.push({
       key: `${keyPrefix}:conditional:${category}`,
-      label: `${statLabel} vs ${av.label}`,
-      before: format(bv.total),
-      after: format(av.total),
+      label: `${statLabel} vs ${(a[category] ?? b[category])!.label}`,
+      before: format(bt),
+      after: format(at),
     });
   }
 }

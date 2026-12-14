@@ -34,7 +34,7 @@ import {
 } from "../../model/prereqs.js";
 import { isRepeatableFeat } from "../../model/repeatableFeats.js";
 import { HomebrewBadge } from "../HomebrewBadge.js";
-import { DeltaList, DeltaToggle, useDeltaPreview } from "./DeltaList.js";
+import { DeltaList, DeltaToggle, useDeltaPreview, type DeltaPreview } from "./DeltaList.js";
 import { InfoTip } from "../InfoTip.js";
 import { RulesNote } from "../RulesNote.js";
 import { FeatureDescription } from "./ClassFeaturesList.js";
@@ -80,6 +80,8 @@ export interface FeatRenderContext {
   energyOptions: FeatChoiceOption[];
   chosen: number;
   expected: number;
+  /** The surface's one open Δ preview, shared by every row. */
+  delta: DeltaPreview;
 }
 
 export function useFeatRenderContext(
@@ -171,6 +173,7 @@ export function useFeatRenderContext(
 
   const chosen = chosenFeatCountExcludingGranted(doc, refData);
   const expected = expectedFeatCount(doc, refData);
+  const delta = useDeltaPreview(doc, sheet, refData);
 
   return {
     selected,
@@ -191,6 +194,7 @@ export function useFeatRenderContext(
     energyOptions,
     chosen,
     expected,
+    delta,
   };
 }
 
@@ -341,15 +345,16 @@ export function FeatEntry({
   const res = fx.prereqMap.get(feat.id)!;
   const blocked = res.blocked && !isSel;
   const repeatable = isRepeatableFeat(feat.name);
-  const delta = useDeltaPreview(doc, refData);
-  const previewKey = `feat:${feat.id}:${isSel && !repeatable ? "remove" : "add"}`;
+  const { delta } = fx;
+  const removing = isSel && !repeatable;
+  const previewKey = `feat:${feat.id}:${removing ? "remove" : "add"}`;
   const previewOpen = delta.key === previewKey;
-  const previewHints = useMemo(
-    () => featPreviewHints(feat, res, doc, isSel),
-    [feat, res, doc, isSel],
-  );
-  const previewTransition = (d: CharacterDoc) =>
-    isSel && !repeatable ? removeFeatInstance(d, feat.id) : addFeatInstance(d, feat.id);
+  const togglePreview = () =>
+    delta.toggle(
+      previewKey,
+      (d) => (removing ? removeFeatInstance(d, feat.id) : addFeatInstance(d, feat.id)),
+      featPreviewHints(feat, res, doc, removing),
+    );
   // Already taken, but a structured prereq (usually a required feat) no longer
   // holds. Distinct from `blocked`, which only ever applies to not-yet-taken
   // feats.
@@ -527,14 +532,17 @@ export function FeatEntry({
           </div>
           <DeltaToggle
             open={previewOpen}
-            onToggle={() => delta.toggle(previewKey, previewTransition, previewHints)}
+            onToggle={togglePreview}
             label={`Preview another ${feat.name}`}
           />
           <button
             type="button"
             className="pick-btn add"
             aria-label={`Take ${feat.name} again`}
-            onClick={() => update((d) => addFeatInstance(d, feat.id))}
+            onClick={() => {
+              delta.close();
+              update((d) => addFeatInstance(d, feat.id));
+            }}
           >
             + Take again
           </button>
@@ -639,7 +647,7 @@ export function FeatEntry({
       </div>
       <DeltaToggle
         open={previewOpen}
-        onToggle={() => delta.toggle(previewKey, previewTransition, previewHints)}
+        onToggle={togglePreview}
         label={isSel ? `Preview removing ${feat.name}` : `Preview adding ${feat.name}`}
       />
       <button
@@ -655,9 +663,10 @@ export function FeatEntry({
             ? `${feat.name}: prerequisites not met`
             : `${isSel ? "Remove" : "Add"} ${feat.name}`
         }
-        onClick={() =>
-          update((d) => (isSel ? removeFeatInstance(d, feat.id) : addFeatInstance(d, feat.id)))
-        }
+        onClick={() => {
+          delta.close();
+          update((d) => (isSel ? removeFeatInstance(d, feat.id) : addFeatInstance(d, feat.id)));
+        }}
       >
         {isSel ? "Remove" : blocked ? "Locked" : "Add"}
       </button>

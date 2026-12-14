@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import type { CharacterDoc, ModifierComponent, RefData } from "@pf1/schema";
+import type { CharacterDoc, DerivedSheet, ModifierComponent, RefData } from "@pf1/schema";
 
 import { signed } from "../../model/names.js";
 import {
@@ -11,8 +11,9 @@ import {
 } from "../../model/sheetDelta.js";
 
 /**
- * One open candidate at a time per surface. The transition is stored, not the
- * computed preview, so a doc edit while the block is open recomputes it.
+ * The transition is stored, not the computed preview, so a doc edit while the
+ * block is open recomputes it. Callers close it when they commit or hide the
+ * row, or every later edit keeps paying for a preview nobody sees.
  */
 export interface DeltaCandidate {
   key: string;
@@ -20,16 +21,32 @@ export interface DeltaCandidate {
   hints?: PreviewHints;
 }
 
-export function useDeltaPreview(doc: CharacterDoc, refData: RefData) {
+/** A surface's open Δ candidate and its computed preview. */
+export interface DeltaPreview {
+  key: string | null;
+  preview: SheetPreview | null;
+  toggle(key: string, transition: (doc: CharacterDoc) => CharacterDoc, hints?: PreviewHints): void;
+  close(): void;
+}
+
+/** One open candidate per surface; `sheet` is the current sheet the caller already holds. */
+export function useDeltaPreview(
+  doc: CharacterDoc,
+  sheet: DerivedSheet,
+  refData: RefData,
+): DeltaPreview {
   const [candidate, setCandidate] = useState<DeltaCandidate | null>(null);
   const preview = useMemo(
-    () => (candidate ? previewDoc(doc, refData, candidate.transition, candidate.hints) : null),
-    [candidate, doc, refData],
+    () =>
+      candidate
+        ? previewDoc(doc, refData, candidate.transition, candidate.hints, { before: sheet })
+        : null,
+    [candidate, doc, sheet, refData],
   );
   return {
     key: candidate?.key ?? null,
     preview,
-    toggle(key: string, transition: (doc: CharacterDoc) => CharacterDoc, hints?: PreviewHints) {
+    toggle(key, transition, hints) {
       setCandidate((current) => (current?.key === key ? null : { key, transition, hints }));
     },
     close() {
@@ -74,9 +91,7 @@ export function DeltaList({ preview }: { preview: SheetPreview }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   return (
     <div className="delta" role="group" aria-label="Sheet change preview">
-      {preview.status === "prereq" ? null : (
-        <div className="delta-head">with current buffs and conditions</div>
-      )}
+      <div className="delta-head">with current buffs and conditions</div>
       {preview.lines.map((line) => {
         const components = line.components;
         const isOpen = expanded === line.key;

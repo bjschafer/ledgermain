@@ -12,11 +12,12 @@ import {
   addWeaponFromRef,
   createEmptyDoc,
   setAbility,
+  setRace,
   setClassLevel,
 } from "../src/model/doc.js";
 import { featPreviewHints, setFeatChoice } from "../src/model/feats.js";
 import { buildPrereqContext, evaluatePrereqs } from "../src/model/prereqs.js";
-import { DELTA_LINE_CAP, diffSheets, previewDoc } from "../src/model/sheetDelta.js";
+import { diffSheets, previewDoc } from "../src/model/sheetDelta.js";
 
 const ref = loadRefData();
 
@@ -167,7 +168,24 @@ describe("previewDoc", () => {
     const preview = previewDoc(doc, ref, (d) => addGearItem(d, BELT_2.id), {}, { cap: 2 });
     expect(preview.lines).toHaveLength(2);
     expect(preview.hidden).toBe(4);
-    expect(DELTA_LINE_CAP).toBe(8);
+  });
+
+  // Advanced Race Guide, Ironguts: +2 racial bonus on saves against effects
+  // that nauseate or sicken. A dwarf fighter 1 with Con 14 (+2 racial = 16)
+  // has Fort 2 + 3 = +5 before the feat.
+  it("shows a feat's first situational save bonus", () => {
+    let doc = fighter();
+    doc = setRace(doc, Object.entries(ref.races).find(([, r]) => r.name === "Dwarf")![0]);
+    doc = setAbility(doc, "con", 14);
+    const ironguts = byName(ref.feats, "Ironguts");
+    const preview = previewDoc(doc, ref, (d) => addFeatInstance(d, ironguts.id));
+    expect(preview.status).toBe("changed");
+    expect(preview.lines).toContainEqual({
+      key: "save:fort:conditional:nausea",
+      label: "Fortitude vs nausea/sickened",
+      before: "+5",
+      after: "+7",
+    });
   });
 
   it("previews a new feat resource pool (Combat Reflexes: 1 + Dex mod)", () => {
@@ -182,18 +200,18 @@ describe("previewDoc", () => {
     });
   });
 
-  it("keeps an unchanged document byte-identical", () => {
+  it("never touches the document it previews", () => {
     const doc = fighter();
-    const before = structuredClone(doc);
-    previewDoc(doc, ref, (d) => d);
-    expect(doc).toEqual(before);
+    const snapshot = structuredClone(doc);
+    previewDoc(doc, ref, (d) => addFeatInstance(addGearItem(d, BELT_2.id), COMBAT_REFLEXES.id));
+    expect(doc).toEqual(snapshot);
   });
 });
 
 describe("featPreviewHints", () => {
-  function hintsFor(feat: Feat, doc: CharacterDoc, isSel = false) {
+  function hintsFor(feat: Feat, doc: CharacterDoc, removing = false) {
     const res = evaluatePrereqs(feat, buildPrereqContext(doc, compute(doc, ref), ref));
-    return { res, hints: featPreviewHints(feat, res, doc, isSel) };
+    return { res, hints: featPreviewHints(feat, res, doc, removing) };
   }
 
   it("marks a prose-only feat as rules text", () => {
@@ -223,6 +241,20 @@ describe("featPreviewHints", () => {
     const doc = fighter();
     const { hints } = hintsFor(WEAPON_FOCUS, doc);
     expect(hints).toEqual({ missingInput: "Pick a weapon to see the numbers" });
+  });
+
+  it("asks for the choice again when a repeatable feat is taken a second time", () => {
+    const doc = addFeatInstance(fighter(), WEAPON_FOCUS.id);
+    const { hints } = hintsFor(WEAPON_FOCUS, doc);
+    expect(hints).toEqual({ missingInput: "Pick a weapon to see the numbers" });
+  });
+
+  it("says a toggled roll feat moves nothing until it is turned on", () => {
+    const { res, hints } = hintsFor(byName(ref.feats, "Power Attack"), fighter());
+    expect(res.blocked).toBe(false);
+    expect(hints).toEqual({
+      noChange: "No standing change: it applies when you turn it on for a roll",
+    });
   });
 });
 

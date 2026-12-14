@@ -8030,6 +8030,15 @@ button.prof-chip.damage-mode-chip {
     padding-bottom: 10px;
   }
 
+  .delta-btn {
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+  }
+
+  button.delta-line {
+    min-height: var(--tap-min);
+  }
+
   .situational-badge {
     min-height: var(--tap-min);
     min-width: var(--tap-min);
