@@ -256,7 +256,7 @@ function FeatLeadsTo({ feat, fx }: { feat: Feat; fx: FeatRenderContext }) {
                   <summary>
                     <span className="feat-leads-to-name">{dependent.name}</span>
                     {dependent.kind === "anyOf" ? (
-                      <span className="feat-leads-to-anyof">or an alternative</span>
+                      <span className="feat-leads-to-anyof">needs this or another feat</span>
                     ) : null}
                     <span className={`feat-leads-to-status is-${status.kind}`}>{status.text}</span>
                   </summary>
