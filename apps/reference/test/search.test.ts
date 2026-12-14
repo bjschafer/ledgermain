@@ -12,12 +12,22 @@ import {
   type SearchFilter,
 } from "../src/model/search.js";
 import {
-  EMPTY_FACETS,
+  featAbilityChoices,
+  featAbilityMinChoices,
+  featBabChoices,
+  featPrereqChoices,
+  featRowFacts,
   keepFacets,
+  optionClassChoices,
+  optionLevelChoices,
+  optionRowFacts,
   spellBasis,
   spellClassChoices,
   spellLevelChoices,
   spellRowLevels,
+  EMPTY_FACETS,
+  type ClassOptionFacets,
+  type FeatFacets,
   type SpellFacets,
 } from "../src/model/searchFacets.js";
 import type { ClassLevel, IndexEntry } from "../src/shared/indexCodec.js";
@@ -208,7 +218,7 @@ describe("searchIndex", () => {
       {
         ...EMPTY_FILTER,
         collection: "feats",
-        facets: { ...EMPTY_FACETS, feats: { type: "Combat" } },
+        facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, type: "Combat" } },
       },
       50,
     );
@@ -236,7 +246,10 @@ describe("searchIndex", () => {
     ];
     const bloodlines = filter({
       collection: "class-options",
-      facets: { ...EMPTY_FACETS, "class-options": { kind: "Sorcerer bloodline" } },
+      facets: {
+        ...EMPTY_FACETS,
+        "class-options": { ...EMPTY_FACETS["class-options"], kind: "Sorcerer bloodline" },
+      },
     });
     expect(searchIndex(options, bloodlines, 50).entries.map((e) => e.name)).toEqual([
       "Aberrant",
@@ -778,7 +791,7 @@ describe("explainEmptyResults", () => {
         ...EMPTY_FILTER,
         query: "power",
         collection: "feats",
-        facets: { ...EMPTY_FACETS, feats: { type: "Metamagic" } },
+        facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, type: "Metamagic" } },
       },
       {},
     );
@@ -1416,5 +1429,474 @@ describe("equipment filter URLs", () => {
       slot: "slotless",
       magic: "mundane",
     });
+  });
+});
+
+function featWith(name: string, facts: IndexEntry["featPrereqs"], facet = "Combat"): IndexEntry {
+  return {
+    ...feat(name),
+    facet,
+    ...(facts === undefined ? {} : { featPrereqs: facts }),
+  };
+}
+
+const FEAT_ROWS: IndexEntry[] = [
+  featWith("Power Attack", {
+    required: [],
+    anyOf: [],
+    bab: 1,
+    abilities: [{ ability: "str", min: 13 }],
+  }),
+  featWith("Cleave", {
+    required: ["power-attack"],
+    anyOf: [],
+    bab: 1,
+    abilities: [{ ability: "str", min: 13 }],
+  }),
+  featWith("Great Cleave", {
+    required: ["power-attack", "cleave"],
+    anyOf: [],
+    bab: 4,
+    abilities: [{ ability: "str", min: 13 }],
+  }),
+  featWith("Improvised Weapon Mastery", {
+    required: [],
+    anyOf: [["catch-off-guard", "throw-anything"]],
+    bab: 8,
+    abilities: [],
+  }),
+  featWith("Catch Off-Guard", undefined),
+  featWith("Throw Anything", undefined),
+  featWith("Weapon Finesse", { required: [], anyOf: [], abilities: [{ ability: "dex", min: 13 }] }),
+  featWith("Two-Weapon Fighting", {
+    required: [],
+    anyOf: [],
+    abilities: [{ ability: "dex", min: 15 }],
+  }),
+  featWith("Dodge", { required: [], anyOf: [], abilities: [{ ability: "dex", min: 13 }] }),
+  featWith("Mobility", {
+    required: ["dodge"],
+    anyOf: [],
+    abilities: [{ ability: "dex", min: 13 }],
+  }),
+  featWith("Combat Expertise", {
+    required: [],
+    anyOf: [],
+    abilities: [{ ability: "int", min: 13 }],
+  }),
+  featWith("Spring Attack", {
+    required: ["dodge", "mobility"],
+    anyOf: [],
+    bab: 4,
+    abilities: [{ ability: "dex", min: 13 }],
+  }),
+  featWith("Whirlwind Attack", {
+    required: ["combat-expertise", "dodge", "mobility", "spring-attack"],
+    anyOf: [],
+    bab: 4,
+    abilities: [
+      { ability: "dex", min: 13 },
+      { ability: "int", min: 13 },
+    ],
+  }),
+  featWith("BAB Zero", { required: [], anyOf: [], bab: 0, abilities: [] }, "General"),
+  featWith("Toughness", undefined, "General"),
+  featWith("Aberrant Tumor", undefined, "General"),
+];
+
+const featsWith = (patch: Partial<FeatFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "feats",
+  facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, ...patch } },
+});
+
+const featNames = (patch: Partial<FeatFacets>): string[] =>
+  searchIndex(FEAT_ROWS, featsWith(patch), 50).entries.map((entry) => entry.name);
+
+const FEAT_NAMES = new Map(FEAT_ROWS.map((entry) => [entry.id, entry.name]));
+
+describe("feat requirement facets", () => {
+  it("filters by a direct prerequisite feat, including alternatives", () => {
+    expect(featNames({ prereq: "power-attack" })).toEqual(["Cleave", "Great Cleave"]);
+    expect(featNames({ prereq: "catch-off-guard" })).toEqual(["Improvised Weapon Mastery"]);
+    expect(featNames({ prereq: "throw-anything" })).toEqual(["Improvised Weapon Mastery"]);
+    expect(featNames({ prereq: "dodge" })).toEqual([
+      "Mobility",
+      "Spring Attack",
+      "Whirlwind Attack",
+    ]);
+    expect(featNames({ prereq: "missing-feat" })).toEqual([]);
+  });
+
+  it("keeps the prerequisite composable with type and text", () => {
+    const found = searchIndex(
+      FEAT_ROWS,
+      { ...featsWith({ prereq: "power-attack", type: "Combat" }), query: "cleave" },
+      50,
+    ).entries;
+    expect(found.map((entry) => entry.name)).toEqual(["Cleave", "Great Cleave"]);
+    expect(
+      searchIndex(FEAT_ROWS, featsWith({ prereq: "power-attack", type: "General" }), 50).total,
+    ).toBe(0);
+  });
+
+  it("matches a recorded BAB minimum at or below the cutoff", () => {
+    expect(featNames({ bab: 0 })).toEqual(["BAB Zero"]);
+    expect(featNames({ bab: 1 })).toEqual(["BAB Zero", "Cleave", "Power Attack"]);
+    expect(featNames({ bab: 4 })).toEqual([
+      "BAB Zero",
+      "Cleave",
+      "Great Cleave",
+      "Power Attack",
+      "Spring Attack",
+      "Whirlwind Attack",
+    ]);
+    expect(featNames({ bab: 100 })).not.toContain("Toughness");
+    expect(featNames({ bab: 100 })).not.toContain("Aberrant Tumor");
+  });
+
+  it("matches a specific ability requirement and its threshold", () => {
+    expect(featNames({ ability: "str", abilityMax: 13 })).toEqual([
+      "Cleave",
+      "Great Cleave",
+      "Power Attack",
+    ]);
+    expect(featNames({ ability: "str", abilityMax: 12 })).toEqual([]);
+    expect(featNames({ ability: "str" })).toEqual(["Cleave", "Great Cleave", "Power Attack"]);
+    expect(featNames({ ability: "dex", abilityMax: 13 })).toEqual([
+      "Dodge",
+      "Mobility",
+      "Spring Attack",
+      "Weapon Finesse",
+      "Whirlwind Attack",
+    ]);
+    expect(featNames({ ability: "dex", abilityMax: 14 })).not.toContain("Two-Weapon Fighting");
+    expect(featNames({ ability: "dex", abilityMax: 15 })).toContain("Two-Weapon Fighting");
+    expect(featNames({ ability: "int", abilityMax: 13 })).toEqual([
+      "Combat Expertise",
+      "Whirlwind Attack",
+    ]);
+    expect(featNames({ ability: "str", abilityMax: 100 })).not.toContain("Toughness");
+  });
+
+  it("names the matching requirement on a row", () => {
+    const cleave = FEAT_ROWS.find((entry) => entry.id === "cleave")!;
+    expect(
+      featRowFacts(cleave, { ...EMPTY_FACETS.feats, prereq: "power-attack" }, FEAT_NAMES),
+    ).toEqual(["needs Power Attack"]);
+    const improvised = FEAT_ROWS.find((entry) => entry.id === "improvised-weapon-mastery")!;
+    expect(
+      featRowFacts(improvised, { ...EMPTY_FACETS.feats, prereq: "catch-off-guard" }, FEAT_NAMES),
+    ).toEqual(["needs one of Catch Off-Guard, Throw Anything"]);
+    const great = FEAT_ROWS.find((entry) => entry.id === "great-cleave")!;
+    expect(
+      featRowFacts(
+        great,
+        { ...EMPTY_FACETS.feats, bab: 4, ability: "str", abilityMax: 13 },
+        FEAT_NAMES,
+      ),
+    ).toEqual(["BAB +4", "Strength 13"]);
+    expect(featRowFacts(cleave, EMPTY_FACETS.feats, FEAT_NAMES)).toEqual([]);
+  });
+
+  it("offers only the feats that are someone's prerequisite", () => {
+    expect(featPrereqChoices(FEAT_ROWS).map((choice) => choice.id)).toEqual([
+      "catch-off-guard",
+      "cleave",
+      "combat-expertise",
+      "dodge",
+      "mobility",
+      "power-attack",
+      "spring-attack",
+      "throw-anything",
+    ]);
+    expect(featBabChoices(FEAT_ROWS)).toEqual([0, 1, 4, 8]);
+    expect(featAbilityChoices(FEAT_ROWS)).toEqual(["str", "dex", "int"]);
+    expect(featAbilityMinChoices(FEAT_ROWS, "dex")).toEqual([13, 15]);
+    expect(featAbilityMinChoices(FEAT_ROWS, null)).toEqual([13, 15]);
+  });
+
+  it("explains which requirement emptied the results and clears only it", () => {
+    const empty = explainEmptyResults(FEAT_ROWS, featsWith({ prereq: "power-attack", bab: 0 }), {});
+    expect(empty.message).toContain("that require Power Attack");
+    expect(empty.message).toContain("base attack minimum of at most +0");
+    const clearBab = empty.actions.find((action) => action.label === "Clear BAB +0");
+    expect(clearBab).toBeDefined();
+    expect(clearBab?.filter.facets.feats).toEqual({
+      ...EMPTY_FACETS.feats,
+      prereq: "power-attack",
+    });
+    expect(searchIndex(FEAT_ROWS, clearBab!.filter, 50).entries.map((entry) => entry.name)).toEqual(
+      ["Cleave", "Great Cleave"],
+    );
+  });
+
+  it("round-trips every feat facet in a fixed order", () => {
+    const filter: SearchFilter = {
+      query: "cleave",
+      collection: "feats",
+      facets: {
+        ...EMPTY_FACETS,
+        feats: { type: "Combat", prereq: "power-attack", bab: 4, ability: "str", abilityMax: 13 },
+      },
+    };
+    const href = searchHref(filter);
+    expect(href).toBe("#/?q=cleave&c=feats&type=Combat&preq=power-attack&bab=4&abil=str&amin=13");
+    expect(parseSearchQuery(href.replace(/^#\/\?/, ""))).toEqual(filter);
+  });
+
+  it("drops a malformed prerequisite, BAB or ability from the URL", () => {
+    expect(parseSearchQuery("c=feats&preq=Bad_ID&bab=-1&abil=nope&amin=13").facets.feats).toEqual(
+      EMPTY_FACETS.feats,
+    );
+    expect(parseSearchQuery("c=feats&abil=str&amin=abc").facets.feats).toMatchObject({
+      ability: "str",
+      abilityMax: null,
+    });
+    expect(parseSearchQuery("c=feats&amin=13").facets.feats.abilityMax).toBeNull();
+  });
+
+  it("clears feat facets on leaving Feats and keeps them while staying", () => {
+    const selection = {
+      type: "Combat",
+      prereq: "power-attack",
+      bab: 4,
+      ability: "str",
+      abilityMax: 13,
+    } as const;
+    const state = featsWith(selection).facets;
+    expect(keepFacets(state, "feats").feats).toEqual(selection);
+    expect(keepFacets(keepFacets(state, "spells"), "feats").feats).toEqual(EMPTY_FACETS.feats);
+    expect(keepFacets(state, null).feats).toEqual(EMPTY_FACETS.feats);
+  });
+});
+
+const OPTION_NAMES: Record<string, string> = {
+  sorcerer: "Sorcerer",
+  cleric: "Cleric",
+  cavalier: "Cavalier",
+  samurai: "Samurai",
+  witch: "Witch",
+  barbarian: "Barbarian",
+  barbarianUnchained: "Barbarian (Unchained)",
+  skald: "Skald",
+};
+
+const OPTION_ROWS: IndexEntry[] = [
+  {
+    id: "aberrant",
+    name: "Aberrant",
+    collection: "class-options",
+    facet: "Sorcerer bloodline",
+    level: -1,
+    optionClasses: ["sorcerer"],
+    optionLevel: 1,
+  },
+  {
+    id: "aberrant",
+    name: "Acidic Ray (Sp)",
+    collection: "class-options",
+    facet: "Sorcerer bloodline: Aberrant · 1st level",
+    level: -1,
+    anchor: "acidic-ray",
+    optionClasses: ["sorcerer"],
+    optionLevel: 1,
+  },
+  {
+    id: "cloud-subdomain",
+    name: "Cloud",
+    collection: "class-options",
+    facet: "Cleric subdomain · Air Domain",
+    level: -1,
+    optionClasses: ["cleric"],
+    optionLevel: 1,
+  },
+  {
+    id: "cloud-subdomain",
+    name: "Thundercloud",
+    collection: "class-options",
+    facet: "Cleric subdomain: Cloud · 8th level",
+    level: -1,
+    anchor: "thundercloud",
+    optionClasses: ["cleric"],
+    optionLevel: 8,
+  },
+  {
+    id: "order-of-the-blossom",
+    name: "Order of the Blossom",
+    collection: "class-options",
+    facet: "Cavalier order",
+    level: -1,
+    optionClasses: ["cavalier", "samurai"],
+    optionLevel: 2,
+  },
+  {
+    id: "cackle",
+    name: "Cackle",
+    collection: "class-options",
+    facet: "Witch hex",
+    level: -1,
+    optionClasses: ["witch"],
+  },
+  {
+    id: "air-domain",
+    name: "Air",
+    collection: "class-options",
+    facet: "Cleric domain",
+    level: -1,
+    optionClasses: ["cleric"],
+    optionLevel: 1,
+  },
+  {
+    id: "abyssal-blood",
+    name: "Abyssal Blood",
+    collection: "class-options",
+    facet: "Rage power",
+    level: -1,
+    optionClasses: ["barbarian", "barbarianUnchained", "skald"],
+    optionLevel: 2,
+  },
+];
+
+const optionsWith = (patch: Partial<ClassOptionFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "class-options",
+  facets: {
+    ...EMPTY_FACETS,
+    "class-options": { ...EMPTY_FACETS["class-options"], ...patch },
+  },
+});
+
+const optionNames = (patch: Partial<ClassOptionFacets>): string[] =>
+  searchIndex(OPTION_ROWS, optionsWith(patch), 50).entries.map((entry) => entry.name);
+
+describe("class-option class and level facets", () => {
+  it("finds an option from each class that can choose it", () => {
+    expect(optionNames({ classTag: "sorcerer" })).toEqual(["Aberrant", "Acidic Ray (Sp)"]);
+    expect(optionNames({ classTag: "cavalier" })).toEqual(["Order of the Blossom"]);
+    expect(optionNames({ classTag: "samurai" })).toEqual(["Order of the Blossom"]);
+    expect(optionNames({ classTag: "skald" })).toEqual(["Abyssal Blood"]);
+    expect(optionNames({ classTag: "wizard" })).toEqual([]);
+  });
+
+  it("ignores recorded levels for ordering unless a level cutoff is active", () => {
+    const unlevelled = OPTION_ROWS.map(({ optionLevel: _level, ...row }) => row);
+    expect(optionNames({})).toEqual(
+      searchIndex(unlevelled, optionsWith({}), 50).entries.map((entry) => entry.name),
+    );
+  });
+
+  it("filters on the lowest recorded level, keeping a later power out", () => {
+    expect(optionNames({ level: 1 })).toEqual(["Aberrant", "Air", "Cloud", "Acidic Ray (Sp)"]);
+    expect(optionNames({ level: 1 })).not.toContain("Thundercloud");
+    expect(optionNames({ level: 8 })).toEqual([
+      "Aberrant",
+      "Air",
+      "Cloud",
+      "Abyssal Blood",
+      "Order of the Blossom",
+      "Acidic Ray (Sp)",
+      "Thundercloud",
+    ]);
+  });
+
+  it("leaves an entry with no recorded level out of a level filter", () => {
+    expect(optionNames({ level: 20 })).not.toContain("Cackle");
+    expect(optionNames({ classTag: "witch" })).toEqual(["Cackle"]);
+  });
+
+  it("combines kind, class and level", () => {
+    expect(optionNames({ kind: "Cleric subdomain", classTag: "cleric", level: 1 })).toEqual([
+      "Cloud",
+    ]);
+    expect(optionNames({ kind: "Cleric subdomain", classTag: "cleric", level: 8 })).toEqual([
+      "Cloud",
+      "Thundercloud",
+    ]);
+    expect(optionNames({ kind: "Cleric domain", classTag: "cleric", level: 1 })).toEqual(["Air"]);
+  });
+
+  it("counts kinds under the chosen class and level without dropping the kind list", () => {
+    const counts = optionKindCounts(OPTION_ROWS, { classTag: "cleric", level: 1 });
+    expect(counts.find((kind) => kind.label === "Cleric subdomain")).toEqual({
+      label: "Cleric subdomain",
+      plural: "Cleric subdomains",
+      count: 1,
+    });
+    expect(counts.find((kind) => kind.label === "Witch hex")?.count).toBe(0);
+    expect(counts.map((kind) => kind.label)).toContain("Witch hex");
+  });
+
+  it("offers only classes owning the chosen kind, with their page counts", () => {
+    expect(optionClassChoices(OPTION_ROWS, "Cavalier order", OPTION_NAMES)).toEqual([
+      { tag: "cavalier", name: "Cavalier", count: 1 },
+      { tag: "samurai", name: "Samurai", count: 1 },
+    ]);
+    expect(optionClassChoices(OPTION_ROWS, "Cleric subdomain", OPTION_NAMES)).toEqual([
+      { tag: "cleric", name: "Cleric", count: 1 },
+    ]);
+    expect(optionLevelChoices(OPTION_ROWS)).toEqual([1, 2, 8]);
+  });
+
+  it("names the owning class and recorded level on a row", () => {
+    const order = OPTION_ROWS.find((entry) => entry.id === "order-of-the-blossom")!;
+    expect(
+      optionRowFacts(order, { kind: null, classTag: "samurai", level: null }, OPTION_NAMES),
+    ).toEqual(["Samurai"]);
+    expect(optionRowFacts(order, { kind: null, classTag: null, level: 2 }, OPTION_NAMES)).toEqual([
+      "Cavalier, Samurai",
+      "level 2",
+    ]);
+    expect(
+      optionRowFacts(order, { kind: null, classTag: null, level: null }, OPTION_NAMES),
+    ).toEqual([]);
+  });
+
+  it("round-trips class and level in a fixed order", () => {
+    const filter: SearchFilter = {
+      query: "",
+      collection: "class-options",
+      facets: {
+        ...EMPTY_FACETS,
+        "class-options": { kind: "Cleric subdomain", classTag: "cleric", level: 8 },
+      },
+    };
+    const href = searchHref(filter);
+    expect(href).toBe("#/?c=class-options&kind=Cleric+subdomain&class=cleric&level=8");
+    expect(parseSearchQuery(href.replace(/^#\/\?/, ""))).toEqual(filter);
+  });
+
+  it("drops a malformed class or level from the URL", () => {
+    expect(
+      parseSearchQuery("c=class-options&class=%3Cb%3E&level=99").facets["class-options"],
+    ).toEqual(EMPTY_FACETS["class-options"]);
+    expect(
+      parseSearchQuery("c=class-options&class=cleric&level=0").facets["class-options"],
+    ).toEqual({ ...EMPTY_FACETS["class-options"], classTag: "cleric" });
+  });
+
+  it("clears class-option facets on leaving the collection", () => {
+    const selection = { kind: "Cleric subdomain", classTag: "cleric", level: 8 } as const;
+    const state = optionsWith(selection).facets;
+    expect(keepFacets(state, "class-options")["class-options"]).toEqual(selection);
+    expect(keepFacets(keepFacets(state, "feats"), "class-options")["class-options"]).toEqual(
+      EMPTY_FACETS["class-options"],
+    );
+    expect(keepFacets(state, null)["class-options"]).toEqual(EMPTY_FACETS["class-options"]);
+  });
+
+  it("names the class and level that hid every option and clears the level", () => {
+    const empty = explainEmptyResults(
+      OPTION_ROWS,
+      optionsWith({ kind: "Cavalier order", classTag: "cavalier", level: 1 }),
+      OPTION_NAMES,
+    );
+    expect(empty.message).toBe(
+      "No class options of the Cavalier order kind for the Cavalier class at or below level 1.",
+    );
+    expect(empty.actions.map((action) => action.label)).toEqual(["Clear level 1", "Clear filters"]);
+    expect(
+      searchIndex(OPTION_ROWS, empty.actions[0]!.filter, 50).entries.map((entry) => entry.name),
+    ).toEqual(["Order of the Blossom"]);
   });
 });

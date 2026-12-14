@@ -420,6 +420,85 @@ code {
   font-size: 0.6875rem;
 }
 
+.feat-prereq-picker {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 210px;
+  max-width: 100%;
+}
+
+.feat-prereq-input {
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.feat-prereq-input:focus {
+  border-color: var(--gold-dim);
+}
+
+.feat-prereq-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 260px;
+  max-width: 90vw;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+
+.feat-prereq-option {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+.feat-prereq-option:hover,
+.feat-prereq-option.is-active {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+
+.feat-prereq-selected {
+  cursor: default;
+}
+
+.feat-prereq-clear {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.feat-prereq-clear:hover {
+  color: var(--ink);
+}
+
 @media (max-width: 640px), (pointer: coarse) {
   .chip {
     justify-content: center;
@@ -429,6 +508,16 @@ code {
 
   .kind-filter {
     min-height: 44px;
+  }
+
+  .feat-prereq-input,
+  .feat-prereq-option,
+  .feat-prereq-clear {
+    min-height: 44px;
+  }
+
+  .feat-prereq-clear {
+    min-width: 44px;
   }
 }
 

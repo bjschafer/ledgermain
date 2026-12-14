@@ -398,3 +398,88 @@ describe("gear row metadata", () => {
     expect(armorProficiency(shield)).toBe("towerShield");
   });
 });
+
+describe("feat prerequisite row metadata", () => {
+  const featRow = (facts: IndexEntry["featPrereqs"]): IndexEntry => ({
+    id: "cleave",
+    name: "Cleave",
+    collection: "feats",
+    facet: "Combat",
+    level: -1,
+    ...(facts ? { featPrereqs: facts } : {}),
+  });
+
+  it("round-trips required feats, alternatives, BAB and abilities", () => {
+    const row = featRow({
+      required: ["power-attack"],
+      anyOf: [["catch-off-guard", "throw-anything"]],
+      bab: 4,
+      abilities: [
+        { ability: "str", min: 13 },
+        { ability: "int", min: 13 },
+      ],
+    });
+    const encoded = encodeIndex(index([row]));
+    expect(encoded.rowMeta).toEqual([
+      "power-attack;catch-off-guard,throw-anything;4;str:13,int:13",
+    ]);
+    expect(decodeIndex(JSON.parse(JSON.stringify(encoded))).entries).toEqual([row]);
+  });
+
+  it("keeps a recorded BAB of zero distinct from no BAB", () => {
+    const zero = featRow({ required: [], anyOf: [], bab: 0, abilities: [] });
+    const none = featRow(undefined);
+    const [decodedZero, decodedNone] = decodeIndex(encodeIndex(index([zero, none]))).entries;
+    expect(decodedZero?.featPrereqs).toEqual({
+      required: [],
+      anyOf: [],
+      bab: 0,
+      abilities: [],
+    });
+    expect(decodedNone?.featPrereqs).toBeUndefined();
+    expect(encodeIndex(index([none])).rowMeta).toEqual([]);
+  });
+
+  it("refuses an id that would break the wire format", () => {
+    expect(() =>
+      encodeIndex(index([featRow({ required: ["a,b"], anyOf: [], abilities: [] })])),
+    ).toThrow("a,b");
+  });
+});
+
+describe("class-option row metadata", () => {
+  const optionRow = (patch: Partial<IndexEntry>): IndexEntry => ({
+    id: "order-of-the-blossom",
+    name: "Order of the Blossom",
+    collection: "class-options",
+    facet: "Cavalier order",
+    level: -1,
+    ...patch,
+  });
+
+  it("round-trips the owning classes and a recorded level", () => {
+    const row = optionRow({ optionClasses: ["cavalier", "samurai"], optionLevel: 2 });
+    const encoded = encodeIndex(index([row]));
+    expect(encoded.rowMeta).toEqual(["cavalier,samurai;2"]);
+    expect(decodeIndex(JSON.parse(JSON.stringify(encoded))).entries).toEqual([row]);
+  });
+
+  it("keeps an unknown level distinct from level 1", () => {
+    const unknown = optionRow({ optionClasses: ["witch"] });
+    const first = optionRow({
+      id: "cackle",
+      name: "Cackle",
+      optionClasses: ["witch"],
+      optionLevel: 1,
+    });
+    const [decodedUnknown, decodedFirst] = decodeIndex(
+      encodeIndex(index([unknown, first])),
+    ).entries;
+    expect(decodedUnknown?.optionLevel).toBeUndefined();
+    expect(decodedFirst?.optionLevel).toBe(1);
+  });
+
+  it("writes no metadata for a row with neither classes nor a level", () => {
+    expect(encodeIndex(index([optionRow({})])).rowMeta).toEqual([]);
+  });
+});

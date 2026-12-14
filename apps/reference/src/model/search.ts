@@ -39,11 +39,15 @@ import { SEARCH_ALIASES, TOKEN_ALIASES, type SearchAlias } from "./searchAliases
 import {
   classDisplayName,
   EMPTY_FACETS,
+  featAbilityName,
   keepFacets,
   matchesFacets,
   monsterSortCr,
+  optionMatchesClassLevel,
   spellSortLevel,
+  type ClassOptionFacets,
   type FacetState,
+  type FeatFacets,
 } from "./searchFacets.js";
 
 export interface SearchFilter {
@@ -343,6 +347,9 @@ interface RankedMatch {
 function sortOrder(entry: IndexEntry, filter: SearchFilter): number {
   if (filter.collection === "spells") return spellSortLevel(entry, filter.facets.spells);
   if (filter.collection === "monsters") return monsterSortCr(entry);
+  if (filter.collection === "class-options" && filter.facets["class-options"].level !== null) {
+    return entry.optionLevel ?? Number.MAX_SAFE_INTEGER;
+  }
   return entry.level;
 }
 
@@ -476,7 +483,11 @@ function priceConstraint(bounds: PriceBounds): string | null {
 }
 
 /** The active facets of `filter` as one sentence fragment, or `null` when none apply. */
-function constraintOf(filter: SearchFilter, classNames: Record<string, string>): string | null {
+function constraintOf(
+  filter: SearchFilter,
+  classNames: Record<string, string>,
+  featNames: ReadonlyMap<string, string>,
+): string | null {
   switch (filter.collection) {
     case "spells": {
       const { class: tag, level, school, time, save } = filter.facets.spells;
@@ -491,14 +502,32 @@ function constraintOf(filter: SearchFilter, classNames: Record<string, string>):
       return parts.length === 0 ? null : parts.join(" ");
     }
     case "feats": {
-      const { type } = filter.facets.feats;
-      return type === null ? null : `with the ${type} type`;
+      const { type, prereq, bab, ability, abilityMax } = filter.facets.feats;
+      const parts: string[] = [];
+      if (type !== null) parts.push(`with the ${type} type`);
+      if (prereq !== null) {
+        parts.push(`that require ${featNames.get(prereq) ?? prereq}`);
+      }
+      if (bab !== null) parts.push(`with a recorded base attack minimum of at most +${bab}`);
+      if (ability !== null) {
+        const name = featAbilityName(ability);
+        parts.push(
+          abilityMax === null
+            ? `that require ${name}`
+            : `whose recorded ${name} minimum is at most ${abilityMax}`,
+        );
+      }
+      return parts.length === 0 ? null : parts.join(" ");
     }
     case "monsters":
       return monsterConstraint(filter.facets.monsters);
     case "class-options": {
-      const { kind } = filter.facets["class-options"];
-      return kind === null ? null : `of the ${kind} kind`;
+      const { kind, classTag, level } = filter.facets["class-options"];
+      const parts: string[] = [];
+      if (kind !== null) parts.push(`of the ${kind} kind`);
+      if (classTag !== null) parts.push(`for the ${classDisplayName(classTag, classNames)} class`);
+      if (level !== null) parts.push(`at or below level ${level}`);
+      return parts.length === 0 ? null : parts.join(" ");
     }
     case "items": {
       const { slot, magic } = filter.facets.items;
@@ -550,6 +579,7 @@ function facetRelaxations(
   entries: readonly IndexEntry[],
   filter: SearchFilter,
   classNames: Record<string, string>,
+  featNames: ReadonlyMap<string, string>,
 ): SearchRelaxation[] {
   const relaxations: SearchRelaxation[] = [];
   const drop = (label: string, next: SearchFilter) => {
@@ -582,10 +612,19 @@ function facetRelaxations(
       break;
     }
     case "feats": {
-      const { type } = filter.facets.feats;
-      if (type !== null) {
-        drop(`Clear ${type}`, { ...filter, facets: { ...filter.facets, feats: { type: null } } });
+      const feats = filter.facets.feats;
+      const clear = (patch: Partial<FeatFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, feats: { ...feats, ...patch } },
+      });
+      if (feats.prereq !== null) {
+        drop(`Clear ${featNames.get(feats.prereq) ?? feats.prereq}`, clear({ prereq: null }));
       }
+      if (feats.bab !== null) drop(`Clear BAB +${feats.bab}`, clear({ bab: null }));
+      if (feats.ability !== null) {
+        drop(`Clear ${featAbilityName(feats.ability)}`, clear({ ability: null, abilityMax: null }));
+      }
+      if (feats.type !== null) drop(`Clear ${feats.type}`, clear({ type: null }));
       break;
     }
     case "monsters": {
@@ -606,13 +645,16 @@ function facetRelaxations(
       break;
     }
     case "class-options": {
-      const { kind } = filter.facets["class-options"];
-      if (kind !== null) {
-        drop(`Clear ${kind}`, {
-          ...filter,
-          facets: { ...filter.facets, "class-options": { kind: null } },
-        });
+      const options = filter.facets["class-options"];
+      const clear = (patch: Partial<ClassOptionFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, "class-options": { ...options, ...patch } },
+      });
+      if (options.kind !== null) drop(`Clear ${options.kind}`, clear({ kind: null }));
+      if (options.classTag !== null) {
+        drop(`Clear ${classDisplayName(options.classTag, classNames)}`, clear({ classTag: null }));
       }
+      if (options.level !== null) drop(`Clear level ${options.level}`, clear({ level: null }));
       break;
     }
     case "items": {
@@ -755,7 +797,13 @@ export function explainEmptyResults(
   const quoted = `“${query}”`;
   const collection = filter.collection;
   const label = collection === null ? null : COLLECTION_LABEL[collection];
-  const constraint = constraintOf(filter, classNames);
+  const featNames = new Map<string, string>();
+  for (const entry of entries) {
+    if (entry.collection === "feats" && entry.anchor === undefined) {
+      featNames.set(entry.id, entry.name);
+    }
+  }
+  const constraint = constraintOf(filter, classNames, featNames);
   const clearFilters: SearchFilter = { ...filter, facets: keepFacets(filter.facets, null) };
   const withClearFilters = (actions: SearchRelaxation[], count: number): SearchRelaxation[] => {
     const best = actions.reduce((most, action) => Math.max(most, action.count ?? 0), 0);
@@ -822,7 +870,10 @@ export function explainEmptyResults(
         constraint === null
           ? `No ${label.toLowerCase()} with these filters.`
           : `No ${label.toLowerCase()} ${constraint}.`,
-      actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
+      actions: withClearFilters(
+        facetRelaxations(entries, filter, classNames, featNames),
+        scoped.length,
+      ),
       suggestion: null,
       hint: null,
     };
@@ -861,7 +912,10 @@ export function explainEmptyResults(
         constraint === null
           ? `No matches in ${label} for ${quoted} with these filters.`
           : `No matches in ${label} for ${quoted} ${constraint}.`,
-      actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
+      actions: withClearFilters(
+        facetRelaxations(entries, filter, classNames, featNames),
+        scoped.length,
+      ),
       suggestion: null,
       hint: null,
     };
@@ -929,20 +983,27 @@ export function featTypeCounts(
   });
 }
 
-/** Every class-option kind some page carries, by plural label, with its page count. */
+/**
+ * Every class-option kind some page carries, by plural label, with its page
+ * count. With `facets`, the counts narrow to the chosen class and level while
+ * the kind list itself stays complete, so the selector never loses an option.
+ */
 export function optionKindCounts(
   entries: readonly IndexEntry[],
+  facets?: Pick<ClassOptionFacets, "classTag" | "level">,
 ): { label: string; plural: string; count: number }[] {
+  const present = new Set<string>();
   const counts = new Map<string, number>();
   for (const entry of entries) {
     if (entry.collection !== "class-options" || entry.anchor !== undefined) continue;
     const kind = optionFacetKind(entry.facet);
+    present.add(kind);
+    if (facets && !optionMatchesClassLevel(entry, facets)) continue;
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
   }
   return Object.values(KIND_INFO)
-    .flatMap(({ label, plural }) => {
-      const count = counts.get(label);
-      return count === undefined ? [] : [{ label, plural, count }];
-    })
+    .flatMap(({ label, plural }) =>
+      present.has(label) ? [{ label, plural, count: counts.get(label) ?? 0 }] : [],
+    )
     .sort((a, b) => a.plural.localeCompare(b.plural));
 }

@@ -105,6 +105,96 @@ export type ClassOptionKind = keyof typeof KINDS;
  */
 export const KIND_INFO: Record<ClassOptionKind, KindInfo> = KINDS;
 
+/**
+ * The classes that can choose each kind. Most kinds belong to one class; a
+ * kind is shared where a class feature grants the same list (barbarian and
+ * skald rage powers, cavalier and samurai orders, summoner eidolon subtypes).
+ * Tags are stable ids from `classes.json`; the UI maps them to printed names.
+ */
+export const KIND_CLASSES: Record<ClassOptionKind, readonly string[]> = {
+  "cleric-domain": ["cleric", "inquisitor"],
+  "cleric-subdomain": ["cleric"],
+  "druid-domain": ["druid"],
+  inquisition: ["inquisitor"],
+  blessing: ["warpriest"],
+  "arcane-school": ["wizard"],
+  "focused-school": ["wizard"],
+  "sorcerer-bloodline": ["sorcerer"],
+  "bloodline-mutation": ["sorcerer"],
+  "bloodrager-bloodline": ["bloodrager"],
+  "oracle-mystery": ["oracle"],
+  "oracle-curse": ["oracle"],
+  "witch-patron": ["witch"],
+  "shaman-spirit": ["shaman"],
+  "medium-spirit": ["medium"],
+  "psychic-discipline": ["psychic"],
+  "cavalier-order": ["cavalier", "samurai"],
+  "eidolon-subtype": ["summoner", "summonerUnchained"],
+  "occultist-implement": ["occultist"],
+  "shifter-aspect": ["shifter"],
+  "alchemist-discovery": ["alchemist"],
+  "arcanist-exploit": ["arcanist"],
+  "witch-hex": ["witch"],
+  "shaman-hex": ["shaman"],
+  "investigator-talent": ["investigator"],
+  "wild-talent": ["kineticist"],
+  "magus-arcana": ["magus"],
+  "bold-stare": ["mesmerist"],
+  "mesmerist-trick": ["mesmerist"],
+  "ki-power": ["monkUnchained"],
+  "style-strike": ["monkUnchained"],
+  "ninja-trick": ["ninja"],
+  "phrenic-amplification": ["psychic"],
+  "rage-power": ["barbarian", "barbarianUnchained", "skald"],
+  "rogue-talent": ["rogue", "rogueUnchained"],
+  "slayer-talent": ["slayer"],
+  "social-talent": ["vigilante"],
+  "vigilante-talent": ["vigilante"],
+};
+
+/** Cavalier orders only a samurai can take; a samurai may take any other order. */
+const SAMURAI_ONLY_ORDERS: Record<string, true> = {
+  "order-of-the-eclipse": true,
+  "order-of-the-songbird": true,
+  "order-of-the-warrior": true,
+  ronin: true,
+};
+
+/** The classes that can choose this page: its kind's, narrowed for samurai-only orders. */
+export function optionClasses(option: Pick<ClassOptionEntry, "id" | "kind">): readonly string[] {
+  return option.kind === "cavalier-order" && option.id in SAMURAI_ONLY_ORDERS
+    ? ["samurai"]
+    : KIND_CLASSES[option.kind];
+}
+
+/** A power's recorded class level; a level-0 grant arrives with the option at 1st. */
+export function sectionLevel(section: OptionSection): number | undefined {
+  return section.level === undefined ? undefined : Math.max(1, section.level);
+}
+
+/** A bold head ending `(Level N)`, stamped as a section or not. */
+const LEVEL_HEAD = /<strong>([^<]{1,80}?)\s*:?\s*<\/strong>/g;
+
+/**
+ * The lowest level any of the option's powers records. Heads left unstamped as
+ * sections (Claws, shared by many bloodlines) still count. A page with no
+ * recorded power level (a hex, a talent) is unknown rather than 1st.
+ */
+export function optionMinimumLevel(
+  option: Pick<ClassOptionEntry, "sections" | "html">,
+): number | undefined {
+  let minimum: number | undefined;
+  const see = (level: number | undefined) => {
+    if (level !== undefined && (minimum === undefined || level < minimum)) minimum = level;
+  };
+  for (const section of option.sections) see(sectionLevel(section));
+  for (const head of option.html.matchAll(LEVEL_HEAD)) {
+    const level = LEVEL_SUFFIX.exec(head[1]!)?.[1];
+    if (level !== undefined) see(Math.max(1, Number(level)));
+  }
+  return minimum;
+}
+
 export interface OptionLink {
   id: string;
   name: string;

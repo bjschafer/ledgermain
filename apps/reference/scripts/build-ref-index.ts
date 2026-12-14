@@ -43,10 +43,14 @@ import { bucketCount, bucketForId } from "../src/shared/bucketing.js";
 import {
   buildClassOptions,
   classOptionFacet,
+  optionClasses,
+  optionMinimumLevel,
   optionSectionFacet,
+  sectionLevel,
   type ClassOptionEntry,
 } from "../src/shared/classOptions.js";
 import type { CollectionId } from "../src/shared/collections.js";
+import { featPrereqFacts } from "../src/shared/featFacets.js";
 import type { EncodedFeatGraph } from "../src/shared/featGraph.js";
 import {
   armorFacet,
@@ -216,7 +220,10 @@ emit<Spell>("spells", spells, spellFacet, (spell, row) => {
   const bits = spellSearchBits(spell);
   if (bits) row.spellBits = bits;
 });
-emit<Feat>("feats", feats.entries, featFacet);
+emit<Feat>("feats", feats.entries, featFacet, (feat, row) => {
+  const facts = featPrereqFacts(feat);
+  if (facts) row.featPrereqs = facts;
+});
 emit<WeaponRef>(
   "weapons",
   readBySlug<WeaponRef>("weapons.json").entries,
@@ -299,12 +306,18 @@ const classOptions = buildClassOptions(
   classOptionDrafts(readCollection),
   readCollection("class-features.json"),
 );
-emit<ClassOptionEntry>("class-options", classOptions, classOptionFacet);
+emit<ClassOptionEntry>("class-options", classOptions, classOptionFacet, (option, row) => {
+  row.optionClasses = [...optionClasses(option)];
+  const level = optionMinimumLevel(option);
+  if (level !== undefined) row.optionLevel = level;
+});
 // Each power is a section row on the page that grants it.
 for (const id of Object.keys(classOptions).sort()) {
   const page = classOptions[id]!;
+  const classes = [...optionClasses(page)];
   for (const section of page.sections) {
     if (section.inherited) continue;
+    const level = sectionLevel(section);
     indexEntries.push({
       id,
       name: section.title,
@@ -312,6 +325,8 @@ for (const id of Object.keys(classOptions).sort()) {
       facet: optionSectionFacet(page, section),
       level: -1,
       anchor: section.id,
+      optionClasses: classes,
+      ...(level === undefined ? {} : { optionLevel: level }),
     });
   }
 }

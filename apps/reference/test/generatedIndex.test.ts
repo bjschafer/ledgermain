@@ -19,18 +19,42 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { EMPTY_FACETS, type SpellFacets } from "../src/model/searchFacets.js";
-import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
+import {
+  EMPTY_FACETS,
+  optionClassChoices,
+  optionLevelChoices,
+  type ClassOptionFacets,
+  type FeatFacets,
+  type SpellFacets,
+} from "../src/model/searchFacets.js";
+import {
+  EMPTY_FILTER,
+  FEAT_TYPES,
+  featTypeCounts,
+  optionKindCounts,
+  searchIndex,
+} from "../src/model/search.js";
 import { SEARCH_ALIASES } from "../src/model/searchAliases.js";
 import { formatCastingTime, formatSpellSave } from "../src/model/spellStats.js";
 import { summonMonsterIds } from "../src/model/summonLists.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
-import type { ClassOptionEntry } from "../src/shared/classOptions.js";
+import {
+  optionClasses,
+  optionMinimumLevel,
+  sectionLevel,
+  type ClassOptionEntry,
+} from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
+import { featPrereqFacts } from "../src/shared/featFacets.js";
 import { decodeFeatGraph, type EncodedFeatGraph } from "../src/shared/featGraph.js";
-import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
+import {
+  decodeIndex,
+  type EncodedIndex,
+  type IndexEntry,
+  type RefIndex,
+} from "../src/shared/indexCodec.js";
 import {
   armorProficiency,
   armorSlot,
@@ -384,7 +408,7 @@ describe("generated index", () => {
         ...EMPTY_FILTER,
         query: "power attack",
         collection: "feats",
-        facets: { ...EMPTY_FACETS, feats: { type: "Combat" } },
+        facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, type: "Combat" } },
       },
       5,
     );
@@ -942,5 +966,241 @@ describe("summon summaries payload", () => {
     expect(summonPayload.summaries.spider_giant_spider!.capabilities).toContain("climb");
     expect(summonPayload.summaries.ant_giant_ant!.capabilities).toContain("grab");
     expect(summonPayload.summaries.dog!.capabilities).toContain("scent");
+  });
+});
+
+describe("feat requirement facets on the real catalog", () => {
+  const feats = (patch: Partial<FeatFacets>, query = "") =>
+    searchIndex(
+      index.entries,
+      {
+        ...EMPTY_FILTER,
+        query,
+        collection: "feats",
+        facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, ...patch } },
+      },
+      5000,
+    ).entries;
+
+  it("carries every structured prerequisite a feat shard records", () => {
+    const rows = pages().filter((entry) => entry.collection === "feats");
+    for (const entry of rows) {
+      const raw = readEntry<Feat>("feats", entry.id)!;
+      expect(entry.featPrereqs, entry.id).toEqual(featPrereqFacts(raw) ?? undefined);
+    }
+    expect(rows.filter((entry) => entry.featPrereqs !== undefined).length).toBeGreaterThan(1000);
+  });
+
+  it("finds the feats that require Power Attack", () => {
+    const found = feats({ prereq: "power-attack" });
+    const ids = found.map((entry) => entry.id);
+    expect(ids).toContain("cleave");
+    expect(ids).toContain("improved-sunder");
+    for (const entry of found) {
+      const facts = entry.featPrereqs!;
+      expect(
+        facts.required.includes("power-attack") ||
+          facts.anyOf.some((group) => group.includes("power-attack")),
+        entry.id,
+      ).toBe(true);
+    }
+  });
+
+  it("matches either alternative in an any-one group", () => {
+    for (const id of ["catch-off-guard", "throw-anything"]) {
+      expect(
+        feats({ prereq: id }).map((entry) => entry.id),
+        id,
+      ).toContain("improvised-weapon-mastery");
+    }
+  });
+
+  it("matches a recorded BAB minimum at or below the boundary", () => {
+    const atOne = feats({ bab: 1 }).map((entry) => entry.id);
+    expect(atOne).toContain("cleave");
+    expect(atOne).not.toContain("great-cleave");
+    const atFour = feats({ bab: 4 });
+    expect(atFour.map((entry) => entry.id)).toContain("great-cleave");
+    for (const entry of atFour) {
+      expect(entry.featPrereqs?.bab, entry.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it("matches one of several ability requirements and its threshold", () => {
+    const strength = feats({ ability: "str", abilityMax: 13 }).map((entry) => entry.id);
+    expect(strength).toContain("cleave");
+    expect(strength).not.toContain("two-weapon-fighting");
+    const dexterity = feats({ ability: "dex", abilityMax: 14 }).map((entry) => entry.id);
+    expect(dexterity).not.toContain("two-weapon-fighting");
+    expect(feats({ ability: "dex", abilityMax: 15 }).map((entry) => entry.id)).toContain(
+      "two-weapon-fighting",
+    );
+    // Whirlwind Attack records both Dexterity 13 and Intelligence 13.
+    expect(feats({ ability: "dex", abilityMax: 13 }).map((entry) => entry.id)).toContain(
+      "whirlwind-attack",
+    );
+    expect(feats({ ability: "int", abilityMax: 13 }).map((entry) => entry.id)).toContain(
+      "whirlwind-attack",
+    );
+  });
+
+  it("never matches a requirement recorded only in prose", () => {
+    // Aberrant Tumor's shard states "Aberrant bloodline." and carries no structured facts.
+    const tumor = pages().find(
+      (entry) => entry.collection === "feats" && entry.id === "aberrant-tumor",
+    );
+    expect(tumor?.featPrereqs).toBeUndefined();
+    expect(feats({ bab: 17 }).map((entry) => entry.id)).not.toContain("aberrant-tumor");
+    expect(feats({ ability: "str", abilityMax: 30 }).map((entry) => entry.id)).not.toContain(
+      "aberrant-tumor",
+    );
+  });
+
+  it("combines the requirement filters with a name", () => {
+    expect(
+      feats({ prereq: "power-attack", bab: 1, ability: "str", abilityMax: 13 }, "cleave").map(
+        (entry) => entry.id,
+      ),
+    ).toEqual(["cleave"]);
+  });
+});
+
+describe("class-option class and level facets on the real catalog", () => {
+  const options = (patch: Partial<ClassOptionFacets>) =>
+    searchIndex(
+      index.entries,
+      {
+        ...EMPTY_FILTER,
+        collection: "class-options",
+        facets: {
+          ...EMPTY_FACETS,
+          "class-options": { ...EMPTY_FACETS["class-options"], ...patch },
+        },
+      },
+      5000,
+    ).entries;
+
+  it("carries the owning classes and recorded level on every row", () => {
+    for (const entry of index.entries.filter((row) => row.collection === "class-options")) {
+      const page = readEntry<ClassOptionEntry>("class-options", entry.id)!;
+      expect(entry.optionClasses, entry.id).toEqual([...optionClasses(page)]);
+      if (entry.anchor === undefined) {
+        expect(entry.optionLevel, entry.id).toBe(optionMinimumLevel(page));
+      } else {
+        const section = page.sections.find((candidate) => candidate.id === entry.anchor);
+        expect(entry.optionLevel, entry.id).toBe(
+          section === undefined ? undefined : sectionLevel(section),
+        );
+      }
+      for (const tag of entry.optionClasses ?? []) {
+        expect(index.classNames[tag], `${entry.id} ${tag}`).toBeDefined();
+      }
+    }
+  });
+
+  it("finds a class's own options and no other class's", () => {
+    const sorcerer = options({ classTag: "sorcerer" }).map((entry) => entry.id);
+    expect(sorcerer).toContain("aberrant-sorcerer-bloodline");
+    expect(sorcerer).not.toContain("air-domain");
+    const wizard = options({ classTag: "wizard" }).map((entry) => entry.id);
+    expect(wizard).toContain("abjuration-school");
+    expect(wizard).not.toContain("aberrant-sorcerer-bloodline");
+  });
+
+  it("finds a shared option from each applicable class", () => {
+    for (const classTag of ["cavalier", "samurai"]) {
+      expect(
+        options({ classTag }).map((entry) => entry.id),
+        classTag,
+      ).toContain("order-of-the-asp");
+    }
+    for (const classTag of ["barbarian", "barbarianUnchained", "skald"]) {
+      expect(
+        options({ classTag }).map((entry) => entry.id),
+        classTag,
+      ).toContain("abyssal-blood");
+    }
+  });
+
+  it("keeps samurai-only orders away from cavaliers", () => {
+    const cavalier = options({ classTag: "cavalier" }).map((entry) => entry.id);
+    const samurai = options({ classTag: "samurai" }).map((entry) => entry.id);
+    for (const id of [
+      "ronin",
+      "order-of-the-warrior",
+      "order-of-the-eclipse",
+      "order-of-the-songbird",
+    ]) {
+      expect(samurai, id).toContain(id);
+      expect(cavalier, id).not.toContain(id);
+    }
+  });
+
+  it("offers cleric domains to inquisitors but not cleric subdomains", () => {
+    const inquisitor = options({ classTag: "inquisitor" }).map((entry) => entry.id);
+    expect(inquisitor).toContain("air-domain");
+    expect(inquisitor).toContain("anger");
+    expect(inquisitor).not.toContain("cloud-subdomain");
+  });
+
+  it("reads a page's level from powers left unstamped as sections", () => {
+    const abyssal = pages().find(
+      (entry) => entry.collection === "class-options" && entry.id === "abyssal-sorcerer-bloodline",
+    );
+    expect(abyssal?.optionLevel).toBe(1);
+    expect(options({ kind: "Sorcerer bloodline", level: 1 }).map((entry) => entry.id)).toContain(
+      "abyssal-sorcerer-bloodline",
+    );
+  });
+
+  it("finds cavalier orders at their first recorded power level", () => {
+    const orders = options({ kind: "Cavalier order", classTag: "cavalier", level: 2 });
+    expect(orders.map((entry) => entry.id)).toContain("order-of-the-dragon");
+  });
+
+  it("keeps a later power's own level instead of the page's lower one", () => {
+    const key = (entry: IndexEntry) => `${entry.id}#${entry.anchor ?? ""}`;
+    const levelOne = options({ classTag: "cleric", level: 1 }).map(key);
+    expect(levelOne).toContain("cloud-subdomain#");
+    expect(levelOne).not.toContain("cloud-subdomain#thundercloud");
+    const levelEight = options({ classTag: "cleric", level: 8 }).map(key);
+    expect(levelEight).toContain("cloud-subdomain#thundercloud");
+  });
+
+  it("leaves an entry with no recorded level out of a level filter", () => {
+    const cackle = pages().find(
+      (entry) => entry.collection === "class-options" && entry.id === "cackle",
+    );
+    expect(cackle?.optionLevel).toBeUndefined();
+    expect(options({ level: 20 }).map((entry) => entry.id)).not.toContain("cackle");
+    expect(options({ classTag: "witch" }).map((entry) => entry.id)).toContain("cackle");
+  });
+
+  it("combines kind, class and level", () => {
+    const rows = options({ kind: "Cleric subdomain", classTag: "cleric", level: 1 });
+    const combined = rows.map((entry) => `${entry.id}#${entry.anchor ?? ""}`);
+    expect(combined).toContain("cloud-subdomain#");
+    expect(combined).not.toContain("cloud-subdomain#thundercloud");
+    for (const entry of rows) {
+      expect(entry.facet.startsWith("Cleric subdomain"), entry.id).toBe(true);
+      expect(entry.optionLevel, entry.id).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("counts kinds under the chosen class and level without losing the kind list", () => {
+    const counts = optionKindCounts(index.entries, { classTag: "cleric", level: 1 });
+    expect(counts.find((kind) => kind.label === "Cleric subdomain")?.count).toBeGreaterThan(0);
+    expect(counts.find((kind) => kind.label === "Witch hex")?.count).toBe(0);
+    expect(counts.map((kind) => kind.label)).toContain("Witch hex");
+  });
+
+  it("offers every class that owns a kind, with page counts", () => {
+    const orders = optionClassChoices(index.entries, "Cavalier order", index.classNames);
+    expect(orders.map((choice) => choice.tag)).toEqual(["cavalier", "samurai"]);
+    for (const choice of orders) expect(choice.count).toBeGreaterThan(0);
+    expect(optionLevelChoices(index.entries)).toEqual(
+      [...optionLevelChoices(index.entries)].sort((a, b) => a - b),
+    );
+    expect(optionLevelChoices(index.entries)).toContain(8);
   });
 });

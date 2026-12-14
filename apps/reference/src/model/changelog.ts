@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-feat-and-class-option-filters",
+    date: "2026-12-13",
+    title: "Filter feats by their requirements",
+    note: "Find feats that require Power Attack or an alternative, or fit a base attack or ability minimum, alongside type and name. Class options narrow to a class and the level recorded for them.",
+  },
+  {
     id: "2026-12-13-summon-compare",
     date: "2026-12-13",
     title: "Compare summons at a glance",

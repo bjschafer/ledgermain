@@ -10,6 +10,11 @@ import { optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import {
+  FEAT_ABILITY_IDS,
+  FEAT_ABILITY_LABEL,
+  type FeatPrereqFacts,
+} from "../shared/featFacets.js";
+import {
   armorFacetMatches,
   type ArmorFacets,
   itemFacetMatches,
@@ -35,11 +40,23 @@ export interface SpellFacets extends SpellActionFacets {
 export interface FeatFacets {
   /** One of `FEAT_TYPES`. */
   type: string | null;
+  /** A feat id that must be a direct prerequisite, required or one of the alternatives. */
+  prereq: string | null;
+  /** The highest recorded base attack minimum to include, inclusive. */
+  bab: number | null;
+  /** An ability id (`str`, `dex`, …) whose recorded minimum must be at most `abilityMax`. */
+  ability: string | null;
+  /** The highest recorded minimum for `ability` to include, inclusive. */
+  abilityMax: number | null;
 }
 
 export interface ClassOptionFacets {
   /** A class-option kind label. */
   kind: string | null;
+  /** A class tag that must own the option. */
+  classTag: string | null;
+  /** The highest recorded minimum level to include, inclusive. */
+  level: number | null;
 }
 
 /** Only collections with a filterable dimension appear here. */
@@ -55,9 +72,9 @@ export interface FacetState {
 
 export const EMPTY_FACETS: FacetState = {
   spells: { class: null, level: null, school: null, time: null, save: null },
-  feats: { type: null },
+  feats: { type: null, prereq: null, bab: null, ability: null, abilityMax: null },
   monsters: { crMin: null, crMax: null, type: null, size: null, environment: null },
-  "class-options": { kind: null },
+  "class-options": { kind: null, classTag: null, level: null },
   items: { min: null, max: null, slot: null, magic: null },
   weapons: { min: null, max: null, proficiency: null, category: null },
   armors: { min: null, max: null, slot: null, proficiency: null },
@@ -87,14 +104,11 @@ export function matchesFacets(
     case "spells":
       return matchesSpell(entry, facets.spells);
     case "feats":
-      return facets.feats.type === null || featFacetTags(entry.facet).includes(facets.feats.type);
+      return matchesFeat(entry, facets.feats);
     case "monsters":
       return monsterFacetMatches(entry.monsterBits ?? 0, facets.monsters);
     case "class-options":
-      return (
-        facets["class-options"].kind === null ||
-        optionFacetKind(entry.facet) === facets["class-options"].kind
-      );
+      return matchesOption(entry, facets["class-options"]);
     case "items":
       return itemFacetMatches(entry.itemBits ?? 0, facets.items);
     case "weapons":
@@ -127,6 +141,203 @@ function matchesSpell(entry: IndexEntry, facets: SpellFacets): boolean {
     return entry.classLevels.some(([, listed]) => listed === level);
   }
   return entry.level === level;
+}
+
+/** How `id` satisfies a feat's prerequisites, or `null` when it does not. */
+function featRequires(facts: FeatPrereqFacts | undefined, id: string): "required" | "anyOf" | null {
+  if (!facts) return null;
+  if (facts.required.includes(id)) return "required";
+  return facts.anyOf.some((group) => group.includes(id)) ? "anyOf" : null;
+}
+
+/** Type, direct prerequisite feat, recorded BAB minimum and recorded ability minimum. */
+function matchesFeat(entry: IndexEntry, facets: FeatFacets): boolean {
+  if (facets.type !== null && !featFacetTags(entry.facet).includes(facets.type)) return false;
+  const facts = entry.featPrereqs;
+  if (facets.prereq !== null && featRequires(facts, facets.prereq) === null) return false;
+  if (facets.bab !== null && (facts?.bab === undefined || facts.bab > facets.bab)) return false;
+  if (facets.ability !== null) {
+    const requirement = facts?.abilities.find(({ ability }) => ability === facets.ability);
+    if (!requirement) return false;
+    if (facets.abilityMax !== null && requirement.min > facets.abilityMax) return false;
+  }
+  return true;
+}
+
+/** Whether a class-option row belongs to `facets.classTag` and records a level at or below the cutoff. */
+export function optionMatchesClassLevel(
+  entry: IndexEntry,
+  facets: Pick<ClassOptionFacets, "classTag" | "level">,
+): boolean {
+  if (facets.classTag !== null && !(entry.optionClasses ?? []).includes(facets.classTag)) {
+    return false;
+  }
+  if (facets.level !== null) {
+    if (entry.optionLevel === undefined || entry.optionLevel > facets.level) return false;
+  }
+  return true;
+}
+
+function matchesOption(entry: IndexEntry, facets: ClassOptionFacets): boolean {
+  if (facets.kind !== null && optionFacetKind(entry.facet) !== facets.kind) return false;
+  return optionMatchesClassLevel(entry, facets);
+}
+
+/** A feat that some other feat names as a direct prerequisite. */
+export interface FeatPrereqChoice {
+  id: string;
+  name: string;
+}
+
+/** Every feat some feat names as a prerequisite, required or alternative, ordered by name. */
+export function featPrereqChoices(entries: readonly IndexEntry[]): FeatPrereqChoice[] {
+  const names = new Map<string, string>();
+  for (const entry of entries) {
+    if (entry.collection === "feats" && entry.anchor === undefined) names.set(entry.id, entry.name);
+  }
+  const ids = new Set<string>();
+  for (const entry of entries) {
+    if (entry.collection !== "feats") continue;
+    for (const id of entry.featPrereqs?.required ?? []) ids.add(id);
+    for (const group of entry.featPrereqs?.anyOf ?? []) {
+      for (const id of group) ids.add(id);
+    }
+  }
+  return [...ids]
+    .flatMap((id) => {
+      const name = names.get(id);
+      return name === undefined ? [] : [{ id, name }];
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Every recorded base attack minimum, ascending. A recorded zero is a value like any other. */
+export function featBabChoices(entries: readonly IndexEntry[]): number[] {
+  const values = new Set<number>();
+  for (const entry of entries) {
+    if (entry.collection === "feats" && entry.featPrereqs?.bab !== undefined) {
+      values.add(entry.featPrereqs.bab);
+    }
+  }
+  return [...values].sort((a, b) => a - b);
+}
+
+/** Every ability some feat records a minimum for, in the panel's fixed order. */
+export function featAbilityChoices(entries: readonly IndexEntry[]): string[] {
+  const values = new Set<string>();
+  for (const entry of entries) {
+    if (entry.collection !== "feats") continue;
+    for (const { ability } of entry.featPrereqs?.abilities ?? []) values.add(ability);
+  }
+  return FEAT_ABILITY_IDS.filter((ability) => values.has(ability));
+}
+
+/** Every recorded minimum for `ability`, or for any ability when it is `null`, ascending. */
+export function featAbilityMinChoices(
+  entries: readonly IndexEntry[],
+  ability: string | null,
+): number[] {
+  const values = new Set<number>();
+  for (const entry of entries) {
+    if (entry.collection !== "feats") continue;
+    for (const requirement of entry.featPrereqs?.abilities ?? []) {
+      if (ability === null || requirement.ability === ability) values.add(requirement.min);
+    }
+  }
+  return [...values].sort((a, b) => a - b);
+}
+
+/** The player-facing name of an ability id. */
+export function featAbilityName(ability: string): string {
+  return FEAT_ABILITY_LABEL[ability as keyof typeof FEAT_ABILITY_LABEL] ?? ability;
+}
+
+/** A class that owns at least one page of the selected kind, with its page count. */
+export interface OptionClassChoice {
+  tag: string;
+  name: string;
+  count: number;
+}
+
+/** Every class owning a page of `kind` (or of any kind when `null`), ordered by name. */
+export function optionClassChoices(
+  entries: readonly IndexEntry[],
+  kind: string | null,
+  classNames: Record<string, string>,
+): OptionClassChoice[] {
+  const counts = new Map<string, number>();
+  for (const entry of entries) {
+    if (entry.collection !== "class-options" || entry.anchor !== undefined) continue;
+    if (kind !== null && optionFacetKind(entry.facet) !== kind) continue;
+    for (const tag of entry.optionClasses ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+  return [...counts]
+    .map(([tag, count]) => ({ tag, name: classDisplayName(tag, classNames), count }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Every recorded class-option level, ascending. Pages and powers both count. */
+export function optionLevelChoices(entries: readonly IndexEntry[]): number[] {
+  const values = new Set<number>();
+  for (const entry of entries) {
+    if (entry.collection === "class-options" && entry.optionLevel !== undefined) {
+      values.add(entry.optionLevel);
+    }
+  }
+  return [...values].sort((a, b) => a - b);
+}
+
+/** The requirement facts a feat row shows while a structured feat filter is active. */
+export function featRowFacts(
+  entry: IndexEntry,
+  facets: FeatFacets,
+  names: ReadonlyMap<string, string>,
+): string[] {
+  if (facets.prereq === null && facets.bab === null && facets.ability === null) return [];
+  const facts = entry.featPrereqs;
+  const parts: string[] = [];
+  if (facets.prereq !== null) {
+    const relation = featRequires(facts, facets.prereq);
+    const name = names.get(facets.prereq) ?? facets.prereq;
+    if (relation === "required") parts.push(`needs ${name}`);
+    else if (relation === "anyOf") {
+      const group = facts?.anyOf.find((members) => members.includes(facets.prereq!)) ?? [];
+      parts.push(
+        group.length > 1
+          ? `needs one of ${group.map((id) => names.get(id) ?? id).join(", ")}`
+          : `needs ${name}`,
+      );
+    }
+  }
+  if (facets.bab !== null && facts?.bab !== undefined) parts.push(`BAB +${facts.bab}`);
+  if (facets.ability !== null) {
+    const requirement = facts?.abilities.find(({ ability }) => ability === facets.ability);
+    if (requirement) parts.push(`${featAbilityName(requirement.ability)} ${requirement.min}`);
+  }
+  return parts;
+}
+
+/** The class names and recorded level a class-option row shows while either filter is active. */
+export function optionRowFacts(
+  entry: IndexEntry,
+  facets: ClassOptionFacets,
+  classNames: Record<string, string>,
+): string[] {
+  if (facets.classTag === null && facets.level === null) return [];
+  const parts: string[] = [];
+  if (facets.classTag !== null) {
+    parts.push(classDisplayName(facets.classTag, classNames));
+  } else {
+    const names = (entry.optionClasses ?? []).map((tag) => classDisplayName(tag, classNames));
+    if (names.length > 2) parts.push(`${names.slice(0, 2).join(", ")} +${names.length - 2}`);
+    else if (names.length > 0) parts.push(names.join(", "));
+  }
+  if (facets.level !== null) {
+    parts.push(
+      entry.optionLevel === undefined ? "level not recorded" : `level ${entry.optionLevel}`,
+    );
+  }
+  return parts;
 }
 
 /** The level a spell row sorts by: the chosen class's, else the chosen level, else its general one. */

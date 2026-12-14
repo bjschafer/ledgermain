@@ -308,7 +308,7 @@ describe("search route", () => {
       {
         query: "",
         collection: "feats" as const,
-        facets: { ...EMPTY_FACETS, feats: { type: "Item Creation" } },
+        facets: { ...EMPTY_FACETS, feats: { ...EMPTY_FACETS.feats, type: "Item Creation" } },
       },
       {
         query: "undead",
@@ -327,7 +327,10 @@ describe("search route", () => {
       {
         query: "#/summon?x=1",
         collection: "class-options" as const,
-        facets: { ...EMPTY_FACETS, "class-options": { kind: "Rage Power" } },
+        facets: {
+          ...EMPTY_FACETS,
+          "class-options": { ...EMPTY_FACETS["class-options"], kind: "Rage Power" },
+        },
       },
     ];
     for (const filter of filters) expect(filterOf(searchHref(filter))).toEqual(filter);
@@ -369,7 +372,7 @@ describe("search route", () => {
         .facets,
     ).toEqual({
       ...EMPTY_FACETS,
-      feats: { type: "Combat" },
+      feats: { ...EMPTY_FACETS.feats, type: "Combat" },
     });
     expect(filterOf("#/?level=3&class=wizard&school=evo&time=swift&save=will").facets).toEqual(
       EMPTY_FACETS,
@@ -387,7 +390,13 @@ describe("search route", () => {
 
   it("clears facet values the loaded index does not know", () => {
     const stale = parseSearchQuery("c=spells&class=gone&level=2");
-    const known = { classTags: ["wizard"], optionKinds: ["Rage Power"], itemSlots: ["ring"] };
+    const known = {
+      classTags: ["wizard"],
+      optionKinds: ["Rage Power"],
+      itemSlots: ["ring"],
+      optionClasses: [],
+      featPrereqs: [],
+    };
     expect(reconcileFilter(stale, known).facets.spells).toEqual({
       ...EMPTY_FACETS.spells,
       level: 2,
@@ -396,6 +405,29 @@ describe("search route", () => {
     expect(reconcileFilter(fresh, known)).toBe(fresh);
     const kind = parseSearchQuery("c=class-options&kind=Gone");
     expect(reconcileFilter(kind, known).facets["class-options"].kind).toBeNull();
+  });
+
+  it("clears a stale prerequisite and a class that cannot own the chosen kind", () => {
+    const known = {
+      classTags: [],
+      optionKinds: ["Cavalier order"],
+      itemSlots: [],
+      optionClasses: ["cavalier", "samurai"],
+      featPrereqs: ["power-attack"],
+    };
+    const stalePrereq = parseSearchQuery("c=feats&preq=gone&bab=4");
+    expect(reconcileFilter(stalePrereq, known).facets.feats).toEqual({
+      ...EMPTY_FACETS.feats,
+      bab: 4,
+    });
+    const staleClass = parseSearchQuery("c=class-options&kind=Cavalier+order&class=witch&level=2");
+    expect(reconcileFilter(staleClass, known).facets["class-options"]).toEqual({
+      ...EMPTY_FACETS["class-options"],
+      kind: "Cavalier order",
+      level: 2,
+    });
+    const fresh = parseSearchQuery("c=feats&preq=power-attack&bab=4");
+    expect(reconcileFilter(fresh, known)).toBe(fresh);
   });
 
   it("leaves detail section links and summon routes alone", () => {

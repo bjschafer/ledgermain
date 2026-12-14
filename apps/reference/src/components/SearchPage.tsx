@@ -17,6 +17,7 @@ import {
   countByCollection,
   explainEmptyResults,
   featTypeCounts,
+  matchRank,
   optionKindCounts,
   RESULT_PAGE,
   searchIndex,
@@ -26,12 +27,25 @@ import {
 import { readSnapshot, rowKey } from "../model/searchHistory.js";
 import { reconcileFilter, searchHref } from "../model/searchUrl.js";
 import {
+  classDisplayName,
+  featAbilityChoices,
+  featAbilityMinChoices,
+  featAbilityName,
+  featBabChoices,
+  featPrereqChoices,
+  featRowFacts,
   keepFacets,
+  optionClassChoices,
+  optionLevelChoices,
+  optionRowFacts,
   spellBasis,
   spellClassChoices,
   spellLevelChoices,
   spellRowLevels,
   EMPTY_FACETS,
+  type ClassOptionFacets,
+  type FeatFacets,
+  type FeatPrereqChoice,
   type SpellFacets,
 } from "../model/searchFacets.js";
 import {
@@ -86,6 +100,8 @@ import { facetId, saveFact, SPELL_ACTION_FILTERS, spellFacetLabel } from "../sha
 import { SavedStrip } from "./SavedStrip.js";
 
 const EMPTY_SPELL_FACETS = EMPTY_FACETS.spells;
+const EMPTY_FEAT_FACETS = EMPTY_FACETS.feats;
+const EMPTY_OPTION_FACETS = EMPTY_FACETS["class-options"];
 const PHONE_QUERY = "(max-width: 640px)";
 
 /** Marks the history entry a recovery link opens so its first result takes focus. */
@@ -241,6 +257,153 @@ function PriceBoundsRow({
   );
 }
 
+/**
+ * A typeahead limited to feats some feat actually requires. The URL holds the
+ * chosen feat's id, so a picked name stays stable across a rename.
+ */
+function FeatPrereqPicker({
+  choices,
+  value,
+  onChange,
+}: {
+  choices: readonly FeatPrereqChoice[];
+  value: string | null;
+  onChange: (id: string | null) => void;
+}) {
+  const [text, setText] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const clearRef = useRef<HTMLButtonElement>(null);
+  // Which control takes focus once the chip or the input has swapped in.
+  const focusNext = useRef<"input" | "clear" | null>(null);
+  const listId = useId();
+  const selected = value === null ? undefined : choices.find((choice) => choice.id === value);
+  const matches =
+    text.trim() === ""
+      ? []
+      : choices
+          .map((choice) => ({ choice, rank: matchRank(choice.name, text) }))
+          .filter(({ rank }) => rank >= 0)
+          .sort((a, b) => a.rank - b.rank || a.choice.name.localeCompare(b.choice.name))
+          .slice(0, 8)
+          .map(({ choice }) => choice);
+  const expanded = open && matches.length > 0;
+  const optionId = (i: number) => `${listId}-${i}`;
+
+  useLayoutEffect(() => {
+    const target = focusNext.current;
+    focusNext.current = null;
+    if (target === "clear") clearRef.current?.focus();
+    else if (target === "input") inputRef.current?.focus();
+  }, [selected]);
+
+  const pick = (choice: FeatPrereqChoice) => {
+    focusNext.current = "clear";
+    onChange(choice.id);
+    setText("");
+    setOpen(false);
+  };
+
+  if (selected !== undefined) {
+    return (
+      <span className="chip is-small feat-prereq-selected">
+        Needs {selected.name}
+        <button
+          ref={clearRef}
+          type="button"
+          className="feat-prereq-clear"
+          aria-label={`Clear prerequisite ${selected.name}`}
+          onClick={() => {
+            focusNext.current = "input";
+            onChange(null);
+          }}
+        >
+          ×
+        </button>
+      </span>
+    );
+  }
+
+  return (
+    <div className="feat-prereq-picker">
+      <input
+        ref={inputRef}
+        className="feat-prereq-input"
+        type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded={expanded}
+        aria-controls={expanded ? listId : undefined}
+        aria-activedescendant={expanded ? optionId(active) : undefined}
+        placeholder="Prerequisite feat"
+        aria-label="Filter by prerequisite feat"
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setActive(0);
+          setOpen(true);
+        }}
+        onBlur={() => {
+          setText("");
+          setOpen(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return;
+          if (e.key === "Escape") {
+            // The filters panel closes on Escape; this one closes the list, then clears the text.
+            if (expanded) {
+              e.preventDefault();
+              e.stopPropagation();
+              setOpen(false);
+            } else if (text !== "") {
+              e.preventDefault();
+              e.stopPropagation();
+              setText("");
+            }
+          } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (matches.length === 0) return;
+            e.preventDefault();
+            if (!open) setOpen(true);
+            else {
+              const step = e.key === "ArrowDown" ? 1 : -1;
+              setActive((current) => Math.min(Math.max(current + step, 0), matches.length - 1));
+            }
+          } else if (e.key === "Enter" && expanded) {
+            e.preventDefault();
+            const choice = matches[active];
+            if (choice !== undefined) pick(choice);
+          }
+        }}
+      />
+      {expanded && (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label="Prerequisite feats"
+          className="feat-prereq-options"
+        >
+          {matches.map((choice, i) => (
+            // oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- the combobox input handles the keys
+            <div
+              key={choice.id}
+              id={optionId(i)}
+              role="option"
+              aria-selected={i === active}
+              className={i === active ? "feat-prereq-option is-active" : "feat-prereq-option"}
+              // Keeps focus in the input so a tap picks without relying on blur order.
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => pick(choice)}
+            >
+              {choice.name}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
   const { setFilter, saveSnapshot } = search;
   const firstResultRef = useRef<HTMLAnchorElement>(null);
@@ -251,6 +414,28 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
   const optionKinds = useMemo(() => optionKindCounts(index.entries), [index]);
   const itemSlots = useMemo(() => itemSlotCounts(index.entries), [index]);
+  const featPrereqs = useMemo(() => featPrereqChoices(index.entries), [index]);
+  const featBabs = useMemo(() => featBabChoices(index.entries), [index]);
+  const featAbilities = useMemo(() => featAbilityChoices(index.entries), [index]);
+  const featNames = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const entry of index.entries) {
+      if (entry.collection === "feats" && entry.anchor === undefined) {
+        names.set(entry.id, entry.name);
+      }
+    }
+    return names;
+  }, [index]);
+  const requestedKind = search.filter.facets["class-options"].kind;
+  // A kind the index doesn't know is cleared on its own; it must not also veto the class.
+  const optionKind = optionKinds.some((kind) => kind.label === requestedKind)
+    ? requestedKind
+    : null;
+  const optionClasses = useMemo(
+    () => optionClassChoices(index.entries, optionKind, index.classNames),
+    [index, optionKind],
+  );
+  const optionLevels = useMemo(() => optionLevelChoices(index.entries), [index]);
 
   // A facet value the index doesn't know came from a stale link: show the
   // search without it and rewrite the URL to match.
@@ -260,8 +445,10 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
         classTags: index.classTags,
         optionKinds: optionKinds.map((kind) => kind.label),
         itemSlots: itemSlots.map((entry) => entry.slot),
+        optionClasses: optionClasses.map((choice) => choice.tag),
+        featPrereqs: featPrereqs.map((choice) => choice.id),
       }),
-    [search.filter, index, optionKinds, itemSlots],
+    [search.filter, index, optionKinds, itemSlots, optionClasses, featPrereqs],
   );
   useLayoutEffect(() => {
     if (filter !== search.filter) setFilter(() => filter);
@@ -291,6 +478,14 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   }, [firstResultRef]);
 
   const results = useMemo(() => searchIndex(index.entries, filter, limit), [index, filter, limit]);
+  const kindCounts = useMemo(
+    () =>
+      optionKindCounts(index.entries, {
+        classTag: filter.facets["class-options"].classTag,
+        level: filter.facets["class-options"].level,
+      }),
+    [index, filter.facets],
+  );
 
   const browsing = filter.query.trim() === "" && filter.collection === null;
 
@@ -303,8 +498,13 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
       ...f,
       facets: { ...f.facets, monsters: { ...f.facets.monsters, ...patch } },
     }));
-  const setFeatType = (type: string | null) =>
-    setFilter((f) => ({ ...f, facets: { ...f.facets, feats: { type } } }));
+  const setFeats = (patch: Partial<FeatFacets>) =>
+    setFilter((f) => ({ ...f, facets: { ...f.facets, feats: { ...f.facets.feats, ...patch } } }));
+  const setOptions = (patch: Partial<ClassOptionFacets>) =>
+    setFilter((f) => ({
+      ...f,
+      facets: { ...f.facets, "class-options": { ...f.facets["class-options"], ...patch } },
+    }));
   const setItems = (patch: Partial<ItemFacets>) =>
     setFilter((f) => ({ ...f, facets: { ...f.facets, items: { ...f.facets.items, ...patch } } }));
   const setWeapons = (patch: Partial<WeaponFacets>) =>
@@ -394,34 +594,134 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
             </>
           ),
         };
-      case "feats":
+      case "feats": {
+        const feats = filter.facets.feats;
+        const abilityMins = featAbilityMinChoices(index.entries, feats.ability);
+        const babChoices =
+          feats.bab !== null && !featBabs.includes(feats.bab)
+            ? [...featBabs, feats.bab].sort((a, b) => a - b)
+            : featBabs;
+        const minChoices =
+          feats.abilityMax !== null && !abilityMins.includes(feats.abilityMax)
+            ? [...abilityMins, feats.abilityMax].sort((a, b) => a - b)
+            : abilityMins;
         return {
-          active: filter.facets.feats.type === null ? [] : [filter.facets.feats.type],
+          active: [
+            ...(feats.type === null ? [] : [feats.type]),
+            ...(feats.prereq === null
+              ? []
+              : [`needs ${featNames.get(feats.prereq) ?? feats.prereq}`]),
+            ...(feats.bab === null ? [] : [`BAB at most +${feats.bab}`]),
+            ...(feats.ability === null
+              ? []
+              : [
+                  `${featAbilityName(feats.ability)}${
+                    feats.abilityMax === null ? "" : ` at most ${feats.abilityMax}`
+                  }`,
+                ]),
+          ],
           controls: (
-            <div className="chip-row" role="group" aria-label="Filter by feat type">
-              <button
-                type="button"
-                className="chip is-small"
-                aria-pressed={filter.facets.feats.type === null}
-                onClick={() => setFeatType(null)}
-              >
-                Any type
-              </button>
-              {featTypes.map(({ featType, count }) => (
+            <>
+              <div className="chip-row" role="group" aria-label="Filter by feat type">
                 <button
-                  key={featType}
                   type="button"
                   className="chip is-small"
-                  aria-pressed={filter.facets.feats.type === featType}
-                  onClick={() => setFeatType(featType)}
+                  aria-pressed={feats.type === null}
+                  onClick={() => setFeats({ type: null })}
                 >
-                  {featType}
-                  <span className="chip-count">{count}</span>
+                  Any type
                 </button>
-              ))}
-            </div>
+                {featTypes.map(({ featType, count }) => (
+                  <button
+                    key={featType}
+                    type="button"
+                    className="chip is-small"
+                    aria-pressed={feats.type === featType}
+                    onClick={() => setFeats({ type: featType })}
+                  >
+                    {featType}
+                    <span className="chip-count">{count}</span>
+                  </button>
+                ))}
+              </div>
+              <div
+                className="chip-row bound-row"
+                role="group"
+                aria-label="Filter by feat requirements"
+              >
+                <FeatPrereqPicker
+                  choices={featPrereqs}
+                  value={feats.prereq}
+                  onChange={(prereq) => setFeats({ prereq })}
+                />
+                <label className="bound-field">
+                  <span>Requires BAB at most</span>
+                  <select
+                    className="kind-filter"
+                    aria-label="Filter by base attack bonus minimum"
+                    value={feats.bab === null ? "" : String(feats.bab)}
+                    onChange={(e) =>
+                      setFeats({ bab: e.target.value === "" ? null : Number(e.target.value) })
+                    }
+                  >
+                    <option value="">any</option>
+                    {babChoices.map((bab) => (
+                      <option key={bab} value={bab}>
+                        +{bab}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="bound-field">
+                  <span>Ability</span>
+                  <select
+                    className="kind-filter"
+                    aria-label="Filter by ability requirement"
+                    value={feats.ability ?? ""}
+                    onChange={(e) =>
+                      setFeats({ ability: e.target.value || null, abilityMax: null })
+                    }
+                  >
+                    <option value="">any</option>
+                    {featAbilities.map((ability) => (
+                      <option key={ability} value={ability}>
+                        {featAbilityName(ability)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="bound-field">
+                  <span>Requires at most</span>
+                  <select
+                    className="kind-filter"
+                    aria-label="Filter by ability minimum"
+                    disabled={feats.ability === null}
+                    value={feats.abilityMax === null ? "" : String(feats.abilityMax)}
+                    onChange={(e) =>
+                      setFeats({
+                        abilityMax: e.target.value === "" ? null : Number(e.target.value),
+                      })
+                    }
+                  >
+                    <option value="">any</option>
+                    {minChoices.map((min) => (
+                      <option key={min} value={min}>
+                        {min}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {(feats.prereq !== null || feats.bab !== null || feats.ability !== null) && (
+                <p className="filter-basis">
+                  Only recorded requirements are matched; a requirement stated only in the
+                  feat&rsquo;s text is not.
+                </p>
+              )}
+            </>
           ),
         };
+      }
       case "monsters": {
         const monsters = filter.facets.monsters;
         return {
@@ -499,30 +799,71 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
         };
       }
       case "class-options": {
-        const kind = filter.facets["class-options"].kind;
+        const options = filter.facets["class-options"];
+        const levelChoices =
+          options.level !== null && !optionLevels.includes(options.level)
+            ? [...optionLevels, options.level].sort((a, b) => a - b)
+            : optionLevels;
         return {
-          active: kind === null ? [] : [kind],
+          active: [
+            ...(options.kind === null ? [] : [options.kind]),
+            ...(options.classTag === null
+              ? []
+              : [classDisplayName(options.classTag, index.classNames)]),
+            ...(options.level === null ? [] : [`level ${options.level} or lower`]),
+          ],
           controls: (
-            <div className="chip-row">
-              <select
-                className="kind-filter"
-                aria-label="Filter by kind"
-                value={kind ?? ""}
-                onChange={(e) =>
-                  setFilter((f) => ({
-                    ...f,
-                    facets: { ...f.facets, "class-options": { kind: e.target.value || null } },
-                  }))
-                }
-              >
-                <option value="">Every kind</option>
-                {optionKinds.map(({ label, plural, count }) => (
-                  <option key={label} value={label}>
-                    {plural} ({count})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <>
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by kind"
+                  value={options.kind ?? ""}
+                  onChange={(e) => setOptions({ kind: e.target.value || null })}
+                >
+                  <option value="">Every kind</option>
+                  {kindCounts.map(({ label, plural, count }) => (
+                    <option key={label} value={label}>
+                      {plural} ({count})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by class"
+                  value={options.classTag ?? ""}
+                  onChange={(e) => setOptions({ classTag: e.target.value || null })}
+                >
+                  <option value="">Every class</option>
+                  {optionClasses.map(({ tag, name, count }) => (
+                    <option key={tag} value={tag}>
+                      {name} ({count})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by recorded level"
+                  value={options.level === null ? "" : String(options.level)}
+                  onChange={(e) =>
+                    setOptions({ level: e.target.value === "" ? null : Number(e.target.value) })
+                  }
+                >
+                  <option value="">Any level</option>
+                  {levelChoices.map((level) => (
+                    <option key={level} value={level}>
+                      Level {level} or lower
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {options.level !== null && (
+                <p className="filter-basis">
+                  Only options and powers whose lowest recorded level is {options.level} or lower.
+                  An entry with no recorded level is left out.
+                </p>
+              )}
+            </>
           ),
         };
       }
@@ -727,7 +1068,9 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
           {panel &&
             panel.active.length > 0 &&
             (filter.collection === "spells" ||
+              filter.collection === "feats" ||
               filter.collection === "monsters" ||
+              filter.collection === "class-options" ||
               filter.collection === "items" ||
               filter.collection === "weapons" ||
               filter.collection === "armors") && (
@@ -746,6 +1089,13 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
           index={index}
           firstResultRef={firstResultRef}
           spells={filter.collection === "spells" ? spells : EMPTY_SPELL_FACETS}
+          feats={filter.collection === "feats" ? filter.facets.feats : EMPTY_FEAT_FACETS}
+          optionFacets={
+            filter.collection === "class-options"
+              ? filter.facets["class-options"]
+              : EMPTY_OPTION_FACETS
+          }
+          featNames={featNames}
           classNames={index.classNames}
           showMore={showMore}
         />
@@ -761,6 +1111,9 @@ function ResultList({
   index,
   firstResultRef,
   spells,
+  feats,
+  optionFacets,
+  featNames,
   classNames,
   showMore,
 }: {
@@ -771,6 +1124,11 @@ function ResultList({
   firstResultRef: RefObject<HTMLAnchorElement | null>;
   /** The active spell facets, which decide how a spell row words its levels. */
   spells: SpellFacets;
+  /** The active feat facets, which decide which requirement a row names. */
+  feats: FeatFacets;
+  /** The active class-option facets, which decide the class and level a row names. */
+  optionFacets: ClassOptionFacets;
+  featNames: ReadonlyMap<string, string>;
   classNames: Record<string, string>;
   showMore: () => void;
 }) {
@@ -829,6 +1187,12 @@ function ResultList({
                       <SpellFacts entry={entry} spells={spells} classNames={classNames} />
                     )}
                     {entry.collection === "monsters" && <MonsterFacts entry={entry} />}
+                    {entry.collection === "feats" && (
+                      <FeatFacts entry={entry} facets={feats} names={featNames} />
+                    )}
+                    {entry.collection === "class-options" && (
+                      <OptionFacts entry={entry} facets={optionFacets} classNames={classNames} />
+                    )}
                   </span>
                 </a>
               </li>
@@ -917,6 +1281,32 @@ function SpellFacts({
       ))}
     </>
   );
+}
+
+function FeatFacts({
+  entry,
+  facets,
+  names,
+}: {
+  entry: IndexEntry;
+  facets: FeatFacets;
+  names: ReadonlyMap<string, string>;
+}) {
+  const parts = featRowFacts(entry, facets, names);
+  return parts.length === 0 ? null : <> · {parts.join(" · ")}</>;
+}
+
+function OptionFacts({
+  entry,
+  facets,
+  classNames,
+}: {
+  entry: IndexEntry;
+  facets: ClassOptionFacets;
+  classNames: Record<string, string>;
+}) {
+  const parts = optionRowFacts(entry, facets, classNames);
+  return parts.length === 0 ? null : <> · {parts.join(" · ")}</>;
 }
 
 /** The terrain a statblock names, so two monsters at the same CR and type stay distinguishable. */

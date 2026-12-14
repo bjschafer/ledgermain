@@ -12,10 +12,13 @@
  * strings and a decoder case below; the column, the presence runs, and the
  * search path stay as they are. Spell fields hold stable ids (class tags), never
  * display text; monster fields pack ordinals and bits; gear fields pack the
- * price code with a collection's own facts (see `gearFacets.ts`).
+ * price code with a collection's own facts (see `gearFacets.ts`); feat fields
+ * carry the prerequisite feat ids and recorded minimums (see `featFacets.ts`);
+ * class-option fields carry the owning class tags and a recorded level.
  */
 
 import { type CollectionId, collectionAt, collectionCode } from "./collections.js";
+import { decodeFeatMeta, encodeFeatMeta, type FeatPrereqFacts } from "./featFacets.js";
 
 /** A decoded index row — everything a result list needs, and nothing more. */
 export interface IndexEntry {
@@ -48,6 +51,12 @@ export interface IndexEntry {
   weaponBits?: number;
   /** Armor only: packed price, slot and proficiency. See `gearFacets.ts`. */
   armorBits?: number;
+  /** Feats only: structured prerequisites. Absent when none were parsed. */
+  featPrereqs?: FeatPrereqFacts;
+  /** Class options only: every class tag that can choose the option. */
+  optionClasses?: string[];
+  /** Class options only: the lowest class level the option or its powers records. */
+  optionLevel?: number;
 }
 
 /** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
@@ -154,6 +163,14 @@ function encodeRowMeta(entry: IndexEntry, tagIndex: Map<string, number>): string
   if (entry.collection === "armors") {
     return entry.armorBits ? entry.armorBits.toString(36) : null;
   }
+  if (entry.collection === "feats") {
+    return entry.featPrereqs ? encodeFeatMeta(entry.featPrereqs) : null;
+  }
+  if (entry.collection === "class-options") {
+    const classes = entry.optionClasses?.join(",") ?? "";
+    const level = entry.optionLevel === undefined ? "" : String(entry.optionLevel);
+    return classes === "" && level === "" ? null : `${classes};${level}`;
+  }
   return null;
 }
 
@@ -186,6 +203,19 @@ function applyRowMeta(entry: IndexEntry, meta: string, tags: readonly string[]):
   if (entry.collection === "armors") {
     const bits = Number.parseInt(meta, 36);
     if (bits > 0) entry.armorBits = bits;
+    return;
+  }
+  if (entry.collection === "feats") {
+    const facts = decodeFeatMeta(meta);
+    if (facts) entry.featPrereqs = facts;
+    return;
+  }
+  if (entry.collection === "class-options") {
+    const [classField = "", levelField = ""] = meta.split(";");
+    const classes = classField.split(",").filter(Boolean);
+    if (classes.length > 0) entry.optionClasses = classes;
+    const level = Number.parseInt(levelField, 10);
+    if (Number.isInteger(level) && level > 0) entry.optionLevel = level;
   }
 }
 
