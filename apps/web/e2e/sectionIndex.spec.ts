@@ -18,22 +18,13 @@ function guard(page: Page) {
   return errors;
 }
 
-const seal = (page: Page) =>
-  page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
-
 async function openSample(page: Page, mode: "build" | "play", width: number, height = 844) {
-  // Use a different URL for seeding so opening the sample is not a hash-only navigation.
-  await page.goto("/?seed");
-  await expect(seal(page)).toBeVisible({ timeout: 20_000 });
-  await page.evaluate(() =>
-    localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
-  );
-  await page.goto(`/#/${mode}`);
-  await expect(seal(page)).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("tab", { name: new RegExp(`^${mode}`, "i") })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
+  await page.goto("/");
+  const picker = page.locator(".char-switcher-trigger");
+  await picker.click();
+  await page.getByRole("option", { name: /^Kordrek Ironvein/ }).click();
+  await expect(picker).toHaveText("Kordrek Ironvein");
+  await page.getByRole("tab", { name: new RegExp(`^${mode}`, "i") }).click();
   await page.setViewportSize({ width, height });
 }
 
