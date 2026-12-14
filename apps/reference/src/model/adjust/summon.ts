@@ -117,10 +117,6 @@ export interface SummonWorksheet {
   templateOptions: StatblockAdjustment[];
   disabledTemplates: Map<string, string>;
   pickedTemplate: StatblockAdjustment | undefined;
-  /** Versatile Summon Nature's Ally's template replaced the Augment Summoning benefit. */
-  versatileSnaSwap: boolean;
-  adjustments: StatblockAdjustment[];
-  evolutions: Evolution[];
   attacksAllowed: boolean;
   /** Evolution and list caveats, alongside the applied adjustments' own notes. */
   notes: AdjustNote[];
@@ -226,9 +222,6 @@ export function summonWorksheet(input: SummonWorksheetInput): SummonWorksheet {
     templateOptions,
     disabledTemplates,
     pickedTemplate,
-    versatileSnaSwap,
-    adjustments,
-    evolutions,
     attacksAllowed,
     notes,
     appliedLabels: [

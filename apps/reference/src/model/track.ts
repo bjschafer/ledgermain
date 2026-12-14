@@ -62,18 +62,20 @@ export interface StoredWorksheet {
 /**
  * The worksheet the bestiary page last showed, for the printed card. It reads
  * the same records `useTrackGroup` does: adjustments from copy 0, conditions
- * from the copy the reader had active.
+ * from the copy the reader had active. `storage` is a getter because touching
+ * `sessionStorage` itself throws when the browser blocks storage.
  */
 export function readStoredWorksheet(
-  storage: Pick<Storage, "getItem">,
+  storage: () => Pick<Storage, "getItem">,
   monsterId: string,
 ): StoredWorksheet {
   try {
-    const copies = clampCopies(Number(storage.getItem(copiesStorageKey(monsterId)) ?? 1));
-    const active = decodeActiveCopy(storage.getItem(activeCopyStorageKey(monsterId)), copies);
+    const store = storage();
+    const copies = clampCopies(Number(store.getItem(copiesStorageKey(monsterId)) ?? 1));
+    const active = decodeActiveCopy(store.getItem(activeCopyStorageKey(monsterId)), copies);
     return {
-      adjustments: decodeTrackState(storage.getItem(trackStorageKey(monsterId, 0))).adjustments,
-      conditions: decodeTrackState(storage.getItem(trackStorageKey(monsterId, active))).conditions,
+      adjustments: decodeTrackState(store.getItem(trackStorageKey(monsterId, 0))).adjustments,
+      conditions: decodeTrackState(store.getItem(trackStorageKey(monsterId, active))).conditions,
     };
   } catch {
     return { adjustments: [], conditions: [] };

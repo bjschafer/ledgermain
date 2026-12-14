@@ -7,7 +7,6 @@
 import { describe, expect, it } from "bun:test";
 
 import {
-  CARD_SIZE_SPECS,
   defaultCardSize,
   isCardSize,
   pageRule,
@@ -51,15 +50,11 @@ describe("card sizes", () => {
     expect(resolveCardSize(charge, undefined)).toBe("letter");
   });
 
-  it("rejects unknown sizes and writes a physical page rule", () => {
+  it("rejects unknown sizes and writes the paper size into the page rule", () => {
     expect(isCardSize("a6")).toBe(true);
     expect(isCardSize("a5")).toBe(false);
     expect(isCardSize(null)).toBe(false);
-    for (const spec of Object.values(CARD_SIZE_SPECS)) {
-      const rule = pageRule(spec.id);
-      expect(rule).toContain(`size: ${spec.size}`);
-      expect(rule).toContain(`margin: ${spec.margin}`);
-    }
+    expect(pageRule("a4")).toBe("@page { size: 210mm 297mm; margin: 15mm; }");
   });
 });
 
@@ -90,26 +85,41 @@ const RULES_HTML = [
   '<p data-section="run-in"><strong>Run-in:</strong> second section.</p>',
   '<h3 data-section="three">Three</h3>',
   "<p>Third section.</p>",
+  '<h2 data-section="four">Four</h2>',
+  "<p>Fourth section.</p>",
 ].join("");
 
 describe("rules section slice", () => {
-  it("cuts from a heading to the next stamp", () => {
+  it("keeps everything nested under a heading, up to the next heading of its rank", () => {
     expect(sliceRuleHtml(RULES_HTML, "one")).toEqual({
-      html: '<h2 data-section="one">One</h2><p>First section.</p>',
+      html: [
+        '<h2 data-section="one">One</h2>',
+        "<p>First section.</p>",
+        '<p data-section="run-in"><strong>Run-in:</strong> second section.</p>',
+        '<h3 data-section="three">Three</h3>',
+        "<p>Third section.</p>",
+      ].join(""),
       sliced: true,
     });
   });
 
-  it("cuts a run-in head through to the next heading", () => {
+  it("ends a run-in head at the next heading, which outranks it", () => {
     expect(sliceRuleHtml(RULES_HTML, "run-in")).toEqual({
       html: '<p data-section="run-in"><strong>Run-in:</strong> second section.</p>',
       sliced: true,
     });
   });
 
-  it("prints the last section to the end of the page", () => {
+  it("ends a subheading at the next higher heading", () => {
     expect(sliceRuleHtml(RULES_HTML, "three")).toEqual({
       html: '<h3 data-section="three">Three</h3><p>Third section.</p>',
+      sliced: true,
+    });
+  });
+
+  it("prints the last section to the end of the page", () => {
+    expect(sliceRuleHtml(RULES_HTML, "four")).toEqual({
+      html: '<h2 data-section="four">Four</h2><p>Fourth section.</p>',
       sliced: true,
     });
   });

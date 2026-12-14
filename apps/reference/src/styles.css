@@ -668,7 +668,8 @@ code {
   line-height: 1.2;
 }
 
-.save-toggle {
+.save-toggle,
+.print-action {
   padding: 3px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -676,10 +677,12 @@ code {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.save-toggle:hover {
+.save-toggle:hover,
+.print-action:hover {
   border-color: var(--gold-dim);
   color: var(--ink);
 }
@@ -690,8 +693,18 @@ code {
   color: var(--gold-2);
 }
 
+.spell-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
 @media (max-width: 640px), (pointer: coarse) {
-  .save-toggle {
+  .save-toggle,
+  .print-action {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
     padding-inline: 16px;
   }
@@ -2636,37 +2649,12 @@ code {
 /* ------------------------------------------------------------- print view -- */
 /* A light sheet on the dark desk the app normally is. The print route replaces
    the app shell (see App.tsx), so nothing else needs a print override; the
-   `@page` rule comes from the card-size picker's inline style. */
+   `@page` rule and the --paper-* sizes come from the card-size picker. */
 
 .print-route {
-  --paper-w: 5.5in;
-  --paper-h: 8.5in;
-  --paper-pad: 10mm;
-  --paper-font: 12px;
   min-height: 100vh;
   padding: 16px 16px 48px;
   background: #2a2a28;
-}
-
-.print-route[data-card="a6"] {
-  --paper-w: 105mm;
-  --paper-h: 148mm;
-  --paper-pad: 8mm;
-  --paper-font: 11px;
-}
-
-.print-route[data-card="index-card"] {
-  --paper-w: 3in;
-  --paper-h: 5in;
-  --paper-pad: 5mm;
-  --paper-font: 10.5px;
-}
-
-.print-route[data-card="letter"] {
-  --paper-w: 8.5in;
-  --paper-h: 11in;
-  --paper-pad: 15mm;
-  --paper-font: 13px;
 }
 
 .print-toolbar {
@@ -2756,7 +2744,7 @@ code {
 .print-paper {
   width: 100%;
   max-width: var(--paper-w);
-  aspect-ratio: var(--paper-w) / var(--paper-h);
+  aspect-ratio: var(--paper-ratio);
   padding: var(--paper-pad);
   background: #f7f4ea;
   color: #1c1a14;

@@ -3,8 +3,10 @@ import { useState } from "react";
 
 import { detailHref, isPlainClick, navigateHash, printHref } from "../hooks/useHashRoute.js";
 import {
+  casterLevelState,
   commitCasterLevelEdit,
   displayedCasterLevel,
+  rememberedCasterLevel,
   startCasterLevelEdit,
 } from "../model/casterLevel.js";
 import {
@@ -31,7 +33,9 @@ export function SpellView({
   spell: Spell;
   classNames: Record<string, string>;
 }) {
-  const [clEdit, setClEdit] = useState(() => startCasterLevelEdit(spell));
+  const [clEdit, setClEdit] = useState(() =>
+    startCasterLevelEdit(spell, rememberedCasterLevel(window.history.state)),
+  );
   const cl = displayedCasterLevel(clEdit);
   const helper = summonSpellHelper(spell.name, cl, loadStoredFeats());
 
@@ -76,7 +80,10 @@ export function SpellView({
           />
           <span className="cl-hint">caster level: rescales range, duration, and damage</span>
         </label>
-        <PrintLink href={printHref({ kind: "entry", collection: "spells", id: spell.id, cl })} />
+        <PrintLink
+          href={printHref({ kind: "entry", collection: "spells", id: spell.id, cl })}
+          keep={casterLevelState(cl)}
+        />
       </div>
 
       {helper && (

@@ -130,22 +130,24 @@ export function DetailPage({
             <span className={`badge is-${collection}`}>{COLLECTION_BADGE[collection]}</span>
           )}
         </h1>
-        {saveRef !== null && (
-          <div className="detail-actions">
-            <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
-            <AddToCollection savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
-          </div>
-        )}
-        {collection !== "spells" && (
-          <PrintLink
-            href={printHref({
-              kind: "entry",
-              collection,
-              id,
-              section: collection === "rules" ? section : undefined,
-            })}
-          />
-        )}
+        <div className="detail-actions">
+          {saveRef !== null && (
+            <>
+              <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+              <AddToCollection savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+            </>
+          )}
+          {collection !== "spells" && (
+            <PrintLink
+              href={printHref({
+                kind: "entry",
+                collection,
+                id,
+                section: collection === "rules" ? section : undefined,
+              })}
+            />
+          )}
+        </div>
       </div>
       <DetailBody
         index={index}

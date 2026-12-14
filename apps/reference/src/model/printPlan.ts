@@ -3,32 +3,25 @@
  * rules-section slice. The view (`components/PrintPage.tsx`) owns fetching and
  * the DOM; everything decidable from the route and the loaded entries lives
  * here so it can be tested without a browser.
- *
- * A saved selection prints later as a `collection` ref at
- * `#/print/collection/<id>`; the entry and summon URL shapes never change when
- * that member lands, so printed links stay valid.
  */
 
 import type { CollectionId } from "../shared/collections.js";
 import { COLLECTION_BADGE } from "../shared/collections.js";
 
-export const CARD_SIZES = ["half-letter", "a6", "index-card", "letter"] as const;
+export const CARD_SIZES = ["half-letter", "a6", "index-card", "letter", "a4"] as const;
 
 export type CardSize = (typeof CARD_SIZES)[number];
 
+/** One paper size: the `@page` rule and the on-screen preview both read it. */
 export interface CardSizeSpec {
   id: CardSize;
   /** Short name for the picker. */
   label: string;
-  /** CSS `@page { size }` value, which is what sets the browser dialog's paper. */
-  size: string;
-  /** Paper width and height for the on-screen preview's aspect box. */
   width: string;
   height: string;
-  /**
-   * `@page` margin. Millimetres rather than inches so a reader who prints the
-   * Letter layout on A4 paper still gets sane whitespace.
-   */
+  /** Width over height, unitless, for the preview's `aspect-ratio`. */
+  ratio: number;
+  /** `@page` margin and the preview's padding. */
   margin: string;
   /** Type scale for this paper; a 3×5 card cannot carry half-letter text. */
   fontSize: string;
@@ -38,36 +31,45 @@ export const CARD_SIZE_SPECS: Record<CardSize, CardSizeSpec> = {
   "half-letter": {
     id: "half-letter",
     label: "Half letter",
-    size: "5.5in 8.5in",
     width: "5.5in",
     height: "8.5in",
+    ratio: 5.5 / 8.5,
     margin: "10mm",
     fontSize: "12px",
   },
   a6: {
     id: "a6",
     label: "A6",
-    size: "105mm 148mm",
     width: "105mm",
     height: "148mm",
+    ratio: 105 / 148,
     margin: "8mm",
     fontSize: "11px",
   },
   "index-card": {
     id: "index-card",
     label: "Index card",
-    size: "3in 5in",
     width: "3in",
     height: "5in",
+    ratio: 3 / 5,
     margin: "5mm",
     fontSize: "10.5px",
   },
   letter: {
     id: "letter",
     label: "Letter",
-    size: "8.5in 11in",
     width: "8.5in",
     height: "11in",
+    ratio: 8.5 / 11,
+    margin: "15mm",
+    fontSize: "13px",
+  },
+  a4: {
+    id: "a4",
+    label: "A4",
+    width: "210mm",
+    height: "297mm",
+    ratio: 210 / 297,
     margin: "15mm",
     fontSize: "13px",
   },
@@ -135,7 +137,18 @@ export function resolveCardSize(ref: PrintRef, requested: CardSize | undefined):
 /** The page rule the picker writes: paper size and margin for the print dialog. */
 export function pageRule(card: CardSize): string {
   const spec = CARD_SIZE_SPECS[card];
-  return `@page { size: ${spec.size}; margin: ${spec.margin}; }`;
+  return `@page { size: ${spec.width} ${spec.height}; margin: ${spec.margin}; }`;
+}
+
+/** The preview's paper variables, set inline so the sizes live only in the spec table. */
+export function paperStyle(card: CardSize): Record<string, string> {
+  const spec = CARD_SIZE_SPECS[card];
+  return {
+    "--paper-w": spec.width,
+    "--paper-ratio": String(spec.ratio),
+    "--paper-pad": spec.margin,
+    "--paper-font": spec.fontSize,
+  };
 }
 
 export interface PlannedCard<E> {
@@ -179,12 +192,18 @@ const SECTION_MARK =
 interface SectionMark {
   id: string;
   start: number;
+  /** Heading depth: h2 = 2, h3 = 3, h4 = 4, a run-in `<p>` head = 5. */
+  rank: number;
 }
 
 function sectionMarks(html: string): SectionMark[] {
   const marks: SectionMark[] = [];
   for (const match of html.matchAll(SECTION_MARK)) {
-    marks.push({ id: match[2] ?? match[3]!, start: match.index! });
+    marks.push({
+      id: match[2] ?? match[3]!,
+      start: match.index!,
+      rank: match[1] ? Number(match[1]) : 5,
+    });
   }
   return marks;
 }
@@ -196,15 +215,17 @@ export interface RuleSlice {
 }
 
 /**
- * One rules section, from its own stamp to the next one. A page whose section
- * id no longer exists prints whole rather than blank, the same way the live
- * page opens at the top for an unknown `?s=`.
+ * One rules section with everything nested under it: from its own stamp to the
+ * next stamp of the same or a higher rank, so "Skill Unlocks" keeps its 5/10/15
+ * rank entries. A page whose section id no longer exists prints whole rather
+ * than blank, the same way the live page opens at the top for an unknown `?s=`.
  */
 export function sliceRuleHtml(html: string, section?: string): RuleSlice {
   if (!section) return { html, sliced: false };
   const marks = sectionMarks(html);
   const index = marks.findIndex((mark) => mark.id === section);
   if (index === -1) return { html, sliced: false };
-  const end = marks[index + 1]?.start ?? html.length;
-  return { html: html.slice(marks[index]!.start, end).trim(), sliced: true };
+  const own = marks[index]!;
+  const end = marks.slice(index + 1).find((mark) => mark.rank <= own.rank)?.start ?? html.length;
+  return { html: html.slice(own.start, end).trim(), sliced: true };
 }

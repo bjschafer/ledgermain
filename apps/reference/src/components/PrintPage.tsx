@@ -4,7 +4,7 @@
  * lazy-loaded from `App.tsx` so readers who never print pay only the stub.
  */
 
-import { useEffect, useMemo, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from "react";
 
 import { loadEntry, type AnyEntry } from "../data/loader.js";
 import {
@@ -20,6 +20,7 @@ import {
   CARD_SIZE_SPECS,
   isCardSize,
   pageRule,
+  paperStyle,
   planCards,
   printRefKey,
   printRefLabel,
@@ -117,10 +118,10 @@ export function PrintPage({
   }
 
   const body =
-    loaded.status === "loading" ? (
+    state.status === "loading" ? (
       <p className="notice print-notice">Loading…</p>
-    ) : loaded.status === "error" ? (
-      <p className="notice is-error print-notice">Could not load that entry: {loaded.message}</p>
+    ) : state.status === "error" ? (
+      <p className="notice is-error print-notice">Could not load that entry: {state.message}</p>
     ) : plan.cards.length === 0 ? (
       <div className="print-paper print-miss">
         <p>
@@ -137,7 +138,7 @@ export function PrintPage({
       plan.cards.map((planned) => (
         <PrintCard
           key={printRefKey(planned.ref)}
-          ref={planned.ref}
+          printRef={planned.ref}
           entry={planned.entry}
           index={index}
           names={names}
@@ -146,7 +147,7 @@ export function PrintPage({
     );
 
   return (
-    <div className="print-route" data-card={card}>
+    <div className="print-route" style={paperStyle(card) as CSSProperties}>
       <style>{pageRule(card)}</style>
       <div className="print-toolbar no-print">
         <a className="print-back" href={backHref} onClick={back}>

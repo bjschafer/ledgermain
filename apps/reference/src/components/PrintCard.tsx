@@ -83,17 +83,17 @@ export function printCardTitle(ref: PrintRef, entry: AnyEntry): string {
 }
 
 export function PrintCard({
-  ref,
+  printRef: ref,
   entry,
   index,
   names,
 }: {
-  ref: PrintRef;
+  printRef: PrintRef;
   entry: AnyEntry;
   index: RefIndex;
   names: Map<string, string>;
 }) {
-  if (ref.kind === "summon") return <SummonCard ref={ref} monster={entry as Monster} />;
+  if (ref.kind === "summon") return <SummonCard printRef={ref} monster={entry as Monster} />;
 
   switch (ref.collection) {
     case "spells":
@@ -204,7 +204,7 @@ function SpellCard({
 
 /** A bestiary monster carries the tab's worksheet: templates, feats, and marked conditions. */
 function MonsterCard({ monster }: { monster: Monster }) {
-  const stored = readStoredWorksheet(sessionStorage, monster.id);
+  const stored = readStoredWorksheet(() => sessionStorage, monster.id);
   const adjustments = worksheetAdjustments(stored.adjustments, stored.conditions);
   const result = adjustments.length > 0 ? applyAdjustments(monster, adjustments) : null;
   return (
@@ -219,10 +219,10 @@ function MonsterCard({ monster }: { monster: Monster }) {
 }
 
 function SummonCard({
-  ref,
+  printRef: ref,
   monster,
 }: {
-  ref: Extract<PrintRef, { kind: "summon" }>;
+  printRef: Extract<PrintRef, { kind: "summon" }>;
   monster: Monster;
 }) {
   const feats = new Set(ref.feats);
@@ -235,7 +235,7 @@ function SummonCard({
     altLists: activeSummonAltLists(ref.spell, feats),
     templateKey: ref.template,
     evo: ref.evo,
-    conditions: readStoredWorksheet(sessionStorage, ref.creature).conditions,
+    conditions: readStoredWorksheet(() => sessionStorage, ref.creature).conditions,
   });
   return (
     <CardShell
@@ -270,7 +270,11 @@ function RuleCard({ rule, section }: { rule: RuleEntry; section?: string }) {
       };
   return (
     <CardShell meta={meta}>
-      {slice.html ? <Description html={slice.html} /> : <RuleContents rule={rule} />}
+      {slice.html ? (
+        <div className="prose sectioned-prose" dangerouslySetInnerHTML={{ __html: slice.html }} />
+      ) : (
+        <RuleContents rule={rule} />
+      )}
       <Sources sources={rule.sources} />
     </CardShell>
   );

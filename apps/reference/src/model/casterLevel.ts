@@ -22,9 +22,35 @@ export interface CasterLevelEdit {
   cl: number;
 }
 
-export function startCasterLevelEdit(spell: Pick<Spell, "level">): CasterLevelEdit {
-  const cl = defaultCasterLevel(spell);
+/** Opens on `remembered` when the page's history entry carries one, else the default. */
+export function startCasterLevelEdit(
+  spell: Pick<Spell, "level">,
+  remembered?: number,
+): CasterLevelEdit {
+  const cl = remembered ?? defaultCasterLevel(spell);
   return { draft: String(cl), cl };
+}
+
+/**
+ * A spell page's CL, kept in its own history entry when the reader leaves for
+ * the print view: that view replaces the app shell, so the page remounts on
+ * Back and would otherwise reset to the default.
+ */
+const CL_STATE_KEY = "lmSpellCl";
+
+export function casterLevelState(cl: number): Record<string, number> {
+  return { [CL_STATE_KEY]: cl };
+}
+
+export function rememberedCasterLevel(state: unknown): number | undefined {
+  if (typeof state !== "object" || state === null) return undefined;
+  const cl = (state as Record<string, unknown>)[CL_STATE_KEY];
+  return typeof cl === "number" &&
+    Number.isInteger(cl) &&
+    cl >= MIN_CASTER_LEVEL &&
+    cl <= MAX_CASTER_LEVEL
+    ? cl
+    : undefined;
 }
 
 /** Only a whole number inside 1 through 40 is usable while typing. */
