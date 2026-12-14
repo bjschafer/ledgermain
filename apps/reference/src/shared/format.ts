@@ -100,6 +100,7 @@ const PROFICIENCY_LABEL: Record<string, string> = {
   heavyShield: "heavy shield",
   towerShield: "tower shield",
   shield: "shield",
+  other: "other shield",
 };
 
 export function proficiencyLabel(proficiency: string | undefined): string | null {

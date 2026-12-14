@@ -191,17 +191,29 @@ export function isMagicItem(item: Pick<Item, "aura" | "cl" | "subType">): boolea
   );
 }
 
+/** Singular and synonym spellings a handful of vendored items print for an offered slot. */
+const SLOT_ALIASES: Record<string, ItemSlot> = {
+  waist: "belt",
+  shoulder: "shoulders",
+  cloak: "shoulders",
+  eye: "eyes",
+  amulet: "neck",
+};
+
 function itemSlotCode(slot: string | undefined): number {
   if (slot === undefined) return 0;
-  const at = (ITEM_SLOTS as readonly string[]).indexOf(slot);
+  const canonical = Object.hasOwn(SLOT_ALIASES, slot) ? SLOT_ALIASES[slot]! : slot;
+  const at = (ITEM_SLOTS as readonly string[]).indexOf(canonical);
   return at < 0 ? 0 : at + 1;
 }
 
 export function itemSearchBits(
-  item: Pick<Item, "price" | "slot" | "subType" | "aura" | "cl">,
+  item: Pick<Item, "price" | "slot" | "subType" | "aura" | "cl" | "contents">,
 ): number {
   const facts = (isMagicItem(item) ? 1 : 0) | (itemSlotCode(item.slot) << 1);
-  return encodeGearBits(item.price, facts);
+  // A kit records 0 gp and prices its contents separately: unknown, not free.
+  const kitWithoutPrice = item.price === 0 && (item.contents?.length ?? 0) > 0;
+  return encodeGearBits(kitWithoutPrice ? undefined : item.price, facts);
 }
 
 /** The row's exact body slot, or null when it records none or a compound one. */
@@ -355,7 +367,7 @@ export const ARMOR_PROFICIENCY_LABEL: Record<ArmorProficiency, string> = {
   lightShield: "Light shield",
   heavyShield: "Heavy shield",
   towerShield: "Tower shield",
-  other: "Other",
+  other: "Other shield",
 };
 
 export interface ArmorFacets extends PriceBounds {

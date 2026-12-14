@@ -36,8 +36,8 @@ import {
   gearPriceCp,
   isMagicItem,
   itemMagic,
+  itemSearchBits,
   itemSlot,
-  knownItemSlot,
   weaponCategory,
   weaponProficiency,
   type ArmorFacets,
@@ -782,13 +782,15 @@ describe("equipment search facets on the real catalog", () => {
   it("carries the price, slot and magic status each item records", () => {
     for (const entry of rows("items")) {
       const raw = readEntry<Item>("items", entry.id)!;
-      const bits = entry.itemBits ?? 0;
-      expect(gearPriceCp(bits), entry.id).toBe(
-        raw.price === undefined ? null : Math.round(raw.price * 100),
-      );
-      expect(itemSlot(bits), entry.id).toBe(knownItemSlot(raw.slot ?? null));
-      expect(itemMagic(bits), entry.id).toBe(isMagicItem(raw));
+      expect(entry.itemBits ?? 0, entry.id).toBe(itemSearchBits(raw));
+      expect(itemMagic(entry.itemBits ?? 0), entry.id).toBe(isMagicItem(raw));
     }
+  });
+
+  it("reads a zero-priced kit as unpriced and a printed waist slot as a belt", () => {
+    const byName = (name: string) => rows("items").find((e) => e.name === name)!;
+    expect(gearPriceCp(byName("Kit, Wizard's").itemBits ?? 0)).toBeNull();
+    expect(itemSlot(byName("Belt of Impossible Action (Vudrani)").itemBits ?? 0)).toBe("belt");
   });
 
   it("carries the price, proficiency and category each weapon records", () => {
