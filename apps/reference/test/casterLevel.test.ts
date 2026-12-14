@@ -5,6 +5,7 @@ import {
   defaultCasterLevel,
   displayedCasterLevel,
   parseCasterLevelDraft,
+  parseCasterLevelParam,
   startCasterLevelEdit,
   type CasterLevelEdit,
 } from "../src/model/casterLevel.js";
@@ -65,5 +66,17 @@ describe("caster level editing", () => {
     expect(commitCasterLevelEdit(edit("   "))).toEqual({ draft: "5", cl: 5 });
     expect(commitCasterLevelEdit(edit("abc"))).toEqual({ draft: "5", cl: 5 });
     expect(commitCasterLevelEdit(edit("4e"))).toEqual({ draft: "5", cl: 5 });
+  });
+});
+
+describe("parseCasterLevelParam", () => {
+  it("accepts a whole level from 1 through 40 and rejects the rest", () => {
+    expect(parseCasterLevelParam("12")).toBe(12);
+    expect(parseCasterLevelParam("1")).toBe(1);
+    expect(parseCasterLevelParam("40")).toBe(40);
+    expect(parseCasterLevelParam("0")).toBeUndefined();
+    expect(parseCasterLevelParam("41")).toBeUndefined();
+    expect(parseCasterLevelParam("x")).toBeUndefined();
+    expect(parseCasterLevelParam(null)).toBeUndefined();
   });
 });

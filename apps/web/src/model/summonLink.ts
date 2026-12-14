@@ -14,7 +14,7 @@ import { featNameSlug } from "@pf1/engine";
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
 import { featInstances, grantedFeats } from "./feats.js";
-import { referenceSiteUrl } from "./referenceSite.js";
+import { referenceHref } from "./referenceSite.js";
 
 export type SummonSpellList = "sm" | "sna";
 
@@ -100,5 +100,5 @@ export function summonHelperHref(
   const search = new URLSearchParams();
   if (feats.length > 0) search.set("feats", feats.join(","));
   search.set("cl", String(Math.round(casterLevel)));
-  return `${referenceSiteUrl()}#/summon/${spell.list}/${spell.level}?${search.toString()}`;
+  return referenceHref(`#/summon/${spell.list}/${spell.level}?${search.toString()}`);
 }

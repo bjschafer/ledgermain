@@ -2,13 +2,19 @@ import { useCallback, useState } from "react";
 
 import {
   activeCopyStorageKey,
+  type Casting,
+  castingStorageKey,
   clampCopies,
   copiesStorageKey,
   decodeActiveCopy,
+  decodeCasting,
   decodeTrackState,
   EMPTY_TRACK,
+  encodeCasting,
   encodeTrackState,
+  isCastingEmpty,
   isTrackEmpty,
+  NO_CASTING,
   trackStorageKey,
   type TrackState,
 } from "../model/track.js";
@@ -159,4 +165,46 @@ export function useTrackGroup(monsterId: string): TrackGroup {
   }, [monsterId]);
 
   return { states, activeIndex, setActiveIndex, addCopy, removeCopy, update, resetAll };
+}
+
+function readCasting(monsterId: string): Casting {
+  try {
+    return decodeCasting(sessionStorage.getItem(castingStorageKey(monsterId)));
+  } catch {
+    return NO_CASTING;
+  }
+}
+
+function writeCasting(monsterId: string, casting: Casting): void {
+  try {
+    const key = castingStorageKey(monsterId);
+    if (isCastingEmpty(casting)) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, encodeCasting(casting));
+  } catch {
+    // Blocked storage: the countdown still works, it just won't survive a reload.
+  }
+}
+
+/**
+ * The summon countdown for the casting on this page, session-scoped like the
+ * copies' records: every tab keeps its own, a reload restores it, and nothing
+ * but an explicit action changes it. The page's template and feats never
+ * touch it. Same remount-on-id-change contract as `useTrackGroup`.
+ */
+export function useCasting(
+  monsterId: string,
+): [Casting, (next: (prev: Casting) => Casting) => void] {
+  const [casting, setCasting] = useState<Casting>(() => readCasting(monsterId));
+  const apply = useCallback(
+    (next: (prev: Casting) => Casting) => {
+      setCasting((prev) => {
+        const value = next(prev);
+        if (value === prev) return prev;
+        writeCasting(monsterId, value);
+        return value;
+      });
+    },
+    [monsterId],
+  );
+  return [casting, apply];
 }

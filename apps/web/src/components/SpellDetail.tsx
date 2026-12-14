@@ -12,7 +12,10 @@ import { RulesProse } from "./RulesProse.js";
 import { concentrationDC, concentrationScenarios, spellSaveDC } from "../model/spellcasting.js";
 import { spellDCAdjustment, srCheckBonus, srCheckDetail } from "../model/spellDCs.js";
 import { detectSummonSpell, summonHelperHref } from "../model/summonLink.js";
+import { ruleReferenceHref, spellReferenceHref } from "../model/referenceLinks.js";
+import { useLinkRefData } from "../state/linkRefData.js";
 import { useSpellBonuses } from "../state/spellBonuses.js";
+import { ReferenceEntryLink } from "./ReferenceEntryLink.js";
 import {
   type CastTimeMetamagic,
   formatSpellCoverage,
@@ -243,6 +246,8 @@ function SpellDetailBody({
   const duration = formatSpellDuration(spell, casterLevel, fx);
   const components = formatSpellComponents(spell);
   const concDC = concentrationDC(spellLevel);
+  const linkRefData = useLinkRefData();
+  const referenceHref = linkRefData ? spellReferenceHref(linkRefData, spell.id, casterLevel) : null;
   const showSlot = slotLevel !== undefined && slotLevel !== spellLevel;
 
   return (
@@ -315,7 +320,12 @@ function SpellDetailBody({
       <div className="spell-detail-row">
         <span className="spell-detail-label">Concentration</span>
         <span className="spell-detail-value">
-          DC {concDC} to cast defensively
+          DC {concDC} to cast defensively{" "}
+          <ReferenceEntryLink
+            href={ruleReferenceHref("concentration")}
+            subject="Concentration"
+            label="Rules"
+          />
           <details className="conc-scenarios">
             <summary>other concentration DCs</summary>
             <ul className="conc-scenarios-list">
@@ -352,6 +362,14 @@ function SpellDetailBody({
                 {r.full}
               </span>
             ))}
+          </span>
+        </div>
+      )}
+      {referenceHref && (
+        <div className="spell-detail-row">
+          <span className="spell-detail-label">Reference</span>
+          <span className="spell-detail-value">
+            <ReferenceEntryLink href={referenceHref} label={`${spell.name} at CL ${casterLevel}`} />
           </span>
         </div>
       )}

@@ -10,6 +10,18 @@ import {
 } from "../src/shared/indexCodec.js";
 import { spellFacetMatches, spellSearchBits } from "../src/shared/spellFacets.js";
 import {
+  armorProficiency,
+  armorSearchBits,
+  armorSlot,
+  gearPriceCp,
+  itemMagic,
+  itemSearchBits,
+  itemSlot,
+  weaponCategory,
+  weaponProficiency,
+  weaponSearchBits,
+} from "../src/shared/gearFacets.js";
+import {
   monsterCreatureType,
   monsterCrUnits,
   monsterEnvironmentTerms,
@@ -269,5 +281,120 @@ describe("monster row metadata", () => {
     expect(terms("any (Plane of Water)")).toEqual(["any"]);
     expect(terms("any (ruins or graveyards)")).toEqual(["any"]);
     expect(terms("tropical jungles (Mediogalti Island)")).toEqual(["jungle"]);
+  });
+});
+
+describe("gear row metadata", () => {
+  const item = (patch: Parameters<typeof itemSearchBits>[0]): IndexEntry => ({
+    id: "i",
+    name: "I",
+    collection: "items",
+    facet: "",
+    level: -1,
+    itemBits: itemSearchBits(patch),
+  });
+
+  const weapon = (patch: Parameters<typeof weaponSearchBits>[0]): IndexEntry => ({
+    id: "w",
+    name: "W",
+    collection: "weapons",
+    facet: "",
+    level: -1,
+    weaponBits: weaponSearchBits(patch),
+  });
+
+  const armor = (patch: Parameters<typeof armorSearchBits>[0]): IndexEntry => ({
+    id: "a",
+    name: "A",
+    collection: "armors",
+    facet: "",
+    level: -1,
+    armorBits: armorSearchBits(patch),
+  });
+
+  it("round-trips an item's price, slot and magic status", () => {
+    const row = item({ price: 8000, slot: "ring", subType: "wondrous", cl: 6 });
+    const [decoded] = decodeIndex(encodeIndex(index([row]))).entries;
+    expect(decoded?.itemBits).toBe(row.itemBits);
+    const bits = decoded?.itemBits ?? 0;
+    expect(gearPriceCp(bits)).toBe(800000);
+    expect(itemSlot(bits)).toBe("ring");
+    expect(itemMagic(bits)).toBe(true);
+  });
+
+  it("keeps a free item distinct from one with no price", () => {
+    const free = item({ price: 0, subType: "gear" });
+    const unpriced = item({ subType: "gear" });
+    expect(gearPriceCp(free.itemBits!)).toBe(0);
+    expect(gearPriceCp(unpriced.itemBits!)).toBeNull();
+    expect(free.itemBits).not.toBe(unpriced.itemBits);
+    // Nothing recorded at all means no rowMeta string, and the decoder leaves it undefined.
+    expect(unpriced.itemBits).toBe(0);
+    const encoded = encodeIndex(index([unpriced]));
+    expect(encoded.rowMeta).toEqual([]);
+    expect(decodeIndex(encoded).entries[0]?.itemBits).toBeUndefined();
+  });
+
+  it("keeps fractional gp exact", () => {
+    for (const [price, cp] of [
+      [0.01, 1],
+      [0.1, 10],
+      [0.2, 20],
+      [0.5, 50],
+    ] as const) {
+      expect(gearPriceCp(item({ price, subType: "gear" }).itemBits!)).toBe(cp);
+    }
+  });
+
+  it("keeps a slotless item distinct from one with no slot recorded", () => {
+    expect(itemSlot(item({ slot: "slotless", subType: "wondrous" }).itemBits!)).toBe("slotless");
+    expect(itemSlot(item({ subType: "gear" }).itemBits!)).toBeNull();
+    // A compound recorded slot matches no single body slot.
+    expect(itemSlot(item({ slot: "neck or shoulders", subType: "wondrous" }).itemBits!)).toBeNull();
+  });
+
+  it("reads magic from a magic-item subtype even without an aura", () => {
+    expect(itemMagic(item({ subType: "wondrous" }).itemBits!)).toBe(true);
+    expect(itemMagic(item({ subType: "gear" }).itemBits!)).toBe(false);
+    expect(itemMagic(item({ subType: "adventuring" }).itemBits!)).toBe(false);
+  });
+
+  it("refuses a negative price", () => {
+    expect(() => itemSearchBits({ price: -1, subType: "gear" })).toThrow("price");
+  });
+
+  it("round-trips a weapon's price, proficiency and category", () => {
+    const row = weapon({ price: 15, proficiency: "martial", category: "melee" });
+    const [decoded] = decodeIndex(encodeIndex(index([row]))).entries;
+    expect(decoded?.weaponBits).toBe(row.weaponBits);
+    const bits = decoded?.weaponBits ?? 0;
+    expect(gearPriceCp(bits)).toBe(1500);
+    expect(weaponProficiency(bits)).toBe("martial");
+    expect(weaponCategory(bits)).toBe("melee");
+  });
+
+  it("tells a simple ranged weapon from a martial melee one", () => {
+    const simple = weaponSearchBits({ price: 35, proficiency: "simple", category: "ranged" });
+    const martial = weaponSearchBits({ price: 15, proficiency: "martial", category: "melee" });
+    expect(weaponProficiency(simple)).toBe("simple");
+    expect(weaponCategory(simple)).toBe("ranged");
+    expect(weaponProficiency(martial)).toBe("martial");
+    expect(weaponCategory(martial)).toBe("melee");
+  });
+
+  it("round-trips an armor's price, slot and proficiency", () => {
+    const row = armor({ price: 1500, slot: "armor", proficiency: "heavyArmor" });
+    const [decoded] = decodeIndex(encodeIndex(index([row]))).entries;
+    expect(decoded?.armorBits).toBe(row.armorBits);
+    const bits = decoded?.armorBits ?? 0;
+    expect(gearPriceCp(bits)).toBe(150000);
+    expect(armorSlot(bits)).toBe("armor");
+    expect(armorProficiency(bits)).toBe("heavyArmor");
+  });
+
+  it("tells a shield from body armor", () => {
+    const shield = armorSearchBits({ price: 30, slot: "shield", proficiency: "towerShield" });
+    expect(armorSlot(shield)).toBe("shield");
+    expect(armorProficiency(shield)).toBe("towerShield");
   });
 });

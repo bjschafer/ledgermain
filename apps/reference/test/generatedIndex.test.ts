@@ -3,7 +3,16 @@
  * proves the index covers every in-scope entry, and that an id picked out of the
  * index actually lands in the shard the client would fetch for it.
  */
-import type { Feat, Monster, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
+import type {
+  ArmorRef,
+  Feat,
+  Item,
+  Monster,
+  RefDataMeta,
+  RuleEntry,
+  Spell,
+  WeaponRef,
+} from "@pf1/schema";
 import { beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -21,6 +30,20 @@ import type { ClassOptionEntry } from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
 import { decodeFeatGraph, type EncodedFeatGraph } from "../src/shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
+import {
+  armorProficiency,
+  armorSlot,
+  gearPriceCp,
+  isMagicItem,
+  itemMagic,
+  itemSlot,
+  knownItemSlot,
+  weaponCategory,
+  weaponProficiency,
+  type ArmorFacets,
+  type ItemFacets,
+  type WeaponFacets,
+} from "../src/shared/gearFacets.js";
 import {
   monsterCreatureType,
   monsterCrUnits,
@@ -714,5 +737,176 @@ describe("feat graph", () => {
     expect(g.dependents.get("power-attack")).toContainEqual({ id: "cleave", kind: "required" });
     expect(g.dependents.get("cleave")).toContainEqual(greatCleave);
     expect(g.dependents.get("power-attack")).toContainEqual(greatCleave);
+  });
+});
+
+describe("equipment search facets on the real catalog", () => {
+  const rows = (collection: CollectionId) => pages().filter((e) => e.collection === collection);
+
+  const itemNames = (patch: Partial<ItemFacets>): string[] =>
+    searchIndex(
+      index.entries,
+      {
+        ...EMPTY_FILTER,
+        collection: "items",
+        facets: { ...EMPTY_FACETS, items: { ...EMPTY_FACETS.items, ...patch } },
+      },
+      5000,
+    ).entries.map((e) => e.id);
+
+  const weaponNames = (patch: Partial<WeaponFacets>): string[] =>
+    searchIndex(
+      index.entries,
+      {
+        ...EMPTY_FILTER,
+        collection: "weapons",
+        facets: { ...EMPTY_FACETS, weapons: { ...EMPTY_FACETS.weapons, ...patch } },
+      },
+      1000,
+    ).entries.map((e) => e.id);
+
+  const armorNames = (patch: Partial<ArmorFacets>): string[] =>
+    searchIndex(
+      index.entries,
+      {
+        ...EMPTY_FILTER,
+        collection: "armors",
+        facets: { ...EMPTY_FACETS, armors: { ...EMPTY_FACETS.armors, ...patch } },
+      },
+      1000,
+    ).entries.map((e) => e.id);
+
+  const bitsOf = (collection: "items" | "weapons" | "armors", id: string) =>
+    index.entries.find((e) => e.collection === collection && e.id === id)!;
+
+  it("carries the price, slot and magic status each item records", () => {
+    for (const entry of rows("items")) {
+      const raw = readEntry<Item>("items", entry.id)!;
+      const bits = entry.itemBits ?? 0;
+      expect(gearPriceCp(bits), entry.id).toBe(
+        raw.price === undefined ? null : Math.round(raw.price * 100),
+      );
+      expect(itemSlot(bits), entry.id).toBe(knownItemSlot(raw.slot ?? null));
+      expect(itemMagic(bits), entry.id).toBe(isMagicItem(raw));
+    }
+  });
+
+  it("carries the price, proficiency and category each weapon records", () => {
+    for (const entry of rows("weapons")) {
+      const raw = readEntry<WeaponRef>("weapons", entry.id)!;
+      const bits = entry.weaponBits ?? 0;
+      expect(gearPriceCp(bits), entry.id).toBe(Math.round(raw.price! * 100));
+      expect(weaponProficiency(bits) as string | null, entry.id).toBe(raw.proficiency);
+      expect(weaponCategory(bits), entry.id).toBe(raw.category);
+    }
+  });
+
+  it("carries the price, slot and proficiency each suit of armor records", () => {
+    for (const entry of rows("armors")) {
+      const raw = readEntry<ArmorRef>("armors", entry.id)!;
+      const bits = entry.armorBits ?? 0;
+      expect(gearPriceCp(bits), entry.id).toBe(Math.round(raw.price! * 100));
+      expect(armorSlot(bits), entry.id).toBe(raw.slot);
+      expect(armorProficiency(bits) as string | null, entry.id).toBe(raw.proficiency ?? null);
+    }
+  });
+
+  it("finds magical rings under 5,000 gp", () => {
+    const found = itemNames({ magic: "magic", slot: "ring", max: 5000 });
+    expect(found.length).toBeGreaterThan(20);
+    expect(found).toContain("ring-of-protection-1");
+    expect(found).toContain("ring-of-sustenance");
+    expect(found).not.toContain("ring-of-protection-2");
+    for (const id of found) {
+      const bits = bitsOf("items", id).itemBits ?? 0;
+      expect(itemSlot(bits), id).toBe("ring");
+      expect(itemMagic(bits), id).toBe(true);
+      expect(gearPriceCp(bits)!, id).toBeLessThanOrEqual(500000);
+    }
+  });
+
+  it("keeps a slotless item out of every body slot", () => {
+    const incense = pages().find(
+      (e) => e.collection === "items" && e.name === "Spirit Revivification Incense",
+    )!;
+    expect(itemSlot(incense.itemBits ?? 0)).toBe("slotless");
+    expect(itemNames({ slot: "slotless" })).toContain(incense.id);
+    expect(itemNames({ slot: "ring" })).not.toContain(incense.id);
+  });
+
+  it("separates mundane gear from magic, including a magic item with no aura", () => {
+    const rope = pages().find((e) => e.collection === "items" && e.name === "Rope")!;
+    expect(itemMagic(rope.itemBits ?? 0)).toBe(false);
+    expect(itemNames({ magic: "mundane" })).toContain(rope.id);
+    expect(itemNames({ magic: "magic" })).not.toContain(rope.id);
+    // A symbiosis implant: no aura or caster level, but a magic-item subtype.
+    const antennae = pages().find((e) => e.collection === "items" && e.name === "Antennae")!;
+    expect(itemMagic(antennae.itemBits ?? 0)).toBe(true);
+    expect(itemNames({ magic: "magic" })).toContain(antennae.id);
+  });
+
+  it("treats a free item as priced and an unpriced one as unknown", () => {
+    const free = pages().find((e) => e.collection === "items" && e.name === "Hairbrush")!;
+    expect(gearPriceCp(free.itemBits ?? 0)).toBe(0);
+    expect(itemNames({ max: 0 })).toContain(free.id);
+
+    const unpriced = pages().find((e) => e.collection === "items" && e.name === "Apollyon Ring")!;
+    expect(gearPriceCp(unpriced.itemBits ?? 0)).toBeNull();
+    expect(itemNames({ max: 500000 })).not.toContain(unpriced.id);
+    expect(itemNames({ min: 0 })).not.toContain(unpriced.id);
+  });
+
+  it("keeps a fractional price exact", () => {
+    const ball = pages().find((e) => e.collection === "items" && e.name === "Ball (2 in)")!;
+    expect(gearPriceCp(ball.itemBits ?? 0)).toBe(8);
+    expect(itemNames({ max: 0 })).not.toContain(ball.id);
+    expect(itemNames({ max: 1 })).toContain(ball.id);
+  });
+
+  it("finds martial melee weapons within budget", () => {
+    const found = weaponNames({ proficiency: "martial", category: "melee", max: 50 });
+    expect(found).toContain("longsword");
+    expect(found).toContain("greatsword");
+    expect(found).not.toContain("longbow");
+    expect(found).not.toContain("khopesh");
+    for (const id of found) {
+      const bits = bitsOf("weapons", id).weaponBits ?? 0;
+      expect(weaponProficiency(bits), id).toBe("martial");
+      expect(weaponCategory(bits), id).toBe("melee");
+      expect(gearPriceCp(bits)!, id).toBeLessThanOrEqual(5000);
+    }
+  });
+
+  it("separates simple, martial and exotic weapons", () => {
+    expect(weaponNames({ proficiency: "simple" })).toContain("quarterstaff");
+    expect(weaponNames({ proficiency: "martial" })).not.toContain("quarterstaff");
+    expect(weaponNames({ proficiency: "exotic" })).toContain("khopesh");
+  });
+
+  it("separates melee from ranged weapons", () => {
+    expect(weaponNames({ category: "ranged" })).toContain("longbow");
+    expect(weaponNames({ category: "melee" })).not.toContain("longbow");
+  });
+
+  it("finds a free weapon without calling an unpriced one free", () => {
+    expect(weaponNames({ max: 0 })).toContain("quarterstaff");
+    expect(weaponNames({ max: 0 })).not.toContain("longsword");
+  });
+
+  it("separates shields from body armor", () => {
+    expect(armorNames({ slot: "shield" })).toContain("tower-shield");
+    expect(armorNames({ slot: "shield" })).not.toContain("full-plate");
+    expect(armorNames({ slot: "armor" })).toContain("full-plate");
+    expect(armorNames({ slot: "armor" })).not.toContain("tower-shield");
+  });
+
+  it("matches armor groupings and a price ceiling", () => {
+    expect(armorNames({ proficiency: "lightArmor" })).toContain("chain-shirt");
+    expect(armorNames({ proficiency: "lightArmor" })).not.toContain("full-plate");
+    expect(armorNames({ proficiency: "towerShield" })).toEqual(["tower-shield"]);
+    const cheapShields = armorNames({ slot: "shield", max: 10 });
+    expect(cheapShields).toContain("buckler");
+    expect(cheapShields).toContain("light-steel-shield");
+    expect(cheapShields).not.toContain("tower-shield");
   });
 });

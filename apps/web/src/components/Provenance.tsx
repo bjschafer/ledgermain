@@ -2,6 +2,7 @@ import type { ModifierComponent } from "@pf1/schema";
 
 import { signed } from "../model/names.js";
 import { CopyButton } from "./CopyButton.js";
+import { ReferenceEntryLink } from "./ReferenceEntryLink.js";
 
 /** A roll formula offered for copying from a breakdown's header. */
 export interface ProvenanceCopy {
@@ -9,6 +10,13 @@ export interface ProvenanceCopy {
   formula: string;
   /** What it is, for the accessible name and toast, e.g. `"Fortitude save"`. */
   label: string;
+}
+
+/** The rules text behind a breakdown, as a link into the Reference site. */
+export interface ProvenanceRule {
+  href: string | null;
+  /** What the link opens, for its accessible name. */
+  subject: string;
 }
 
 /**
@@ -19,20 +27,31 @@ export interface ProvenanceCopy {
  *
  * `copy`, when given, puts a copy-to-clipboard button in the header — the
  * expanded breakdown is where a player already is when the GM calls for a roll.
+ * `rule` puts the rules page for the stat beside it.
  */
 export function Provenance({
   title,
   components,
   copy,
+  rule,
 }: {
   title: string;
   components: ModifierComponent[];
   copy?: ProvenanceCopy;
+  rule?: ProvenanceRule;
 }) {
+  const showRule = rule !== undefined && rule.href !== null;
   const header = (
     <div className="prov-title">
       <span>{title}</span>
-      {copy ? <CopyButton text={copy.formula} label={copy.label} /> : null}
+      {copy || showRule ? (
+        <span className="prov-actions">
+          {showRule ? (
+            <ReferenceEntryLink href={rule.href} subject={rule.subject} label="Rules" />
+          ) : null}
+          {copy ? <CopyButton text={copy.formula} label={copy.label} /> : null}
+        </span>
+      ) : null}
     </div>
   );
   if (components.length === 0) {

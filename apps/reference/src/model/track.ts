@@ -188,3 +188,123 @@ export function hpStatus(monster: Monster, current: number): HpStatusResult {
     ...(regenerating ? { regenerationCaveat: REGENERATION_CAVEAT } : {}),
   };
 }
+
+/**
+ * A summon's countdown: rounds spent against a duration of 1 round per caster
+ * level. One casting has one countdown however many copies it yielded. It is
+ * stored apart from the copies' hp and conditions, and `elapsed` is the stored
+ * truth: the rounds left are recomputed from the current caster level, so
+ * correcting CL mid-fight keeps the rounds already spent.
+ */
+export interface Casting {
+  /** Rounds advanced so far; never negative. May exceed the duration after CL is lowered. */
+  elapsed: number;
+  /** Typed-in duration, used only while no caster level is set. */
+  manualDuration?: number;
+  /** The caster level when the first round was advanced, to say when it has since changed. */
+  castCl?: number;
+}
+
+export const NO_CASTING: Casting = { elapsed: 0 };
+
+export const MAX_CAST_DURATION = 99;
+const MAX_CAST_ELAPSED = 999;
+const MAX_CASTER_LEVEL = 40;
+
+export function castingStorageKey(monsterId: string): string {
+  return `track:${monsterId}:casting`;
+}
+
+const boundedInt = (value: unknown, min: number, max: number): number | undefined =>
+  typeof value === "number" && Number.isInteger(value) && value >= min && value <= max
+    ? value
+    : undefined;
+
+/** Nothing worth storing: the removal case for a record that has been fully undone. */
+export function isCastingEmpty(c: Casting): boolean {
+  return c.elapsed === 0 && c.manualDuration === undefined;
+}
+
+/** Tolerant decoder: any malformed field is dropped on its own, anything unreadable is a fresh casting. */
+export function decodeCasting(raw: string | null): Casting {
+  if (!raw) return NO_CASTING;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return NO_CASTING;
+    const rec = parsed as Record<string, unknown>;
+    const elapsed = boundedInt(rec.elapsed, 0, MAX_CAST_ELAPSED) ?? 0;
+    const manualDuration = boundedInt(rec.manualDuration, 1, MAX_CAST_DURATION);
+    const castCl = boundedInt(rec.castCl, 1, MAX_CASTER_LEVEL);
+    return {
+      elapsed,
+      ...(manualDuration !== undefined && { manualDuration }),
+      ...(castCl !== undefined && elapsed > 0 && { castCl }),
+    };
+  } catch {
+    return NO_CASTING;
+  }
+}
+
+export function encodeCasting(c: Casting): string {
+  return JSON.stringify(c);
+}
+
+/** Total rounds: the caster level when known, else the typed-in figure; null means unknown, never a guess. */
+export function castingDuration(c: Casting, cl: number | undefined): number | null {
+  return cl ?? c.manualDuration ?? null;
+}
+
+export type CastingPhase = "unknown" | "running" | "last" | "expired";
+
+export interface CastingView {
+  /** Total rounds, or null while neither a caster level nor a manual figure is set. */
+  duration: number | null;
+  /** Rounds passed, as stored (may exceed `duration` after CL is lowered). */
+  elapsed: number;
+  /** Rounds remaining, clamped at zero; null when `duration` is. */
+  left: number | null;
+  phase: CastingPhase;
+  /** Set when the caster level now differs from the one the countdown began under. */
+  clChange: { from: number; to: number } | null;
+}
+
+export function castingView(c: Casting, cl: number | undefined): CastingView {
+  const duration = castingDuration(c, cl);
+  const left = duration === null ? null : Math.max(0, duration - c.elapsed);
+  const phase: CastingPhase =
+    left === null ? "unknown" : left === 0 ? "expired" : left === 1 ? "last" : "running";
+  const clChange =
+    cl !== undefined && c.castCl !== undefined && c.castCl !== cl
+      ? { from: c.castCl, to: cl }
+      : null;
+  return { duration, elapsed: c.elapsed, left, phase, clChange };
+}
+
+/** One round passes. Does nothing while the duration is unknown or already spent: the count clamps at zero. */
+export function advanceRound(c: Casting, cl: number | undefined): Casting {
+  const view = castingView(c, cl);
+  if (view.left === null || view.left === 0) return c;
+  return { ...c, elapsed: c.elapsed + 1, castCl: c.castCl ?? cl };
+}
+
+/**
+ * Undoes one advance. From an overrun (CL lowered below the rounds already
+ * spent) it lands on the last round rather than another expired reading.
+ */
+export function stepBackRound(c: Casting, cl: number | undefined): Casting {
+  if (c.elapsed === 0) return c;
+  const duration = castingDuration(c, cl);
+  const spent = duration === null ? c.elapsed : Math.min(c.elapsed, duration);
+  const elapsed = Math.max(0, spent - 1);
+  return elapsed === 0 ? { ...c, elapsed, castCl: undefined } : { ...c, elapsed };
+}
+
+/** Typed-in duration for a casting with no caster level; anything out of range or blank clears it. */
+export function setManualDuration(c: Casting, rounds: number | undefined): Casting {
+  return { ...c, manualDuration: boundedInt(rounds, 1, MAX_CAST_DURATION) };
+}
+
+/** A fresh casting: all rounds back, and no remembered manual duration (a new cast needs its own figure when CL is unknown). */
+export function startNewCasting(): Casting {
+  return NO_CASTING;
+}

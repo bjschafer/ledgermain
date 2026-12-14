@@ -4,6 +4,7 @@ import type { ConditionalTotal, ModifierComponent, SituationalNote } from "@pf1/
 
 import { signed } from "../model/names.js";
 import { useFlashKey } from "../hooks/useFlashKey.js";
+import { ruleReferenceHref, RULE_TITLES, type RuleTopic } from "../model/referenceLinks.js";
 import { Provenance, type ProvenanceCopy } from "./Provenance.js";
 import { Caret } from "./Caret.js";
 import { SituationalNotes } from "./SituationalNotes.js";
@@ -45,6 +46,7 @@ export function StatSeal({
   numericValue,
   copy,
   situationalNotes,
+  rule,
   ariaLabel,
 }: {
   label: string;
@@ -75,6 +77,8 @@ export function StatSeal({
   numericValue?: number;
   /** Hand-apply reminders from active sources that modify this stat. */
   situationalNotes?: SituationalNote[];
+  /** The rules page behind this stat, linked from the expanded breakdown. */
+  rule?: RuleTopic;
   /**
    * Names the expand button when the visible label repeats across a list
    * (two weapons both reading "Attack"). The visible label and value must stay
@@ -163,6 +167,7 @@ export function StatSeal({
             title={provTitle ?? `${label} breakdown`}
             components={components}
             copy={copy}
+            rule={rule ? { href: ruleReferenceHref(rule), subject: RULE_TITLES[rule] } : undefined}
           />
         </div>
       ) : null}

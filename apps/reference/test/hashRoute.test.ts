@@ -387,7 +387,7 @@ describe("search route", () => {
 
   it("clears facet values the loaded index does not know", () => {
     const stale = parseSearchQuery("c=spells&class=gone&level=2");
-    const known = { classTags: ["wizard"], optionKinds: ["Rage Power"] };
+    const known = { classTags: ["wizard"], optionKinds: ["Rage Power"], itemSlots: ["ring"] };
     expect(reconcileFilter(stale, known).facets.spells).toEqual({
       ...EMPTY_FACETS.spells,
       level: 2,
@@ -411,6 +411,31 @@ describe("search route", () => {
       level: 3,
     });
     expect(parseHash("#/whats-new?q=fire")).toEqual({ kind: "whats-new" });
+  });
+
+  it("reads a spell's caster level from ?cl, and nothing else's", () => {
+    expect(parseHash("#/spells/fireball?cl=12")).toEqual({
+      kind: "detail",
+      collection: "spells",
+      id: "fireball",
+      cl: 12,
+    });
+    expect(parseHash("#/spells/fireball?s=x&cl=40&q=fire")).toMatchObject({ section: "x", cl: 40 });
+    for (const bad of ["0", "41", "-3", "abc", ""]) {
+      expect(parseHash(`#/spells/fireball?cl=${bad}`)).toEqual({
+        kind: "detail",
+        collection: "spells",
+        id: "fireball",
+      });
+    }
+    // A whole-number prefix is read the way the summon route reads it.
+    expect(parseHash("#/spells/fireball?cl=12abc")).toMatchObject({ cl: 12 });
+    // Only spells have a caster level to open at.
+    expect(parseHash("#/feats/power-attack?cl=12")).toEqual({
+      kind: "detail",
+      collection: "feats",
+      id: "power-attack",
+    });
   });
 
   it("survives a malformed escape in a detail id", () => {

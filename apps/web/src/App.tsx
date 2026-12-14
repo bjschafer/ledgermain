@@ -30,6 +30,7 @@ import { PlayNav } from "./components/tracker/PlayNav.js";
 import { StatStrip } from "./components/tracker/StatStrip.js";
 import { Tracker } from "./components/tracker/Tracker.js";
 import { RollDataProvider } from "./state/rollData.js";
+import { LinkRefDataProvider } from "./state/linkRefData.js";
 import { SpellBonusesProvider } from "./state/spellBonuses.js";
 import { prefersReducedMotion } from "./state/motion.js";
 import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
@@ -501,76 +502,78 @@ function Workbench({
 
   return (
     <RollDataProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
-      <SpellBonusesProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
-        <div className="layout layout--with-nav">
-          {/* One boundary around the whole mode, rail included: SectionRestore
+      <LinkRefDataProvider refData={props.refData}>
+        <SpellBonusesProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
+          <div className="layout layout--with-nav">
+            {/* One boundary around the whole mode, rail included: SectionRestore
               is a sibling of the mode tree, so it waits on the same chunk the
               scroll target arrives in. */}
-          <Suspense fallback={<ModeFallback />}>
-            <SectionRestore sectionId={restoreSection} />
-            <SectionJump request={jumpTarget} mode={mode} />
-            {mode === "build" ? (
-              <BuildMode {...props} onActiveSection={onBuildSection} />
-            ) : mode === "settings" ? (
-              <SettingsMode
-                {...props}
-                onActiveSection={onSettingsSection}
-                onImportCharacter={onImportCharacter}
-                onResetAll={onResetAll}
-                onDeleteCharacter={onDeleteCharacter}
-                onSignOut={onSignOut}
-                actionPending={actionPending}
-                onOpenPrint={onOpenPrint}
-                textSize={textSize}
-                onTextSizeChange={onTextSizeChange}
-              />
-            ) : (
-              <>
-                {/* Same header machinery as Build: StatStrip over the PlayNav
+            <Suspense fallback={<ModeFallback />}>
+              <SectionRestore sectionId={restoreSection} />
+              <SectionJump request={jumpTarget} mode={mode} />
+              {mode === "build" ? (
+                <BuildMode {...props} onActiveSection={onBuildSection} />
+              ) : mode === "settings" ? (
+                <SettingsMode
+                  {...props}
+                  onActiveSection={onSettingsSection}
+                  onImportCharacter={onImportCharacter}
+                  onResetAll={onResetAll}
+                  onDeleteCharacter={onDeleteCharacter}
+                  onSignOut={onSignOut}
+                  actionPending={actionPending}
+                  onOpenPrint={onOpenPrint}
+                  textSize={textSize}
+                  onTextSizeChange={onTextSizeChange}
+                />
+              ) : (
+                <>
+                  {/* Same header machinery as Build: StatStrip over the PlayNav
                     jump rail (see components/tracker/PlayNav). */}
-                <div className="mobile-build-header">
-                  <StatStrip {...props} showRound />
-                  <PlayNav {...props} narrow={narrow} onActiveChange={onPlaySection} />
-                </div>
-                <div className="build-col">
-                  <Tracker {...props} narrow={narrow} />
-                </div>
-              </>
-            )}
-          </Suspense>
-          <div className="sheet-col">
-            <Sheet
-              doc={props.doc}
-              sheet={props.sheet}
-              refData={props.refData}
-              onToggleDamageMode={onToggleDamageMode}
-              onPin={onPin}
-            />
-          </div>
-        </div>
-        <FloatingControls onOpenSheet={() => setSheetOpen(true)} />
-        <ScrollTopButton />
-        {sheetOpen && (
-          <Dialog
-            title={props.doc.identity.name || "Character Sheet"}
-            onClose={() => setSheetOpen(false)}
-          >
-            {/* The picker dialogs fill `.dialog-body` with panes that scroll
-                themselves; the sheet is one tall document, so it brings its
-                own scroller or the dialog surface just clips it. */}
-            <div className="sheet-dialog-scroll">
+                  <div className="mobile-build-header">
+                    <StatStrip {...props} showRound />
+                    <PlayNav {...props} narrow={narrow} onActiveChange={onPlaySection} />
+                  </div>
+                  <div className="build-col">
+                    <Tracker {...props} narrow={narrow} />
+                  </div>
+                </>
+              )}
+            </Suspense>
+            <div className="sheet-col">
               <Sheet
                 doc={props.doc}
                 sheet={props.sheet}
                 refData={props.refData}
-                hideName
                 onToggleDamageMode={onToggleDamageMode}
                 onPin={onPin}
               />
             </div>
-          </Dialog>
-        )}
-      </SpellBonusesProvider>
+          </div>
+          <FloatingControls onOpenSheet={() => setSheetOpen(true)} />
+          <ScrollTopButton />
+          {sheetOpen && (
+            <Dialog
+              title={props.doc.identity.name || "Character Sheet"}
+              onClose={() => setSheetOpen(false)}
+            >
+              {/* The picker dialogs fill `.dialog-body` with panes that scroll
+                themselves; the sheet is one tall document, so it brings its
+                own scroller or the dialog surface just clips it. */}
+              <div className="sheet-dialog-scroll">
+                <Sheet
+                  doc={props.doc}
+                  sheet={props.sheet}
+                  refData={props.refData}
+                  hideName
+                  onToggleDamageMode={onToggleDamageMode}
+                  onPin={onPin}
+                />
+              </div>
+            </Dialog>
+          )}
+        </SpellBonusesProvider>
+      </LinkRefDataProvider>
     </RollDataProvider>
   );
 }

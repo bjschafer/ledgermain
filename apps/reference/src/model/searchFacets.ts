@@ -9,6 +9,14 @@
 import { optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
+import {
+  armorFacetMatches,
+  type ArmorFacets,
+  itemFacetMatches,
+  type ItemFacets,
+  weaponFacetMatches,
+  type WeaponFacets,
+} from "../shared/gearFacets.js";
 import type { ClassLevel, IndexEntry } from "../shared/indexCodec.js";
 import {
   monsterCrUnits,
@@ -40,6 +48,9 @@ export interface FacetState {
   feats: FeatFacets;
   monsters: MonsterFacets;
   "class-options": ClassOptionFacets;
+  items: ItemFacets;
+  weapons: WeaponFacets;
+  armors: ArmorFacets;
 }
 
 export const EMPTY_FACETS: FacetState = {
@@ -47,6 +58,9 @@ export const EMPTY_FACETS: FacetState = {
   feats: { type: null },
   monsters: { crMin: null, crMax: null, type: null, size: null, environment: null },
   "class-options": { kind: null },
+  items: { min: null, max: null, slot: null, magic: null },
+  weapons: { min: null, max: null, proficiency: null, category: null },
+  armors: { min: null, max: null, slot: null, proficiency: null },
 };
 
 /** Keep one collection's facets and reset every other's: leaving a collection clears its filters. */
@@ -57,6 +71,9 @@ export function keepFacets(facets: FacetState, collection: CollectionId | null):
     monsters: collection === "monsters" ? facets.monsters : EMPTY_FACETS.monsters,
     "class-options":
       collection === "class-options" ? facets["class-options"] : EMPTY_FACETS["class-options"],
+    items: collection === "items" ? facets.items : EMPTY_FACETS.items,
+    weapons: collection === "weapons" ? facets.weapons : EMPTY_FACETS.weapons,
+    armors: collection === "armors" ? facets.armors : EMPTY_FACETS.armors,
   };
 }
 
@@ -78,6 +95,12 @@ export function matchesFacets(
         facets["class-options"].kind === null ||
         optionFacetKind(entry.facet) === facets["class-options"].kind
       );
+    case "items":
+      return itemFacetMatches(entry.itemBits ?? 0, facets.items);
+    case "weapons":
+      return weaponFacetMatches(entry.weaponBits ?? 0, facets.weapons);
+    case "armors":
+      return armorFacetMatches(entry.armorBits ?? 0, facets.armors);
     default:
       return true;
   }

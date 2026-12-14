@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import type { Feat } from "@pf1/schema";
+import type { Feat, RefData } from "@pf1/schema";
 
 import {
   featContextNotes,
@@ -9,7 +9,9 @@ import {
   grantedFeats,
 } from "../../model/feats.js";
 import { HomebrewBadge } from "../HomebrewBadge.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import { RulesNote } from "../RulesNote.js";
+import { featReferenceHref } from "../../model/referenceLinks.js";
 import { RulesProse } from "../RulesProse.js";
 import { StarIcon } from "../icons.js";
 import { Panel } from "../builder/Panel.js";
@@ -21,11 +23,14 @@ import type { BuilderProps } from "../builder/types.js";
  * behind the toggle, set off by a gold rule so it reads as belonging to the
  * feat above it.
  */
-function FeatDetail({ feat }: { feat: Feat }) {
+function FeatDetail({ feat, refData }: { feat: Feat; refData: RefData }) {
   const prereqText = feat.prerequisites.prereqText;
   return (
     <>
       {prereqText && <div className="feat-prereq">Prereqs: {prereqText}</div>}
+      <div className="feat-ref-link">
+        <ReferenceEntryLink href={featReferenceHref(refData, feat.id)} subject={feat.name} />
+      </div>
       {feat.description && (
         <details className="spell-detail feat-detail">
           <summary className="spell-detail-summary">details</summary>
@@ -112,7 +117,7 @@ export function FeatsPanel({ doc, refData }: BuilderProps) {
                   {featContextNotes(row.feat.name).map((n, i) => (
                     <RulesNote key={i} text={n.text} />
                   ))}
-                  <FeatDetail feat={row.feat} />
+                  <FeatDetail feat={row.feat} refData={refData} />
                 </div>
               </div>
             ))}

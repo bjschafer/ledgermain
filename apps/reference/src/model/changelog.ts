@@ -10,6 +10,24 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-gear-search-filters",
+    date: "2026-12-13",
+    title: "Shop gear by price, slot and proficiency",
+    note: "Filter Items by price, body slot and magic status, and Weapons and Armor by proficiency, category and budget. Set a minimum, a maximum, or both; an exact price is the same value twice. Missing prices are not free.",
+  },
+  {
+    id: "2026-12-13-open-at-caster-level",
+    date: "2026-12-13",
+    title: "Spells open at your caster level",
+    note: "A link from the character sheet lands on the spell with range, duration and damage worked out for your caster level. A link to a page that has moved now offers a search instead of a dead end.",
+  },
+  {
+    id: "2026-12-13-summon-rounds",
+    date: "2026-12-13",
+    title: "Count down the rounds on a summon",
+    note: "A summon shows how many rounds are left, from your caster level or a number you type. Tap Next round as the fight goes, or Back a round to undo a slip. Only Start new casting refills it.",
+  },
+  {
     id: "2026-12-13-monster-search-filters",
     date: "2026-12-13",
     title: "Find monsters by CR, type, size and terrain",

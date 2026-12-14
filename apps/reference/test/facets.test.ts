@@ -119,6 +119,22 @@ describe("weaponFacet", () => {
     };
     expect(weaponFacet(club)).toBe("1d6 ×2 · simple melee");
   });
+
+  it("adds the price so a row answers a shopping question", () => {
+    const longsword: WeaponRef = {
+      id: "longsword",
+      name: "Longsword",
+      uuid: "u",
+      damageDice: "1d8",
+      critRange: 19,
+      critMult: 2,
+      category: "melee",
+      attackAbility: "str",
+      proficiency: "martial",
+      price: 15,
+    };
+    expect(weaponFacet(longsword)).toBe("1d8 19–20/×2 · martial melee · 15 gp");
+  });
 });
 
 describe("armorFacet", () => {
@@ -146,10 +162,25 @@ describe("armorFacet", () => {
     };
     expect(armorFacet(buckler)).toBe("+1 AC");
   });
+
+  it("names the proficiency and price a shopper filters on", () => {
+    const plate: ArmorRef = {
+      id: "full-plate",
+      name: "Full Plate",
+      uuid: "u",
+      slot: "armor",
+      ac: 9,
+      maxDex: 1,
+      acp: 6,
+      proficiency: "heavyArmor",
+      price: 1500,
+    };
+    expect(armorFacet(plate)).toBe("+9 AC · max Dex +1 · ACP -6 · heavy armor · 1,500 gp");
+  });
 });
 
 describe("itemFacet", () => {
-  it("marks an item magic from its aura or caster level, not a subType", () => {
+  it("marks an item magic from its aura, caster level or a magic-item subtype", () => {
     const ring: Item = {
       id: "ring",
       name: "Ring of Protection +2",
@@ -163,6 +194,17 @@ describe("itemFacet", () => {
       contextNotes: [],
     };
     expect(itemFacet(ring)).toBe("8,000 gp · ring · magic");
+    const implant: Item = {
+      id: "antennae",
+      name: "Antennae",
+      uuid: "u",
+      subType: "wondrous",
+      slot: "eyes",
+      price: 70000,
+      changes: [],
+      contextNotes: [],
+    };
+    expect(itemFacet(implant)).toBe("70,000 gp · eyes · magic");
   });
 
   it("falls back to the subType when an item has no slot, and stays mundane", () => {

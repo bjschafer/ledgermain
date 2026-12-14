@@ -11,6 +11,21 @@ import { KIND_INFO, optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { COLLECTION_LABEL, COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
+import {
+  ARMOR_PROFICIENCY_LABEL,
+  ARMOR_SLOT_LABEL,
+  ITEM_MAGIC_LABEL,
+  ITEM_SLOT_LABEL,
+  priceLabel,
+  priceRangeProblem,
+  WEAPON_CATEGORY_LABEL,
+  WEAPON_PROFICIENCY_LABEL,
+  type ArmorFacets,
+  type ItemFacets,
+  type PriceBounds,
+  type PriceRangeProblem,
+  type WeaponFacets,
+} from "../shared/gearFacets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
 import {
   creatureTypeLabel,
@@ -454,6 +469,12 @@ function monsterConstraint(facets: MonsterFacets): string | null {
   return parts.length === 0 ? null : parts.join(", ");
 }
 
+/** The price bounds as one clause, e.g. `costing up to 50 gp`. */
+function priceConstraint(bounds: PriceBounds): string | null {
+  const label = priceLabel(bounds);
+  return label === null ? null : `costing ${label}`;
+}
+
 /** The active facets of `filter` as one sentence fragment, or `null` when none apply. */
 function constraintOf(filter: SearchFilter, classNames: Record<string, string>): string | null {
   switch (filter.collection) {
@@ -478,6 +499,46 @@ function constraintOf(filter: SearchFilter, classNames: Record<string, string>):
     case "class-options": {
       const { kind } = filter.facets["class-options"];
       return kind === null ? null : `of the ${kind} kind`;
+    }
+    case "items": {
+      const { slot, magic } = filter.facets.items;
+      const parts: string[] = [];
+      if (magic !== null) parts.push(`that are ${ITEM_MAGIC_LABEL[magic].toLowerCase()}`);
+      if (slot !== null) {
+        parts.push(
+          slot === "slotless"
+            ? "that are slotless"
+            : `in the ${ITEM_SLOT_LABEL[slot].toLowerCase()} slot`,
+        );
+      }
+      const price = priceConstraint(filter.facets.items);
+      if (price !== null) parts.push(price);
+      return parts.length === 0 ? null : parts.join(", ");
+    }
+    case "weapons": {
+      const { proficiency, category } = filter.facets.weapons;
+      const kind = [
+        proficiency === null ? null : WEAPON_PROFICIENCY_LABEL[proficiency].toLowerCase(),
+        category === null ? null : WEAPON_CATEGORY_LABEL[category].toLowerCase(),
+      ]
+        .filter(Boolean)
+        .join(" ");
+      const parts: string[] = [];
+      if (kind !== "") parts.push(`that are ${kind}`);
+      const price = priceConstraint(filter.facets.weapons);
+      if (price !== null) parts.push(price);
+      return parts.length === 0 ? null : parts.join(", ");
+    }
+    case "armors": {
+      const { slot, proficiency } = filter.facets.armors;
+      const parts: string[] = [];
+      if (slot !== null) parts.push(`of the ${ARMOR_SLOT_LABEL[slot].toLowerCase()} type`);
+      if (proficiency !== null) {
+        parts.push(`with ${ARMOR_PROFICIENCY_LABEL[proficiency].toLowerCase()} proficiency`);
+      }
+      const price = priceConstraint(filter.facets.armors);
+      if (price !== null) parts.push(price);
+      return parts.length === 0 ? null : parts.join(", ");
     }
     default:
       return null;
@@ -554,6 +615,51 @@ function facetRelaxations(
       }
       break;
     }
+    case "items": {
+      const items = filter.facets.items;
+      const clear = (patch: Partial<ItemFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, items: { ...items, ...patch } },
+      });
+      if (priceLabel(items) !== null) drop("Clear price", clear({ min: null, max: null }));
+      if (items.slot !== null) drop(`Clear ${ITEM_SLOT_LABEL[items.slot]}`, clear({ slot: null }));
+      if (items.magic !== null) {
+        drop(`Clear ${ITEM_MAGIC_LABEL[items.magic]}`, clear({ magic: null }));
+      }
+      break;
+    }
+    case "weapons": {
+      const weapons = filter.facets.weapons;
+      const clear = (patch: Partial<WeaponFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, weapons: { ...weapons, ...patch } },
+      });
+      if (priceLabel(weapons) !== null) drop("Clear price", clear({ min: null, max: null }));
+      if (weapons.proficiency !== null) {
+        drop(
+          `Clear ${WEAPON_PROFICIENCY_LABEL[weapons.proficiency]}`,
+          clear({ proficiency: null }),
+        );
+      }
+      if (weapons.category !== null) {
+        drop(`Clear ${WEAPON_CATEGORY_LABEL[weapons.category]}`, clear({ category: null }));
+      }
+      break;
+    }
+    case "armors": {
+      const armors = filter.facets.armors;
+      const clear = (patch: Partial<ArmorFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, armors: { ...armors, ...patch } },
+      });
+      if (priceLabel(armors) !== null) drop("Clear price", clear({ min: null, max: null }));
+      if (armors.slot !== null)
+        drop(`Clear ${ARMOR_SLOT_LABEL[armors.slot]}`, clear({ slot: null }));
+      if (armors.proficiency !== null) {
+        drop(`Clear ${ARMOR_PROFICIENCY_LABEL[armors.proficiency]}`, clear({ proficiency: null }));
+      }
+      break;
+    }
   }
   return relaxations;
 }
@@ -597,6 +703,43 @@ function nearName(entries: readonly IndexEntry[], filter: SearchFilter): SearchS
   return everywhereCount > 0 ? { name, filter: everywhere, count: everywhereCount } : null;
 }
 
+/** The selected equipment collection's price bounds when they cannot overlap. */
+function priceProblemOf(filter: SearchFilter): PriceRangeProblem | null {
+  switch (filter.collection) {
+    case "items":
+      return priceRangeProblem(filter.facets.items);
+    case "weapons":
+      return priceRangeProblem(filter.facets.weapons);
+    case "armors":
+      return priceRangeProblem(filter.facets.armors);
+    default:
+      return null;
+  }
+}
+
+/** The filter with only its equipment collection's price bounds cleared. */
+function clearPriceBounds(filter: SearchFilter): SearchFilter {
+  switch (filter.collection) {
+    case "items":
+      return {
+        ...filter,
+        facets: { ...filter.facets, items: { ...filter.facets.items, min: null, max: null } },
+      };
+    case "weapons":
+      return {
+        ...filter,
+        facets: { ...filter.facets, weapons: { ...filter.facets.weapons, min: null, max: null } },
+      };
+    case "armors":
+      return {
+        ...filter,
+        facets: { ...filter.facets, armors: { ...filter.facets.armors, min: null, max: null } },
+      };
+    default:
+      return filter;
+  }
+}
+
 /**
  * Why the result list is empty, computed only on that path: a facet hiding
  * matches, a query that lives in another collection, or a name that matches
@@ -621,7 +764,7 @@ export function explainEmptyResults(
   };
 
   // Bounds that cannot overlap are a typo in the controls, not an empty
-  // bestiary, so the message says which one to fix and the fix clears both.
+  // catalog, so the message says which one to fix and the fix clears both.
   if (collection === "monsters") {
     const problem = monsterCrProblem(filter.facets.monsters);
     if (problem !== null) {
@@ -643,6 +786,20 @@ export function explainEmptyResults(
         hint: null,
       };
     }
+  }
+
+  const priceProblem = priceProblemOf(filter);
+  if (priceProblem !== null) {
+    const cleared = clearPriceBounds(filter);
+    const count = collectMatches(entries, cleared).length;
+    const actions = count > 0 ? [{ label: "Clear price", filter: cleared, count }] : [];
+    return {
+      kind: "facets",
+      message: priceProblem.message,
+      actions: withClearFilters(actions, count),
+      suggestion: null,
+      hint: null,
+    };
   }
 
   if (query === "") {

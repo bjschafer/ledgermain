@@ -11,7 +11,8 @@
  * A collection that grows a filterable dimension appends a field to its rows'
  * strings and a decoder case below; the column, the presence runs, and the
  * search path stay as they are. Spell fields hold stable ids (class tags), never
- * display text; monster fields pack ordinals and bits.
+ * display text; monster fields pack ordinals and bits; gear fields pack the
+ * price code with a collection's own facts (see `gearFacets.ts`).
  */
 
 import { type CollectionId, collectionAt, collectionCode } from "./collections.js";
@@ -41,6 +42,12 @@ export interface IndexEntry {
   spellBits?: number;
   /** Monsters only: packed CR, creature type, size and environment terms. Absent when none are recorded. */
   monsterBits?: number;
+  /** Items only: packed price, magic flag and body slot. See `gearFacets.ts`. */
+  itemBits?: number;
+  /** Weapons only: packed price, proficiency and category. See `gearFacets.ts`. */
+  weaponBits?: number;
+  /** Armor only: packed price, slot and proficiency. See `gearFacets.ts`. */
+  armorBits?: number;
 }
 
 /** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
@@ -138,6 +145,15 @@ function encodeRowMeta(entry: IndexEntry, tagIndex: Map<string, number>): string
   if (entry.collection === "monsters") {
     return entry.monsterBits ? entry.monsterBits.toString(36) : null;
   }
+  if (entry.collection === "items") {
+    return entry.itemBits ? entry.itemBits.toString(36) : null;
+  }
+  if (entry.collection === "weapons") {
+    return entry.weaponBits ? entry.weaponBits.toString(36) : null;
+  }
+  if (entry.collection === "armors") {
+    return entry.armorBits ? entry.armorBits.toString(36) : null;
+  }
   return null;
 }
 
@@ -155,6 +171,21 @@ function applyRowMeta(entry: IndexEntry, meta: string, tags: readonly string[]):
   if (entry.collection === "monsters") {
     const bits = Number.parseInt(meta, 36);
     if (bits > 0) entry.monsterBits = bits;
+    return;
+  }
+  if (entry.collection === "items") {
+    const bits = Number.parseInt(meta, 36);
+    if (bits > 0) entry.itemBits = bits;
+    return;
+  }
+  if (entry.collection === "weapons") {
+    const bits = Number.parseInt(meta, 36);
+    if (bits > 0) entry.weaponBits = bits;
+    return;
+  }
+  if (entry.collection === "armors") {
+    const bits = Number.parseInt(meta, 36);
+    if (bits > 0) entry.armorBits = bits;
   }
 }
 

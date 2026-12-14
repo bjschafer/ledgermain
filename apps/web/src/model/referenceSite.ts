@@ -8,3 +8,12 @@ export function referenceSiteUrl(): string {
   const raw = import.meta.env.VITE_REFERENCE_URL as string | undefined;
   return raw?.trim() || "https://ref.ledgermain.app/";
 }
+
+/**
+ * `hash` (a `#/...` route) on the reference site's base URL. The base is
+ * configurable, so any fragment it already carries is dropped rather than
+ * doubled.
+ */
+export function referenceHref(hash: string): string {
+  return `${referenceSiteUrl().replace(/#.*$/, "")}${hash}`;
+}

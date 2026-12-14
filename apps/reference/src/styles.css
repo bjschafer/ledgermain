@@ -400,12 +400,12 @@ code {
   font-size: 0.75rem;
 }
 
-.cr-row {
+.bound-row {
   align-items: center;
   gap: 10px;
 }
 
-.cr-field {
+.bound-field {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -414,7 +414,7 @@ code {
   font-size: 0.75rem;
 }
 
-.cr-hint {
+.bound-hint {
   color: var(--faint);
   font-family: var(--mono);
   font-size: 0.6875rem;
@@ -2904,6 +2904,105 @@ code {
 
 .btn-act:active {
   transform: scale(0.96);
+}
+
+/* The summon countdown: a big gold round count, oxblood once the summon has ended. */
+.casting-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.casting-count {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-2);
+}
+
+.casting[data-phase="expired"] .casting-count {
+  color: var(--oxblood-ink);
+}
+
+.casting[data-phase="unknown"] .casting-count {
+  color: var(--faint);
+}
+
+.casting-of {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.casting-status {
+  margin: 6px 0 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.casting[data-phase="last"] .casting-status {
+  color: var(--gold-2);
+}
+
+.casting[data-phase="expired"] .casting-status {
+  color: var(--oxblood-ink);
+}
+
+.casting-manual {
+  margin-bottom: 10px;
+}
+
+.casting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casting-note {
+  margin: 10px 0 0;
+}
+
+.casting-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--oxblood);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.casting-confirm p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.casting .btn-act:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .casting .btn-act,
+  .casting .btn-ghost,
+  .casting .cl-input input {
+    min-height: 44px;
+  }
+
+  .casting .btn-act,
+  .casting .btn-ghost {
+    padding-inline: 16px;
+    font-size: 0.875rem;
+  }
+
+  .casting .cl-input input {
+    width: 72px;
+    font-size: 1rem;
+  }
 }
 
 /* Condition chips, straight from the sheet: solid border = moves numbers,

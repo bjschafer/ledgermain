@@ -61,6 +61,7 @@ import {
   weaponFacet,
 } from "../src/shared/facets.js";
 import { slug } from "../src/shared/format.js";
+import { armorSearchBits, itemSearchBits, weaponSearchBits } from "../src/shared/gearFacets.js";
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
 import { monsterSearchBits } from "../src/shared/monsterFacets.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
@@ -69,7 +70,9 @@ import { classOptionDrafts } from "./classOptionDrafts.js";
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "../../..");
 const dataDir = join(repoRoot, "packages/data-pipeline/data");
-const publicDir = join(here, "../public");
+// A test elsewhere in the workspace builds into its own directory, since the
+// workspace runs package test suites in parallel against `public/`.
+const publicDir = process.env.REF_INDEX_OUT_DIR ?? join(here, "../public");
 const refDir = join(publicDir, "ref");
 
 function readCollection<T>(file: string): Record<string, T> {
@@ -208,9 +211,20 @@ emit<Spell>("spells", spells, spellFacet, (spell, row) => {
   if (bits) row.spellBits = bits;
 });
 emit<Feat>("feats", feats.entries, featFacet);
-emit<WeaponRef>("weapons", readBySlug<WeaponRef>("weapons.json").entries, weaponFacet);
-emit<ArmorRef>("armors", readBySlug<ArmorRef>("armors.json").entries, armorFacet);
-emit<Item>("items", readBySlug<Item>("items.json").entries, itemFacet);
+emit<WeaponRef>(
+  "weapons",
+  readBySlug<WeaponRef>("weapons.json").entries,
+  weaponFacet,
+  (weapon, row) => {
+    row.weaponBits = weaponSearchBits(weapon);
+  },
+);
+emit<ArmorRef>("armors", readBySlug<ArmorRef>("armors.json").entries, armorFacet, (armor, row) => {
+  row.armorBits = armorSearchBits(armor);
+});
+emit<Item>("items", readBySlug<Item>("items.json").entries, itemFacet, (item, row) => {
+  row.itemBits = itemSearchBits(item);
+});
 // Conditions have no vendored JSON: they are the engine's hand-authored
 // clean-room table, emitted here as an ordinary collection.
 emit("conditions", CONDITIONS, conditionFacet);

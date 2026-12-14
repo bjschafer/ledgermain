@@ -1,5 +1,7 @@
 import { FeatureDescription } from "../builder/ClassFeaturesList.js";
+import { itemReferenceHref } from "../../model/referenceLinks.js";
 import { Panel } from "../builder/Panel.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import { BagIcon } from "../icons.js";
 import { PinToggle } from "./PinToggle.js";
 import { itemActions } from "./itemActions.js";
@@ -131,6 +133,11 @@ export function ItemsPanel({ doc, refData, update }: BuilderProps) {
                 </button>
               </div>
               <ItemSelfUse item={item} doc={doc} refData={refData} update={update} />
+              <ReferenceEntryLink
+                className="res-ref-link"
+                href={itemReferenceHref(refData, doc.build.gear[item.index]?.itemId)}
+                subject={item.name}
+              />
               {item.description ? (
                 <div className="res-body">
                   <FeatureDescription html={item.description} />

@@ -5,6 +5,8 @@ import type {
   DerivedSheet,
   RefData,
 } from "@pf1/schema";
+import { classFeatureReference } from "../../model/referenceLinks.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import type { MouseEvent as ReactMouseEvent } from "react";
 
 import { abilityTypeTag } from "../../model/abilityTypes.js";
@@ -164,6 +166,7 @@ export function ClassFeatureRow({
   const vendored = refData.classFeatures[feature.featureId];
   const description = vendored?.description;
   const block = layout === "block";
+  const reference = classFeatureReference(refData, feature);
   const choiceDescriptor = feature.applied
     ? classFeatureChoiceDescriptor(feature.classTag, feature.name, feature.featureId)
     : undefined;
@@ -190,6 +193,12 @@ export function ClassFeatureRow({
         ) : null}
         {feature.replacedBy ? <span className="cf-replaced"> → {feature.replacedBy}</span> : null}
       </span>
+      {reference && feature.applied ? (
+        <>
+          {" "}
+          <ReferenceEntryLink href={reference.href} subject={reference.name} />
+        </>
+      ) : null}
       {feature.detail && block ? <p className="cf-summary">{feature.detail}</p> : null}
       {feature.contextNotes?.map((n, i) => (
         <div key={i} className="hint feature-note">

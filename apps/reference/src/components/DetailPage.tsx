@@ -17,6 +17,8 @@ import { recordSavedRecent } from "../hooks/useSaved.js";
 import { printHref } from "../hooks/useHashRoute.js";
 import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { loadEntry, type AnyEntry } from "../data/loader.js";
+import { EMPTY_FILTER } from "../model/search.js";
+import { searchHref } from "../model/searchUrl.js";
 import { savedEntryRef } from "../model/savedStore.js";
 import type { CollectionOrigin } from "../model/searchHistory.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
@@ -46,6 +48,7 @@ export function DetailPage({
   collection,
   id,
   section,
+  cl,
   search,
   collectionOrigin,
 }: {
@@ -53,6 +56,8 @@ export function DetailPage({
   collection: CollectionId;
   id: string;
   section?: string;
+  /** Caster level a spell page opens at; ignored for other collections. */
+  cl?: number;
   search: SearchState;
   collectionOrigin?: CollectionOrigin | null;
 }) {
@@ -113,11 +118,19 @@ export function DetailPage({
 
   if (state.status === "loading") return <p className="notice">Loading…</p>;
   if (state.status === "missing") {
+    // A link made against other data (the sheet's pin differs) still names the entry.
+    const guess = id.replace(/-+/g, " ").trim();
     return (
       <p className="notice is-error">
         No {COLLECTION_BADGE[collection].toLowerCase()} with id <code>{id}</code>.{" "}
+        {guess !== "" && (
+          <>
+            <a href={searchHref({ ...EMPTY_FILTER, query: guess })}>Search for “{guess}”</a>
+            {" or "}
+          </>
+        )}
         <a href={search.returnHref} onClick={search.returnToSearch}>
-          Back to search
+          back to search
         </a>
       </p>
     );
@@ -173,6 +186,7 @@ export function DetailPage({
         names={names}
         classNames={index.classNames}
         section={section}
+        cl={cl}
       />
       <RelatedRules collection={collection} id={state.entry.id} index={index} />
     </article>
@@ -192,6 +206,7 @@ function DetailBody({
   names,
   classNames,
   section,
+  cl,
 }: {
   index: RefIndex;
   collection: CollectionId;
@@ -200,11 +215,20 @@ function DetailBody({
   names: Map<string, string>;
   classNames: Record<string, string>;
   section?: string;
+  cl?: number;
 }) {
   switch (collection) {
     case "spells":
-      // Keyed so a caster-level edit belongs to the spell it was typed on.
-      return <SpellView key={entry.id} spell={entry as Spell} classNames={classNames} />;
+      // Keyed so a caster-level edit belongs to the spell it was typed on, and
+      // a link to the same spell at another level starts over.
+      return (
+        <SpellView
+          key={`${entry.id}:${cl ?? ""}`}
+          spell={entry as Spell}
+          classNames={classNames}
+          initialCasterLevel={cl}
+        />
+      );
     case "feats":
       // Keyed so the "Show all" expansion belongs to the feat it was opened on.
       return <FeatView key={entry.id} feat={entry as Feat} index={index} />;

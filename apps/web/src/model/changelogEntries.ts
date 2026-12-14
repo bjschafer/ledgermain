@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-open-in-reference",
+    date: "2026-12-13",
+    title: "Open it in Reference",
+    note: "Spells, feats, gear, conditions and class features link to their Reference page, and a spell opens at the caster level you cast it at. The spell list browser has its own link, and breakdowns for AC, saves, initiative and skills point to the rules behind them.",
+  },
+  {
     id: "2026-12-13-tracker-legibility",
     date: "2026-12-13",
     title: "Easier to read during play",

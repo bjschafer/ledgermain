@@ -43,6 +43,7 @@ import {
   naturalAttackTypeSuffix,
 } from "../model/naturalAttackDisplay.js";
 import { portraitSrc } from "../model/portrait.js";
+import { ruleReferenceHref, skillReferenceHref, type RuleTopic } from "../model/referenceLinks.js";
 import { d20Formula, d20FormulaFor, damageFormula } from "../model/rollFormula.js";
 import { senseChipLabel, senseTip } from "../model/sensesDisplay.js";
 import { skillBreakdownComponents } from "../model/skillBreakdown.js";
@@ -60,6 +61,7 @@ import { HomebrewBadge } from "./HomebrewBadge.js";
 import { InfoTip } from "./InfoTip.js";
 import { PrecisionRiders } from "./PrecisionRiders.js";
 import { Provenance } from "./Provenance.js";
+import { ReferenceEntryLink } from "./ReferenceEntryLink.js";
 import { StatSeal } from "./StatSeal.js";
 import { PinButton } from "./tracker/PinToggle.js";
 import { Caret } from "./Caret.js";
@@ -146,12 +148,22 @@ function SkillRow({
       ) : null}
       {open ? (
         <div id={panelId} className="sheet-skill-detail">
-          <Provenance title={`${skillName(s.id)} breakdown`} components={components} />
+          <Provenance
+            title={`${skillName(s.id)} breakdown`}
+            components={components}
+            rule={{ href: skillReferenceHref(s.id), subject: `${skillName(s.id)} skill` }}
+          />
         </div>
       ) : null}
     </div>
   );
 }
+
+const SAVE_RULE: Record<"fort" | "ref" | "will", RuleTopic> = {
+  fort: "fortitude",
+  ref: "reflex",
+  will: "will",
+};
 
 /**
  * The live character sheet — a pure render of `compute()` output. It holds no
@@ -334,6 +346,7 @@ export function Sheet({
             className="seal--key"
             components={sheet.ac.components}
             provTitle="AC components"
+            rule="armorClass"
             conditionals={sheet.ac.conditionals}
             unsignedConditionals
             situationalNotes={notesBySurface.get("ac")}
@@ -381,6 +394,7 @@ export function Sheet({
               components={sheet.saves[save].components}
               conditionals={sheet.saves[save].conditionals}
               provTitle={`${SAVE_NAMES[save]} save`}
+              rule={SAVE_RULE[save]}
               situationalNotes={notesBySurface.get(save)}
               resetKey={doc.id}
               baseline={baseline.saves[save].total}
@@ -395,6 +409,7 @@ export function Sheet({
             label="Init"
             value={signed(sheet.initiative.total)}
             components={sheet.initiative.components}
+            rule="initiative"
             situationalNotes={notesBySurface.get("init")}
             resetKey={doc.id}
             baseline={baseline.initiative.total}
@@ -757,7 +772,12 @@ export function Sheet({
                   {maneuverLine ? (
                     <div className="weapon-attack-flurry">
                       <span className="weapon-attack-bypass-label">Maneuvers</span>
-                      <span className="weapon-attack-maneuvers">{maneuverLine}</span>
+                      <span className="weapon-attack-maneuvers">{maneuverLine}</span>{" "}
+                      <ReferenceEntryLink
+                        href={ruleReferenceHref("combatManeuvers")}
+                        subject="Combat Maneuvers"
+                        label="Rules"
+                      />
                     </div>
                   ) : null}
                   {/* Why the threat range is wider than the weapon's own —

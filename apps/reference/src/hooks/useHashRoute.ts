@@ -18,6 +18,9 @@
  * A detail route may carry `?s=<section>`, the `data-section` id of a rules
  * page's heading or paragraph to scroll to: the deep link a search hit on
  * "Use a Scroll" opens. An unknown section just opens the page at the top.
+ * A spell's route may carry `cl=<1-40>`, the caster level its range, duration
+ * and damage open scaled to (the sheet's link passes the casting class's);
+ * anything else there is ignored.
  *
  * `#/saved` is the device-local favorites and recents page; `#/saved/<id>`
  * opens one named collection, so that shape must not fall back to search.
@@ -30,6 +33,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { isCollectionId, type CollectionId } from "../shared/collections.js";
+import { parseCasterLevelParam } from "../model/casterLevel.js";
 import { isCardSize, type CardSize, type PrintTarget } from "../model/printPlan.js";
 import { clearPrintReturnUnless } from "../model/printReturn.js";
 import { EMPTY_FILTER, type SearchFilter } from "../model/search.js";
@@ -53,7 +57,7 @@ export type Route =
   | { kind: "rules" }
   | { kind: "whats-new" }
   | { kind: "saved"; collectionId?: string }
-  | { kind: "detail"; collection: CollectionId; id: string; section?: string }
+  | { kind: "detail"; collection: CollectionId; id: string; section?: string; cl?: number }
   | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams }
   | { kind: "print"; ref: PrintTarget; card?: CardSize };
 
@@ -73,8 +77,7 @@ function parseSummonParams(query: string): SummonRouteParams {
   const feats = (search.get("feats") ?? "").split(",").filter(Boolean);
   const template = search.get("template") ?? undefined;
   const creature = search.get("creature") ?? undefined;
-  const clRaw = Number.parseInt(search.get("cl") ?? "", 10);
-  const cl = Number.isInteger(clRaw) && clRaw >= 1 && clRaw <= 40 ? clRaw : undefined;
+  const cl = parseCasterLevelParam(search.get("cl"));
   const evo = (search.get("evo") ?? "").split(",").filter(Boolean);
   return { feats, template, creature, cl, evo };
 }
@@ -112,8 +115,7 @@ function parsePrintRoute(
 
   if (second && isCollectionId(second) && third) {
     const section = query.get("s") || undefined;
-    const clRaw = Number.parseInt(query.get("cl") ?? "", 10);
-    const cl = Number.isInteger(clRaw) && clRaw >= 1 && clRaw <= 40 ? clRaw : undefined;
+    const cl = parseCasterLevelParam(query.get("cl"));
     return {
       kind: "print",
       ref: { kind: "entry", collection: second, id: safeDecode(third), section, cl },
@@ -153,8 +155,11 @@ export function parseHash(hash: string): Route {
     return second ? { kind: "saved", collectionId: safeDecode(second) } : { kind: "saved" };
   }
   if (head && second && isCollectionId(head)) {
-    const section = new URLSearchParams(query).get("s") || undefined;
-    return { kind: "detail", collection: head, id: safeDecode(second), section };
+    const params = new URLSearchParams(query);
+    const section = params.get("s") || undefined;
+    // Only a spell page has a caster level to open at.
+    const cl = head === "spells" ? parseCasterLevelParam(params.get("cl")) : undefined;
+    return { kind: "detail", collection: head, id: safeDecode(second), section, cl };
   }
   return SEARCH;
 }

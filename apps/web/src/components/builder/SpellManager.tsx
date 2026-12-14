@@ -15,8 +15,10 @@ import {
   levelsOf,
   schoolsOf,
 } from "../../model/spellSearch.js";
+import { spellListReferenceHref } from "../../model/referenceLinks.js";
 import { Dialog } from "../Dialog.js";
 import { PaneScrollTop } from "../PaneScrollTop.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import { PickerPanes, usePickerPanes } from "../PickerPanes.js";
 import { SpellDetail } from "../SpellDetail.js";
 import { SearchMiss } from "./SearchMiss.js";
@@ -104,7 +106,16 @@ export function SpellManager({
           : `${entries.length} spells on the ${casterName} list`
       }
       onClose={onClose}
-      right={<span className="dialog-esc-hint">esc to close</span>}
+      right={
+        <>
+          <ReferenceEntryLink
+            href={spellListReferenceHref(refData, casterTag, filter.level)}
+            subject={`${casterName} spell list${filter.level === null ? "" : `, level ${filter.level}`}`}
+            label="Browse in Reference"
+          />
+          <span className="dialog-esc-hint">esc to close</span>
+        </>
+      }
     >
       <div className="spell-manager">
         <div className="spell-manager-filters">

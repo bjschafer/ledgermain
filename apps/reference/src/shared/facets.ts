@@ -20,6 +20,7 @@ import type {
 } from "@pf1/schema";
 
 import type { ClassLevel } from "./indexCodec.js";
+import { isMagicItem } from "./gearFacets.js";
 import {
   formatCrit,
   formatPrice,
@@ -59,31 +60,34 @@ export function featFacetTags(facet: string): string[] {
   return facet.split(FEAT_TAG_SEPARATOR);
 }
 
-/** e.g. `1d8 19–20/×2 · martial melee`. */
+/** e.g. `1d8 19–20/×2 · martial melee · 15 gp`. */
 export function weaponFacet(weapon: WeaponRef): string {
   const dice = weapon.damageDice
     ? `${weapon.damageDice} ${formatCrit(weapon.critRange, weapon.critMult)}`
     : formatCrit(weapon.critRange, weapon.critMult);
   const kind = [proficiencyLabel(weapon.proficiency), weapon.category].filter(Boolean).join(" ");
-  return joinDot([dice, kind || null]);
+  return joinDot([dice, kind || null, formatPrice(weapon.price)]);
 }
 
-/** e.g. `+4 AC · max Dex +4 · ACP -6`. */
+/** e.g. `+4 AC · max Dex +4 · ACP -6 · light armor · 100 gp`. */
 export function armorFacet(armor: ArmorRef): string {
   return joinDot([
     `${signed(armor.ac)} AC`,
     armor.maxDex !== undefined ? `max Dex ${signed(armor.maxDex)}` : null,
     armor.acp ? `ACP ${signed(-armor.acp)}` : null,
+    proficiencyLabel(armor.proficiency),
+    formatPrice(armor.price),
   ]);
 }
 
 /** e.g. `8,000 gp · ring · magic`. */
 export function itemFacet(item: Item): string {
-  // An item is magic iff it carries an aura and/or a caster level — the vendored
-  // `subType` has no "magic" value to test (it's "wondrous", "gear", "potion", …).
-  const magic = item.aura !== undefined || item.cl !== undefined;
   return (
-    joinDot([formatPrice(item.price), item.slot ?? item.subType, magic ? "magic" : null]) || "Item"
+    joinDot([
+      formatPrice(item.price),
+      item.slot ?? item.subType,
+      isMagicItem(item) ? "magic" : null,
+    ]) || "Item"
   );
 }
 

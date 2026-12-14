@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
+import { armorReferenceHref, itemReferenceHref } from "../../model/referenceLinks.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import type { ArmorRef, Change, Item, ItemInstance, WornArmor } from "@pf1/schema";
 import { armorPieceAcp, gearUnitWeight, unappliedChanges } from "@pf1/engine";
 
@@ -580,6 +582,14 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
         <div className="gear-main">
           <div className="gear-name">
             {displayName} {itemDef && <PartialBadge changes={changes} />}
+            <ReferenceEntryLink
+              href={
+                inst.itemId
+                  ? itemReferenceHref(refData, inst.itemId)
+                  : armorReferenceHref(refData, inst.armorId)
+              }
+              subject={itemDef?.name ?? refData.armors[inst.armorId ?? ""]?.name ?? displayName}
+            />{" "}
             {slot && <SlotBadge slot={slot} conflict={slotConflicts.has(i)} />}
           </div>
           {inst.armor && (

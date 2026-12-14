@@ -36,7 +36,9 @@ import { isRepeatableFeat } from "../../model/repeatableFeats.js";
 import { HomebrewBadge } from "../HomebrewBadge.js";
 import { DeltaList, DeltaToggle, useDeltaPreview, type DeltaPreview } from "./DeltaList.js";
 import { InfoTip } from "../InfoTip.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import { RulesNote } from "../RulesNote.js";
+import { featReferenceHref } from "../../model/referenceLinks.js";
 import { FeatureDescription } from "./ClassFeaturesList.js";
 
 type Feat = RefData["feats"][string];
@@ -642,6 +644,11 @@ export function FeatEntry({
         )}
         {prereqBlock}
         {isSel ? <FeatLeadsTo feat={feat} fx={fx} /> : null}
+        {isSel ? (
+          <div className="feat-ref-link">
+            <ReferenceEntryLink href={featReferenceHref(refData, feat.id)} subject={feat.name} />
+          </div>
+        ) : null}
         {previewOpen && delta.preview ? <DeltaList preview={delta.preview} /> : null}
         {featContextNotes(feat.name).map((n, i) => (
           <RulesNote key={i} text={n.text} />

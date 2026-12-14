@@ -21,6 +21,14 @@ import {
   type SpellFacets,
 } from "../src/model/searchFacets.js";
 import type { ClassLevel, IndexEntry } from "../src/shared/indexCodec.js";
+import {
+  armorSearchBits,
+  itemSearchBits,
+  weaponSearchBits,
+  type ArmorFacets,
+  type ItemFacets,
+  type WeaponFacets,
+} from "../src/shared/gearFacets.js";
 import { monsterSearchBits, type MonsterFacets } from "../src/shared/monsterFacets.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
 import { parseSearchQuery, searchHref } from "../src/model/searchUrl.js";
@@ -997,5 +1005,416 @@ describe("monster filter URLs", () => {
   it("reads a hand-typed CR as its printed value and a size in any case", () => {
     const parsed = parseSearchQuery("c=monsters&crmin=0.5&crmax=1%2F16&size=large");
     expect(parsed.facets.monsters).toMatchObject({ crMin: "1/2", crMax: null, size: "Large" });
+  });
+});
+
+function itemRow(name: string, patch: Parameters<typeof itemSearchBits>[0]): IndexEntry {
+  return {
+    id: name.toLowerCase().replace(/\W+/g, "-"),
+    name,
+    collection: "items",
+    facet: "",
+    level: -1,
+    itemBits: itemSearchBits(patch),
+  };
+}
+
+function weaponRow(name: string, patch: Parameters<typeof weaponSearchBits>[0]): IndexEntry {
+  return {
+    id: name.toLowerCase().replace(/\W+/g, "-"),
+    name,
+    collection: "weapons",
+    facet: "",
+    level: -1,
+    weaponBits: weaponSearchBits(patch),
+  };
+}
+
+function armorRow(name: string, patch: Parameters<typeof armorSearchBits>[0]): IndexEntry {
+  return {
+    id: name.toLowerCase().replace(/\W+/g, "-"),
+    name,
+    collection: "armors",
+    facet: "",
+    level: -1,
+    armorBits: armorSearchBits(patch),
+  };
+}
+
+const ITEMS: IndexEntry[] = [
+  itemRow("Ring of Protection +1", {
+    price: 2000,
+    slot: "ring",
+    subType: "wondrous",
+    cl: 6,
+  }),
+  itemRow("Ring of Sustenance", {
+    price: 2500,
+    slot: "ring",
+    subType: "wondrous",
+    aura: { school: "con" },
+  }),
+  itemRow("Ring of Protection +2", {
+    price: 8000,
+    slot: "ring",
+    subType: "wondrous",
+    cl: 6,
+  }),
+  itemRow("Ring of Regeneration", {
+    price: 90000,
+    slot: "ring",
+    subType: "wondrous",
+    cl: 11,
+  }),
+  // Magic by subtype despite the vendored copy recording no aura or caster level.
+  itemRow("Antennae", { price: 70000, slot: "eyes", subType: "wondrous" }),
+  itemRow("Spirit Revivification Incense", {
+    price: 800,
+    slot: "slotless",
+    subType: "wondrous",
+    aura: { school: "con" },
+  }),
+  itemRow("Rope, hempen (50 ft.)", { price: 1, subType: "adventuring" }),
+  itemRow("Ball (2 in)", { price: 0.08, subType: "gear" }),
+  itemRow("Kit, Psychic's", { price: 0, subType: undefined }),
+  // No price recorded: never free, and never matched by a bound.
+  itemRow("Apollyon Ring", { slot: "ring", subType: "wondrous", cl: 10 }),
+  itemRow("Fuse grenade", { price: 100, subType: "gear" }),
+];
+
+const WEAPONS: IndexEntry[] = [
+  weaponRow("Longsword", { price: 15, proficiency: "martial", category: "melee" }),
+  weaponRow("Quarterstaff", { price: 0, proficiency: "simple", category: "melee" }),
+  weaponRow("Longbow", { price: 75, proficiency: "martial", category: "ranged" }),
+  weaponRow("Light Crossbow", { price: 35, proficiency: "simple", category: "ranged" }),
+  weaponRow("Khopesh", { price: 20, proficiency: "exotic", category: "melee" }),
+  weaponRow("Dagger", { price: 2, proficiency: "simple", category: "melee" }),
+  weaponRow("Shuriken", { price: 0.2, proficiency: "exotic", category: "ranged" }),
+];
+
+const ARMORS: IndexEntry[] = [
+  armorRow("Chain Shirt", { price: 100, slot: "armor", proficiency: "lightArmor" }),
+  armorRow("Full Plate", { price: 1500, slot: "armor", proficiency: "heavyArmor" }),
+  armorRow("Buckler", { price: 5, slot: "shield", proficiency: "other" }),
+  armorRow("Tower Shield", { price: 30, slot: "shield", proficiency: "towerShield" }),
+  armorRow("Light Steel Shield", { price: 9, slot: "shield", proficiency: "lightShield" }),
+];
+
+const itemsWith = (patch: Partial<ItemFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "items",
+  facets: { ...EMPTY_FACETS, items: { ...EMPTY_FACETS.items, ...patch } },
+});
+
+const weaponsWith = (patch: Partial<WeaponFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "weapons",
+  facets: { ...EMPTY_FACETS, weapons: { ...EMPTY_FACETS.weapons, ...patch } },
+});
+
+const armorsWith = (patch: Partial<ArmorFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "armors",
+  facets: { ...EMPTY_FACETS, armors: { ...EMPTY_FACETS.armors, ...patch } },
+});
+
+const itemNames = (patch: Partial<ItemFacets>): string[] =>
+  searchIndex(ITEMS, itemsWith(patch), 50).entries.map((entry) => entry.name);
+
+const weaponNames = (patch: Partial<WeaponFacets>): string[] =>
+  searchIndex(WEAPONS, weaponsWith(patch), 50).entries.map((entry) => entry.name);
+
+const armorNames = (patch: Partial<ArmorFacets>): string[] =>
+  searchIndex(ARMORS, armorsWith(patch), 50).entries.map((entry) => entry.name);
+
+describe("item facets", () => {
+  it("matches an inclusive price ceiling and floor", () => {
+    const cheap = itemNames({ max: 5000 });
+    expect(cheap).toEqual(
+      expect.arrayContaining([
+        "Ring of Protection +1",
+        "Ring of Sustenance",
+        "Spirit Revivification Incense",
+        "Rope, hempen (50 ft.)",
+        "Ball (2 in)",
+        "Kit, Psychic's",
+        "Fuse grenade",
+      ]),
+    );
+    expect(cheap).not.toContain("Ring of Protection +2");
+    expect(cheap).not.toContain("Antennae");
+    expect(cheap).not.toContain("Apollyon Ring");
+    expect(itemNames({ min: 5000 })).toEqual([
+      "Antennae",
+      "Ring of Protection +2",
+      "Ring of Regeneration",
+    ]);
+  });
+
+  it("includes an item priced exactly on the bound", () => {
+    expect(itemNames({ max: 100 })).toContain("Fuse grenade");
+    expect(itemNames({ max: 50 })).not.toContain("Fuse grenade");
+    expect(itemNames({ min: 2500 })).toContain("Ring of Sustenance");
+    expect(itemNames({ min: 5000 })).not.toContain("Ring of Sustenance");
+  });
+
+  it("keeps a zero price distinct from a missing one", () => {
+    expect(itemNames({ max: 0 })).toEqual(["Kit, Psychic's"]);
+    expect(itemNames({ min: 0, max: 0 })).toEqual(["Kit, Psychic's"]);
+    expect(itemNames({ min: 0 })).not.toContain("Apollyon Ring");
+  });
+
+  it("compares fractional prices exactly", () => {
+    expect(itemNames({ max: 1 })).toEqual(
+      expect.arrayContaining(["Ball (2 in)", "Rope, hempen (50 ft.)", "Kit, Psychic's"]),
+    );
+    expect(itemNames({ max: 0 })).not.toContain("Ball (2 in)");
+    expect(itemNames({ min: 1 })).not.toContain("Ball (2 in)");
+    expect(itemNames({ min: 1 })).toContain("Rope, hempen (50 ft.)");
+  });
+
+  it("combines magic status, slot and price", () => {
+    expect(itemNames({ magic: "magic", slot: "ring", max: 5000 })).toEqual([
+      "Ring of Protection +1",
+      "Ring of Sustenance",
+    ]);
+  });
+
+  it("matches an explicitly slotless item but not one with no slot", () => {
+    expect(itemNames({ slot: "slotless" })).toEqual(["Spirit Revivification Incense"]);
+    const rings = itemNames({ slot: "ring" });
+    expect(rings).toContain("Ring of Protection +1");
+    expect(rings).not.toContain("Rope, hempen (50 ft.)");
+    expect(rings).not.toContain("Kit, Psychic's");
+  });
+
+  it("separates mundane gear from magic, including a magic item with no aura", () => {
+    expect(itemNames({ magic: "mundane" })).toEqual([
+      "Ball (2 in)",
+      "Fuse grenade",
+      "Kit, Psychic's",
+      "Rope, hempen (50 ft.)",
+    ]);
+    expect(itemNames({ magic: "magic" })).toContain("Antennae");
+  });
+
+  it("applies a name and the facets together", () => {
+    expect(itemNames({ max: 5000 }).includes("Ring of Protection +2")).toBe(false);
+    const found = searchIndex(ITEMS, { ...itemsWith({ max: 5000 }), query: "ring" }, 50).entries;
+    expect(found.map((entry) => entry.name)).toEqual([
+      "Ring of Protection +1",
+      "Ring of Sustenance",
+    ]);
+    expect(searchIndex(ITEMS, { ...itemsWith({ max: 5000 }), query: "antennae" }, 50).total).toBe(
+      0,
+    );
+  });
+});
+
+describe("weapon facets", () => {
+  it("separates simple, martial and exotic proficiency", () => {
+    expect(weaponNames({ proficiency: "simple" })).toEqual([
+      "Dagger",
+      "Light Crossbow",
+      "Quarterstaff",
+    ]);
+    expect(weaponNames({ proficiency: "martial" })).toEqual(["Longbow", "Longsword"]);
+    expect(weaponNames({ proficiency: "exotic" })).toEqual(["Khopesh", "Shuriken"]);
+  });
+
+  it("separates melee from ranged", () => {
+    expect(weaponNames({ category: "melee" })).toEqual([
+      "Dagger",
+      "Khopesh",
+      "Longsword",
+      "Quarterstaff",
+    ]);
+    expect(weaponNames({ category: "ranged" })).toEqual(["Light Crossbow", "Longbow", "Shuriken"]);
+  });
+
+  it("finds martial melee equipment within budget", () => {
+    expect(weaponNames({ proficiency: "martial", category: "melee", max: 50 })).toEqual([
+      "Longsword",
+    ]);
+    expect(weaponNames({ proficiency: "martial", category: "melee", max: 10 })).toEqual([]);
+  });
+
+  it("handles a free weapon and a fractional one", () => {
+    expect(weaponNames({ max: 0 })).toEqual(["Quarterstaff"]);
+    expect(weaponNames({ max: 1 })).toEqual(["Quarterstaff", "Shuriken"]);
+    expect(weaponNames({ min: 1 })).not.toContain("Shuriken");
+  });
+
+  it("keeps the weapon facets out of another collection", () => {
+    expect(
+      searchIndex(ITEMS, { ...weaponsWith({ proficiency: "martial" }), collection: "items" }, 50)
+        .total,
+    ).toBe(ITEMS.length);
+  });
+});
+
+describe("armor facets", () => {
+  it("separates shields from body armor", () => {
+    expect(armorNames({ slot: "shield" })).toEqual([
+      "Buckler",
+      "Light Steel Shield",
+      "Tower Shield",
+    ]);
+    expect(armorNames({ slot: "armor" })).toEqual(["Chain Shirt", "Full Plate"]);
+  });
+
+  it("matches the armor groupings by proficiency", () => {
+    expect(armorNames({ proficiency: "lightArmor" })).toEqual(["Chain Shirt"]);
+    expect(armorNames({ proficiency: "heavyArmor" })).toEqual(["Full Plate"]);
+    expect(armorNames({ proficiency: "towerShield" })).toEqual(["Tower Shield"]);
+  });
+
+  it("combines kind, proficiency and a price ceiling", () => {
+    expect(armorNames({ slot: "shield", proficiency: "towerShield", max: 30 })).toEqual([
+      "Tower Shield",
+    ]);
+    expect(armorNames({ slot: "shield", proficiency: "towerShield", max: 10 })).toEqual([]);
+    expect(armorNames({ slot: "shield", max: 10 })).toEqual(["Buckler", "Light Steel Shield"]);
+  });
+});
+
+describe("equipment facet resets", () => {
+  it("clears equipment facets on leaving the collection and keeps them while staying", () => {
+    const items = { min: 0, max: 5000, slot: "ring", magic: "magic" } as const;
+    const weapons = { min: 0, max: 50, proficiency: "martial", category: "melee" } as const;
+    const armors = { min: 0, max: 30, slot: "shield", proficiency: "towerShield" } as const;
+    const state = { ...EMPTY_FACETS, items, weapons, armors };
+    expect(keepFacets(state, "items")).toEqual({
+      ...EMPTY_FACETS,
+      items,
+    });
+    expect(keepFacets(state, "weapons")).toEqual({
+      ...EMPTY_FACETS,
+      weapons,
+    });
+    expect(keepFacets(state, "armors")).toEqual({
+      ...EMPTY_FACETS,
+      armors,
+    });
+    expect(keepFacets(keepFacets(state, "items"), "feats").items).toEqual(EMPTY_FACETS.items);
+  });
+});
+
+describe("equipment price problems", () => {
+  it("says the bounds cannot overlap and clears only the price", () => {
+    const filter = itemsWith({ min: 5000, max: 100, magic: "magic" });
+    expect(searchIndex(ITEMS, filter, 50).total).toBe(0);
+    const empty = explainEmptyResults(ITEMS, filter, NAMES);
+    expect(empty.kind).toBe("facets");
+    expect(empty.message).toContain("minimum price is above the maximum");
+    const clear = empty.actions.find((action) => action.label === "Clear price");
+    expect(clear?.filter.facets.items).toEqual({ ...filter.facets.items, min: null, max: null });
+    expect(searchIndex(ITEMS, clear!.filter, 50).total).toBeGreaterThan(0);
+  });
+
+  it("does the same for weapons and armor", () => {
+    for (const [entries, filter] of [
+      [WEAPONS, weaponsWith({ min: 75, max: 15 })],
+      [ARMORS, armorsWith({ min: 100, max: 5 })],
+    ] as const) {
+      const empty = explainEmptyResults(entries, filter, NAMES);
+      expect(empty.message).toContain("minimum price is above the maximum");
+      const clear = empty.actions.find((action) => action.label === "Clear price");
+      if (
+        filter.collection !== "items" &&
+        filter.collection !== "weapons" &&
+        filter.collection !== "armors"
+      ) {
+        throw new Error("expected an equipment collection");
+      }
+      expect(clear?.filter.facets[filter.collection]).toMatchObject({ min: null, max: null });
+    }
+  });
+
+  it("names the active constraints when a filter hides every row", () => {
+    expect(
+      explainEmptyResults(ITEMS, itemsWith({ magic: "magic", slot: "ring", max: 100 }), NAMES)
+        .message,
+    ).toBe("No items that are magical, in the ring slot, costing up to 100 gp.");
+    expect(
+      explainEmptyResults(
+        WEAPONS,
+        weaponsWith({ proficiency: "martial", category: "melee", max: 10 }),
+        NAMES,
+      ).message,
+    ).toBe("No weapons that are martial melee, costing up to 10 gp.");
+    expect(
+      explainEmptyResults(
+        ARMORS,
+        armorsWith({ slot: "shield", proficiency: "towerShield", max: 10 }),
+        NAMES,
+      ).message,
+    ).toBe("No armor of the shield type, with tower shield proficiency, costing up to 10 gp.");
+  });
+});
+
+describe("equipment filter URLs", () => {
+  it("round-trips every equipment facet in a fixed order", () => {
+    const itemFilter: SearchFilter = {
+      query: "ring",
+      collection: "items",
+      facets: {
+        ...EMPTY_FACETS,
+        items: { min: 0, max: 5000, slot: "ring", magic: "magic" },
+      },
+    };
+    const itemHref = searchHref(itemFilter);
+    expect(itemHref).toBe("#/?q=ring&c=items&pmin=0&pmax=5000&slot=ring&magic=magic");
+    expect(parseSearchQuery(itemHref.replace(/^#\/\?/, ""))).toEqual(itemFilter);
+
+    const weaponFilter: SearchFilter = {
+      query: "",
+      collection: "weapons",
+      facets: {
+        ...EMPTY_FACETS,
+        weapons: { min: 0, max: 50, proficiency: "martial", category: "melee" },
+      },
+    };
+    const weaponHref = searchHref(weaponFilter);
+    expect(weaponHref).toBe("#/?c=weapons&pmin=0&pmax=50&prof=martial&cat=melee");
+    expect(parseSearchQuery(weaponHref.replace(/^#\/\?/, ""))).toEqual(weaponFilter);
+
+    const armorFilter: SearchFilter = {
+      query: "",
+      collection: "armors",
+      facets: {
+        ...EMPTY_FACETS,
+        armors: { min: 5, max: 1000, slot: "shield", proficiency: "towerShield" },
+      },
+    };
+    const armorHref = searchHref(armorFilter);
+    expect(armorHref).toBe("#/?c=armors&pmin=5&pmax=1000&kind=shield&prof=towerShield");
+    expect(parseSearchQuery(armorHref.replace(/^#\/\?/, ""))).toEqual(armorFilter);
+  });
+
+  it("drops off-scale, negative, fractional and unknown values", () => {
+    expect(
+      parseSearchQuery("c=items&pmin=abc&pmax=0.5&slot=toString&magic=yes").facets.items,
+    ).toEqual(EMPTY_FACETS.items);
+    expect(parseSearchQuery("c=items&pmin=-1&pmax=1000000").facets.items).toEqual(
+      EMPTY_FACETS.items,
+    );
+    expect(parseSearchQuery("c=weapons&pmin=1e3&prof=nope&cat=thrown").facets.weapons).toEqual(
+      EMPTY_FACETS.weapons,
+    );
+    expect(parseSearchQuery("c=armors&kind=nope&prof=shield").facets.armors).toEqual(
+      EMPTY_FACETS.armors,
+    );
+  });
+
+  it("reads the offered breakpoints and known values", () => {
+    expect(
+      parseSearchQuery("c=weapons&pmin=5&pmax=250&prof=simple&cat=ranged").facets.weapons,
+    ).toEqual({ min: 5, max: 250, proficiency: "simple", category: "ranged" });
+    expect(parseSearchQuery("c=items&slot=slotless&magic=mundane").facets.items).toEqual({
+      ...EMPTY_FACETS.items,
+      slot: "slotless",
+      magic: "mundane",
+    });
   });
 });

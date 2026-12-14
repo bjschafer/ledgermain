@@ -29,12 +29,15 @@ import { PrintLink } from "./PrintLink.js";
 export function SpellView({
   spell,
   classNames,
+  initialCasterLevel,
 }: {
   spell: Spell;
   classNames: Record<string, string>;
+  /** From the URL's `cl`; a level kept across a print visit takes precedence. */
+  initialCasterLevel?: number;
 }) {
   const [clEdit, setClEdit] = useState(() =>
-    startCasterLevelEdit(spell, rememberedCasterLevel(window.history.state)),
+    startCasterLevelEdit(spell, rememberedCasterLevel(window.history.state) ?? initialCasterLevel),
   );
   const cl = displayedCasterLevel(clEdit);
   const helper = summonSpellHelper(spell.name, cl, loadStoredFeats());

@@ -1,5 +1,6 @@
 import type { ArmorRef, Item, WeaponRef } from "@pf1/schema";
 
+import { isMagicItem } from "../shared/gearFacets.js";
 import {
   formatCrit,
   formatPrice,
@@ -55,9 +56,7 @@ export function ArmorView({ armor }: { armor: ArmorRef }) {
 }
 
 export function ItemView({ item }: { item: Item }) {
-  // Magic is inferred, not declared: the vendored `subType` has no "magic"
-  // value, so an aura and/or a caster level is the only signal there is.
-  const magic = item.aura !== undefined || item.cl !== undefined;
+  const magic = isMagicItem(item);
   return (
     <>
       <p className="detail-sub">

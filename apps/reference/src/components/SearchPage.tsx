@@ -40,6 +40,34 @@ import {
   COLLECTIONS,
   type CollectionId,
 } from "../shared/collections.js";
+import {
+  ARMOR_PROFICIENCIES,
+  ARMOR_PROFICIENCY_LABEL,
+  ARMOR_SLOTS,
+  ARMOR_SLOT_LABEL,
+  ITEM_MAGIC_LABEL,
+  ITEM_MAGIC_VALUES,
+  ITEM_SLOT_LABEL,
+  itemActive,
+  itemSlotCounts,
+  knownArmorProficiency,
+  knownArmorSlot,
+  knownItemMagic,
+  knownItemSlot,
+  knownWeaponCategory,
+  knownWeaponProficiency,
+  PRICE_BOUNDS,
+  priceBoundLabel,
+  type ArmorFacets,
+  type ItemFacets,
+  type WeaponFacets,
+  weaponActive,
+  WEAPON_CATEGORIES,
+  WEAPON_CATEGORY_LABEL,
+  WEAPON_PROFICIENCIES,
+  WEAPON_PROFICIENCY_LABEL,
+  armorActive,
+} from "../shared/gearFacets.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
 import {
   creatureTypeLabel,
@@ -151,7 +179,7 @@ function CrBound({
   onChange: (value: string | null) => void;
 }) {
   return (
-    <label className="cr-field">
+    <label className="bound-field">
       <span>{label}</span>
       <select
         className="kind-filter"
@@ -169,6 +197,50 @@ function CrBound({
   );
 }
 
+function PriceBound({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number | null;
+  onChange: (value: number | null) => void;
+}) {
+  return (
+    <label className="bound-field">
+      <span>{label}</span>
+      <select
+        className="kind-filter"
+        value={value === null ? "" : String(value)}
+        onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
+      >
+        <option value="">any</option>
+        {PRICE_BOUNDS.map((bound) => (
+          <option key={bound} value={bound}>
+            {priceBoundLabel(bound)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function PriceBoundsRow({
+  bounds,
+  onChange,
+}: {
+  bounds: { min: number | null; max: number | null };
+  onChange: (patch: { min?: number | null; max?: number | null }) => void;
+}) {
+  return (
+    <div className="chip-row bound-row" role="group" aria-label="Filter by price">
+      <PriceBound label="Minimum price" value={bounds.min} onChange={(min) => onChange({ min })} />
+      <PriceBound label="Maximum price" value={bounds.max} onChange={(max) => onChange({ max })} />
+      <span className="bound-hint">The same value twice is an exact price.</span>
+    </div>
+  );
+}
+
 export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
   const { setFilter, saveSnapshot } = search;
   const firstResultRef = useRef<HTMLAnchorElement>(null);
@@ -178,6 +250,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
   const spellClasses = useMemo(() => spellClassChoices(index.classTags, index.classNames), [index]);
   const featTypes = useMemo(() => featTypeCounts(index.entries), [index]);
   const optionKinds = useMemo(() => optionKindCounts(index.entries), [index]);
+  const itemSlots = useMemo(() => itemSlotCounts(index.entries), [index]);
 
   // A facet value the index doesn't know came from a stale link: show the
   // search without it and rewrite the URL to match.
@@ -186,8 +259,9 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
       reconcileFilter(search.filter, {
         classTags: index.classTags,
         optionKinds: optionKinds.map((kind) => kind.label),
+        itemSlots: itemSlots.map((entry) => entry.slot),
       }),
-    [search.filter, index, optionKinds],
+    [search.filter, index, optionKinds, itemSlots],
   );
   useLayoutEffect(() => {
     if (filter !== search.filter) setFilter(() => filter);
@@ -231,6 +305,18 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
     }));
   const setFeatType = (type: string | null) =>
     setFilter((f) => ({ ...f, facets: { ...f.facets, feats: { type } } }));
+  const setItems = (patch: Partial<ItemFacets>) =>
+    setFilter((f) => ({ ...f, facets: { ...f.facets, items: { ...f.facets.items, ...patch } } }));
+  const setWeapons = (patch: Partial<WeaponFacets>) =>
+    setFilter((f) => ({
+      ...f,
+      facets: { ...f.facets, weapons: { ...f.facets.weapons, ...patch } },
+    }));
+  const setArmors = (patch: Partial<ArmorFacets>) =>
+    setFilter((f) => ({
+      ...f,
+      facets: { ...f.facets, armors: { ...f.facets.armors, ...patch } },
+    }));
   const spells = filter.facets.spells;
   const basis = spellBasis(spells, index.classNames);
 
@@ -342,7 +428,11 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
           active: monsterActive(monsters),
           controls: (
             <>
-              <div className="chip-row cr-row" role="group" aria-label="Filter by challenge rating">
+              <div
+                className="chip-row bound-row"
+                role="group"
+                aria-label="Filter by challenge rating"
+              >
                 <CrBound
                   label="Minimum CR"
                   value={monsters.crMin}
@@ -353,7 +443,7 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
                   value={monsters.crMax}
                   onChange={(crMax) => setMonsters({ crMax })}
                 />
-                <span className="cr-hint">The same value twice is an exact CR.</span>
+                <span className="bound-hint">The same value twice is an exact CR.</span>
               </div>
               <div className="chip-row">
                 <select
@@ -436,6 +526,129 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
           ),
         };
       }
+      case "items": {
+        const items = filter.facets.items;
+        return {
+          active: itemActive(items),
+          controls: (
+            <>
+              <PriceBoundsRow bounds={items} onChange={setItems} />
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by slot"
+                  value={items.slot ?? ""}
+                  onChange={(e) => setItems({ slot: knownItemSlot(e.target.value || null) })}
+                >
+                  <option value="">Every slot</option>
+                  {itemSlots.map(({ slot, count }) => (
+                    <option key={slot} value={slot}>
+                      {ITEM_SLOT_LABEL[slot]} ({count})
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by magic status"
+                  value={items.magic ?? ""}
+                  onChange={(e) => setItems({ magic: knownItemMagic(e.target.value || null) })}
+                >
+                  <option value="">Magical and mundane</option>
+                  {ITEM_MAGIC_VALUES.map((magic) => (
+                    <option key={magic} value={magic}>
+                      {ITEM_MAGIC_LABEL[magic]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          ),
+        };
+      }
+      case "weapons": {
+        const weapons = filter.facets.weapons;
+        return {
+          active: weaponActive(weapons),
+          controls: (
+            <>
+              <PriceBoundsRow bounds={weapons} onChange={setWeapons} />
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by proficiency"
+                  value={weapons.proficiency ?? ""}
+                  onChange={(e) =>
+                    setWeapons({ proficiency: knownWeaponProficiency(e.target.value || null) })
+                  }
+                >
+                  <option value="">Every proficiency</option>
+                  {WEAPON_PROFICIENCIES.map((proficiency) => (
+                    <option key={proficiency} value={proficiency}>
+                      {WEAPON_PROFICIENCY_LABEL[proficiency]}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by weapon category"
+                  value={weapons.category ?? ""}
+                  onChange={(e) =>
+                    setWeapons({ category: knownWeaponCategory(e.target.value || null) })
+                  }
+                >
+                  <option value="">Melee and ranged</option>
+                  {WEAPON_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {WEAPON_CATEGORY_LABEL[category]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          ),
+        };
+      }
+      case "armors": {
+        const armors = filter.facets.armors;
+        return {
+          active: armorActive(armors),
+          controls: (
+            <>
+              <PriceBoundsRow bounds={armors} onChange={setArmors} />
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by armor kind"
+                  value={armors.slot ?? ""}
+                  onChange={(e) => setArmors({ slot: knownArmorSlot(e.target.value || null) })}
+                >
+                  <option value="">Armor and shields</option>
+                  {ARMOR_SLOTS.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {ARMOR_SLOT_LABEL[slot]}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by proficiency"
+                  value={armors.proficiency ?? ""}
+                  onChange={(e) =>
+                    setArmors({ proficiency: knownArmorProficiency(e.target.value || null) })
+                  }
+                >
+                  <option value="">Every proficiency</option>
+                  {ARMOR_PROFICIENCIES.map((proficiency) => (
+                    <option key={proficiency} value={proficiency}>
+                      {ARMOR_PROFICIENCY_LABEL[proficiency]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          ),
+        };
+      }
       default:
         return null;
     }
@@ -513,7 +726,11 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
           {panel?.controls}
           {panel &&
             panel.active.length > 0 &&
-            (filter.collection === "spells" || filter.collection === "monsters") && (
+            (filter.collection === "spells" ||
+              filter.collection === "monsters" ||
+              filter.collection === "items" ||
+              filter.collection === "weapons" ||
+              filter.collection === "armors") && (
               <ActiveFilters active={panel.active} onClear={clearFacets} />
             )}
         </>

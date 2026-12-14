@@ -3,6 +3,8 @@ import { CONDITIONS, CONDITION_IDS, EFFECT_IMMUNITY_LABELS, type ConditionDef } 
 import { NumberField } from "../builder/NumberField.js";
 import { Explainer } from "../Explainer.js";
 import { TipButton } from "../InfoTip.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
+import { conditionReferenceHref } from "../../model/referenceLinks.js";
 
 /** What a player has to apply by hand, or should question, beyond the summary. */
 function conditionCaveats(cond: ConditionDef, immuneTo: string | undefined): string {
@@ -98,7 +100,8 @@ export function ConditionChips({
                 <div className="cond-note-text">
                   <b>{cond.name}.</b> {cond.summary}
                   {included.length > 0 ? ` Includes ${included.join(" and ")}.` : null}
-                  {caveats ? <span className="cond-caveat"> {caveats}</span> : null}
+                  {caveats ? <span className="cond-caveat"> {caveats}</span> : null}{" "}
+                  <ReferenceEntryLink href={conditionReferenceHref(id)} subject={cond.name} />
                 </div>
                 {rounds ? (
                   <label className="cond-rounds-edit">
@@ -131,7 +134,8 @@ export function ConditionChips({
               <li key={id}>
                 <div className="cond-note-text">
                   <b>{cond.name}.</b> {cond.summary}
-                  {caveats ? <span className="cond-caveat"> {caveats}</span> : null}
+                  {caveats ? <span className="cond-caveat"> {caveats}</span> : null}{" "}
+                  <ReferenceEntryLink href={conditionReferenceHref(id)} subject={cond.name} />
                 </div>
               </li>
             );

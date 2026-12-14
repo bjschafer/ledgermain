@@ -37,7 +37,7 @@ import {
 } from "../hooks/useHashRoute.js";
 import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { focusListRow, useRevealCreature } from "../hooks/useSummonScroll.js";
-import { useTrackGroup } from "../hooks/useTrackState.js";
+import { useCasting, useTrackGroup } from "../hooks/useTrackState.js";
 import {
   AUGMENT_SUMMONING_SLUG,
   EVOLVED_SLUG,
@@ -84,6 +84,7 @@ import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
 import { SaveToggle } from "./SaveToggle.js";
 import { PrintLink } from "./PrintLink.js";
+import { CastingPanel } from "./CastingPanel.js";
 import { TrackPanel } from "./TrackPanel.js";
 
 /**
@@ -800,6 +801,7 @@ function SummonCreaturePanel({
   const panelRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const group = useTrackGroup(creatureId);
+  const [casting, setCasting] = useCasting(creatureId);
   const track = group.states[group.activeIndex] ?? group.states[0]!;
 
   useEffect(() => {
@@ -1023,6 +1025,8 @@ function SummonCreaturePanel({
               />
             </Disclosure>
           )}
+
+          <CastingPanel casting={casting} onChange={setCasting} cl={cl} group={group} />
 
           <TrackPanel monster={worksheet.result.monster} group={group} />
 

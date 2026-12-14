@@ -113,6 +113,7 @@ export function App() {
                   collection={route.collection}
                   id={route.id}
                   section={route.section}
+                  cl={route.cl}
                   search={search}
                   collectionOrigin={readCollectionOrigin(historyState)}
                 />

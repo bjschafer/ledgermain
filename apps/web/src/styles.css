@@ -715,6 +715,23 @@ a {
   font-size: 0.8125rem;
 }
 
+/* Text link to the Reference site's page for the entry it sits beside:
+   muted until hovered, so a list of them stays quiet. */
+.ref-entry-link {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.ref-entry-link:hover,
+.ref-entry-link:focus-visible {
+  color: var(--gold-2);
+  text-decoration-color: currentColor;
+}
+
 /* A rules reminder an active alternate racial trait has retired: struck
    through + dimmed rather than dropped (same visual language as
    ModifierComponent.applied: false in Provenance / .cf-name.struck). */
@@ -1810,6 +1827,10 @@ a:focus-visible,
   margin-top: 6px;
 }
 
+.feat-ref-link {
+  margin-top: 2px;
+}
+
 .feat-leads-to > summary {
   font-family: var(--mono);
   font-size: 0.6875rem;
@@ -2882,6 +2903,14 @@ button.delta-line[aria-expanded="true"] .delta-label {
   background: #181b21;
   padding: 8px 10px;
   text-align: left;
+}
+
+.prov .prov-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .prov .prov-title {
@@ -5083,6 +5112,11 @@ label.sr-check-field input[type="number"] {
 .res-body {
   grid-column: 1 / -1;
   min-width: 0;
+}
+
+.res-ref-link {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
 /* Full width already gives the prose room; a scroll box inside the page's own
@@ -9700,6 +9734,10 @@ button.prof-chip.damage-mode-chip {
 
 .dialog-header-right {
   margin-left: auto;
+}
+
+.dialog-header-right .ref-entry-link {
+  margin-right: 12px;
 }
 
 .dialog-esc-hint {

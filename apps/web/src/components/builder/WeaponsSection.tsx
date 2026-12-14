@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 
+import { weaponReferenceHref } from "../../model/referenceLinks.js";
+import { ReferenceEntryLink } from "../ReferenceEntryLink.js";
 import { scaleWeaponDamageDice } from "@pf1/engine";
 import type { RefData, SizeId, WeaponInstance, WeaponRef } from "@pf1/schema";
 
@@ -706,7 +708,13 @@ export function WeaponsSection({ doc, refData, update }: BuilderProps) {
             ) : (
               <div key={i} className={`gear-row${w.stowed ? " is-unequipped" : ""}`}>
                 <div className="gear-main">
-                  <div className="gear-name">{w.name}</div>
+                  <div className="gear-name">
+                    {w.name}{" "}
+                    <ReferenceEntryLink
+                      href={weaponReferenceHref(refData, w.weaponId)}
+                      subject={refData.weapons[w.weaponId ?? ""]?.name ?? w.name}
+                    />
+                  </div>
                   <div className="gear-meta">{weaponMeta(w, raceSize)}</div>
                   <label
                     className="gear-ready"

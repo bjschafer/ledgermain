@@ -53,6 +53,12 @@ export function rememberedCasterLevel(state: unknown): number | undefined {
     : undefined;
 }
 
+/** A `cl` URL parameter: a whole number from 1 through 40, else undefined (the page's own default applies). */
+export function parseCasterLevelParam(raw: string | null | undefined): number | undefined {
+  const n = Number.parseInt(raw ?? "", 10);
+  return Number.isInteger(n) && n >= MIN_CASTER_LEVEL && n <= MAX_CASTER_LEVEL ? n : undefined;
+}
+
 /** Only a whole number inside 1 through 40 is usable while typing. */
 export function parseCasterLevelDraft(draft: string): number | null {
   const text = draft.trim();
