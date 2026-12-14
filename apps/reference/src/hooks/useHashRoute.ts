@@ -19,8 +19,8 @@
  * page's heading or paragraph to scroll to: the deep link a search hit on
  * "Use a Scroll" opens. An unknown section just opens the page at the top.
  *
- * `#/saved` is the device-local favorites and recents page; `#/saved/<id>` is
- * reserved for a named collection, so that shape must not fall back to search.
+ * `#/saved` is the device-local favorites and recents page; `#/saved/<id>`
+ * opens one named collection, so that shape must not fall back to search.
  * The print route (`#/print/<collection>/<id>`, or `#/print/summon/...`) is
  * built from the same ids and opens the paper view for one entry. It is not
  * part of the external deep-link contract; its shapes only have to stay

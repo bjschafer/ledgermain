@@ -6,8 +6,6 @@
  *
  * One localStorage key holds everything. The record is small (refs are a few
  * dozen bytes each), so it stays out of the shard loader and off the server.
- * Collections are reserved here (`collections: []`) so the saved-lists feature
- * can grow without a version bump.
  */
 
 import { detailHref, summonHref, type SummonRouteParams } from "../hooks/useHashRoute.js";
@@ -59,8 +57,12 @@ export const FAVORITES_LIMIT = 500;
 export const RECENTS_LIMIT = 40;
 export const COLLECTIONS_LIMIT = 50;
 export const COLLECTION_ENTRIES_LIMIT = 200;
+export const COLLECTION_NAME_LIMIT = 60;
 export const TOTAL_REFS_LIMIT = 2_000;
 export const SAVED_BYTES_LIMIT = 1_000_000;
+
+/** Marks a saved-lists backup file; an unknown format is rejected, not guessed at. */
+export const BACKUP_FORMAT = "ledgermain-reference-saved";
 
 export const EMPTY_SAVED: SavedData = {
   version: 1,
@@ -90,6 +92,11 @@ export function refKey(ref: SavedRef): string {
 export function refHref(ref: SavedRef): string {
   if (ref.kind === "entry") return detailHref(ref.collection, ref.id, ref.section);
   return summonHref(ref.spell, ref.level, ref.params);
+}
+
+/** The route a named collection opens; its id is opaque and never carries content. */
+export function collectionHref(id: string): string {
+  return `#/saved/${encodeURIComponent(id)}`;
 }
 
 /** A saved ref's display name, falling back to its id or a route summary. */
@@ -277,6 +284,378 @@ export function writeSaved(data: SavedData, storage: SavedStorage | null): boole
     return true;
   } catch {
     return false;
+  }
+}
+
+export function findCollection(data: SavedData, id: string): SavedCollection | undefined {
+  return data.collections.find((collection) => collection.id === id);
+}
+
+function validName(name: string): string | null {
+  const trimmed = name.trim();
+  if (trimmed === "" || trimmed.length > COLLECTION_NAME_LIMIT) return null;
+  return trimmed;
+}
+
+export function createCollection(
+  data: SavedData,
+  id: string,
+  name: string,
+  createdAt: number,
+): { data: SavedData; result: "created" | "invalid" | "full" | "duplicate" } {
+  const trimmed = validName(name);
+  if (id === "" || trimmed === null) return { data, result: "invalid" };
+  if (data.collections.some((collection) => collection.id === id)) {
+    return { data, result: "duplicate" };
+  }
+  if (data.collections.length >= COLLECTIONS_LIMIT) return { data, result: "full" };
+  return {
+    data: {
+      ...data,
+      collections: [...data.collections, { id, name: trimmed, entries: [], createdAt }],
+    },
+    result: "created",
+  };
+}
+
+export function renameCollection(
+  data: SavedData,
+  id: string,
+  name: string,
+): { data: SavedData; result: "renamed" | "invalid" | "missing" } {
+  const trimmed = validName(name);
+  if (trimmed === null) return { data, result: "invalid" };
+  const current = findCollection(data, id);
+  if (current === undefined) return { data, result: "missing" };
+  if (current.name === trimmed) return { data, result: "renamed" };
+  return {
+    data: {
+      ...data,
+      collections: data.collections.map((collection) =>
+        collection.id === id ? { ...collection, name: trimmed } : collection,
+      ),
+    },
+    result: "renamed",
+  };
+}
+
+export function deleteCollection(data: SavedData, id: string): SavedData {
+  if (!data.collections.some((collection) => collection.id === id)) return data;
+  return { ...data, collections: data.collections.filter((collection) => collection.id !== id) };
+}
+
+/**
+ * Add a ref to a collection, or take it out when the same lookup is already
+ * there. One ref may sit in any number of collections; only a repeat inside
+ * the same collection toggles off.
+ */
+export function toggleCollectionEntry(
+  data: SavedData,
+  collectionId: string,
+  ref: SavedRef,
+): { data: SavedData; result: "added" | "removed" | "missing" | "full" | "lists-full" } {
+  const collection = findCollection(data, collectionId);
+  if (collection === undefined) return { data, result: "missing" };
+  const key = refKey(ref);
+  if (collection.entries.some((entry) => refKey(entry) === key)) {
+    return {
+      data: {
+        ...data,
+        collections: data.collections.map((current) =>
+          current.id === collectionId
+            ? { ...current, entries: current.entries.filter((entry) => refKey(entry) !== key) }
+            : current,
+        ),
+      },
+      result: "removed",
+    };
+  }
+  if (collection.entries.length >= COLLECTION_ENTRIES_LIMIT) return { data, result: "full" };
+  if (totalRefs(data) >= TOTAL_REFS_LIMIT) return { data, result: "lists-full" };
+  const next: SavedData = {
+    ...data,
+    collections: data.collections.map((current) =>
+      current.id === collectionId ? { ...current, entries: [...current.entries, ref] } : current,
+    ),
+  };
+  if (savedBytes(next) > SAVED_BYTES_LIMIT) return { data, result: "lists-full" };
+  return { data: next, result: "added" };
+}
+
+export function removeCollectionEntry(
+  data: SavedData,
+  collectionId: string,
+  key: string,
+): SavedData {
+  const collection = findCollection(data, collectionId);
+  if (collection === undefined || !collection.entries.some((entry) => refKey(entry) === key)) {
+    return data;
+  }
+  return {
+    ...data,
+    collections: data.collections.map((current) =>
+      current.id === collectionId
+        ? { ...current, entries: current.entries.filter((entry) => refKey(entry) !== key) }
+        : current,
+    ),
+  };
+}
+
+/** Move one entry one slot; a move past either end leaves the order alone. */
+export function moveCollectionEntry(
+  data: SavedData,
+  collectionId: string,
+  key: string,
+  direction: -1 | 1,
+): { data: SavedData; moved: boolean; index: number } {
+  const collection = findCollection(data, collectionId);
+  if (collection === undefined) return { data, moved: false, index: -1 };
+  const index = collection.entries.findIndex((entry) => refKey(entry) === key);
+  if (index === -1) return { data, moved: false, index: -1 };
+  const target = index + direction;
+  if (target < 0 || target >= collection.entries.length) {
+    return { data, moved: false, index };
+  }
+  const entries = [...collection.entries];
+  [entries[index], entries[target]] = [entries[target]!, entries[index]!];
+  return {
+    data: {
+      ...data,
+      collections: data.collections.map((current) =>
+        current.id === collectionId ? { ...current, entries } : current,
+      ),
+    },
+    moved: true,
+    index: target,
+  };
+}
+
+export interface SavedBackup {
+  format: typeof BACKUP_FORMAT;
+  version: 1;
+  exportedAt: string;
+  favorites: SavedRef[];
+  recents: SavedRef[];
+  collections: SavedCollection[];
+}
+
+/** The backup file body. Pretty-printed so a reader can inspect what they are about to import. */
+export function encodeSavedBackup(data: SavedData, exportedAt: number): string {
+  const backup: SavedBackup = {
+    format: BACKUP_FORMAT,
+    version: 1,
+    exportedAt: new Date(exportedAt).toISOString(),
+    favorites: data.favorites,
+    recents: data.recents,
+    collections: data.collections,
+  };
+  return JSON.stringify(backup, null, 2);
+}
+
+export type DecodedBackup = { ok: true; data: SavedData } | { ok: false; error: string };
+
+const NOT_A_BACKUP = "That file is not a saved lists backup.";
+const WRONG_VERSION = "That backup comes from a different version of the site.";
+
+/** A strict envelope: the three lists must be there, though individual bad refs still drop. */
+export function decodeSavedBackup(raw: string): DecodedBackup {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: NOT_A_BACKUP };
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, error: NOT_A_BACKUP };
+  }
+  const record = parsed as Record<string, unknown>;
+  if (record.format !== BACKUP_FORMAT) return { ok: false, error: NOT_A_BACKUP };
+  if (record.version !== 1) return { ok: false, error: WRONG_VERSION };
+  if (
+    !Array.isArray(record.favorites) ||
+    !Array.isArray(record.recents) ||
+    !Array.isArray(record.collections)
+  ) {
+    return { ok: false, error: NOT_A_BACKUP };
+  }
+  return {
+    ok: true,
+    data: {
+      version: 1,
+      favorites: decodeRefs(record.favorites).slice(0, FAVORITES_LIMIT),
+      recents: decodeRefs(record.recents).slice(0, RECENTS_LIMIT),
+      collections: decodeCollections(record.collections),
+    },
+  };
+}
+
+export interface SavedMergeSummary {
+  favorites: number;
+  recents: number;
+  collections: number;
+  entries: number;
+  /** Refs left out because a count or size cap was reached. */
+  skipped: number;
+  /** Whole collections left out for the same reason. */
+  skippedCollections: number;
+}
+
+/**
+ * Combine another device's lists with this one's: refs dedupe by `refKey`,
+ * collections always come across as collections, and an id already in use gets
+ * a suffix so two devices' "Tonight" both survive.
+ */
+export function mergeSaved(
+  current: SavedData,
+  incoming: SavedData,
+): { data: SavedData; summary: SavedMergeSummary } {
+  const summary: SavedMergeSummary = {
+    favorites: 0,
+    recents: 0,
+    collections: 0,
+    entries: 0,
+    skipped: 0,
+    skippedCollections: 0,
+  };
+
+  let total = current.favorites.length + current.recents.length;
+  for (const collection of current.collections) total += collection.entries.length;
+
+  const favoriteKeys = new Set(current.favorites.map(refKey));
+  const favorites = [...current.favorites];
+  for (const ref of incoming.favorites) {
+    const key = refKey(ref);
+    if (favoriteKeys.has(key)) continue;
+    if (favorites.length >= FAVORITES_LIMIT || total >= TOTAL_REFS_LIMIT) {
+      summary.skipped += 1;
+      continue;
+    }
+    favoriteKeys.add(key);
+    favorites.push(ref);
+    summary.favorites += 1;
+    total += 1;
+  }
+
+  const recentKeys = new Set(current.recents.map(refKey));
+  const recents = [...current.recents];
+  for (const ref of incoming.recents) {
+    const key = refKey(ref);
+    if (recentKeys.has(key)) continue;
+    if (recents.length >= RECENTS_LIMIT || total >= TOTAL_REFS_LIMIT) {
+      summary.skipped += 1;
+      continue;
+    }
+    recentKeys.add(key);
+    recents.push(ref);
+    summary.recents += 1;
+    total += 1;
+  }
+
+  const collections = [...current.collections];
+  const ids = new Set(current.collections.map((collection) => collection.id));
+
+  for (const source of incoming.collections) {
+    if (collections.length >= COLLECTIONS_LIMIT) {
+      summary.skippedCollections += 1;
+      summary.skipped += source.entries.length;
+      continue;
+    }
+    const id = freeCollectionId(ids, source.id);
+    ids.add(id);
+    const entries: SavedRef[] = [];
+    const seen = new Set<string>();
+    for (const ref of source.entries) {
+      const key = refKey(ref);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (entries.length >= COLLECTION_ENTRIES_LIMIT || total >= TOTAL_REFS_LIMIT) {
+        summary.skipped += 1;
+        continue;
+      }
+      entries.push(ref);
+      total += 1;
+    }
+    collections.push({
+      id,
+      name: source.name,
+      entries,
+      createdAt: source.createdAt,
+    });
+    summary.collections += 1;
+    summary.entries += entries.length;
+  }
+
+  let data: SavedData = { version: 1, favorites, recents, collections };
+  const firstIncomingCollection = current.collections.length;
+  const firstIncomingRecent = current.recents.length;
+  const firstIncomingFavorite = current.favorites.length;
+  while (savedBytes(data) > SAVED_BYTES_LIMIT) {
+    const trimmed = trimLastIncoming(
+      data,
+      firstIncomingCollection,
+      firstIncomingRecent,
+      firstIncomingFavorite,
+    );
+    if (trimmed === null) break;
+    data = trimmed.data;
+    if (trimmed.kind === "entry") {
+      summary.entries -= 1;
+      summary.skipped += 1;
+    } else if (trimmed.kind === "recent") {
+      summary.recents -= 1;
+      summary.skipped += 1;
+    } else if (trimmed.kind === "favorite") {
+      summary.favorites -= 1;
+      summary.skipped += 1;
+    } else {
+      summary.collections -= 1;
+      summary.skippedCollections += 1;
+    }
+  }
+  return { data, summary };
+}
+
+/** Take back one incoming collection, entry, recent or favorite, newest append first. */
+function trimLastIncoming(
+  data: SavedData,
+  firstCollection: number,
+  firstRecent: number,
+  firstFavorite: number,
+): { data: SavedData; kind: "entry" | "recent" | "favorite" | "collection" } | null {
+  const last = data.collections.length - 1;
+  if (last >= firstCollection) {
+    const collection = data.collections[last]!;
+    if (collection.entries.length === 0) {
+      return {
+        data: { ...data, collections: data.collections.slice(0, -1) },
+        kind: "collection",
+      };
+    }
+    return {
+      data: {
+        ...data,
+        collections: data.collections.map((current, index) =>
+          index === last ? { ...current, entries: current.entries.slice(0, -1) } : current,
+        ),
+      },
+      kind: "entry",
+    };
+  }
+  if (data.recents.length > firstRecent) {
+    return { data: { ...data, recents: data.recents.slice(0, -1) }, kind: "recent" };
+  }
+  if (data.favorites.length > firstFavorite) {
+    return { data: { ...data, favorites: data.favorites.slice(0, -1) }, kind: "favorite" };
+  }
+  return null;
+}
+
+function freeCollectionId(taken: ReadonlySet<string>, base: string): string {
+  const root = base === "" ? "collection" : base;
+  if (!taken.has(root)) return root;
+  for (let suffix = 2; ; suffix++) {
+    const candidate = `${root}-${suffix}`;
+    if (!taken.has(candidate)) return candidate;
   }
 }
 

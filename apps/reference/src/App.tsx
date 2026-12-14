@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 
+import { CollectionPage } from "./components/CollectionPage.js";
 import { DetailPage } from "./components/DetailPage.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
 import { SavedNotice } from "./components/SavedNotice.js";
@@ -118,7 +119,11 @@ export function App() {
               ) : route.kind === "summon" ? (
                 <SummonPage index={index} route={route} origin={readOrigin(historyState)} />
               ) : route.kind === "saved" ? (
-                <SavedPage index={index} collectionId={route.collectionId} />
+                route.collectionId === undefined ? (
+                  <SavedPage index={index} />
+                ) : (
+                  <CollectionPage key={route.collectionId} index={index} id={route.collectionId} />
+                )
               ) : (
                 <SearchPage key={navigation} index={index} search={search} />
               ))}

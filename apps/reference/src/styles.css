@@ -1124,6 +1124,370 @@ code {
   }
 }
 
+/* --------------------------------------------------------- saved collections -- */
+
+.saved-chip.is-collection {
+  border-color: var(--gold-dim);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.saved-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px 6px;
+}
+
+.add-to-collection {
+  position: relative;
+}
+
+.add-toggle {
+  white-space: nowrap;
+}
+
+.add-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: 20rem;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.add-empty {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.add-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.add-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.add-choice-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.add-choice-count {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--faint);
+}
+
+.add-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.add-create-input,
+.collection-create-input,
+.collection-rename-input {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.add-create-input {
+  flex: 1 1 8rem;
+}
+
+.add-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.collection-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.collection-index-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+
+.collection-index-link:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.collection-index-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.collection-index-count {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+.collection-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 2px;
+}
+
+.collection-create-input {
+  flex: 1 1 10rem;
+}
+
+.saved-backup {
+  margin-top: 24px;
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.backup-preview {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.backup-preview p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.backup-preview .backup-actions {
+  margin-top: 8px;
+}
+
+.saved-backup .notice {
+  margin: 8px 0 0;
+}
+
+.collection-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.collection-title-row .saved-title {
+  margin-bottom: 4px;
+}
+
+.collection-count {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.collection-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.collection-confirm {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.collection-confirm p {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.collection-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.collection-rename-input {
+  flex: 1 1 12rem;
+}
+
+.collection-list-section {
+  margin-top: 8px;
+}
+
+.collection-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.collection-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.collection-number {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+  text-align: right;
+}
+
+.collection-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 8px 4px;
+  color: var(--ink);
+}
+
+.collection-main:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.collection-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.collection-move,
+.collection-remove {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.collection-move:hover,
+.collection-remove:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.collection-move[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .add-panel {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 60vh;
+  }
+
+  .saved-row:has(.add-to-collection) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .saved-row:has(.add-to-collection) .saved-row-actions {
+    justify-content: flex-start;
+    padding-bottom: 6px;
+  }
+
+  .collection-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .collection-number {
+    padding-top: 12px;
+  }
+
+  .collection-actions {
+    grid-column: 2;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .add-toggle,
+  .add-new,
+  .add-footer .btn-ghost,
+  .add-create .btn-ghost,
+  .backup-actions .btn-ghost,
+  .collection-header-actions .btn-ghost,
+  .collection-rename .btn-ghost,
+  .collection-create .btn-ghost,
+  .collection-move,
+  .collection-remove,
+  .collection-index-link {
+    min-height: 44px;
+  }
+
+  .add-choice {
+    min-height: 44px;
+  }
+
+  .collection-move {
+    min-width: 44px;
+  }
+}
+
 /* ------------------------------------------------------------- release notes -- */
 
 .release-notes {

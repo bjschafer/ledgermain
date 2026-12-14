@@ -20,6 +20,7 @@ import { savedEntryRef } from "../model/savedStore.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { AddToCollection } from "./AddToCollection.js";
 import { ClassOptionView } from "./ClassOptionView.js";
 import { conditionNames, ConditionView } from "./ConditionView.js";
 import { FeatView } from "./FeatView.js";
@@ -130,7 +131,10 @@ export function DetailPage({
           )}
         </h1>
         {saveRef !== null && (
-          <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+          <div className="detail-actions">
+            <SaveToggle savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+            <AddToCollection savedRef={saveRef} name={saveRef.label ?? state.entry.name} />
+          </div>
         )}
         {collection !== "spells" && (
           <PrintLink

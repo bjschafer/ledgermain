@@ -1,19 +1,35 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 
 import {
   clearSavedRecents,
+  createSavedCollection,
+  downloadSavedBackup,
+  importSavedBackup,
   removeSavedFavorite,
   removeSavedRecent,
   useSaved,
 } from "../hooks/useSaved.js";
-import { refKey, resolveSavedRef, type SavedRef } from "../model/savedStore.js";
+import {
+  COLLECTION_NAME_LIMIT,
+  collectionHref,
+  decodeSavedBackup,
+  mergeSaved,
+  refKey,
+  resolveSavedRef,
+  type SavedCollection,
+  type SavedData,
+  type SavedMergeSummary,
+  type SavedRef,
+} from "../model/savedStore.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { AddToCollection } from "./AddToCollection.js";
 
 const PAGE_TITLE_ID = "saved-page-title";
 
-export function SavedPage({ index, collectionId }: { index: RefIndex; collectionId?: string }) {
+export function SavedPage({ index }: { index: RefIndex }) {
   const { data } = useSaved();
-  const empty = data.favorites.length === 0 && data.recents.length === 0;
+  const empty =
+    data.favorites.length === 0 && data.recents.length === 0 && data.collections.length === 0;
   const previousCounts = useRef({ favorites: data.favorites.length, recents: data.recents.length });
 
   // A list that empties unmounts its own focus handler with it; the title is
@@ -29,14 +45,19 @@ export function SavedPage({ index, collectionId }: { index: RefIndex; collection
     }
   }, [data.favorites.length, data.recents.length]);
 
+  // A deleted collection navigates here with this marker, so the title takes focus.
+  useEffect(() => {
+    const state = window.history.state as unknown;
+    if (typeof state === "object" && state !== null && "lmSavedFocus" in state) {
+      document.getElementById(PAGE_TITLE_ID)?.focus();
+    }
+  }, []);
+
   return (
     <div className="saved-page">
       <h1 id={PAGE_TITLE_ID} className="saved-title" tabIndex={-1}>
         Saved
       </h1>
-      {collectionId !== undefined && (
-        <p className="notice">That saved collection is not on this device.</p>
-      )}
       {!empty && data.favorites.length === 0 && (
         <p className="saved-hint">Use the Save button on a page to keep it in Favorites.</p>
       )}
@@ -68,9 +89,11 @@ export function SavedPage({ index, collectionId }: { index: RefIndex; collection
               onClear={clearSavedRecents}
             />
           )}
-          <p className="saved-note">Saved on this device.</p>
         </>
       )}
+      <CollectionsSection collections={data.collections} />
+      <BackupSection />
+      <p className="saved-note">Saved on this device.</p>
     </div>
   );
 }
@@ -200,15 +223,274 @@ function SavedRow({
           )}
         </a>
       )}
-      <button
-        type="button"
-        className="saved-remove"
-        data-saved-remove={`${kind}:${refKey(savedRef)}`}
-        aria-label={`Remove ${removeName} from ${removeLabel}`}
-        onClick={onRemove}
-      >
-        Remove
-      </button>
+      <div className="saved-row-actions">
+        {kind === "favorites" && <AddToCollection savedRef={savedRef} name={resolved.name} />}
+        <button
+          type="button"
+          className="saved-remove"
+          data-saved-remove={`${kind}:${refKey(savedRef)}`}
+          aria-label={`Remove ${removeName} from ${removeLabel}`}
+          onClick={onRemove}
+        >
+          Remove
+        </button>
+      </div>
     </li>
   );
+}
+
+function CollectionsSection({ collections }: { collections: SavedCollection[] }) {
+  const headingId = useId();
+  const [creating, setCreating] = useState(false);
+  const [draft, setDraft] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const newButton = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<string | null>(null);
+  const focusNew = useRef(false);
+
+  useEffect(() => {
+    if (creating) input.current?.focus();
+  }, [creating]);
+
+  useEffect(() => {
+    if (creating || !focusNew.current) return;
+    focusNew.current = false;
+    newButton.current?.focus();
+  }, [creating]);
+
+  useEffect(() => {
+    const target = pendingFocus.current;
+    if (target === null) return;
+    pendingFocus.current = null;
+    document
+      .querySelector<HTMLAnchorElement>(`[data-collection-link="${CSS.escape(target)}"]`)
+      ?.focus();
+  }, [collections]);
+
+  const closeForm = () => {
+    setCreating(false);
+    setDraft("");
+  };
+
+  const cancel = () => {
+    focusNew.current = true;
+    closeForm();
+  };
+
+  return (
+    <section className="saved-section" aria-labelledby={headingId}>
+      <div className="saved-section-head">
+        <h2 id={headingId} className="saved-section-title">
+          Collections
+        </h2>
+        {!creating && (
+          <button
+            ref={newButton}
+            type="button"
+            className="btn-ghost saved-clear"
+            onClick={() => setCreating(true)}
+          >
+            New collection
+          </button>
+        )}
+      </div>
+      {collections.length === 0 && !creating && (
+        <p className="saved-hint">
+          Collections keep a session's pages in the order you will use them.
+        </p>
+      )}
+      {collections.length > 0 && (
+        <ul className="collection-index">
+          {collections.map((collection) => (
+            <li key={collection.id}>
+              <a
+                className="collection-index-link"
+                data-collection-link={collection.id}
+                href={collectionHref(collection.id)}
+              >
+                <span className="collection-index-name">{collection.name}</span>
+                <span className="collection-index-count">{collection.entries.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {creating && (
+        <form
+          className="collection-create"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const created = createSavedCollection(draft);
+            if (created.id !== null) {
+              pendingFocus.current = created.id;
+              closeForm();
+            } else if (created.result === "full") {
+              cancel();
+            } else {
+              input.current?.focus();
+              input.current?.select();
+            }
+          }}
+        >
+          <input
+            ref={input}
+            className="collection-create-input"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="Collection name"
+            aria-label="New collection name"
+            maxLength={COLLECTION_NAME_LIMIT}
+            required
+          />
+          <button type="submit" className="btn-ghost">
+            Create
+          </button>
+          <button type="button" className="btn-ghost" onClick={cancel}>
+            Cancel
+          </button>
+        </form>
+      )}
+    </section>
+  );
+}
+
+function BackupSection() {
+  const { data } = useSaved();
+  const headingId = useId();
+  const file = useRef<HTMLInputElement>(null);
+  const importButton = useRef<HTMLButtonElement>(null);
+  const [preview, setPreview] = useState<{
+    incoming: SavedData;
+    summary: SavedMergeSummary;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const readFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const chosen = event.target.files?.[0];
+    event.target.value = "";
+    if (chosen === undefined) return;
+    setMessage(null);
+    if (chosen.size > 2_000_000) {
+      setPreview(null);
+      setError("That backup is too large.");
+      return;
+    }
+    let text: string;
+    try {
+      text = await chosen.text();
+    } catch {
+      setPreview(null);
+      setError("That file could not be read.");
+      return;
+    }
+    const decoded = decodeSavedBackup(text);
+    if (!decoded.ok) {
+      setPreview(null);
+      setError(decoded.error);
+      return;
+    }
+    setError(null);
+    setPreview({ incoming: decoded.data, summary: mergeSaved(data, decoded.data).summary });
+  };
+
+  const confirm = () => {
+    if (preview === null) return;
+    const summary = importSavedBackup(preview.incoming);
+    setPreview(null);
+    setMessage(describeMerge(summary, "Added"));
+    importButton.current?.focus();
+  };
+
+  const cancel = () => {
+    setPreview(null);
+    importButton.current?.focus();
+  };
+
+  return (
+    <section className="saved-section saved-backup" aria-labelledby={headingId}>
+      <div className="saved-section-head">
+        <h2 id={headingId} className="saved-section-title">
+          Backup
+        </h2>
+      </div>
+      <div className="backup-actions">
+        <button type="button" className="btn-ghost" onClick={downloadSavedBackup}>
+          Export saved lists
+        </button>
+        <button
+          ref={importButton}
+          type="button"
+          className="btn-ghost"
+          onClick={() => file.current?.click()}
+        >
+          Import a backup…
+        </button>
+        <input
+          ref={file}
+          type="file"
+          className="sr-only"
+          accept="application/json,.json"
+          aria-label="Import a saved lists backup"
+          tabIndex={-1}
+          onChange={(event) => void readFile(event)}
+        />
+      </div>
+      {error !== null && (
+        <p className="notice is-error" role="alert">
+          {error}
+        </p>
+      )}
+      {message !== null && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
+      {preview !== null && (
+        <div className="backup-preview">
+          <p role="status">{describeMerge(preview.summary, "This backup adds")}</p>
+          <div className="backup-actions">
+            <button type="button" className="btn-ghost" onClick={confirm}>
+              Import
+            </button>
+            <button type="button" className="btn-ghost" onClick={cancel}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function count(value: number, singular: string, plural = `${singular}s`): string {
+  return `${value} ${value === 1 ? singular : plural}`;
+}
+
+function describeMerge(summary: SavedMergeSummary, lead: string): string {
+  const parts: string[] = [];
+  if (summary.favorites > 0) parts.push(count(summary.favorites, "favorite"));
+  if (summary.recents > 0) parts.push(count(summary.recents, "recent lookup"));
+  if (summary.collections > 0) {
+    const entries =
+      summary.entries > 0 ? ` with ${count(summary.entries, "entry", "entries")}` : "";
+    parts.push(`${count(summary.collections, "collection")}${entries}`);
+  }
+  if (parts.length === 0) {
+    return summary.skipped > 0 || summary.skippedCollections > 0
+      ? "Nothing from that backup fits. Remove something first."
+      : "Everything in that backup is already saved.";
+  }
+  const skipped: string[] = [];
+  if (summary.skipped > 0) skipped.push(`${count(summary.skipped, "saved lookup")} did not fit.`);
+  if (summary.skippedCollections > 0) {
+    skipped.push(`${count(summary.skippedCollections, "collection")} did not fit.`);
+  }
+  return `${lead} ${joinList(parts)}.${skipped.length > 0 ? ` ${skipped.join(" ")}` : ""}`;
+}
+
+function joinList(parts: string[]): string {
+  if (parts.length === 1) return parts[0]!;
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }

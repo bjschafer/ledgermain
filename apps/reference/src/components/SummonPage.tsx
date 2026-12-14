@@ -67,6 +67,7 @@ import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
 import { savedSummonRef } from "../model/savedStore.js";
 import { originState, type SummonOrigin } from "../model/summonOrigin.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { AddToCollection } from "./AddToCollection.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
 import { SaveToggle } from "./SaveToggle.js";
@@ -311,7 +312,10 @@ function SummonLevelPage({
         <h2 className="summon-spell-title">
           {SUMMON_SPELL_LABEL[spell]} {romanLevel(level)}
         </h2>
-        <SaveToggle savedRef={saveRef} name={saveLabel} />
+        <div className="detail-actions">
+          <SaveToggle savedRef={saveRef} name={saveLabel} />
+          <AddToCollection savedRef={saveRef} name={saveLabel} />
+        </div>
       </div>
 
       <div className="summon-feats adjust-picker-grid" role="group" aria-label="Feats">

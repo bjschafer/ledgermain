@@ -14,6 +14,7 @@ import {
   type Route,
 } from "../src/hooks/useHashRoute.js";
 import { EMPTY_FILTER } from "../src/model/search.js";
+import { collectionHref } from "../src/model/savedStore.js";
 import { EMPTY_FACETS } from "../src/model/searchFacets.js";
 import { parseSearchQuery, reconcileFilter, searchHref } from "../src/model/searchUrl.js";
 import { readSnapshot, snapshotState } from "../src/model/searchHistory.js";
@@ -41,6 +42,18 @@ describe("parseHash", () => {
       id: "fireball",
     });
     expect(parseHash("#/not-a-collection/x")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+  });
+
+  it("round-trips an opaque collection id through its own route", () => {
+    expect(parseHash(collectionHref("tonight"))).toEqual({
+      kind: "saved",
+      collectionId: "tonight",
+    });
+    expect(parseHash(collectionHref("a/b c%"))).toEqual({
+      kind: "saved",
+      collectionId: "a/b c%",
+    });
+    expect(collectionHref("tonight")).toBe("#/saved/tonight");
   });
 
   it("parses the rules contents page and a section deep link", () => {

@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-collections",
+    date: "2026-12-13",
+    title: "Collections for a session",
+    note: "Gather monsters, spells and rules into named collections under Saved, in the order you'll run them. A backup file moves your saved pages and collections to another device, merging with what's already there.",
+  },
+  {
     id: "2026-12-13-print-cards",
     date: "2026-12-13",
     title: "Print cards",
