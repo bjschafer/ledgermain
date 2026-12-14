@@ -16,12 +16,6 @@ import { expect, test, type Page } from "@playwright/test";
  * past the content edge of the flex parent that was sized to hold it.
  */
 
-const SAMPLE_ID = "sample-kordrek-ironvein";
-const ACTIVE_ID_KEY = "pf1-tracker:activeCharacterId";
-
-const acValue = (page: Page) =>
-  page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
-
 /**
  * Findings for the current DOM, as human-readable lines. Runs in the page, so
  * it must stay self-contained (no imports, no outer-scope references).
@@ -102,14 +96,10 @@ function auditLayout(): string[] {
 /** Point the store at the sample character (a blank one is active by default). */
 async function gotoSample(page: Page) {
   await page.goto("/");
-  await expect(acValue(page)).toBeVisible({ timeout: 20_000 });
-  await page.evaluate(([key, id]: readonly [string, string]) => localStorage.setItem(key, id), [
-    ACTIVE_ID_KEY,
-    SAMPLE_ID,
-  ] as const);
-  await page.reload();
-  // Kordrek is AC 19, not the blank character's 10 — confirms he's active.
-  await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
+  const picker = page.locator(".char-switcher-trigger");
+  await picker.click();
+  await page.getByRole("option", { name: /^Kordrek Ironvein/ }).click();
+  await expect(picker).toHaveText("Kordrek Ironvein");
 }
 
 /** Open every collapsed panel, so the sweep sees the controls inside them. */
@@ -128,8 +118,6 @@ for (const viewport of [
   { name: "phone", width: 390, height: 844 },
 ]) {
   test(`no control lands on its neighbor (${viewport.name})`, async ({ page }) => {
-    // Load wide, then resize: the stat seal this waits on is desktop-only
-    // chrome, so a phone-sized first paint has nothing to wait for.
     await gotoSample(page);
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
@@ -228,10 +216,12 @@ for (const { width, textSize } of [
   test(`prepared spell actions leave the name and chips readable (${width}px, ${textSize} text)`, async ({
     page,
   }) => {
+    await page.addInitScript((size) => localStorage.setItem("lm:textSize", size), textSize);
     await gotoSample(page);
-    await page.evaluate((size) => localStorage.setItem("lm:textSize", size), textSize);
-    await page.reload();
-    await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
+    await expect(page.locator("html")).toHaveCSS(
+      "font-size",
+      textSize === "xlarge" ? "20px" : "16px",
+    );
     await page.setViewportSize({ width, height: 900 });
     await page.getByRole("tab", { name: "Play" }).click();
     await expandPanels(page);
