@@ -52,12 +52,15 @@ jobs:
         run: bun run test
 
   e2e:
-    name: E2E (Playwright)
-    runs-on: ubuntu-latest
-    # The suite itself runs in 6-8 minutes; the rest is headroom for a cold
-    # browser cache, which on its own has come within a minute of the old
-    # 20-minute ceiling.
+    name: E2E (Playwright ${{ matrix.shard }}/${{ strategy.job-total }})
+    # Pin the browser ABI; ubuntu-latest can move ahead of the cached WebKit build.
+    runs-on: ubuntu-24.04
+    # A cold browser cache can take longer than the tests on a shard.
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
 
@@ -68,11 +71,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Browser downloads are the least predictable thing in this job: the same
-      # three engines have taken anywhere from 39s to 12m49s, and at the slow
-      # end they ate enough of the budget that the suite got cancelled
-      # mid-run. Cache them on the resolved Playwright version, since that is
-      # what decides which browser revisions are needed.
+      # Browser downloads can take minutes. Cache the pinned Playwright build
+      # separately for each runner image and architecture.
       - name: Resolve Playwright version
         id: playwright
         run: |
@@ -83,7 +83,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          key: ms-playwright-ubuntu-24.04-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
 
       # Invoke the workspace's pinned CLI by path: on a clean runner, `bunx
       # playwright` resolves the latest registry package instead of the local
@@ -105,20 +105,23 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: apps/web/node_modules/.bin/playwright install-deps chromium firefox webkit
 
-      # playwright.config.ts keys retries/reporter/webServer reuse off CI,
-      # which GitHub Actions sets automatically — no manual CI=1 needed here.
+      # Explicit projects make missing WebKit support an error, not a skip.
+      # Keep two workers per runner; parallelism comes from separate machines.
       - name: Run e2e tests
-        run: bun run e2e
+        run: >-
+          bun run e2e --
+          --project=chromium --project=firefox --project=webkit-layout
+          --workers=2 --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ github.run_attempt }}-shard-${{ matrix.shard }}
           path: apps/web/playwright-report/
           retention-days: 7
 
-  # The only path to production: runs after both gates pass on a push to main.
+  # Production waits for Checks and every shard of the E2E matrix.
   deploy:
     name: Deploy (Workers)
     needs: [checks, e2e]
