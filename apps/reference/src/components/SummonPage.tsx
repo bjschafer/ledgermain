@@ -85,6 +85,7 @@ import { MonsterView } from "./MonsterView.js";
 import { SaveToggle } from "./SaveToggle.js";
 import { PrintLink } from "./PrintLink.js";
 import { CastingPanel } from "./CastingPanel.js";
+import { ChangesPanel } from "./ChangesPanel.js";
 import { TrackPanel } from "./TrackPanel.js";
 
 /**
@@ -1034,6 +1035,17 @@ function SummonCreaturePanel({
             monster={worksheet.result.monster}
             appliedLabels={worksheet.appliedLabels}
             notes={[...worksheet.result.notes, ...worksheet.notes]}
+            comparison={
+              state.status === "ready" && (
+                <ChangesPanel
+                  base={state.monster}
+                  adjustments={worksheet.adjustments}
+                  result={worksheet.result}
+                  extraNotes={worksheet.notes}
+                  copy={group.states.length > 1 ? group.activeIndex + 1 : undefined}
+                />
+              )
+            }
           />
         </>
       )}

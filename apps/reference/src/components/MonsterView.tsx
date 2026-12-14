@@ -1,5 +1,5 @@
 import type { Monster, MonsterTemplate } from "@pf1/schema";
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 
 import { useTrackGroup } from "../hooks/useTrackState.js";
 import { applyAdjustments } from "../model/adjust/apply.js";
@@ -7,6 +7,7 @@ import { AUGMENT_SUMMONING, STATBLOCK_TEMPLATES } from "../model/adjust/template
 import type { AdjustNote } from "../model/adjust/types.js";
 import { ADJUSTMENT_OPTIONS, worksheetAdjustments } from "../model/adjust/worksheet.js";
 import { AdjustmentNotes, AdjustmentPicker } from "./AdjustPanel.js";
+import { ChangesPanel } from "./ChangesPanel.js";
 import { Chip, Description, Sources } from "./parts.js";
 import { TrackPanel } from "./TrackPanel.js";
 
@@ -211,12 +212,15 @@ export function MonsterView({
   monster,
   appliedLabels,
   notes,
+  comparison,
 }: {
   monster: Monster;
   /** Labels of applied templates/feats/conditions, shown as a quiet reminder line. */
   appliedLabels?: readonly string[];
   /** Caveats from `applyAdjustments`, shown under the statblock rather than above it. */
   notes?: readonly AdjustNote[];
+  /** The "Show changes" control, placed under the applied line. */
+  comparison?: ReactNode;
 }) {
   const crParts = [
     monster.cr ? `CR ${monster.cr}` : null,
@@ -230,6 +234,7 @@ export function MonsterView({
         {appliedLabels && appliedLabels.length > 0 && (
           <p className="sb-applied">{appliedLabels.join(" · ")} applied</p>
         )}
+        {comparison}
 
         <div className="sb-typeline">
           <span>{typeLine(monster)}</span>
@@ -348,6 +353,16 @@ export function MonsterDetail({ monster }: { monster: Monster }) {
         monster={shown}
         appliedLabels={adjustments.map((option) => option.label)}
         notes={result?.notes}
+        comparison={
+          result && (
+            <ChangesPanel
+              base={monster}
+              adjustments={adjustments}
+              result={result}
+              copy={group.states.length > 1 ? group.activeIndex + 1 : undefined}
+            />
+          )
+        }
       />
     </>
   );

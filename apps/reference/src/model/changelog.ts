@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-show-changes",
+    date: "2026-12-13",
+    title: "See what a template changed",
+    note: "On an adjusted summon or bestiary monster, Show changes lists each value as base to adjusted, names the template, feat or condition behind it, and keeps anything still left to do by hand separate.",
+  },
+  {
     id: "2026-12-13-gear-search-filters",
     date: "2026-12-13",
     title: "Shop gear by price, slot and proficiency",

@@ -11,6 +11,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { applyAdjustments } from "../src/model/adjust/apply.js";
+import { conditionAdjustments } from "../src/model/adjust/conditions.js";
+import { diffStatblock, explainAdjustments } from "../src/model/adjust/diff.js";
 import {
   AUGMENT_SUMMONING,
   MOONLIGHT_SUMMONS,
@@ -290,5 +292,123 @@ describe("summon feat riders on a wolf", () => {
     expect(r.monster.will).toBe("+4");
     expect(r.monster.fort).toBe(monsters["lion"]!.fort);
     expect(r.monster.ref).toBe(monsters["lion"]!.ref);
+  });
+});
+
+describe("statblock changes: base ape (Bestiary: ape, Large animal, 3d8+6, Str 15/Con 14)", () => {
+  const ape = monsters["ape_gorilla"]!;
+  const explain = (keys: string[], conditions: string[] = []) => {
+    const adjustments = [
+      ...keys.map((k) => (k === "augment" ? AUGMENT_SUMMONING : statblockTemplate(k)!)),
+      ...conditionAdjustments(conditions),
+    ];
+    return explainAdjustments(ape, adjustments, applyAdjustments(ape, adjustments));
+  };
+  const find = (rows: ReturnType<typeof explain>["rows"], id: string) =>
+    rows.find((row) => row.id === id);
+
+  it("an unadjusted monster has nothing to show", () => {
+    expect(explain([])).toEqual({ rows: [], byHand: [] });
+  });
+
+  it("Augment Summoning's +4 Str/Con is named as the source of every row it moves", () => {
+    // Con 14 -> 18 is +2 mod on 3 HD: +6 hp (19 -> 25) and Fort +7 -> +9.
+    const { rows, byHand } = explain(["augment"]);
+    expect(rows.map((r) => [r.id, r.from, r.to, r.sources])).toEqual([
+      ["hp", "19", "25", ["Augment Summoning"]],
+      ["hd", "3d8+6", "3d8+12", ["Augment Summoning"]],
+      ["fort", "+7", "+9", ["Augment Summoning"]],
+      ["abilityScores:str", "15", "19", ["Augment Summoning"]],
+      ["abilityScores:con", "14", "18", ["Augment Summoning"]],
+      ["melee:2 slams", "2 slams +3 (1d6+2)", "2 slams +5 (1d6+4)", ["Augment Summoning"]],
+      ["cmb", "+5", "+7", ["Augment Summoning"]],
+      ["cmd", "17", "19", ["Augment Summoning"]],
+    ]);
+    expect(byHand).toEqual([]);
+  });
+
+  it("celestial + Augment Summoning + Shaken: sources split by who moved what, and net-zero values vanish", () => {
+    const { rows } = explain(["celestial", "augment"], ["shaken"]);
+    expect(find(rows, "hp")).toMatchObject({
+      from: "19",
+      to: "25",
+      sources: ["Augment Summoning"],
+    });
+    expect(find(rows, "sr")).toMatchObject({ kind: "added", to: "7" });
+    expect(find(rows, "sr")?.sources).toEqual([celestial.label]);
+    expect(find(rows, "resist:cold #")).toMatchObject({ kind: "added", to: "cold 5" });
+    expect(find(rows, "ref")).toMatchObject({ from: "+5", to: "+3", sources: ["Shaken"] });
+    expect(find(rows, "will")).toMatchObject({ from: "+2", to: "+0", sources: ["Shaken"] });
+    // Augment's +2 Con mod and Shaken's -2 both move Fort; the printed value is unchanged.
+    expect(find(rows, "fort")).toBeUndefined();
+    // Augment +2 attack, Shaken -2: the bonus holds and only the damage moves.
+    expect(find(rows, "melee:2 slams")).toMatchObject({
+      from: "2 slams +3 (1d6+2)",
+      to: "2 slams +3 (1d6+4)",
+      sources: ["Augment Summoning", "Shaken"],
+    });
+  });
+
+  it("a marked condition alone never moves max hit points", () => {
+    const { rows } = explain([], ["shaken"]);
+    expect(rows.some((r) => r.id === "hp" || r.id === "hd")).toBe(false);
+  });
+
+  it("copies with independent conditions diff independently against the same base", () => {
+    const shaken = explain(["augment"], ["shaken"]).rows;
+    const clean = explain(["augment"]).rows;
+    expect(find(shaken, "will")?.sources).toEqual(["Shaken"]);
+    expect(find(clean, "will")).toBeUndefined();
+    expect(find(shaken, "hp")).toEqual(find(clean, "hp"));
+  });
+
+  it("a text-only change is listed as by hand, with its source", () => {
+    // syrinx's melee line can't be parsed, so Augment Summoning's Str gain can't reach it.
+    const syrinx = monsters["syrinx"]!;
+    const result = applyAdjustments(syrinx, [AUGMENT_SUMMONING]);
+    const { rows, byHand } = explainAdjustments(syrinx, [AUGMENT_SUMMONING], result);
+    expect(rows.some((r) => r.id.startsWith("melee"))).toBe(false);
+    expect(byHand).toEqual([
+      {
+        text: "Melee line could not be parsed; adjust attack rolls by +2 and adjust damage by +2 by hand.",
+        sources: ["Augment Summoning"],
+      },
+    ]);
+  });
+});
+
+describe("diffStatblock pairs list items by name", () => {
+  const base = {
+    resist: "fire 5, cold 10",
+    speed: "30 ft., climb 20 ft.",
+    melee: "bite +4 (1d6+2), 2 claws +4 (1d4+2)",
+  } as Monster;
+
+  it("reports a raised value as a change, a new entry as added and a dropped one as removed", () => {
+    const rows = diffStatblock(base, {
+      resist: "fire 10, acid 5",
+      speed: "40 ft., fly 60 ft. (good)",
+      melee: "bite +6 (1d6+4), gore +6 (1d8+4)",
+    } as Monster);
+    expect(rows.map((r) => [r.id, r.kind, r.from, r.to])).toEqual([
+      ["resist:fire #", "changed", "fire 5", "fire 10"],
+      ["resist:cold #", "removed", "cold 10", undefined],
+      ["resist:acid #", "added", undefined, "acid 5"],
+      ["speed:# ft.", "changed", "30 ft.", "40 ft."],
+      ["speed:climb # ft.", "removed", "climb 20 ft.", undefined],
+      ["speed:fly # ft. (good)", "added", undefined, "fly 60 ft. (good)"],
+      ["melee:bite", "changed", "bite +4 (1d6+2)", "bite +6 (1d6+4)"],
+      ["melee:2 claws", "removed", "2 claws +4 (1d4+2)", undefined],
+      ["melee:gore", "added", undefined, "gore +6 (1d8+4)"],
+    ]);
+  });
+
+  it("splits only outside parentheses and ignores identical values", () => {
+    expect(diffStatblock(base, { ...base })).toEqual([]);
+    const rows = diffStatblock(
+      { sq: "a (x, y)" } as Monster,
+      { sq: "a (x, y), b (z; w)" } as Monster,
+    );
+    expect(rows.map((r) => [r.kind, r.to])).toEqual([["added", "b (z; w)"]]);
   });
 });

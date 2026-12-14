@@ -121,6 +121,8 @@ export interface SummonWorksheet {
   /** Evolution and list caveats, alongside the applied adjustments' own notes. */
   notes: AdjustNote[];
   appliedLabels: string[];
+  /** The adjustments `result` applied, in order: the sources a changes view names. */
+  adjustments: StatblockAdjustment[];
   result: AdjustResult;
 }
 
@@ -228,6 +230,7 @@ export function summonWorksheet(input: SummonWorksheetInput): SummonWorksheet {
       ...adjustments.map((adjustment) => adjustment.label),
       ...evolutions.map((evolution) => `Evolution: ${evolution.name}`),
     ],
+    adjustments,
     result: applyAdjustments(monster, adjustments),
   };
 }
