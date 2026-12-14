@@ -143,6 +143,7 @@ export function FeatManager({
                         doc={doc}
                         refData={refData}
                         update={update}
+                        surface="catalog"
                       />
                     ))
                 )}
@@ -185,6 +186,7 @@ export function FeatManager({
                       doc={doc}
                       refData={refData}
                       update={update}
+                      surface="chosen"
                     />
                   ))
                 )}

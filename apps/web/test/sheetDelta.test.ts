@@ -181,7 +181,7 @@ describe("previewDoc", () => {
     const preview = previewDoc(doc, ref, (d) => addFeatInstance(d, ironguts.id));
     expect(preview.status).toBe("changed");
     expect(preview.lines).toContainEqual({
-      key: "save:fort:conditional:nausea",
+      key: "save:fort:5:7",
       label: "Fortitude vs nausea/sickened",
       before: "+5",
       after: "+7",

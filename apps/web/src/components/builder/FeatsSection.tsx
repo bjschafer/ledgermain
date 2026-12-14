@@ -126,7 +126,10 @@ export function FeatsSection({ doc, sheet, refData, update }: BuilderProps) {
           doc={doc}
           refData={refData}
           update={update}
-          onClose={() => setManagerOpen(false)}
+          onClose={() => {
+            fx.delta.close();
+            setManagerOpen(false);
+          }}
         />
       )}
 
@@ -142,6 +145,7 @@ export function FeatsSection({ doc, sheet, refData, update }: BuilderProps) {
               doc={doc}
               refData={refData}
               update={update}
+              surface="panel"
             />
           ))
         )}

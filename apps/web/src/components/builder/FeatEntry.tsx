@@ -334,12 +334,15 @@ export function FeatEntry({
   doc,
   refData,
   update,
+  surface,
 }: {
   feat: Feat;
   fx: FeatRenderContext;
   doc: CharacterDoc;
   refData: RefData;
   update: (fn: (doc: CharacterDoc) => CharacterDoc) => void;
+  /** A taken feat renders in more than one list; its Δ must open in only one. */
+  surface: "catalog" | "chosen" | "panel";
 }) {
   const isSel = fx.selected.has(feat.id);
   const res = fx.prereqMap.get(feat.id)!;
@@ -347,7 +350,7 @@ export function FeatEntry({
   const repeatable = isRepeatableFeat(feat.name);
   const { delta } = fx;
   const removing = isSel && !repeatable;
-  const previewKey = `feat:${feat.id}:${removing ? "remove" : "add"}`;
+  const previewKey = `feat:${surface}:${feat.id}:${removing ? "remove" : "add"}`;
   const previewOpen = delta.key === previewKey;
   const togglePreview = () =>
     delta.toggle(

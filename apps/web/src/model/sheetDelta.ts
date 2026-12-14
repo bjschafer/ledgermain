@@ -232,7 +232,7 @@ export function diffSheets(before: DerivedSheet, after: DerivedSheet): SheetDiff
     before.ac.flatFooted,
     after.ac.flatFooted,
     undefined,
-    acDelta((c) => !FLAT_FOOTED_EXCLUDED[c.category]),
+    acDelta((c) => !FLAT_FOOTED_EXCLUDED[c.category] || c.value < 0),
     true,
   );
   conditionalLines(
@@ -536,9 +536,11 @@ function pushNumber(
 }
 
 /**
- * Situational totals, one line per category whose total moved. The engine
- * omits a category whose total equals the headline, so a missing side reads as
+ * Situational totals, one line per merged entry whose total moved. The engine
+ * omits an entry whose total equals the headline, so a missing side reads as
  * the headline: that is how a feat's first "+2 vs poison" shows up at all.
+ * One engine entry can cover several categories ("spells, SLAs, poison");
+ * those stay one line so they spend one of the capped slots.
  */
 function conditionalLines(
   keyPrefix: string,
@@ -549,32 +551,39 @@ function conditionalLines(
   lines: DeltaLine[],
   unsigned = false,
 ): void {
-  const b = conditionalMap(before);
-  const a = conditionalMap(after);
   const format = unsigned ? String : signed;
-  for (const category of unionKeys(b, a)) {
-    const bt = b[category]?.total ?? beforeHeadline;
-    const at = a[category]?.total ?? afterHeadline;
+  const entries = new Map<string, { before: number; after: number; label: string }>();
+  const record = (category: string, total: number, label: string, after: boolean) => {
+    const row = entries.get(category) ?? { before: beforeHeadline, after: afterHeadline, label };
+    if (after) row.after = total;
+    else row.before = total;
+    entries.set(category, row);
+  };
+  for (const entry of before ?? []) {
+    for (const [i, category] of entry.categories.entries()) {
+      record(category, entry.total, entry.labels[i] ?? category, false);
+    }
+  }
+  for (const entry of after ?? []) {
+    for (const [i, category] of entry.categories.entries()) {
+      record(category, entry.total, entry.labels[i] ?? category, true);
+    }
+  }
+  const seen = new Set<string>();
+  for (const [, { before: bt, after: at, label }] of entries) {
     if (bt === at) continue;
+    const key = `${keyPrefix}:${bt}:${at}`;
+    // All of one merged entry's categories share a key, so they print once
+    // under their entry's joined labels.
+    if (seen.has(key)) continue;
+    seen.add(key);
     lines.push({
-      key: `${keyPrefix}:conditional:${category}`,
-      label: `${statLabel} vs ${(a[category] ?? b[category])!.label}`,
+      key,
+      label: `${statLabel} vs ${label}`,
       before: format(bt),
       after: format(at),
     });
   }
-}
-
-function conditionalMap(
-  totals: ConditionalTotal[] | undefined,
-): Record<string, { total: number; label: string }> {
-  const map: Record<string, { total: number; label: string }> = {};
-  for (const entry of totals ?? []) {
-    entry.categories.forEach((category, i) => {
-      map[category] = { total: entry.total, label: entry.labels[i] ?? category };
-    });
-  }
-  return map;
 }
 
 /**
