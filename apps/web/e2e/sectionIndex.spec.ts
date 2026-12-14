@@ -21,14 +21,19 @@ function guard(page: Page) {
 const seal = (page: Page) =>
   page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
 
-async function openSample(page: Page, hash: string, width: number, height = 844) {
-  await page.goto("/");
+async function openSample(page: Page, mode: "build" | "play", width: number, height = 844) {
+  // Use a different URL for seeding so opening the sample is not a hash-only navigation.
+  await page.goto("/?seed");
   await expect(seal(page)).toBeVisible({ timeout: 20_000 });
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await page.goto(`/${hash}`);
+  await page.goto(`/#/${mode}`);
   await expect(seal(page)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("tab", { name: new RegExp(`^${mode}`, "i") })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.setViewportSize({ width, height });
 }
 
@@ -72,7 +77,7 @@ async function expectUnderHeader(page: Page, target: Locator) {
 for (const width of [360, 390]) {
   test(`${width}px: Build, Play and Settings jump from the Sections list`, async ({ page }) => {
     const errors = guard(page);
-    await openSample(page, "#/build", width);
+    await openSample(page, "build", width);
 
     await choose(page, "Feats");
     await expectUnderHeader(page, page.locator("#section-feats"));
@@ -98,7 +103,7 @@ for (const width of [360, 390]) {
 }
 
 test("Escape and a backdrop tap cancel and return focus to the button", async ({ page }) => {
-  await openSample(page, "#/play", 390);
+  await openSample(page, "play", 390);
   await toggle(page).focus();
   await page.keyboard.press("Enter");
   await expect(index(page)).toBeVisible();
@@ -114,13 +119,11 @@ test("Escape and a backdrop tap cancel and return focus to the button", async ({
 });
 
 test("the list follows the visible destinations and is absent on desktop", async ({ page }) => {
-  await openSample(page, "#/play", 390);
+  await openSample(page, "play", 390);
   await toggle(page).click();
-  const rail = await page
-    .locator('nav[aria-label="Jump to play section"] .build-nav-label')
-    .allInnerTexts();
-  const listed = await index(page).locator(".section-index-label").allInnerTexts();
-  expect(listed).toEqual(rail);
+  const rail = page.locator('nav[aria-label="Jump to play section"] .build-nav-label');
+  await expect(rail.first()).toBeAttached();
+  await expect(index(page).locator(".section-index-label")).toHaveText(await rail.allInnerTexts());
   await page.keyboard.press("Escape");
 
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -128,7 +131,7 @@ test("the list follows the visible destinations and is absent on desktop", async
 });
 
 test("rotation and large text keep the list inside the screen", async ({ page }) => {
-  await openSample(page, "#/play", 390);
+  await openSample(page, "play", 390);
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "24px";
   });
