@@ -22,7 +22,7 @@ import {
   SAVED_BYTES_LIMIT,
   SAVED_CORRUPT_KEY,
   SAVED_STORAGE_KEY,
-  toggleFavorite,
+  setFavorite,
   totalRefs,
   writeSaved,
   type SavedData,
@@ -203,14 +203,23 @@ describe("saved hrefs and labels", () => {
 });
 
 describe("favorites and recents", () => {
-  it("toggles one favorite by key and reports saved state", () => {
+  it("sets one favorite by key and reports saved state", () => {
     const fireball = entry("spells", "fireball");
-    const added = toggleFavorite(EMPTY_SAVED, fireball);
+    const added = setFavorite(EMPTY_SAVED, fireball, true);
     expect(added.result).toBe("added");
     expect(isSaved(added.data, { ...fireball, label: "Fire Ball" })).toBe(true);
-    const removed = toggleFavorite(added.data, { ...fireball, label: "Fire Ball" });
+    const removed = setFavorite(added.data, { ...fireball, label: "Fire Ball" }, false);
     expect(removed.result).toBe("removed");
     expect(removed.data.favorites).toHaveLength(0);
+  });
+
+  it("keeps a favorite another tab saved when a stale button saves it again", () => {
+    const fireball = entry("spells", "fireball");
+    const saved = setFavorite(EMPTY_SAVED, fireball, true).data;
+    const again = setFavorite(saved, fireball, true);
+    expect(again.result).toBe("unchanged");
+    expect(again.data).toBe(saved);
+    expect(setFavorite(EMPTY_SAVED, fireball, false).result).toBe("unchanged");
   });
 
   it("keeps recents newest first and deduplicated", () => {
@@ -237,7 +246,7 @@ describe("favorites and recents", () => {
   it("refuses a favorite at the cap instead of evicting one", () => {
     const favorites = Array.from({ length: FAVORITES_LIMIT }, (_, i) => entry("rules", `r${i}`));
     const data: SavedData = { ...EMPTY_SAVED, favorites };
-    const result = toggleFavorite(data, entry("rules", "one-more"));
+    const result = setFavorite(data, entry("rules", "one-more"), true);
     expect(result.result).toBe("full");
     expect(result.data.favorites).toHaveLength(FAVORITES_LIMIT);
     expect(isSaved(result.data, entry("rules", "one-more"))).toBe(false);
@@ -253,7 +262,7 @@ describe("favorites and recents", () => {
     }));
     const data: SavedData = { ...EMPTY_SAVED, favorites, collections };
     expect(totalRefs(data)).toBe(2_000);
-    expect(toggleFavorite(data, entry("rules", "one-more")).result).toBe("full");
+    expect(setFavorite(data, entry("rules", "one-more"), true).result).toBe("full");
 
     const oldRecent = entry("rules", "old-recent");
     const withRecent: SavedData = {
@@ -270,7 +279,7 @@ describe("favorites and recents", () => {
 
   it("refuses a favorite that would push the JSON past the size cap", () => {
     const huge: SavedEntryRef = { ...entry("rules", "huge"), label: "a".repeat(SAVED_BYTES_LIMIT) };
-    expect(toggleFavorite(EMPTY_SAVED, huge).result).toBe("full");
+    expect(setFavorite(EMPTY_SAVED, huge, true).result).toBe("full");
   });
 
   it("drops a recent that cannot fit without evicting favorites", () => {
@@ -287,7 +296,7 @@ describe("favorites and recents", () => {
   it("removes one ref or all recents independently", () => {
     const fireball = entry("spells", "fireball");
     const shield = entry("spells", "shield");
-    let data = toggleFavorite(EMPTY_SAVED, fireball).data;
+    let data = setFavorite(EMPTY_SAVED, fireball, true).data;
     data = recordRecent(data, fireball);
     data = recordRecent(data, shield);
     expect(removeFavorite(data, refKey(fireball)).favorites).toHaveLength(0);
@@ -402,7 +411,7 @@ describe("storage decoding", () => {
 
   it("round-trips a valid record and survives blocked storage", () => {
     const data = recordRecent(
-      toggleFavorite(EMPTY_SAVED, entry("spells", "fireball")).data,
+      setFavorite(EMPTY_SAVED, entry("spells", "fireball"), true).data,
       summon(),
     );
     const { storage, map } = fakeStorage();

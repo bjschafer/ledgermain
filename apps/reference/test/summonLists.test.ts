@@ -15,7 +15,12 @@ import { fileURLToPath } from "node:url";
 import type { Monster } from "@pf1/schema";
 
 import { parseHash } from "../src/hooks/useHashRoute.js";
-import { matchingRows, matchingVariants, summonEntryMatches } from "../src/model/summonFilters.js";
+import {
+  matchingRows,
+  matchingVariants,
+  summonEntryMatches,
+  visibleSummonRows,
+} from "../src/model/summonFilters.js";
 import {
   ALTERNATIVE_SUMMONING_OPTIONS_SLUG,
   SUMMON_ALT_LIST_ORDER,
@@ -261,6 +266,21 @@ describe("summon summaries", () => {
     expect(summonEntryMatches(dog, summaries, ["darkvision", "fly"])).toBe(false);
     const bronze = summonSummaryOf(monster("dragon_metallic_bronze_young_bronze_dragon"));
     expect(bronze.capabilities).toContain("darkvision");
+  });
+
+  it("keeps the open creature's tier listed when the filter matches nothing there", () => {
+    const tier = SUMMON_LISTS.sm[1]!;
+    const summaries = Object.fromEntries(
+      tier.flatMap((entry) =>
+        entry.monsterId ? [[entry.monsterId, summonSummaryOf(monster(entry.monsterId))]] : [],
+      ),
+    );
+    expect(matchingRows(tier, summaries, ["burrow"])).toBe(0);
+    expect(visibleSummonRows(tier, summaries, ["burrow"], [undefined, undefined])).toEqual([]);
+    expect(
+      visibleSummonRows(tier, summaries, ["burrow"], ["dog", undefined]).map((e) => e.monsterId),
+    ).toEqual(["dog"]);
+    expect(visibleSummonRows(tier, null, ["burrow"], [])).toBe(tier);
   });
 });
 

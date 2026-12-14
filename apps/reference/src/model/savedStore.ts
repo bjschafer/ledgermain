@@ -93,12 +93,7 @@ export function refKey(ref: SavedRef): string {
 /** The route a saved ref opens; the same builders every link in the site uses. */
 export function refHref(ref: SavedRef): string {
   if (ref.kind === "entry") return detailHref(ref.collection, ref.id, ref.section);
-  const href = summonHref(ref.spell, ref.level, ref.params);
-  // A bare "#/summon/sm/3" seeds feats from localStorage, so a saved summon
-  // with no configuration of its own still needs an explicit empty query.
-  return ref.spell !== undefined && ref.level !== undefined && !href.includes("?")
-    ? `${href}?feats=`
-    : href;
+  return summonHref(ref.spell, ref.level, ref.params);
 }
 
 /** The route a named collection opens; its id is opaque and never carries content. */
@@ -164,12 +159,20 @@ export function totalRefs(data: SavedData): number {
   return total;
 }
 
-export function toggleFavorite(
+/**
+ * Sets rather than toggles: a button rendered before another tab's write still
+ * does what it showed, instead of undoing that tab's change.
+ */
+export function setFavorite(
   data: SavedData,
   ref: SavedRef,
-): { data: SavedData; result: "added" | "removed" | "full" } {
+  saved: boolean,
+): { data: SavedData; result: "added" | "removed" | "unchanged" | "full" } {
   const key = refKey(ref);
-  if (data.favorites.some((favorite) => refKey(favorite) === key)) {
+  if (data.favorites.some((favorite) => refKey(favorite) === key) === saved) {
+    return { data, result: "unchanged" };
+  }
+  if (!saved) {
     return {
       data: { ...data, favorites: data.favorites.filter((favorite) => refKey(favorite) !== key) },
       result: "removed",
@@ -363,19 +366,26 @@ export function deleteCollection(data: SavedData, id: string): SavedData {
 }
 
 /**
- * Add a ref to a collection, or take it out when the same lookup is already
- * there. One ref may sit in any number of collections; only a repeat inside
- * the same collection toggles off.
+ * Put a ref in a collection or take it out. One ref may sit in any number of
+ * collections, once each. Setting the state it already has changes nothing,
+ * so a checkbox rendered before another tab's write cannot undo that write.
  */
-export function toggleCollectionEntry(
+export function setCollectionEntry(
   data: SavedData,
   collectionId: string,
   ref: SavedRef,
-): { data: SavedData; result: "added" | "removed" | "missing" | "full" | "lists-full" } {
+  included: boolean,
+): {
+  data: SavedData;
+  result: "added" | "removed" | "unchanged" | "missing" | "full" | "lists-full";
+} {
   const collection = findCollection(data, collectionId);
   if (collection === undefined) return { data, result: "missing" };
   const key = refKey(ref);
-  if (collection.entries.some((entry) => refKey(entry) === key)) {
+  if (collection.entries.some((entry) => refKey(entry) === key) === included) {
+    return { data, result: "unchanged" };
+  }
+  if (!included) {
     return {
       data: {
         ...data,

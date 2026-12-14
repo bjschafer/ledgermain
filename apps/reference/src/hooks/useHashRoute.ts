@@ -184,7 +184,10 @@ export function summonHref(
   if (params?.cl) search.set("cl", String(params.cl));
   if (params?.evo?.length) search.set("evo", params.evo.join(","));
   const query = search.toString();
-  return query ? `${path}?${query}` : path;
+  if (query) return `${path}?${query}`;
+  // A level route with no query seeds feats from this device's memory, so a
+  // caller that states its feats, even none, keeps an explicit empty list.
+  return spell && level && params?.feats ? `${path}?feats=` : path;
 }
 
 /** Fired after `replaceHash` rewrites the URL, which raises no browser event of its own. */

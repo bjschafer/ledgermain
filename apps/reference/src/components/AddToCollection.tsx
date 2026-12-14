@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 
-import { createSavedCollection, toggleSavedCollectionEntry, useSaved } from "../hooks/useSaved.js";
+import { createSavedCollection, setSavedCollectionEntry, useSaved } from "../hooks/useSaved.js";
 import { COLLECTION_NAME_LIMIT, refKey, type SavedRef } from "../model/savedStore.js";
 
 /**
@@ -96,7 +96,13 @@ export function AddToCollection({ savedRef, name }: { savedRef: SavedRef; name: 
                       type="checkbox"
                       data-add-choice={collection.id}
                       checked={collection.entries.some((entry) => refKey(entry) === key)}
-                      onChange={() => toggleSavedCollectionEntry(collection.id, savedRef)}
+                      onChange={(event) =>
+                        setSavedCollectionEntry(
+                          collection.id,
+                          savedRef,
+                          event.currentTarget.checked,
+                        )
+                      }
                     />
                     <span className="add-choice-name">{collection.name}</span>
                     <span className="add-choice-count">{collection.entries.length}</span>

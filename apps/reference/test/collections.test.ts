@@ -19,7 +19,7 @@ import {
   renameCollection,
   SAVED_BYTES_LIMIT,
   savedBytes,
-  toggleCollectionEntry,
+  setCollectionEntry,
   totalRefs,
   TOTAL_REFS_LIMIT,
   EMPTY_SAVED,
@@ -200,32 +200,44 @@ describe("renaming and deleting collections", () => {
 });
 
 describe("collection entries", () => {
-  it("appends in the order added and toggles the same lookup back out", () => {
+  it("appends in the order added and takes the same lookup back out", () => {
     const data = saved([collection("tonight", "Tonight")]);
-    const first = toggleCollectionEntry(data, "tonight", fireball);
+    const first = setCollectionEntry(data, "tonight", fireball, true);
     expect(first.result).toBe("added");
-    const second = toggleCollectionEntry(first.data, "tonight", dog);
+    const second = setCollectionEntry(first.data, "tonight", dog, true);
     expect(second.data.collections[0]!.entries).toEqual([fireball, dog]);
 
-    const removed = toggleCollectionEntry(second.data, "tonight", {
-      ...fireball,
-      label: "Fire Ball",
-    });
+    const removed = setCollectionEntry(
+      second.data,
+      "tonight",
+      { ...fireball, label: "Fire Ball" },
+      false,
+    );
     expect(removed.result).toBe("removed");
     expect(removed.data.collections[0]!.entries).toEqual([dog]);
   });
 
+  it("leaves a lookup another tab already added when a stale checkbox adds it again", () => {
+    const data = saved([collection("tonight", "Tonight", [fireball])]);
+    const again = setCollectionEntry(data, "tonight", fireball, true);
+    expect(again.result).toBe("unchanged");
+    expect(again.data).toBe(data);
+    expect(
+      setCollectionEntry(saved([collection("tonight", "Tonight")]), "tonight", dog, false),
+    ).toMatchObject({ result: "unchanged" });
+  });
+
   it("allows one ref in several collections", () => {
     let data = saved([collection("tonight", "Tonight"), collection("later", "Later")]);
-    data = toggleCollectionEntry(data, "tonight", fireball).data;
-    data = toggleCollectionEntry(data, "later", fireball).data;
+    data = setCollectionEntry(data, "tonight", fireball, true).data;
+    data = setCollectionEntry(data, "later", fireball, true).data;
     expect(data.collections[0]!.entries).toEqual([fireball]);
     expect(data.collections[1]!.entries).toEqual([fireball]);
   });
 
   it("reports a missing collection", () => {
     const data = saved([collection("tonight", "Tonight")]);
-    expect(toggleCollectionEntry(data, "gone", fireball).result).toBe("missing");
+    expect(setCollectionEntry(data, "gone", fireball, true).result).toBe("missing");
   });
 
   it("refuses a collection past its entry cap", () => {
@@ -239,7 +251,7 @@ describe("collection entries", () => {
         })),
       ),
     ]);
-    const { data, result } = toggleCollectionEntry(full, "tonight", fireball);
+    const { data, result } = setCollectionEntry(full, "tonight", fireball, true);
     expect(result).toBe("full");
     expect(data).toBe(full);
   });
@@ -262,7 +274,7 @@ describe("collection entries", () => {
     expect(
       full.collections.reduce((sum, item) => sum + item.entries.length, 0),
     ).toBeGreaterThanOrEqual(TOTAL_REFS_LIMIT);
-    expect(toggleCollectionEntry(full, "c0", dog).result).toBe("lists-full");
+    expect(setCollectionEntry(full, "c0", dog, true).result).toBe("lists-full");
   });
 
   it("removes one key from one collection only", () => {

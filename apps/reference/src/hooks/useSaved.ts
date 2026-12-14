@@ -15,8 +15,8 @@ import {
   removeRecent,
   renameCollection,
   SAVED_STORAGE_KEY,
-  toggleCollectionEntry,
-  toggleFavorite,
+  setCollectionEntry,
+  setFavorite,
   writeSaved,
   type SavedData,
   type SavedMergeSummary,
@@ -123,9 +123,9 @@ export function useSaved(): SavedSnapshot {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
 
-export function toggleSavedFavorite(ref: SavedRef): void {
+export function setSavedFavorite(ref: SavedRef, saved: boolean): void {
   const current = refresh();
-  const { data, result } = toggleFavorite(current.data, ref);
+  const { data, result } = setFavorite(current.data, ref, saved);
   if (result === "full") {
     publish(current.data, FULL_NOTICE);
     return;
@@ -195,9 +195,13 @@ export function deleteSavedCollection(id: string): void {
   commit(deleteCollection(refresh().data, id));
 }
 
-export function toggleSavedCollectionEntry(collectionId: string, ref: SavedRef): void {
+export function setSavedCollectionEntry(
+  collectionId: string,
+  ref: SavedRef,
+  included: boolean,
+): void {
   const current = refresh();
-  const { data, result } = toggleCollectionEntry(current.data, collectionId, ref);
+  const { data, result } = setCollectionEntry(current.data, collectionId, ref, included);
   if (result === "full") {
     publish(current.data, COLLECTION_FULL_NOTICE);
     return;

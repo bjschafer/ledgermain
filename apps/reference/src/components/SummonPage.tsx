@@ -67,8 +67,8 @@ import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
 import {
   matchingRows,
   matchingVariants,
-  summonEntryMatches,
   type SummonSummaryIndex,
+  visibleSummonRows,
 } from "../model/summonFilters.js";
 import { hasPrintReturn } from "../model/printReturn.js";
 import { savedSummonRef } from "../model/savedStore.js";
@@ -539,13 +539,16 @@ function SummonLevelPage({
       />
 
       {lowerLevels.map((lvl) => {
-        const tierShown = filtering
-          ? listsForLevel(lvl).reduce(
-              (count, list) => count + matchingRows(list, summaries, activeCapabilities),
-              0,
-            )
-          : 0;
-        if (filtering && tierShown === 0) return null;
+        if (
+          filtering &&
+          listsForLevel(lvl).every(
+            (list) =>
+              visibleSummonRows(list, summaries, activeCapabilities, [creature, previous])
+                .length === 0,
+          )
+        ) {
+          return null;
+        }
         const stepsDown = level - lvl;
         const countLabel =
           stepsDown === 1
@@ -787,9 +790,8 @@ function SummonLevelLists({
         const def = SUMMON_ALT_LISTS[key];
         const rows = def.levels[level] ?? [];
         if (
-          summaries !== null &&
-          activeCapabilities.length > 0 &&
-          matchingRows(rows, summaries, activeCapabilities) === 0
+          visibleSummonRows(rows, summaries, activeCapabilities, [selectedId, previousId])
+            .length === 0
         ) {
           return null;
         }
@@ -829,18 +831,10 @@ function SummonEntryList({
   summaries: SummonSummaryIndex | null;
   activeCapabilities: readonly SummonCapability[];
 }) {
-  // The open creature and the one just closed stay listed under any filter, so
-  // Change creature can return focus to its row.
-  const pinned = (entry: SummonListEntry) =>
-    [entry.monsterId, ...(entry.variants ?? []).map((v) => v.monsterId)].some(
-      (id) => id !== null && (id === selectedId || id === previousId),
-    );
-  const visible =
-    summaries !== null && activeCapabilities.length > 0
-      ? entries.filter(
-          (entry) => pinned(entry) || summonEntryMatches(entry, summaries, activeCapabilities),
-        )
-      : entries;
+  const visible = visibleSummonRows(entries, summaries, activeCapabilities, [
+    selectedId,
+    previousId,
+  ]);
   if (visible.length === 0) return null;
   return (
     <ul className="summon-entry-list">

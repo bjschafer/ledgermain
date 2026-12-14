@@ -42,7 +42,7 @@ export function summonEntryMatches(
   return matchingVariants(entry, summaries, needed).length > 0;
 }
 
-/** How many rows a list shows with the active capabilities. */
+/** How many rows match the active capabilities, not counting kept rows. */
 export function matchingRows(
   entries: readonly SummonListEntry[],
   summaries: SummonSummaryIndex,
@@ -50,4 +50,24 @@ export function matchingRows(
 ): number {
   if (active.length === 0) return entries.length;
   return entries.filter((entry) => summonEntryMatches(entry, summaries, active)).length;
+}
+
+/**
+ * The rows a list shows: the matches, plus any row holding a kept creature
+ * (the open one and the one just closed) so Change creature can return focus
+ * to its row under any filter.
+ */
+export function visibleSummonRows(
+  entries: readonly SummonListEntry[],
+  summaries: SummonSummaryIndex | null,
+  active: readonly SummonCapability[],
+  keep: readonly (string | undefined)[],
+): readonly SummonListEntry[] {
+  if (summaries === null || active.length === 0) return entries;
+  return entries.filter(
+    (entry) =>
+      [entry.monsterId, ...(entry.variants ?? []).map((v) => v.monsterId)].some(
+        (id) => id !== null && keep.includes(id),
+      ) || summonEntryMatches(entry, summaries, active),
+  );
 }

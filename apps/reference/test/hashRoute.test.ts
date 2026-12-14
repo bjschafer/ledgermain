@@ -171,6 +171,12 @@ describe("parseHash", () => {
     expect(summonHref()).toBe("#/summon");
     expect(summonHref("sna", 2)).toBe("#/summon/sna/2");
   });
+
+  it("keeps an explicit empty feat list so remembered feats stay out of a chosen setup", () => {
+    expect(summonHref("sm", 3, { feats: [] })).toBe("#/summon/sm/3?feats=");
+    expect(summonRoute(summonHref("sm", 3, { feats: [] })).params.feats).toEqual([]);
+    expect(summonHref("sm", 3, { feats: [], cl: 5 })).toBe("#/summon/sm/3?cl=5");
+  });
 });
 
 describe("print route", () => {
