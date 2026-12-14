@@ -28,16 +28,24 @@ function guard(page: Page) {
 const sealValue = (page: Page) =>
   page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
 
-/** Load the sample wide enough for the desktop sheet, then resize. */
+/** Wait for the initial character selection before switching the active sample. */
 async function gotoSample(page: Page, width: number) {
   await page.goto("/");
-  await expect(sealValue(page)).toBeVisible({ timeout: 20_000 });
-  await page.evaluate(([key, id]: readonly [string, string]) => localStorage.setItem(key, id), [
-    ACTIVE_ID_KEY,
-    SAMPLE_ID,
-  ] as const);
-  await page.reload();
-  await expect(sealValue(page)).not.toHaveText("10", { timeout: 20_000 });
+  const build = page.getByRole("tab", { name: /^Build/ });
+  await expect(build).toHaveAttribute("aria-selected", "true", { timeout: 20_000 });
+  await expect(async () => {
+    await page.evaluate(([key, id]: readonly [string, string]) => localStorage.setItem(key, id), [
+      ACTIVE_ID_KEY,
+      SAMPLE_ID,
+    ] as const);
+    await page.reload();
+    await expect(
+      page.getByRole("banner").getByRole("button", { name: "Kordrek Ironvein" }),
+    ).toBeVisible({
+      timeout: 5_000,
+    });
+  }).toPass({ timeout: 25_000 });
+  await build.click();
   await page.setViewportSize({ width, height: 844 });
 }
 

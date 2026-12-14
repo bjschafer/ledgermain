@@ -138,7 +138,10 @@ test("Student of War gates on entry, grants a chosen class skill, and substitute
   });
   await gear.getByRole("button", { name: "Armor / shield", exact: true }).click();
   await typeSearch(gear.getByPlaceholder("Search armor & shields…"), "Breastplate");
-  await pickRow(gear, page, "Breastplate").first().getByRole("button", { name: "Add" }).click();
+  await pickRow(gear, page, "Breastplate")
+    .first()
+    .getByRole("button", { name: "Add", exact: true })
+    .click();
 
   // 10 base + 6 breastplate + 4 + 1 Dodge = 21. Int +5 is capped by the
   // breastplate's max Dex 3, raised to 4 by Fighter 5's Armor Training — and
