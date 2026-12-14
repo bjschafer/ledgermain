@@ -65,6 +65,12 @@ import { armorSearchBits, itemSearchBits, weaponSearchBits } from "../src/shared
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
 import { monsterSearchBits } from "../src/shared/monsterFacets.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
+import {
+  summonSummaryOf,
+  type SummonSummary,
+  type SummonSummaryFile,
+} from "../src/shared/summonSummary.js";
+import { summonMonsterIds } from "../src/model/summonLists.js";
 import { classOptionDrafts } from "./classOptionDrafts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -229,10 +235,21 @@ emit<Item>("items", readBySlug<Item>("items.json").entries, itemFacet, (item, ro
 // clean-room table, emitted here as an ordinary collection.
 emit("conditions", CONDITIONS, conditionFacet);
 // The sidecar collections (emitted beside RefData, never RefData keys).
-emit<Monster>("monsters", readCollection("monsters.json"), monsterFacet, (monster, row) => {
+const monsters = readCollection<Monster>("monsters.json");
+emit<Monster>("monsters", monsters, monsterFacet, (monster, row) => {
   const bits = monsterSearchBits(monster);
   if (bits) row.monsterBits = bits;
 });
+
+// One small file for the summon helper's rows: the list never fetches the
+// bestiary, and a creature no summon list reaches costs the file nothing.
+const summonSummaries: Record<string, SummonSummary> = {};
+for (const id of summonMonsterIds()) {
+  const monster = monsters[id];
+  if (monster) summonSummaries[id] = summonSummaryOf(monster);
+}
+const summonJson = JSON.stringify({ v: 1, summaries: summonSummaries } satisfies SummonSummaryFile);
+writeFileSync(join(refDir, "summon-summaries.json"), summonJson);
 emit<MonsterTemplate>(
   "monster-templates",
   readCollection("monster-templates.json"),
@@ -325,6 +342,9 @@ for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 console.log(`[build-ref-index] ${indexEntries.length} entries, ${shardsWritten} shards`);
 console.log(`[build-ref-index] index.json ${kb(Buffer.byteLength(indexJson))} -> ${refDir}`);
+console.log(
+  `[build-ref-index] summon-summaries.json ${kb(Buffer.byteLength(summonJson))} (${Object.keys(summonSummaries).length} creatures) -> ${refDir}`,
+);
 console.log(
   `[build-ref-index] feat-graph.json ${kb(Buffer.byteLength(featGraphJson))} (${featEdges} edges) -> ${refDir}`,
 );

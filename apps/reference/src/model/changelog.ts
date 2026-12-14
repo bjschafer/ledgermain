@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-summon-compare",
+    date: "2026-12-13",
+    title: "Compare summons at a glance",
+    note: "Each summon row shows HP, AC, movement, senses and a few key abilities, as base values before templates and feats. Filter the lists for flight, swimming, climbing, burrowing, grab, scent, darkvision, blindsight or tremorsense.",
+  },
+  {
     id: "2026-12-13-show-changes",
     date: "2026-12-13",
     title: "See what a template changed",

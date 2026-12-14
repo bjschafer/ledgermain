@@ -24,7 +24,7 @@
 import type { Monster } from "@pf1/schema";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { loadEntry } from "../data/loader.js";
+import { loadEntry, loadSummonSummaries } from "../data/loader.js";
 import { recordSavedRecent } from "../hooks/useSaved.js";
 import {
   detailHref,
@@ -64,6 +64,12 @@ import {
   type SummonSpell,
 } from "../model/summonLists.js";
 import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
+import {
+  matchingRows,
+  matchingVariants,
+  summonEntryMatches,
+  type SummonSummaryIndex,
+} from "../model/summonFilters.js";
 import { hasPrintReturn } from "../model/printReturn.js";
 import { savedSummonRef } from "../model/savedStore.js";
 import {
@@ -79,6 +85,12 @@ import {
   templateChoiceUnresolved,
 } from "../model/summonView.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import {
+  SUMMON_CAPABILITIES,
+  SUMMON_CAPABILITY_LABEL,
+  type SummonCapability,
+  type SummonSummary,
+} from "../shared/summonSummary.js";
 import { AddToCollection } from "./AddToCollection.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
 import { MonsterView } from "./MonsterView.js";
@@ -284,6 +296,30 @@ function SummonLevelPage({
   const superiorOn = featSet.has(SUPERIOR_SUMMONING_SLUG);
   const altLists = useMemo(() => activeSummonAltLists(spell, featSet), [spell, featSet]);
 
+  // One request for the whole helper. A failure leaves the rows without
+  // summaries and hides the capability controls: missing data never reads as
+  // a confirmed absence.
+  const [summaries, setSummaries] = useState<SummonSummaryIndex | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadSummonSummaries().then(
+      (loaded) => {
+        if (live) setSummaries(loaded);
+      },
+      () => {
+        if (live) setSummaries(null);
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  const [capabilities, setCapabilities] = useState<ReadonlySet<SummonCapability>>(() => new Set());
+  const activeCapabilities = useMemo(
+    () => SUMMON_CAPABILITIES.filter((capability) => capabilities.has(capability)),
+    [capabilities],
+  );
+
   const creature = params.creature;
   // A creature already in the URL on arrival (shared link, saved entry) is
   // brought into view too, unless a print return is about to restore the scroll.
@@ -340,6 +376,15 @@ function SummonLevelPage({
     navigate({ feats: next });
   }
 
+  function toggleCapability(capability: SummonCapability): void {
+    setCapabilities((previous) => {
+      const next = new Set(previous);
+      if (next.has(capability)) next.delete(capability);
+      else next.add(capability);
+      return next;
+    });
+  }
+
   function hrefFor(creatureId: string): string {
     return summonHref(spell, level, {
       feats,
@@ -352,6 +397,22 @@ function SummonLevelPage({
 
   const entries = SUMMON_LISTS[spell][level] ?? [];
   const lowerLevels = Array.from({ length: level - 1 }, (_, i) => level - 1 - i);
+  const listsForLevel = (lvl: number) => [
+    SUMMON_LISTS[spell][lvl] ?? [],
+    ...altLists.map((key) => SUMMON_ALT_LISTS[key].levels[lvl] ?? []),
+  ];
+  const filtering = summaries !== null && activeCapabilities.length > 0;
+  const currentShown = filtering
+    ? listsForLevel(level).reduce(
+        (count, list) => count + matchingRows(list, summaries, activeCapabilities),
+        0,
+      )
+    : 0;
+  const lowerShown = filtering
+    ? lowerLevels
+        .flatMap(listsForLevel)
+        .reduce((count, list) => count + matchingRows(list, summaries, activeCapabilities), 0)
+    : 0;
   const rounds = params.cl ? `${params.cl} ${params.cl === 1 ? "round" : "rounds"}` : undefined;
   const durationLine = rounds ? `Duration: ${rounds}` : "1 round per caster level";
   const creatureLabel = useMemo(
@@ -450,6 +511,22 @@ function SummonLevelPage({
         </p>
       )}
 
+      {summaries && (
+        <SummonCapabilityFilter
+          active={capabilities}
+          onToggle={toggleCapability}
+          onClear={() => setCapabilities(new Set())}
+        />
+      )}
+
+      {filtering && currentShown === 0 && (
+        <p className="summon-no-hits" role="status">
+          {lowerShown > 0
+            ? "No creature on this level's lists has all of those. Some are on the lower-level lists below."
+            : "No creature on these lists has all of those. Clear the filters to see every option."}
+        </p>
+      )}
+
       <SummonLevelLists
         level={level}
         entries={entries}
@@ -457,9 +534,18 @@ function SummonLevelPage({
         hrefFor={hrefFor}
         selectedId={creature}
         previousId={previous}
+        summaries={summaries}
+        activeCapabilities={activeCapabilities}
       />
 
       {lowerLevels.map((lvl) => {
+        const tierShown = filtering
+          ? listsForLevel(lvl).reduce(
+              (count, list) => count + matchingRows(list, summaries, activeCapabilities),
+              0,
+            )
+          : 0;
+        if (filtering && tierShown === 0) return null;
         const stepsDown = level - lvl;
         const countLabel =
           stepsDown === 1
@@ -491,6 +577,8 @@ function SummonLevelPage({
               hrefFor={hrefFor}
               selectedId={creature}
               previousId={previous}
+              summaries={summaries}
+              activeCapabilities={activeCapabilities}
             />
           </details>
         );
@@ -615,6 +703,56 @@ function Disclosure({
   );
 }
 
+/**
+ * Capability chips above the lists. A chip is a toggle; the active row names
+ * every chosen capability and carries the one clear action.
+ */
+function SummonCapabilityFilter({
+  active,
+  onToggle,
+  onClear,
+}: {
+  active: ReadonlySet<SummonCapability>;
+  onToggle: (capability: SummonCapability) => void;
+  onClear: () => void;
+}) {
+  const activeLabels = SUMMON_CAPABILITIES.filter((capability) => active.has(capability)).map(
+    (capability) => SUMMON_CAPABILITY_LABEL[capability],
+  );
+  return (
+    <div className="summon-filters">
+      <p className="summon-filter-label">Filter by capability</p>
+      <div className="chip-row summon-capabilities" role="group" aria-label="Filter by capability">
+        {SUMMON_CAPABILITIES.map((capability) => (
+          <button
+            key={capability}
+            type="button"
+            className="chip"
+            aria-pressed={active.has(capability)}
+            onClick={() => onToggle(capability)}
+          >
+            {SUMMON_CAPABILITY_LABEL[capability]}
+          </button>
+        ))}
+      </div>
+      {activeLabels.length > 0 && (
+        <div className="filters-active summon-filters-active">
+          <span className="filters-summary">{activeLabels.join(" · ")}</span>
+          <button
+            type="button"
+            className="chip filters-clear"
+            aria-label="Clear capability filters"
+            onClick={onClear}
+          >
+            Clear
+          </button>
+        </div>
+      )}
+      <p className="summon-stat-basis">Base values, before templates and feats.</p>
+    </div>
+  );
+}
+
 /** One level's standard rows, followed by each unlocked alignment list's rows for that level. */
 function SummonLevelLists({
   level,
@@ -623,6 +761,8 @@ function SummonLevelLists({
   hrefFor,
   selectedId,
   previousId,
+  summaries,
+  activeCapabilities,
 }: {
   level: number;
   entries: readonly SummonListEntry[];
@@ -630,6 +770,8 @@ function SummonLevelLists({
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
   previousId: string | undefined;
+  summaries: SummonSummaryIndex | null;
+  activeCapabilities: readonly SummonCapability[];
 }) {
   return (
     <>
@@ -638,10 +780,19 @@ function SummonLevelLists({
         hrefFor={hrefFor}
         selectedId={selectedId}
         previousId={previousId}
+        summaries={summaries}
+        activeCapabilities={activeCapabilities}
       />
       {altLists.map((key) => {
         const def = SUMMON_ALT_LISTS[key];
         const rows = def.levels[level] ?? [];
+        if (
+          summaries !== null &&
+          activeCapabilities.length > 0 &&
+          matchingRows(rows, summaries, activeCapabilities) === 0
+        ) {
+          return null;
+        }
         return (
           <section key={key} className="summon-alt-section">
             <h4 className="summon-alt-heading">
@@ -653,6 +804,8 @@ function SummonLevelLists({
               hrefFor={hrefFor}
               selectedId={selectedId}
               previousId={previousId}
+              summaries={summaries}
+              activeCapabilities={activeCapabilities}
             />
           </section>
         );
@@ -666,21 +819,40 @@ function SummonEntryList({
   hrefFor,
   selectedId,
   previousId,
+  summaries,
+  activeCapabilities,
 }: {
   entries: readonly SummonListEntry[];
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
   previousId: string | undefined;
+  summaries: SummonSummaryIndex | null;
+  activeCapabilities: readonly SummonCapability[];
 }) {
+  // The open creature and the one just closed stay listed under any filter, so
+  // Change creature can return focus to its row.
+  const pinned = (entry: SummonListEntry) =>
+    [entry.monsterId, ...(entry.variants ?? []).map((v) => v.monsterId)].some(
+      (id) => id !== null && (id === selectedId || id === previousId),
+    );
+  const visible =
+    summaries !== null && activeCapabilities.length > 0
+      ? entries.filter(
+          (entry) => pinned(entry) || summonEntryMatches(entry, summaries, activeCapabilities),
+        )
+      : entries;
+  if (visible.length === 0) return null;
   return (
     <ul className="summon-entry-list">
-      {entries.map((entry, i) => (
+      {visible.map((entry, i) => (
         <li key={`${entry.label}-${i}`}>
           <SummonEntryRow
             entry={entry}
             hrefFor={hrefFor}
             selectedId={selectedId}
             previousId={previousId}
+            summaries={summaries}
+            activeCapabilities={activeCapabilities}
           />
         </li>
       ))}
@@ -694,24 +866,55 @@ function rowMark(id: string, selectedId: string | undefined, previousId: string 
   return previousId === id ? " is-previous" : "";
 }
 
+/**
+ * HP, AC, movement, senses and a few abilities, in one scannable line. A row
+ * printed with a template shows the base creature's numbers, and says so.
+ */
+function SummonEntryStats({
+  summary,
+  templated = false,
+}: {
+  summary: SummonSummary | undefined;
+  templated?: boolean;
+}) {
+  if (!summary) return null;
+  const parts: string[] = templated ? ["base"] : [];
+  if (summary.hp !== undefined) parts.push(`HP ${summary.hp}`);
+  if (summary.ac !== undefined) parts.push(`AC ${summary.ac}`);
+  if (summary.speed) parts.push(summary.speed);
+  parts.push(...summary.senses, ...summary.abilities);
+  if (parts.length === (templated ? 1 : 0)) return null;
+  return <span className="summon-entry-stats">{parts.join(" · ")}</span>;
+}
+
 function SummonEntryRow({
   entry,
   hrefFor,
   selectedId,
   previousId,
+  summaries,
+  activeCapabilities,
 }: {
   entry: SummonListEntry;
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
   previousId: string | undefined;
+  summaries: SummonSummaryIndex | null;
+  activeCapabilities: readonly SummonCapability[];
 }) {
   if (entry.variants && entry.variants.length > 0) {
+    const matching = summaries
+      ? matchingVariants(entry, summaries, activeCapabilities)
+      : entry.variants;
+    const variants = entry.variants.filter(
+      (v) => v.monsterId === selectedId || v.monsterId === previousId || matching.includes(v),
+    );
     return (
       <div className="summon-entry-body">
         <span className="summon-entry-label">{entry.label}</span>
         {entry.note && <span className="summon-entry-note">{entry.note}</span>}
         <span className="summon-variant-list">
-          {entry.variants.map((v) => (
+          {variants.map((v) => (
             <a
               key={v.monsterId}
               className={`summon-variant-link${rowMark(v.monsterId, selectedId, previousId)}`}
@@ -719,7 +922,8 @@ function SummonEntryRow({
               data-creature={v.monsterId}
               aria-current={selectedId === v.monsterId ? "true" : undefined}
             >
-              {v.label}
+              <span className="summon-entry-label">{v.label}</span>
+              <SummonEntryStats summary={summaries?.[v.monsterId]} />
             </a>
           ))}
         </span>
@@ -738,6 +942,10 @@ function SummonEntryRow({
       >
         <span className="summon-entry-label">{entry.label}</span>
         {entry.note && <span className="summon-entry-note">{entry.note}</span>}
+        <SummonEntryStats
+          summary={summaries?.[id]}
+          templated={entry.templated === true || entry.template !== undefined}
+        />
       </a>
     );
   }

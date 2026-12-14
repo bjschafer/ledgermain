@@ -1022,3 +1022,22 @@ export function activeSummonAltLists(
     return def.spell === spell && feats.has(def.toggleSlug);
   });
 }
+
+/** Every bestiary id any summon list can reach, including cast-time variants. */
+export function summonMonsterIds(): string[] {
+  const ids = new Set<string>();
+  for (const spell of ["sm", "sna"] as const) {
+    for (const entries of Object.values(SUMMON_LISTS[spell])) {
+      for (const entry of entries) {
+        if (entry.monsterId) ids.add(entry.monsterId);
+        for (const variant of entry.variants ?? []) ids.add(variant.monsterId);
+      }
+    }
+  }
+  for (const def of Object.values(SUMMON_ALT_LISTS)) {
+    for (const entries of Object.values(def.levels)) {
+      for (const entry of entries) if (entry.monsterId) ids.add(entry.monsterId);
+    }
+  }
+  return [...ids].sort();
+}

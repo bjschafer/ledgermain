@@ -20,6 +20,7 @@ import type { ClassOptionEntry } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { decodeFeatGraph, type EncodedFeatGraph, type FeatGraph } from "../shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../shared/indexCodec.js";
+import type { SummonSummary, SummonSummaryFile } from "../shared/summonSummary.js";
 
 const BASE = `${import.meta.env.BASE_URL}ref`;
 
@@ -47,6 +48,18 @@ export function loadFeatGraph(): Promise<FeatGraph> {
     featGraphCache = getJson<EncodedFeatGraph>("feat-graph.json").then(decodeFeatGraph);
   }
   return featGraphCache;
+}
+
+let summonSummariesCache: Promise<Record<string, SummonSummary>> | undefined;
+
+/** Load the summon helper's row facts once; the level page fetches no bestiary. */
+export function loadSummonSummaries(): Promise<Record<string, SummonSummary>> {
+  if (!summonSummariesCache) {
+    summonSummariesCache = getJson<SummonSummaryFile>("summon-summaries.json").then(
+      (file) => file.summaries,
+    );
+  }
+  return summonSummariesCache;
 }
 
 /** The full entry shape for each collection, keyed by collection id. */

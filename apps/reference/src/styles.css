@@ -2607,14 +2607,60 @@ code {
   color: var(--faint);
 }
 
+.summon-entry-stats {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.summon-filters {
+  margin: 0 0 10px;
+}
+
+.summon-filter-label {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.summon-filters .chip-row {
+  margin-top: 0;
+}
+
+.summon-filters-active {
+  margin-top: 6px;
+}
+
+.summon-stat-basis {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.summon-no-hits {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .summon-variant-list {
-  display: flex;
-  flex-wrap: wrap;
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 4px;
 }
 
 .summon-variant-link {
-  padding: 2px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);

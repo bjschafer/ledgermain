@@ -23,6 +23,7 @@ import { EMPTY_FACETS, type SpellFacets } from "../src/model/searchFacets.js";
 import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { SEARCH_ALIASES } from "../src/model/searchAliases.js";
 import { formatCastingTime, formatSpellSave } from "../src/model/spellStats.js";
+import { summonMonsterIds } from "../src/model/summonLists.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
@@ -53,6 +54,7 @@ import {
   type MonsterFacets,
 } from "../src/shared/monsterFacets.js";
 import { RELATED_RULES } from "../src/shared/relatedRules.js";
+import type { SummonSummaryFile } from "../src/shared/summonSummary.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = join(here, "..");
@@ -73,6 +75,7 @@ const FROM_DATA = [
 
 let index: RefIndex;
 let meta: RefDataMeta;
+let summonPayload: SummonSummaryFile;
 
 beforeAll(() => {
   // Unconditionally, in a fraction of a second: an index left from an earlier
@@ -80,6 +83,9 @@ beforeAll(() => {
   execFileSync("bun", ["scripts/build-ref-index.ts"], { cwd: appRoot, stdio: "ignore" });
   index = decodeIndex(JSON.parse(readFileSync(join(refDir, "index.json"), "utf8")) as EncodedIndex);
   meta = JSON.parse(readFileSync(join(dataDir, "meta.json"), "utf8")) as RefDataMeta;
+  summonPayload = JSON.parse(
+    readFileSync(join(refDir, "summon-summaries.json"), "utf8"),
+  ) as SummonSummaryFile;
 });
 
 /** Section rows ("Use a Scroll" inside Use Magic Device) point into a page; they aren't entries. */
@@ -910,5 +916,31 @@ describe("equipment search facets on the real catalog", () => {
     expect(cheapShields).toContain("buckler");
     expect(cheapShields).toContain("light-steel-shield");
     expect(cheapShields).not.toContain("tower-shield");
+  });
+});
+
+describe("summon summaries payload", () => {
+  it("covers exactly the bestiary ids the summon lists can reach", () => {
+    expect(Object.keys(summonPayload.summaries).sort()).toEqual(summonMonsterIds());
+  });
+
+  it("stays a summon-list file, not the whole bestiary", () => {
+    expect(Object.keys(summonPayload.summaries).length).toBeLessThan(300);
+  });
+
+  it("records HP and AC for every reachable creature", () => {
+    const missing = Object.entries(summonPayload.summaries)
+      .filter(([, summary]) => summary.hp === undefined || summary.ac === undefined)
+      .map(([id]) => id);
+    expect(missing).toEqual([]);
+  });
+
+  it("carries a representative flyer, swimmer, climber, grabber and scent row", () => {
+    expect(summonPayload.summaries.eagle).toMatchObject({ hp: 5, ac: 14 });
+    expect(summonPayload.summaries.eagle!.capabilities).toContain("fly");
+    expect(summonPayload.summaries.dolphin!.capabilities).toContain("swim");
+    expect(summonPayload.summaries.spider_giant_spider!.capabilities).toContain("climb");
+    expect(summonPayload.summaries.ant_giant_ant!.capabilities).toContain("grab");
+    expect(summonPayload.summaries.dog!.capabilities).toContain("scent");
   });
 });

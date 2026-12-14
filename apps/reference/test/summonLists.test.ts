@@ -12,7 +12,10 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import type { Monster } from "@pf1/schema";
+
 import { parseHash } from "../src/hooks/useHashRoute.js";
+import { matchingRows, matchingVariants, summonEntryMatches } from "../src/model/summonFilters.js";
 import {
   ALTERNATIVE_SUMMONING_OPTIONS_SLUG,
   SUMMON_ALT_LIST_ORDER,
@@ -22,6 +25,8 @@ import {
   type SummonSpell,
 } from "../src/model/summonLists.js";
 import { summonSpellHelper } from "../src/model/summonSpellLink.js";
+import { lowerTiersHolding } from "../src/model/summonView.js";
+import { summonSummaryMatches, summonSummaryOf } from "../src/shared/summonSummary.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = join(here, "..");
@@ -31,6 +36,8 @@ const monsters = JSON.parse(readFileSync(join(dataDir, "monsters.json"), "utf8")
   string,
   unknown
 >;
+
+const monster = (id: string): Monster => monsters[id] as Monster;
 
 const spellRecords = Object.values(
   JSON.parse(readFileSync(join(dataDir, "spells.json"), "utf8")) as Record<
@@ -151,6 +158,109 @@ describe("SUMMON_LISTS", () => {
   it("carries no em or en dash in any string value", () => {
     const offenders = allStrings().filter(({ value }) => DASH_RE.test(value));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("summon summaries", () => {
+  it("reads movement and senses from the printed fields", () => {
+    const eagle = summonSummaryOf(monster("eagle"));
+    expect(eagle).toMatchObject({ hp: 5, ac: 14, speed: "10 ft. · fly 80 ft. (average)" });
+    expect(eagle.capabilities).toContain("fly");
+    expect(eagle.senses).toEqual(["low-light vision"]);
+    expect(eagle.capabilities).not.toContain("grab");
+
+    const dolphin = summonSummaryOf(monster("dolphin"));
+    expect(dolphin.speed).toBe("swim 80 ft.");
+    expect(dolphin.capabilities).toEqual(expect.arrayContaining(["swim", "blindsight"]));
+
+    const spider = summonSummaryOf(monster("spider_giant_spider"));
+    expect(spider.speed).toBe("30 ft. · climb 30 ft.");
+    expect(spider.capabilities).toEqual(
+      expect.arrayContaining(["climb", "darkvision", "tremorsense"]),
+    );
+
+    const dog = summonSummaryOf(monster("dog"));
+    expect(dog.capabilities).toContain("scent");
+    expect(dog.capabilities).not.toContain("darkvision");
+  });
+
+  it("finds grab on an attack line as well as in the special-attacks list", () => {
+    const ant = summonSummaryOf(monster("ant_giant_ant"));
+    expect(ant.capabilities).toContain("grab");
+    expect(ant.abilities).toContain("grab");
+
+    const choker = summonSummaryOf(monster("choker"));
+    expect(choker.capabilities).toContain("grab");
+    expect(choker.abilities).toContain("grab (Large)");
+  });
+
+  it("does not read an incidental grab mention as the ability", () => {
+    const kyton = summonSummaryOf(monster("kyton_ephialtes"));
+    expect(kyton.capabilities).not.toContain("grab");
+    expect(kyton.abilities).not.toContain("grab");
+  });
+
+  it("treats missing fields as unknown, never as a capability", () => {
+    const empty = summonSummaryOf({} as Monster);
+    expect(empty.hp).toBeUndefined();
+    expect(empty.ac).toBeUndefined();
+    expect(empty.speed).toBe("");
+    expect(empty.senses).toEqual([]);
+    expect(empty.abilities).toEqual([]);
+    expect(empty.capabilities).toEqual([]);
+    expect(summonSummaryMatches(undefined, ["fly"])).toBe(false);
+    expect(summonSummaryMatches(undefined, [])).toBe(true);
+    expect(summonSummaryMatches(empty, ["fly"])).toBe(false);
+  });
+
+  it("matches a cast-time choice row when any one variant qualifies", () => {
+    const elemental = SUMMON_LISTS.sm[2]!.find((entry) => entry.label === "Elemental (Small)")!;
+    const summaries = Object.fromEntries(
+      elemental.variants!.map((variant) => [
+        variant.monsterId,
+        summonSummaryOf(monster(variant.monsterId)),
+      ]),
+    );
+    expect(summonEntryMatches(elemental, summaries, ["fly"])).toBe(true);
+    expect(summonEntryMatches(elemental, summaries, ["swim"])).toBe(true);
+    expect(summonEntryMatches(elemental, summaries, ["fly", "swim"])).toBe(false);
+    expect(summonEntryMatches(elemental, summaries, ["scent"])).toBe(false);
+    expect(matchingVariants(elemental, summaries, ["fly"]).map((v) => v.monsterId)).toEqual([
+      "air_elemental--small_air_elemental",
+    ]);
+    expect(matchingVariants(elemental, summaries, ["swim"]).map((v) => v.monsterId)).toEqual([
+      "water_elemental--small_water_elemental",
+    ]);
+    expect(matchingVariants(elemental, summaries, []).length).toBe(4);
+  });
+
+  it("keeps an inert row out of a filtered list but shows it unfiltered", () => {
+    const inert = SUMMON_ALT_LISTS.evil.levels[2]!.find(
+      (entry) => entry.monsterId === null && !entry.variants?.length,
+    )!;
+    expect(summonEntryMatches(inert, {}, [])).toBe(true);
+    expect(summonEntryMatches(inert, {}, ["fly"])).toBe(false);
+  });
+
+  it("filters a lower tier's rows without changing the row's identity", () => {
+    const row = SUMMON_LISTS.sm[2]!.find((entry) => entry.monsterId === "spider_giant_spider")!;
+    const summaries = {
+      spider_giant_spider: summonSummaryOf(monster("spider_giant_spider")),
+    };
+    expect(lowerTiersHolding("sm", 4, "spider_giant_spider", [])).toContain(2);
+    expect(matchingRows([row], summaries, ["climb"])).toBe(1);
+    expect(matchingRows([row], summaries, ["climb", "fly"])).toBe(0);
+  });
+
+  it("counts the darkvision every summoning template grants, and a dragon's senses", () => {
+    const dog = SUMMON_LISTS.sm[1]!.find((entry) => entry.monsterId === "dog")!;
+    expect(dog.templated).toBe(true);
+    const summaries = { dog: summonSummaryOf(monster("dog")) };
+    expect(summaries.dog.capabilities).not.toContain("darkvision");
+    expect(summonEntryMatches(dog, summaries, ["darkvision"])).toBe(true);
+    expect(summonEntryMatches(dog, summaries, ["darkvision", "fly"])).toBe(false);
+    const bronze = summonSummaryOf(monster("dragon_metallic_bronze_young_bronze_dragon"));
+    expect(bronze.capabilities).toContain("darkvision");
   });
 });
 
