@@ -37,7 +37,6 @@ import { heroPointsEnabled } from "../../model/heroPoints.js";
 import { xpEnabled } from "../../model/xp.js";
 import { PanelBoundary } from "../PanelBoundary.js";
 import type { BuilderProps } from "../builder/types.js";
-import { NARROW_LAYOUT_QUERY, useMediaQuery } from "../../state/useMediaQuery.js";
 
 /**
  * The in-play tracker. Thin views over the pure live models (`model/hp`,
@@ -66,10 +65,10 @@ interface Group {
   sections: Section[];
 }
 
-export function Tracker(props: BuilderProps) {
+export function Tracker(props: BuilderProps & { narrow: boolean }) {
   const heroOn = heroPointsEnabled(props.doc);
   const xpOn = xpEnabled(props.doc);
-  const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
+  const { narrow } = props;
   const patron = witchPatronDrawback(props.doc, props.refData);
 
   const groups: Group[] = [

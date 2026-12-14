@@ -36,6 +36,7 @@ import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
 import { expandPanelsIn } from "./state/panelExpand.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
+import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./state/useMediaQuery.js";
 import { useTextSize, type TextSize } from "./state/useTextSize.js";
 
 /**
@@ -476,6 +477,8 @@ function Workbench({
   onTextSizeChange: (size: TextSize) => void;
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  // The Play rail must rescan in the same render that mounts the phone-only panels.
+  const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
 
   const onBuildSection = useCallback(
     (id: string) => onActiveSection("build", id),
@@ -527,10 +530,10 @@ function Workbench({
                     jump rail (see components/tracker/PlayNav). */}
                 <div className="mobile-build-header">
                   <StatStrip {...props} showRound />
-                  <PlayNav {...props} onActiveChange={onPlaySection} />
+                  <PlayNav {...props} narrow={narrow} onActiveChange={onPlaySection} />
                 </div>
                 <div className="build-col">
-                  <Tracker {...props} />
+                  <Tracker {...props} narrow={narrow} />
                 </div>
               </>
             )}

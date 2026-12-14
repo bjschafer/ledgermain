@@ -6,7 +6,6 @@ import { activeAbilityAfflictions, totalNegativeLevels } from "../../model/affli
 import { heroPoints } from "../../model/heroPoints.js";
 import { effectiveHp, isHpLow } from "../../model/hp.js";
 import type { BuilderProps } from "../builder/types.js";
-import { NARROW_LAYOUT_QUERY, useMediaQuery } from "../../state/useMediaQuery.js";
 import { SectionNav, type NavBadge } from "../SectionNav.js";
 
 /**
@@ -80,12 +79,10 @@ export function PlayNav({
   doc,
   sheet,
   sessionLog,
+  narrow,
   onActiveChange,
-}: BuilderProps & { onActiveChange?: (sectionId: string) => void }) {
+}: BuilderProps & { narrow: boolean; onActiveChange?: (sectionId: string) => void }) {
   const badges = usePlayBadges({ doc, sheet });
-  // Crossing the layout breakpoint adds or drops the phone-only panels; the
-  // Session Log panel exists only once the device-local log has a line.
-  const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
   const revision = useMemo(() => [doc, narrow, sessionLog], [doc, narrow, sessionLog]);
 
   return (

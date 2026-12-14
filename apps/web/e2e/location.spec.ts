@@ -331,6 +331,9 @@ for (const viewport of [
     await openSampleOn(page, "/");
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await expect(page.locator(PLAY_RAIL)).toBeVisible();
+    await expect(
+      page.locator(PLAY_RAIL).getByRole("button", { name: "Ability DCs", exact: true }),
+    ).toHaveCount(viewport.name === "phone" ? 1 : 0);
 
     // Taps: the tapped chip wins, and its section sits just under the header.
     for (const [label, id] of [
@@ -350,18 +353,17 @@ for (const viewport of [
       expect(Math.abs(top - s.offsetVar)).toBeLessThanOrEqual(2);
     }
 
-    // Manual scroll in both directions lands on a self-consistent section.
-    for (const y of [900, 2400, 5200, 1500, 300]) {
-      await page.evaluate((to) => window.scrollTo(0, to), y);
-      // A manual scroll has no jump to wait on: let the page stop moving and
-      // the spy recompute before reading the rail.
+    // Real wheel input releases a rail jump that is still settling.
+    const wheelX = await page
+      .locator(".tracker-col")
+      .evaluate((el) => el.getBoundingClientRect().left + 2);
+    await page.mouse.move(wheelX, viewport.height / 2);
+    for (const delta of [900, 1500, 2800, -1500, -1200]) {
+      const before = await page.evaluate(() => window.scrollY);
+      await page.mouse.wheel(0, delta);
       await expect
-        .poll(async () => {
-          const y1 = await page.evaluate(() => window.scrollY);
-          await page.waitForTimeout(150);
-          return y1 === (await page.evaluate(() => window.scrollY));
-        })
-        .toBe(true);
+        .poll(() => page.evaluate((y) => Math.sign(window.scrollY - y), before))
+        .toBe(Math.sign(delta));
       await expectReadingLine(page, PLAY_RAIL, PLAY_ANCHORS);
     }
 
