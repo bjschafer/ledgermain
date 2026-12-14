@@ -36,6 +36,12 @@
     "price": 1,
     "proficiency": "lightArmor",
     "slot": "armor",
+    "sources": [
+      {
+        "id": "PZO9481",
+        "pages": "6"
+      }
+    ],
     "uuid": "Compendium.pf1.armors-and-shields.Item.2LKdIUyCk6Imz6Gq",
     "weight": 5,
     "weightClass": 1

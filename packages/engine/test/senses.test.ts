@@ -218,18 +218,18 @@ describe("non-vision senses and conditional formulas", () => {
   });
 
   it("a change that evaluates to 0 does not materialize a sense line", () => {
-    // Animal Focus (Bat): darkvision `ifelse(lte(@item.level, 8), 30, 60)` at
-    // any level, but blindsense only `if(gte(@item.level, 15), 10)` — at
-    // effect level 1 the blindsense change collects as 0 and must be dropped.
+    // Animal Focus (Bat, ACG): darkvision 60 ft., +30 ft. at 8th level, and
+    // blindsense 10 ft. only from 15th level (`if(gte(@item.level, 15), 10)`).
+    // At effect level 1 the blindsense change collects as 0 and must be dropped.
     const sheet = compute(makeDoc("Human", { buffs: [activeBuff("Animal Focus (Bat)", 1)] }), ref);
     expect(sheet.senses.map((s) => s.kind)).toEqual(["darkvision"]);
-    expect(sheet.senses[0]!.range).toBe(30);
+    expect(sheet.senses[0]!.range).toBe(60);
   });
 
   it("the same buff at effect level 15 grants both", () => {
     const sheet = compute(makeDoc("Human", { buffs: [activeBuff("Animal Focus (Bat)", 15)] }), ref);
     expect(sheet.senses.map((s) => [s.kind, s.range])).toEqual([
-      ["darkvision", 60],
+      ["darkvision", 90],
       ["blindsense", 10],
     ]);
   });

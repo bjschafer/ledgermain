@@ -2247,7 +2247,7 @@
   "9cvfaUTnmDiidfj6": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 1 gp (common), 50 gp (masterwork), 25 gp (quality); Weight 1/2 lb. (common), 1 lb. (masterwork), 1 lb. (quality)</p>\n<h3>Description</h3>\n<p>This deck of illustrated cards is used by those in tune with the spirit world to predict the future—and by charlatans to take money from the gullible. A common deck only has simple drawings on simple wooden plaques. A quality fortune-teller’s deck usually consists of wooden plaques with painted color images; it is suitable as a focus for the augury spell, and provides a +1 circumstance bonus on Profession (fortune-teller), Profession (medium), and similar Profession checks. A masterwork fortuneteller’s deck may be wood, ivory, or even metal, with painted or carved images, and is often highlighted with gold inlays or tiny gems; it has all the benefits of a quality deck, except it provides a +2 circumstance bonus on the listed skill checks.</p>",
+    "description": "<p><strong>Price</strong> 1 gp (common), 50 gp (masterwork), 25 gp (quality); Weight 1/2 lb. (common), 1 lb. (masterwork), 1 lb. (quality)</p><p>This deck of illustrated cards is used by those in tune with the spirit world to predict the future—and by charlatans to take money from the gullible. A common deck only has simple drawings on simple wooden plaques. A quality fortune-teller’s deck usually consists of wooden plaques with painted color images; it is suitable as a focus for the augury spell, and provides a +1 circumstance bonus on Profession (fortune-teller), Profession (medium), and similar Profession checks. A masterwork fortuneteller’s deck may be wood, ivory, or even metal, with painted or carved images, and is often highlighted with gold inlays or tiny gems; it has all the benefits of a quality deck, except it provides a +2 circumstance bonus on the listed skill checks.</p>",
     "id": "9cvfaUTnmDiidfj6",
     "name": "Fortune-teller's deck",
     "price": 1,
@@ -2606,7 +2606,7 @@
   "Bhq8Wf3NG9d51aLk": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 1 gp; Weight 1 lb.<br>Category Entertainment</p>\n<h3>Description</h3>\n<p>Whether bent, colored, or scratched, marked cards allow an informed user to know what’s on the front of the card by viewing the mark on the back. Realizing that the cards are marked requires a DC 25 Perception check or DC 20 Profession (gambler) check. The listed price is for a common paper deck.</p>",
+    "description": "<p>Whether bent, colored, or scratched, marked cards allow an informed user to know what’s on the front of the card by viewing the mark on the back. Realizing that the cards are marked requires a DC 25 Perception check or DC 20 Profession (gambler) check. The listed price is for a common paper deck.</p>",
     "id": "Bhq8Wf3NG9d51aLk",
     "name": "Marked cards",
     "price": 1,
@@ -2616,7 +2616,7 @@
         "pages": "92"
       }
     ],
-    "subType": "gear",
+    "subType": "entertainment",
     "uuid": "Compendium.pf1.items.Item.Bhq8Wf3NG9d51aLk",
     "weight": 1
   },
@@ -3074,7 +3074,7 @@
   "D0NxKkJTZebPbFZO": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 30 gp; Weight 2 lbs.<br>Category Adventuring Gear</p>\n<h3>Description</h3>\n<p>This chain is made of interlocking metal links roughly an inch long, and thick enough to bear large amounts of weight. It has hardness 10 and 5 hit points. It can be burst with a DC 26 Strength check.</p>",
+    "description": "<p>This chain is made of interlocking metal links roughly an inch long, and thick enough to bear large amounts of weight. It has hardness 10 and 5 hit points. It can be burst with a DC 26 Strength check.</p>",
     "id": "D0NxKkJTZebPbFZO",
     "name": "Chain",
     "price": 30,
@@ -4946,7 +4946,7 @@
   "MOoBkOynV1fgrGtr": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 50 gp; Weight 3 lbs.<br>Category Tools</p>\n<h3>Description</h3>\n<p>This 50-page tome contains accurate drawings of common animal, humanoid, and monster tracks, as well as notes on stride length, tread depth, and similarly useful information. The book gives you a +2 circumstance bonus to identify a creature by its tracks, though the use of shoes makes identifying many humanoids difficult or impossible. Though the book can’t help you identify unique individuals, it can help you tell an ogre’s footprint from a troll’s footprint, or an elf’s track from an orc’s. Books sold in different areas may have different footprints, depending on what creatures are common to that location.</p>",
+    "description": "<p>This 50-page tome contains accurate drawings of common animal, humanoid, and monster tracks, as well as notes on stride length, tread depth, and similarly useful information. The book gives you a +2 circumstance bonus to identify a creature by its tracks, though the use of shoes makes identifying many humanoids difficult or impossible. Though the book can’t help you identify unique individuals, it can help you tell an ogre’s footprint from a troll’s footprint, or an elf’s track from an orc’s. Books sold in different areas may have different footprints, depending on what creatures are common to that location.</p>",
     "id": "MOoBkOynV1fgrGtr",
     "name": "Footprint book",
     "price": 50,
@@ -4954,16 +4954,20 @@
       {
         "id": "PZO1123",
         "pages": "77"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "184"
       }
     ],
-    "subType": "gear",
+    "subType": "tool",
     "uuid": "Compendium.pf1.items.Item.MOoBkOynV1fgrGtr",
     "weight": 3
   },
   "Mehr2G7J5uVsOem9": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 1 sp–10 gp; Weight 2 lbs.<br>Category Entertainment</p>\n<h3>Description</h3>\n<p>Board games have innumerable types and variations. Siege, a strategy game where players try to surround the other’s pieces, is popular with older adults, while more chaotic games like Wyvern’s Race and Doppel are tavern favorites.</p>",
+    "description": "<p><strong>Price</strong> 1 sp–10 gp; <strong>Weight</strong> 2 lbs.</p><p>Board games have innumerable types and variations. Siege, a strategy game where players try to surround the other’s pieces, is popular with older adults, while more chaotic games like Wyvern’s Race and Doppel are tavern favorites.</p>",
     "id": "Mehr2G7J5uVsOem9",
     "name": "Board Game",
     "price": 0.1,
@@ -4973,7 +4977,7 @@
         "pages": "92"
       }
     ],
-    "subType": "gear",
+    "subType": "entertainment",
     "uuid": "Compendium.pf1.items.Item.Mehr2G7J5uVsOem9",
     "weight": 2
   },
@@ -5951,6 +5955,12 @@
     "id": "PI7uxv6NWE1RX7B8",
     "name": "Kit, Vampire Slayer's",
     "price": 0,
+    "sources": [
+      {
+        "id": "PZO1121",
+        "pages": "99"
+      }
+    ],
     "uuid": "Compendium.pf1.items.Item.PI7uxv6NWE1RX7B8"
   },
   "PIbBQB3Ijy20VkcZ": {
@@ -7037,6 +7047,12 @@
     "id": "TlhTyr56K905zx6Q",
     "name": "Tooth Powder",
     "price": 0,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.TlhTyr56K905zx6Q"
   },
@@ -7139,7 +7155,7 @@
   "UGXnzXJCs1DhuB43": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 5 sp; Weight 1 lb.<br>Category Adventuring Gear</p>\n<h3>Description</h3>\n<p>A drill can create a 1-inch-diameter hole in stone, wood, or metal as a standard action. Harder materials wear down or break the drill more quickly. Hearing the sound of drilling requires a DC 15 Perception check.</p>",
+    "description": "<p>A drill can create a 1-inch-diameter hole in stone, wood, or metal as a standard action. Harder materials wear down or break the drill more quickly. Hearing the sound of drilling requires a DC 15 Perception check.</p>",
     "id": "UGXnzXJCs1DhuB43",
     "name": "Drill",
     "price": 0.5,
@@ -7149,7 +7165,7 @@
         "pages": "56"
       }
     ],
-    "subType": "gear",
+    "subType": "adventuring",
     "uuid": "Compendium.pf1.items.Item.UGXnzXJCs1DhuB43",
     "weight": 1
   },
@@ -7205,7 +7221,7 @@
   "UVTxDWJGurLK899W": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 5 sp; Weight 1/2 lb.<br>Category Adventuring Gear</p>\n<h3>Description</h3>\n<p>Handheld magnets are relatively weak and are mainly used to detect or pull iron, mithral, or adamantine at a short range. They are not powerful enough to tug metal over significant distances or aid in disarming creatures wielding metal weapons. This hand-sized horseshoe magnet can lift up to a 3-pound iron weight.</p>",
+    "description": "<p>Handheld magnets are relatively weak and are mainly used to detect or pull iron, mithral, or adamantine at a short range. They are not powerful enough to tug metal over significant distances or aid in disarming creatures wielding metal weapons. This hand-sized horseshoe magnet can lift up to a 3-pound iron weight.</p>",
     "id": "UVTxDWJGurLK899W",
     "name": "Magnet",
     "price": 0.5,
@@ -7311,7 +7327,7 @@
   "UkegZt8uGdHyVKxG": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 100 gp; Weight —<br>Category Entertainment</p>\n<h3>Description</h3>\n<p>This is a traditional fortune-telling deck of cards used by soothsayers and seers. Some harrow decks are elaborately illustrated, but most are parchment or paper cards with hand-painted images. Harrow decks are often handed down through generations and treated with utmost care by their users as a result.</p>",
+    "description": "<p>This is a traditional fortune-telling deck of cards used by soothsayers and seers. Some harrow decks are elaborately illustrated, but most are parchment or paper cards with hand-painted images. Harrow decks are often handed down through generations and treated with utmost care by their users as a result.</p>",
     "id": "UkegZt8uGdHyVKxG",
     "name": "Harrow deck",
     "price": 100,
@@ -7321,7 +7337,7 @@
         "pages": "57"
       }
     ],
-    "subType": "gear",
+    "subType": "entertainment",
     "uuid": "Compendium.pf1.items.Item.UkegZt8uGdHyVKxG"
   },
   "Unn2i2BD7jPDQGIX": {
@@ -8411,7 +8427,7 @@
   "YZL8MoaHg4c5vjeT": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Price 1 sp; Weight 2 lbs.<br>Category Adventuring Gear</p>\n<h3>Description</h3>\n<p>Marbles can be used to slow opponents. One 2-pound bag of marbles covers an area 5 feet square. A creature entering a square with marbles scattered on it must succeed at a DC 10 Reflex save or fall prone (the creature’s stability bonus to trip applies to this save). Any creature moving at half speed or slower can pick its way through a square of marbles with no trouble.</p>",
+    "description": "<p>Marbles can be used to slow opponents. One 2-pound bag of marbles covers an area 5 feet square. A creature entering a square with marbles scattered on it must succeed at a DC 10 Reflex save or fall prone (the creature’s stability bonus to trip applies to this save). Any creature moving at half speed or slower can pick its way through a square of marbles with no trouble.</p>",
     "id": "YZL8MoaHg4c5vjeT",
     "name": "Marbles",
     "price": 0.1,
@@ -8421,7 +8437,7 @@
         "pages": "57"
       }
     ],
-    "subType": "gear",
+    "subType": "adventuring",
     "uuid": "Compendium.pf1.items.Item.YZL8MoaHg4c5vjeT",
     "weight": 2
   },
@@ -9111,21 +9127,37 @@
   "awjzuwxroxikcnox": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price (per sheet)</b> 2 sp; <b>Weight</b> -</p>\n<p>This sheet of thin, treated animal skin is a durable writing surface and is suitable for making magic scrolls. It has hardness 0, 2 hit points, and a break DC of 5.</p>",
+    "description": "<p>This sheet of thin, treated animal skin is a durable writing surface and is suitable for making magic scrolls. It has hardness 0, 2 hit points, and a break DC of 5.</p>",
     "id": "awjzuwxroxikcnox",
-    "name": "Parchment",
-    "price": 0.1,
-    "subType": "gear",
+    "name": "Parchment (sheet)",
+    "price": 0.2,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      },
+      {
+        "id": "PZO1110",
+        "pages": "158"
+      }
+    ],
+    "subType": "adventuring",
     "uuid": "Compendium.pf1.items.Item.awjzuwxroxikcnox"
   },
   "aybfdqdtalbvspne": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 10 gp; <b>Weight</b> 2 lb.</p>\n<p>This jar of thick, gritty paste is made from coarsely ground plant matter, weak epoxy, and <em>bat</em> guano. When exposed to air, the moldable substance quickly creates a thin, paper-like surface, which is ideal for creating false earthen walls. Creating a 5-foot-by-5-foot section of paper wall requires a <em>full-round action</em>. Though this false wall is easy to punch through, it requires a successful DC 13 <em>Perception</em> check to identify the wall as a fake. If the creator of the paper wall spends an additional <em>full-round action</em> disguising the wall with dirt and pebbles, the DC increases by 2.</p>\n<p><b>Create</b>: <em>Craft</em> (alchemy) DC 15</p>",
+    "description": "<p>This jar of thick, gritty paste is made from coarsely ground plant matter, weak epoxy, and <em>bat</em> guano. When exposed to air, the moldable substance quickly creates a thin, paper-like surface, which is ideal for creating false earthen walls. Creating a 5-foot-by-5-foot section of paper wall requires a <em>full-round action</em>. Though this false wall is easy to punch through, it requires a successful DC 13 <em>Perception</em> check to identify the wall as a fake. If the creator of the paper wall spends an additional <em>full-round action</em> disguising the wall with dirt and pebbles, the DC increases by 2.</p><p><strong>Create</strong>: <em>Craft</em> (alchemy) DC 15</p>",
     "id": "aybfdqdtalbvspne",
     "name": "Paste, Paper Wall",
     "price": 10,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO9432",
+        "pages": "29"
+      }
+    ],
+    "subType": "tool",
     "uuid": "Compendium.pf1.items.Item.aybfdqdtalbvspne",
     "weight": 2
   },
@@ -9998,10 +10030,16 @@
   "cftwbwjyjhhdhdtk": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 12 gp; <b>Weight</b> 80 lbs.</p>\n<p>This kit is actually four bundles of gear, designed so four individuals can share the load. It consists of four bedrolls, four blankets, a day's worth of <em>firewood</em>, a <em>flint and steel</em>, a tindertwig, four mess kits, a <em>cooking kit</em>, and 8 days of trail rations (with the expectation that adventurers will supplement the rations with a little hunting as they travel). Adventurers expecting inclement weather should also purchase one or more tents.</p>",
+    "description": "<p>This kit is actually four bundles of gear, designed so four individuals can share the load. It consists of four bedrolls, four blankets, a day's worth of <em>firewood</em>, a <em>flint and steel</em>, a tindertwig, four mess kits, a <em>cooking kit</em>, and 8 days of trail rations (with the expectation that adventurers will supplement the rations with a little hunting as they travel). Adventurers expecting inclement weather should also purchase one or more tents.</p>",
     "id": "cftwbwjyjhhdhdtk",
     "name": "Kit, Campsite",
     "price": 12,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.cftwbwjyjhhdhdtk",
     "weight": 80
@@ -10025,10 +10063,24 @@
   "cmascfsgbonevmib": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 8 sp; <b>Weight</b> 12 lbs.</p>\n<p>This flexible pole can be anywhere from 15 to 30 feet in length. When used properly, it helps you keep your balance when crossing narrow walkways. Using a balancing pole grants you a +1 <em>circumstance bonus</em> on <em>Acrobatics</em> checks made to traverse a narrow surface.</p>\n<p>Poles (of all sorts) are also commonly used to probe for hidden or obscured things in nearby spaces, or to trigger location-based traps. If you vault with a pole as part of a running jump, you gain a +2 <em>circumstance bonus</em> on your <em>Acrobatics</em> check (but must let go of the pole in the process). A pole can also prop doors open or closed, serve as a place to hang a lantern or secure a bound foe, or be used as a lever to lift a heavy object up to 5 feet away.</p>",
+    "description": "<p>This flexible pole can be anywhere from 15 to 30 feet in length. When used properly, it helps you keep your balance when crossing narrow walkways. Using a balancing pole grants you a +1 <em>circumstance bonus</em> on <em>Acrobatics</em> checks made to traverse a narrow surface.</p><p>Poles (of all sorts) are also commonly used to probe for hidden or obscured things in nearby spaces, or to trigger location-based traps. If you vault with a pole as part of a running jump, you gain a +2 <em>circumstance bonus</em> on your <em>Acrobatics</em> check (but must let go of the pole in the process). A pole can also prop doors open or closed, serve as a place to hang a lantern or secure a bound foe, or be used as a lever to lift a heavy object up to 5 feet away.</p>",
     "id": "cmascfsgbonevmib",
     "name": "Pole, Balancing",
     "price": 0.8,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "184"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.cmascfsgbonevmib",
     "weight": 12
@@ -10221,6 +10273,12 @@
     "id": "cusrgzhtfmjrlhdv",
     "name": "Paper, Glue",
     "price": 0.1,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.cusrgzhtfmjrlhdv"
   },
@@ -10243,10 +10301,16 @@
   "cvuwovxooiinnhtq": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 15 gp; <b>Weight</b> 12 lbs.</p>\n<p>This kit includes a <em>glass cutter</em>, <em>glue paper</em> (5 sheets), a <em>grappling hook</em>, a masterwork <em>backpack</em>, and silk <em>rope</em> (50 feet).</p>",
+    "description": "<p>This kit includes a <em>glass cutter</em>, <em>glue paper</em> (5 sheets), a <em>grappling hook</em>, a masterwork <em>backpack</em>, and silk <em>rope</em> (50 feet).</p>",
     "id": "cvuwovxooiinnhtq",
     "name": "Kit, Cat Burglar's",
     "price": 15,
+    "sources": [
+      {
+        "id": "PZO9460",
+        "pages": "13"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.cvuwovxooiinnhtq",
     "weight": 12
@@ -10678,10 +10742,16 @@
   "dmcdsjslcjpfayxg": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 3 gp; <b>Weight</b> 10 lbs.</p>\n<p>This kit includes a badge (tin <em>brooch</em> worth 5 sp), <em>flint and steel</em>, a shield sconce, a <em>signal whistle</em>, and torches (10).</p>",
+    "description": "<p>This kit includes a badge (tin <em>brooch</em> worth 5 sp), <em>flint and steel</em>, a shield sconce, a <em>signal whistle</em>, and torches (10).</p>",
     "id": "dmcdsjslcjpfayxg",
     "name": "Kit, Watchman's",
     "price": 3,
+    "sources": [
+      {
+        "id": "PZO9460",
+        "pages": "13"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.dmcdsjslcjpfayxg",
     "weight": 10
@@ -11213,10 +11283,20 @@
   "egbdzkdcdlbhlicd": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 3 gp; <b>Weight</b> 16 lbs.</p>\n<p>This kit contains an iron <em>pot</em>, an iron skillet, a ladle, a skewer, a wooden cutting board, a cutting knife, an iron tripod for the <em>pot</em>, a packet of tinder, and a small selection of local or otherwise easy to find seasonings. You can attach the skewer to the tripod for roasting small game animals. All the component pieces (except the skillet) fit within the <em>pot</em> for easy storage and transport.</p>",
+    "description": "<p>This kit contains an iron <em>pot</em>, an iron skillet, a ladle, a skewer, a wooden cutting board, a cutting knife, an iron tripod for the <em>pot</em>, a packet of tinder, and a small selection of local or otherwise easy to find seasonings. You can attach the skewer to the tripod for roasting small game animals. All the component pieces (except the skillet) fit within the <em>pot</em> for easy storage and transport.</p>",
     "id": "egbdzkdcdlbhlicd",
     "name": "Kit, Cooking",
     "price": 3,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.egbdzkdcdlbhlicd",
     "weight": 16
@@ -11383,10 +11463,16 @@
   "enzysybyowwfrdcd": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 SP; <b>Weight</b> 1/2 lb.</p>\n<p>This leather pack is supported by two straps that can be loosened or tightened to fit most body types. It can be adjusted to any facing along its wearer's waist. The pack can store up to 1/2 cubic foot of material.</p>",
+    "description": "<p>This leather pack is supported by two straps that can be loosened or tightened to fit most body types. It can be adjusted to any facing along its wearer's waist. The pack can store up to 1/2 cubic foot of material.</p>",
     "id": "enzysybyowwfrdcd",
     "name": "Pouch, Waist",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO1140",
+        "pages": "245"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.enzysybyowwfrdcd",
     "weight": 0.5
@@ -11943,6 +12029,12 @@
     "id": "fyvgjvyalienghml",
     "name": "Shears",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO9481",
+        "pages": "17"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.fyvgjvyalienghml",
     "weight": 0.5
@@ -12429,6 +12521,12 @@
     "id": "gjnpbspqfceldzlj",
     "name": "Kit, Survival",
     "price": 0,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "58"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.gjnpbspqfceldzlj"
   },
@@ -13151,11 +13249,21 @@
   "hgfkwqjdkbhqslkv": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 10 gp; <b>Weight</b> 2 lbs.</p>\n<p>This kit is used by midwives to care for pregnant women and to deliver babies. Each kit contains herbs to treat common conditions during pregnancy, salves for aches and distended skin, swaddling cloths, a small but sharp knife for cutting an umbilical cord, powder for cleaning the newborn, bandages, a needle, and thread. Using the kit gives you a +4 <em>circumstance bonus</em> on <em>Heal</em> checks when dealing with <em>humanoid</em> pregnancy or birth. You may use it for other kinds pregnant or birthing creatures (such as <em>animals</em> or <em>monstrous humanoids</em>), but it only gives a +2 bonus on such <em>Heal</em> checks. A midwife's kit is exhausted after 10 uses.</p>",
+    "description": "<p>This kit is used by midwives to care for pregnant women and to deliver babies. Each kit contains herbs to treat common conditions during pregnancy, salves for aches and distended skin, swaddling cloths, a small but sharp knife for cutting an umbilical cord, powder for cleaning the newborn, bandages, a needle, and thread. Using the kit gives you a +4 <em>circumstance bonus</em> on <em>Heal</em> checks when dealing with <em>humanoid</em> pregnancy or birth. You may use it for other kinds pregnant or birthing creatures (such as <em>animals</em> or <em>monstrous humanoids</em>), but it only gives a +2 bonus on such <em>Heal</em> checks. A midwife's kit is exhausted after 10 uses.</p>",
     "id": "hgfkwqjdkbhqslkv",
     "name": "Kit, Midwife's",
     "price": 10,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      }
+    ],
+    "subType": "tool",
+    "uses": {
+      "maxFormula": "10",
+      "per": "charges"
+    },
     "uuid": "Compendium.pf1.items.Item.hgfkwqjdkbhqslkv",
     "weight": 2
   },
@@ -13849,10 +13957,16 @@
   "isaceldvwsdzpofk": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 gp; <b>Weight</b> 20 lb.</p>\n<p>Each ski is a flat piece of wood about 5-6 feet long for a Medium wearer, curled up slightly at the front end, with lengthwise grooves along the underside and a wooden or metal bracket with laces on top for holding the wearer's boot in place. Wearing skis allows you to move on snow and ice at normal speed, but your movement is reduced to 5 feet on all other terrain. You normally use a pair of spiked poles to help you move and maintain balance while skiing, but javelins, shortspears, or even trimmed-down saplings will do if nothing else more suitable is available. Donning or removing a ski is a <em>full-round action</em>, though the laces can be cut as a <em>move action</em> (which requires repairing or replacing the laces if you want to use the skis again).</p>",
+    "description": "<p>Each ski is a flat piece of wood about 5-6 feet long for a Medium wearer, curled up slightly at the front end, with lengthwise grooves along the underside and a wooden or metal bracket with laces on top for holding the wearer's boot in place. Wearing skis allows you to move on snow and ice at normal speed, but your movement is reduced to 5 feet on all other terrain. You normally use a pair of spiked poles to help you move and maintain balance while skiing, but javelins, shortspears, or even trimmed-down saplings will do if nothing else more suitable is available. Donning or removing a ski is a <em>full-round action</em>, though the laces can be cut as a <em>move action</em> (which requires repairing or replacing the laces if you want to use the skis again).</p>",
     "id": "isaceldvwsdzpofk",
     "name": "Skis",
     "price": 5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "89"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.isaceldvwsdzpofk",
     "weight": 20
@@ -14562,10 +14676,16 @@
   "jzxnudvlbvpvjicg": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 10 gp; <b>Weight</b> 1 lb.</p>\n<p>When you add this 1-pound bag of green powder to a gallon of water, the two combine to form 50 cubic feet of thick green foam. Unless contained, in 1 round the foam fills a 5-foot-square to a depth of 2 feet. When multiple pounds of powder are used, the foam expands at a rate of one 5-foot square per round. Ground covered with the foam is treated as difficult terrain, but is otherwise harmless. After 1 hour, the foam hardens to form a buoyant material roughly the density of honeycomb. The cured foam is easy to cut, with hardness 0 and 5 hit points per foot of thickness. The cured foam breaks down over a few days, and even faster if exposed to water. Casting transmute mud to rock on uncured foam converts it into a soft, pumice-like stone (hardness 2, 5 hit points per inch of thickness).</p>",
+    "description": "<p>When you add this 1-pound bag of green powder to a gallon of water, the two combine to form 50 cubic feet of thick green foam. Unless contained, in 1 round the foam fills a 5-foot-square to a depth of 2 feet. When multiple pounds of powder are used, the foam expands at a rate of one 5-foot square per round. Ground covered with the foam is treated as difficult terrain, but is otherwise harmless. After 1 hour, the foam hardens to form a buoyant material roughly the density of honeycomb. The cured foam is easy to cut, with hardness 0 and 5 hit points per foot of thickness. The cured foam breaks down over a few days, and even faster if exposed to water. Casting transmute mud to rock on uncured foam converts it into a soft, pumice-like stone (hardness 2, 5 hit points per inch of thickness).</p>",
     "id": "jzxnudvlbvpvjicg",
     "name": "Powder, Foaming",
     "price": 10,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "103"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.jzxnudvlbvpvjicg",
     "weight": 1
@@ -14770,10 +14890,20 @@
   "khjlezdjpmtutbfr": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 gp; <b>Weight</b> 5 lbs.</p>\n<p>This sturdy ceramic jar has a heavy lid with a few tiny holes to let air in. It is normally half-filled with water and contains four adult leeches, each about 6 inches long. A leeching kit grants you a +2 <em>circumstance bonus</em> on <em>Heal</em> checks to treat <em>poison</em>. Used for medicinal bloodletting, a <em>leech</em> can survive for 6 months between feedings.</p>",
+    "description": "<p>This sturdy ceramic jar has a heavy lid with a few tiny holes to let air in. It is normally half-filled with water and contains four adult leeches, each about 6 inches long. A leeching kit grants you a +2 <em>circumstance bonus</em> on <em>Heal</em> checks to treat <em>poison</em>. Used for medicinal bloodletting, a <em>leech</em> can survive for 6 months between feedings.</p>",
     "id": "khjlezdjpmtutbfr",
     "name": "Kit, Leeching",
     "price": 5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "184"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.khjlezdjpmtutbfr",
     "weight": 5
@@ -14832,6 +14962,12 @@
     "id": "kkprgkchaojnwezk",
     "name": "Pulque",
     "price": 0.1,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "95"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.kkprgkchaojnwezk",
     "weight": 0.5
@@ -14860,6 +14996,16 @@
     "id": "klgarsgufbovztjz",
     "name": "Kit, Riding",
     "price": 0,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      },
+      {
+        "id": "PZO9235",
+        "pages": "47"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.klgarsgufbovztjz"
   },
@@ -100782,11 +100928,21 @@
   "mioexvfndsvhtkgn": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 sp/day; <b>Weight</b> -</p>\n<p>This is the amount it costs to stable a single creature that is Large or smaller for one day, at a typical stable or hostler. Particularly fancy stables may cost more, and larger or more exotic creatures cost double.</p>",
+    "description": "<p>This is the amount it costs to stable a single creature that is Large or smaller for one day, at a typical stable or hostler. Particularly fancy stables may cost more, and larger or more exotic creatures cost double.</p>",
     "id": "mioexvfndsvhtkgn",
-    "name": "Stabling",
+    "name": "Stabling (per day)",
     "price": 0.5,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "81"
+      },
+      {
+        "id": "PZO1110",
+        "pages": "159"
+      }
+    ],
+    "subType": "misc",
     "uuid": "Compendium.pf1.items.Item.mioexvfndsvhtkgn"
   },
   "miwosghttpehpvjh": {
@@ -100890,10 +101046,16 @@
   "mqotewaresovmkld": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 sp; <b>Weight</b> 3 lbs.</p>\n<p>This kit includes juggling balls, colored handkerchiefs, playing cards, clownish makeup, and other simple props for stage magicians and other street entertainers.</p>",
+    "description": "<p>This kit includes juggling balls, colored handkerchiefs, playing cards, clownish makeup, and other simple props for stage magicians and other street entertainers.</p>",
     "id": "mqotewaresovmkld",
     "name": "Kit, Entertainer's",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.mqotewaresovmkld",
     "weight": 3
@@ -101917,7 +102079,7 @@
   "ohtgksinvafoozaz": {
     "changes": [],
     "contextNotes": [],
-    "description": "<h4>Bathtub, Collapsible</h4>\n<p><b>Price</b> 15 gp; <b>Weight</b> 20 lbs.</p>\n<p>After 10 minutes of assembly, this collection of wooden slats provides support for a cylindrical watertight <em>canvas</em> cloth. It can hold enough water to allow 1 Medium creature to bathe in comfort without any of the risks that might come from entering lakes, rivers, or other bodies of water.</p>",
+    "description": "<p>After 10 minutes of assembly, this collection of wooden slats provides support for a cylindrical watertight <em>canvas</em> cloth. It can hold enough water to allow 1 Medium creature to bathe in comfort without any of the risks that might come from entering lakes, rivers, or other bodies of water.</p>",
     "id": "ohtgksinvafoozaz",
     "name": "Bathtub, Collapsible",
     "price": 15,
@@ -103682,7 +103844,13 @@
     "id": "rfetjvpidsjuesdw",
     "name": "Tepache",
     "price": 0.1,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "95"
+      }
+    ],
+    "subType": "food",
     "uuid": "Compendium.pf1.items.Item.rfetjvpidsjuesdw",
     "weight": 0.5
   },
@@ -103732,11 +103900,17 @@
   "rhqropvelppztlnm": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 gp; <b>Weight</b> 1 lb.</p>\n<p>This wooden box easily holds 10 scrolls and has small clips or bookmarks for easier indexing. Retrieving a scroll from a held scroll box is a move action. A scroll box has hardness 5, 5 hit points, a break DC of 20. A scroll box is water-tight.</p>",
+    "description": "<p>This wooden box easily holds 10 scrolls and has small clips or bookmarks for easier indexing. Retrieving a scroll from a held scroll box is a move action. A scroll box has hardness 5, 5 hit points, a break DC of 20. A scroll box is water-tight.</p>",
     "id": "rhqropvelppztlnm",
     "name": "Box, Scroll",
     "price": 5,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      }
+    ],
+    "subType": "adventuring",
     "uuid": "Compendium.pf1.items.Item.rhqropvelppztlnm",
     "weight": 1
   },
@@ -104271,10 +104445,24 @@
   "sgcmlqjebhlqagmp": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p>Bear Trap CR 1</p>\n<p><b>Price</b> 2 gp; <b>Weight</b> 10 lbs.</p>\n<p><b>Type</b> mechanical; <b>Locate</b> <em>Perception</em> DC 15; <b>Disarm</b> <em>Disable Device</em> DC 20; <b>Trigger</b> location; <b>Reset</b> manual</p>\n<p><b>Effect</b> Atk +10 melee (2d6+3); sharp jaws spring shut around the creature's ankle and halve the creature's base speed (or hold the creature immobile if the <em>trap</em> is attached to a solid object); the creature can escape with a DC 20 <em>Disable Device</em> check, DC 22 <em>Escape Artist</em> check, or DC 26 <em>Strength</em> check.</p>\n<p>Although intended for trapping large <em>animals</em>, bear traps work as well for trapping <em>humanoids</em> or monsters. The hinged jaws of the <em>trap</em> are attached to a chain, which in turn is secured to a spike driven into the ground to ensure that the victim cannot simply crawl away. Prying open the jaws or pulling the spike from the ground requires a DC 20 <em>Strength</em> check.</p>\n<h5>Offset Bear Trap CR 1/2</h5>\n<p><b>Weight</b> 10 lbs.; <b>Price</b> 3 gp</p>\n<p><b>Type</b> mechanical; <b>Notice</b> <em>Perception</em> DC 15; <b>Disable</b> <em>Disable Device</em> DC 20</p>\n<p><b>Trigger</b> location; <b>Reset</b> manual</p>\n<p><b>Effect</b> Atk +10 melee (1d6+2); jaws spring shut around the creature's ankle and hold the creature immobile; the creature can escape with a DC 20 <em>Disable Device</em> check, DC 24 <em>Escape Artist</em> check, or DC 28 <em>Strength</em> check.</p>\n<p>An offset <em>bear trap</em> is a specialized variety of a <em>bear trap</em> constructed with offset jaws coated in resin.</p>\n<p>It inflicts less damage on captured creatures but holds them more securely, and is therefore primarily used by <em>trappers</em> or bounty <em>hunters</em> who do not want to risk killing their prey. Offset bear traps are almost always secured to the ground by a heavy spike and <em>chain</em> so the captured creature can't wander far.</p>\n<h5>Sawtooth Bear Trap CR 5</h5>\n<p><b>Weight</b> 20 lbs.; <b>Price</b> 1,800 gp</p>\n<p><b>Type</b> mechanical; <b>Notice</b> <em>Perception</em> DC 25; <b>Disable</b> <em>Disable Device</em> DC 25</p>\n<p><b>Trigger</b> location; <b>Reset</b> manual</p>\n<p><b>Effect</b> Atk +15 melee (3d6+9); serrated jaws spring shut around the creature's ankle and halve the creature's base speed (or hold the creature immobile if the <em>trap</em> is attached to a solid object); the creature can escape with a DC 25 <em>Disable Device</em> check, DC 28 <em>Escape Artist</em> check, or DC 32 <em>Strength</em> check.</p>\n<p>A sawtooth <em>bear trap</em> has vicious jaws and tighter springs.</p>\n<p>Used primarily against <em>humanoids</em> or monsters rather than <em>animals</em>, sawtooth bear traps are often painted in camouflaged colors to <em>blend</em> in with the <em>trap</em> site. Most include locking plates over the spring mechanisms to prevent tampering by intelligent victims.</p>",
+    "description": "<h5>Bear Trap CR 1</h5><p><strong>Price</strong> 2 gp; <strong>Weight</strong> 10 lbs.</p><p><strong>Type</strong> mechanical; <strong>Locate</strong> <em>Perception</em> DC 15; <strong>Disarm</strong> <em>Disable Device</em> DC 20; <strong>Trigger</strong> location; <strong>Reset</strong> manual</p><p><strong>Effect</strong> Atk +10 melee (2d6+3); sharp jaws spring shut around the creature's ankle and halve the creature's base speed (or hold the creature immobile if the <em>trap</em> is attached to a solid object); the creature can escape with a DC 20 <em>Disable Device</em> check, DC 22 <em>Escape Artist</em> check, or DC 26 <em>Strength</em> check.</p><p>Although intended for trapping large <em>animals</em>, bear traps work as well for trapping <em>humanoids</em> or monsters. The hinged jaws of the <em>trap</em> are attached to a chain, which in turn is secured to a spike driven into the ground to ensure that the victim cannot simply crawl away. Prying open the jaws or pulling the spike from the ground requires a DC 20 <em>Strength</em> check.</p><h5>Offset Bear Trap CR 1/2</h5><p><strong>Weight</strong> 10 lbs.; <strong>Price</strong> 3 gp</p><p><strong>Type</strong> mechanical; <strong>Notice</strong> <em>Perception</em> DC 15; <strong>Disable</strong> <em>Disable Device</em> DC 20</p><p><strong>Trigger</strong> location; <strong>Reset</strong> manual</p><p><strong>Effect</strong> Atk +10 melee (1d6+2); jaws spring shut around the creature's ankle and hold the creature immobile; the creature can escape with a DC 20 <em>Disable Device</em> check, DC 24 <em>Escape Artist</em> check, or DC 28 <em>Strength</em> check.</p><p>An offset <em>bear trap</em> is a specialized variety of a <em>bear trap</em> constructed with offset jaws coated in resin.</p><p>It inflicts less damage on captured creatures but holds them more securely, and is therefore primarily used by <em>trappers</em> or bounty <em>hunters</em> who do not want to risk killing their prey. Offset bear traps are almost always secured to the ground by a heavy spike and <em>chain</em> so the captured creature can't wander far.</p><h5>Sawtooth Bear Trap CR 5</h5><p><strong>Weight</strong> 20 lbs.; <strong>Price</strong> 1,800 gp</p><p><strong>Type</strong> mechanical; <strong>Notice</strong> <em>Perception</em> DC 25; <strong>Disable</strong> <em>Disable Device</em> DC 25</p><p><strong>Trigger</strong> location; <strong>Reset</strong> manual</p><p><strong>Effect</strong> Atk +15 melee (3d6+9); serrated jaws spring shut around the creature's ankle and halve the creature's base speed (or hold the creature immobile if the <em>trap</em> is attached to a solid object); the creature can escape with a DC 25 <em>Disable Device</em> check, DC 28 <em>Escape Artist</em> check, or DC 32 <em>Strength</em> check.</p><p>A sawtooth <em>bear trap</em> has vicious jaws and tighter springs.</p><p>Used primarily against <em>humanoids</em> or monsters rather than <em>animals</em>, sawtooth bear traps are often painted in camouflaged colors to <em>blend</em> in with the <em>trap</em> site. Most include locking plates over the spring mechanisms to prevent tampering by intelligent victims.</p>",
     "id": "sgcmlqjebhlqagmp",
     "name": "Trap, Bear",
     "price": 2,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "184"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.sgcmlqjebhlqagmp",
     "weight": 10
@@ -104309,7 +104497,7 @@
   "sipyivqdvdoyddov": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><strong>Price</strong> 3,500 gp; <strong>Accuracy</strong> +5; <strong>Associated Skill</strong> <em>Knowledge</em> (geography) (DC 25)</p><p>DESCRIPTION</p><p>Compiled from the recovered diaries of a clerk, this waterproof volume is a useful guide to those exploring the drowned city. Most of the information is dated, but the sketched maps and descriptions of major buildings remain useful.</p><p>SKILL BONUSES</p><ul><li>Balance on slippery surface (<em>Acrobatics</em> +4)</li></ul>",
+    "description": "<p><strong>Accuracy</strong> +5; <strong>Associated Skill</strong> <em>Knowledge</em> (geography) (DC 25)</p><p>Compiled from the recovered diaries of a clerk, this waterproof volume is a useful guide to those exploring the drowned city. Most of the information is dated, but the sketched maps and descriptions of major buildings remain useful.</p><h4>Skill Bonuses</h4><ul><li><p>Balance on slippery surface (<em>Acrobatics</em> +4)</p></li></ul>",
     "id": "sipyivqdvdoyddov",
     "name": "Observations of the Drowned City",
     "price": 3500,
@@ -105227,11 +105415,21 @@
   "ucyddgbpuqmsvydk": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 1 gp; <b>Weight</b> 10 lbs.</p>\n<p>A stretcher allows two people to share the burden of carrying one heavy object. You can also use it to drag a load you couldn't carry on your own. A stretcher holds up to 300 pounds.</p>",
+    "description": "<p>A stretcher allows two people to share the burden of carrying one heavy object. You can also use it to drag a load you couldn't carry on your own. A stretcher holds up to 300 pounds.</p>",
     "id": "ucyddgbpuqmsvydk",
     "name": "Stretcher",
     "price": 1,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
+    "subType": "tool",
     "uuid": "Compendium.pf1.items.Item.ucyddgbpuqmsvydk",
     "weight": 10
   },
@@ -105258,10 +105456,16 @@
   "ufgxrhfkgrmgfqgf": {
     "changes": [],
     "contextNotes": [],
-    "description": "<h4>Wine, Sealord</h4>\n<p><b>Price</b> 15 gp; <b>Weight</b> 1/2 lb.</p>\n<p>These red and white wines grown in certain coastal vineyards have a sweet-tart flavor valued by nobles in many lands.</p>\n<h3>Beverages (Nonalcoholic)</h3>",
+    "description": "<p>These red and white wines grown in certain coastal vineyards have a sweet-tart flavor valued by nobles in many lands.</p>",
     "id": "ufgxrhfkgrmgfqgf",
     "name": "Wine, Sealord",
     "price": 15,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "95"
+      }
+    ],
     "subType": "food",
     "uuid": "Compendium.pf1.items.Item.ufgxrhfkgrmgfqgf",
     "weight": 0.5
@@ -105424,6 +105628,12 @@
     "id": "ukhmoytyvteruyvw",
     "name": "Kumis",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "95"
+      }
+    ],
     "subType": "food",
     "uuid": "Compendium.pf1.items.Item.ukhmoytyvteruyvw",
     "weight": 1.5
@@ -105668,10 +105878,16 @@
   "uxvxpbqkdwuddrmj": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 sp; <b>Weight</b> 3 lbs.</p>\n<p>This kit includes a simple fishing <em>pole</em> and a small box that contains fishing tackle (hooks, lines, sinkers, floats, and lures).</p>",
+    "description": "<p>This kit includes a simple fishing <em>pole</em> and a small box that contains fishing tackle (hooks, lines, sinkers, floats, and lures).</p>",
     "id": "uxvxpbqkdwuddrmj",
     "name": "Kit, Fishing",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.uxvxpbqkdwuddrmj",
     "weight": 3
@@ -106538,11 +106754,25 @@
   "wcvbvkepoxfeftda": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 15 gp; <b>Weight</b> 1/2 lb.</p>\n<p>A shaving kit contains a straight razor, a <em>whetstone</em>, a small mirror, a brush, a cup, and enough shaving powder to last a Medium humanoid 50 shaves.</p>",
+    "description": "<p>A shaving kit contains a straight razor, a <em>whetstone</em>, a small mirror, a brush, a cup, and enough shaving powder to last a Medium humanoid 50 shaves.</p>",
     "id": "wcvbvkepoxfeftda",
     "name": "Kit, Shaving",
     "price": 15,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
+    "uses": {
+      "maxFormula": "50",
+      "per": "charges"
+    },
     "uuid": "Compendium.pf1.items.Item.wcvbvkepoxfeftda",
     "weight": 0.5
   },
@@ -106775,10 +107005,16 @@
   "wvwuktjsglevaurn": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 15gp; <b>Weight</b>1lb.</p>\n<p>This sticky light blue paste grows pleasantly cool to the touch whenever it is exposed to light. Spreading a dose on your face and hands takes a full-round action and grants you a +2 alchemical bonus on saves to resist hot weather. In areas of bright light this bonus increases to +4, while in areas of dim light or darkness it is negated. A dose of chill cream lasts for 1 hour after being applied. A newly crafted bottle of chill cream holds 5 doses.</p>",
+    "description": "<p>This sticky light blue paste grows pleasantly cool to the touch whenever it is exposed to light. Spreading a dose on your face and hands takes a full-round action and grants you a +2 alchemical bonus on saves to resist hot weather. In areas of bright light this bonus increases to +4, while in areas of dim light or darkness it is negated. A dose of chill cream lasts for 1 hour after being applied. A newly crafted bottle of chill cream holds 5 doses.</p>",
     "id": "wvwuktjsglevaurn",
     "name": "Cream, Chill",
     "price": 15,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "103"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.wvwuktjsglevaurn",
     "weight": 1
@@ -107023,10 +107259,20 @@
   "xerhuoqgozcrkcfm": {
     "changes": [],
     "contextNotes": [],
-    "description": "<h4>Ladder, Folding</h4>\n<p><b>Price</b> 2 gp; <b>Weight</b> 16 lbs.</p>\n<p>The hook, pole, and rungs of this 10-foot ladder are hinged, allowing you to fold it into a 3-foot-by-1-foot-by-1-foot bundle. Folding or unfolding it is a standard action.</p>",
+    "description": "<p>The hook, pole, and rungs of this 10-foot ladder are hinged, allowing you to fold it into a 3-foot-by-1-foot-by-1-foot bundle. Folding or unfolding it is a standard action.</p>",
     "id": "xerhuoqgozcrkcfm",
     "name": "Ladder, Folding",
     "price": 2,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "56"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.xerhuoqgozcrkcfm",
     "weight": 16
@@ -107034,10 +107280,28 @@
   "xgpkubiejthpawmf": {
     "changes": [],
     "contextNotes": [],
-    "description": "<h4>String or Twine</h4>\n<p><b>Price</b> 1 cp; <b>Weight</b> 1/2 lb.</p>\n<p>Sold in balls or spools of 50 feet, string and twine are useful for rigging traps and alarms and are a vital component of grappling bolts and arrows. String or twine has hardness 0, 1 hit point, and a break DC of 14.</p>",
+    "description": "<p>Sold in balls or spools of 50 feet, string and twine are useful for rigging traps and alarms and are a vital component of grappling bolts and arrows. String or twine has hardness 0, 1 hit point, and a break DC of 14.</p>",
     "id": "xgpkubiejthpawmf",
     "name": "String or Twine",
     "price": 0.01,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "58"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      },
+      {
+        "id": "PZO9235",
+        "pages": "48"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "183"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.xgpkubiejthpawmf",
     "weight": 0.5
@@ -107246,22 +107510,6 @@
     "subType": "adventuring",
     "uuid": "Compendium.pf1.items.Item.xrcgztyazquxrdfz",
     "weight": 20
-  },
-  "xugjnoxhuyxarhdt": {
-    "changes": [],
-    "contextNotes": [],
-    "description": "<p>This 50-page tome contains accurate drawings of various common <em>animal</em>, <em>humanoid</em>, and monster tracks, as well as notes on stride length, tread depth, and similarly useful information. The book gives you a +2 <em>circumstance bonus</em> to identify a creature by its tracks, though the use of shoes makes identifying many <em>humanoids</em> difficult or impossible. Though the book can't help you identify unique individuals, it can help you tell an <em>ogre</em> footprint from a <em>troll</em> footprint, or an <em>elf's</em> track from an <em>orc's</em>. Books sold in different areas may have different footprints, depending on what creatures are common to that location.</p>",
-    "id": "xugjnoxhuyxarhdt",
-    "name": "Footprints Book",
-    "price": 50,
-    "sources": [
-      {
-        "id": "PZO1115"
-      }
-    ],
-    "subType": "gear",
-    "uuid": "Compendium.pf1.items.Item.xugjnoxhuyxarhdt",
-    "weight": 3
   },
   "xyblokpjiuenfbqe": {
     "changes": [],
@@ -107632,10 +107880,16 @@
   "yjjcxphmnjpabypf": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 2 gp; <b>Weight</b> 1 lb.</p>\n<p>This soft leather case contains a vial for holding ink, an ink pen, spare pen nibs, a small container of pigment for making <em>ink</em>, a tiny knife for cutting quills into pens, a blotter, and a small ruler.</p>",
+    "description": "<p>This soft leather case contains a vial for holding ink, an ink pen, spare pen nibs, a small container of pigment for making <em>ink</em>, a tiny knife for cutting quills into pens, a blotter, and a small ruler.</p>",
     "id": "yjjcxphmnjpabypf",
     "name": "Kit, Scrivener's",
     "price": 2,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "57"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.yjjcxphmnjpabypf",
     "weight": 1
@@ -107654,10 +107908,20 @@
   "yjvcbiugyvywjjrg": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 15 gp; <b>Weight</b> 10 lbs.</p>\n<p>This kit includes multiple sets of well-balanced objects, such as balls, clubs, knives, rings, and torches. It provides a +1 bonus on <em>Perform</em> (act or comedy) checks and checks involving juggling.</p>",
+    "description": "<p>This kit includes multiple sets of well-balanced objects, such as balls, clubs, knives, rings, and torches. It provides a +1 bonus on <em>Perform</em> (act or comedy) checks and checks involving juggling.</p>",
     "id": "yjvcbiugyvywjjrg",
     "name": "Kit, Juggler's",
     "price": 15,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "77"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.yjvcbiugyvywjjrg",
     "weight": 10
@@ -107680,10 +107944,16 @@
   "ypjtcrhqnfrjkkfi": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 10 gp; <b>Weight</b> 1 lb.</p>\n<p>This fist-sized alchemically treated animal bladder is tightly sealed around a small wooden grip. By giving the handle a sharp twist you break a tiny glass ampoule just inside the bladder, filling the bag with buoyant gas and causing it to swell into a 3-foot-diameter sphere. Inflating the balloon is a move action. Once filled, the balloon floats upward at a speed of 60 feet per round. The balloon can lift up to 20 pounds of weight as it rises, though carrying more than 10 pounds reduces its speed to 30 feet per round. Multiple balloons attached to a single object add their carrying capacities together when determining how much weight they can lift. If a balloon is not held or bound in place in some manner, it continues to rise until it reaches a height of 600 feet, or until 10 minutes have passed, after which it pops or deflates and is destroyed.</p>",
+    "description": "<p>This fist-sized alchemically treated animal bladder is tightly sealed around a small wooden grip. By giving the handle a sharp twist you break a tiny glass ampoule just inside the bladder, filling the bag with buoyant gas and causing it to swell into a 3-foot-diameter sphere. Inflating the balloon is a move action. Once filled, the balloon floats upward at a speed of 60 feet per round. The balloon can lift up to 20 pounds of weight as it rises, though carrying more than 10 pounds reduces its speed to 30 feet per round. Multiple balloons attached to a single object add their carrying capacities together when determining how much weight they can lift. If a balloon is not held or bound in place in some manner, it continues to rise until it reaches a height of 600 feet, or until 10 minutes have passed, after which it pops or deflates and is destroyed.</p>",
     "id": "ypjtcrhqnfrjkkfi",
     "name": "Buoyant Balloon",
     "price": 10,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "103"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.ypjtcrhqnfrjkkfi",
     "weight": 1
@@ -108115,10 +108385,20 @@
   "zdpsbbtgrlavxngj": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 5 sp; <b>Weight</b> 5 lbs.</p>\n<p>This white, dry powder mixes with water to form a paste, which hardens over the course of an hour to create a solid material. It can be used to make casts of footprints or carvings, fill in gaps or cracks in walls, or (if applied over a cloth wrapping) create a cast for a broken bone. Hardened plaster has hardness 1 and 5 hit points per inch of thickness. A 5-pound clay pot of plaster can cover about 5 square feet of flat space to a depth of 1 inch, five Medium forearm or lower-leg casts, two Medium full-arm or full-leg casts, or twice as many casts for a Small creature.</p>",
+    "description": "<p>This white, dry powder mixes with water to form a paste, which hardens over the course of an hour to create a solid material. It can be used to make casts of footprints or carvings, fill in gaps or cracks in walls, or (if applied over a cloth wrapping) create a cast for a broken bone. Hardened plaster has hardness 1 and 5 hit points per inch of thickness. A 5-pound clay pot of plaster can cover about 5 square feet of flat space to a depth of 1 inch, five Medium forearm or lower-leg casts, two Medium full-arm or full-leg casts, or twice as many casts for a Small creature.</p>",
     "id": "zdpsbbtgrlavxngj",
     "name": "Plaster, Casting",
     "price": 0.5,
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "103"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "184"
+      }
+    ],
     "subType": "gear",
     "uuid": "Compendium.pf1.items.Item.zdpsbbtgrlavxngj",
     "weight": 5
@@ -108284,11 +108564,25 @@
   "znfgklsetndqyreg": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><b>Price</b> 2 gp; <b>Weight</b> 2 lbs.</p>\n<p>This leather or hemp harness allows a holder to restrain and control a domesticated animal. A harness is standard equipment for anyone trying to teach an animal tricks with the Handle Animal skill. Ready-made harnesses are available in most markets for common domesticated animals such as cats, dogs, horses, and oxen, but harnesses can be made for nearly any creature.</p>\n<ul>\n<li><i>Training Harness</i>: This specialized harness must be tailored to a specific type of <em>animal</em>. A training harness provides a +2 bonus on <em>Handle Animal</em> checks made with an <em>animal</em> wearing it.</li>\n</ul>",
+    "description": "<p>This leather or hemp harness allows a holder to restrain and control a domesticated animal. A harness is standard equipment for anyone trying to teach an animal tricks with the Handle Animal skill. Ready-made harnesses are available in most markets for common domesticated animals such as cats, dogs, horses, and oxen, but harnesses can be made for nearly any creature.</p><ul><li><p><em>Training Harness</em>: This specialized harness must be tailored to a specific type of <em>animal</em>. A training harness provides a +2 bonus on <em>Handle Animal</em> checks made with an <em>animal</em> wearing it.</p></li></ul>",
     "id": "znfgklsetndqyreg",
     "name": "Harness",
     "price": 2,
-    "subType": "gear",
+    "sources": [
+      {
+        "id": "PZO1123",
+        "pages": "81"
+      },
+      {
+        "id": "PZO1115",
+        "pages": "185"
+      },
+      {
+        "id": "PZO9410",
+        "pages": "19"
+      }
+    ],
+    "subType": "animalGear",
     "uuid": "Compendium.pf1.items.Item.znfgklsetndqyreg",
     "weight": 2
   },

@@ -2041,18 +2041,18 @@
       {
         "activation": "free",
         "damage": {
-          "formula": "floor((@class.unlevel - 2) / 2)",
-          "types": ["nonlethal", "precision"]
+          "formula": "(min(9, floor((@class.unlevel - 2) / 2)))d6",
+          "types": ["precision"]
         },
-        "name": "Use nonlethal"
+        "name": "Use"
       },
       {
         "activation": "free",
         "damage": {
-          "formula": "floor((@class.unlevel - 2) / 2)",
-          "types": ["precision"]
+          "formula": "(min(9, floor((@class.unlevel - 2) / 2)))d6",
+          "types": ["nonlethal", "precision"]
         },
-        "name": "Use"
+        "name": "Use nonlethal"
       }
     ],
     "changes": [],
@@ -4896,8 +4896,7 @@
     "subType": "classFeat",
     "tag": "utilityShot",
     "uses": {
-      "maxFormula": "@resources.grit.value",
-      "per": "charges"
+      "source": "grit"
     },
     "uuid": "Compendium.pf1.class-abilities.Item.8wPhoiyqd0HQvMl5"
   },
@@ -11998,7 +11997,7 @@
         "activation": "standard",
         "damage": {
           "formula": "(floor((@class.unlevel + 1) / 3))d6",
-          "types": ["positive"]
+          "types": ["negative"]
         },
         "name": "Negative - Heal undead",
         "range": "30 ft"
@@ -13975,7 +13974,7 @@
         "actionType": "rsak",
         "activation": "standard",
         "damage": {
-          "formula": "1d4 + (floor(@class.unlevel / 2))",
+          "formula": "1d4 + max(1, floor(@class.unlevel / 2))",
           "types": ["force"]
         },
         "name": "Use",
@@ -20100,6 +20099,12 @@
     "grantsBuffs": [],
     "id": "ZMk7lj8hea8clAxe",
     "name": "Gunslinger Initiative",
+    "sources": [
+      {
+        "id": "PZO1118",
+        "pages": "10"
+      }
+    ],
     "subType": "classFeat",
     "uuid": "Compendium.pf1.class-abilities.Item.ZMk7lj8hea8clAxe"
   },
@@ -27103,7 +27108,7 @@
         "actionType": "msak",
         "activation": "attack",
         "damage": {
-          "formula": "(ceil(@class.unlevel / 2))d6",
+          "formula": "(floor(@class.unlevel / 2))d6",
           "types": ["positive"]
         },
         "name": "Touch Haunt",
@@ -31546,7 +31551,7 @@
           "types": ["electric"]
         },
         "name": "Use",
-        "range": "30 ft. spec",
+        "range": "30 ft",
         "touch": true
       }
     ],
@@ -39215,11 +39220,11 @@
         "actionType": "rsak",
         "activation": "standard",
         "damage": {
-          "formula": "1 + floor(@class.unlevel / 2)",
+          "formula": "1d4 + floor(@class.unlevel / 2)",
           "types": ["bludgeoning"]
         },
         "name": "Use",
-        "range": "30 spec",
+        "range": "30 ft",
         "touch": true
       }
     ],

@@ -88,7 +88,7 @@ exports[`normalized-output snapshots class: Barbarian 1`] = `
     },
     {
       "featureId": "aYdjgDZJCNvKpLQP",
-      "level": 16,
+      "level": 17,
       "name": "Tireless Rage",
       "resolved": true,
       "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP",

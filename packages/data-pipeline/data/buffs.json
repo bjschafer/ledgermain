@@ -571,7 +571,7 @@
   "4gSZu1v9lw3vAD56": {
     "changes": [
       {
-        "formula": "1 + floor(@item.unlevel / 5)",
+        "formula": "1 + floor(@item.level / 5)",
         "target": "allSavingThrows",
         "type": "resist"
       }
@@ -1028,7 +1028,7 @@
       }
     ],
     "contextNotes": [],
-    "description": "<p>Applies -[[(1 + floor(@item.unlevel / 5))]] penalty to saving throws as per Taboo (Domain Power)</p>",
+    "description": "<p>Applies -[[(1 + floor(@item.level / 5))]] penalty to saving throws as per Taboo (Domain Power)</p>",
     "duration": {
       "end": "turnStart",
       "units": "minute",
@@ -1586,7 +1586,7 @@
   "G4KDVMpA5nH0r9sF": {
     "changes": [
       {
-        "formula": "10",
+        "formula": "2",
         "target": "skill.per",
         "type": "competence"
       }
@@ -2511,7 +2511,7 @@
     "description": "<p>Allows rerolling a will save with a +4 competence bonus as per Danger Ward.</p>",
     "duration": {
       "end": "initiative",
-      "units": "round",
+      "units": "minute",
       "value": "1"
     },
     "id": "QkPDtDGeFcWZe6i9",
@@ -2988,7 +2988,7 @@
         "type": "untyped"
       },
       {
-        "formula": "5",
+        "formula": "10",
         "target": "skill.per",
         "type": "competence"
       }
@@ -3787,7 +3787,7 @@
   "dHZ25yUwzmosJZbw": {
     "changes": [
       {
-        "formula": "ifelse(lte(@item.level, 8), 30, 60)",
+        "formula": "ifelse(lt(@item.level, 8), 60, 90)",
         "operator": "set",
         "target": "sensedv",
         "type": "racial"
@@ -4229,7 +4229,7 @@
       {
         "formula": "10",
         "target": "landSpeed",
-        "type": "untyped"
+        "type": "enh"
       }
     ],
     "contextNotes": [
@@ -4238,7 +4238,7 @@
         "text": "Fly speed increases to 60 feet (average) in area of no gravity"
       }
     ],
-    "description": "<p>Grants:</p><ul><li>+2 to strength checks</li><li>+6 enh. to strength</li><li>+6 enh. to dexterity</li><li>+10 ft. land speed</li><li>20 ft. fly speed</li></ul><p>See Powered Armor for more details.</p>",
+    "description": "<p>Grants:</p><ul><li>+2 to strength checks</li><li>+6 enh. to strength</li><li>+6 enh. to dexterity</li><li>+10 ft. enh. land speed</li><li>20 ft. fly speed</li></ul><p>See Powered Armor for more details.</p>",
     "duration": {
       "end": "initiative",
       "units": "hour",
@@ -4737,7 +4737,7 @@
         "type": "untyped"
       },
       {
-        "formula": "@item.level",
+        "formula": "floor(@item.level / 2)",
         "target": "damage",
         "type": "untyped"
       }
@@ -5081,7 +5081,7 @@
     "description": "<p>Grants X-ray vision while active as per Veemod goggles with Veemod (prismatic).</p>",
     "duration": {
       "end": "initiative",
-      "units": "hour",
+      "units": "round",
       "value": "1"
     },
     "id": "pbyW9fpqSA3qAwmI",
@@ -5911,7 +5911,7 @@
     "description": "<p>Allows rerolling a reflex save with a +4 competence bonus as per Danger Ward.</p>",
     "duration": {
       "end": "initiative",
-      "units": "round",
+      "units": "minute",
       "value": "1"
     },
     "id": "zbwheXCZgoOYOYNm",

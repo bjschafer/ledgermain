@@ -1142,9 +1142,9 @@ describe("mundane weapons (new in schema v2)", () => {
 
 describe("items (issue #15 — full usable breadth of the `items` pack)", () => {
   it("vendors (nearly) every non-folder entry in the pack", () => {
-    // 1089 entries as of the pinned SHA (v11.11): the `items` pack has 1124
-    // YAML docs total, of which 35 are Folder documents (organizational only,
-    // excluded via `isFolderDoc`) — 1124 - 35 = 1089. No item *type* is
+    // 1088 entries as of the pinned SHA (v11.11): the `items` pack's YAML docs
+    // minus its Folder documents (organizational only, excluded via
+    // `isFolderDoc`) and the copies a container packs. No item *type* is
     // excluded: loot, equipment, container, weapon (splash/thrown one-shots),
     // and consumable (staves/rods/poisons) all vend. Bumping the SHA may
     // shift this; changes here should be deliberate + reviewed. Counted
@@ -1152,7 +1152,7 @@ describe("items (issue #15 — full usable breadth of the `items` pack)", () => 
     // alphanumerics; every non-pack id is namespaced with a colon) so this
     // stays a statement about the pack alone.
     const vendored = Object.values(ref.items).filter((it) => !it.id.includes(":"));
-    expect(vendored.length).toBe(1089);
+    expect(vendored.length).toBe(1088);
   });
 
   it("hand-authored supplements land alongside the pack", () => {
