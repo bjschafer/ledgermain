@@ -278,7 +278,7 @@ export function CastGroupRow({
             const spent = row.expended;
             return (
               <li key={row.index} className={`prep-copy${spent ? " is-expended" : ""}`}>
-                <span className="prep-copy-label">
+                <span>
                   Copy {i + 1} · {spent ? "cast" : "ready"}
                 </span>
                 {spent ? (

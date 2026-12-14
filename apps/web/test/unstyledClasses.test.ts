@@ -31,8 +31,7 @@ const APPS = [
     name: "reference",
     src: `${import.meta.dir}/../../reference/src`,
     css: `${import.meta.dir}/../../reference/src/styles.css`,
-    // Page wrapper inside the already-padded `.app-main`; every child spaces itself.
-    allowed: new Set(["search-page"]),
+    allowed: new Set<string>(),
   },
 ];
 
