@@ -11,6 +11,8 @@
 import { detailHref, summonHref, type SummonRouteParams } from "../hooks/useHashRoute.js";
 import { COLLECTION_BADGE, isCollectionId, type CollectionId } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
+import { statblockTemplate } from "./adjust/templates.js";
+import { evolutionBySlug } from "./evolutions.js";
 import { EMPTY_FILTER } from "./search.js";
 import { rowKey } from "./searchHistory.js";
 import { searchHref } from "./searchUrl.js";
@@ -91,7 +93,12 @@ export function refKey(ref: SavedRef): string {
 /** The route a saved ref opens; the same builders every link in the site uses. */
 export function refHref(ref: SavedRef): string {
   if (ref.kind === "entry") return detailHref(ref.collection, ref.id, ref.section);
-  return summonHref(ref.spell, ref.level, ref.params);
+  const href = summonHref(ref.spell, ref.level, ref.params);
+  // A bare "#/summon/sm/3" seeds feats from localStorage, so a saved summon
+  // with no configuration of its own still needs an explicit empty query.
+  return ref.spell !== undefined && ref.level !== undefined && !href.includes("?")
+    ? `${href}?feats=`
+    : href;
 }
 
 /** The route a named collection opens; its id is opaque and never carries content. */
@@ -238,6 +245,7 @@ export function decodeSaved(raw: string | null): { data: SavedData; corrupt: boo
     data: {
       version: 1,
       favorites: decodeRefs(record.favorites),
+      // A record written under a larger recent cap still reads, trimmed.
       recents: decodeRefs(record.recents).slice(0, RECENTS_LIMIT),
       collections: decodeCollections(record.collections),
     },
@@ -256,11 +264,10 @@ export interface SavedStorage {
  * under `lm:reference:saved:corrupt` before returning an empty one. Quarantine
  * is best effort: blocked storage still yields a usable empty record.
  */
-export function readSaved(storage: SavedStorage | null): SavedData {
+export function readSaved(storage: SavedStorage | null, raw?: string | null): SavedData {
   if (storage === null) return EMPTY_SAVED;
-  let raw: string | null;
   try {
-    raw = storage.getItem(SAVED_STORAGE_KEY);
+    if (raw === undefined) raw = storage.getItem(SAVED_STORAGE_KEY);
   } catch {
     return EMPTY_SAVED;
   }
@@ -276,14 +283,15 @@ export function readSaved(storage: SavedStorage | null): SavedData {
   return decoded.data;
 }
 
-/** Write the record; `false` means the caller keeps its session copy and says so once. */
-export function writeSaved(data: SavedData, storage: SavedStorage | null): boolean {
-  if (storage === null) return false;
+/** Return the exact payload written; null means it could not be persisted. */
+export function writeSaved(data: SavedData, storage: SavedStorage | null): string | null {
+  if (storage === null) return null;
   try {
-    storage.setItem(SAVED_STORAGE_KEY, encodeSaved(data));
-    return true;
+    const raw = encodeSaved(data);
+    storage.setItem(SAVED_STORAGE_KEY, raw);
+    return raw;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -302,6 +310,7 @@ export function createCollection(
   id: string,
   name: string,
   createdAt: number,
+  initialRef?: SavedRef,
 ): { data: SavedData; result: "created" | "invalid" | "full" | "duplicate" } {
   const trimmed = validName(name);
   if (id === "" || trimmed === null) return { data, result: "invalid" };
@@ -309,34 +318,43 @@ export function createCollection(
     return { data, result: "duplicate" };
   }
   if (data.collections.length >= COLLECTIONS_LIMIT) return { data, result: "full" };
-  return {
-    data: {
-      ...data,
-      collections: [...data.collections, { id, name: trimmed, entries: [], createdAt }],
-    },
-    result: "created",
+  if (initialRef !== undefined && totalRefs(data) >= TOTAL_REFS_LIMIT) {
+    return { data, result: "full" };
+  }
+  const next: SavedData = {
+    ...data,
+    collections: [
+      ...data.collections,
+      {
+        id,
+        name: trimmed,
+        entries: initialRef === undefined ? [] : [initialRef],
+        createdAt,
+      },
+    ],
   };
+  if (savedBytes(next) > SAVED_BYTES_LIMIT) return { data, result: "full" };
+  return { data: next, result: "created" };
 }
 
 export function renameCollection(
   data: SavedData,
   id: string,
   name: string,
-): { data: SavedData; result: "renamed" | "invalid" | "missing" } {
+): { data: SavedData; result: "renamed" | "invalid" | "missing" | "full" } {
   const trimmed = validName(name);
   if (trimmed === null) return { data, result: "invalid" };
   const current = findCollection(data, id);
   if (current === undefined) return { data, result: "missing" };
   if (current.name === trimmed) return { data, result: "renamed" };
-  return {
-    data: {
-      ...data,
-      collections: data.collections.map((collection) =>
-        collection.id === id ? { ...collection, name: trimmed } : collection,
-      ),
-    },
-    result: "renamed",
+  const next: SavedData = {
+    ...data,
+    collections: data.collections.map((collection) =>
+      collection.id === id ? { ...collection, name: trimmed } : collection,
+    ),
   };
+  if (savedBytes(next) > SAVED_BYTES_LIMIT) return { data, result: "full" };
+  return { data: next, result: "renamed" };
 }
 
 export function deleteCollection(data: SavedData, id: string): SavedData {
@@ -482,8 +500,8 @@ export function decodeSavedBackup(raw: string): DecodedBackup {
     ok: true,
     data: {
       version: 1,
-      favorites: decodeRefs(record.favorites).slice(0, FAVORITES_LIMIT),
-      recents: decodeRefs(record.recents).slice(0, RECENTS_LIMIT),
+      favorites: decodeRefs(record.favorites),
+      recents: decodeRefs(record.recents),
       collections: decodeCollections(record.collections),
     },
   };
@@ -517,12 +535,13 @@ export function mergeSaved(
     skipped: 0,
     skippedCollections: 0,
   };
-
-  let total = current.favorites.length + current.recents.length;
-  for (const collection of current.collections) total += collection.entries.length;
-
-  const favoriteKeys = new Set(current.favorites.map(refKey));
   const favorites = [...current.favorites];
+  const recents = [...current.recents];
+  const collections = [...current.collections];
+  let bytes = savedBytes(current);
+  let total = favorites.length + recents.length;
+  for (const collection of current.collections) total += collection.entries.length;
+  const favoriteKeys = new Set(current.favorites.map(refKey));
   for (const ref of incoming.favorites) {
     const key = refKey(ref);
     if (favoriteKeys.has(key)) continue;
@@ -530,14 +549,19 @@ export function mergeSaved(
       summary.skipped += 1;
       continue;
     }
+    const delta = jsonBytes(ref) + (favorites.length === 0 ? 0 : 1);
+    if (bytes + delta > SAVED_BYTES_LIMIT) {
+      summary.skipped += 1;
+      continue;
+    }
     favoriteKeys.add(key);
     favorites.push(ref);
-    summary.favorites += 1;
+    bytes += delta;
     total += 1;
+    summary.favorites += 1;
   }
 
   const recentKeys = new Set(current.recents.map(refKey));
-  const recents = [...current.recents];
   for (const ref of incoming.recents) {
     const key = refKey(ref);
     if (recentKeys.has(key)) continue;
@@ -545,14 +569,34 @@ export function mergeSaved(
       summary.skipped += 1;
       continue;
     }
+    const delta = jsonBytes(ref) + (recents.length === 0 ? 0 : 1);
+    if (bytes + delta > SAVED_BYTES_LIMIT) {
+      summary.skipped += 1;
+      continue;
+    }
     recentKeys.add(key);
     recents.push(ref);
-    summary.recents += 1;
+    bytes += delta;
     total += 1;
+    summary.recents += 1;
   }
 
-  const collections = [...current.collections];
   const ids = new Set(current.collections.map((collection) => collection.id));
+
+  // Reserve every non-colliding incoming id first, so the suffix freed for one
+  // collection cannot be handed to another incoming one.
+  const rekeyed = new Map<string, string>();
+  for (const source of incoming.collections) {
+    if (ids.has(source.id)) continue;
+    rekeyed.set(source.id, source.id);
+    ids.add(source.id);
+  }
+  for (const source of incoming.collections) {
+    if (rekeyed.has(source.id)) continue;
+    const id = freeCollectionId(ids, source.id);
+    rekeyed.set(source.id, id);
+    ids.add(id);
+  }
 
   for (const source of incoming.collections) {
     if (collections.length >= COLLECTIONS_LIMIT) {
@@ -560,94 +604,73 @@ export function mergeSaved(
       summary.skipped += source.entries.length;
       continue;
     }
-    const id = freeCollectionId(ids, source.id);
-    ids.add(id);
     const entries: SavedRef[] = [];
+    const collection: SavedCollection = {
+      id: rekeyed.get(source.id)!,
+      name: source.name,
+      entries,
+      createdAt: source.createdAt,
+    };
+    const shellDelta = jsonBytes(collection) + (collections.length === 0 ? 0 : 1);
+    if (bytes + shellDelta > SAVED_BYTES_LIMIT) {
+      summary.skippedCollections += 1;
+      summary.skipped += source.entries.length;
+      continue;
+    }
+    collections.push(collection);
+    bytes += shellDelta;
+    summary.collections += 1;
     const seen = new Set<string>();
     for (const ref of source.entries) {
       const key = refKey(ref);
       if (seen.has(key)) continue;
-      seen.add(key);
       if (entries.length >= COLLECTION_ENTRIES_LIMIT || total >= TOTAL_REFS_LIMIT) {
         summary.skipped += 1;
         continue;
       }
+      const delta = jsonBytes(ref) + (entries.length === 0 ? 0 : 1);
+      if (bytes + delta > SAVED_BYTES_LIMIT) {
+        summary.skipped += 1;
+        continue;
+      }
+      seen.add(key);
       entries.push(ref);
+      bytes += delta;
       total += 1;
+      summary.entries += 1;
     }
-    collections.push({
-      id,
-      name: source.name,
-      entries,
-      createdAt: source.createdAt,
-    });
-    summary.collections += 1;
-    summary.entries += entries.length;
   }
 
-  let data: SavedData = { version: 1, favorites, recents, collections };
-  const firstIncomingCollection = current.collections.length;
-  const firstIncomingRecent = current.recents.length;
-  const firstIncomingFavorite = current.favorites.length;
-  while (savedBytes(data) > SAVED_BYTES_LIMIT) {
-    const trimmed = trimLastIncoming(
-      data,
-      firstIncomingCollection,
-      firstIncomingRecent,
-      firstIncomingFavorite,
-    );
-    if (trimmed === null) break;
-    data = trimmed.data;
-    if (trimmed.kind === "entry") {
-      summary.entries -= 1;
-      summary.skipped += 1;
-    } else if (trimmed.kind === "recent") {
-      summary.recents -= 1;
-      summary.skipped += 1;
-    } else if (trimmed.kind === "favorite") {
-      summary.favorites -= 1;
-      summary.skipped += 1;
-    } else {
-      summary.collections -= 1;
-      summary.skippedCollections += 1;
-    }
-  }
-  return { data, summary };
+  return { data: { version: 1, favorites, recents, collections }, summary };
 }
 
-/** Take back one incoming collection, entry, recent or favorite, newest append first. */
-function trimLastIncoming(
-  data: SavedData,
-  firstCollection: number,
-  firstRecent: number,
-  firstFavorite: number,
-): { data: SavedData; kind: "entry" | "recent" | "favorite" | "collection" } | null {
-  const last = data.collections.length - 1;
-  if (last >= firstCollection) {
-    const collection = data.collections[last]!;
-    if (collection.entries.length === 0) {
-      return {
-        data: { ...data, collections: data.collections.slice(0, -1) },
-        kind: "collection",
-      };
+/**
+ * The exact UTF-8 bytes JSON.stringify writes for one value, so an import can
+ * admit items against a running total instead of re-serializing the whole
+ * record for every candidate.
+ */
+function jsonBytes(value: unknown): number {
+  const text = JSON.stringify(value) ?? "";
+  let bytes = 0;
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index);
+    if (code < 0x80) {
+      bytes += 1;
+    } else if (code < 0x800) {
+      bytes += 2;
+    } else if (code >= 0xd800 && code <= 0xdbff) {
+      const next = text.charCodeAt(index + 1);
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        bytes += 4;
+        index += 1;
+      } else {
+        bytes += 3;
+      }
+    } else {
+      bytes += 3;
     }
-    return {
-      data: {
-        ...data,
-        collections: data.collections.map((current, index) =>
-          index === last ? { ...current, entries: current.entries.slice(0, -1) } : current,
-        ),
-      },
-      kind: "entry",
-    };
   }
-  if (data.recents.length > firstRecent) {
-    return { data: { ...data, recents: data.recents.slice(0, -1) }, kind: "recent" };
-  }
-  if (data.favorites.length > firstFavorite) {
-    return { data: { ...data, favorites: data.favorites.slice(0, -1) }, kind: "favorite" };
-  }
-  return null;
+  return bytes;
 }
 
 function freeCollectionId(taken: ReadonlySet<string>, base: string): string {
@@ -663,7 +686,7 @@ export interface SavedResolution {
   name: string;
   href: string;
   badge: string;
-  /** A quieter second line: the page a section belongs to. */
+  /** A quieter second line: the page a section belongs to, or a summon's configuration. */
   context?: string;
   missing: boolean;
   /** A search for the label, offered instead of a dead link. */
@@ -674,7 +697,14 @@ export interface SavedResolution {
 export function resolveSavedRef(index: RefIndex, ref: SavedRef): SavedResolution {
   const badge = ref.kind === "entry" ? COLLECTION_BADGE[ref.collection] : "Summon";
   if (ref.kind === "summon") {
-    return { name: refLabel(ref), href: refHref(ref), badge, missing: false };
+    const context = summonContext(ref);
+    return {
+      name: refLabel(ref),
+      href: refHref(ref),
+      badge,
+      missing: false,
+      ...(context === undefined ? {} : { context }),
+    };
   }
 
   const section = ref.section ?? "";
@@ -695,11 +725,15 @@ export function resolveSavedRef(index: RefIndex, ref: SavedRef): SavedResolution
   const page =
     section === "" ? undefined : lookup.get(entryRowKey(ref.collection, ref.id, undefined));
   if (page) {
+    // The generator drops some valid sections from the index (generic titles,
+    // same-name-as-page, inherited options); DetailPage still scrolls an
+    // unknown `?s=` to the stamped element, so keep the anchor and the label.
+    const savedLabel = ref.label?.trim();
     return {
-      name: page.name,
-      href: detailHref(ref.collection, ref.id),
+      name: savedLabel ? savedLabel : page.name,
+      href: refHref(ref),
       badge,
-      context: "section not found",
+      context: page.name,
       missing: false,
     };
   }
@@ -743,6 +777,25 @@ function optionalString(value: unknown): string | undefined {
   return typeof value === "string" && value !== "" ? value : undefined;
 }
 
+/** Lone surrogates make encodeURIComponent throw, so they can never ride in a route. */
+function isWellFormed(value: string): boolean {
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(index + 1);
+      if (!(next >= 0xdc00 && next <= 0xdfff)) return false;
+      index += 1;
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function routeString(value: unknown): string | null {
+  return typeof value === "string" && value !== "" && isWellFormed(value) ? value : null;
+}
+
 function decodeRefs(value: unknown): SavedRef[] {
   if (!Array.isArray(value)) return [];
   const refs: SavedRef[] = [];
@@ -768,13 +821,15 @@ function decodeRef(value: unknown): SavedRef | null {
 
 function decodeEntryRef(value: Record<string, unknown>): SavedEntryRef | null {
   if (typeof value.collection !== "string" || !isCollectionId(value.collection)) return null;
-  if (typeof value.id !== "string" || value.id === "") return null;
+  const id = routeString(value.id);
+  if (id === null) return null;
   const section = optionalString(value.section);
+  if (section !== undefined && !isWellFormed(section)) return null;
   const label = optionalString(value.label);
   return {
     kind: "entry",
     collection: value.collection,
-    id: value.id,
+    id,
     ...(section === undefined ? {} : { section }),
     ...(label === undefined ? {} : { label }),
   };
@@ -831,11 +886,12 @@ function decodeCollections(value: unknown): SavedCollection[] {
   for (const item of value) {
     if (typeof item !== "object" || item === null || Array.isArray(item)) continue;
     const record = item as Record<string, unknown>;
-    if (typeof record.id !== "string" || record.id === "" || ids.has(record.id)) continue;
+    const id = routeString(record.id);
+    if (id === null || ids.has(id)) continue;
     if (typeof record.name !== "string" || record.name.trim() === "") continue;
-    ids.add(record.id);
+    ids.add(id);
     collections.push({
-      id: record.id,
+      id,
       name: record.name,
       entries: decodeRefs(record.entries),
       createdAt:
@@ -851,4 +907,29 @@ function summonFallbackLabel(spell: "sm" | "sna" | undefined, level: number | un
   const name =
     spell === "sna" ? "Summon Nature's Ally" : spell === "sm" ? "Summon Monster" : "Summon";
   return level === undefined ? name : `${name} ${roman(level)}`;
+}
+
+/** A saved summon's configuration in words: what distinguishes two saves of the same creature. */
+function summonContext(ref: SavedSummonRef): string | undefined {
+  const parts: string[] = [];
+  if (ref.params.cl !== undefined) parts.push(`CL ${ref.params.cl}`);
+  if (ref.params.template !== undefined) {
+    parts.push(statblockTemplate(ref.params.template)?.label ?? humanizeSlug(ref.params.template));
+  }
+  for (const feat of ref.params.feats) {
+    parts.push(statblockTemplate(feat)?.label ?? humanizeSlug(feat));
+  }
+  for (const evo of ref.params.evo) {
+    parts.push(evolutionBySlug(evo)?.name ?? humanizeSlug(evo));
+  }
+  return parts.length === 0 ? undefined : parts.join(" · ");
+}
+
+/** "summon-nature-s-ally" reads as "Summon Nature's Ally"; unknown slugs still beat raw ids. */
+function humanizeSlug(slug: string): string {
+  const words = slug.replace(/-s-/g, "'s ").replace(/-/g, " ");
+  return words.replace(
+    /(^|\s)([a-z])/g,
+    (_match: string, space: string, letter: string) => `${space}${letter.toUpperCase()}`,
+  );
 }

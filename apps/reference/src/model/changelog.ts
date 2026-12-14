@@ -19,7 +19,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-12-13-print-cards",
     date: "2026-12-13",
     title: "Print cards",
-    note: "Any entry prints as a paper card in half letter, A6, index card or Letter size, and a summoned creature prints with your feats, template and marked conditions applied.",
+    note: "Print one entry or a whole saved collection, in order, on half letter, A6, index card, Letter or A4 paper. Monster cards include marked conditions without showing live HP or damage taken.",
   },
   {
     id: "2026-12-13-feat-chains",

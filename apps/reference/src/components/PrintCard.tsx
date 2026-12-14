@@ -32,7 +32,14 @@ import {
   formatSpellSave,
   spellDamageParts,
 } from "../model/spellStats.js";
-import { activeSummonAltLists, romanLevel, SUMMON_SPELL_LABEL } from "../model/summonLists.js";
+import {
+  activeSummonAltLists,
+  romanLevel,
+  SUMMON_ALT_LISTS,
+  SUMMON_COUNTS,
+  SUMMON_LISTS,
+  SUMMON_SPELL_LABEL,
+} from "../model/summonLists.js";
 import { readStoredWorksheet } from "../model/track.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { capitalize, classLevels, joinDot, schoolName } from "../shared/format.js";
@@ -93,7 +100,13 @@ export function PrintCard({
   index: RefIndex;
   names: Map<string, string>;
 }) {
-  if (ref.kind === "summon") return <SummonCard printRef={ref} monster={entry as Monster} />;
+  if (ref.kind === "summon") {
+    return ref.creature ? (
+      <SummonCard printRef={ref} creature={ref.creature} monster={entry as Monster} />
+    ) : (
+      <SummonRosterCard printRef={ref} />
+    );
+  }
 
   switch (ref.collection) {
     case "spells":
@@ -220,22 +233,24 @@ function MonsterCard({ monster }: { monster: Monster }) {
 
 function SummonCard({
   printRef: ref,
+  creature,
   monster,
 }: {
   printRef: Extract<PrintRef, { kind: "summon" }>;
+  creature: string;
   monster: Monster;
 }) {
   const feats = new Set(ref.feats);
   const worksheet = summonWorksheet({
     spell: ref.spell,
     uptoLevel: ref.level,
-    creatureId: ref.creature,
+    creatureId: creature,
     monster,
     feats,
     altLists: activeSummonAltLists(ref.spell, feats),
     templateKey: ref.template,
     evo: ref.evo,
-    conditions: readStoredWorksheet(() => sessionStorage, ref.creature).conditions,
+    conditions: readStoredWorksheet(() => sessionStorage, creature).conditions,
   });
   return (
     <CardShell
@@ -255,6 +270,70 @@ function SummonCard({
         appliedLabels={worksheet.appliedLabels}
         notes={[...worksheet.result.notes, ...worksheet.notes]}
       />
+    </CardShell>
+  );
+}
+
+export function SummonRosterCard({
+  printRef: ref,
+}: {
+  printRef: Extract<PrintRef, { kind: "summon" }>;
+}) {
+  const spell = SUMMON_SPELL_LABEL[ref.spell];
+  const altLists = activeSummonAltLists(ref.spell, new Set(ref.feats));
+  return (
+    <CardShell
+      meta={{
+        title: `${spell} ${romanLevel(ref.level)}`,
+        assume: ref.cl
+          ? `CL ${ref.cl} · ${ref.cl} ${ref.cl === 1 ? "round" : "rounds"}`
+          : "1 round per caster level",
+      }}
+    >
+      {Array.from({ length: ref.level }, (_, index) => {
+        const level = ref.level - index;
+        const count =
+          index === 0
+            ? SUMMON_COUNTS.sameLevel
+            : index === 1
+              ? SUMMON_COUNTS.oneLower
+              : SUMMON_COUNTS.twoOrMoreLower;
+        const groups = [
+          { label: spell, source: "Core Rulebook", rows: SUMMON_LISTS[ref.spell][level] ?? [] },
+          ...altLists.map((key) => {
+            const list = SUMMON_ALT_LISTS[key];
+            return { label: list.label, source: list.source, rows: list.levels[level] ?? [] };
+          }),
+        ];
+        return (
+          <section key={level} className="prose">
+            <h2>
+              {romanLevel(level)} · {count} of the same kind
+            </h2>
+            {groups.map(
+              ({ label, source, rows }) =>
+                rows.length > 0 && (
+                  <div key={label}>
+                    <h3>
+                      {label} · {source}
+                    </h3>
+                    <ul>
+                      {rows.map((row) => (
+                        <li key={row.label}>
+                          {row.label}
+                          {row.variants?.length
+                            ? ` (${row.variants.map((variant) => variant.label).join(", ")})`
+                            : ""}
+                          {row.note ? `: ${row.note}` : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+            )}
+          </section>
+        );
+      })}
     </CardShell>
   );
 }

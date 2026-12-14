@@ -7,6 +7,7 @@
 
 import type { CollectionId } from "../shared/collections.js";
 import { COLLECTION_BADGE } from "../shared/collections.js";
+import type { SavedRef } from "./savedStore.js";
 
 export const CARD_SIZES = ["half-letter", "a6", "index-card", "letter", "a4"] as const;
 
@@ -94,14 +95,23 @@ export type PrintRef =
       kind: "summon";
       spell: "sm" | "sna";
       level: number;
-      /** A monsters.json id. */
-      creature: string;
+      /** A monsters.json id; absent for the spell's roster. */
+      creature?: string;
       /** Feat slugs ticked in the helper, in URL order. */
       feats: readonly string[];
       template?: string;
       cl?: number;
       evo: readonly string[];
     };
+
+export type PrintTarget = PrintRef | { kind: "collection"; id: string };
+
+export function printRefForSaved(ref: SavedRef): PrintRef | null {
+  if (ref.kind === "entry")
+    return { kind: "entry", collection: ref.collection, id: ref.id, section: ref.section };
+  if (ref.spell === undefined || ref.level === undefined) return null;
+  return { ...ref.params, kind: "summon", spell: ref.spell, level: ref.level };
+}
 
 /** What identifies the loaded entry, independent of print-only options like size. */
 export function printRefKey(ref: PrintRef): string {
@@ -112,7 +122,8 @@ export function printRefKey(ref: PrintRef): string {
 
 /** "a spell with id \"fireball\"" for a miss notice. */
 export function printRefLabel(ref: PrintRef): string {
-  if (ref.kind === "summon") return `the creature "${ref.creature}"`;
+  if (ref.kind === "summon")
+    return ref.creature ? `the creature "${ref.creature}"` : "the summon list";
   const label =
     ref.collection === "armors" ? "armor entry" : COLLECTION_BADGE[ref.collection].toLowerCase();
   const article = /^[aeiou]/.test(label) ? "an" : "a";
@@ -123,14 +134,14 @@ export function printRefLabel(ref: PrintRef): string {
  * Rules and class-option pages are Letter documents; everything else starts as
  * a half-letter card, which the reader can change in the toolbar.
  */
-export function defaultCardSize(ref: PrintRef): CardSize {
+export function defaultCardSize(ref: PrintTarget): CardSize {
   if (ref.kind === "entry" && (ref.collection === "rules" || ref.collection === "class-options")) {
     return "letter";
   }
   return "half-letter";
 }
 
-export function resolveCardSize(ref: PrintRef, requested: CardSize | undefined): CardSize {
+export function resolveCardSize(ref: PrintTarget, requested: CardSize | undefined): CardSize {
   return requested ?? defaultCardSize(ref);
 }
 

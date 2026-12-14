@@ -30,7 +30,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { isCollectionId, type CollectionId } from "../shared/collections.js";
-import { isCardSize, type CardSize, type PrintRef } from "../model/printPlan.js";
+import { isCardSize, type CardSize, type PrintTarget } from "../model/printPlan.js";
 import { clearPrintReturnUnless } from "../model/printReturn.js";
 import { EMPTY_FILTER, type SearchFilter } from "../model/search.js";
 import { parseSearchQuery } from "../model/searchUrl.js";
@@ -55,7 +55,7 @@ export type Route =
   | { kind: "saved"; collectionId?: string }
   | { kind: "detail"; collection: CollectionId; id: string; section?: string }
   | { kind: "summon"; spell?: "sm" | "sna"; level?: number; params: SummonRouteParams }
-  | { kind: "print"; ref: PrintRef; card?: CardSize };
+  | { kind: "print"; ref: PrintTarget; card?: CardSize };
 
 const SEARCH: Route = { kind: "search", filter: EMPTY_FILTER };
 
@@ -93,16 +93,19 @@ function parsePrintRoute(
   const size = query.get("size");
   const card = isCardSize(size) ? size : undefined;
 
+  if (second === "collection" && third && fourth === undefined) {
+    return { kind: "print", ref: { kind: "collection", id: safeDecode(third) }, card };
+  }
+
   if (second === "summon") {
     const spell = third === "sm" || third === "sna" ? third : undefined;
     const level = fourth ? Number.parseInt(fourth, 10) : undefined;
-    const creature = query.get("creature") ?? "";
-    if (!spell || !creature) return null;
+    if (!spell) return null;
     if (level === undefined || !Number.isInteger(level) || level < 1 || level > 9) return null;
     const params = parseSummonParams(query.toString());
     return {
       kind: "print",
-      ref: { kind: "summon", spell, level, ...params, creature },
+      ref: { kind: "summon", spell, level, ...params },
       card,
     };
   }
@@ -193,10 +196,12 @@ export function replaceHash(hash: string, state: unknown = null): void {
 }
 
 /** The print route for `ref`, with `card` only when the reader picked one. */
-export function printHref(ref: PrintRef, card?: CardSize): string {
+export function printHref(ref: PrintTarget, card?: CardSize): string {
   const search = new URLSearchParams();
   let path: string;
-  if (ref.kind === "entry") {
+  if (ref.kind === "collection") {
+    path = `#/print/collection/${encodeURIComponent(ref.id)}`;
+  } else if (ref.kind === "entry") {
     path = `#/print/${ref.collection}/${encodeURIComponent(ref.id)}`;
     if (ref.section) search.set("s", ref.section);
     if (ref.cl !== undefined) search.set("cl", String(ref.cl));
@@ -204,7 +209,7 @@ export function printHref(ref: PrintRef, card?: CardSize): string {
     path = `#/print/summon/${ref.spell}/${ref.level}`;
     if (ref.feats.length > 0) search.set("feats", ref.feats.join(","));
     if (ref.template) search.set("template", ref.template);
-    search.set("creature", ref.creature);
+    if (ref.creature) search.set("creature", ref.creature);
     if (ref.cl !== undefined) search.set("cl", String(ref.cl));
     if (ref.evo.length > 0) search.set("evo", ref.evo.join(","));
   }

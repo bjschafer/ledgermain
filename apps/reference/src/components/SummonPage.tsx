@@ -40,7 +40,6 @@ import { useTrackGroup } from "../hooks/useTrackState.js";
 import {
   AUGMENT_SUMMONING_SLUG,
   EVOLVED_SLUG,
-  findSummonEntry,
   summonWorksheet,
   VERSATILE_SM_SLUG,
   VERSATILE_SNA_SLUG,
@@ -65,6 +64,12 @@ import {
 } from "../model/summonLists.js";
 import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
 import { savedSummonRef } from "../model/savedStore.js";
+import {
+  collectionOriginState,
+  readCollectionOrigin,
+  type CollectionOrigin,
+} from "../model/searchHistory.js";
+import { CollectionBackLink } from "./CollectionBackLink.js";
 import { originState, type SummonOrigin } from "../model/summonOrigin.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AddToCollection } from "./AddToCollection.js";
@@ -123,13 +128,15 @@ export function SummonPage({
   index,
   route,
   origin,
+  collectionOrigin,
 }: {
   index: RefIndex;
   route: Extract<Route, { kind: "summon" }>;
   /** The spell page the reader opened the helper from; null for a fresh deep link. */
   origin: SummonOrigin | null;
+  collectionOrigin: CollectionOrigin | null;
 }) {
-  useOriginPreservingLinks(origin);
+  useOriginPreservingLinks(origin, collectionOrigin !== null);
   if (!route.spell) return <SummonLanding />;
   if (!route.level) return <SummonSpellLanding spell={route.spell} origin={origin} />;
   return (
@@ -139,6 +146,7 @@ export function SummonPage({
       level={route.level}
       params={route.params}
       origin={origin}
+      collectionOrigin={collectionOrigin}
     />
   );
 }
@@ -157,22 +165,35 @@ function SummonBackLink({ origin }: { origin: SummonOrigin | null }) {
  * with no state and drop the spell back link, so stamp the origin onto any
  * link that stays inside the helper. A modified click still opens a fresh tab.
  */
-function useOriginPreservingLinks(origin: SummonOrigin | null): void {
+function useOriginPreservingLinks(origin: SummonOrigin | null, fromCollection: boolean): void {
   const href = origin?.href;
   const name = origin?.name;
   useEffect(() => {
-    if (!href || !name) return;
+    if ((!href || !name) && !fromCollection) return;
     const onClick = (event: MouseEvent) => {
       if (!isPlainClick(event)) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       const target = link?.getAttribute("href");
-      if (!target?.startsWith("#/summon") || !link?.closest(".summon-page")) return;
+      if (
+        !target?.startsWith("#/summon") ||
+        !link?.closest(".summon-page") ||
+        event.defaultPrevented
+      )
+        return;
+      const collectionOrigin = readCollectionOrigin(window.history.state);
       event.preventDefault();
-      navigateHash(target, originState({ href, name }));
+      navigateHash(
+        target,
+        collectionOrigin
+          ? collectionOriginState(collectionOrigin)
+          : href && name
+            ? originState({ href, name })
+            : null,
+      );
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [href, name]);
+  }, [href, name, fromCollection]);
 }
 
 function SummonLanding() {
@@ -230,13 +251,16 @@ function SummonLevelPage({
   level,
   params,
   origin,
+  collectionOrigin,
 }: {
   index: RefIndex;
   spell: SummonSpell;
   level: number;
   params: SummonRouteParams;
   origin: SummonOrigin | null;
+  collectionOrigin: CollectionOrigin | null;
 }) {
+  usePrintReturn(!params.creature, window.location.hash);
   // No query string at all means a fresh link -- seed feats from localStorage
   // rather than the URL. Any query at all (even just ?cl=5) means the URL is
   // already the source of truth for feats too.
@@ -259,7 +283,11 @@ function SummonLevelPage({
         evo: params.evo,
         ...patch,
       }),
-      origin ? originState(origin) : null,
+      collectionOrigin
+        ? collectionOriginState(collectionOrigin)
+        : origin
+          ? originState(origin)
+          : null,
     );
   }
 
@@ -282,11 +310,15 @@ function SummonLevelPage({
   const entries = SUMMON_LISTS[spell][level] ?? [];
   const lowerLevels = Array.from({ length: level - 1 }, (_, i) => level - 1 - i);
   const durationLine = params.cl ? `Duration: ${params.cl} rounds` : "1 round per caster level";
-  const creatureEntry = params.creature
-    ? findSummonEntry(spell, level, params.creature, altLists)?.entry
-    : undefined;
-  // A printed row marks templated creatures with an asterisk; the saved name is the creature.
-  const creatureLabel = creatureEntry?.label.replace(/\*+$/, "");
+  const creatureLabel = useMemo(
+    () =>
+      params.creature &&
+      (index.entries.find(
+        (entry) => entry.collection === "monsters" && entry.id === params.creature,
+      )?.name ??
+        "Unavailable creature"),
+    [index, params.creature],
+  );
   const templateLabel = params.template ? statblockTemplate(params.template)?.label : undefined;
   const saveLabel =
     `${SUMMON_SPELL_LABEL[spell]} ${romanLevel(level)}` +
@@ -307,7 +339,11 @@ function SummonLevelPage({
 
   return (
     <div className="summon-page">
-      <SummonBackLink origin={origin} />
+      {collectionOrigin ? (
+        <CollectionBackLink origin={collectionOrigin} />
+      ) : (
+        <SummonBackLink origin={origin} />
+      )}
       <div className="summon-head">
         <h2 className="summon-spell-title">
           {SUMMON_SPELL_LABEL[spell]} {romanLevel(level)}
@@ -315,6 +351,11 @@ function SummonLevelPage({
         <div className="detail-actions">
           <SaveToggle savedRef={saveRef} name={saveLabel} />
           <AddToCollection savedRef={saveRef} name={saveLabel} />
+          {!params.creature && (
+            <PrintLink
+              href={printHref({ kind: "summon", spell, level, feats, cl: params.cl, evo: [] })}
+            />
+          )}
         </div>
       </div>
 

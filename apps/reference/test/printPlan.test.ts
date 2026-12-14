@@ -11,6 +11,7 @@ import {
   isCardSize,
   pageRule,
   planCards,
+  printRefForSaved,
   printRefKey,
   printRefLabel,
   resolveCardSize,
@@ -71,6 +72,35 @@ describe("print plan", () => {
       "summon:sm/3/dog",
     ]);
     expect(plan.misses).toEqual([charge]);
+  });
+
+  it("preserves the saved rule section and each variant of a summon in collection order", () => {
+    const variants = [
+      printRefForSaved({ ...charge, label: "Movement during a Charge" }),
+      printRefForSaved({
+        kind: "summon",
+        spell: "sm",
+        level: 3,
+        label: "Dog",
+        params: { feats: ["augment-summoning"], evo: [], cl: 7, creature: "dog" },
+      }),
+      printRefForSaved({
+        kind: "summon",
+        spell: "sm",
+        level: 3,
+        label: "Dog",
+        params: { feats: [], evo: [], cl: 10, creature: "dog" },
+      }),
+    ];
+    const refs = variants.filter((ref) => ref !== null);
+    const plan = planCards(refs, (ref) =>
+      ref.kind === "summon" ? { name: "Dog" } : { name: "Charge" },
+    );
+    expect(plan.cards.map(({ ref }) => (ref.kind === "summon" ? ref.cl : ref.section))).toEqual([
+      "movement-during-a-charge",
+      7,
+      10,
+    ]);
   });
 
   it("names a missing entry for the notice", () => {

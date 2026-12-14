@@ -9,6 +9,7 @@ import {
   decodeSavedBackup,
   deleteCollection,
   encodeSavedBackup,
+  FAVORITES_LIMIT,
   findCollection,
   mergeSaved,
   moveCollectionEntry,
@@ -16,9 +17,10 @@ import {
   refKey,
   removeCollectionEntry,
   renameCollection,
-  savedBytes,
   SAVED_BYTES_LIMIT,
+  savedBytes,
   toggleCollectionEntry,
+  totalRefs,
   TOTAL_REFS_LIMIT,
   EMPTY_SAVED,
   type SavedCollection,
@@ -61,6 +63,17 @@ function saved(collections: SavedCollection[], extras: Partial<SavedData> = {}):
   return { ...EMPTY_SAVED, collections, ...extras };
 }
 
+/** A record with exactly `room` bytes of headroom left under the size cap. */
+function recordWithRoom(room: number): SavedData {
+  const base = saved([collection("existing", "Existing")], {
+    favorites: [{ ...fireball, label: "" }],
+  });
+  const label = "x".repeat(SAVED_BYTES_LIMIT - savedBytes(base) - room);
+  return saved([collection("existing", "Existing")], {
+    favorites: [{ ...fireball, label }],
+  });
+}
+
 describe("creating collections", () => {
   it("adds a trimmed name and no entries", () => {
     const { data, result } = createCollection(EMPTY_SAVED, "tonight", "  Tonight  ", 42);
@@ -93,6 +106,46 @@ describe("creating collections", () => {
     expect(result).toBe("full");
     expect(data).toBe(full);
   });
+
+  it("refuses a collection that would push the record past the size cap", () => {
+    const data = recordWithRoom(20);
+    const { data: next, result } = createCollection(data, "one-more", "One more", 1);
+    expect(result).toBe("full");
+    expect(next).toBe(data);
+  });
+
+  it("creates a collection and its first ref in one step", () => {
+    const { data, result } = createCollection(EMPTY_SAVED, "tonight", "Tonight", 42, fireball);
+    expect(result).toBe("created");
+    expect(data.collections).toEqual([collection("tonight", "Tonight", [fireball], 42)]);
+  });
+
+  it("refuses the whole create when the first ref cannot fit", () => {
+    const data = recordWithRoom(20);
+    const { data: next, result } = createCollection(data, "one-more", "One more", 1, fireball);
+    expect(result).toBe("full");
+    expect(next).toBe(data);
+  });
+
+  it("refuses a first ref at the total ref cap", () => {
+    const entries = Array.from({ length: COLLECTION_ENTRIES_LIMIT }, (_, i) => ({
+      ...fireball,
+      id: `spell-${i}`,
+    }));
+    const full = saved(
+      Array.from({ length: 10 }, (_, i) =>
+        collection(
+          `c${i}`,
+          `Collection ${i}`,
+          entries.map((ref) => ({ ...ref, id: `${ref.id}-${i}` })),
+        ),
+      ),
+    );
+    expect(totalRefs(full)).toBe(TOTAL_REFS_LIMIT);
+    const { data, result } = createCollection(full, "one-more", "One more", 1, dog);
+    expect(result).toBe("full");
+    expect(data).toBe(full);
+  });
 });
 
 describe("renaming and deleting collections", () => {
@@ -112,6 +165,18 @@ describe("renaming and deleting collections", () => {
     const data = saved([collection("tonight", "Tonight")]);
     expect(renameCollection(data, "gone", "Name").result).toBe("missing");
     expect(renameCollection(data, "tonight", " ").result).toBe("invalid");
+  });
+
+  it("refuses a rename that would push the record past the size cap", () => {
+    const data = recordWithRoom(20);
+    expect(renameCollection(data, "existing", "Existing!").result).toBe("renamed");
+    const { data: next, result } = renameCollection(
+      data,
+      "existing",
+      "x".repeat(COLLECTION_NAME_LIMIT),
+    );
+    expect(result).toBe("full");
+    expect(next).toBe(data);
   });
 
   it("deletes only the collection; favorites and recents stay", () => {
@@ -307,6 +372,60 @@ describe("backup files", () => {
     }
   });
 
+  it("drops malformed route ids from a backup before the merge sees them", () => {
+    const raw = JSON.stringify({
+      format: BACKUP_FORMAT,
+      version: 1,
+      favorites: [
+        { kind: "entry", collection: "spells", id: "\uD800" },
+        { kind: "entry", collection: "spells", id: "fireball", section: "\uDC00" },
+        fireball,
+      ],
+      recents: [],
+      collections: [
+        { id: "\uD800", name: "Broken", entries: [dog], createdAt: 1 },
+        { id: "ok", name: "Ok", entries: [dog], createdAt: 2 },
+      ],
+    });
+    const decoded = decodeSavedBackup(raw);
+    expect(decoded.ok).toBe(true);
+    if (!decoded.ok) throw new Error("expected a decoded backup");
+    expect(decoded.data.favorites).toEqual([fireball]);
+    expect(decoded.data.collections.map((item) => item.id)).toEqual(["ok"]);
+    const { data } = mergeSaved(EMPTY_SAVED, decoded.data);
+    expect(data.favorites).toEqual([fireball]);
+    expect(data.collections.map((item) => item.id)).toEqual(["ok"]);
+  });
+
+  it("counts favorites and recents the import caps leave out", () => {
+    const raw = JSON.stringify({
+      format: BACKUP_FORMAT,
+      version: 1,
+      favorites: Array.from({ length: FAVORITES_LIMIT + 1 }, (_, i) => ({
+        ...fireball,
+        id: `f${i}`,
+      })),
+      recents: Array.from({ length: RECENTS_LIMIT + 1 }, (_, i) => ({
+        ...shield,
+        id: `r${i}`,
+      })),
+      collections: [],
+    });
+    const decoded = decodeSavedBackup(raw);
+    expect(decoded.ok).toBe(true);
+    if (!decoded.ok) throw new Error("expected a decoded backup");
+    expect(decoded.data.favorites).toHaveLength(FAVORITES_LIMIT + 1);
+    expect(decoded.data.recents).toHaveLength(RECENTS_LIMIT + 1);
+    const { data, summary } = mergeSaved(EMPTY_SAVED, decoded.data);
+    expect(data.favorites).toHaveLength(FAVORITES_LIMIT);
+    expect(data.recents).toHaveLength(RECENTS_LIMIT);
+    expect(summary).toMatchObject({
+      favorites: FAVORITES_LIMIT,
+      recents: RECENTS_LIMIT,
+      skipped: 2,
+    });
+  });
+
   it("imports a backup into an empty record unchanged", () => {
     const decoded = decodeSavedBackup(encodeSavedBackup(data, 1));
     if (!decoded.ok) throw new Error("expected a decoded backup");
@@ -435,20 +554,54 @@ describe("merging a backup", () => {
     });
   });
 
-  it("trims incoming refs when the merged record would pass the size cap", () => {
-    const base = saved([], { favorites: [{ ...fireball, label: "" }] });
-    const big: SavedEntryRef = {
+  it("skips an incoming ref too large to fit and keeps the ones after it", () => {
+    const local = saved([]);
+    const oversized: SavedEntryRef = {
       ...fireball,
-      label: "x".repeat(SAVED_BYTES_LIMIT - savedBytes(base) - 1),
+      label: "x".repeat(SAVED_BYTES_LIMIT),
     };
-    const local = saved([], { favorites: [big] });
-    expect(savedBytes(local)).toBeLessThanOrEqual(SAVED_BYTES_LIMIT);
     const incoming = saved([collection("tonight", "Tonight", [shield])], {
-      favorites: [dog],
+      favorites: [oversized, { ...shield, label: "Shield guardian" }],
     });
     const { data, summary } = mergeSaved(local, incoming);
+    // The oversized favorite alone cannot fit, but the collection and the
+    // ordinary favorite after it still land.
+    expect(summary.skipped).toBe(1);
+    expect(summary.favorites).toBe(1);
+    expect(summary.collections).toBe(1);
+    expect(summary.entries).toBe(1);
+    expect(data.favorites.map((ref) => ref.label)).toEqual(["Shield guardian"]);
     expect(savedBytes(data)).toBeLessThanOrEqual(SAVED_BYTES_LIMIT);
-    expect(summary.skipped).toBeGreaterThan(0);
-    expect(summary.favorites + summary.entries + summary.recents).toBe(0);
+  });
+
+  it("admits an item that exactly fills the byte budget and skips the next", () => {
+    const first: SavedEntryRef = { ...shield, label: "é🐉" };
+    const second: SavedSummonRef = { ...dog, label: "second" };
+    const base = saved([], { favorites: [{ ...fireball, label: "" }] });
+    const firstDelta = new TextEncoder().encode(JSON.stringify(first)).length + 1;
+    const room = SAVED_BYTES_LIMIT - savedBytes(base);
+    const local = saved([], {
+      favorites: [{ ...fireball, label: "x".repeat(room - firstDelta) }],
+    });
+    expect(savedBytes(local)).toBe(SAVED_BYTES_LIMIT - firstDelta);
+    const { data, summary } = mergeSaved(local, saved([], { favorites: [first, second] }));
+    expect(summary).toMatchObject({ favorites: 1, skipped: 1 });
+    expect(data.favorites.at(-1)).toEqual(first);
+    expect(savedBytes(data)).toBe(SAVED_BYTES_LIMIT);
+  });
+
+  it("reserves non-colliding incoming ids before re-keying the rest", () => {
+    const local = saved([collection("abc", "Local", [fireball])]);
+    const incoming = saved([
+      collection("abc", "Incoming abc", [shield]),
+      collection("abc-2", "Incoming abc-2", [fireball]),
+    ]);
+    const { data } = mergeSaved(local, incoming);
+    const pairs = data.collections.map((collection) => [collection.id, collection.name]);
+    expect(pairs).toContainEqual(["abc", "Local"]);
+    // The colliding "abc" gets a fresh id rather than the suffix it would
+    // have taken from the incoming "abc-2".
+    expect(pairs).toContainEqual(["abc-2", "Incoming abc-2"]);
+    expect(pairs).toContainEqual(["abc-3", "Incoming abc"]);
   });
 });

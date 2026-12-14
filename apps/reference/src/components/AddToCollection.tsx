@@ -14,6 +14,7 @@ export function AddToCollection({ savedRef, name }: { savedRef: SavedRef; name: 
   const [creating, setCreating] = useState(false);
   const [draft, setDraft] = useState("");
   const panelId = useId();
+  const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
@@ -35,7 +36,9 @@ export function AddToCollection({ savedRef, name }: { savedRef: SavedRef; name: 
     const target = pendingFocus.current;
     if (target === null) return;
     pendingFocus.current = null;
-    document.querySelector<HTMLInputElement>(`[data-add-choice="${CSS.escape(target)}"]`)?.focus();
+    panel.current
+      ?.querySelector<HTMLInputElement>(`[data-add-choice="${CSS.escape(target)}"]`)
+      ?.focus();
   }, [data.collections]);
 
   const close = () => {
@@ -73,6 +76,7 @@ export function AddToCollection({ savedRef, name }: { savedRef: SavedRef; name: 
       </button>
       {open && (
         <div
+          ref={panel}
           id={panelId}
           className="add-panel"
           role="group"
@@ -106,14 +110,12 @@ export function AddToCollection({ savedRef, name }: { savedRef: SavedRef; name: 
               className="add-create"
               onSubmit={(event) => {
                 event.preventDefault();
-                const created = createSavedCollection(draft);
+                const created = createSavedCollection(draft, savedRef);
                 if (created.id !== null) {
-                  toggleSavedCollectionEntry(created.id, savedRef);
                   pendingFocus.current = created.id;
                   closeCreate();
-                } else if (created.result === "full") {
-                  cancelCreate();
                 } else {
+                  // A full list keeps the form open; the notice says why nothing was added.
                   input.current?.focus();
                   input.current?.select();
                 }

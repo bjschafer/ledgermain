@@ -1,4 +1,3 @@
-import type { ConditionDef } from "@pf1/engine";
 import type {
   ArmorRef,
   Feat,
@@ -9,7 +8,9 @@ import type {
   Spell,
   WeaponRef,
 } from "@pf1/schema";
-import { useEffect, useMemo, useState } from "react";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ConditionDef } from "@pf1/engine";
 
 import type { SearchState } from "../hooks/useSearchState.js";
 import { recordSavedRecent } from "../hooks/useSaved.js";
@@ -17,11 +18,13 @@ import { printHref } from "../hooks/useHashRoute.js";
 import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { loadEntry, type AnyEntry } from "../data/loader.js";
 import { savedEntryRef } from "../model/savedStore.js";
+import type { CollectionOrigin } from "../model/searchHistory.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AddToCollection } from "./AddToCollection.js";
 import { ClassOptionView } from "./ClassOptionView.js";
+import { CollectionBackLink } from "./CollectionBackLink.js";
 import { conditionNames, ConditionView } from "./ConditionView.js";
 import { FeatView } from "./FeatView.js";
 import { ArmorView, ItemView, WeaponView } from "./GearView.js";
@@ -43,12 +46,14 @@ export function DetailPage({
   id,
   section,
   search,
+  collectionOrigin,
 }: {
   index: RefIndex;
   collection: CollectionId;
   id: string;
   section?: string;
   search: SearchState;
+  collectionOrigin?: CollectionOrigin | null;
 }) {
   const route = `${collection}/${id}`;
   const [loaded, setLoaded] = useState<State>({ status: "loading" });
@@ -84,14 +89,26 @@ export function DetailPage({
     loaded.status !== "loading" && loaded.route !== route ? { status: "loading" } : loaded;
   usePrintReturn(state.status === "ready", window.location.hash);
 
-  // A recent is a lookup that actually opened: missing and failed loads leave no trace.
-  // The rules contents page is a browse board, not an entry, so it stays out of the list.
+  // A recent is a lookup that actually opened: missing and failed loads leave no
+  // trace. The rules contents page is a browse board, not an entry, so it stays
+  // out. One per load: paging the jump list records the section the page opened
+  // on, not every section as its own lookup.
   const rulesRoot = collection === "rules" && id === index.rulesRoot;
   const readyEntry = state.status === "ready" ? state.entry : null;
+  const saveRef = useMemo(() => {
+    if (readyEntry === null || rulesRoot) return null;
+    const sectionTitle =
+      section && "sections" in readyEntry
+        ? readyEntry.sections.find((candidate) => candidate.id === section)?.title
+        : undefined;
+    return savedEntryRef(index, collection, id, section, sectionTitle ?? readyEntry.name);
+  }, [readyEntry, rulesRoot, index, collection, id, section]);
+  const recorded = useRef<AnyEntry | null>(null);
   useEffect(() => {
-    if (readyEntry === null || rulesRoot) return;
-    recordSavedRecent(savedEntryRef(index, collection, id, section, readyEntry.name));
-  }, [readyEntry, index, collection, id, section, rulesRoot]);
+    if (recorded.current === readyEntry) return;
+    recorded.current = readyEntry;
+    if (saveRef) recordSavedRecent(saveRef);
+  }, [readyEntry, saveRef]);
 
   if (state.status === "loading") return <p className="notice">Loading…</p>;
   if (state.status === "missing") {
@@ -110,19 +127,17 @@ export function DetailPage({
 
   // A rules page carries its own place in the book; the trail replaces the back link.
   const rule = collection === "rules" && id !== index.rulesRoot ? (state.entry as RuleEntry) : null;
-  const saveRef = rulesRoot
-    ? null
-    : savedEntryRef(index, collection, id, section, state.entry.name);
 
   return (
     <article className="detail">
+      {collectionOrigin && <CollectionBackLink origin={collectionOrigin} />}
       {rule ? (
         <RuleTrail path={rule.path} />
-      ) : (
+      ) : !collectionOrigin ? (
         <a className="back-link" href={search.returnHref} onClick={search.returnToSearch}>
           ← Search
         </a>
-      )}
+      ) : null}
       <div className="detail-head">
         <h1 className="detail-title">
           {state.entry.name}

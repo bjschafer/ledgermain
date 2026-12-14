@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
-import { navigateHash, parseHash } from "../hooks/useHashRoute.js";
+import { isPlainClick, navigateHash, parseHash, printHref } from "../hooks/useHashRoute.js";
+import { usePrintReturn } from "../hooks/usePrintReturn.js";
 import { useListRestore } from "../hooks/useSearchRestore.js";
 import {
   deleteSavedCollection,
@@ -9,7 +10,7 @@ import {
   renameSavedCollection,
   useSaved,
 } from "../hooks/useSaved.js";
-import { readListSnapshot, snapshotState } from "../model/searchHistory.js";
+import { collectionOriginState, readListSnapshot, snapshotState } from "../model/searchHistory.js";
 import {
   COLLECTION_NAME_LIMIT,
   collectionHref,
@@ -19,6 +20,7 @@ import {
   type SavedRef,
 } from "../model/savedStore.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { PrintLink } from "./PrintLink.js";
 
 const TITLE_ID = "collection-title";
 
@@ -37,6 +39,7 @@ export function CollectionPage({ index, id }: { index: RefIndex; id: string }) {
   const collection = data.collections.find((candidate) => candidate.id === id);
   const href = collectionHref(id);
   const [arrival] = useState(() => readListSnapshot(window.history.state, href));
+  usePrintReturn(collection !== undefined, href);
   const title = useRef<HTMLHeadingElement>(null);
   const pending = useRef<Pending>(null);
   const renameButton = useRef<HTMLButtonElement>(null);
@@ -172,10 +175,17 @@ export function CollectionPage({ index, id }: { index: RefIndex; id: string }) {
           className="collection-rename"
           onSubmit={(event) => {
             event.preventDefault();
-            if (renameSavedCollection(id, draft)) {
+            const result = renameSavedCollection(id, draft);
+            if (result === "renamed") {
               cancelRename();
             } else {
-              setRenameError("Give the collection a name.");
+              setRenameError(
+                result === "full"
+                  ? "Saved lists are full. Remove something before renaming this collection."
+                  : result === "missing"
+                    ? "This collection was removed."
+                    : "Give the collection a name.",
+              );
               renameInput.current?.focus();
             }
           }}
@@ -227,7 +237,7 @@ export function CollectionPage({ index, id }: { index: RefIndex; id: string }) {
             >
               Delete
             </button>
-            {/* #278 adds the Print action here, over this same ordered list. */}
+            {entries.length > 0 && <PrintLink href={printHref({ kind: "collection", id })} />}
           </div>
         </>
       )}
@@ -294,6 +304,9 @@ function CollectionList({
         {collection.entries.map((savedRef, position) => {
           const resolved = resolveSavedRef(index, savedRef);
           const key = refKey(savedRef);
+          const controlName = resolved.context
+            ? `${resolved.name}, ${resolved.context}`
+            : resolved.name;
           const badgeClass =
             savedRef.kind === "entry" ? `badge is-${savedRef.collection}` : "badge";
           return (
@@ -317,7 +330,26 @@ function CollectionList({
                   )}
                 </div>
               ) : (
-                <a className="collection-main" href={resolved.href} data-restore={key}>
+                <a
+                  className="collection-main"
+                  href={resolved.href}
+                  data-restore={key}
+                  onClick={(event) => {
+                    if (!isPlainClick(event)) return;
+                    event.preventDefault();
+                    const snapshot = {
+                      href: collectionHref(collection.id),
+                      row: key,
+                      rowTop: event.currentTarget.getBoundingClientRect().top,
+                      focus: true,
+                      scrollY: window.scrollY,
+                    };
+                    navigateHash(
+                      resolved.href,
+                      collectionOriginState({ name: collection.name, snapshot }),
+                    );
+                  }}
+                >
                   <span className="saved-name">{resolved.name}</span>
                   <span className={badgeClass}>{resolved.badge}</span>
                   {resolved.context !== undefined && (
@@ -330,7 +362,7 @@ function CollectionList({
                   type="button"
                   className="collection-move"
                   data-collection-move={`up:${key}`}
-                  aria-label={`Move ${resolved.name} up`}
+                  aria-label={`Move ${controlName} up`}
                   aria-disabled={position === 0}
                   onClick={() => onMove(savedRef, position, -1)}
                 >
@@ -340,7 +372,7 @@ function CollectionList({
                   type="button"
                   className="collection-move"
                   data-collection-move={`down:${key}`}
-                  aria-label={`Move ${resolved.name} down`}
+                  aria-label={`Move ${controlName} down`}
                   aria-disabled={position === collection.entries.length - 1}
                   onClick={() => onMove(savedRef, position, 1)}
                 >
@@ -350,7 +382,7 @@ function CollectionList({
                   type="button"
                   className="collection-remove"
                   data-collection-remove={key}
-                  aria-label={`Remove ${resolved.name} from ${collection.name}`}
+                  aria-label={`Remove ${controlName} from ${collection.name}`}
                   onClick={() => onRemove(position)}
                 >
                   Remove

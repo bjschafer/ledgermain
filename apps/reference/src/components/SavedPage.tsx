@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from "react";
 
 import {
   clearSavedRecents,
@@ -359,12 +359,16 @@ function BackupSection() {
   const headingId = useId();
   const file = useRef<HTMLInputElement>(null);
   const importButton = useRef<HTMLButtonElement>(null);
-  const [preview, setPreview] = useState<{
-    incoming: SavedData;
-    summary: SavedMergeSummary;
-  } | null>(null);
+  const [incoming, setIncoming] = useState<SavedData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+
+  // Recompute against the live record: a favorite removed while the preview is
+  // open must change what Import will do, not leave a stale count on screen.
+  const preview = useMemo(
+    () => (incoming === null ? null : mergeSaved(data, incoming).summary),
+    [data, incoming],
+  );
 
   const readFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0];
@@ -372,7 +376,7 @@ function BackupSection() {
     if (chosen === undefined) return;
     setMessage(null);
     if (chosen.size > 2_000_000) {
-      setPreview(null);
+      setIncoming(null);
       setError("That backup is too large.");
       return;
     }
@@ -380,30 +384,34 @@ function BackupSection() {
     try {
       text = await chosen.text();
     } catch {
-      setPreview(null);
+      setIncoming(null);
       setError("That file could not be read.");
       return;
     }
     const decoded = decodeSavedBackup(text);
     if (!decoded.ok) {
-      setPreview(null);
+      setIncoming(null);
       setError(decoded.error);
       return;
     }
     setError(null);
-    setPreview({ incoming: decoded.data, summary: mergeSaved(data, decoded.data).summary });
+    setIncoming(decoded.data);
   };
 
   const confirm = () => {
-    if (preview === null) return;
-    const summary = importSavedBackup(preview.incoming);
-    setPreview(null);
+    if (incoming === null) return;
+    const summary = importSavedBackup(incoming, data);
+    if (summary === null) {
+      setMessage("Saved lists changed. Check the updated counts before importing.");
+      return;
+    }
+    setIncoming(null);
     setMessage(describeMerge(summary, "Added"));
     importButton.current?.focus();
   };
 
   const cancel = () => {
-    setPreview(null);
+    setIncoming(null);
     importButton.current?.focus();
   };
 
@@ -448,7 +456,7 @@ function BackupSection() {
       )}
       {preview !== null && (
         <div className="backup-preview">
-          <p role="status">{describeMerge(preview.summary, "This backup adds")}</p>
+          <p role="status">{describeMerge(preview, "This backup adds")}</p>
           <div className="backup-actions">
             <button type="button" className="btn-ghost" onClick={confirm}>
               Import

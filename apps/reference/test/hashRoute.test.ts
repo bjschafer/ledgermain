@@ -17,7 +17,12 @@ import { EMPTY_FILTER } from "../src/model/search.js";
 import { collectionHref } from "../src/model/savedStore.js";
 import { EMPTY_FACETS } from "../src/model/searchFacets.js";
 import { parseSearchQuery, reconcileFilter, searchHref } from "../src/model/searchUrl.js";
-import { readSnapshot, snapshotState } from "../src/model/searchHistory.js";
+import {
+  collectionOriginState,
+  readCollectionOrigin,
+  readSnapshot,
+  snapshotState,
+} from "../src/model/searchHistory.js";
 import { originState, readOrigin } from "../src/model/summonOrigin.js";
 
 function summonRoute(hash: string): Extract<Route, { kind: "summon" }> {
@@ -236,11 +241,25 @@ describe("print route", () => {
     expect(printRoute("#/print/spells/fireball?size=nonsense").card).toBeUndefined();
   });
 
+  it("opens a saved collection by id only and retains the chosen paper size", () => {
+    const ref = { kind: "collection", id: "tonight/backup" } as const;
+    expect(printHref(ref, "a4")).toBe("#/print/collection/tonight%2Fbackup?size=a4");
+    expect(printRoute(printHref(ref, "a4"))).toEqual({ kind: "print", ref, card: "a4" });
+  });
+
+  it("prints a summon roster when no creature is selected", () => {
+    expect(printRoute("#/print/summon/sm/5?cl=9")).toMatchObject({
+      ref: { kind: "summon", spell: "sm", level: 5, cl: 9, creature: undefined },
+    });
+  });
+
   it("falls back to search for malformed print links", () => {
     expect(parseHash("#/print")).toEqual({ kind: "search", filter: EMPTY_FILTER });
     expect(parseHash("#/print/nope/x")).toEqual({ kind: "search", filter: EMPTY_FILTER });
-    // A summon print needs the creature it should render.
-    expect(parseHash("#/print/summon/sm/5")).toEqual({ kind: "search", filter: EMPTY_FILTER });
+    expect(parseHash("#/print/collection/tonight/extra")).toEqual({
+      kind: "search",
+      filter: EMPTY_FILTER,
+    });
     expect(parseHash("#/print/summon/xx/5?creature=dog")).toEqual({
       kind: "search",
       filter: EMPTY_FILTER,
@@ -373,6 +392,24 @@ describe("search history snapshot", () => {
     expect(readSnapshot({ lmSearch: { ...snapshot, limit: "50" } }, snapshot.href)).toBeNull();
     expect(readSnapshot({ lmSearch: { ...snapshot, scrollY: NaN } }, snapshot.href)).toBeNull();
   });
+});
+
+it("restores a collection return to its ordered row, not a search snapshot", () => {
+  const snapshot = {
+    href: "#/saved/tonight",
+    row: "entry/spells/fireball",
+    rowTop: 175,
+    focus: true,
+    scrollY: 260,
+  };
+  const origin = { name: "Tonight", snapshot };
+  expect(readCollectionOrigin(collectionOriginState(origin))).toEqual(origin);
+  expect(readCollectionOrigin(snapshotState(snapshot))).toBeNull();
+  expect(
+    readCollectionOrigin(
+      collectionOriginState({ ...origin, snapshot: { ...snapshot, href: "#/" } }),
+    ),
+  ).toBeNull();
 });
 
 describe("summon origin", () => {

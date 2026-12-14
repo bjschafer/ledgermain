@@ -15,6 +15,7 @@ import {
   summonHref,
   type Route,
 } from "../hooks/useHashRoute.js";
+import { useSaved } from "../hooks/useSaved.js";
 import {
   CARD_SIZES,
   CARD_SIZE_SPECS,
@@ -22,23 +23,29 @@ import {
   pageRule,
   paperStyle,
   planCards,
+  printRefForSaved,
   printRefKey,
   printRefLabel,
   resolveCardSize,
   type PrintRef,
+  type PrintTarget,
 } from "../model/printPlan.js";
 import { markPrintReturn, readPrintOrigin } from "../model/printReturn.js";
+import { collectionHref, findCollection, resolveSavedRef } from "../model/savedStore.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { conditionNames } from "./ConditionView.js";
-import { PrintCard, printCardTitle } from "./PrintCard.js";
+import { PrintCard, printCardTitle, SummonRosterCard } from "./PrintCard.js";
 
-type LoadState =
-  | { status: "loading" }
-  | { status: "ready"; key: string; entry: AnyEntry | null }
-  | { status: "error"; key: string; message: string };
+interface PrintRequest {
+  ref: PrintRef | null;
+  label: string;
+}
+
+type LoadedEntry = AnyEntry | "roster";
 
 /** Where Back goes when the print URL was opened fresh (a new tab or a pasted link). */
-function fallbackHref(ref: PrintRef): string {
+function fallbackHref(ref: PrintTarget): string {
+  if (ref.kind === "collection") return collectionHref(ref.id);
   if (ref.kind === "summon") {
     return summonHref(ref.spell, ref.level, {
       feats: [...ref.feats],
@@ -66,39 +73,72 @@ export function PrintPage({
   const origin = readPrintOrigin(historyState);
   const names = useMemo(() => conditionNames(index.entries), [index]);
 
-  const collection = ref.kind === "summon" ? "monsters" : ref.collection;
-  const id = ref.kind === "summon" ? ref.creature : ref.id;
-  const key = printRefKey(ref);
-  const [loaded, setLoaded] = useState<LoadState>({ status: "loading" });
+  const { data } = useSaved();
+  const collection = ref.kind === "collection" ? findCollection(data, ref.id) : undefined;
+  const savedEntries = collection?.entries;
+  const requests = useMemo<PrintRequest[]>(() => {
+    if (ref.kind !== "collection") return [{ ref, label: printRefLabel(ref) }];
+    return (savedEntries ?? []).map((saved) => {
+      const resolved = resolveSavedRef(index, saved);
+      return {
+        ref: printRefForSaved(saved),
+        label: resolved.context ? `${resolved.name} (${resolved.context})` : resolved.name,
+      };
+    });
+  }, [index, ref, savedEntries]);
+  const key = printHref(ref);
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    savedEntries: typeof savedEntries;
+    entries: Map<string, PromiseSettledResult<LoadedEntry | null>>;
+  } | null>(null);
 
   useEffect(() => {
     let live = true;
-    setLoaded({ status: "loading" });
-    loadEntry(index, collection, id).then(
-      (entry) => {
-        if (live) setLoaded({ status: "ready", key, entry });
-      },
-      (err: unknown) => {
-        if (!live) return;
-        setLoaded({
-          status: "error",
-          key,
-          message: err instanceof Error ? err.message : String(err),
-        });
-      },
-    );
+    const jobs = new Map<string, Promise<LoadedEntry | null>>();
+    for (const { ref } of requests) {
+      if (ref === null) continue;
+      const id = printRefKey(ref);
+      if (jobs.has(id)) continue;
+      jobs.set(
+        id,
+        ref.kind === "entry"
+          ? loadEntry(index, ref.collection, ref.id)
+          : ref.creature
+            ? loadEntry(index, "monsters", ref.creature)
+            : Promise.resolve("roster"),
+      );
+    }
+    void Promise.allSettled(jobs.values()).then((results) => {
+      if (!live) return;
+      setLoaded({
+        key,
+        savedEntries,
+        entries: new Map([...jobs.keys()].map((id, i) => [id, results[i]!])),
+      });
+    });
     return () => {
       live = false;
     };
-  }, [index, collection, id, key]);
+  }, [index, key, requests, savedEntries]);
 
-  // A hash-only navigation renders the new ref before its shard arrives; an
-  // entry stamped with the previous ref is still loading, whatever it says.
-  const state: LoadState =
-    loaded.status !== "loading" && loaded.key !== key ? { status: "loading" } : loaded;
-
-  const plan = planCards([ref], () => (state.status === "ready" ? state.entry : null));
-  const title = state.status === "ready" && state.entry ? printCardTitle(ref, state.entry) : null;
+  const results =
+    loaded?.key === key && loaded.savedEntries === savedEntries ? loaded.entries : null;
+  const refs = requests.flatMap(({ ref }) => (ref ? [ref] : []));
+  const plan = planCards(refs, (ref) => {
+    const result = results?.get(printRefKey(ref));
+    return result?.status === "fulfilled" ? result.value : null;
+  });
+  const misses = results
+    ? requests.flatMap(({ ref, label }) => {
+        const result = ref && results.get(printRefKey(ref));
+        return result?.status === "fulfilled" && result.value !== null ? [] : [label];
+      })
+    : [];
+  const first = plan.cards[0];
+  const title =
+    collection?.name ??
+    (first && first.entry !== "roster" ? printCardTitle(first.ref, first.entry) : null);
 
   useEffect(() => {
     const previous = document.title;
@@ -118,32 +158,32 @@ export function PrintPage({
   }
 
   const body =
-    state.status === "loading" ? (
+    ref.kind === "collection" && !collection ? (
+      <p className="notice print-notice">That collection is not on this device.</p>
+    ) : results === null ? (
       <p className="notice print-notice">Loading…</p>
-    ) : state.status === "error" ? (
-      <p className="notice is-error print-notice">Could not load that entry: {state.message}</p>
-    ) : plan.cards.length === 0 ? (
-      <div className="print-paper print-miss">
-        <p>
-          Nothing to print: {plan.misses.map(printRefLabel).join("; ")}{" "}
-          {plan.misses.length === 1 ? "was" : "were"} not found.
-        </p>
-        <p>
-          <a href={backHref} onClick={back}>
-            Go back
-          </a>
-        </p>
-      </div>
     ) : (
-      plan.cards.map((planned) => (
-        <PrintCard
-          key={printRefKey(planned.ref)}
-          printRef={planned.ref}
-          entry={planned.entry}
-          index={index}
-          names={names}
-        />
-      ))
+      <>
+        {misses.length > 0 && (
+          <p className="notice print-notice no-print" role="status">
+            Could not print: {misses.join("; ")}.
+          </p>
+        )}
+        {plan.cards.length === 0 && <p className="notice print-notice">Nothing to print.</p>}
+        {plan.cards.map(({ ref, entry }) =>
+          entry === "roster" && ref.kind === "summon" ? (
+            <SummonRosterCard key={printHref(ref)} printRef={ref} />
+          ) : entry !== "roster" ? (
+            <PrintCard
+              key={printHref(ref)}
+              printRef={ref}
+              entry={entry}
+              index={index}
+              names={names}
+            />
+          ) : null,
+        )}
+      </>
     );
 
   return (

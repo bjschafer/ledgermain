@@ -177,6 +177,23 @@ describe("saved hrefs and labels", () => {
     });
   });
 
+  it("keeps an empty summon query so feats do not seed from this device", () => {
+    const bare = savedSummonRef("sm", 3, { feats: [], evo: [] }, "Summon Monster III");
+    expect(refHref(bare)).toBe("#/summon/sm/3?feats=");
+    expect(parseHash(refHref(bare))).toMatchObject({
+      kind: "summon",
+      spell: "sm",
+      level: 3,
+      params: { feats: [] },
+    });
+    expect(refHref(summon({ feats: ["augment-summoning"] }))).toBe(
+      "#/summon/sm/3?feats=augment-summoning",
+    );
+    expect(refHref({ kind: "summon", params: { feats: [], evo: [] }, label: "Summon" })).toBe(
+      "#/summon",
+    );
+  });
+
   it("falls back to the id or a route summary when a label is missing", () => {
     expect(refLabel(entry("spells", "fireball"))).toBe("fireball");
     expect(refLabel({ ...entry("spells", "fireball"), label: "Fireball" })).toBe("Fireball");
@@ -298,7 +315,7 @@ describe("storage decoding", () => {
     expect(map.has(SAVED_STORAGE_KEY)).toBe(false);
   });
 
-  it("drops bad refs, deduplicates keys and caps recents on read", () => {
+  it("drops bad refs, deduplicates keys and keeps every valid ref on read", () => {
     const raw = JSON.stringify({
       version: 1,
       favorites: [
@@ -308,11 +325,11 @@ describe("storage decoding", () => {
         { kind: "entry", collection: "spells", id: "fireball" },
         { kind: "entry", collection: "spells", id: "fireball", label: "Fire Ball" },
       ],
-      recents: Array.from({ length: RECENTS_LIMIT + 3 }, (_, i) => ({
-        kind: "entry",
-        collection: "rules",
-        id: `r${i}`,
-      })),
+      recents: [
+        { kind: "entry", collection: "rules", id: "r1" },
+        { kind: "entry", collection: "rules", id: "r1", label: "again" },
+        { kind: "entry", collection: "rules", id: "r2" },
+      ],
       collections: [
         {
           id: "tonight",
@@ -327,12 +344,60 @@ describe("storage decoding", () => {
     const decoded = decodeSaved(raw);
     expect(decoded.corrupt).toBe(false);
     expect(decoded.data.favorites.map(refKey)).toEqual([refKey(entry("spells", "fireball"))]);
-    expect(decoded.data.recents).toHaveLength(RECENTS_LIMIT);
+    expect(decoded.data.recents.map(refKey)).toEqual([
+      refKey(entry("rules", "r1")),
+      refKey(entry("rules", "r2")),
+    ]);
     expect(decoded.data.collections).toHaveLength(1);
     expect(decoded.data.collections[0]?.name).toBe("Tonight");
     expect(decoded.data.collections[0]?.entries.map(refKey)).toEqual([
       refKey(entry("spells", "fireball")),
     ]);
+  });
+
+  it("drops route fields that cannot be encoded instead of throwing", () => {
+    const raw = JSON.stringify({
+      version: 1,
+      favorites: [
+        { kind: "entry", collection: "spells", id: "\uD800" },
+        { kind: "entry", collection: "spells", id: "fireball", section: "\uDC00" },
+        { kind: "entry", collection: "spells", id: "shield" },
+      ],
+      recents: [],
+      collections: [
+        {
+          id: "\uD800",
+          name: "Broken",
+          entries: [{ kind: "entry", collection: "spells", id: "fireball" }],
+          createdAt: 1,
+        },
+        {
+          id: "ok",
+          name: "Ok",
+          entries: [{ kind: "entry", collection: "spells", id: "\uD800" }],
+          createdAt: 2,
+        },
+      ],
+    });
+    const decoded = decodeSaved(raw);
+    expect(decoded.corrupt).toBe(false);
+    expect(decoded.data.favorites.map(refKey)).toEqual([refKey(entry("spells", "shield"))]);
+    expect(decoded.data.collections.map((collection) => collection.id)).toEqual(["ok"]);
+    expect(decoded.data.collections[0]!.entries).toEqual([]);
+  });
+
+  it("trims recents from a record written under a larger cap", () => {
+    const raw = JSON.stringify({
+      version: 1,
+      favorites: [],
+      recents: Array.from({ length: RECENTS_LIMIT + 3 }, (_, i) => ({
+        kind: "entry",
+        collection: "rules",
+        id: `r${i}`,
+      })),
+      collections: [],
+    });
+    expect(decodeSaved(raw).data.recents).toHaveLength(RECENTS_LIMIT);
   });
 
   it("round-trips a valid record and survives blocked storage", () => {
@@ -341,17 +406,17 @@ describe("storage decoding", () => {
       summon(),
     );
     const { storage, map } = fakeStorage();
-    expect(writeSaved(data, storage)).toBe(true);
+    expect(writeSaved(data, storage)).toBe(encodeSaved(data));
     expect(map.get(SAVED_STORAGE_KEY)).toBe(encodeSaved(data));
     expect(readSaved(storage)).toEqual(data);
 
     expect(readSaved(null)).toEqual(EMPTY_SAVED);
     expect(readSaved(blocked)).toEqual(EMPTY_SAVED);
-    expect(writeSaved(data, null)).toBe(false);
-    expect(writeSaved(data, blocked)).toBe(false);
+    expect(writeSaved(data, null)).toBeNull();
+    expect(writeSaved(data, blocked)).toBeNull();
   });
 
-  it("keeps the session copy when the quota is exceeded", () => {
+  it("reports a rejected write when the quota is exceeded", () => {
     const quota: SavedStorage = {
       getItem: () => null,
       setItem: () => {
@@ -359,7 +424,7 @@ describe("storage decoding", () => {
       },
       removeItem: () => undefined,
     };
-    expect(writeSaved(EMPTY_SAVED, quota)).toBe(false);
+    expect(writeSaved(EMPTY_SAVED, quota)).toBeNull();
   });
 });
 
@@ -394,12 +459,25 @@ describe("resolving saved refs", () => {
     });
   });
 
-  it("falls back to the page top when a section is gone", () => {
+  it("keeps an unindexed section's anchor and names its page", () => {
     const resolved = resolveSavedRef(index, entry("rules", "use-magic-device", "gone"));
     expect(resolved).toMatchObject({
       name: "Use Magic Device",
-      href: "#/rules/use-magic-device",
-      context: "section not found",
+      href: "#/rules/use-magic-device?s=gone",
+      context: "Use Magic Device",
+      missing: false,
+    });
+  });
+
+  it("prefers the saved label for an unindexed section when one is present", () => {
+    const resolved = resolveSavedRef(index, {
+      ...entry("rules", "use-magic-device", "gone"),
+      label: "Gone Section",
+    });
+    expect(resolved).toMatchObject({
+      name: "Gone Section",
+      href: "#/rules/use-magic-device?s=gone",
+      context: "Use Magic Device",
       missing: false,
     });
   });
@@ -429,6 +507,35 @@ describe("resolving saved refs", () => {
       badge: "Summon",
       missing: false,
     });
+  });
+
+  it("names the summon configuration that distinguishes two saves", () => {
+    const resolved = resolveSavedRef(
+      index,
+      savedSummonRef(
+        "sm",
+        3,
+        {
+          feats: ["augment-summoning", "versatile-summon-nature-s-ally"],
+          template: "celestial",
+          cl: 8,
+          evo: ["bite"],
+        },
+        "Summon Monster III: Dog",
+      ),
+    );
+    expect(resolved.context).toBe(
+      "CL 8 · Celestial Creature · Augment Summoning · Versatile Summon Nature's Ally · Bite",
+    );
+    expect(resolved.href).toContain("?feats=augment-summoning%2Cversatile-summon-nature-s-ally");
+  });
+
+  it("leaves an unconfigured summon without a second line", () => {
+    const resolved = resolveSavedRef(
+      index,
+      savedSummonRef("sm", 3, { feats: [], evo: [] }, "Summon Monster III"),
+    );
+    expect(resolved.context).toBeUndefined();
   });
 
   it("labels a saved section with its indexed title at save time", () => {

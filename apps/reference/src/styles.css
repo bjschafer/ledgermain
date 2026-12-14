@@ -1336,6 +1336,8 @@ code {
 
 .collection-title-row .saved-title {
   margin-bottom: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .collection-count {
@@ -2824,15 +2826,6 @@ code {
   padding: 24px;
 }
 
-.print-miss {
-  padding: var(--paper-pad);
-  font-size: 0.95em;
-}
-
-.print-miss a {
-  color: #4a3f1e;
-}
-
 /* Reused detail views were authored for the dark app; on paper every value
    reads as ink, and no color carries meaning. */
 .print-paper a {
@@ -3074,12 +3067,8 @@ code {
     border-radius: 0;
   }
 
-  .print-card {
+  .print-card + .print-card {
     break-before: page;
-  }
-
-  .print-card:first-child {
-    break-before: auto;
   }
 
   .print-card-head {

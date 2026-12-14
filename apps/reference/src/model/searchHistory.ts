@@ -51,6 +51,28 @@ export function readListSnapshot(state: unknown, href: string): ListSnapshot | n
   return stored(state, href) as ListSnapshot | null;
 }
 
+export interface CollectionOrigin {
+  name: string;
+  snapshot: ListSnapshot;
+}
+
+export function collectionOriginState(origin: CollectionOrigin): {
+  lmCollection: string;
+  lmSearch: ListSnapshot;
+} {
+  return { lmCollection: origin.name, [KEY]: origin.snapshot };
+}
+
+export function readCollectionOrigin(state: unknown): CollectionOrigin | null {
+  if (!state || typeof state !== "object") return null;
+  const { lmCollection, lmSearch } = state as Record<string, unknown>;
+  if (typeof lmCollection !== "string" || !lmSearch || typeof lmSearch !== "object") return null;
+  const { href } = lmSearch as Record<string, unknown>;
+  if (typeof href !== "string" || !/^#\/saved\/[^/?#]+$/.test(href)) return null;
+  const snapshot = readListSnapshot(state, href);
+  return snapshot === null ? null : { name: lmCollection, snapshot };
+}
+
 /** The search snapshot in a history state value, if it also carries a usable row limit. */
 export function readSnapshot(state: unknown, href: string): SearchSnapshot | null {
   const snapshot = stored(state, href);

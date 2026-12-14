@@ -4,6 +4,7 @@ import {
   clearRecents,
   createCollection,
   deleteCollection,
+  EMPTY_SAVED,
   encodeSavedBackup,
   mergeSaved,
   moveCollectionEntry,
@@ -13,6 +14,7 @@ import {
   removeFavorite,
   removeRecent,
   renameCollection,
+  SAVED_STORAGE_KEY,
   toggleCollectionEntry,
   toggleFavorite,
   writeSaved,
@@ -35,6 +37,13 @@ const LISTS_FULL_NOTICE = "Saved lists are full. Remove something before adding 
 let snapshot: SavedSnapshot | null = null;
 const listeners = new Set<() => void>();
 
+/** The storage event another tab fires; true while the hook is in use. */
+let listening = false;
+let rawSeen: string | null = null;
+// Once a deliberate save fails, don't overwrite the in-memory copy with a
+// different tab's data or write that diverged copy over the other tab.
+let tabOnly = false;
+
 function storage(): Storage | null {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
@@ -44,16 +53,50 @@ function storage(): Storage | null {
   }
 }
 
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  if (!listening) {
+    listening = true;
+    window.addEventListener("storage", onOtherTabWrite);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (listening && listeners.size === 0) {
+      listening = false;
+      window.removeEventListener("storage", onOtherTabWrite);
+    }
+  };
+}
+
+function onOtherTabWrite(event: StorageEvent): void {
+  if (event.key === null || event.key === SAVED_STORAGE_KEY) refresh();
+}
+
+function readStoredData(): SavedData {
+  const previous = snapshot?.data ?? EMPTY_SAVED;
+  const store = storage();
+  if (!store || tabOnly) return previous;
+  try {
+    const raw = store.getItem(SAVED_STORAGE_KEY);
+    if (raw === rawSeen) return previous;
+    rawSeen = raw;
+    return readSaved(store, raw);
+  } catch {
+    return previous;
+  }
+}
+
 function getSnapshot(): SavedSnapshot {
-  snapshot ??= { data: readSaved(storage()), notice: null };
+  snapshot ??= { data: readStoredData(), notice: null };
   return snapshot;
 }
 
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
+/** Read before mutations too: the other tab's storage event may still be queued. */
+function refresh(): SavedSnapshot {
+  const current = getSnapshot();
+  const data = readStoredData();
+  if (data !== current.data) publish(data, current.notice);
+  return getSnapshot();
 }
 
 function publish(data: SavedData, notice: string | null): void {
@@ -61,11 +104,19 @@ function publish(data: SavedData, notice: string | null): void {
   for (const listener of listeners) listener();
 }
 
-function commit(next: SavedData): void {
+function commit(next: SavedData, explicit = true): void {
   const current = getSnapshot();
   if (next === current.data) return;
-  const stored = writeSaved(next, storage());
-  publish(next, stored ? current.notice : STORAGE_NOTICE);
+  const raw = tabOnly ? null : writeSaved(next, storage());
+  if (raw !== null) {
+    rawSeen = raw;
+    publish(next, current.notice);
+  } else if (explicit && !tabOnly) {
+    tabOnly = true;
+    publish(next, STORAGE_NOTICE);
+  } else {
+    publish(next, current.notice);
+  }
 }
 
 export function useSaved(): SavedSnapshot {
@@ -73,7 +124,7 @@ export function useSaved(): SavedSnapshot {
 }
 
 export function toggleSavedFavorite(ref: SavedRef): void {
-  const current = getSnapshot();
+  const current = refresh();
   const { data, result } = toggleFavorite(current.data, ref);
   if (result === "full") {
     publish(current.data, FULL_NOTICE);
@@ -83,19 +134,19 @@ export function toggleSavedFavorite(ref: SavedRef): void {
 }
 
 export function recordSavedRecent(ref: SavedRef): void {
-  commit(recordRecent(getSnapshot().data, ref));
+  commit(recordRecent(refresh().data, ref), false);
 }
 
 export function removeSavedFavorite(key: string): void {
-  commit(removeFavorite(getSnapshot().data, key));
+  commit(removeFavorite(refresh().data, key));
 }
 
 export function removeSavedRecent(key: string): void {
-  commit(removeRecent(getSnapshot().data, key));
+  commit(removeRecent(refresh().data, key));
 }
 
 export function clearSavedRecents(): void {
-  commit(clearRecents(getSnapshot().data));
+  commit(clearRecents(refresh().data));
 }
 
 export function dismissSavedNotice(): void {
@@ -111,14 +162,17 @@ function randomCollectionId(taken: ReadonlySet<string>): string {
   }
 }
 
-export function createSavedCollection(name: string): {
+export function createSavedCollection(
+  name: string,
+  initialRef?: SavedRef,
+): {
   id: string | null;
   result: "created" | "invalid" | "full";
 } {
-  const current = getSnapshot();
+  const current = refresh();
   const taken = new Set(current.data.collections.map((collection) => collection.id));
   const id = randomCollectionId(taken);
-  const { data, result } = createCollection(current.data, id, name, Date.now());
+  const { data, result } = createCollection(current.data, id, name, Date.now(), initialRef);
   if (result === "created") {
     commit(data);
     return { id, result };
@@ -127,18 +181,22 @@ export function createSavedCollection(name: string): {
   return { id: null, result: result === "full" ? "full" : "invalid" };
 }
 
-export function renameSavedCollection(id: string, name: string): boolean {
-  const { data, result } = renameCollection(getSnapshot().data, id, name);
+export type SavedRenameResult = "renamed" | "invalid" | "missing" | "full";
+
+export function renameSavedCollection(id: string, name: string): SavedRenameResult {
+  const current = refresh();
+  const { data, result } = renameCollection(current.data, id, name);
   if (result === "renamed") commit(data);
-  return result === "renamed";
+  else if (result === "full") publish(current.data, LISTS_FULL_NOTICE);
+  return result;
 }
 
 export function deleteSavedCollection(id: string): void {
-  commit(deleteCollection(getSnapshot().data, id));
+  commit(deleteCollection(refresh().data, id));
 }
 
 export function toggleSavedCollectionEntry(collectionId: string, ref: SavedRef): void {
-  const current = getSnapshot();
+  const current = refresh();
   const { data, result } = toggleCollectionEntry(current.data, collectionId, ref);
   if (result === "full") {
     publish(current.data, COLLECTION_FULL_NOTICE);
@@ -152,7 +210,7 @@ export function toggleSavedCollectionEntry(collectionId: string, ref: SavedRef):
 }
 
 export function removeSavedCollectionEntry(collectionId: string, key: string): void {
-  commit(removeCollectionEntry(getSnapshot().data, collectionId, key));
+  commit(removeCollectionEntry(refresh().data, collectionId, key));
 }
 
 export function moveSavedCollectionEntry(
@@ -160,21 +218,25 @@ export function moveSavedCollectionEntry(
   key: string,
   direction: -1 | 1,
 ): { moved: boolean; index: number } {
-  const current = getSnapshot();
+  const current = refresh();
   const { data, moved, index } = moveCollectionEntry(current.data, collectionId, key, direction);
   if (moved) commit(data);
   return { moved, index };
 }
 
-export function importSavedBackup(incoming: SavedData): SavedMergeSummary {
-  const current = getSnapshot();
+export function importSavedBackup(
+  incoming: SavedData,
+  previewed: SavedData,
+): SavedMergeSummary | null {
+  const current = refresh();
+  if (current.data !== previewed) return null;
   const { data, summary } = mergeSaved(current.data, incoming);
   commit(data);
   return summary;
 }
 
 export function downloadSavedBackup(): void {
-  const data = getSnapshot().data;
+  const data = refresh().data;
   const blob = new Blob([encodeSavedBackup(data, Date.now())], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

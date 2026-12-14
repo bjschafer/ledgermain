@@ -11,6 +11,7 @@ import { WhatsNewPage } from "./components/WhatsNewPage.js";
 import { loadIndex } from "./data/loader.js";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useSearchState } from "./hooks/useSearchState.js";
+import { readCollectionOrigin } from "./model/searchHistory.js";
 import { readOrigin } from "./model/summonOrigin.js";
 import type { RefIndex } from "./shared/indexCodec.js";
 
@@ -113,11 +114,17 @@ export function App() {
                   id={route.id}
                   section={route.section}
                   search={search}
+                  collectionOrigin={readCollectionOrigin(historyState)}
                 />
               ) : route.kind === "rules" ? (
                 <DetailPage index={index} collection="rules" id={index.rulesRoot} search={search} />
               ) : route.kind === "summon" ? (
-                <SummonPage index={index} route={route} origin={readOrigin(historyState)} />
+                <SummonPage
+                  index={index}
+                  route={route}
+                  origin={readOrigin(historyState)}
+                  collectionOrigin={readCollectionOrigin(historyState)}
+                />
               ) : route.kind === "saved" ? (
                 route.collectionId === undefined ? (
                   <SavedPage index={index} />
