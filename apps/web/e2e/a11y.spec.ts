@@ -10,28 +10,15 @@ import { expect, test, type Page } from "@playwright/test";
  * Scoped to WCAG 2.1 A/AA. `best-practice` rules are deliberately out: they
  * flag stylistic preferences (landmark counts, heading-order nits) that would
  * make this spec a running argument rather than a regression guard.
- *
- * The sample-character seed mirrors `screenshots/capture.ts` — a fresh store
- * seeds Kordrek but leaves a blank character active, so the active pointer has
- * to be repointed and the page reloaded.
  */
-
-const SAMPLE_ID = "sample-kordrek-ironvein";
-const ACTIVE_ID_KEY = "pf1-tracker:activeCharacterId";
-
-const acValue = (page: Page) =>
-  page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value");
 
 async function gotoSample(page: Page) {
   await page.goto("/");
-  await expect(acValue(page)).toBeVisible({ timeout: 20_000 });
-  await page.evaluate(([key, id]) => localStorage.setItem(key, id), [
-    ACTIVE_ID_KEY,
-    SAMPLE_ID,
-  ] as const);
-  await page.reload();
-  // Kordrek is AC 19, not the blank character's 10 — confirms he's active.
-  await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
+  // A reload can abort pending lazy imports and surface a spurious render error.
+  const picker = page.locator(".char-switcher-trigger");
+  await picker.click();
+  await page.getByRole("option", { name: /^Kordrek Ironvein/ }).click();
+  await expect(picker).toHaveText("Kordrek Ironvein");
 }
 
 function audit(page: Page) {
