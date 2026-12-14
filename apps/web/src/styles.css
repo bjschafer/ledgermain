@@ -6470,19 +6470,14 @@ input[type="text"].saved-roll-name:focus {
 
 /* ------------------------------------------------ equipment sets (#257) -- */
 
-/* Keep the menu inside the clipping header, including when the panel is collapsed. */
-.gear-sets {
-  min-width: 0;
-  flex-shrink: 1;
+/* The panel clips its contents for its rounded corners; let the open Sets
+   menu hang over what follows instead of growing the header around it. */
+.panel:has(> header .gear-sets .prep-recipes-menu) {
+  overflow: visible;
 }
 
 .gear-sets .prep-recipes-menu {
-  position: static;
-  min-width: min(280px, 100%);
-  max-width: min(26rem, 100%);
   overflow-wrap: anywhere;
-  margin-top: 6px;
-  box-shadow: none;
 }
 
 .equip-set-inspect-row {
@@ -8113,15 +8108,21 @@ button.prof-chip.damage-mode-chip {
    the tighter tablet/desktop density) the controls used during at-the-table
    play grow to a comfortable ~44px tap target. Desktop/iPad are untouched. */
 @media (max-width: 640px) {
-  /* The Sets trigger sits near the panel header's right edge on a phone, so
-     an anchored dropdown would run off one side. Let it take its own header
-     row and open in flow instead, full width. */
+  /* Near the header's right edge a trigger-anchored menu would run off the
+     screen, so on a phone it spans the header instead. */
+  .panel > header:has(.gear-sets) {
+    position: relative;
+  }
+
   .gear-sets {
-    flex: 1 1 100%;
+    position: static;
   }
 
   .gear-sets .prep-recipes-menu {
-    width: 100%;
+    left: var(--space-2);
+    right: var(--space-2);
+    width: auto;
+    min-width: 0;
     max-width: none;
   }
 

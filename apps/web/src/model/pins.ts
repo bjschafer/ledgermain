@@ -33,9 +33,20 @@ import { flurryTwfChain } from "./twf.js";
 import { hasImprovedUnarmedStrike, isUnarmedStrikeSource } from "./unarmedStrike.js";
 import { skillName } from "./names.js";
 import { remaining } from "./resources.js";
+import {
+  domainSecretWaivers,
+  freeMetamagicPlan,
+  freeMetamagicSources,
+  type FreeMetamagicPlan,
+} from "./freeMetamagic.js";
 import { oppositionCost, preparedSpells, spellLevelMap } from "./preparedSpells.js";
 import { findGroup, groupPrepared, sameVariant, type GroupableRow } from "./spellRows.js";
-import { casterModelFor, primaryCasterClassTag } from "./spellcasting.js";
+import {
+  casterModelFor,
+  castingDeltasFor,
+  primaryCasterClassTag,
+  spellSlotsByLevel,
+} from "./spellcasting.js";
 
 /** Past this many pins the panel says so, quietly. It never blocks a pin. */
 export const PIN_SOFT_CAP = 8;
@@ -64,6 +75,8 @@ export interface ResolvedSpellPin {
   casterLevel: number;
   abilityMod: number;
   casterTag: string;
+  /** Why this caster cannot cast right now (an unpaid patron sacrifice); the pin offers no cast. */
+  blocked?: string;
 }
 
 export interface ResolvedPin {
@@ -427,6 +440,11 @@ export function resolvePins(
         if (!group) return stale(name);
         const spell = refData.spells[group.rows[0]!.spellId];
         const caster = casterForVariant(doc, sheet, refData, pin.variant);
+        const block = sheet.castingBlocked;
+        const blocked =
+          block && (!block.classTag || block.classTag === caster.casterTag)
+            ? block.reason
+            : undefined;
         return {
           pin,
           label: name,
@@ -443,10 +461,46 @@ export function resolvePins(
               casterLevel: caster.casterLevel,
               abilityMod: caster.abilityMod,
               casterTag: caster.casterTag,
+              ...(blocked ? { blocked } : {}),
             },
           },
         };
       }
     }
+  });
+}
+
+/**
+ * The free-metamagic plan a pinned Cast spends, built the way the Cast view
+ * builds its row's plan (same sources, armed set and slot ceiling), so either
+ * button spends the same pool for the same copy.
+ */
+export function pinnedFreePlan(
+  doc: CharacterDoc,
+  sheet: DerivedSheet,
+  refData: RefData,
+  pools: readonly DerivedResourcePool[],
+  view: ResolvedSpellPin,
+  isArmed: (sourceId: string) => boolean,
+): FreeMetamagicPlan | undefined {
+  const prepared = view.next === undefined ? undefined : preparedSpells(doc)[view.next];
+  const model = casterModelFor(view.casterTag);
+  if (!prepared || !model) return undefined;
+  const sources = freeMetamagicSources(doc, refData, view.casterTag, pools);
+  const slots = spellSlotsByLevel(
+    model,
+    effectiveCasterClassLevel(doc, refData, view.casterTag),
+    sheet.abilities[model.ability].mod,
+    doc.build.settings?.earlyBonusSpells,
+    castingDeltasFor(sheet.castingAdjustments, view.casterTag, "slots"),
+  );
+  return freeMetamagicPlan({
+    doc,
+    sources,
+    baseLevel: spellLevelMap(refData, view.casterTag).get(prepared.spellId) ?? 0,
+    applied: prepared.metamagic ?? [],
+    maxSlotLevel: slots.at(-1)?.level ?? 0,
+    armedIds: new Set(sources.filter((s) => isArmed(s.id)).map((s) => s.id)),
+    permanentlyWaived: domainSecretWaivers(doc).get(prepared.spellId),
   });
 }

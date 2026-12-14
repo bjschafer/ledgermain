@@ -653,11 +653,7 @@ export function WeaponsSection({ doc, refData, update }: BuilderProps) {
   }
 
   function handleEdit(index: number, w: WeaponInstance) {
-    update((d) => {
-      // Saving a set while the form is open can stamp an ID on the live row.
-      const instanceId = d.build.weapons?.[index]?.instanceId;
-      return replaceWeapon(d, index, instanceId === w.instanceId ? w : { ...w, instanceId });
-    });
+    update((d) => replaceWeapon(d, index, w));
     setEditingIndex(null);
   }
 

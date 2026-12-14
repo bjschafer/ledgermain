@@ -11,7 +11,7 @@
  * time, and stale entries are reported, never silently dropped.
  */
 
-import { classFeatureLevel, effectiveCasterClassLevel, metamagicDef } from "@pf1/engine";
+import { classFeatureLevel, compute, effectiveCasterClassLevel, metamagicDef } from "@pf1/engine";
 import type {
   AppliedMetamagic,
   CharacterDoc,
@@ -568,4 +568,31 @@ export function applyRecipe(
     }
   }
   return { doc: next, plan, blockedBySpentSlots: false };
+}
+
+/**
+ * Apply each caster's picked recipe to a doc that has just rested. The sheet
+ * is recomputed from the rested doc: rest heals ability damage, which can
+ * restore bonus slots the pre-rest sheet no longer counted.
+ */
+export function applyRecipesAfterRest(
+  rested: CharacterDoc,
+  refData: RefData,
+  picks: Readonly<Record<string, PrepRecipe | undefined>>,
+  casterTags: readonly string[],
+): { doc: CharacterDoc; applied: { tag: string; recipe: PrepRecipe; skipped: number }[] } {
+  const tags = casterTags.filter((tag) => picks[tag] !== undefined);
+  if (tags.length === 0) return { doc: rested, applied: [] };
+  const sheet = compute(rested, refData);
+  let next = rested;
+  const applied: { tag: string; recipe: PrepRecipe; skipped: number }[] = [];
+  for (const tag of tags) {
+    const recipe = picks[tag]!;
+    const ctx = preparationContext(next, sheet, refData, tag);
+    if (!ctx) continue;
+    const result = applyRecipe(next, refData, ctx, recipe);
+    next = result.doc;
+    applied.push({ tag, recipe, skipped: result.plan.skippedCount });
+  }
+  return { doc: next, applied };
 }

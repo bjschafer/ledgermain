@@ -11,13 +11,18 @@ import {
   createEmptyDoc,
   removeGear,
   removeWeapon,
+  setClassLevel,
   setWeaponStowed,
+  setWitchPatron,
+  toggleFeat,
 } from "../src/model/doc.js";
 import { toggleCondition } from "../src/model/conditions.js";
+import { freeMetamagicSpendMessage, spendFreeMetamagic } from "../src/model/freeMetamagic.js";
 import { migrateDoc } from "../src/model/migrations.js";
 import {
   isPinned,
   movePinRelative,
+  pinnedFreePlan,
   removePinAt,
   resolvePins,
   togglePin,
@@ -32,6 +37,7 @@ import {
 import { addManualPool, removePool } from "../src/model/resources.js";
 import { spendItem, playItems } from "../src/model/playItems.js";
 import { addSavedRoll, removeSavedRoll } from "../src/model/savedRolls.js";
+import { recordPatronDamage } from "../src/model/witchPatronDrawbacks.js";
 
 const ref = loadRefData();
 
@@ -318,5 +324,43 @@ describe("pins", () => {
         !(p.metamagic ?? []).length,
     ).length;
     expect(plainLeft).toBe(1);
+  });
+
+  // CRB Metamagic Mastery (universalist 8th): 1 use, plus 1 per slot level the
+  // feat adds, so Empower Spell (+2) costs 2.
+  it("a pinned cast spends the free metamagic armed for it, as the Cast row does", () => {
+    let doc = setClassLevel(addClass(createEmptyDoc("t"), "wizard"), "wizard", 12);
+    const empower = Object.entries(ref.feats).find(([, f]) => f.name === "Empower Spell")![0];
+    doc = toggleFeat(doc, empower);
+    doc = prepareSpell(doc, mw, undefined, [{ slug: "empower-spell" }]);
+    doc = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: mw, metamagic: "empower-spell" } },
+      "Magic Weapon (Empower Spell)",
+    );
+    const sheet = compute(doc, ref);
+    const pools = deriveResourcePools(doc, ref, sheet.abilities, sheet.abilityDCs);
+    const view = spellView(doc)!;
+
+    const unarmed = pinnedFreePlan(doc, sheet, ref, pools, view, () => false);
+    expect(freeMetamagicSpendMessage(unarmed)).toBeNull();
+    const armed = pinnedFreePlan(doc, sheet, ref, pools, view, () => true);
+    expect(freeMetamagicSpendMessage(armed)).toBe("Spent 2 uses of Metamagic Mastery");
+    const cast = spendFreeMetamagic(setExpendedAt(doc, view.next!, true), pools, armed);
+    const mastery = Object.entries(cast.live.resources ?? {}).find(([, r]) => r.used > 0);
+    expect(mastery?.[1].used).toBe(2);
+  });
+
+  // Infernal Contract: no spells until the patron's sacrifice is paid each day.
+  it("offers no pinned cast while the caster's patron blocks casting", () => {
+    let doc = setWitchPatron(addClass(createEmptyDoc("t"), "witch"), "infernal_contract");
+    doc = prepareSpell(doc, clw);
+    doc = togglePin(
+      doc,
+      { kind: "spell", variant: { kind: "normal", spellId: clw, metamagic: "" } },
+      "Cure Light Wounds",
+    );
+    expect(spellView(doc)!.blocked).toContain("sacrifice");
+    expect(spellView(recordPatronDamage(doc, ref, 4))!.blocked).toBeUndefined();
   });
 });

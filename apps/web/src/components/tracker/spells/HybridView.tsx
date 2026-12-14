@@ -281,7 +281,8 @@ export function HybridView({
   });
   const shownCantrips = preparedCantrips.filter((r) => nameMatches(r.name, filter.query));
   const openSlots = preparedCapacity.reduce(
-    (n, { level, limit }) => n + Math.max(0, limit - (preparedByLevel.get(level)?.length ?? 0)),
+    (n, { level, limit }) =>
+      level === 0 ? n : n + Math.max(0, limit - (preparedByLevel.get(level)?.length ?? 0)),
     0,
   );
 

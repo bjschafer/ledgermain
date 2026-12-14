@@ -20,6 +20,7 @@ import {
 } from "../src/model/doc.js";
 import { applyAbilitiesToWeapon, canonicalAbilityId } from "../src/model/abilities.js";
 import { featChoiceOptions } from "../src/model/feats.js";
+import { isPinned, togglePin } from "../src/model/pins.js";
 
 const ref = loadRefData();
 
@@ -186,6 +187,17 @@ describe("replaceWeapon()", () => {
   it("wholesale-replaces the weapon at the given index", () => {
     const d = replaceWeapon(addWeapon(doc(), LONGSWORD), 0, SHORTBOW);
     expect(d.build.weapons![0]).toEqual(SHORTBOW);
+  });
+
+  it("keeps a pin stamped while an edit form held an older copy of the row", () => {
+    let d = addWeapon(doc(), LONGSWORD);
+    const formSnapshot = d.build.weapons![0]!;
+    d = togglePin(d, { kind: "attack", index: 0 }, "Longsword");
+    const pinId = d.build.weapons![0]!.pinId;
+    expect(pinId).toBeDefined();
+    d = replaceWeapon(d, 0, { ...formSnapshot, name: "Longsword +1" });
+    expect(d.build.weapons![0]!.pinId).toBe(pinId);
+    expect(isPinned(d, { kind: "attack", index: 0 })).toBe(true);
   });
 
   it("carries the improvised-weapon flag, and clears it when the edit form omits it", () => {

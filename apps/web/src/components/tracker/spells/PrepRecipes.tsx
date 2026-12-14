@@ -41,7 +41,20 @@ export function PrepRecipes({
     null,
   );
   const [nameDraft, setNameDraft] = useState("");
-  const [preview, setPreview] = useState<{ recipe: PrepRecipe; plan: RecipePlan } | null>(null);
+  const [previewing, setPreviewing] = useState<{ docId: string; recipeId: string } | null>(null);
+  // Resolved from the current document on every render, so switching
+  // characters or a recipe edited elsewhere never applies a stale copy.
+  const previewRecipe =
+    previewing?.docId === doc.id
+      ? recipes.find((recipe) => recipe.id === previewing.recipeId)
+      : undefined;
+  const preview = useMemo<{ recipe: PrepRecipe; plan: RecipePlan } | null>(
+    () =>
+      ctx && previewRecipe
+        ? { recipe: previewRecipe, plan: planRecipe(ctx, refData, previewRecipe) }
+        : null,
+    [ctx, refData, previewRecipe],
+  );
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [inspecting, setInspecting] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -70,7 +83,7 @@ export function PrepRecipes({
   };
 
   const startSave = () => {
-    setPreview(null);
+    setPreviewing(null);
     setInspecting(null);
     setConfirmDelete(null);
     setNaming({ mode: "save" });
@@ -100,12 +113,12 @@ export function PrepRecipes({
     setNaming(null);
     setConfirmDelete(null);
     setInspecting(null);
-    setPreview({ recipe, plan: planRecipe(ctx, refData, recipe) });
+    setPreviewing({ docId: doc.id, recipeId: recipe.id });
   };
 
   const confirmApply = () => {
     if (!ctx || !preview) return;
-    const { recipe } = preview;
+    const { recipe, plan } = preview;
     const name = recipe.name;
     update((d) => applyRecipe(d, refData, ctx, recipe).doc, {
       logAs: {
@@ -114,9 +127,9 @@ export function PrepRecipes({
         kind: "spell",
       },
     });
-    setPreview(null);
+    setPreviewing(null);
     closeMenu();
-    const skipped = planRecipe(ctx, refData, recipe).skippedCount;
+    const skipped = plan.skippedCount;
     showToast({
       message:
         skipped > 0
@@ -197,7 +210,7 @@ export function PrepRecipes({
                 >
                   Apply
                 </button>
-                <button type="button" className="btn-ghost" onClick={() => setPreview(null)}>
+                <button type="button" className="btn-ghost" onClick={() => setPreviewing(null)}>
                   Cancel
                 </button>
               </div>

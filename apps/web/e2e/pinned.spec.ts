@@ -249,7 +249,7 @@ test("spell pins track the prepared group across surfaces, reload and character 
   // The variant pin still has its own copy to spend, and spending it never
   // touches the plain group's spent copies.
   await expect(variantPin).toContainText("1 left");
-  await variantPin.getByRole("button", { name: /^cast / }).click();
+  await variantPin.getByRole("button", { name: /^Cast / }).click();
   await expect(variantPin).toContainText("none left");
-  await expect(variantPin.getByRole("button", { name: /^cast / })).toBeDisabled();
+  await expect(variantPin.getByRole("button", { name: /^Cast / })).toBeDisabled();
 });

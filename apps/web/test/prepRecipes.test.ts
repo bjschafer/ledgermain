@@ -28,6 +28,7 @@ import {
 } from "../src/model/preparedSpells.js";
 import {
   applyRecipe,
+  applyRecipesAfterRest,
   deleteRecipe,
   planRecipe,
   preparationContext,
@@ -370,6 +371,26 @@ describe("recipes and the rest flow", () => {
       MAGIC_MISSILE,
     ]);
     expect(prepRecipes(day1.doc)[0]!.name).toBe("Travel");
+  });
+
+  // Ability damage costs -1 per 2 points (CRB p. 555), and a night's rest heals
+  // 1 point. Int 12 with 2 damage reads as Int 10 (no bonus 1st-level slot);
+  // after rest, 1 damage leaves the +1 modifier and the bonus slot back.
+  it("New day plans a recipe against the rested sheet, not the damaged one", () => {
+    let doc = wizardDoc(1);
+    doc = { ...doc, abilities: { ...doc.abilities, int: 12 } };
+    doc = prepareSpell(doc, MAGIC_MISSILE);
+    doc = prepareSpell(doc, SLEEP);
+    doc = saveRecipe(doc, ref, "wizard", "Travel");
+    const recipe = prepRecipes(doc)[0]!;
+    doc = { ...doc, live: { ...doc.live, abilityDamage: { int: 2 } } };
+
+    const rested = restNewDay(doc, compute(doc, ref), ref);
+    const { doc: day, applied } = applyRecipesAfterRest(rested.doc, ref, { wizard: recipe }, [
+      "wizard",
+    ]);
+    expect(applied).toEqual([{ tag: "wizard", recipe, skipped: 0 }]);
+    expect(day.live.spells!.prepared.map((p) => p.spellId)).toEqual([MAGIC_MISSILE, SLEEP]);
   });
 });
 

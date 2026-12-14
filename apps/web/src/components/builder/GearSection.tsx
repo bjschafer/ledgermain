@@ -572,6 +572,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
         <label className="gear-equip" title={inst.equipped ? "Unequip" : "Equip"}>
           <input
             type="checkbox"
+            aria-label={`${displayName} equipped`}
             checked={inst.equipped}
             onChange={(e) => {
               delta.close();

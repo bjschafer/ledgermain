@@ -2476,6 +2476,10 @@ export function updateWeapon(
  * semantics would treat that omission as "leave unchanged" and silently keep
  * the stale value (so reverting a weapon from +1 back to +0 wouldn't stick).
  * Out-of-range indices are silently ignored.
+ *
+ * The live row's `instanceId` and `pinId` win over the incoming copy's: an
+ * edit form opened before a set was saved or the attack was pinned holds a
+ * snapshot without them, and dropping either strands that set entry or pin.
  */
 export function replaceWeapon(
   doc: CharacterDoc,
@@ -2483,8 +2487,13 @@ export function replaceWeapon(
   weapon: WeaponInstance,
 ): CharacterDoc {
   const weapons = doc.build.weapons ?? [];
-  if (index < 0 || index >= weapons.length) return doc;
-  const next = normalizeWeaponInstance(weapon);
+  const live = weapons[index];
+  if (!live) return doc;
+  const next = normalizeWeaponInstance({
+    ...weapon,
+    ...(live.instanceId ? { instanceId: live.instanceId } : {}),
+    ...(live.pinId ? { pinId: live.pinId } : {}),
+  });
   return pruneDamageModes({
     ...doc,
     build: {

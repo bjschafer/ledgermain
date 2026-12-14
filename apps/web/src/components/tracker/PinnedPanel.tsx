@@ -1,17 +1,24 @@
 import { useState, type ReactNode } from "react";
 
-import type { RefData } from "@pf1/schema";
+import type { DerivedResourcePool } from "@pf1/engine";
+import type { CharacterDoc, RefData } from "@pf1/schema";
+
+import { freeMetamagicSpendMessage, spendFreeMetamagic } from "../../model/freeMetamagic.js";
 
 import { d20Formula, d20FormulaFor, damageFormula } from "../../model/rollFormula.js";
 import {
   movePinRelative,
   PIN_SOFT_CAP,
+  pinnedFreePlan,
   removePinAt,
   resolvePins,
   type ResolvedPin,
   type ResolvedSpellPin,
 } from "../../model/pins.js";
 import { setExpendedAt } from "../../model/preparedSpells.js";
+import { spellKeyId } from "../../model/spellRows.js";
+import { useArmedMetamagic } from "../../state/armedMetamagic.js";
+import { showToast } from "../../state/toast.js";
 import { signed, signedSequence } from "../../model/names.js";
 import { skillBreakdownComponents } from "../../model/skillBreakdown.js";
 import { FeatureDescription } from "../builder/ClassFeaturesList.js";
@@ -101,6 +108,7 @@ function PinnedRow({
   visible,
   editing,
   doc,
+  sheet,
   refData,
   update,
   resources,
@@ -286,7 +294,15 @@ function PinnedRow({
   } else if (view?.kind === "spell") {
     section = OWNING_SECTION.spell;
     value = (
-      <SpellPinValue v={view.view} spent={spent} update={update} doc={doc} refData={refData} />
+      <SpellPinValue
+        v={view.view}
+        spent={spent}
+        update={update}
+        doc={doc}
+        sheet={sheet}
+        refData={refData}
+        pools={resources.derived}
+      />
     );
     details = view.view.spell ? (
       <SpellDetail
@@ -380,28 +396,51 @@ function PinnedRow({
 /**
  * A spell pin's inline action: the exact Cast the grouped Cast row runs
  * (spend the group's first ready copy, resolved at click time so it can never
- * spend a neighbour), plus the same Apply/End-buff offer when the spell has
- * an activatable effect. The ready count is the number, not a formula.
+ * spend a neighbour, plus any free metamagic armed for it in the Cast view),
+ * and the same Apply/End-buff offer when the spell has an activatable effect.
+ * The ready count is the number, not a formula.
  */
 function SpellPinValue({
   v,
   spent,
   update,
   doc,
+  sheet,
   refData,
+  pools,
 }: {
   v: ResolvedSpellPin;
   spent: boolean;
   update: BuilderProps["update"];
   doc: BuilderProps["doc"];
+  sheet: BuilderProps["sheet"];
   refData: RefData;
+  pools: readonly DerivedResourcePool[];
 }) {
+  const isArmed = useArmedMetamagic(doc.id);
+  const ready = (
+    <span className="pinned-num num">
+      {v.ready}
+      <span className="res-slash">{" left"}</span>
+    </span>
+  );
+  if (v.blocked) {
+    return (
+      <>
+        {ready}
+        <span className="res-sub" title={v.blocked}>
+          can't cast now
+        </span>
+      </>
+    );
+  }
+  const plan = () =>
+    pinnedFreePlan(doc, sheet, refData, pools, v, (id) => isArmed(spellKeyId(v.variant), id));
+  const cast = (d: CharacterDoc, free = plan()): CharacterDoc =>
+    v.next === undefined ? d : spendFreeMetamagic(setExpendedAt(d, v.next, true), pools, free);
   return (
     <>
-      <span className="pinned-num num">
-        {v.ready}
-        <span className="res-slash">{" left"}</span>
-      </span>
+      {ready}
       <span className="res-btns">
         {v.spell ? (
           <ApplyBuffButton
@@ -412,17 +451,19 @@ function SpellPinValue({
             casterLevel={v.casterLevel}
             spends={!spent}
             castExhausted={spent}
-            onCast={(d) => (v.next === undefined ? d : setExpendedAt(d, v.next, true))}
+            onCast={(d) => cast(d)}
           />
         ) : null}
         <button
           type="button"
-          className="btn-ghost"
+          className="pick-btn remove prep-cast"
           disabled={spent}
-          aria-label={`cast ${v.name}`}
+          aria-label={`Cast ${v.name}`}
           onClick={() => {
-            if (v.next === undefined) return;
-            update((d) => setExpendedAt(d, v.next!, true));
+            const free = plan();
+            const msg = freeMetamagicSpendMessage(free);
+            update((d) => cast(d, free));
+            if (msg) showToast({ message: msg });
           }}
         >
           Cast

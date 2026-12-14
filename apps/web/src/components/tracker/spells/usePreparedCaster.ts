@@ -5,7 +5,7 @@
  * about a slot's capacity or which copy sits at which level.
  */
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 
 import {
   casterLevelForClass,
@@ -49,6 +49,7 @@ import {
   type SpellSlotLevel,
 } from "../../../model/spellcasting.js";
 import { spellKeyId, variantKeyOf } from "../../../model/spellRows.js";
+import { toggleArmedMetamagic, useArmedMetamagic } from "../../../state/armedMetamagic.js";
 import type { PreparedRow } from "./rowControls.js";
 
 export interface SpellChoice {
@@ -140,15 +141,11 @@ export function usePreparedCaster({
   );
   const grantedSlugs = useMemo(() => grantedMetamagicSlugs(freeSources), [freeSources]);
   const permanentWaivers = useMemo(() => domainSecretWaivers(doc), [doc]);
-  const [armed, setArmed] = useState<Record<string, boolean>>({});
-  const isArmed = useCallback(
-    (spellKey: string, sourceId: string) => armed[`${spellKey}:${sourceId}`] === true,
-    [armed],
+  const isArmed = useArmedMetamagic(doc.id);
+  const toggleArmed = useCallback(
+    (spellKey: string, sourceId: string) => toggleArmedMetamagic(doc.id, spellKey, sourceId),
+    [doc.id],
   );
-  const toggleArmed = useCallback((spellKey: string, sourceId: string) => {
-    const key = `${spellKey}:${sourceId}`;
-    setArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
-  }, []);
 
   const cantripList = useMemo(
     () => (model.grantsAllCantrips ? grantedCantrips(refData, casterTag) : []),

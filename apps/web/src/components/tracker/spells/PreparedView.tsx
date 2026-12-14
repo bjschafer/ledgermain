@@ -74,7 +74,9 @@ export function PreparedView({
     );
   };
 
+  // Cantrips are at will, never a slot owed: the same count the Build review gives.
   const openSlots = caster.slots.reduce((n, s) => {
+    if (s.level === 0) return n;
     const used = (caster.rowsByLevel.get(s.level) ?? []).reduce((c, r) => c + r.cost, 0);
     return n + Math.max(0, s.total - used);
   }, 0);

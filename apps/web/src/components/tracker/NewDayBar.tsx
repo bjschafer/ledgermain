@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { PrepRecipe } from "@pf1/schema";
 
 import { getNegativeLevels } from "../../model/afflictions.js";
-import { applyRecipe, preparationContext, recipesForCaster } from "../../model/prepRecipes.js";
+import { applyRecipesAfterRest, recipesForCaster } from "../../model/prepRecipes.js";
 import { restNewDay } from "../../model/rest.js";
 import { showToast } from "../../state/toast.js";
 import type { BuilderProps } from "../builder/types.js";
@@ -70,25 +70,18 @@ export function NewDayBar({ doc, sheet, refData, update, undoLast }: BuilderProp
   /** Rest, then apply the chosen recipes to the rested doc — one transition. */
   const startDay = (applyPicks: Record<string, PrepRecipe | undefined>) => {
     const result = restNewDay(doc, sheet, refData);
-    let next = result.doc;
-    const appliedNames: string[] = [];
-    const skippedNotes: string[] = [];
-    for (const { tag } of casterClassesOf(doc, refData)) {
-      const recipe = applyPicks[tag];
-      if (!recipe) continue;
-      // The context must be re-derived against the RESTED doc: applying a
-      // recipe is only safe once rest has un-spent the caster's slots.
-      const ctx = preparationContext(next, sheet, refData, tag);
-      if (!ctx) continue;
-      const applied = applyRecipe(next, refData, ctx, recipe);
-      next = applied.doc;
-      appliedNames.push(`${refData.classes[tag]?.name ?? tag}: "${recipe.name}"`);
-      if (applied.plan.skippedCount > 0) {
-        skippedNotes.push(
-          `${applied.plan.skippedCount} entr${applied.plan.skippedCount === 1 ? "y" : "ies"} skipped`,
-        );
-      }
-    }
+    const { doc: next, applied } = applyRecipesAfterRest(
+      result.doc,
+      refData,
+      applyPicks,
+      casterClassesOf(doc, refData).map(({ tag }) => tag),
+    );
+    const appliedNames = applied.map(
+      ({ tag, recipe }) => `${refData.classes[tag]?.name ?? tag}: "${recipe.name}"`,
+    );
+    const skippedNotes = applied
+      .filter(({ skipped }) => skipped > 0)
+      .map(({ skipped }) => `${skipped} entr${skipped === 1 ? "y" : "ies"} skipped`);
     const receiptParts = [result.summary, ...result.reminders].filter(Boolean);
     if (appliedNames.length > 0) receiptParts.push(`prepared ${appliedNames.join(", ")}`);
     const receipt = receiptParts.join(" · ");

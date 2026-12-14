@@ -233,18 +233,20 @@ test("1280px: set switches keep HP atomic, the Sets menu stays in the panel, and
     await page.keyboard.press("Escape");
   }
 
-  // Collapsed, the header still offers Sets, and the menu opens inside the
-  // panel instead of being clipped by it.
+  // Collapsed, the header still offers Sets, and the open menu hangs over the
+  // page rather than being clipped by the panel: its bottom edge takes clicks.
   await gear.locator(".panel-caret-btn").click();
   await gear.getByRole("button", { name: /^Sets/ }).click();
   const menuEl = gear.locator('[aria-label="Equipment sets"]');
   await expect(menuEl).toBeVisible();
-  const panelBox = await gear.boundingBox();
   const menuBox = await menuEl.boundingBox();
-  expect(panelBox).not.toBeNull();
   expect(menuBox).not.toBeNull();
-  expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height + 1);
-  expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(panelBox!.x + panelBox!.width);
+  const bottomHit = await page.evaluate(
+    ({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[aria-label="Equipment sets"]'),
+    { x: menuBox!.x + menuBox!.width / 2, y: menuBox!.y + menuBox!.height - 4 },
+  );
+  expect(bottomHit).toBe(true);
+  expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(1280);
   await page.keyboard.press("Escape");
   await gear.locator(".panel-caret-btn").click();
 
