@@ -4,7 +4,7 @@
  * its own stat block.
  */
 
-const SCHOOL_NAME: Record<string, string> = {
+export const SCHOOL_NAME = {
   abj: "Abjuration",
   con: "Conjuration",
   div: "Divination",
@@ -14,7 +14,7 @@ const SCHOOL_NAME: Record<string, string> = {
   nec: "Necromancy",
   trs: "Transmutation",
   uni: "Universal",
-};
+} as const;
 
 /** A URL id from a display name: `Strength Surge` -> `strength-surge`. */
 export function slug(value: string): string {
@@ -27,7 +27,9 @@ export function slug(value: string): string {
 /** Full school name for a vendored 3-letter abbreviation; unknown codes pass through. */
 export function schoolName(abbrev: string | undefined): string | null {
   if (!abbrev) return null;
-  return SCHOOL_NAME[abbrev] ?? abbrev;
+  return Object.hasOwn(SCHOOL_NAME, abbrev)
+    ? SCHOOL_NAME[abbrev as keyof typeof SCHOOL_NAME]
+    : abbrev;
 }
 
 /**

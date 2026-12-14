@@ -459,6 +459,10 @@ code {
   gap: 8px;
 }
 
+.search-page > .filters-active {
+  margin-top: 8px;
+}
+
 .filters-summary {
   flex: 1;
   min-width: 0;

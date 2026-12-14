@@ -1,6 +1,8 @@
 import { formatDiceFormula, tryEvaluateFormula } from "@pf1/engine/formula";
 import type { Spell, SpellAction } from "@pf1/schema";
 
+import { CASTING_LABELS, castingActions, facetId, SAVE_LABELS } from "../shared/spellFacets.js";
+
 /**
  * Display-formatting for a spell's at-the-table facts — range, area/target,
  * duration, components, and damage — resolved against a concrete caster level
@@ -164,18 +166,6 @@ export function formatSpellDuration(spell: Spell, cl: number): string | null {
   return `${n} ${n === 1 ? labels[0] : labels[1]}`;
 }
 
-/** Fixed-cost action types — `cost` never multiplies these (SRD wording). */
-const ACTIVATION_LABEL: Record<string, string> = {
-  standard: "Standard action",
-  move: "Move action",
-  swift: "Swift action",
-  immediate: "Immediate action",
-  free: "Free action",
-  attack: "Attack action",
-  nonaction: "Not an action",
-  special: "Special",
-};
-
 /**
  * Multi-round/long casting times, where `cost` (default 1) counts units, e.g.
  * SRD "Casting Time 3 full rounds" (Regenerate) or "10 minutes" (many rituals).
@@ -190,23 +180,21 @@ const ACTIVATION_UNIT: Record<string, [singular: string, plural: string]> = {
   full: ["full round", "full rounds"],
 };
 
-/**
- * Human casting time for the spell's primary action, e.g. `"Standard action"`,
- * `"3 full rounds"`, `"10 minutes"`. `null` when the data carries no
- * activation (shouldn't happen for a vendored spell, but every action here
- * tolerates missing fields).
- */
+/** The distinct casting times, skipping actions that only operate an ongoing spell. */
 export function formatCastingTime(spell: Spell): string | null {
-  const activation = firstActionWith(spell, (a) => a.activation);
-  if (!activation?.type) return null;
-  const { type, cost } = activation;
-
-  const labels = ACTIVATION_UNIT[type];
-  if (labels) {
-    const n = cost ?? 1;
-    return `${n} ${n === 1 ? labels[0] : labels[1]}`;
+  const times = new Set<string>();
+  for (const { activation } of castingActions(spell)) {
+    const type = facetId(CASTING_LABELS, activation?.type ?? null);
+    if (type === null) continue;
+    const labels = ACTIVATION_UNIT[type];
+    if (labels) {
+      const n = activation?.cost ?? 1;
+      times.add(`${n} ${n === 1 ? labels[0] : labels[1]}`);
+    } else {
+      times.add(type === "special" ? "Special" : CASTING_LABELS[type]);
+    }
   }
-  return ACTIVATION_LABEL[type] ?? type;
+  return times.size > 0 ? [...times].join(" or ") : null;
 }
 
 /** Component shorthand, e.g. `"V, S, M"`. `null` when the spell lists none. */
@@ -221,17 +209,20 @@ export function formatSpellComponents(spell: Spell): string | null {
   return parts.length > 0 ? parts.join(", ") : null;
 }
 
-const SAVE_LABEL: Record<string, string> = { fort: "Fortitude", ref: "Reflex", will: "Will" };
-
-/** The save line, preferring the vendored prose ("Reflex half") over the bare type. */
+/** Preserve the printed save wording, including separate lines for different spell effects. */
 export function formatSpellSave(spell: Spell): string | null {
-  for (const action of spell.actions) {
-    const save = action.save;
-    if (!save) continue;
-    if (save.description?.trim()) return save.description.trim();
-    if (save.type) return SAVE_LABEL[save.type] ?? save.type;
+  const lines = new Map<string, string | undefined>();
+  for (const { save, name } of spell.actions) {
+    const type = facetId(SAVE_LABELS, save?.type ?? null);
+    const text = save?.description?.trim() || (type === null ? save?.type : SAVE_LABELS[type]);
+    if (text && !lines.has(text)) lines.set(text, name);
   }
-  return null;
+  if (lines.size === 1) return lines.keys().next().value!;
+  return lines.size === 0
+    ? null
+    : Array.from(lines, ([text, name]) =>
+        name && name !== "Use" ? `${name}: ${text}` : text,
+      ).join(" · ");
 }
 
 export interface SpellDamage {

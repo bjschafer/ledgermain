@@ -3,12 +3,13 @@
  * Parameter names are a published contract (the sheet links in, people paste
  * these), so they are additive only. `q` is the query, `c` a collection id,
  * and each collection's facets use flat names that are read only when `c`
- * selects that collection: spells `class` (a class tag) and `level` (0-9),
- * feats `type`, class options `kind`. Unknown or stale values drop to "no
- * restriction" instead of erroring.
+ * selects that collection. Unknown or stale values drop to "no restriction"
+ * instead of erroring.
  */
 
 import { isCollectionId } from "../shared/collections.js";
+import { SCHOOL_NAME } from "../shared/format.js";
+import { CASTING_LABELS, facetId, SAVE_LABELS } from "../shared/spellFacets.js";
 import { FEAT_TYPES, type SearchFilter } from "./search.js";
 import { EMPTY_FACETS, keepFacets, type FacetState } from "./searchFacets.js";
 
@@ -23,6 +24,9 @@ export function searchHref(filter: SearchFilter): string {
       case "spells":
         if (facets.spells.class !== null) params.set("class", facets.spells.class);
         if (facets.spells.level !== null) params.set("level", String(facets.spells.level));
+        if (facets.spells.school !== null) params.set("school", facets.spells.school);
+        if (facets.spells.time !== null) params.set("time", facets.spells.time);
+        if (facets.spells.save !== null) params.set("save", facets.spells.save);
         break;
       case "feats":
         if (facets.feats.type !== null) params.set("type", facets.feats.type);
@@ -58,6 +62,9 @@ function readFacets(params: URLSearchParams, collection: string): FacetState {
         spells: {
           class: tag !== null && CLASS_TAG.test(tag) ? tag : null,
           level: /^[0-9]$/.test(rawLevel) ? Number(rawLevel) : null,
+          school: facetId(SCHOOL_NAME, params.get("school")),
+          time: facetId(CASTING_LABELS, params.get("time")),
+          save: facetId(SAVE_LABELS, params.get("save")),
         },
       };
     }

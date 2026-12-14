@@ -10,9 +10,10 @@ import { optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { ClassLevel, IndexEntry } from "../shared/indexCodec.js";
+import { spellFacetMatches, type SpellActionFacets } from "../shared/spellFacets.js";
 
 /** `null` means "no restriction" for every dimension. */
-export interface SpellFacets {
+export interface SpellFacets extends SpellActionFacets {
   /** A class tag (`summonerUnchained`): filter and sort on that class's own level. */
   class: string | null;
   level: number | null;
@@ -36,7 +37,7 @@ export interface FacetState {
 }
 
 export const EMPTY_FACETS: FacetState = {
-  spells: { class: null, level: null },
+  spells: { class: null, level: null, school: null, time: null, save: null },
   feats: { type: null },
   "class-options": { kind: null },
 };
@@ -81,7 +82,9 @@ function levelFor(entry: IndexEntry, classTag: string): number | undefined {
  * With a class: its own level (a spell it doesn't list is out). Without one:
  * any listed level, and the general level only for a spell no class lists.
  */
-function matchesSpell(entry: IndexEntry, { class: classTag, level }: SpellFacets): boolean {
+function matchesSpell(entry: IndexEntry, facets: SpellFacets): boolean {
+  if (!spellFacetMatches(entry.spellBits ?? 0, facets)) return false;
+  const { class: classTag, level } = facets;
   if (classTag !== null) {
     const own = levelFor(entry, classTag);
     return own !== undefined && (level === null || own === level);

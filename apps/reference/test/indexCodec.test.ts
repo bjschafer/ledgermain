@@ -8,6 +8,8 @@ import {
   type IndexEntry,
   type RefIndex,
 } from "../src/shared/indexCodec.js";
+import { spellFacetMatches, spellSearchBits } from "../src/shared/spellFacets.js";
+import { EMPTY_FACETS } from "../src/model/searchFacets.js";
 
 const META = {
   contentVersion: "13.351",
@@ -125,6 +127,31 @@ describe("encodeIndex / decodeIndex", () => {
       ["summonerUnchained", 1],
       ["wizard", 2],
     ]);
+  });
+
+  it("retains multiple casting units and qualified saves on a spell without class metadata", () => {
+    const spellBits = spellSearchBits({
+      school: "ill",
+      actions: [
+        {
+          id: "first",
+          activation: { type: "standard" },
+          save: { description: "Will disbelief (object)" },
+        },
+        { id: "second", activation: { type: "minute", cost: 10 } },
+      ],
+    });
+    const row = { ...ENTRIES[2]!, spellBits };
+    const [decoded, missing] = decodeIndex(encodeIndex(index([row, ENTRIES[2]!]))).entries;
+    for (const time of ["standard", "minute"] as const) {
+      const filters = { school: "ill", time, save: "will" } as const;
+      expect(spellFacetMatches(decoded?.spellBits ?? 0, filters)).toBe(true);
+      expect(spellFacetMatches(missing?.spellBits ?? 0, filters)).toBe(false);
+    }
+    expect(
+      spellFacetMatches(missing?.spellBits ?? 0, { ...EMPTY_FACETS.spells, save: "none" }),
+    ).toBe(false);
+    expect(decoded?.classLevels).toBeUndefined();
   });
 
   it("refuses a class tag or level the wire format cannot name", () => {

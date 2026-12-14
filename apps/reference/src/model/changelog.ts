@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-spell-search-filters",
+    date: "2026-12-13",
+    title: "Find spells by school, casting time and save",
+    note: "Look for a standard action that targets Will or a conjuration you can cast in rounds. These spell filters work alongside name, class and level. Open a spell to read what its save actually does.",
+  },
+  {
     id: "2026-12-13-feat-tree",
     date: "2026-12-13",
     title: "Explore feat trees",

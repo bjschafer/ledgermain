@@ -12,6 +12,7 @@ import type { CollectionId } from "../shared/collections.js";
 import { COLLECTION_LABEL, COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
+import { saveFact, SPELL_ACTION_FILTERS, spellFacetLabel } from "../shared/spellFacets.js";
 import { SEARCH_ALIASES, TOKEN_ALIASES, type SearchAlias } from "./searchAliases.js";
 import {
   classDisplayName,
@@ -421,30 +422,28 @@ export interface EmptySearch {
 
 const MISS_HINT = "Try a shorter word from the name. Shorthand like CLW, DR or AoO works too.";
 
-interface Constraint {
-  /** Reads after the collection: "on the Wizard list at level 4". */
-  phrase: string;
-  prep: "on" | "at" | "with" | "of";
-}
-
 /** The active facets of `filter` as one sentence fragment, or `null` when none apply. */
-function constraintOf(filter: SearchFilter, classNames: Record<string, string>): Constraint | null {
+function constraintOf(filter: SearchFilter, classNames: Record<string, string>): string | null {
   switch (filter.collection) {
     case "spells": {
-      const { class: tag, level } = filter.facets.spells;
+      const { class: tag, level, school, time, save } = filter.facets.spells;
       const parts: string[] = [];
-      if (tag !== null) parts.push(`the ${classDisplayName(tag, classNames)} list`);
-      if (level !== null) parts.push(`level ${level}`);
-      if (parts.length === 0) return null;
-      return { phrase: parts.join(" at "), prep: tag !== null ? "on" : "at" };
+      if (tag !== null) parts.push(`on the ${classDisplayName(tag, classNames)} list`);
+      if (level !== null) parts.push(`at level ${level}`);
+      const facts: string[] = [];
+      if (school !== null) facts.push(`${spellFacetLabel("school", school)} as their school`);
+      if (time !== null) facts.push(`casting time: ${spellFacetLabel("time", time)}`);
+      if (save !== null) facts.push(saveFact(save));
+      if (facts.length > 0) parts.push(`with ${facts.join(", ")}`);
+      return parts.length === 0 ? null : parts.join(" ");
     }
     case "feats": {
       const { type } = filter.facets.feats;
-      return type === null ? null : { phrase: `the ${type} type`, prep: "with" };
+      return type === null ? null : `with the ${type} type`;
     }
     case "class-options": {
       const { kind } = filter.facets["class-options"];
-      return kind === null ? null : { phrase: `the ${kind} kind`, prep: "of" };
+      return kind === null ? null : `of the ${kind} kind`;
     }
     default:
       return null;
@@ -475,6 +474,14 @@ function facetRelaxations(
         drop(`Clear level ${level}`, {
           ...filter,
           facets: { ...filter.facets, spells: { ...filter.facets.spells, level: null } },
+        });
+      }
+      for (const { key } of SPELL_ACTION_FILTERS) {
+        const value = filter.facets.spells[key];
+        if (value === null) continue;
+        drop(`Clear ${spellFacetLabel(key, value)}`, {
+          ...filter,
+          facets: { ...filter.facets, spells: { ...filter.facets.spells, [key]: null } },
         });
       }
       break;
@@ -581,7 +588,7 @@ export function explainEmptyResults(
       message:
         constraint === null
           ? `No ${label.toLowerCase()} with these filters.`
-          : `No ${label.toLowerCase()} ${constraint.prep} ${constraint.phrase}.`,
+          : `No ${label.toLowerCase()} ${constraint}.`,
       actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
       suggestion: null,
       hint: null,
@@ -620,7 +627,7 @@ export function explainEmptyResults(
       message:
         constraint === null
           ? `No matches in ${label} for ${quoted} with these filters.`
-          : `No matches in ${label} for ${quoted} ${constraint.prep} ${constraint.phrase}.`,
+          : `No matches in ${label} for ${quoted} ${constraint}.`,
       actions: withClearFilters(facetRelaxations(entries, filter, classNames), scoped.length),
       suggestion: null,
       hint: null,

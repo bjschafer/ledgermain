@@ -37,6 +37,8 @@ export interface IndexEntry {
    * spells), in which case `level` is the only level there is.
    */
   classLevels?: ClassLevel[];
+  /** Packed school, casting units and save types. Absent when none are recorded. */
+  spellBits?: number;
 }
 
 /** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
@@ -127,18 +129,20 @@ function decodeClassLevels(field: string, tags: readonly string[]): ClassLevel[]
 
 /** The row's metadata string, or `null` for a row that carries none. */
 function encodeRowMeta(entry: IndexEntry, tagIndex: Map<string, number>): string | null {
-  if (entry.collection === "spells" && entry.classLevels && entry.classLevels.length > 0) {
-    return encodeClassLevels(entry.classLevels, tagIndex);
-  }
-  return null;
+  if (entry.collection !== "spells") return null;
+  const levels = entry.classLevels?.length ? encodeClassLevels(entry.classLevels, tagIndex) : "";
+  return entry.spellBits ? `${levels};${entry.spellBits.toString(36)}` : levels || null;
 }
 
 function applyRowMeta(entry: IndexEntry, meta: string, tags: readonly string[]): void {
-  const fields = meta.split(";");
-  if (entry.collection === "spells" && fields[0]) {
-    const levels = decodeClassLevels(fields[0], tags);
+  if (entry.collection !== "spells") return;
+  const [classField, spellField] = meta.split(";", 2);
+  if (classField) {
+    const levels = decodeClassLevels(classField, tags);
     if (levels.length > 0) entry.classLevels = levels;
   }
+  const spellBits = spellField ? Number.parseInt(spellField, 36) : 0;
+  if (spellBits > 0) entry.spellBits = spellBits;
 }
 
 /** `[value, runLength, …]`. Values repeat far more often than they vary here. */

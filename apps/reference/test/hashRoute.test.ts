@@ -294,7 +294,16 @@ describe("search route", () => {
       {
         query: "  spaced  ",
         collection: "spells" as const,
-        facets: { ...EMPTY_FACETS, spells: { class: "summonerUnchained", level: 0 } },
+        facets: {
+          ...EMPTY_FACETS,
+          spells: {
+            class: "summonerUnchained",
+            level: 0,
+            school: "abj",
+            time: "swift",
+            save: "none",
+          } as const,
+        },
       },
       {
         query: "",
@@ -315,10 +324,23 @@ describe("search route", () => {
     const filter = {
       query: "fire",
       collection: "spells" as const,
-      facets: { ...EMPTY_FACETS, spells: { class: "wizard", level: 3 } },
+      facets: {
+        ...EMPTY_FACETS,
+        spells: {
+          class: "wizard",
+          level: 3,
+          school: "evo",
+          time: "standard",
+          save: "ref",
+        } as const,
+      },
     };
-    expect(searchHref(filter)).toBe("#/?q=fire&c=spells&class=wizard&level=3");
-    expect(filterOf("#/?level=3&class=wizard&c=spells&q=fire")).toEqual(filter);
+    expect(searchHref(filter)).toBe(
+      "#/?q=fire&c=spells&class=wizard&level=3&school=evo&time=standard&save=ref",
+    );
+    expect(
+      filterOf("#/?save=ref&time=standard&school=evo&level=3&class=wizard&c=spells&q=fire"),
+    ).toEqual(filter);
   });
 
   it("drops invalid, misplaced and unknown values instead of failing", () => {
@@ -328,11 +350,19 @@ describe("search route", () => {
       facets: EMPTY_FACETS,
     });
     // Facets of a collection other than the selected one are ignored.
-    expect(filterOf("#/?c=feats&level=3&class=wizard&type=combat").facets).toEqual({
+    expect(
+      filterOf("#/?c=feats&level=3&class=wizard&type=combat&school=evo&time=swift&save=will")
+        .facets,
+    ).toEqual({
       ...EMPTY_FACETS,
       feats: { type: "Combat" },
     });
-    expect(filterOf("#/?level=3&class=wizard").facets).toEqual(EMPTY_FACETS);
+    expect(filterOf("#/?level=3&class=wizard&school=evo&time=swift&save=will").facets).toEqual(
+      EMPTY_FACETS,
+    );
+    expect(filterOf("#/?c=spells&school=toString&time=never&save=unknown").facets).toEqual(
+      EMPTY_FACETS,
+    );
     for (const level of ["", "x", "10", "-1", "2.5", "1e1"]) {
       expect(filterOf(`#/?c=spells&level=${level}`).facets.spells.level).toBeNull();
     }
@@ -344,7 +374,10 @@ describe("search route", () => {
   it("clears facet values the loaded index does not know", () => {
     const stale = parseSearchQuery("c=spells&class=gone&level=2");
     const known = { classTags: ["wizard"], optionKinds: ["Rage Power"] };
-    expect(reconcileFilter(stale, known).facets.spells).toEqual({ class: null, level: 2 });
+    expect(reconcileFilter(stale, known).facets.spells).toEqual({
+      ...EMPTY_FACETS.spells,
+      level: 2,
+    });
     const fresh = parseSearchQuery("c=spells&class=wizard");
     expect(reconcileFilter(fresh, known)).toBe(fresh);
     const kind = parseSearchQuery("c=class-options&kind=Gone");
@@ -373,7 +406,7 @@ describe("search route", () => {
 
 describe("search history snapshot", () => {
   const snapshot = {
-    href: "#/?q=fire",
+    href: "#/?q=fire&c=spells&school=evo&time=standard&save=ref",
     limit: 100,
     row: "spells/fireball/",
     rowTop: 120,
@@ -382,7 +415,7 @@ describe("search history snapshot", () => {
   };
 
   it("reads back what was stored for the same search", () => {
-    expect(readSnapshot(snapshotState(snapshot), "#/?q=fire")).toEqual(snapshot);
+    expect(readSnapshot(snapshotState(snapshot), snapshot.href)).toEqual(snapshot);
   });
 
   it("ignores a snapshot from another search or a malformed state", () => {

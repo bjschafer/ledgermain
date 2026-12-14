@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import type { SpellAction } from "@pf1/schema";
 
 import {
   countByCollection,
@@ -20,6 +21,7 @@ import {
   type SpellFacets,
 } from "../src/model/searchFacets.js";
 import type { ClassLevel, IndexEntry } from "../src/shared/indexCodec.js";
+import { spellSearchBits } from "../src/shared/spellFacets.js";
 
 function spell(name: string, level: number): IndexEntry {
   return {
@@ -367,17 +369,24 @@ describe("spell class and level facets", () => {
 
   it("ignores the spell facets while another collection is selected", () => {
     const f: SearchFilter = {
-      ...spellsWith({ class: "wizard", level: 9 }),
+      ...spellsWith({ class: "wizard", level: 9, school: "evo", time: "minute", save: "will" }),
       collection: "feats",
     };
     expect(names(f)).toEqual(["Haste Focus"]);
   });
 
   it("clears spell facets on leaving Spells and keeps them while staying", () => {
-    const state = spellsWith({ class: "wizard", level: 3 }).facets;
-    expect(keepFacets(state, "spells").spells).toEqual({ class: "wizard", level: 3 });
-    expect(keepFacets(state, "feats").spells).toEqual({ class: null, level: null });
-    expect(keepFacets(state, null).spells).toEqual({ class: null, level: null });
+    const selection = {
+      class: "wizard",
+      level: 3,
+      school: "evo",
+      time: "minute",
+      save: "will",
+    } as const;
+    const state = spellsWith(selection).facets;
+    expect(keepFacets(state, "spells").spells).toEqual(selection);
+    expect(keepFacets(keepFacets(state, "feats"), "spells").spells).toEqual(EMPTY_FACETS.spells);
+    expect(keepFacets(state, null).spells).toEqual(EMPTY_FACETS.spells);
   });
 
   it("orders class choices by display name, capitalizing an unnamed tag", () => {
@@ -389,24 +398,70 @@ describe("spell class and level facets", () => {
   });
 });
 
+describe("spell action facets", () => {
+  const row = (name: string, actions: SpellAction[]) => ({
+    ...classed(name, 3, [["wizard", 3]]),
+    spellBits: spellSearchBits({ actions }),
+  });
+
+  it("does not infer a casting time or No save when actions are absent or incomplete", () => {
+    const rows = [
+      row("Known", [{ id: "1", activation: { type: "standard" }, save: { type: "none" } }]),
+      row("Missing", []),
+      row("Incomplete", [{ id: "1", activation: { type: "unknown" }, save: {} }]),
+      row("Conditional", [{ id: "1", save: { type: "none", description: "none; see text" } }]),
+    ];
+    for (const patch of [{ time: "standard" }, { save: "none" }] as const) {
+      expect(searchIndex(rows, spellsWith(patch), 50).entries.map((r) => r.name)).toEqual([
+        "Known",
+      ]);
+    }
+    expect(
+      searchIndex(rows, spellsWith({ save: "special" }), 50).entries.map((r) => r.name),
+    ).toEqual(["Conditional"]);
+  });
+
+  it("relaxes only the incompatible save while retaining name, class, level and time", () => {
+    const rows = [
+      row("Hold Person", [{ id: "1", activation: { type: "standard" }, save: { type: "will" } }]),
+      row("Hold Person, Slow", [
+        { id: "1", activation: { type: "minute" }, save: { type: "ref" } },
+      ]),
+    ];
+    const filter = spellQuery("hold person", {
+      class: "wizard",
+      level: 3,
+      time: "standard",
+      save: "ref",
+    });
+    const empty = explainEmptyResults(rows, filter, NAMES);
+    expect(empty.message).toContain("Reflex save");
+    const clearSave = empty.actions.find((action) => action.label === "Clear Reflex");
+    expect(clearSave?.filter.facets.spells).toEqual({ ...filter.facets.spells, save: null });
+    expect(searchIndex(rows, clearSave!.filter, 50).entries.map((r) => r.name)).toEqual([
+      "Hold Person",
+    ]);
+  });
+});
+
 describe("spellRowLevels / spellBasis", () => {
   const haste = CLASSED[0]!;
   const text = (parts: { text: string }[]) => parts.map((p) => p.text);
 
   it("shows only the chosen class's level, prominently", () => {
-    expect(spellRowLevels(haste, { class: "summoner", level: null }, NAMES)).toEqual([
+    expect(spellRowLevels(haste, { ...EMPTY_FACETS.spells, class: "summoner" }, NAMES)).toEqual([
       { text: "summoner 2", emphasis: true },
     ]);
   });
 
   it("names the unchained variant in full", () => {
-    expect(text(spellRowLevels(haste, { class: "summonerUnchained", level: null }, NAMES))).toEqual(
-      ["summoner (unchained) 3"],
-    );
+    expect(
+      text(spellRowLevels(haste, { ...EMPTY_FACETS.spells, class: "summonerUnchained" }, NAMES)),
+    ).toEqual(["summoner (unchained) 3"]);
   });
 
   it("leads with the classes at the chosen level when none is chosen", () => {
-    const parts = spellRowLevels(haste, { class: null, level: 3 }, NAMES);
+    const parts = spellRowLevels(haste, { ...EMPTY_FACETS.spells, level: 3 }, NAMES);
     expect(parts).toEqual([
       { text: "summoner (unchained) 3", emphasis: true },
       { text: "wizard 3", emphasis: true },
@@ -430,12 +485,16 @@ describe("spellRowLevels / spellBasis", () => {
   });
 
   it("states which level the results are filtered on", () => {
-    expect(spellBasis({ class: null, level: null }, NAMES)).toBeNull();
-    expect(spellBasis({ class: null, level: 2 }, NAMES)).toContain("any class lists at level 2");
-    expect(spellBasis({ class: "summonerUnchained", level: 2 }, NAMES)).toBe(
-      "Spells on the summoner (unchained) list at summoner (unchained) level 2.",
+    expect(spellBasis(EMPTY_FACETS.spells, NAMES)).toBeNull();
+    expect(spellBasis({ ...EMPTY_FACETS.spells, level: 2 }, NAMES)).toContain(
+      "any class lists at level 2",
     );
-    expect(spellBasis({ class: "wizard", level: null }, NAMES)).toContain("ordered by its wizard");
+    expect(
+      spellBasis({ ...EMPTY_FACETS.spells, class: "summonerUnchained", level: 2 }, NAMES),
+    ).toBe("Spells on the summoner (unchained) list at summoner (unchained) level 2.");
+    expect(spellBasis({ ...EMPTY_FACETS.spells, class: "wizard" }, NAMES)).toContain(
+      "ordered by its wizard",
+    );
   });
 });
 
@@ -590,7 +649,7 @@ describe("explainEmptyResults", () => {
     expect(clear).toBeDefined();
     expect(clear?.count).toBe(1);
     expect(clear?.filter.query).toBe("haste");
-    expect(clear?.filter.facets.spells).toEqual({ class: null, level: null });
+    expect(clear?.filter.facets.spells).toEqual(EMPTY_FACETS.spells);
     expect(promised(clear!)).toEqual(["Haste"]);
   });
 
@@ -603,8 +662,8 @@ describe("explainEmptyResults", () => {
     expect(empty.message).toBe("No matches in Spells for “haste” on the Wizard list at level 2.");
     const clearLevel = empty.actions.find((action) => action.label === "Clear level 2");
     const clearClass = empty.actions.find((action) => action.label === "Clear Wizard");
-    expect(clearLevel?.filter.facets.spells).toEqual({ class: "wizard", level: null });
-    expect(clearClass?.filter.facets.spells).toEqual({ class: null, level: 2 });
+    expect(clearLevel?.filter.facets.spells).toEqual({ ...EMPTY_FACETS.spells, class: "wizard" });
+    expect(clearClass?.filter.facets.spells).toEqual({ ...EMPTY_FACETS.spells, level: 2 });
     expect(promised(clearLevel!)).toEqual(["Haste"]);
     expect(promised(clearClass!)).toEqual(["Haste"]);
   });
@@ -671,7 +730,7 @@ describe("explainEmptyResults", () => {
     expect(empty.kind).toBe("facets");
     expect(empty.message).toBe("No spells on the Paladin list at level 3.");
     const clearClass = empty.actions.find((action) => action.label === "Clear Paladin");
-    expect(clearClass?.filter.facets.spells).toEqual({ class: null, level: 3 });
+    expect(clearClass?.filter.facets.spells).toEqual({ ...EMPTY_FACETS.spells, level: 3 });
     expect(promised(clearClass!)).toEqual(["Haste"]);
     expect(empty.actions.map((action) => action.label)).toEqual(["Clear Paladin", "Clear filters"]);
   });

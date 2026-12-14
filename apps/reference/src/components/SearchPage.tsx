@@ -34,8 +34,6 @@ import {
   EMPTY_FACETS,
   type SpellFacets,
 } from "../model/searchFacets.js";
-
-const EMPTY_SPELL_FACETS = EMPTY_FACETS.spells;
 import {
   COLLECTION_BADGE,
   COLLECTION_LABEL,
@@ -43,8 +41,10 @@ import {
   type CollectionId,
 } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
+import { facetId, saveFact, SPELL_ACTION_FILTERS, spellFacetLabel } from "../shared/spellFacets.js";
 import { SavedStrip } from "./SavedStrip.js";
 
+const EMPTY_SPELL_FACETS = EMPTY_FACETS.spells;
 const PHONE_QUERY = "(max-width: 640px)";
 
 /** Marks the history entry a recovery link opens so its first result takes focus. */
@@ -102,14 +102,7 @@ function FiltersDisclosure({
           {open ? "▴" : "▾"}
         </span>
       </button>
-      {active.length > 0 && (
-        <div className="filters-active">
-          <span className="filters-summary">{active.join(" · ")}</span>
-          <button type="button" className="chip filters-clear" onClick={onClear}>
-            Clear
-          </button>
-        </div>
-      )}
+      {active.length > 0 && <ActiveFilters active={active} onClear={onClear} />}
       <div
         id={panelId}
         className="filters-panel"
@@ -121,6 +114,17 @@ function FiltersDisclosure({
         {children}
       </div>
     </>
+  );
+}
+
+function ActiveFilters({ active, onClear }: { active: readonly string[]; onClear: () => void }) {
+  return (
+    <div className="filters-active">
+      <span className="filters-summary">{active.join(" · ")}</span>
+      <button type="button" className="chip filters-clear" onClick={onClear}>
+        Clear
+      </button>
+    </div>
   );
 }
 
@@ -193,6 +197,10 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
               ? []
               : [spellClasses.find((c) => c.tag === spells.class)?.name ?? spells.class]),
             ...(spells.level === null ? [] : [`level ${spells.level}`]),
+            ...SPELL_ACTION_FILTERS.flatMap(({ key }) => {
+              const value = spells[key];
+              return value === null ? [] : [spellFacetLabel(key, value)];
+            }),
           ],
           controls: (
             <>
@@ -230,6 +238,24 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
                   >
                     {level}
                   </button>
+                ))}
+              </div>
+              <div className="chip-row">
+                {SPELL_ACTION_FILTERS.map(({ key, label, any, options }) => (
+                  <select
+                    key={key}
+                    className="kind-filter"
+                    aria-label={`Filter by ${label.toLowerCase()}`}
+                    value={spells[key] ?? ""}
+                    onChange={(e) => setSpells({ [key]: facetId<string>(options, e.target.value) })}
+                  >
+                    <option value="">{any}</option>
+                    {Object.entries(options).map(([id, name]) => (
+                      <option key={id} value={id}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
                 ))}
               </div>
               {basis && <p className="filter-basis">{basis}</p>}
@@ -367,6 +393,9 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
             ))}
           </div>
           {panel?.controls}
+          {filter.collection === "spells" && panel && panel.active.length > 0 && (
+            <ActiveFilters active={panel.active} onClear={clearFacets} />
+          )}
         </>
       )}
 
@@ -460,7 +489,7 @@ function ResultList({
                   <span className="result-facet">
                     {entry.facet}
                     {entry.collection === "spells" && !entry.anchor && (
-                      <SpellLevels entry={entry} spells={spells} classNames={classNames} />
+                      <SpellFacts entry={entry} spells={spells} classNames={classNames} />
                     )}
                   </span>
                 </a>
@@ -528,7 +557,7 @@ function EmptyResults({
   );
 }
 
-function SpellLevels({
+function SpellFacts({
   entry,
   spells,
   classNames,
@@ -540,6 +569,8 @@ function SpellLevels({
   const parts = spellRowLevels(entry, spells, classNames);
   return (
     <>
+      {spells.time !== null && <> · {spellFacetLabel("time", spells.time)}</>}
+      {spells.save !== null && <> · {saveFact(spells.save)}</>}
       {parts.map((part, i) => (
         <span key={part.text}>
           {i === 0 ? " · " : ", "}

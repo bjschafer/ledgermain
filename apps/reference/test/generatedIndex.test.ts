@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { EMPTY_FACETS, type SpellFacets } from "../src/model/searchFacets.js";
 import { EMPTY_FILTER, FEAT_TYPES, featTypeCounts, searchIndex } from "../src/model/search.js";
 import { SEARCH_ALIASES } from "../src/model/searchAliases.js";
+import { formatCastingTime, formatSpellSave } from "../src/model/spellStats.js";
 import { CONDITION_IDS } from "../../../packages/engine/src/conditions.js";
 import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
@@ -293,7 +294,7 @@ describe("generated index", () => {
     expect(index.classTags).not.toContain("dragonDisciple");
   });
 
-  describe("spell class levels", () => {
+  describe("spell search facets", () => {
     const spells = (spells: Partial<SpellFacets>, query = "haste") =>
       searchIndex(
         index.entries,
@@ -333,6 +334,76 @@ describe("generated index", () => {
       expect(spells({ class: "paladin", level: 0 }, "")).toEqual([]);
     });
 
+    it("combines name, class, level, school, casting time and qualified saves", () => {
+      const hold = {
+        class: "wizard",
+        level: 3,
+        school: "enc",
+        time: "standard",
+        save: "will",
+      } as const;
+      expect(spells(hold, "hold person")).toEqual(["hold-person"]);
+      expect(spells({ ...hold, level: 2 }, "hold person")).not.toContain("hold-person");
+      expect(spells({ ...hold, school: "evo" }, "hold person")).not.toContain("hold-person");
+      expect(spells({ ...hold, time: "round" }, "hold person")).not.toContain("hold-person");
+      expect(spells({ ...hold, save: "ref" }, "hold person")).not.toContain("hold-person");
+      expect(spells(hold, "fireball")).not.toContain("hold-person");
+      expect(formatSpellSave(readEntry<Spell>("spells", "hold-person")!)).toBe(
+        "Will negates; see text",
+      );
+    });
+
+    it("distinguishes a one-round summon, a full-round action, and hour-long casting", () => {
+      expect(
+        spells({ class: "wizard", level: 1, school: "con", time: "round" }, "summon monster i"),
+      ).toContain("summon-monster-i");
+      expect(spells({ time: "full" }, "summon monster i")).not.toContain("summon-monster-i");
+      expect(formatCastingTime(readEntry<Spell>("spells", "summon-monster-i")!)).toBe("1 round");
+      expect(spells({ time: "hour", save: "will" }, "scrying")).toContain("scrying");
+    });
+
+    it("keeps alternate casting times and saves without duplicating results", () => {
+      for (const time of ["standard", "full"] as const) {
+        const found = spells({ time, save: "ref" }, "shackle").filter((id) => id === "shackle");
+        expect(found).toEqual(["shackle"]);
+      }
+      expect(formatCastingTime(readEntry<Spell>("spells", "shackle")!)).toBe(
+        "Standard action or 1 full round",
+      );
+      const cure = spells({ time: "standard", save: "will" }, "cure light wounds");
+      expect(cure.filter((id) => id === "cure-light-wounds")).toEqual(["cure-light-wounds"]);
+      const pyrotechnics = readEntry<Spell>("spells", "pyrotechnics")!;
+      expect(spells({ save: "will" }, "pyrotechnics")).toContain("pyrotechnics");
+      expect(spells({ save: "fort" }, "pyrotechnics")).toContain("pyrotechnics");
+      expect(formatSpellSave(pyrotechnics)).toBe(
+        "Fireworks: Will negates · Smoke Cloud: Fortitude negates; see text",
+      );
+    });
+
+    it("does not mistake a follow-up move or free action for a casting time", () => {
+      expect(spells({ time: "move" }, "ball lightning")).not.toContain("ball-lightning");
+      expect(spells({ time: "standard", save: "ref" }, "ball lightning")).toContain(
+        "ball-lightning",
+      );
+      expect(spells({ time: "free" }, "flame steed")).not.toContain("flame-steed");
+      expect(spells({ time: "minute", save: "fort" }, "flame steed")).toContain("flame-steed");
+      expect(formatCastingTime(readEntry<Spell>("spells", "flame-steed")!)).toBe("10 minutes");
+    });
+
+    it("finds literal None, not missing saves or prose that mentions a conditional none", () => {
+      expect(spells({ save: "none" }, "grand destiny")).toContain("grand-destiny");
+      expect(spells({ save: "none" }, "magic missile")).not.toContain("magic-missile");
+      expect(spells({ save: "none" }, "fire seeds")).not.toContain("fire-seeds");
+      expect(spells({ save: "ref" }, "fire seeds")).toContain("fire-seeds");
+      expect(formatSpellSave(readEntry<Spell>("spells", "fire-seeds")!)).toBe(
+        "none or Reflex half; see text",
+      );
+      expect(spells({ save: "will" }, "redcap's touch")).toContain("redcap-s-touch");
+      expect(formatSpellSave(readEntry<Spell>("spells", "redcap-s-touch")!)).toBe(
+        "Will negates (object)",
+      );
+      expect(spells({ save: "special" }, "mirror transport")).toContain("mirror-transport");
+    });
     it("carries class data for every spell some class lists, and for no other", () => {
       const raw = JSON.parse(readFileSync(join(dataDir, "spells.json"), "utf8")) as Record<
         string,

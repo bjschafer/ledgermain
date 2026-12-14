@@ -40,6 +40,7 @@ export function SpellView({
   const helper = summonSpellHelper(spell.name, cl, loadStoredFeats());
 
   const damage = spellDamageParts(spell, cl);
+  const castingTime = formatCastingTime(spell);
   const save = formatSpellSave(spell);
   const levels = classLevels(spell.learnedAt.class, classNames);
 
@@ -54,7 +55,7 @@ export function SpellView({
       </p>
 
       <div className="stat-strip">
-        {formatCastingTime(spell) && <Chip>{formatCastingTime(spell)}</Chip>}
+        {castingTime && <Chip>{castingTime}</Chip>}
         {formatSpellRange(spell, cl) && <Chip>{formatSpellRange(spell, cl)}</Chip>}
         {save && <Chip tone="save">{save}</Chip>}
         {damage.map((part) => (

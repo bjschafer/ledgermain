@@ -61,12 +61,8 @@ import {
   weaponFacet,
 } from "../src/shared/facets.js";
 import { slug } from "../src/shared/format.js";
-import {
-  encodeIndex,
-  type ClassLevel,
-  type IndexEntry,
-  type RefIndex,
-} from "../src/shared/indexCodec.js";
+import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
+import { spellSearchBits } from "../src/shared/spellFacets.js";
 import { classOptionDrafts } from "./classOptionDrafts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -124,8 +120,7 @@ function emit<T extends { id: string; name: string }>(
   collection: CollectionId,
   entries: Record<string, T>,
   facet: (entry: T) => string,
-  level?: (entry: T) => number,
-  classLevels?: (entry: T) => ClassLevel[],
+  spellMeta?: (entry: T, row: IndexEntry) => void,
 ): void {
   const ids = Object.keys(entries).sort();
   const numBuckets = bucketCount(ids.length);
@@ -140,10 +135,9 @@ function emit<T extends { id: string; name: string }>(
       name: entry.name,
       collection,
       facet: facet(entry),
-      level: level ? level(entry) : -1,
+      level: -1,
     };
-    const classes = classLevels?.(entry);
-    if (classes && classes.length > 0) row.classLevels = classes;
+    spellMeta?.(entry, row);
     indexEntries.push(row);
     const shard = shards[bucketForId(id, numBuckets)];
     if (shard) shard[id] = entry;
@@ -205,7 +199,13 @@ for (const id of Object.keys(feats.entries).sort()) {
 const featGraphJson = JSON.stringify(featGraph);
 writeFileSync(join(refDir, "feat-graph.json"), featGraphJson);
 
-emit<Spell>("spells", spells, spellFacet, (spell) => spell.level, spellClassLevels);
+emit<Spell>("spells", spells, spellFacet, (spell, row) => {
+  row.level = spell.level;
+  const classes = spellClassLevels(spell);
+  if (classes.length > 0) row.classLevels = classes;
+  const bits = spellSearchBits(spell);
+  if (bits) row.spellBits = bits;
+});
 emit<Feat>("feats", feats.entries, featFacet);
 emit<WeaponRef>("weapons", readBySlug<WeaponRef>("weapons.json").entries, weaponFacet);
 emit<ArmorRef>("armors", readBySlug<ArmorRef>("armors.json").entries, armorFacet);
