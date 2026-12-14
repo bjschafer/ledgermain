@@ -25,7 +25,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     id: "2026-12-13-feat-chains",
     date: "2026-12-13",
     title: "Feat chains",
-    note: "Feat pages show every requirement, including character level, caster type and class levels, and list the feats that need the one you're reading.",
+    note: "Feat pages group requirements under Prerequisites, including character level, caster type and class levels, and list the feats that need the one you're reading.",
   },
   {
     id: "2026-12-13-saved",

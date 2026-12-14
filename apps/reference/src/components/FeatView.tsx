@@ -100,6 +100,71 @@ function FeatDependents({ feat, index }: { feat: Feat; index: RefIndex }) {
   );
 }
 
+function FeatPrerequisites({ feat, index }: { feat: Feat; index: RefIndex }) {
+  const p = feat.prerequisites;
+  const stats = [
+    ["Race", p.races?.join(" or ")],
+    [
+      "Abilities",
+      p.abilities.map((a) => `${ABILITY_LABEL[a.ability] ?? a.ability} ${a.min}`).join(", "),
+    ],
+    ["Base attack", p.bab !== undefined ? `+${p.bab}` : null],
+    ["Caster level", p.casterLevel],
+    ["Character level", p.characterLevel],
+    ["Caster type", p.casterType ? `${p.casterType} spells` : null],
+    [
+      "Class level",
+      p.classLevels?.map((group) => classLevelLabel(index.classNames, group)).join(" and "),
+    ],
+    ["Skills", p.skills.map((s) => s.raw).join(", ")],
+  ] as const;
+  if (
+    !p.prereqText &&
+    !p.feats.length &&
+    !p.featsAnyOf?.length &&
+    !stats.some(([, value]) => value != null && value !== "")
+  ) {
+    return null;
+  }
+
+  return (
+    <section className="rows feat-prereqs">
+      <h2 className="feat-prereq-title">Prerequisites</h2>
+      {stats.map(([label, value]) => (
+        <Row key={label} label={label}>
+          {value}
+        </Row>
+      ))}
+      <Row label="Required feats">
+        {p.feats.length > 0
+          ? p.feats.map((ref, i) => (
+              <span key={ref.id}>
+                {i > 0 && ", "}
+                <a href={detailHref("feats", ref.id)}>{ref.name}</a>
+              </span>
+            ))
+          : null}
+      </Row>
+      {(p.featsAnyOf ?? []).map((group, gi) => (
+        <Row key={gi} label="Any one feat">
+          {group.map((ref, i) => (
+            <span key={ref.id}>
+              {i > 0 && " or "}
+              <a href={detailHref("feats", ref.id)}>{ref.name}</a>
+            </span>
+          ))}
+        </Row>
+      ))}
+
+      {p.prereqText && (
+        <p className="muted-note">
+          <span className="muted-note-label">As printed:</span> {p.prereqText}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export function FeatView({
   feat,
   index,
@@ -110,55 +175,11 @@ export function FeatView({
   /** Off on a print card: a link list and its Show all button mean nothing on paper. */
   dependents?: boolean;
 }) {
-  const p = feat.prerequisites;
-  const abilities = p.abilities.map((a) => `${ABILITY_LABEL[a.ability] ?? a.ability} ${a.min}`);
-  const skills = p.skills.map((s) => s.raw);
-  const classLevels = (p.classLevels ?? []).map((group) =>
-    classLevelLabel(index.classNames, group),
-  );
-
   return (
     <>
       {feat.tags.length > 0 && <p className="detail-sub">{feat.tags.join(" · ")}</p>}
 
-      <div className="rows">
-        <Row label="Race">{p.races?.length ? p.races.join(" or ") : null}</Row>
-        <Row label="Abilities">{abilities.length > 0 ? abilities.join(", ") : null}</Row>
-        <Row label="Base attack">{p.bab !== undefined ? `+${p.bab}` : null}</Row>
-        <Row label="Caster level">{p.casterLevel !== undefined ? `${p.casterLevel}` : null}</Row>
-        <Row label="Character level">
-          {p.characterLevel !== undefined ? `${p.characterLevel}` : null}
-        </Row>
-        <Row label="Caster type">{p.casterType ? `${p.casterType} spells` : null}</Row>
-        <Row label="Class level">{classLevels.length > 0 ? classLevels.join(" and ") : null}</Row>
-        <Row label="Skills">{skills.length > 0 ? skills.join(", ") : null}</Row>
-        <Row label="Feats">
-          {p.feats.length > 0
-            ? p.feats.map((ref, i) => (
-                <span key={ref.id}>
-                  {i > 0 && ", "}
-                  <a href={detailHref("feats", ref.id)}>{ref.name}</a>
-                </span>
-              ))
-            : null}
-        </Row>
-        {(p.featsAnyOf ?? []).map((group, gi) => (
-          <Row key={gi} label="Feats (any one)">
-            {group.map((ref, i) => (
-              <span key={ref.id}>
-                {i > 0 && " or "}
-                <a href={detailHref("feats", ref.id)}>{ref.name}</a>
-              </span>
-            ))}
-          </Row>
-        ))}
-      </div>
-
-      {p.prereqText && (
-        <p className="muted-note">
-          <span className="muted-note-label">As printed:</span> {p.prereqText}
-        </p>
-      )}
+      <FeatPrerequisites feat={feat} index={index} />
 
       {dependents && <FeatDependents feat={feat} index={index} />}
 

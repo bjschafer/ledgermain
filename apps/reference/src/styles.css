@@ -797,6 +797,10 @@ code {
   border-bottom: 1px solid var(--line-soft);
 }
 
+.feat-prereqs .muted-note {
+  margin: 4px 0 0;
+}
+
 .row {
   display: flex;
   gap: 10px;
@@ -1621,6 +1625,7 @@ code {
   margin-top: 18px;
 }
 
+.feat-prereq-title,
 .rule-children-title {
   margin: 0 0 4px;
   font: 600 0.8125rem var(--body);
@@ -3009,6 +3014,7 @@ code {
   border-color: #cfc7ab;
 }
 
+.print-paper .feat-prereq-title,
 .print-paper .rule-children-title,
 .print-paper .rule-child {
   color: #1c1a14;
