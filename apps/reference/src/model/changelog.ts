@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-feat-tree",
+    date: "2026-12-13",
+    title: "Explore feat trees",
+    note: "Open Explore feat tree on a feat page to follow what it needs and what it leads to. Expand branches in place, see which feats are alternatives, or open any feat to read its full rules.",
+  },
+  {
     id: "2026-12-13-collections",
     date: "2026-12-13",
     title: "Collections for a session",

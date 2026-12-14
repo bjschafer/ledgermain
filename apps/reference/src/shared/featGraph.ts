@@ -1,15 +1,12 @@
-/**
- * The wire shape of `ref/feat-graph.json`: the inverse of the feats' resolved
- * prerequisite refs, fetched only by feat pages, never baked into the startup
- * index. Keyed by prerequisite URL id; each list holds the direct dependents'
- * URL ids.
- */
-export interface FeatGraph {
-  v: 1;
-  /** Feats that require the key feat outright (AND). */
-  required: Record<string, string[]>;
-  /** Feats that name the key feat inside an "any one of" group (OR). */
-  anyOf: Record<string, string[]>;
+/** Resolved feat-only requirements, keyed by the feat's Reference URL id. */
+export interface EncodedFeatGraph {
+  v: 2;
+  prerequisites: Record<string, FeatRequirements>;
+}
+
+interface FeatRequirements {
+  required?: string[];
+  anyOf?: string[][];
 }
 
 /** One direct dependent, with the kind of relationship it has to the prerequisite. */
@@ -18,14 +15,31 @@ export interface FeatDependent {
   kind: "required" | "anyOf";
 }
 
-/**
- * Direct dependents of a feat: the AND requirements first, then the OR
- * alternatives. One hop only; a dependent's own dependents live on its page,
- * so a cycle in the data can never make this recurse.
- */
-export function dependentsOf(graph: FeatGraph, id: string): FeatDependent[] {
-  return [
-    ...(graph.required[id] ?? []).map((dep) => ({ id: dep, kind: "required" as const })),
-    ...(graph.anyOf[id] ?? []).map((dep) => ({ id: dep, kind: "anyOf" as const })),
-  ];
+export interface FeatGraph {
+  prerequisites: ReadonlyMap<string, FeatRequirements>;
+  dependents: ReadonlyMap<string, readonly FeatDependent[]>;
+}
+
+export function decodeFeatGraph(encoded: EncodedFeatGraph): FeatGraph {
+  const prerequisites = new Map(Object.entries(encoded.prerequisites));
+  const dependents = new Map<string, FeatDependent[]>();
+  const add = (prerequisite: string, id: string, kind: FeatDependent["kind"]) => {
+    const edges = dependents.get(prerequisite);
+    if (edges) edges.push({ id, kind });
+    else dependents.set(prerequisite, [{ id, kind }]);
+  };
+
+  for (const [id, { required, anyOf }] of prerequisites) {
+    const linked = new Set(required);
+    for (const ref of linked) add(ref, id, "required");
+    // A feat can occur in more than one group. Its reverse link is only listed once.
+    for (const group of anyOf ?? []) {
+      for (const ref of group) {
+        if (linked.has(ref)) continue;
+        linked.add(ref);
+        add(ref, id, "anyOf");
+      }
+    }
+  }
+  return { prerequisites, dependents };
 }

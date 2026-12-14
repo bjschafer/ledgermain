@@ -1147,6 +1147,157 @@ code {
   }
 }
 
+.feat-tree {
+  margin: 12px 0;
+  border-block: 1px solid var(--line);
+}
+
+.feat-tree > summary {
+  width: fit-content;
+  padding: 8px 4px;
+  color: var(--gold-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feat-tree-body {
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.feat-tree-root {
+  color: var(--ink);
+  font: 600 1.125rem var(--display);
+}
+
+.feat-tree-note {
+  margin: 4px 0 12px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.feat-tree-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 12px 20px;
+}
+
+.feat-tree-branches h2 {
+  margin: 0 0 4px;
+  font: 600 0.875rem var(--body);
+}
+
+.feat-tree-branch {
+  margin-inline-start: 4px;
+  padding-inline-start: 11px;
+  border-inline-start: 1px solid var(--gold-dim);
+}
+
+.feat-tree-group + .feat-tree-group {
+  margin-top: 8px;
+}
+
+.feat-tree-group p,
+.feat-tree-tag {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.feat-tree-group p {
+  margin: 0;
+}
+
+.feat-tree-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* Keep native list semantics in Safari while the branch lines replace bullets. */
+.feat-tree-list > li::marker {
+  color: transparent;
+}
+
+.feat-tree-node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  position: relative;
+  min-height: 30px;
+}
+
+.feat-tree-node::before {
+  position: absolute;
+  inset-inline-start: -11px;
+  top: 50%;
+  width: 7px;
+  border-top: 1px solid var(--gold-dim);
+  content: "";
+}
+
+.feat-tree-node a {
+  display: inline-flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.feat-tree-toggle,
+.feat-tree-more {
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: var(--gold-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.feat-tree-toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-color: var(--line);
+  font-size: 1.125rem;
+}
+
+.feat-tree-toggle[aria-expanded="true"] span {
+  transform: rotate(90deg);
+}
+
+.feat-tree-toggle:hover,
+.feat-tree-more:hover {
+  border-color: var(--gold-dim);
+  background: var(--surface-2);
+}
+
+.feat-tree-more {
+  font-size: 0.8125rem;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .feat-tree > summary {
+    align-content: center;
+  }
+
+  .feat-tree > summary,
+  .feat-tree-node a,
+  .feat-tree-toggle,
+  .feat-tree-more {
+    min-height: 44px;
+  }
+
+  .feat-tree-toggle {
+    min-width: 44px;
+  }
+}
+
 /* --------------------------------------------------------- saved collections -- */
 
 .saved-chip.is-collection {

@@ -1,7 +1,7 @@
 import { featPrereqEdges, type FeatPrerequisites } from "@pf1/schema";
 import { describe, expect, it } from "bun:test";
 
-import { dependentsOf, type FeatGraph } from "../src/shared/featGraph.js";
+import { decodeFeatGraph } from "../src/shared/featGraph.js";
 
 const ref = (id: string) => ({ id, name: id, uuid: `uuid-${id}` });
 
@@ -30,20 +30,34 @@ describe("featPrereqEdges", () => {
   });
 });
 
-describe("dependentsOf", () => {
-  const graph: FeatGraph = {
-    v: 1,
-    required: { a: ["b", "c"], c: ["d"] },
-    anyOf: { a: ["e"] },
-  };
+describe("reverse feat relationships", () => {
+  it("follows immediate links without skipping a hop", () => {
+    const { dependents } = decodeFeatGraph({
+      v: 2,
+      prerequisites: {
+        cleave: { required: ["power-attack"] },
+        "cleaving-finish": { required: ["cleave"] },
+      },
+    });
+    expect(dependents.get("power-attack")).toEqual([{ id: "cleave", kind: "required" }]);
+    expect(dependents.get("cleave")).toEqual([{ id: "cleaving-finish", kind: "required" }]);
+  });
 
-  it("returns one hop, required dependents before any-one alternatives", () => {
-    expect(dependentsOf(graph, "a")).toEqual([
-      { id: "b", kind: "required" },
-      { id: "c", kind: "required" },
-      { id: "e", kind: "anyOf" },
-    ]);
-    expect(dependentsOf(graph, "c")).toEqual([{ id: "d", kind: "required" }]);
-    expect(dependentsOf(graph, "d")).toEqual([]);
+  it("lists each dependent once, even when a feat appears in two groups or is also mandatory", () => {
+    const { dependents } = decodeFeatGraph({
+      v: 2,
+      prerequisites: {
+        mastery: {
+          required: ["a"],
+          anyOf: [
+            ["a", "b"],
+            ["b", "c"],
+          ],
+        },
+      },
+    });
+    expect(dependents.get("a")).toEqual([{ id: "mastery", kind: "required" }]);
+    expect(dependents.get("b")).toEqual([{ id: "mastery", kind: "anyOf" }]);
+    expect(dependents.get("c")).toEqual([{ id: "mastery", kind: "anyOf" }]);
   });
 });

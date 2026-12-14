@@ -4,8 +4,8 @@
  * entry shards, written to `public/ref/` (gitignored — the source of truth stays
  * in the data package). Runs via predev/prebuild.
  *
- * The split exists so the site downloads exactly two things: the index (once, up
- * front) and the ~32-entry shard holding whatever the player clicked. Nothing
+ * A detail page fetches the index and the ~32-entry shard holding whatever the
+ * player clicked. Feat relationships travel separately from the index. Nothing
  * records which shard an entry is in — the client recomputes `bucketForId` from
  * the id in the URL, which is why `src/shared/bucketing.ts` is imported here
  * rather than reimplemented.
@@ -25,7 +25,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { CONDITIONS, CONDITION_LADDERS } from "../../../packages/engine/src/conditions.js";
-import { featPrereqEdges } from "@pf1/schema";
 import type {
   ArmorRef,
   Feat,
@@ -48,7 +47,7 @@ import {
   type ClassOptionEntry,
 } from "../src/shared/classOptions.js";
 import type { CollectionId } from "../src/shared/collections.js";
-import type { FeatGraph } from "../src/shared/featGraph.js";
+import type { EncodedFeatGraph } from "../src/shared/featGraph.js";
 import {
   armorFacet,
   conditionFacet,
@@ -184,29 +183,25 @@ for (const feat of Object.values(feats.entries)) {
   if (p.featsAnyOf) p.featsAnyOf = p.featsAnyOf.map((group) => group.map(featLink));
 }
 
-/**
- * Invert the rewritten prerequisite refs once, here, so the client never needs
- * a feat's dependents' shards. Sorted keys and values keep the file byte-stable
- * across runs.
- */
-function invertFeatEdges(): FeatGraph {
-  const required: Record<string, string[]> = {};
-  const anyOf: Record<string, string[]> = {};
-  for (const feat of Object.values(feats.entries)) {
-    for (const edge of featPrereqEdges(feat.prerequisites)) {
-      const bucket = edge.kind === "required" ? required : anyOf;
-      (bucket[edge.id] ??= []).push(feat.id);
-    }
+// Keep each any-one group intact for the tree; slugs are already rewritten.
+const featGraph: EncodedFeatGraph = { v: 2, prerequisites: {} };
+let featEdges = 0;
+for (const id of Object.keys(feats.entries).sort()) {
+  const { feats: required, featsAnyOf: anyOf } = feats.entries[id]!.prerequisites;
+  if (!required.length && !anyOf?.length) continue;
+  featGraph.prerequisites[id] = {};
+  const requirements = featGraph.prerequisites[id];
+  if (required.length) {
+    requirements.required = required.map((ref) => ref.id);
+    featEdges += required.length;
   }
-  const sorted = (record: Record<string, string[]>): Record<string, string[]> => {
-    const out: Record<string, string[]> = {};
-    for (const id of Object.keys(record).sort()) out[id] = [...record[id]!].sort();
-    return out;
-  };
-  return { v: 1, required: sorted(required), anyOf: sorted(anyOf) };
+  if (anyOf?.length) {
+    requirements.anyOf = anyOf.map((group) => {
+      featEdges += group.length;
+      return group.map((ref) => ref.id);
+    });
+  }
 }
-
-const featGraph = invertFeatEdges();
 const featGraphJson = JSON.stringify(featGraph);
 writeFileSync(join(refDir, "feat-graph.json"), featGraphJson);
 
@@ -312,9 +307,6 @@ for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 console.log(`[build-ref-index] ${indexEntries.length} entries, ${shardsWritten} shards`);
 console.log(`[build-ref-index] index.json ${kb(Buffer.byteLength(indexJson))} -> ${refDir}`);
-const featEdges =
-  Object.values(featGraph.required).reduce((n, ids) => n + ids.length, 0) +
-  Object.values(featGraph.anyOf).reduce((n, ids) => n + ids.length, 0);
 console.log(
   `[build-ref-index] feat-graph.json ${kb(Buffer.byteLength(featGraphJson))} (${featEdges} edges) -> ${refDir}`,
 );

@@ -4,7 +4,6 @@
  * index actually lands in the shard the client would fetch for it.
  */
 import type { Feat, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
-import { featPrereqEdges } from "@pf1/schema";
 import { beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -19,7 +18,7 @@ import { CATALOGS } from "../scripts/classOptionDrafts.js";
 import { bucketForId, shardPath } from "../src/shared/bucketing.js";
 import type { ClassOptionEntry } from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
-import type { FeatGraph } from "../src/shared/featGraph.js";
+import { decodeFeatGraph, type EncodedFeatGraph } from "../src/shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -395,7 +394,9 @@ describe("generated index", () => {
 
 describe("feat graph", () => {
   const graph = () =>
-    JSON.parse(readFileSync(join(refDir, "feat-graph.json"), "utf8")) as FeatGraph;
+    decodeFeatGraph(
+      JSON.parse(readFileSync(join(refDir, "feat-graph.json"), "utf8")) as EncodedFeatGraph,
+    );
 
   let feats: Map<string, Feat> | undefined;
   /** Every feat shard, keyed by URL id — the graph's ids and names' source. */
@@ -411,49 +412,44 @@ describe("feat graph", () => {
     return feats;
   };
 
-  it("inverts every resolved feat prerequisite, both ways", () => {
+  it("keeps every feat requirement in its own group and links only to other feat pages", () => {
     const g = graph();
     const entries = allFeats();
-    let edges = 0;
+    const linked = new Map<string, EncodedFeatGraph["prerequisites"][string]>();
     for (const [id, feat] of entries) {
-      for (const edge of featPrereqEdges(feat.prerequisites)) {
-        edges++;
-        expect(g[edge.kind][edge.id]).toContain(id);
+      const required = feat.prerequisites.feats.map((ref) => ref.id);
+      const anyOf = feat.prerequisites.featsAnyOf?.map((group) => group.map((ref) => ref.id)) ?? [];
+      if (required.length || anyOf.length) {
+        linked.set(id, {
+          ...(required.length ? { required } : {}),
+          ...(anyOf.length ? { anyOf } : {}),
+        });
+        for (const ref of [...required, ...anyOf.flat()]) {
+          expect(entries.has(ref)).toBe(true);
+          expect(ref).not.toBe(id);
+        }
       }
     }
-    const listed =
-      Object.values(g.required).reduce((n, ids) => n + ids.length, 0) +
-      Object.values(g.anyOf).reduce((n, ids) => n + ids.length, 0);
-    expect(listed).toBe(edges);
-    for (const kind of ["required", "anyOf"] as const) {
-      for (const [target, dependents] of Object.entries(g[kind])) {
-        expect(entries.has(target)).toBe(true);
-        for (const dependent of dependents) expect(entries.has(dependent)).toBe(true);
-      }
-    }
+    expect(g.prerequisites).toEqual(linked);
   });
 
-  it("keeps an any-one group as an alternative, not a requirement", () => {
+  it("keeps the two alternatives for Improvised Weapon Mastery together", () => {
     const g = graph();
-    expect(g.anyOf["catch-off-guard"]).toContain("improvised-weapon-mastery");
-    expect(g.anyOf["throw-anything"]).toContain("improvised-weapon-mastery");
-    expect(g.required["catch-off-guard"] ?? []).not.toContain("improvised-weapon-mastery");
+    const mastery = g.prerequisites.get("improvised-weapon-mastery");
+    const alternatives = mastery?.anyOf?.find((group) => group.includes("catch-off-guard"));
+    expect(new Set(alternatives)).toEqual(new Set(["catch-off-guard", "throw-anything"]));
+    expect(mastery?.required ?? []).not.toContain("catch-off-guard");
+    expect(g.dependents.get("catch-off-guard")).toContainEqual({
+      id: "improvised-weapon-mastery",
+      kind: "anyOf",
+    });
   });
 
-  it("links the Power Attack -> Cleave -> Great Cleave chain", () => {
+  it("finds the shared Great Cleave branch from either of its prerequisites", () => {
     const g = graph();
-    expect(g.required["power-attack"]).toContain("cleave");
-    expect(g.required["cleave"]).toContain("great-cleave");
-    // Great Cleave names both feats, so it is a direct dependent of each.
-    expect(g.required["power-attack"]).toContain("great-cleave");
-  });
-
-  it("has no self edges", () => {
-    const g = graph();
-    for (const kind of ["required", "anyOf"] as const) {
-      for (const [target, dependents] of Object.entries(g[kind])) {
-        expect(dependents).not.toContain(target);
-      }
-    }
+    const greatCleave = { id: "great-cleave", kind: "required" } as const;
+    expect(g.dependents.get("power-attack")).toContainEqual({ id: "cleave", kind: "required" });
+    expect(g.dependents.get("cleave")).toContainEqual(greatCleave);
+    expect(g.dependents.get("power-attack")).toContainEqual(greatCleave);
   });
 });

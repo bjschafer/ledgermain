@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 
 import { loadFeatGraph } from "../data/loader.js";
 import { detailHref } from "../hooks/useHashRoute.js";
-import { dependentsOf, type FeatGraph } from "../shared/featGraph.js";
+import type { FeatDependent, FeatGraph } from "../shared/featGraph.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import { FeatTree } from "./FeatTree.js";
 import { Description, Row, Sources } from "./parts.js";
 
 const ABILITY_LABEL: Record<string, string> = {
@@ -33,15 +34,8 @@ function classLevelLabel(
     .join(" or ");
 }
 
-/**
- * Direct dependents of this feat, as links into their own pages. The graph is
- * fetched here rather than with the index, so only feat readers pay for it.
- * One hop only: the next hop lives on the dependent's own page, which keeps a
- * cycle in the data from ever recursing.
- */
-function FeatDependents({ feat, index }: { feat: Feat; index: RefIndex }) {
+function FeatRelations({ feat, index }: { feat: Feat; index: RefIndex }) {
   const [graph, setGraph] = useState<FeatGraph | null>(null);
-  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -56,25 +50,43 @@ function FeatDependents({ feat, index }: { feat: Feat; index: RefIndex }) {
     };
   }, []);
 
-  // The graph carries ids only; the index already holds every feat's name.
-  const featNames = useMemo(() => {
-    const names = new Map<string, string>();
+  const names = useMemo(() => {
+    const entries = new Map<string, string>();
     for (const entry of index.entries) {
-      if (entry.collection === "feats" && entry.anchor === undefined) {
-        names.set(entry.id, entry.name);
-      }
+      if (entry.collection === "feats") entries.set(entry.id, entry.name);
     }
-    return names;
+    return entries;
   }, [index]);
 
   if (!graph) return null;
-  const dependents = dependentsOf(graph, feat.id)
-    .map((dep) => ({ ...dep, name: featNames.get(dep.id) ?? dep.id }))
-    .sort((a, b) =>
-      a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === "required" ? -1 : 1,
-    );
-  if (dependents.length === 0) return null;
-  const shown = showAll ? dependents : dependents.slice(0, DEPENDENTS_SHOWN);
+  const dependents = graph.dependents.get(feat.id);
+  if (!dependents && !graph.prerequisites.has(feat.id)) return null;
+  return (
+    <>
+      {dependents && <FeatDependents dependents={dependents} names={names} />}
+      <FeatTree graph={graph} names={names} id={feat.id} name={feat.name} />
+    </>
+  );
+}
+
+function FeatDependents({
+  dependents,
+  names,
+}: {
+  dependents: readonly FeatDependent[];
+  names: ReadonlyMap<string, string>;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  const sorted = useMemo(
+    () =>
+      dependents
+        .map((dep) => ({ ...dep, name: names.get(dep.id)! }))
+        .sort((a, b) =>
+          a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === "required" ? -1 : 1,
+        ),
+    [dependents, names],
+  );
+  const shown = showAll ? sorted : sorted.slice(0, DEPENDENTS_SHOWN);
 
   return (
     <div className="rows">
@@ -172,7 +184,7 @@ export function FeatView({
 }: {
   feat: Feat;
   index: RefIndex;
-  /** Off on a print card: a link list and its Show all button mean nothing on paper. */
+  /** Off on a print card: linked feat relationships are only useful on screen. */
   dependents?: boolean;
 }) {
   return (
@@ -181,7 +193,7 @@ export function FeatView({
 
       <FeatPrerequisites feat={feat} index={index} />
 
-      {dependents && <FeatDependents feat={feat} index={index} />}
+      {dependents && <FeatRelations feat={feat} index={index} />}
 
       <Description html={feat.description} />
       <Sources sources={feat.sources} />

@@ -1,8 +1,6 @@
 /**
- * The only module that knows how reference data reaches the browser. Two fetches
- * exist in this app: the index (once, at startup) and the single shard holding
- * whichever entry the player opened. Both are memoised — an in-flight promise is
- * cached, not just its result, so a fast double-click never fetches twice.
+ * The only module that fetches reference data. In-flight promises are cached
+ * as well as results so a fast double-click never fetches a shard twice.
  */
 
 import type { ConditionDef } from "@pf1/engine";
@@ -20,7 +18,7 @@ import type {
 import { bucketForId, shardPath } from "../shared/bucketing.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
-import type { FeatGraph } from "../shared/featGraph.js";
+import { decodeFeatGraph, type EncodedFeatGraph, type FeatGraph } from "../shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../shared/indexCodec.js";
 
 const BASE = `${import.meta.env.BASE_URL}ref`;
@@ -43,13 +41,10 @@ export function loadIndex(): Promise<RefIndex> {
 
 let featGraphCache: Promise<FeatGraph> | undefined;
 
-/**
- * Load (and memoise) the feat prerequisite graph. Fetched only by feat pages:
- * it is ~16 KB gzipped that every other visitor would otherwise pay for.
- */
+/** Load the feat relationships once, and only for readers who open a feat page. */
 export function loadFeatGraph(): Promise<FeatGraph> {
   if (!featGraphCache) {
-    featGraphCache = getJson<FeatGraph>("feat-graph.json");
+    featGraphCache = getJson<EncodedFeatGraph>("feat-graph.json").then(decodeFeatGraph);
   }
   return featGraphCache;
 }
