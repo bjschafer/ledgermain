@@ -11,12 +11,13 @@ import {
   createEmptyDoc,
   removeGear,
   removeWeapon,
+  setWeaponStowed,
 } from "../src/model/doc.js";
 import { toggleCondition } from "../src/model/conditions.js";
 import { migrateDoc } from "../src/model/migrations.js";
 import {
   isPinned,
-  movePin,
+  movePinRelative,
   removePinAt,
   resolvePins,
   togglePin,
@@ -116,14 +117,10 @@ describe("pins", () => {
     expect(resolve(removeSavedRoll(rolls, id))[0]!.status).toBe("stale");
   });
 
-  it("reorders, removes, and round-trips through JSON and migration", () => {
+  it("removes and round-trips through JSON and migration", () => {
     let doc = createEmptyDoc("t");
     doc = togglePin(doc, { kind: "skill", skillId: "per" }, "Perception");
     doc = togglePin(doc, { kind: "skill", skillId: "ste" }, "Stealth");
-    doc = movePin(doc, 1, -1);
-    expect(doc.build.pins!.map((p) => p.kind === "skill" && p.skillId)).toEqual(["ste", "per"]);
-    expect(movePin(doc, 0, -1)).toBe(doc);
-
     const reloaded = migrateDoc(JSON.parse(JSON.stringify(doc)) as CharacterDoc);
     expect(reloaded.build.pins).toEqual(doc.build.pins);
     expect(removePinAt(doc, 0).build.pins).toHaveLength(1);
@@ -131,6 +128,45 @@ describe("pins", () => {
     const old = createEmptyDoc("old");
     expect("pins" in old.build).toBe(false);
     expect(resolve(old)).toEqual([]);
+  });
+
+  it("moves across a hidden stowed pin, so the visible order actually changes", () => {
+    let doc = createEmptyDoc("t");
+    doc = addWeapon(doc, { name: "Longsword", attackAbility: "str", category: "melee" });
+    doc = togglePin(doc, { kind: "skill", skillId: "per" }, "Perception");
+    doc = togglePin(doc, { kind: "attack", index: 0 }, "Longsword");
+    doc = togglePin(doc, { kind: "skill", skillId: "ste" }, "Stealth");
+    // Stored order: Perception, Longsword (stowed, hidden), Stealth.
+    doc = setWeaponStowed(doc, 0, true);
+    const visible = resolve(doc).flatMap((p, i) => (p.status === "stowed" ? [] : [i]));
+
+    const moved = movePinRelative(doc, 0, 1, visible);
+    const labels = moved.build.pins!.map((p) =>
+      p.kind === "skill" ? p.skillId : p.kind === "attack" ? "attack" : p.kind,
+    );
+    expect(labels).toEqual(["ste", "attack", "per"]);
+    // The first visible row cannot move any higher.
+    expect(movePinRelative(moved, 0, -1, visible)).toBe(moved);
+  });
+
+  it("hides a saved-roll pin while its weapon is stowed, keeping the roll", () => {
+    let doc = addWeapon(createEmptyDoc("t"), {
+      name: "Longsword",
+      attackAbility: "str",
+      category: "melee",
+    });
+    doc = addSavedRoll(doc, { kind: "weapon", weaponName: "Longsword" }, "Sword");
+    const id = doc.build.savedRolls![0]!.id;
+    doc = togglePin(doc, { kind: "roll", id }, "Sword");
+    expect(resolve(doc)[0]!.status).toBe("ok");
+
+    doc = setWeaponStowed(doc, 0, true);
+    expect(resolve(doc)[0]!.status).toBe("stowed");
+    expect(doc.build.pins).toHaveLength(1);
+    expect(doc.build.savedRolls).toHaveLength(1);
+
+    doc = setWeaponStowed(doc, 0, false);
+    expect(resolve(doc)[0]!.status).toBe("ok");
   });
 
   it("re-resolves skills live, so a total change shows in the pin", () => {

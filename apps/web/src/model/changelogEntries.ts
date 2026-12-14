@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-equipment-sets",
+    date: "2026-12-13",
+    title: "Equipment sets",
+    note: "Save named equipment sets in Build, then switch what you're wearing and which weapons are readied in Play. Preview the changes before applying, and Undo the switch in one step.",
+  },
+  {
     id: "2026-12-13-preview-changes",
     date: "2026-12-13",
     title: "See what a choice changes first",

@@ -72,10 +72,11 @@ export function SavedRollsPanel({ doc, sheet, refData, update }: BuilderProps) {
     [saved, doc, refData],
   );
   const rangerAttachable = useMemo(() => attachableRangerBonuses(sheet), [sheet]);
-  // Any melee weapon can be the off hand — including the one being swung in the
-  // main hand (a matched pair of shortswords is one weapon entry, not two).
+  // Any readied melee weapon can be the off hand — including the one being
+  // swung in the main hand (a matched pair of shortswords is one weapon entry,
+  // not two). A stowed weapon is not available to fight with.
   const offHandWeapons = useMemo(
-    () => sheet.attacks.filter((a) => a.category === "melee").map((a) => a.name),
+    () => sheet.attacks.filter((a) => a.category === "melee" && !a.stowed).map((a) => a.name),
     [sheet],
   );
 
@@ -254,6 +255,7 @@ function SavedRollRow({
         <div className="saved-roll-title">
           <RenameField value={roll.label} onCommit={(label) => onUpdate({ label })} />
           {resolved.missing ? <div className="res-sub">source no longer available</div> : null}
+          {resolved.stowed ? <div className="res-sub">stowed</div> : null}
         </div>
         <div className="saved-roll-values">
           <div className="saved-roll-value-line">
@@ -468,6 +470,11 @@ function SavedRollRow({
                     }
                   >
                     <option value="">Off-hand weapon…</option>
+                    {twf.offHandWeapon && !offHandWeapons.includes(twf.offHandWeapon) ? (
+                      <option value={twf.offHandWeapon} disabled>
+                        {twf.offHandWeapon} (unavailable)
+                      </option>
+                    ) : null}
                     {offHandWeapons.map((name) => (
                       <option key={name} value={name}>
                         {name}

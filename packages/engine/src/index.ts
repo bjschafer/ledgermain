@@ -911,6 +911,7 @@ export {
 export {
   ITEM_ACTIVATIONS,
   isItemActivationPoolId,
+  itemActivationPoolId,
   type ItemActivationDef,
 } from "./item-activations.js";
 export { ITEM_SETS, type ItemSetDef, type ItemSetTier } from "./item-sets.js";

@@ -106,6 +106,8 @@ export interface UpdateOptions {
    * `newDaySummary`), and that receipt is the line worth keeping.
    */
   logAs?: { text: string; tone: SessionLogEntry["tone"]; kind: SessionLogKind };
+  /** Clamp current HP to a lowered max in the same edit, without topping up a raised max. */
+  preserveCurrentHp?: boolean;
 }
 
 export interface CharacterStore {
@@ -296,6 +298,10 @@ export function useCharacter(): CharacterStore {
   // Set by `update`'s `logAs` option, consumed by the session-log effect below
   // on the render that transition causes.
   const logOverrideRef = useRef<UpdateOptions["logAs"]>(undefined);
+  // Set by `update`'s `preserveCurrentHp` option and consumed by the HP effect
+  // below: that commit already kept/clamped HP itself, so the effect must not
+  // also pin current up to a max the switch raised.
+  const preserveCurrentHpRef = useRef(false);
 
   // Shared invalidation for anything that swaps the active character's doc
   // out from under per-character cross-transition tracking (switch/create/
@@ -309,6 +315,7 @@ export function useCharacter(): CharacterStore {
     lastSeenLevelRef.current = undefined;
     logPrevDocRef.current = undefined;
     logOverrideRef.current = undefined;
+    preserveCurrentHpRef.current = false;
     prevMaxHpRef.current = undefined;
     undoingRef.current = false;
   }, []);
@@ -570,31 +577,50 @@ export function useCharacter(): CharacterStore {
     };
   }, [doc, enqueueSync, handlePushOutcome]);
 
-  const update = useCallback((fn: (d: CharacterDoc) => CharacterDoc, options?: UpdateOptions) => {
-    setDoc((prev) => {
-      if (!prev) return prev;
-      const next = fn(prev);
-      // Every call here is a genuine local edit (a UI-triggered model
-      // transition) — bump the sync version so the optimistic-
-      // concurrency push/pull (src/sync/) has a monotonic counter to compare
-      // against. Skip the bump when the transition itself signals "no
-      // change" via reference equality (the established `return doc;` guard
-      // pattern throughout model/doc.ts, e.g. blank-input no-ops) — this is
-      // never called by a background effect, only by explicit user actions,
-      // so bumping unconditionally on real transitions can't create a loop.
-      if (next === prev) {
-        // Nothing moved, so no effect will run to consume a log override; drop
-        // it here or it would attach itself to whatever happens next.
-        logOverrideRef.current = undefined;
-        return prev;
-      }
-      // The undo history is fed by the session-log effect, not here: only a
-      // change that writes a log line becomes an undo step.
-      logOverrideRef.current = options?.logAs;
-      pendingUserEditRef.current = true;
-      return { ...next, version: prev.version + 1 };
-    });
-  }, []);
+  const update = useCallback(
+    (fn: (d: CharacterDoc) => CharacterDoc, options?: UpdateOptions) => {
+      setDoc((prev) => {
+        if (!prev) return prev;
+        const next = fn(prev);
+        // Every call here is a genuine local edit (a UI-triggered model
+        // transition) — bump the sync version so the optimistic-
+        // concurrency push/pull (src/sync/) has a monotonic counter to compare
+        // against. Skip the bump when the transition itself signals "no
+        // change" via reference equality (the established `return doc;` guard
+        // pattern throughout model/doc.ts, e.g. blank-input no-ops) — this is
+        // never called by a background effect, only by explicit user actions,
+        // so bumping unconditionally on real transitions can't create a loop.
+        if (next === prev) {
+          // Nothing moved, so no effect will run to consume a log override; drop
+          // it here or it would attach itself to whatever happens next.
+          logOverrideRef.current = undefined;
+          preserveCurrentHpRef.current = false;
+          return prev;
+        }
+        // A set switch must never restore HP. Fold the one legal move — a
+        // clamp under a lowered max — into this document so the log and Undo
+        // see a single transition; the effect below then skips its pin-to-full
+        // rule for this commit.
+        let applied = next;
+        preserveCurrentHpRef.current = options?.preserveCurrentHp === true;
+        if (options?.preserveCurrentHp && rawRefData) {
+          const max = compute(next, resolveRefData(next, rawRefData)).hp.max;
+          if (next.live.hp.current > max) {
+            applied = {
+              ...next,
+              live: { ...next.live, hp: { ...next.live.hp, current: max } },
+            };
+          }
+        }
+        // The undo history is fed by the session-log effect, not here: only a
+        // change that writes a log line becomes an undo step.
+        logOverrideRef.current = options?.logAs;
+        pendingUserEditRef.current = true;
+        return { ...applied, version: prev.version + 1 };
+      });
+    },
+    [rawRefData],
+  );
 
   const undoLast = useCallback(() => {
     // `consumeSnapshot` mutates (clears the pointer) — that MUST happen
@@ -745,20 +771,17 @@ export function useCharacter(): CharacterStore {
 
   const sheet = useMemo(() => (doc && refData ? compute(doc, refData) : undefined), [doc, refData]);
 
-  // Keep live current HP consistent with a max that build-time edits moved —
-  // see `reconcileCurrentHp` for the two rules (clamp down over max, pin up
-  // while at full health) and why each one holds. The remembered max belongs
-  // to the character it was measured on, so it is cleared by
-  // `invalidateCrossTransitionTracking` alongside the undo history: carrying
-  // the outgoing character's max into the incoming one would let the "max rose
-  // while at full health" rule fire on a max that never rose.
+  // The remembered max belongs to the active character and is cleared on
+  // swaps. An undo restores the snapshot's absolute HP, not its fullness.
   const prevMaxHpRef = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (!sheet || !doc) return;
     const max = sheet.hp.max;
     const current = doc.live.hp.current;
-    const prevMax = prevMaxHpRef.current;
+    const prevMax =
+      preserveCurrentHpRef.current || undoingRef.current ? undefined : prevMaxHpRef.current;
     prevMaxHpRef.current = max;
+    preserveCurrentHpRef.current = false;
     const next = reconcileCurrentHp(current, max, prevMax);
     if (next !== null) {
       setDoc((d) => {

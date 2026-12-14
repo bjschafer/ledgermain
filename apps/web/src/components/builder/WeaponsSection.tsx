@@ -4,7 +4,13 @@ import { scaleWeaponDamageDice } from "@pf1/engine";
 import type { RefData, SizeId, WeaponInstance, WeaponRef } from "@pf1/schema";
 
 import { sectionStep } from "../../model/buildSections.js";
-import { addWeapon, addWeaponFromRef, removeWeapon, replaceWeapon } from "../../model/doc.js";
+import {
+  addWeapon,
+  addWeaponFromRef,
+  removeWeapon,
+  replaceWeapon,
+  setWeaponStowed,
+} from "../../model/doc.js";
 import {
   abilityNotes,
   type AbilityInfo,
@@ -522,6 +528,7 @@ function weaponMeta(w: WeaponInstance, size: SizeId): string {
   const critRange = w.critRange ?? 20;
   const critMult = w.critMult ?? 2;
   parts.push(`crit ${critRange < 20 ? `${critRange}-20/×${critMult}` : `×${critMult}`}`);
+  if (w.stowed) parts.push("stowed");
   if (w.group) parts.push(`type: ${w.group}`);
   for (const note of abilityNotes(w.abilities, w.abilityInfo)) {
     parts.push(note.note ? `${note.name} (${note.note})` : note.name);
@@ -644,7 +651,11 @@ export function WeaponsSection({ doc, refData, update }: BuilderProps) {
   }
 
   function handleEdit(index: number, w: WeaponInstance) {
-    update((d) => replaceWeapon(d, index, w));
+    update((d) => {
+      // Saving a set while the form is open can stamp an ID on the live row.
+      const instanceId = d.build.weapons?.[index]?.instanceId;
+      return replaceWeapon(d, index, instanceId === w.instanceId ? w : { ...w, instanceId });
+    });
     setEditingIndex(null);
   }
 
@@ -693,10 +704,26 @@ export function WeaponsSection({ doc, refData, update }: BuilderProps) {
                 />
               </div>
             ) : (
-              <div key={i} className="gear-row">
+              <div key={i} className={`gear-row${w.stowed ? " is-unequipped" : ""}`}>
                 <div className="gear-main">
                   <div className="gear-name">{w.name}</div>
                   <div className="gear-meta">{weaponMeta(w, raceSize)}</div>
+                  <label
+                    className="gear-ready"
+                    title={
+                      w.stowed
+                        ? "Stowed: hidden from the sheet's attacks"
+                        : "Readied: shown on the sheet's attacks"
+                    }
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!w.stowed}
+                      aria-label={`${w.name} readied`}
+                      onChange={(e) => update((d) => setWeaponStowed(d, i, !e.target.checked))}
+                    />
+                    <span>readied</span>
+                  </label>
                 </div>
                 {staleUnarmedDamage(w, doc, refData) ? (
                   <button

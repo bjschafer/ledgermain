@@ -496,24 +496,26 @@ export function buildPrintSheet(
     ranged: signedSequence(sheet.attack.ranged.total, sheet.attack.ranged.iteratives),
     abilityDCs: sheet.abilityDCs ?? [],
     attacks: [
-      ...sheet.attacks.map((atk) => {
-        const bonusStr = atk.damageBonus.total !== 0 ? signed(atk.damageBonus.total) : null;
-        const dmgStr =
-          [atk.damageDice, bonusStr].filter(Boolean).join("") || signed(atk.damageBonus.total);
-        const sub = weaponAttackSubLine(atk);
-        const maneuvers = weaponManeuverLine(atk);
-        return {
-          name: atk.name,
-          attack: signedSequence(atk.attack.total, atk.attack.iteratives),
-          damage: dmgStr,
-          crit: atk.crit,
-          ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
-          ...(atk.drBypass?.length ? { bypass: bypassLine(atk.drBypass) } : {}),
-          ...(atk.precision?.length ? { precision: precisionLine(atk.precision) } : {}),
-          ...(sub ? { sub } : {}),
-          ...(maneuvers ? { maneuvers } : {}),
-        };
-      }),
+      ...sheet.attacks
+        .filter((atk) => !atk.stowed)
+        .map((atk) => {
+          const bonusStr = atk.damageBonus.total !== 0 ? signed(atk.damageBonus.total) : null;
+          const dmgStr =
+            [atk.damageDice, bonusStr].filter(Boolean).join("") || signed(atk.damageBonus.total);
+          const sub = weaponAttackSubLine(atk);
+          const maneuvers = weaponManeuverLine(atk);
+          return {
+            name: atk.name,
+            attack: signedSequence(atk.attack.total, atk.attack.iteratives),
+            damage: dmgStr,
+            crit: atk.crit,
+            ...(atk.flurry ? { flurry: signedSequence(atk.flurry[0]!, atk.flurry) } : {}),
+            ...(atk.drBypass?.length ? { bypass: bypassLine(atk.drBypass) } : {}),
+            ...(atk.precision?.length ? { precision: precisionLine(atk.precision) } : {}),
+            ...(sub ? { sub } : {}),
+            ...(maneuvers ? { maneuvers } : {}),
+          };
+        }),
       // Blasts share the weapon table rather than getting a section of their
       // own — the printed sheet has one combat block, and a blast's own
       // qualifiers (touch, burn cost) fit in the name column.

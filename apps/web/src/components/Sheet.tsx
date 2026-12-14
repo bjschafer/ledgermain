@@ -634,7 +634,7 @@ export function Sheet({
       ) : null}
 
       {/* Per-weapon attacks ----------------------------------------- */}
-      {sheet.attacks.length > 0 && (
+      {sheet.attacks.some((atk) => !atk.stowed) && (
         <div className="stat-group">
           <div className="stat-group-header">
             <span className="stat-group-legend">Attacks</span>
@@ -642,6 +642,7 @@ export function Sheet({
           </div>
           <div className="weapon-attack-list">
             {sheet.attacks.map((atk, i) => {
+              if (atk.stowed) return null;
               // Combine damageDice + signed numeric bonus into one display string.
               const bonusStr = atk.damageBonus.total !== 0 ? signed(atk.damageBonus.total) : null;
               const dmgStr =

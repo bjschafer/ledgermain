@@ -70,8 +70,13 @@ export interface ResolvedPin {
   pin: Pin;
   /** Live display name, or the name saved at pin time when the source is gone. */
   label: string;
-  status: "ok" | "stale" | "depleted";
-  /** Present unless `stale`. */
+  /**
+   * `stowed` is a live attack pin whose weapon is currently stowed: the pin
+   * stays in `build.pins` (and keeps its index) but the Pinned strip hides it
+   * until the weapon is readied again.
+   */
+  status: "ok" | "stale" | "depleted" | "stowed";
+  /** Present unless `stale` or `stowed`. */
   view?: PinView;
 }
 
@@ -207,14 +212,32 @@ export function removePinAt(doc: CharacterDoc, at: number): CharacterDoc {
   );
 }
 
-/** Swap the pin at `at` with its neighbour `by` places away (-1 up, +1 down). */
-export function movePin(doc: CharacterDoc, at: number, by: -1 | 1): CharacterDoc {
+/** Swap the pins at two stored indices; a no-op unless both exist. */
+function movePinTo(doc: CharacterDoc, at: number, to: number): CharacterDoc {
   const pins = doc.build.pins ?? [];
-  const to = at + by;
-  if (at < 0 || at >= pins.length || to < 0 || to >= pins.length) return doc;
+  if (at < 0 || at >= pins.length || to < 0 || to >= pins.length || at === to) return doc;
   const next = [...pins];
   [next[at], next[to]] = [next[to]!, next[at]!];
   return setPins(doc, next);
+}
+
+/**
+ * Move the pin at `at` past its nearest VISIBLE neighbour. Stowed weapon pins
+ * keep their stored slots but are hidden from the strip, so a plain one-slot
+ * swap would trade places with an invisible pin and leave the visible order
+ * unchanged. `visible` lists the stored indices currently shown, in order;
+ * removal still addresses the stored `at`.
+ */
+export function movePinRelative(
+  doc: CharacterDoc,
+  at: number,
+  by: -1 | 1,
+  visible: readonly number[],
+): CharacterDoc {
+  const pos = visible.indexOf(at);
+  if (pos < 0) return doc;
+  const to = visible[pos + by];
+  return to === undefined ? doc : movePinTo(doc, at, to);
 }
 
 /** The resource rows a player can see and spend: derived pools not owned by another panel, then manual pools. */
@@ -351,6 +374,7 @@ export function resolvePins(
         const index = (doc.build.weapons ?? []).findIndex((w) => w.pinId === pin.pinId);
         const attack = sheet.attacks[index];
         if (index < 0 || !attack) return stale("Attack");
+        if (attack.stowed) return { pin, label: attack.name, status: "stowed" };
         return { pin, label: attack.name, status: "ok", view: { kind: "attack", index, attack } };
       }
       case "consumable": {
@@ -389,6 +413,7 @@ export function resolvePins(
           flurryTwfChain(doc),
           hasImprovedUnarmedStrike(doc, refData) && isUnarmedStrikeSource(doc, roll.source),
         );
+        if (resolved.stowed) return { pin, label: roll.label, status: "stowed" };
         if (resolved.missing) return stale(roll.label);
         return { pin, label: roll.label, status: "ok", view: { kind: "roll", roll, resolved } };
       }

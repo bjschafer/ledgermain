@@ -2495,6 +2495,25 @@ export function replaceWeapon(
 }
 
 /**
+ * Mark the weapon at `index` readied or stowed. Readying deletes the field, so
+ * a weapon that was never stowed stays minimal. Out-of-range indices are
+ * silently ignored.
+ */
+export function setWeaponStowed(doc: CharacterDoc, index: number, stowed: boolean): CharacterDoc {
+  const weapons = doc.build.weapons ?? [];
+  if (index < 0 || index >= weapons.length) return doc;
+  const current = weapons[index]!;
+  if ((current.stowed ?? false) === stowed) return doc;
+  const next = { ...current };
+  if (stowed) next.stowed = true;
+  else delete next.stowed;
+  return {
+    ...doc,
+    build: { ...doc.build, weapons: weapons.map((w, i) => (i === index ? next : w)) },
+  };
+}
+
+/**
  * Remove the weapon at `index`. Out-of-range indices are silently ignored.
  */
 export function removeWeapon(doc: CharacterDoc, index: number): CharacterDoc {

@@ -4,7 +4,7 @@ import type { RefData } from "@pf1/schema";
 
 import { d20Formula, d20FormulaFor, damageFormula } from "../../model/rollFormula.js";
 import {
-  movePin,
+  movePinRelative,
   PIN_SOFT_CAP,
   removePinAt,
   resolvePins,
@@ -49,7 +49,13 @@ export function PinnedPanel(props: BuilderProps) {
   const items = itemActions(update);
   const [editing, setEditing] = useState(false);
   const resolved = resolvePins(doc, sheet, refData, resources.derived);
-  const count = resolved.length;
+  // A stowed weapon's pin keeps its slot in `build.pins` but is hidden here;
+  // `at` stays the stored index so Edit's move/remove address the right pin.
+  const rows = resolved.map((r, at) => ({ r, at })).filter(({ r }) => r.status !== "stowed");
+  const count = rows.length;
+  // Move targets are the nearest *visible* pins, not adjacent stored slots: a
+  // hidden stowed pin between two rows must not swallow a Down press.
+  const visible = rows.map(({ at }) => at);
 
   return (
     <Panel
@@ -72,12 +78,12 @@ export function PinnedPanel(props: BuilderProps) {
         <div className="hint pinned-cap">{count} pinned: consider trimming</div>
       ) : null}
       <div className="res-list" role="list" aria-label="Pinned">
-        {resolved.map((r, i) => (
+        {rows.map(({ r, at }) => (
           <PinnedRow
-            key={`${i}:${r.label}`}
+            key={`${at}:${r.label}`}
             r={r}
-            at={i}
-            last={i === count - 1}
+            at={at}
+            visible={visible}
             editing={editing}
             {...props}
             resources={resources}
@@ -92,7 +98,7 @@ export function PinnedPanel(props: BuilderProps) {
 function PinnedRow({
   r,
   at,
-  last,
+  visible,
   editing,
   doc,
   refData,
@@ -102,7 +108,8 @@ function PinnedRow({
 }: BuilderProps & {
   r: ResolvedPin;
   at: number;
-  last: boolean;
+  /** Stored indices of the rows the strip currently shows, in order. */
+  visible: readonly number[];
   editing: boolean;
   resources: ReturnType<typeof useResourceActions>;
   items: ReturnType<typeof itemActions>;
@@ -110,6 +117,7 @@ function PinnedRow({
   const [open, setOpen] = useState(false);
   const view = r.view;
   const spent = r.status === "depleted";
+  const pos = visible.indexOf(at);
 
   let value: ReactNode = null;
   let details: ReactNode = null;
@@ -340,18 +348,18 @@ function PinnedRow({
           <button
             type="button"
             className="btn-ghost"
-            disabled={at === 0}
+            disabled={pos <= 0}
             aria-label={`Move ${r.label} up`}
-            onClick={() => update((d) => movePin(d, at, -1))}
+            onClick={() => update((d) => movePinRelative(d, at, -1, visible))}
           >
             Up
           </button>
           <button
             type="button"
             className="btn-ghost"
-            disabled={last}
+            disabled={pos < 0 || pos >= visible.length - 1}
             aria-label={`Move ${r.label} down`}
-            onClick={() => update((d) => movePin(d, at, 1))}
+            onClick={() => update((d) => movePinRelative(d, at, 1, visible))}
           >
             Down
           </button>

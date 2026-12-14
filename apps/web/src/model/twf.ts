@@ -42,10 +42,12 @@ export function flurryTwfChain(doc: CharacterDoc): GrantedTwfChain | undefined {
 /** Two-weapon state resolved for one saved roll. */
 export interface TwfFold {
   profile: TwoWeaponProfile;
-  /** The chosen off-hand weapon's live attack line, when it's set and still present. */
+  /** The chosen off-hand weapon's live attack line, when it's set, present and readied. */
   offHandAttack?: ResolvedWeaponAttack;
   /** True when an off-hand weapon was named but no longer resolves (removed/renamed). */
   offHandWeaponMissing: boolean;
+  /** True when the named off-hand weapon exists but is stowed. */
+  offHandWeaponStowed: boolean;
   /** The class-granted chain folded into `profile`, when one applied. */
   granted?: GrantedTwfChain;
 }
@@ -85,13 +87,18 @@ export function resolveTwf(
     ownedFeatSlugs ??
     new Set((roll.feats ?? []).map((f) => f.slug).filter((s) => TWF_CHAIN_SLUGS.has(s)));
   const offHandAttack = cfg.offHandWeapon
-    ? sheet.attacks.find((a) => a.name === cfg.offHandWeapon)
+    ? sheet.attacks.find((a) => !a.stowed && a.name === cfg.offHandWeapon)
     : undefined;
+  const offHandWeaponStowed =
+    !offHandAttack &&
+    cfg.offHandWeapon !== undefined &&
+    sheet.attacks.some((a) => a.name === cfg.offHandWeapon && a.stowed);
   return {
     granted,
     profile: twoWeaponProfile(cfg.offHand, owned, granted),
     offHandAttack,
-    offHandWeaponMissing: cfg.offHandWeapon !== undefined && offHandAttack === undefined,
+    offHandWeaponMissing: cfg.offHandWeapon !== undefined && !offHandAttack && !offHandWeaponStowed,
+    offHandWeaponStowed,
   };
 }
 

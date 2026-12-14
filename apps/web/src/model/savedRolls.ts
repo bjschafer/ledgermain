@@ -87,6 +87,10 @@ export function availableSavedRollSources(sheet: DerivedSheet): SavedRollOption[
     { source: { kind: "ranged" }, label: "Ranged Attack" },
   ];
   for (const atk of sheet.attacks) {
+    // A stowed weapon is carried, not readied: its attack line is hidden and
+    // it cannot be rolled, so it is not offered here either. A saved roll
+    // already pointing at it stays stored and resolves again once readied.
+    if (atk.stowed) continue;
     out.push({ source: { kind: "weapon", weaponName: atk.name }, label: `${atk.name} (attack)` });
   }
   out.push({ source: { kind: "cmb" }, label: "CMB" });
@@ -167,6 +171,12 @@ export interface ResolvedSavedRoll {
   components: ModifierComponent[];
   /** True when the source no longer resolves (e.g. the referenced weapon was removed). */
   missing: boolean;
+  /**
+   * True when the roll's weapon source is currently stowed. The roll stays
+   * saved and resolves normally again when the weapon is readied; while
+   * stowed it has no usable numbers, like the weapon's own hidden attack line.
+   */
+  stowed?: boolean;
   damage?: ResolvedSavedRollDamage;
   /** At-table reminders surfaced by applied feat effects (e.g. "within 30 ft"). */
   notes: string[];
@@ -209,7 +219,7 @@ export function flurryForSource(
   if (!sheet.flurry) return undefined;
   switch (source.kind) {
     case "weapon":
-      return sheet.attacks.find((a) => a.name === source.weaponName)?.flurry
+      return sheet.attacks.find((a) => !a.stowed && a.name === source.weaponName)?.flurry
         ? sheet.flurry
         : undefined;
     case "melee":
@@ -310,9 +320,10 @@ function signedResult(
   if (featFold.firstAttackDelta && seq.length > 0) seq[0] = seq[0]! + featFold.firstAttackDelta;
   const adjustedComponents = withManualAdjustment(baseComponents, modifier);
   const attackComponents = [...featFold.attackComponents, ...featFold.firstAttackComponents];
-  const twoWeapon = twf
-    ? offHandResult(base[0]!, baseComponents, modifier, featFold, twf)
-    : undefined;
+  const twoWeapon =
+    twf && !twf.offHandWeaponStowed
+      ? offHandResult(base[0]!, baseComponents, modifier, featFold, twf)
+      : undefined;
   const extraComponents = [
     ...attackComponents,
     ...(twf ? [twoWeaponComponent("main hand", primaryPenalty)] : []),
@@ -683,6 +694,8 @@ export function resolveSavedRoll(
       notes.push(`${twf.granted.source}: ${twf.granted.restriction}`);
     }
     if (twf.offHandWeaponMissing) notes.push(`off-hand weapon "${cfg!.offHandWeapon}" not found`);
+    else if (twf.offHandWeaponStowed)
+      notes.push(`off-hand weapon "${cfg!.offHandWeapon}" is stowed`);
   }
 
   if (improvedUnarmedStrike) {
@@ -708,12 +721,19 @@ export function resolveSavedRoll(
     flurry,
   );
   if (!resolved) {
+    // A stowed weapon is still carried: keep it distinct from a removed one
+    // so the UI says "stowed" and the pin hides rather than reading as gone.
+    const source = roll.source;
+    const stowed =
+      source.kind === "weapon" &&
+      sheet.attacks.some((a) => a.name === source.weaponName && a.stowed);
     return {
       id: roll.id,
       label: roll.label,
       display: "—",
       components: [],
-      missing: true,
+      missing: !stowed,
+      ...(stowed ? { stowed: true } : {}),
       notes,
       featChips,
       rangerChips,
@@ -788,7 +808,7 @@ function resolveSource(
         twf,
       );
     case "weapon": {
-      const atk = sheet.attacks.find((a) => a.name === source.weaponName);
+      const atk = sheet.attacks.find((a) => !a.stowed && a.name === source.weaponName);
       if (!atk) return null;
       return {
         ...signedResult(

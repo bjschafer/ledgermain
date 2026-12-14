@@ -496,6 +496,15 @@ export interface CharacterDoc {
      */
     weapons?: WeaponInstance[];
     /**
+     * Named equipment sets: saved combinations of which carried gear is
+     * equipped and which weapons are readied, switched from the Play tab.
+     * Each entry points at a row by its lazily stamped `instanceId`; a set
+     * never stores an item copy, charge count, quantity, enhancement or any
+     * live state. Additive/optional, so documents predating this feature are
+     * unchanged.
+     */
+    equipmentSets?: EquipmentSet[];
+    /**
      * Per-character-level favored-class bonus choice. In Standard PF1 mode one of
      * `"hp"` (+1 HP), `"skill"` (+1 rank), or `"other"` (alternate per class/race).
      * In house-rule mode `"both"` grants +1 HP AND +1 skill rank simultaneously;
@@ -3045,6 +3054,32 @@ export interface ActiveBuff {
   drainsPool?: string;
 }
 
+/** One row's saved state inside an {@link EquipmentSet}. */
+export interface EquipmentSetEntry {
+  kind: "gear" | "weapon";
+  /** The row's {@link ItemInstance.instanceId} or {@link WeaponInstance.instanceId}. */
+  instanceId: string;
+  /** Gear: equipped. Weapon: readied (not stowed). */
+  on: boolean;
+  /**
+   * Display name at save time, used only to name the row when the id no
+   * longer matches anything (sold, removed). Never an item copy.
+   */
+  label?: string;
+}
+
+/**
+ * A named combination of equipment choices, saved from the Build tab and
+ * applied from Play. Applying patches only the equipped/readied flags of the
+ * rows whose `instanceId` still exists, so charges, quantities, enhancements
+ * and every other piece of item state stay put.
+ */
+export interface EquipmentSet {
+  id: string;
+  name: string;
+  entries: EquipmentSetEntry[];
+}
+
 /**
  * A piece of gear on the character. Magic/typed-modifier items reference
  * `RefData.items` by id (their `changes` feed the stacking engine when equipped).
@@ -3058,6 +3093,13 @@ export interface ActiveBuff {
 export interface ItemInstance {
   /** Stable identity for a Play-tab pin, stamped when first pinned. Never copied to a duplicate. */
   pinId?: string;
+  /**
+   * Stable identity for an equipment-set entry, stamped when the first set is
+   * saved. Never copied to a duplicate; a stacked add keeps the existing
+   * row's id. Absent until a set exists, so documents that never use sets
+   * carry no extra field.
+   */
+  instanceId?: string;
   /** Reference into RefData.items. Optional for purely mundane gear. */
   itemId?: string;
   /**
@@ -3089,10 +3131,10 @@ export interface ItemInstance {
    * below, which is the instance's own cap or, absent that, the linked
    * `RefData.items[itemId].uses.maxFormula`. Absent means 0 (full charges).
    * Deliberately NOT modeled as a generic `live.resources` pool keyed by a
-   * derived id: `ItemInstance`s live in an unordered array with no stable
-   * per-instance identity (the same item name can appear more than once, and
-   * removing an earlier entry shifts every later index), so a pool keyed by
-   * array position would silently misattribute charge state after any edit.
+   * derived id: `ItemInstance`s live in an unordered array (the same item name
+   * can appear more than once, and removing an earlier entry shifts every
+   * later index), so a pool keyed by array position would silently
+   * misattribute charge state after any edit.
    * Storing the count directly on the instance means it always travels with
    * the correct array element. Ignored for gear with no `itemId` or whose ref
    * carries no `uses`. Back-compat: absent entirely for documents predating
@@ -3210,6 +3252,17 @@ export interface WornArmor {
 export interface WeaponInstance {
   /** Stable identity for a Play-tab pin, stamped when first pinned. Never copied to a duplicate. */
   pinId?: string;
+  /**
+   * Stable identity for an equipment-set entry, stamped when the first set is
+   * saved. Never copied to a duplicate. Absent until a set exists.
+   */
+  instanceId?: string;
+  /**
+   * Carried but not ready: sheathed, slung or packed. Absent = readied. A
+   * stowed weapon keeps its row and its attack line (`sheet.attacks[i]` stays
+   * `build.weapons[i]`), but the sheet, print view and Pinned hide the line.
+   */
+  stowed?: boolean;
   /** Display name (e.g. "Longsword +1"). */
   name: string;
   /**
@@ -4327,6 +4380,11 @@ export interface ResolvedWeaponAttack {
   /** Weapon name (from WeaponInstance.name). */
   name: string;
   category: "melee" | "ranged";
+  /**
+   * Copied from `WeaponInstance.stowed`. The line is still computed (so
+   * `attacks[i]` stays aligned with `build.weapons[i]`); the UI hides it.
+   */
+  stowed?: boolean;
   /**
    * Total attack bonus with full provenance (BAB + ability + size + enh + modifiers).
    * `attack.iteratives`, when set, is this weapon's full attack sequence.

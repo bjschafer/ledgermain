@@ -12,6 +12,7 @@ import { CompanionPanel } from "./CompanionPanel.js";
 import { ConditionsPanel } from "./ConditionsPanel.js";
 import { DeedsPanel } from "./DeedsPanel.js";
 import { EidolonPanel } from "./EidolonPanel.js";
+import { EquipmentPanel } from "./EquipmentPanel.js";
 import { FamiliarPanel } from "./FamiliarPanel.js";
 import { FeatsPanel } from "./FeatsPanel.js";
 import { HeroPointsPanel } from "./HeroPointsPanel.js";
@@ -80,6 +81,9 @@ export function Tracker(props: BuilderProps) {
           ? [{ id: "play-pinned", label: "Pinned", node: <PinnedPanel {...props} /> }]
           : []),
         { id: "play-hp", label: "Hit Points", node: <HpPanel {...props} /> },
+        ...(props.doc.build.equipmentSets?.length
+          ? [{ id: "play-equipment", label: "Equipment", node: <EquipmentPanel {...props} /> }]
+          : []),
         { id: "play-buffs", label: "Buffs", node: <BuffsPanel {...props} /> },
         { id: "play-conditions", label: "Conditions", node: <ConditionsPanel {...props} /> },
         ...(patron

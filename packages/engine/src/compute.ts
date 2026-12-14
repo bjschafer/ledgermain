@@ -1779,6 +1779,7 @@ function computeWeaponAttacks(
       ...(critThreat.widenedBy !== undefined ? { critWidenedBy: critThreat.widenedBy } : {}),
     };
     if (damageMode.current.nonlethal) result.nonlethal = true;
+    if (w.stowed) result.stowed = true;
     result.damageModeSwitch = {
       to: damageMode.flipped.nonlethal ? "nonlethal" : "lethal",
       penalty: damageMode.flipped.penalty,

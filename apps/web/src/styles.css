@@ -3469,6 +3469,24 @@ button.delta-line[aria-expanded="true"] .delta-label {
   cursor: pointer;
 }
 
+/* A weapon row's readied toggle: checked = shown on the sheet's attacks,
+   unchecked = stowed. The word stays beside it because a bare checkbox here
+   would read as "equipped" rather than "ready". */
+.gear-ready {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.gear-ready input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
 .gear-main {
   flex: 1 1 15rem;
   min-width: 0;
@@ -6412,6 +6430,83 @@ input[type="text"].saved-roll-name:focus {
   color: var(--ink);
 }
 
+/* ------------------------------------------------ equipment sets (#257) -- */
+
+/* Keep the menu inside the clipping header, including when the panel is collapsed. */
+.gear-sets {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.gear-sets .prep-recipes-menu {
+  position: static;
+  min-width: min(280px, 100%);
+  max-width: min(26rem, 100%);
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+  box-shadow: none;
+}
+
+.equip-set-inspect-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.equip-set-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.equip-set-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.equip-set-head .res-name {
+  font-size: 0.875rem;
+}
+
+.equip-set-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.equip-set-preview-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.equip-set-change {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.75rem;
+}
+
+.equip-set-change.is-skip > span:first-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.equip-set-conflict {
+  margin: 0;
+}
+
 .new-day-controls {
   display: inline-flex;
   gap: 4px;
@@ -7980,6 +8075,18 @@ button.prof-chip.damage-mode-chip {
    the tighter tablet/desktop density) the controls used during at-the-table
    play grow to a comfortable ~44px tap target. Desktop/iPad are untouched. */
 @media (max-width: 640px) {
+  /* The Sets trigger sits near the panel header's right edge on a phone, so
+     an anchored dropdown would run off one side. Let it take its own header
+     row and open in flow instead, full width. */
+  .gear-sets {
+    flex: 1 1 100%;
+  }
+
+  .gear-sets .prep-recipes-menu {
+    width: 100%;
+    max-width: none;
+  }
+
   .mode-tab {
     min-height: var(--tap-min);
     padding-inline: var(--space-2);

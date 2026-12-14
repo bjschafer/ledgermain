@@ -10,6 +10,7 @@ import {
   createEmptyDoc,
   setAbility,
   setClassLevel,
+  setWeaponStowed,
 } from "../src/model/doc.js";
 import {
   addSavedRoll,
@@ -116,6 +117,20 @@ describe("availableSavedRollSources()", () => {
       expect(sheet.skills[id as keyof typeof sheet.skills]!.usable).toBe(true);
     }
   });
+
+  it("leaves a stowed weapon out of the picker, and offers it again once readied", () => {
+    const stowed = setWeaponStowed(fresh(), 0, true);
+    const hidden = availableSavedRollSources(compute(stowed, ref));
+    expect(
+      hidden.some((o) => o.source.kind === "weapon" && o.source.weaponName === "Longsword"),
+    ).toBe(false);
+
+    const readied = setWeaponStowed(stowed, 0, false);
+    const shown = availableSavedRollSources(compute(readied, ref));
+    expect(
+      shown.some((o) => o.source.kind === "weapon" && o.source.weaponName === "Longsword"),
+    ).toBe(true);
+  });
 });
 
 describe("resolveSavedRoll()", () => {
@@ -153,6 +168,41 @@ describe("resolveSavedRoll()", () => {
     expect(resolved.missing).toBe(true);
     expect(resolved.display).toBe("—");
     expect(resolved.components).toEqual([]);
+  });
+
+  it("gives a stowed weapon's roll no numbers, distinct from a removed one", () => {
+    const roll = addSavedRoll(fresh(), { kind: "weapon", weaponName: "Longsword" }, "Longsword");
+    const stowed = setWeaponStowed(roll, 0, true);
+    const resolved = resolveSavedRoll(stowed.build.savedRolls![0]!, compute(stowed, ref));
+    expect(resolved.stowed).toBe(true);
+    expect(resolved.missing).toBe(false);
+    expect(resolved.display).toBe("—");
+    expect(resolved.formula).toBeUndefined();
+    expect(resolved.damage).toBeUndefined();
+    // The saved roll itself is untouched, so readying the weapon restores it.
+    expect(stowed.build.savedRolls).toHaveLength(1);
+    expect(
+      resolveSavedRoll(
+        stowed.build.savedRolls![0]!,
+        compute(setWeaponStowed(stowed, 0, false), ref),
+      ).stowed,
+    ).toBeUndefined();
+  });
+
+  it("does not swing a stowed off-hand weapon", () => {
+    let doc = addSavedRoll(fresh(), { kind: "melee" }, "Two weapons");
+    const id = doc.build.savedRolls![0]!.id;
+    doc = setSavedRollTwf(doc, id, { offHand: "light", offHandWeapon: "Longsword" });
+    doc = setWeaponStowed(doc, 0, true);
+
+    const resolved = resolveSavedRoll(doc.build.savedRolls![0]!, compute(doc, ref));
+    expect(resolved.offHandFormula).toBeUndefined();
+    expect(resolved.offHandDamage).toBeUndefined();
+    expect(resolved.notes).toContain('off-hand weapon "Longsword" is stowed');
+    const readied = setWeaponStowed(doc, 0, false);
+    const restored = resolveSavedRoll(readied.build.savedRolls![0]!, compute(readied, ref));
+    expect(restored.offHandFormula).toBeDefined();
+    expect(restored.offHandDamage?.display).toContain("1d8");
   });
 
   it("flags an unknown/removed skill id as missing", () => {

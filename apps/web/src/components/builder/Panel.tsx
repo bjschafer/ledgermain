@@ -75,7 +75,7 @@ export function Panel({
         // resolve to the nearest Element first.
         const node = e.target instanceof Element ? e.target : (e.target as Node).parentElement;
         const interactive = node?.closest(
-          "button, input, select, textarea, [role='button'], [contenteditable='true']",
+          "button, input, select, textarea, [role='button'], [contenteditable='true'], .prep-recipes-menu",
         );
         if (!interactive) toggle();
       }

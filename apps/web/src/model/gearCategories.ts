@@ -84,6 +84,23 @@ export interface IndexedGear {
 }
 
 /**
+ * The name a gear row displays: the player's own `name` wins over the vendored
+ * item or armor name, so renaming a linked item ("Wand of CLW (Sela's)") sticks.
+ */
+export function gearInstanceName(inst: ItemInstance, refData: RefData): string {
+  const itemDef = inst.itemId ? refData.items[inst.itemId] : undefined;
+  const armorRef = inst.armorId ? refData.armors[inst.armorId] : undefined;
+  return (
+    inst.name ??
+    itemDef?.name ??
+    armorRef?.name ??
+    (inst.armor
+      ? `${inst.armor.slot === "shield" ? "Shield" : "Armor"} (${inst.armor.ac} AC)`
+      : "Unknown item")
+  );
+}
+
+/**
  * Group `build.gear` into ordered, labeled sections, preserving add order
  * within each. Each item carries its original array index so the caller's
  * edit/remove/equip callbacks (which address gear by index) keep working

@@ -49,6 +49,7 @@ import {
   itemCreationFeatFor,
 } from "../../model/crafting.js";
 import {
+  gearInstanceName,
   gearItemSlot,
   gearSlotConflicts,
   groupGearByCategory,
@@ -79,6 +80,7 @@ import type { BuilderProps } from "./types.js";
 import { DeltaList, DeltaToggle, useDeltaPreview } from "./DeltaList.js";
 import { ArmorForm, BLANK_ARMOR, ENHANCEMENT_OPTIONS } from "./gear/ArmorForm.js";
 import { GearForm } from "./gear/GearForm.js";
+import { EquipmentSetsMenu } from "./EquipmentSetsMenu.js";
 
 /**
  * Compact "this item has effects the sheet can't apply" flag, shown when an
@@ -509,17 +511,10 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
    */
   function renderGearRow(inst: ItemInstance, i: number) {
     const itemDef = inst.itemId ? refData.items[inst.itemId] : undefined;
-    const armorRef = inst.armorId ? refData.armors[inst.armorId] : undefined;
     // A player-typed `name` wins over the vendored one — renaming a
     // RefData-linked item (e.g. "Wand of CLW (Sela's)") is part of the
     // "edit anything after creation" contract.
-    const displayName =
-      inst.name ??
-      itemDef?.name ??
-      armorRef?.name ??
-      (inst.armor
-        ? `${inst.armor.slot === "shield" ? "Shield" : "Armor"} (${inst.armor.ac} AC)`
-        : "Unknown item");
+    const displayName = gearInstanceName(inst, refData);
     const changes = itemDef?.changes ?? [];
     const notes = noteLines(itemDef?.contextNotes);
     const unitWeight = gearUnitWeight(inst, refData);
@@ -705,6 +700,7 @@ export function GearSection({ doc, sheet, refData, update }: BuilderProps) {
       icon={<BagIcon />}
       storageKey="panel:Gear"
       defaultCollapsed={false}
+      right={<EquipmentSetsMenu doc={doc} refData={refData} update={update} />}
     >
       {/* Wealth — always tracked, unlike encumbrance. */}
       <div className="wealth-row">
