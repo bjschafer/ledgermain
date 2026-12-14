@@ -201,6 +201,7 @@ export function CastGroupRow({
                 <span aria-hidden="true">{expanded ? "▾" : "▸"}</span>
               </button>
             )}
+            {spentOnly && !atWill && <span className="prep-spent-tag">cast</span>}
             {first.cost === 2 && <span className="prep-opposition-badge">costs 2 slots</span>}
             {applied.length > 0 && (
               <span className="prep-mm-badge" title="Metamagic applied">

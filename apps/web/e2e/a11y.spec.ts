@@ -62,3 +62,45 @@ for (const tab of ["Build", "Play", "Settings"] as const) {
     expect(report(violations)).toBe("");
   });
 }
+
+test("the resource description has a phone-sized target and opens from the keyboard", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (
+      message.type() === "error" &&
+      !/fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(message.text())
+    ) {
+      errors.push(message.text());
+    }
+  });
+  await gotoSample(page);
+  await page.setViewportSize({ width: 360, height: 844 });
+  await page.getByRole("tab", { name: "Play" }).click();
+  const resources = page.locator("#play-resources");
+  const collapsed = resources.locator('header[aria-expanded="false"]');
+  if (await collapsed.isVisible()) await collapsed.click();
+
+  const pool = resources.locator(".pool-row").filter({
+    has: page.getByRole("button", { name: "spend Channel Energy", exact: true }),
+  });
+  const details = pool.locator("details.spell-detail");
+  const disclosure = details.locator("summary").filter({ hasText: /^description$/i });
+  const prose = details.locator(".spell-detail-desc");
+  await expect(disclosure).toBeVisible();
+  const target = (await disclosure.boundingBox())!;
+  expect(target.width).toBeGreaterThanOrEqual(44);
+  expect(target.height).toBeGreaterThanOrEqual(44);
+
+  await disclosure.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(disclosure).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(prose).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(prose).not.toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -240,8 +240,12 @@ for (const { width, textSize } of [
       .first();
     await expect(row.getByRole("button", { name: "Cast on self: Divine Favor" })).toBeVisible();
     await row.getByRole("button", { name: "Cast Divine Favor" }).click();
+    const castStatus = row.locator(".prep-name-line").getByText("cast", { exact: true });
+    await expect(castStatus).toBeVisible();
     await audit("after cast");
     await row.getByRole("button", { name: "Recover Divine Favor" }).click();
+    await row.getByRole("button", { name: "Confirm recover Divine Favor" }).click();
+    await expect(castStatus).toHaveCount(0);
     await audit("after recover");
 
     // The Prepare view carries the per-instance rows and the pickers.

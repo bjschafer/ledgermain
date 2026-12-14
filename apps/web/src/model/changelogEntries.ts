@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-tracker-legibility",
+    date: "2026-12-13",
+    title: "Easier to read during play",
+    note: "Casting times, save alternatives, buff timers, and per-day limits are easier to read at a glance. Spent spells say they've been cast, and resource descriptions are easier to tap on a phone.",
+  },
+  {
     id: "2026-12-13-equipment-sets",
     date: "2026-12-13",
     title: "Equipment sets",
