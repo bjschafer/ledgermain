@@ -341,6 +341,12 @@ test("Δ previews a feat's sheet changes; cancel is inert and Add matches the pr
 
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
+  const taken = featRow(panel, page, "Toughness");
+  await expect(taken.locator(".delta")).toHaveCount(0);
+  await taken.getByRole("button", { name: "Preview removing Toughness" }).click();
+  await panel.getByRole("button", { name: "Choose feats" }).click();
+  await page.keyboard.press("Escape");
+  await expect(taken.locator(".delta")).toContainText("13 → 10");
   await expect(page.locator(".stat-hero-band .seal-foot")).toContainText("13 max");
 
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);

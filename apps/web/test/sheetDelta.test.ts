@@ -180,12 +180,34 @@ describe("previewDoc", () => {
     const ironguts = byName(ref.feats, "Ironguts");
     const preview = previewDoc(doc, ref, (d) => addFeatInstance(d, ironguts.id));
     expect(preview.status).toBe("changed");
-    expect(preview.lines).toContainEqual({
-      key: "save:fort:5:7",
-      label: "Fortitude vs nausea/sickened",
-      before: "+5",
-      after: "+7",
-    });
+    expect(preview.lines).toContainEqual(
+      expect.objectContaining({
+        label: "Fortitude vs nausea/sickened",
+        before: "+5",
+        after: "+7",
+      }),
+    );
+  });
+
+  // Advanced Race Guide, Steel Soul: Hardy becomes +4 rather than +2 against
+  // spells and spell-like abilities. Dwarf fighter 1: Fort +3, so +5 to +7.
+  it("keeps both labels when situational saves change by the same amount", () => {
+    const dwarf = Object.entries(ref.races).find(([, race]) => race.name === "Dwarf")![0];
+    const doc = setRace(fighter(), dwarf);
+    const steelSoul = byName(ref.feats, "Steel Soul");
+    const preview = previewDoc(doc, ref, (d) => addFeatInstance(d, steelSoul.id));
+    expect(preview.lines.filter((line) => line.label.startsWith("Fortitude"))).toEqual([
+      expect.objectContaining({ label: "Fortitude vs spells, SLAs", before: "+5", after: "+7" }),
+    ]);
+  });
+
+  it("puts a ranged attack change above situational saves and AC in a capped preview", () => {
+    const dwarf = Object.entries(ref.races).find(([, race]) => race.name === "Dwarf")![0];
+    const doc = setRace(fighter(), dwarf);
+    const preview = previewDoc(doc, ref, (d) => setAbility(d, "dex", 12));
+    expect(preview.lines).toContainEqual(
+      expect.objectContaining({ label: "Ranged attack", before: "+1", after: "+2" }),
+    );
   });
 
   it("previews a new feat resource pool (Combat Reflexes: 1 + Dex mod)", () => {

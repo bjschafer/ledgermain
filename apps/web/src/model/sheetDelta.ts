@@ -569,17 +569,18 @@ function conditionalLines(
       record(category, entry.total, entry.labels[i] ?? category, true);
     }
   }
-  const seen = new Set<string>();
-  for (const [, { before: bt, after: at, label }] of entries) {
+  const groups = new Map<string, { before: number; after: number; labels: Set<string> }>();
+  for (const { before: bt, after: at, label } of entries.values()) {
     if (bt === at) continue;
-    const key = `${keyPrefix}:${bt}:${at}`;
-    // All of one merged entry's categories share a key, so they print once
-    // under their entry's joined labels.
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const key = `${keyPrefix}:conditional:${bt}:${at}`;
+    const group = groups.get(key);
+    if (group) group.labels.add(label);
+    else groups.set(key, { before: bt, after: at, labels: new Set([label]) });
+  }
+  for (const [key, { before: bt, after: at, labels }] of groups) {
     lines.push({
       key,
-      label: `${statLabel} vs ${label}`,
+      label: `${statLabel} vs ${[...labels].join(", ")}`,
       before: format(bt),
       after: format(at),
     });

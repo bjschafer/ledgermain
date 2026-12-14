@@ -127,7 +127,7 @@ export function FeatsSection({ doc, sheet, refData, update }: BuilderProps) {
           refData={refData}
           update={update}
           onClose={() => {
-            fx.delta.close();
+            if (fx.delta.key && !fx.delta.key.startsWith("feat:panel:")) fx.delta.close();
             setManagerOpen(false);
           }}
         />
