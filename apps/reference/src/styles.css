@@ -400,6 +400,26 @@ code {
   font-size: 0.75rem;
 }
 
+.cr-row {
+  align-items: center;
+  gap: 10px;
+}
+
+.cr-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.cr-hint {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
 @media (max-width: 640px), (pointer: coarse) {
   .chip {
     justify-content: center;
@@ -1886,6 +1906,57 @@ code {
   line-height: 1.55;
 }
 
+/* ---------------------------------------------------------- related rules -- */
+
+.related-rules {
+  margin-top: 22px;
+}
+
+.related-rules-title {
+  margin: 0 0 4px;
+  font: 600 0.8125rem var(--body);
+  color: var(--ink);
+}
+
+.related-rules ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.related-rules li {
+  border-top: 1px solid var(--line);
+}
+
+.related-rules a {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 4px;
+}
+
+.related-rules-label {
+  font-size: 0.875rem;
+}
+
+.related-rules a:hover .related-rules-label {
+  text-decoration: underline;
+}
+
+.related-rules-target {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .related-rules a {
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
 /* --------------------------------------------------------- statblock adjust -- */
 
 /* The tracker's panel chrome: gold-tinted header band, 2px gold rule, quiet
@@ -2458,10 +2529,118 @@ code {
   border-top: 1px solid var(--line);
 }
 
+.summon-creature-panel {
+  scroll-margin-top: 8px;
+}
+
+.summon-creature-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
 .summon-creature-title {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
+}
+
+/* Focus lands here after a selection so screen readers announce the creature; the heading is not a control. */
+.summon-creature-title:focus {
+  outline: none;
+}
+
+.summon-change {
+  display: inline-block;
+  padding: 6px 12px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+.summon-change:hover {
+  text-decoration: none;
+}
+
+/* The row just closed with Change creature, so the list shows where the reader came from. */
+.summon-entry-link.is-previous,
+.summon-variant-link.is-previous {
+  border-color: var(--gold-dim);
+  border-style: dashed;
+}
+
+/* A folded editor whose summary line carries the current choices. */
+.summon-disclosure {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 4px 0;
+}
+
+.summon-disclosure + .summon-disclosure {
+  margin-top: -1px;
+}
+
+.summon-disclosure + :not(.summon-disclosure) {
+  margin-top: 12px;
+}
+
+.summon-disclosure > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+
+.summon-disclosure > summary::before {
+  content: "▸";
+  color: var(--faint);
+}
+
+.summon-disclosure[open] > summary::before {
+  content: "▾";
+}
+
+.summon-disclosure-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.summon-disclosure-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.summon-disclosure.is-unresolved .summon-disclosure-active {
+  color: var(--gold-2);
+}
+
+.summon-disclosure-aside {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.summon-disclosure-edit {
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 521px) {
+  .summon-disclosure-edit {
+    margin-left: auto;
+  }
+}
+
+.summon-disclosure[open] .summon-disclosure-edit {
+  display: none;
 }
 
 .summon-open-link {

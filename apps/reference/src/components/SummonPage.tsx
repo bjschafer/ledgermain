@@ -22,7 +22,7 @@
  */
 
 import type { Monster } from "@pf1/schema";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { loadEntry } from "../data/loader.js";
 import { recordSavedRecent } from "../hooks/useSaved.js";
@@ -36,6 +36,7 @@ import {
   type SummonRouteParams,
 } from "../hooks/useHashRoute.js";
 import { usePrintReturn } from "../hooks/usePrintReturn.js";
+import { focusListRow, useRevealCreature } from "../hooks/useSummonScroll.js";
 import { useTrackGroup } from "../hooks/useTrackState.js";
 import {
   AUGMENT_SUMMONING_SLUG,
@@ -63,6 +64,7 @@ import {
   type SummonSpell,
 } from "../model/summonLists.js";
 import { loadStoredFeats, saveStoredFeats } from "../model/summonFeatMemory.js";
+import { hasPrintReturn } from "../model/printReturn.js";
 import { savedSummonRef } from "../model/savedStore.js";
 import {
   collectionOriginState,
@@ -71,6 +73,11 @@ import {
 } from "../model/searchHistory.js";
 import { CollectionBackLink } from "./CollectionBackLink.js";
 import { originState, type SummonOrigin } from "../model/summonOrigin.js";
+import {
+  lowerTiersHolding,
+  summonScrollAction,
+  templateChoiceUnresolved,
+} from "../model/summonView.js";
 import type { RefIndex } from "../shared/indexCodec.js";
 import { AddToCollection } from "./AddToCollection.js";
 import { AdjustmentPicker } from "./AdjustPanel.js";
@@ -141,6 +148,8 @@ export function SummonPage({
   if (!route.level) return <SummonSpellLanding spell={route.spell} origin={origin} />;
   return (
     <SummonLevelPage
+      // A different spell or level starts a fresh page: no carried-over row marks or open tiers.
+      key={`${route.spell}-${route.level}`}
       index={index}
       spell={route.spell}
       level={route.level}
@@ -273,6 +282,38 @@ function SummonLevelPage({
   const superiorOn = featSet.has(SUPERIOR_SUMMONING_SLUG);
   const altLists = useMemo(() => activeSummonAltLists(spell, featSet), [spell, featSet]);
 
+  const creature = params.creature;
+  // A creature already in the URL on arrival (shared link, saved entry) is
+  // brought into view too, unless a print return is about to restore the scroll.
+  const [reveal, setReveal] = useState(
+    () =>
+      summonScrollAction(null, creature) === "reveal-creature" &&
+      !hasPrintReturn(window.location.hash),
+  );
+  const [previous, setPrevious] = useState<string | undefined>();
+  const [openTiers, setOpenTiers] = useState<ReadonlySet<number>>(
+    () => new Set(creature ? lowerTiersHolding(spell, level, creature, altLists) : []),
+  );
+  const shown = useRef(creature);
+  useLayoutEffect(() => {
+    const prev = shown.current;
+    if (prev === creature) return;
+    shown.current = creature;
+    const action = summonScrollAction(prev, creature);
+    if (action === "reveal-creature" && creature) {
+      setReveal(true);
+      setPrevious(undefined);
+      const tiers = lowerTiersHolding(spell, level, creature, altLists);
+      setOpenTiers((open) =>
+        tiers.every((t) => open.has(t)) ? open : new Set([...open, ...tiers]),
+      );
+    } else if (action === "restore-list" && prev) {
+      setReveal(false);
+      setPrevious(prev);
+      focusListRow(prev);
+    }
+  }, [creature, spell, level, altLists]);
+
   function navigate(patch: Partial<SummonRouteParams>): void {
     navigateHash(
       summonHref(spell, level, {
@@ -309,7 +350,8 @@ function SummonLevelPage({
 
   const entries = SUMMON_LISTS[spell][level] ?? [];
   const lowerLevels = Array.from({ length: level - 1 }, (_, i) => level - 1 - i);
-  const durationLine = params.cl ? `Duration: ${params.cl} rounds` : "1 round per caster level";
+  const rounds = params.cl ? `${params.cl} ${params.cl === 1 ? "round" : "rounds"}` : undefined;
+  const durationLine = rounds ? `Duration: ${rounds}` : "1 round per caster level";
   const creatureLabel = useMemo(
     () =>
       params.creature &&
@@ -337,6 +379,26 @@ function SummonLevelPage({
     saveLabel,
   );
 
+  const setup = (
+    <SummonSetup
+      spell={spell}
+      featSet={featSet}
+      cl={params.cl}
+      durationLine={durationLine}
+      onToggleFeat={toggleFeat}
+      onSetCl={(cl) => navigate({ cl })}
+    />
+  );
+  const setupActive = [...FEAT_OPTIONS[spell], ...LIST_OPTIONS]
+    .filter((opt) => featSet.has(opt.slug))
+    .map((opt) => opt.label);
+  const setupSummary = [
+    setupActive.length > 0 ? setupActive.join(", ") : "no feats",
+    rounds ? `CL ${params.cl} (${rounds})` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
     <div className="summon-page">
       {collectionOrigin ? (
@@ -359,53 +421,7 @@ function SummonLevelPage({
         </div>
       </div>
 
-      <div className="summon-feats adjust-picker-grid" role="group" aria-label="Feats">
-        {FEAT_OPTIONS[spell].map((opt) => {
-          const on = featSet.has(opt.slug);
-          return (
-            <label key={opt.slug} className={on ? "adjust-option is-on" : "adjust-option"}>
-              <input type="checkbox" checked={on} onChange={() => toggleFeat(opt.slug)} />
-              <span className="adjust-option-box" aria-hidden="true" />
-              <span className="adjust-option-label">{opt.label}</span>
-            </label>
-          );
-        })}
-      </div>
-
-      <div className="summon-feats adjust-picker-grid" role="group" aria-label="Lists">
-        {LIST_OPTIONS.map((opt) => {
-          const on = featSet.has(opt.slug);
-          return (
-            <label key={opt.slug} className={on ? "adjust-option is-on" : "adjust-option"}>
-              <input type="checkbox" checked={on} onChange={() => toggleFeat(opt.slug)} />
-              <span className="adjust-option-box" aria-hidden="true" />
-              <span className="adjust-option-label">{opt.label}</span>
-            </label>
-          );
-        })}
-      </div>
-
-      <label className="cl-input">
-        CL
-        <input
-          type="number"
-          min={1}
-          max={40}
-          value={params.cl ?? ""}
-          onChange={(e) => {
-            const raw = e.target.value;
-            if (raw === "") {
-              navigate({ cl: undefined });
-              return;
-            }
-            const n = Number.parseInt(raw, 10);
-            navigate({ cl: Number.isFinite(n) ? Math.max(1, Math.min(40, n)) : undefined });
-          }}
-        />
-        <span className="cl-hint">caster level (optional), sets the duration below</span>
-      </label>
-
-      <p className="summon-duration">{durationLine}</p>
+      {!creature && setup}
 
       <p className="summon-count-rules">
         This level: {SUMMON_COUNTS.sameLevel}. One level lower: {SUMMON_COUNTS.oneLower} of the same
@@ -437,7 +453,8 @@ function SummonLevelPage({
         entries={entries}
         altLists={altLists}
         hrefFor={hrefFor}
-        selectedId={params.creature}
+        selectedId={creature}
+        previousId={previous}
       />
 
       {lowerLevels.map((lvl) => {
@@ -447,7 +464,21 @@ function SummonLevelPage({
             ? `${SUMMON_COUNTS.oneLower} of the same kind`
             : `${SUMMON_COUNTS.twoOrMoreLower} of the same kind`;
         return (
-          <details key={lvl} className="summon-lower-level">
+          <details
+            key={lvl}
+            className="summon-lower-level"
+            open={openTiers.has(lvl)}
+            onToggle={(e) => {
+              const isOpen = e.currentTarget.open;
+              setOpenTiers((open) => {
+                if (open.has(lvl) === isOpen) return open;
+                const next = new Set(open);
+                if (isOpen) next.add(lvl);
+                else next.delete(lvl);
+                return next;
+              });
+            }}
+          >
             <summary>
               {SUMMON_SPELL_LABEL[spell]} {romanLevel(lvl)} list ({countLabel})
             </summary>
@@ -456,30 +487,129 @@ function SummonLevelPage({
               entries={SUMMON_LISTS[spell][lvl] ?? []}
               altLists={altLists}
               hrefFor={hrefFor}
-              selectedId={params.creature}
+              selectedId={creature}
+              previousId={previous}
             />
           </details>
         );
       })}
 
-      {params.creature && (
+      {creature && (
         <SummonCreaturePanel
           // Keyed so per-creature tracker state resets when the selection changes.
-          key={params.creature}
+          key={creature}
           index={index}
           spell={spell}
           uptoLevel={level}
-          creatureId={params.creature}
+          creatureId={creature}
+          label={creatureLabel || creature}
           templateKey={params.template}
           featSet={featSet}
           altLists={altLists}
           evo={params.evo}
           cl={params.cl}
+          reveal={reveal}
+          changeHref={summonHref(spell, level, {
+            feats,
+            template: params.template,
+            cl: params.cl,
+            evo: params.evo,
+          })}
+          setup={setup}
+          setupSummary={setupSummary}
           onSetTemplate={(key) => navigate({ template: key })}
           onSetEvo={(slugs) => navigate({ evo: slugs })}
         />
       )}
     </div>
+  );
+}
+
+/** Feat toggles, the alternative-list switch and caster level: everything that shapes the lists and the result but is not a creature. */
+function SummonSetup({
+  spell,
+  featSet,
+  cl,
+  durationLine,
+  onToggleFeat,
+  onSetCl,
+}: {
+  spell: SummonSpell;
+  featSet: ReadonlySet<string>;
+  cl: number | undefined;
+  durationLine: string;
+  onToggleFeat: (slug: string) => void;
+  onSetCl: (cl: number | undefined) => void;
+}) {
+  const group = (label: string, options: readonly FeatOption[]) => (
+    <div className="summon-feats adjust-picker-grid" role="group" aria-label={label}>
+      {options.map((opt) => {
+        const on = featSet.has(opt.slug);
+        return (
+          <label key={opt.slug} className={on ? "adjust-option is-on" : "adjust-option"}>
+            <input type="checkbox" checked={on} onChange={() => onToggleFeat(opt.slug)} />
+            <span className="adjust-option-box" aria-hidden="true" />
+            <span className="adjust-option-label">{opt.label}</span>
+          </label>
+        );
+      })}
+    </div>
+  );
+  return (
+    <>
+      {group("Feats", FEAT_OPTIONS[spell])}
+      {group("Lists", LIST_OPTIONS)}
+
+      <label className="cl-input">
+        CL
+        <input
+          type="number"
+          min={1}
+          max={40}
+          value={cl ?? ""}
+          onChange={(e) => {
+            const raw = e.target.value;
+            if (raw === "") {
+              onSetCl(undefined);
+              return;
+            }
+            const n = Number.parseInt(raw, 10);
+            onSetCl(Number.isFinite(n) ? Math.max(1, Math.min(40, n)) : undefined);
+          }}
+        />
+        <span className="cl-hint">caster level (optional), sets the duration below</span>
+      </label>
+
+      <p className="summon-duration">{durationLine}</p>
+    </>
+  );
+}
+
+/**
+ * A folded editor with its current choices on the summary line. Open state is
+ * the reader's: edits inside never close it, and re-renders never reset it.
+ */
+function Disclosure({
+  className,
+  initiallyOpen,
+  summary,
+  children,
+}: {
+  className: string;
+  initiallyOpen: boolean;
+  summary: ReactNode;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return (
+    <details
+      className={`summon-disclosure ${className}`}
+      open={open}
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>{summary}</summary>
+      {children}
+    </details>
   );
 }
 
@@ -490,16 +620,23 @@ function SummonLevelLists({
   altLists,
   hrefFor,
   selectedId,
+  previousId,
 }: {
   level: number;
   entries: readonly SummonListEntry[];
   altLists: readonly SummonAltList[];
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
+  previousId: string | undefined;
 }) {
   return (
     <>
-      <SummonEntryList entries={entries} hrefFor={hrefFor} selectedId={selectedId} />
+      <SummonEntryList
+        entries={entries}
+        hrefFor={hrefFor}
+        selectedId={selectedId}
+        previousId={previousId}
+      />
       {altLists.map((key) => {
         const def = SUMMON_ALT_LISTS[key];
         const rows = def.levels[level] ?? [];
@@ -509,7 +646,12 @@ function SummonLevelLists({
               {def.label} {romanLevel(level)}
               <span className="summon-alt-source">{def.source}</span>
             </h4>
-            <SummonEntryList entries={rows} hrefFor={hrefFor} selectedId={selectedId} />
+            <SummonEntryList
+              entries={rows}
+              hrefFor={hrefFor}
+              selectedId={selectedId}
+              previousId={previousId}
+            />
           </section>
         );
       })}
@@ -521,30 +663,45 @@ function SummonEntryList({
   entries,
   hrefFor,
   selectedId,
+  previousId,
 }: {
   entries: readonly SummonListEntry[];
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
+  previousId: string | undefined;
 }) {
   return (
     <ul className="summon-entry-list">
       {entries.map((entry, i) => (
         <li key={`${entry.label}-${i}`}>
-          <SummonEntryRow entry={entry} hrefFor={hrefFor} selectedId={selectedId} />
+          <SummonEntryRow
+            entry={entry}
+            hrefFor={hrefFor}
+            selectedId={selectedId}
+            previousId={previousId}
+          />
         </li>
       ))}
     </ul>
   );
 }
 
+/** `is-selected` for the open creature, `is-previous` for the one just closed with Change creature. */
+function rowMark(id: string, selectedId: string | undefined, previousId: string | undefined) {
+  if (selectedId === id) return " is-selected";
+  return previousId === id ? " is-previous" : "";
+}
+
 function SummonEntryRow({
   entry,
   hrefFor,
   selectedId,
+  previousId,
 }: {
   entry: SummonListEntry;
   hrefFor: (id: string) => string;
   selectedId: string | undefined;
+  previousId: string | undefined;
 }) {
   if (entry.variants && entry.variants.length > 0) {
     return (
@@ -555,8 +712,10 @@ function SummonEntryRow({
           {entry.variants.map((v) => (
             <a
               key={v.monsterId}
-              className={`summon-variant-link${selectedId === v.monsterId ? " is-selected" : ""}`}
+              className={`summon-variant-link${rowMark(v.monsterId, selectedId, previousId)}`}
               href={hrefFor(v.monsterId)}
+              data-creature={v.monsterId}
+              aria-current={selectedId === v.monsterId ? "true" : undefined}
             >
               {v.label}
             </a>
@@ -570,8 +729,10 @@ function SummonEntryRow({
     const id = entry.monsterId;
     return (
       <a
-        className={`summon-entry-link${selectedId === id ? " is-selected" : ""}`}
+        className={`summon-entry-link${rowMark(id, selectedId, previousId)}`}
         href={hrefFor(id)}
+        data-creature={id}
+        aria-current={selectedId === id ? "true" : undefined}
       >
         <span className="summon-entry-label">{entry.label}</span>
         {entry.note && <span className="summon-entry-note">{entry.note}</span>}
@@ -601,11 +762,16 @@ function SummonCreaturePanel({
   spell,
   uptoLevel,
   creatureId,
+  label,
   templateKey,
   featSet,
   altLists,
   evo,
   cl,
+  reveal,
+  changeHref,
+  setup,
+  setupSummary,
   onSetTemplate,
   onSetEvo,
 }: {
@@ -613,16 +779,26 @@ function SummonCreaturePanel({
   spell: SummonSpell;
   uptoLevel: number;
   creatureId: string;
+  /** The index's name for the creature, shown until its statblock loads. */
+  label: string;
   templateKey: string | undefined;
   featSet: ReadonlySet<string>;
   altLists: readonly SummonAltList[];
   evo: readonly string[];
   cl: number | undefined;
+  /** Bring this panel into view and focus it once it loads. */
+  reveal: boolean;
+  /** The same spell, level and setup with no creature chosen. */
+  changeHref: string;
+  setup: ReactNode;
+  setupSummary: string;
   onSetTemplate: (key: string | undefined) => void;
   onSetEvo: (slugs: string[]) => void;
 }) {
   const [state, setState] = useState<CreatureState>({ status: "loading" });
   const recorded = useRef(false);
+  const panelRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const group = useTrackGroup(creatureId);
   const track = group.states[group.activeIndex] ?? group.states[0]!;
 
@@ -644,6 +820,7 @@ function SummonCreaturePanel({
     };
   }, [index, creatureId]);
   usePrintReturn(state.status === "ready", window.location.hash);
+  useRevealCreature(reveal, state.status, panelRef, headingRef);
 
   // A summon recent is a creature that actually opened, with the configuration
   // that opened it. Toggling a template or feat on the same creature is not a
@@ -689,108 +866,173 @@ function SummonCreaturePanel({
     [state, spell, uptoLevel, creatureId, featSet, altLists, templateKey, evo, track.conditions],
   );
 
-  if (state.status === "loading") return <p className="notice">Loading…</p>;
-  if (state.status === "missing") {
-    return (
-      <p className="notice is-error">
-        No monster with id <code>{creatureId}</code>.
-      </p>
-    );
-  }
-  if (state.status === "error") {
-    return <p className="notice is-error">Could not load that creature: {state.message}</p>;
-  }
-  if (!worksheet) return null;
-
-  const entry = worksheet.found?.entry;
-  const result = worksheet.result;
-  const {
-    found,
-    forcedTemplate,
-    templateOptions,
-    disabledTemplates,
-    pickedTemplate,
-    attacksAllowed,
-  } = worksheet;
+  const entry = worksheet?.found?.entry;
+  const found = worksheet?.found;
+  const forcedTemplate = worksheet?.forcedTemplate;
+  const templateOptions = worksheet?.templateOptions ?? [];
+  const disabledTemplates = worksheet?.disabledTemplates;
+  const pickedTemplate = worksheet?.pickedTemplate;
+  const templateUnresolved = templateChoiceUnresolved({
+    templated: entry?.templated === true,
+    forced: forcedTemplate !== undefined,
+    picked: pickedTemplate !== undefined,
+    optionCount: templateOptions.length,
+  });
 
   return (
-    <section className="summon-creature-panel">
-      <h3 className="summon-creature-title">
-        {state.monster.name}
-        {entry?.note && <span className="summon-entry-note"> · {entry.note}</span>}
-      </h3>
-      <a className="summon-open-link" href={detailHref("monsters", creatureId)}>
-        Open in the bestiary
-      </a>
-      <PrintLink
-        href={printHref({
-          kind: "summon",
-          spell,
-          level: uptoLevel,
-          creature: creatureId,
-          feats: [...featSet],
-          template: templateKey,
-          cl,
-          evo,
-        })}
-      />
+    <section ref={panelRef} className="summon-creature-panel">
+      <div className="summon-creature-head">
+        <h3 ref={headingRef} tabIndex={-1} className="summon-creature-title">
+          {state.status === "ready" ? state.monster.name : label}
+          {entry?.note && <span className="summon-entry-note"> · {entry.note}</span>}
+        </h3>
+        <a className="btn-ghost summon-change" href={changeHref}>
+          Change creature
+        </a>
+      </div>
 
-      {forcedTemplate && found && found.list !== "standard" && (
-        <p className="summon-template-footnote">
-          Printed on the {SUMMON_ALT_LISTS[found.list].label} list as a{" "}
-          {forcedTemplate.label.toLowerCase()}; the template is applied.
+      {state.status === "loading" && <p className="notice">Loading…</p>}
+      {state.status === "missing" && (
+        <p className="notice is-error">
+          No monster with id <code>{creatureId}</code>.
         </p>
       )}
+      {state.status === "error" && (
+        <p className="notice is-error">Could not load that creature: {state.message}</p>
+      )}
 
-      {templateOptions.length > 0 && (
+      {worksheet && (
         <>
-          <AdjustmentPicker
-            options={templateOptions}
-            selected={pickedTemplate ? new Set([pickedTemplate.key]) : new Set()}
-            onToggle={(key) => onSetTemplate(templateKey === key ? undefined : key)}
-            title="Template"
-            hint="pick one"
-            disabled={disabledTemplates}
+          <a className="summon-open-link" href={detailHref("monsters", creatureId)}>
+            Open in the bestiary
+          </a>
+          <PrintLink
+            href={printHref({
+              kind: "summon",
+              spell,
+              level: uptoLevel,
+              creature: creatureId,
+              feats: [...featSet],
+              template: templateKey,
+              cl,
+              evo,
+            })}
           />
-          {entry?.templated && (
-            <p className="summon-template-footnote">
-              Core Rulebook table footnote: summoned with the celestial template if you are good, or
-              the fiendish template if you are evil. If you are neutral, you may choose either.
-              {found?.list.startsWith("ap-") &&
-                " The Adventure Path compilation reads the asterisk as celestial if good, entropic if chaotic, fiendish if evil, resolute if lawful."}
-              {neutralOn &&
-                " Summon Neutral Monster: counterpoised may stand in for either, with +2 on Will."}
-              {versatileSmOn &&
-                " Versatile Summon Monster: an aerial, aqueous, chthonic, dark, fiery, or primordial creature instead (you chose two of these when you took the feat)."}
-            </p>
-          )}
-          {versatileSnaOn && (
-            <p className="summon-template-footnote">
-              Versatile Summon Nature's Ally: an animal, humanoid, or vermin can take one of these
-              templates instead of the Augment Summoning benefit. Several creatures from one casting
-              all take the same template.
-            </p>
-          )}
         </>
       )}
 
-      {evolvedOn && (
-        <EvolutionPicker
-          selected={evo}
-          attacksAllowed={attacksAllowed}
-          onToggle={(slug) =>
-            onSetEvo(evo.includes(slug) ? evo.filter((s) => s !== slug) : [...evo, slug])
-          }
-        />
+      <Disclosure
+        className="summon-setup"
+        initiallyOpen={false}
+        summary={
+          <>
+            <span className="summon-disclosure-label">Feats and caster level</span>
+            <span className="summon-disclosure-active">{setupSummary}</span>
+            <span className="summon-disclosure-edit">edit</span>
+          </>
+        }
+      >
+        {setup}
+      </Disclosure>
+
+      {worksheet && (
+        <>
+          {forcedTemplate && found && found.list !== "standard" && (
+            <p className="summon-template-footnote">
+              Printed on the {SUMMON_ALT_LISTS[found.list].label} list as a{" "}
+              {forcedTemplate.label.toLowerCase()}; the template is applied.
+            </p>
+          )}
+
+          {templateOptions.length > 0 && (
+            <Disclosure
+              className={templateUnresolved ? "summon-template is-unresolved" : "summon-template"}
+              initiallyOpen={templateUnresolved}
+              summary={
+                <>
+                  <span className="summon-disclosure-label">Template</span>
+                  <span className="summon-disclosure-active">
+                    {pickedTemplate
+                      ? pickedTemplate.label
+                      : templateUnresolved
+                        ? "choose one"
+                        : "none"}
+                  </span>
+                  {disabledTemplates && disabledTemplates.size > 0 && (
+                    <span className="summon-disclosure-aside">
+                      {disabledTemplates.size} not available for this creature
+                    </span>
+                  )}
+                  <span className="summon-disclosure-edit">edit</span>
+                </>
+              }
+            >
+              <AdjustmentPicker
+                options={templateOptions}
+                selected={pickedTemplate ? new Set([pickedTemplate.key]) : new Set()}
+                onToggle={(key) => onSetTemplate(templateKey === key ? undefined : key)}
+                disabled={disabledTemplates}
+              />
+              {entry?.templated && (
+                <p className="summon-template-footnote">
+                  Core Rulebook table footnote: summoned with the celestial template if you are
+                  good, or the fiendish template if you are evil. If you are neutral, you may choose
+                  either.
+                  {found?.list.startsWith("ap-") &&
+                    " The Adventure Path compilation reads the asterisk as celestial if good, entropic if chaotic, fiendish if evil, resolute if lawful."}
+                  {neutralOn &&
+                    " Summon Neutral Monster: counterpoised may stand in for either, with +2 on Will."}
+                  {versatileSmOn &&
+                    " Versatile Summon Monster: an aerial, aqueous, chthonic, dark, fiery, or primordial creature instead (you chose two of these when you took the feat)."}
+                </p>
+              )}
+              {versatileSnaOn && (
+                <p className="summon-template-footnote">
+                  Versatile Summon Nature's Ally: an animal, humanoid, or vermin can take one of
+                  these templates instead of the Augment Summoning benefit. Several creatures from
+                  one casting all take the same template.
+                </p>
+              )}
+            </Disclosure>
+          )}
+
+          {evolvedOn && (
+            <Disclosure
+              className="summon-evolution"
+              initiallyOpen={evo.length === 0}
+              summary={
+                <>
+                  <span className="summon-disclosure-label">Evolution</span>
+                  <span className="summon-disclosure-active">
+                    {evo.length > 0
+                      ? evo
+                          .map((slug) => EVOLUTIONS.find((e) => e.slug === slug)?.name ?? slug)
+                          .join(", ")
+                      : "choose one per feat"}
+                  </span>
+                  <span className="summon-disclosure-edit">edit</span>
+                </>
+              }
+            >
+              <EvolutionPicker
+                selected={evo}
+                attacksAllowed={worksheet.attacksAllowed}
+                onToggle={(slug) =>
+                  onSetEvo(evo.includes(slug) ? evo.filter((s) => s !== slug) : [...evo, slug])
+                }
+              />
+            </Disclosure>
+          )}
+
+          <TrackPanel monster={worksheet.result.monster} group={group} />
+
+          <MonsterView
+            monster={worksheet.result.monster}
+            appliedLabels={worksheet.appliedLabels}
+            notes={[...worksheet.result.notes, ...worksheet.notes]}
+          />
+        </>
       )}
-
-      <TrackPanel monster={result.monster} group={group} />
-
-      <MonsterView
-        monster={result.monster}
-        appliedLabels={worksheet.appliedLabels}
-        notes={[...result.notes, ...worksheet.notes]}
-      />
     </section>
   );
 }

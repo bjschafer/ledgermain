@@ -311,6 +311,20 @@ describe("search route", () => {
         facets: { ...EMPTY_FACETS, feats: { type: "Item Creation" } },
       },
       {
+        query: "undead",
+        collection: "monsters" as const,
+        facets: {
+          ...EMPTY_FACETS,
+          monsters: {
+            crMin: "1/3",
+            crMax: "10",
+            type: "undead",
+            size: "Medium",
+            environment: "forest",
+          } as const,
+        },
+      },
+      {
         query: "#/summon?x=1",
         collection: "class-options" as const,
         facets: { ...EMPTY_FACETS, "class-options": { kind: "Rage Power" } },

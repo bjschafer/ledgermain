@@ -9,6 +9,13 @@ import {
   type RefIndex,
 } from "../src/shared/indexCodec.js";
 import { spellFacetMatches, spellSearchBits } from "../src/shared/spellFacets.js";
+import {
+  monsterCreatureType,
+  monsterCrUnits,
+  monsterEnvironmentTerms,
+  monsterSearchBits,
+  monsterSize,
+} from "../src/shared/monsterFacets.js";
 import { EMPTY_FACETS } from "../src/model/searchFacets.js";
 
 const META = {
@@ -188,5 +195,79 @@ describe("encodeIndex / decodeIndex", () => {
 
   it("handles an empty index", () => {
     expect(decodeIndex(encodeIndex(index([]))).entries).toEqual([]);
+  });
+});
+
+describe("monster row metadata", () => {
+  const monster = (patch: Parameters<typeof monsterSearchBits>[0]): IndexEntry => ({
+    id: "m",
+    name: "M",
+    collection: "monsters",
+    facet: "CR 1/3 · Medium undead",
+    level: -1,
+    monsterBits: monsterSearchBits(patch),
+  });
+
+  it("round-trips CR, type, size and terrain through the wire", () => {
+    const row = monster({
+      cr: "1/3",
+      creatureType: "undead",
+      size: "Medium",
+      environment: "temperate forests or plains",
+    });
+    const [decoded] = decodeIndex(encodeIndex(index([row]))).entries;
+    expect(decoded?.monsterBits).toBe(row.monsterBits);
+    const bits = decoded?.monsterBits ?? 0;
+    expect(monsterCrUnits(bits)).toBe(8);
+    expect(monsterCreatureType(bits)).toBe("undead");
+    expect(monsterSize(bits)).toBe("Medium");
+    expect(monsterEnvironmentTerms(bits)).toEqual(["forest", "plains"]);
+  });
+
+  it("keeps a third below a half and two below ten", () => {
+    expect(monsterCrUnits(monsterSearchBits({ cr: "1/3" }))).toBe(8);
+    expect(monsterCrUnits(monsterSearchBits({ cr: "1/2" }))).toBe(12);
+    expect(monsterCrUnits(monsterSearchBits({ cr: "2" }))).toBe(48);
+    expect(monsterCrUnits(monsterSearchBits({ cr: "10" }))).toBe(240);
+  });
+
+  it("records nothing for a statblock with no CR, type, size or environment", () => {
+    const row = monster({ cr: "" });
+    expect(row.monsterBits).toBe(0);
+    const encoded = encodeIndex(index([row]));
+    expect(encoded.rowMeta).toEqual([]);
+    expect(encoded.metaRuns).toEqual([0, 1]);
+    expect(decodeIndex(encoded).entries[0]?.monsterBits).toBeUndefined();
+  });
+
+  it("refuses a CR the wire format cannot name", () => {
+    expect(() => monsterSearchBits({ cr: "1/16" })).toThrow("1/16");
+  });
+
+  it("refuses CR text that also prints a mythic rank", () => {
+    expect(() => monsterSearchBits({ cr: "10/MR 4" })).toThrow("10/MR 4");
+  });
+
+  it("reads 'any' as anywhere only when no terrain follows it", () => {
+    const terms = (environment: string) =>
+      monsterEnvironmentTerms(monsterSearchBits({ cr: "1", environment }));
+    expect(terms("any underground")).toEqual(["underground"]);
+    expect(terms("any cold or temperate forests")).toEqual(["forest"]);
+    expect(terms("any (the Abyss)")).toEqual(["any"]);
+    expect(terms("any land (usually jungles or underground)")).toEqual([
+      "any",
+      "jungle",
+      "underground",
+    ]);
+  });
+
+  it("ignores place names, exceptions and negated climates", () => {
+    const terms = (environment: string) =>
+      monsterEnvironmentTerms(monsterSearchBits({ cr: "1", environment }));
+    expect(terms("any underground (except water)")).toEqual(["underground"]);
+    expect(terms("any non-cold underground")).toEqual(["underground"]);
+    expect(terms("any (Plane of Water)")).toEqual(["any"]);
+    expect(terms("any (ruins or graveyards)")).toEqual(["any"]);
+    expect(terms("tropical jungles (Mediogalti Island)")).toEqual(["jungle"]);
   });
 });

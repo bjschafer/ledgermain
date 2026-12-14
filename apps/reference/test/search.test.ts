@@ -21,7 +21,9 @@ import {
   type SpellFacets,
 } from "../src/model/searchFacets.js";
 import type { ClassLevel, IndexEntry } from "../src/shared/indexCodec.js";
+import { monsterSearchBits, type MonsterFacets } from "../src/shared/monsterFacets.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
+import { parseSearchQuery, searchHref } from "../src/model/searchUrl.js";
 
 function spell(name: string, level: number): IndexEntry {
   return {
@@ -796,5 +798,204 @@ describe("explainEmptyResults near names", () => {
     expect(empty.kind).toBe("miss");
     expect(empty.suggestion).toBeNull();
     expect(empty.hint).not.toBeNull();
+  });
+});
+
+function monster(
+  name: string,
+  cr: string,
+  facts: { creatureType?: string; size?: string; environment?: string } = {},
+): IndexEntry {
+  return {
+    id: name.toLowerCase().replace(/\W+/g, "-"),
+    name,
+    collection: "monsters",
+    facet: "",
+    level: -1,
+    monsterBits: monsterSearchBits({ cr, ...facts }),
+  };
+}
+
+const MONSTERS: IndexEntry[] = [
+  monster("Goblin", "1/3", {
+    creatureType: "humanoid",
+    size: "Small",
+    environment: "temperate forests or plains",
+  }),
+  monster("Badger", "1/2", {
+    creatureType: "animal",
+    size: "Small",
+    environment: "temperate forests",
+  }),
+  monster("Giant Ant", "2", { creatureType: "vermin", size: "Medium", environment: "any" }),
+  monster("Draugr Captain", "3"),
+  monster("Mummy", "5", { creatureType: "undead", size: "Medium", environment: "any" }),
+  monster("Adlet", "10", {
+    creatureType: "humanoid",
+    size: "Medium",
+    environment: "cold plains, hills, or mountains",
+  }),
+  monster("Baba Yaga", "30", { creatureType: "humanoid", size: "Medium" }),
+  monster("Animated Bramble", "-"),
+  feat("Power Attack"),
+];
+
+const monstersWith = (patch: Partial<MonsterFacets>): SearchFilter => ({
+  ...EMPTY_FILTER,
+  collection: "monsters",
+  facets: { ...EMPTY_FACETS, monsters: { ...EMPTY_FACETS.monsters, ...patch } },
+});
+
+const monsterNames = (patch: Partial<MonsterFacets>): string[] =>
+  searchIndex(MONSTERS, monstersWith(patch), 50).entries.map((e) => e.name);
+
+describe("monster facets", () => {
+  it("matches an exact CR, including a fraction below one", () => {
+    expect(monsterNames({ crMin: "5", crMax: "5", type: "undead" })).toEqual(["Mummy"]);
+    expect(monsterNames({ crMin: "1/3", crMax: "1/3" })).toEqual(["Goblin"]);
+    expect(monsterNames({ crMin: "1/2", crMax: "1/2" })).toEqual(["Badger"]);
+  });
+
+  it("combines the name with the structured filters", () => {
+    const undeadAtFive = {
+      ...monstersWith({ crMin: "5", crMax: "5", type: "undead" }),
+      query: "mummy",
+    };
+    expect(searchIndex(MONSTERS, undeadAtFive, 50).entries.map((e) => e.name)).toEqual(["Mummy"]);
+    expect(searchIndex(MONSTERS, { ...undeadAtFive, query: "goblin" }, 50).total).toBe(0);
+  });
+
+  it("compares CR numerically rather than as text", () => {
+    expect(monsterNames({ crMin: "2", crMax: "2" })).toEqual(["Giant Ant"]);
+    expect(monsterNames({ crMin: "10", crMax: "10" })).toEqual(["Adlet"]);
+    expect(monsterNames({ crMin: "2", crMax: "10" })).toEqual([
+      "Giant Ant",
+      "Draugr Captain",
+      "Mummy",
+      "Adlet",
+    ]);
+  });
+
+  it("leaves either bound open", () => {
+    expect(monsterNames({ crMin: "5" })).toEqual(["Mummy", "Adlet", "Baba Yaga"]);
+    expect(monsterNames({ crMax: "1/2" })).toEqual(["Goblin", "Badger"]);
+  });
+
+  it("matches compound environments on every terrain they name", () => {
+    expect(monsterNames({ environment: "forest" })).toEqual(["Goblin", "Badger"]);
+    expect(monsterNames({ environment: "plains" })).toEqual(["Goblin", "Adlet"]);
+    expect(monsterNames({ environment: "mountains" })).toEqual(["Adlet"]);
+  });
+
+  it("keeps any distinct from a missing environment", () => {
+    expect(monsterNames({ environment: "any" })).toEqual(["Giant Ant", "Mummy"]);
+    expect(monsterNames({ environment: "forest" })).not.toContain("Baba Yaga");
+    expect(monsterNames({ environment: "forest" })).not.toContain("Draugr Captain");
+  });
+
+  it("never matches a specific filter on a field the statblock leaves blank", () => {
+    expect(monsterNames({ type: "undead" })).toEqual(["Mummy"]);
+    expect(monsterNames({ size: "Medium" })).not.toContain("Draugr Captain");
+    expect(monsterNames({ crMin: "3", crMax: "3" })).toEqual(["Draugr Captain"]);
+  });
+
+  it("sorts by CR, with an unrecorded CR last", () => {
+    expect(monsterNames({})).toEqual([
+      "Goblin",
+      "Badger",
+      "Giant Ant",
+      "Draugr Captain",
+      "Mummy",
+      "Adlet",
+      "Baba Yaga",
+      "Animated Bramble",
+    ]);
+  });
+
+  it("ignores monster facets while another collection is selected", () => {
+    expect(
+      searchIndex(
+        MONSTERS,
+        { ...monstersWith({ type: "undead" }), collection: "feats" },
+        50,
+      ).entries.map((e) => e.name),
+    ).toEqual(["Power Attack"]);
+  });
+
+  it("clears monster facets on leaving Monsters and keeps them while staying", () => {
+    const selection = {
+      crMin: "1/3",
+      crMax: "10",
+      type: "undead",
+      size: "Medium",
+      environment: "forest",
+    } as const;
+    const state = monstersWith(selection).facets;
+    expect(keepFacets(state, "monsters").monsters).toEqual(selection);
+    expect(keepFacets(keepFacets(state, "feats"), "monsters").monsters).toEqual(
+      EMPTY_FACETS.monsters,
+    );
+    expect(keepFacets(state, null).monsters).toEqual(EMPTY_FACETS.monsters);
+  });
+
+  it("says which bound is wrong when the minimum is above the maximum", () => {
+    const filter = monstersWith({ crMin: "6", crMax: "3", type: "undead" });
+    expect(searchIndex(MONSTERS, filter, 50).total).toBe(0);
+    const empty = explainEmptyResults(MONSTERS, filter, NAMES);
+    expect(empty.kind).toBe("facets");
+    expect(empty.message).toContain("minimum challenge rating is above the maximum");
+    const clear = empty.actions.find((action) => action.label === "Clear challenge rating");
+    expect(clear?.filter.facets.monsters).toEqual({
+      ...filter.facets.monsters,
+      crMin: null,
+      crMax: null,
+    });
+    expect(searchIndex(MONSTERS, clear!.filter, 50).entries.map((e) => e.name)).toEqual(["Mummy"]);
+  });
+});
+
+describe("monster filter URLs", () => {
+  const monsterFilter: SearchFilter = {
+    query: "undead",
+    collection: "monsters",
+    facets: {
+      ...EMPTY_FACETS,
+      monsters: {
+        crMin: "1/3",
+        crMax: "10",
+        type: "undead",
+        size: "Medium",
+        environment: "forest",
+      },
+    },
+  };
+
+  it("round-trips every monster facet", () => {
+    const href = searchHref(monsterFilter);
+    expect(parseSearchQuery(href.replace(/^#\/\?/, ""))).toEqual(monsterFilter);
+  });
+
+  it("writes parameters in a fixed order", () => {
+    expect(searchHref(monsterFilter)).toBe(
+      "#/?q=undead&c=monsters&crmin=1%2F3&crmax=10&type=undead&size=Medium&environment=forest",
+    );
+  });
+
+  it("drops invalid bounds and unknown facet values", () => {
+    const parsed = parseSearchQuery(
+      "c=monsters&crmin=abc&crmax=1%2F0&type=dragon&size=Huge&environment=space",
+    );
+    expect(parsed.facets.monsters).toEqual({
+      crMin: null,
+      crMax: null,
+      type: "dragon",
+      size: "Huge",
+      environment: null,
+    });
+  });
+
+  it("reads a hand-typed CR as its printed value and a size in any case", () => {
+    const parsed = parseSearchQuery("c=monsters&crmin=0.5&crmax=1%2F16&size=large");
+    expect(parsed.facets.monsters).toMatchObject({ crMin: "1/2", crMax: null, size: "Large" });
   });
 });

@@ -30,6 +30,7 @@ import { FeatView } from "./FeatView.js";
 import { ArmorView, ItemView, WeaponView } from "./GearView.js";
 import { MonsterDetail, MonsterTemplateView } from "./MonsterView.js";
 import { PrintLink } from "./PrintLink.js";
+import { RelatedRules } from "./RelatedRules.js";
 import { RuleTrail, RuleView } from "./RuleView.js";
 import { SaveToggle } from "./SaveToggle.js";
 import { SpellView } from "./SpellView.js";
@@ -173,6 +174,7 @@ export function DetailPage({
         classNames={index.classNames}
         section={section}
       />
+      <RelatedRules collection={collection} id={state.entry.id} index={index} />
     </article>
   );
 }

@@ -4,11 +4,19 @@
  * these), so they are additive only. `q` is the query, `c` a collection id,
  * and each collection's facets use flat names that are read only when `c`
  * selects that collection. Unknown or stale values drop to "no restriction"
- * instead of erroring.
+ * instead of erroring. Monsters use `crmin`, `crmax`, `type`, `size` and
+ * `environment`; `type` is shared with feats because only the selected
+ * collection's facets are read.
  */
 
 import { isCollectionId } from "../shared/collections.js";
 import { SCHOOL_NAME } from "../shared/format.js";
+import {
+  crChoice,
+  knownCreatureType,
+  knownEnvironment,
+  knownSize,
+} from "../shared/monsterFacets.js";
 import { CASTING_LABELS, facetId, SAVE_LABELS } from "../shared/spellFacets.js";
 import { FEAT_TYPES, type SearchFilter } from "./search.js";
 import { EMPTY_FACETS, keepFacets, type FacetState } from "./searchFacets.js";
@@ -30,6 +38,15 @@ export function searchHref(filter: SearchFilter): string {
         break;
       case "feats":
         if (facets.feats.type !== null) params.set("type", facets.feats.type);
+        break;
+      case "monsters":
+        if (facets.monsters.crMin !== null) params.set("crmin", facets.monsters.crMin);
+        if (facets.monsters.crMax !== null) params.set("crmax", facets.monsters.crMax);
+        if (facets.monsters.type !== null) params.set("type", facets.monsters.type);
+        if (facets.monsters.size !== null) params.set("size", facets.monsters.size);
+        if (facets.monsters.environment !== null) {
+          params.set("environment", facets.monsters.environment);
+        }
         break;
       case "class-options":
         if (facets["class-options"].kind !== null) params.set("kind", facets["class-options"].kind);
@@ -72,6 +89,18 @@ function readFacets(params: URLSearchParams, collection: string): FacetState {
       const wanted = params.get("type")?.toLowerCase();
       const type = FEAT_TYPES.find((t) => t.toLowerCase() === wanted) ?? null;
       return { ...EMPTY_FACETS, feats: { type } };
+    }
+    case "monsters": {
+      return {
+        ...EMPTY_FACETS,
+        monsters: {
+          crMin: crChoice(params.get("crmin") ?? ""),
+          crMax: crChoice(params.get("crmax") ?? ""),
+          type: knownCreatureType(params.get("type")),
+          size: knownSize(params.get("size")),
+          environment: knownEnvironment(params.get("environment")),
+        },
+      };
     }
     case "class-options":
       return { ...EMPTY_FACETS, "class-options": { kind: params.get("kind") || null } };

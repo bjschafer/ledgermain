@@ -3,7 +3,7 @@
  * proves the index covers every in-scope entry, and that an id picked out of the
  * index actually lands in the shard the client would fetch for it.
  */
-import type { Feat, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
+import type { Feat, Monster, RefDataMeta, RuleEntry, Spell } from "@pf1/schema";
 import { beforeAll, describe, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -21,6 +21,15 @@ import type { ClassOptionEntry } from "../src/shared/classOptions.js";
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
 import { decodeFeatGraph, type EncodedFeatGraph } from "../src/shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../src/shared/indexCodec.js";
+import {
+  monsterCreatureType,
+  monsterCrUnits,
+  monsterEnvironmentTerms,
+  monsterSize,
+  parseCr,
+  type MonsterFacets,
+} from "../src/shared/monsterFacets.js";
+import { RELATED_RULES } from "../src/shared/relatedRules.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = join(here, "..");
@@ -153,6 +162,77 @@ describe("generated index", () => {
         expect(keys.has(`${target.collection}/${target.id}/${target.anchor ?? ""}`)).toBe(true);
       }
     }
+  });
+
+  describe("related rules", () => {
+    const page = (collection: CollectionId, id: string) =>
+      pages().find((e) => e.collection === collection && e.id === id);
+    const sectionRow = (collection: CollectionId, id: string, anchor: string) =>
+      index.entries.find((e) => e.collection === collection && e.id === id && e.anchor === anchor);
+
+    it("covers the table questions it curates", () => {
+      expect(Object.keys(RELATED_RULES)).toEqual(
+        expect.arrayContaining([
+          "conditions:grappled",
+          "conditions:prone",
+          "conditions:unconscious",
+          "spells:invisibility",
+          "spells:haste",
+          "feats:power-attack",
+        ]),
+      );
+    });
+
+    it("resolves every curated link to a generated page and section", () => {
+      for (const [source, links] of Object.entries(RELATED_RULES)) {
+        const [collection, id] = source.split(":") as [CollectionId, string];
+        expect(page(collection, id), source).toBeDefined();
+        expect(links.length, source).toBeGreaterThan(0);
+        const labels = new Set<string>();
+        for (const link of links) {
+          expect(link.label.trim().length, `${source} label`).toBeGreaterThan(0);
+          expect(labels.has(link.label), `${source} repeats "${link.label}"`).toBe(false);
+          labels.add(link.label);
+          expect(`${link.collection}:${link.id}`, `${source} links to itself`).not.toBe(source);
+          expect(page(link.collection, link.id), `${source} -> ${link.label}`).toBeDefined();
+          if (link.section) {
+            expect(
+              sectionRow(link.collection, link.id, link.section),
+              `${source} -> ${link.collection}/${link.id}#${link.section}`,
+            ).toBeDefined();
+          }
+        }
+      }
+    });
+
+    it("points every section at a non-empty passage", () => {
+      for (const links of Object.values(RELATED_RULES)) {
+        for (const link of links) {
+          if (!link.section) continue;
+          expect(link.collection, `${link.id}#${link.section}`).toBe("rules");
+          const rule = readEntry<RuleEntry>("rules", link.id)!;
+          const at = rule.html.indexOf(`data-section="${link.section}"`);
+          expect(at, `${link.id}#${link.section}`).toBeGreaterThanOrEqual(0);
+          const next = rule.html.indexOf('data-section="', at + 1);
+          const text = rule.html
+            .slice(at, next === -1 ? undefined : next)
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          const row = sectionRow("rules", link.id, link.section)!;
+          expect(
+            text.replace(row.name, "").trim().length,
+            `${link.id}#${link.section}`,
+          ).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    it("leaves feat prerequisites and dependents to the feat page's own sections", () => {
+      expect(RELATED_RULES["feats:power-attack"]!.some((link) => link.collection === "feats")).toBe(
+        false,
+      );
+    });
   });
 
   it("finds the spoken names and shorthands in the real index", () => {
@@ -417,6 +497,118 @@ describe("generated index", () => {
       expect(index.classTags).toContain("summonerUnchained");
       for (const entry of withClasses) {
         for (const [tag] of entry.classLevels ?? []) expect(index.classTags).toContain(tag);
+      }
+    });
+  });
+
+  describe("monster search facets", () => {
+    const monsters = (patch: Partial<MonsterFacets>, query = "") =>
+      searchIndex(
+        index.entries,
+        {
+          ...EMPTY_FILTER,
+          query,
+          collection: "monsters",
+          facets: { ...EMPTY_FACETS, monsters: { ...EMPTY_FACETS.monsters, ...patch } },
+        },
+        4000,
+      ).entries;
+
+    it("finds a CR 5 undead", () => {
+      const found = monsters({ crMin: "5", crMax: "5", type: "undead" });
+      expect(found.length).toBeGreaterThan(5);
+      expect(found.map((e) => e.id)).toContain("mummy");
+      for (const entry of found) {
+        expect(monsterCrUnits(entry.monsterBits ?? 0)).toBe(120);
+        expect(monsterCreatureType(entry.monsterBits ?? 0)).toBe("undead");
+      }
+    });
+
+    it("keeps a third below a half", () => {
+      const third = monsters({ crMin: "1/3", crMax: "1/3" }).map((e) => e.id);
+      const half = monsters({ crMin: "1/2", crMax: "1/2" }).map((e) => e.id);
+      expect(third).toContain("dog");
+      expect(third).not.toContain("badger");
+      expect(half).toContain("badger");
+      expect(half).not.toContain("dog");
+    });
+
+    it("compares two and ten numerically", () => {
+      const two = monsters({ crMin: "2", crMax: "2" }).map((e) => e.id);
+      const ten = monsters({ crMin: "10", crMax: "10" }).map((e) => e.id);
+      expect(two).toContain("ant_giant_ant");
+      expect(two).not.toContain("adlet");
+      expect(ten).toContain("adlet");
+      expect(ten).not.toContain("ant_giant_ant");
+    });
+
+    it("leaves either CR bound open", () => {
+      for (const entry of monsters({ crMin: "20" })) {
+        expect(monsterCrUnits(entry.monsterBits ?? 0) ?? 0).toBeGreaterThanOrEqual(20 * 24);
+      }
+      const weak = monsters({ crMax: "1/2" });
+      expect(weak.map((e) => e.id)).toContain("badger");
+      for (const entry of weak) {
+        expect(monsterCrUnits(entry.monsterBits ?? 0) ?? 0).toBeLessThanOrEqual(12);
+      }
+    });
+
+    it("reads the printed CR, never the mythic rank", () => {
+      const ten = monsters({ crMin: "10", crMax: "10" }).map((e) => e.id);
+      expect(ten).not.toContain("baba_yaga");
+      expect(monsters({ crMin: "30", crMax: "30" }).map((e) => e.id)).toContain("baba_yaga");
+      const baba = index.entries.find((e) => e.id === "baba_yaga");
+      expect(baba?.facet).toContain("CR 30/MR 10");
+    });
+
+    it("matches a compound environment on every terrain it names", () => {
+      const brownie = monsters({ environment: "forest" }).map((e) => e.id);
+      expect(brownie).toContain("brownie");
+      expect(monsters({ environment: "plains" }).map((e) => e.id)).toContain("brownie");
+      for (const entry of monsters({ environment: "forest" })) {
+        expect(monsterEnvironmentTerms(entry.monsterBits ?? 0)).toContain("forest");
+      }
+    });
+
+    it("keeps any distinct from a missing environment", () => {
+      const anywhere = monsters({ environment: "any" }).map((e) => e.id);
+      expect(anywhere).toContain("allip");
+      expect(anywhere).not.toContain("air_elemental--elder_air_elemental");
+      const forest = monsters({ environment: "forest" }).map((e) => e.id);
+      expect(forest).not.toContain("allip");
+      expect(forest).not.toContain("air_elemental--elder_air_elemental");
+    });
+
+    it("does not match an unknown type, size or CR to a specific filter", () => {
+      const captain = "draugr--draugr_captain";
+      expect(monsters({ type: "undead" }).map((e) => e.id)).not.toContain(captain);
+      expect(monsters({ size: "Medium" }).map((e) => e.id)).not.toContain(captain);
+      expect(monsters({ crMin: "3", crMax: "3" }).map((e) => e.id)).toContain(captain);
+    });
+
+    it("sorts every monster by CR, with an unrecorded CR last", () => {
+      const units = monsters({}).map((e) => monsterCrUnits(e.monsterBits ?? 0));
+      const known = units.filter((unit): unit is number => unit !== null);
+      expect(known).toEqual([...known].sort((a, b) => a - b));
+      expect(units.slice(known.length).every((unit) => unit === null)).toBe(true);
+    });
+
+    it("carries the facts each statblock prints", () => {
+      const raw = JSON.parse(readFileSync(join(dataDir, "monsters.json"), "utf8")) as Record<
+        string,
+        Monster
+      >;
+      const rows = pages().filter((e) => e.collection === "monsters");
+      expect(rows.filter((e) => e.monsterBits === undefined).map((e) => e.id)).toEqual([
+        "brambleblight--animated_bramble",
+      ]);
+      for (const entry of rows) {
+        const statblock = raw[entry.id]!;
+        const bits = entry.monsterBits ?? 0;
+        expect(monsterCreatureType(bits) as string | null).toBe(statblock.creatureType ?? null);
+        expect(monsterSize(bits) as string | null).toBe(statblock.size ?? null);
+        const cr = statblock.cr === "" ? null : parseCr(statblock.cr);
+        expect(monsterCrUnits(bits)).toBe(cr === null ? null : Math.round(cr * 24));
       }
     });
   });

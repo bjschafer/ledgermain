@@ -37,6 +37,11 @@ export function markPrintReturn(origin: PrintOrigin): void {
   pending = origin;
 }
 
+/** Whether a return to `href` is waiting to restore its scroll offset. */
+export function hasPrintReturn(href: string): boolean {
+  return pending?.href === href;
+}
+
 /** The scroll offset waiting for `href`, consumed once. */
 export function takePrintReturn(href: string): number | null {
   if (!pending || pending.href !== href) return null;

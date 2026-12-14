@@ -10,6 +10,11 @@ import { optionFacetKind } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { ClassLevel, IndexEntry } from "../shared/indexCodec.js";
+import {
+  monsterCrUnits,
+  monsterFacetMatches,
+  type MonsterFacets,
+} from "../shared/monsterFacets.js";
 import { spellFacetMatches, type SpellActionFacets } from "../shared/spellFacets.js";
 
 /** `null` means "no restriction" for every dimension. */
@@ -33,12 +38,14 @@ export interface ClassOptionFacets {
 export interface FacetState {
   spells: SpellFacets;
   feats: FeatFacets;
+  monsters: MonsterFacets;
   "class-options": ClassOptionFacets;
 }
 
 export const EMPTY_FACETS: FacetState = {
   spells: { class: null, level: null, school: null, time: null, save: null },
   feats: { type: null },
+  monsters: { crMin: null, crMax: null, type: null, size: null, environment: null },
   "class-options": { kind: null },
 };
 
@@ -47,6 +54,7 @@ export function keepFacets(facets: FacetState, collection: CollectionId | null):
   return {
     spells: collection === "spells" ? facets.spells : EMPTY_FACETS.spells,
     feats: collection === "feats" ? facets.feats : EMPTY_FACETS.feats,
+    monsters: collection === "monsters" ? facets.monsters : EMPTY_FACETS.monsters,
     "class-options":
       collection === "class-options" ? facets["class-options"] : EMPTY_FACETS["class-options"],
   };
@@ -63,6 +71,8 @@ export function matchesFacets(
       return matchesSpell(entry, facets.spells);
     case "feats":
       return facets.feats.type === null || featFacetTags(entry.facet).includes(facets.feats.type);
+    case "monsters":
+      return monsterFacetMatches(entry.monsterBits ?? 0, facets.monsters);
     case "class-options":
       return (
         facets["class-options"].kind === null ||
@@ -100,6 +110,11 @@ function matchesSpell(entry: IndexEntry, facets: SpellFacets): boolean {
 export function spellSortLevel(entry: IndexEntry, { class: classTag, level }: SpellFacets): number {
   if (classTag !== null) return levelFor(entry, classTag) ?? entry.level;
   return level ?? entry.level;
+}
+
+/** Monster rows sort by CR in twenty-fourths; a statblock that prints no CR sorts last. */
+export function monsterSortCr(entry: IndexEntry): number {
+  return monsterCrUnits(entry.monsterBits ?? 0) ?? Number.MAX_SAFE_INTEGER;
 }
 
 /** Every level some spell is filed under, on any class list or generally, ascending. */

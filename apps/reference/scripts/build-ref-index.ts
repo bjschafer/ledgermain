@@ -62,6 +62,7 @@ import {
 } from "../src/shared/facets.js";
 import { slug } from "../src/shared/format.js";
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
+import { monsterSearchBits } from "../src/shared/monsterFacets.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
 import { classOptionDrafts } from "./classOptionDrafts.js";
 
@@ -120,7 +121,7 @@ function emit<T extends { id: string; name: string }>(
   collection: CollectionId,
   entries: Record<string, T>,
   facet: (entry: T) => string,
-  spellMeta?: (entry: T, row: IndexEntry) => void,
+  rowMeta?: (entry: T, row: IndexEntry) => void,
 ): void {
   const ids = Object.keys(entries).sort();
   const numBuckets = bucketCount(ids.length);
@@ -137,7 +138,7 @@ function emit<T extends { id: string; name: string }>(
       facet: facet(entry),
       level: -1,
     };
-    spellMeta?.(entry, row);
+    rowMeta?.(entry, row);
     indexEntries.push(row);
     const shard = shards[bucketForId(id, numBuckets)];
     if (shard) shard[id] = entry;
@@ -214,7 +215,10 @@ emit<Item>("items", readBySlug<Item>("items.json").entries, itemFacet);
 // clean-room table, emitted here as an ordinary collection.
 emit("conditions", CONDITIONS, conditionFacet);
 // The sidecar collections (emitted beside RefData, never RefData keys).
-emit<Monster>("monsters", readCollection("monsters.json"), monsterFacet);
+emit<Monster>("monsters", readCollection("monsters.json"), monsterFacet, (monster, row) => {
+  const bits = monsterSearchBits(monster);
+  if (bits) row.monsterBits = bits;
+});
 emit<MonsterTemplate>(
   "monster-templates",
   readCollection("monster-templates.json"),

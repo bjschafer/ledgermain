@@ -8,10 +8,10 @@
  * because the generator emits entries grouped by collection.
  *
  * Structured per-row data rides in one sparse `rowMeta` column of short strings.
- * A collection that grows a filterable dimension appends a `;`-separated field
- * to its rows' strings and a decoder case below; the column, the presence
- * runs, and the search path stay as they are. Fields hold stable ids (class
- * tags), never display text.
+ * A collection that grows a filterable dimension appends a field to its rows'
+ * strings and a decoder case below; the column, the presence runs, and the
+ * search path stay as they are. Spell fields hold stable ids (class tags), never
+ * display text; monster fields pack ordinals and bits.
  */
 
 import { type CollectionId, collectionAt, collectionCode } from "./collections.js";
@@ -39,6 +39,8 @@ export interface IndexEntry {
   classLevels?: ClassLevel[];
   /** Packed school, casting units and save types. Absent when none are recorded. */
   spellBits?: number;
+  /** Monsters only: packed CR, creature type, size and environment terms. Absent when none are recorded. */
+  monsterBits?: number;
 }
 
 /** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
@@ -129,20 +131,31 @@ function decodeClassLevels(field: string, tags: readonly string[]): ClassLevel[]
 
 /** The row's metadata string, or `null` for a row that carries none. */
 function encodeRowMeta(entry: IndexEntry, tagIndex: Map<string, number>): string | null {
-  if (entry.collection !== "spells") return null;
-  const levels = entry.classLevels?.length ? encodeClassLevels(entry.classLevels, tagIndex) : "";
-  return entry.spellBits ? `${levels};${entry.spellBits.toString(36)}` : levels || null;
+  if (entry.collection === "spells") {
+    const levels = entry.classLevels?.length ? encodeClassLevels(entry.classLevels, tagIndex) : "";
+    return entry.spellBits ? `${levels};${entry.spellBits.toString(36)}` : levels || null;
+  }
+  if (entry.collection === "monsters") {
+    return entry.monsterBits ? entry.monsterBits.toString(36) : null;
+  }
+  return null;
 }
 
 function applyRowMeta(entry: IndexEntry, meta: string, tags: readonly string[]): void {
-  if (entry.collection !== "spells") return;
-  const [classField, spellField] = meta.split(";", 2);
-  if (classField) {
-    const levels = decodeClassLevels(classField, tags);
-    if (levels.length > 0) entry.classLevels = levels;
+  if (entry.collection === "spells") {
+    const [classField, spellField] = meta.split(";", 2);
+    if (classField) {
+      const levels = decodeClassLevels(classField, tags);
+      if (levels.length > 0) entry.classLevels = levels;
+    }
+    const spellBits = spellField ? Number.parseInt(spellField, 36) : 0;
+    if (spellBits > 0) entry.spellBits = spellBits;
+    return;
   }
-  const spellBits = spellField ? Number.parseInt(spellField, 36) : 0;
-  if (spellBits > 0) entry.spellBits = spellBits;
+  if (entry.collection === "monsters") {
+    const bits = Number.parseInt(meta, 36);
+    if (bits > 0) entry.monsterBits = bits;
+  }
 }
 
 /** `[value, runLength, …]`. Values repeat far more often than they vary here. */

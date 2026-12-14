@@ -12,6 +12,13 @@ import type { CollectionId } from "../shared/collections.js";
 import { COLLECTION_LABEL, COLLECTIONS, collectionCode } from "../shared/collections.js";
 import { featFacetTags } from "../shared/facets.js";
 import type { IndexEntry } from "../shared/indexCodec.js";
+import {
+  creatureTypeLabel,
+  ENVIRONMENT_LABELS,
+  monsterCrLabel,
+  monsterCrProblem,
+  type MonsterFacets,
+} from "../shared/monsterFacets.js";
 import { saveFact, SPELL_ACTION_FILTERS, spellFacetLabel } from "../shared/spellFacets.js";
 import { SEARCH_ALIASES, TOKEN_ALIASES, type SearchAlias } from "./searchAliases.js";
 import {
@@ -19,6 +26,7 @@ import {
   EMPTY_FACETS,
   keepFacets,
   matchesFacets,
+  monsterSortCr,
   spellSortLevel,
   type FacetState,
 } from "./searchFacets.js";
@@ -313,7 +321,14 @@ function entryMap(entries: readonly IndexEntry[]): Map<string, IndexEntry> {
 interface RankedMatch {
   entry: IndexEntry;
   rank: number;
+  /** Spell level or monster CR when the collection sorts on one; `entry.level` otherwise. */
   level: number;
+}
+
+function sortOrder(entry: IndexEntry, filter: SearchFilter): number {
+  if (filter.collection === "spells") return spellSortLevel(entry, filter.facets.spells);
+  if (filter.collection === "monsters") return monsterSortCr(entry);
+  return entry.level;
 }
 
 /** Every match for `filter`, ranked but unsorted; `searchIndex` orders and slices, the empty-state diagnosis reuses them without sorting. */
@@ -343,9 +358,7 @@ function collectMatches(entries: readonly IndexEntry[], filter: SearchFilter): R
     if (aliasRank !== undefined) rank = rank < 0 ? aliasRank : Math.min(rank, aliasRank);
     if (rank < 0) continue;
     if (rank <= RANK.reordered) strong = true;
-    const level =
-      filter.collection === "spells" ? spellSortLevel(entry, filter.facets.spells) : entry.level;
-    matches.push({ entry, rank, level });
+    matches.push({ entry, rank, level: sortOrder(entry, filter) });
   }
 
   // Typo recovery runs only when no name or shorthand already covers the whole
@@ -358,9 +371,7 @@ function collectMatches(entries: readonly IndexEntry[], filter: SearchFilter): R
       const prepared = preparedName(entry);
       if (rankKeys(prepared.key, prepared.tokens, query) >= 0) continue;
       if (!typoTokenMatches(prepared.tokens, query.tokens)) continue;
-      const level =
-        filter.collection === "spells" ? spellSortLevel(entry, filter.facets.spells) : entry.level;
-      matches.push({ entry, rank: RANK.typo, level });
+      matches.push({ entry, rank: RANK.typo, level: sortOrder(entry, filter) });
     }
   }
 
@@ -369,9 +380,10 @@ function collectMatches(entries: readonly IndexEntry[], filter: SearchFilter): R
 
 /**
  * Filter by query, collection and that collection's facets, then order: best
- * match rank, then `tieOrder`, then spell level (the chosen class's own when
- * there is one), then name. Without a query every rank is 0,
- * which reduces this to the plain browse ordering the empty-query view wants.
+ * match rank, then `tieOrder`, then spell level or monster CR (the chosen
+ * class's own level when there is one), then name. Without a query every rank
+ * is 0, which reduces this to the plain browse ordering the empty-query view
+ * wants.
  */
 export function searchIndex(
   entries: readonly IndexEntry[],
@@ -422,6 +434,26 @@ export interface EmptySearch {
 
 const MISS_HINT = "Try a shorter word from the name. Shorthand like CLW, DR or AoO works too.";
 
+/** The monster facets as one sentence fragment, in control order. */
+function monsterConstraint(facets: MonsterFacets): string | null {
+  const { type, size, environment } = facets;
+  const cr = monsterCrLabel(facets);
+  const parts: string[] = [];
+  if (cr !== null) parts.push(`at ${cr}`);
+  if (type !== null) parts.push(`of the ${creatureTypeLabel(type).toLowerCase()} type`);
+  if (size !== null) parts.push(`of ${size} size`);
+  if (environment !== null) {
+    parts.push(
+      environment === "underground"
+        ? "underground"
+        : environment === "any"
+          ? "anywhere"
+          : `in ${ENVIRONMENT_LABELS[environment].toLowerCase()}`,
+    );
+  }
+  return parts.length === 0 ? null : parts.join(", ");
+}
+
 /** The active facets of `filter` as one sentence fragment, or `null` when none apply. */
 function constraintOf(filter: SearchFilter, classNames: Record<string, string>): string | null {
   switch (filter.collection) {
@@ -441,6 +473,8 @@ function constraintOf(filter: SearchFilter, classNames: Record<string, string>):
       const { type } = filter.facets.feats;
       return type === null ? null : `with the ${type} type`;
     }
+    case "monsters":
+      return monsterConstraint(filter.facets.monsters);
     case "class-options": {
       const { kind } = filter.facets["class-options"];
       return kind === null ? null : `of the ${kind} kind`;
@@ -490,6 +524,23 @@ function facetRelaxations(
       const { type } = filter.facets.feats;
       if (type !== null) {
         drop(`Clear ${type}`, { ...filter, facets: { ...filter.facets, feats: { type: null } } });
+      }
+      break;
+    }
+    case "monsters": {
+      const monsters = filter.facets.monsters;
+      const clear = (patch: Partial<MonsterFacets>) => ({
+        ...filter,
+        facets: { ...filter.facets, monsters: { ...monsters, ...patch } },
+      });
+      const cr = monsterCrLabel(monsters);
+      if (cr !== null) drop(`Clear ${cr}`, clear({ crMin: null, crMax: null }));
+      if (monsters.type !== null) {
+        drop(`Clear ${creatureTypeLabel(monsters.type)}`, clear({ type: null }));
+      }
+      if (monsters.size !== null) drop(`Clear ${monsters.size}`, clear({ size: null }));
+      if (monsters.environment !== null) {
+        drop(`Clear ${ENVIRONMENT_LABELS[monsters.environment]}`, clear({ environment: null }));
       }
       break;
     }
@@ -568,6 +619,31 @@ export function explainEmptyResults(
     if (count > best) actions.push({ label: "Clear filters", filter: clearFilters, count });
     return actions;
   };
+
+  // Bounds that cannot overlap are a typo in the controls, not an empty
+  // bestiary, so the message says which one to fix and the fix clears both.
+  if (collection === "monsters") {
+    const problem = monsterCrProblem(filter.facets.monsters);
+    if (problem !== null) {
+      const cleared: SearchFilter = {
+        ...filter,
+        facets: {
+          ...filter.facets,
+          monsters: { ...filter.facets.monsters, crMin: null, crMax: null },
+        },
+      };
+      const count = collectMatches(entries, cleared).length;
+      const actions =
+        count > 0 ? [{ label: "Clear challenge rating", filter: cleared, count }] : [];
+      return {
+        kind: "facets",
+        message: problem.message,
+        actions: withClearFilters(actions, count),
+        suggestion: null,
+        hint: null,
+      };
+    }
+  }
 
   if (query === "") {
     if (collection === null || label === null) {

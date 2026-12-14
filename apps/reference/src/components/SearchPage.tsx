@@ -41,6 +41,19 @@ import {
   type CollectionId,
 } from "../shared/collections.js";
 import type { IndexEntry, RefIndex } from "../shared/indexCodec.js";
+import {
+  creatureTypeLabel,
+  CR_CHOICES,
+  CREATURE_TYPES,
+  ENVIRONMENT_LABELS,
+  ENVIRONMENT_TERMS,
+  knownCreatureType,
+  knownSize,
+  MONSTER_SIZES,
+  monsterActive,
+  monsterEnvironmentTerms,
+  type MonsterFacets,
+} from "../shared/monsterFacets.js";
 import { facetId, saveFact, SPELL_ACTION_FILTERS, spellFacetLabel } from "../shared/spellFacets.js";
 import { SavedStrip } from "./SavedStrip.js";
 
@@ -128,6 +141,34 @@ function ActiveFilters({ active, onClear }: { active: readonly string[]; onClear
   );
 }
 
+function CrBound({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string | null;
+  onChange: (value: string | null) => void;
+}) {
+  return (
+    <label className="cr-field">
+      <span>{label}</span>
+      <select
+        className="kind-filter"
+        value={value ?? ""}
+        onChange={(e) => onChange(e.target.value || null)}
+      >
+        <option value="">any</option>
+        {CR_CHOICES.map((cr) => (
+          <option key={cr} value={cr}>
+            {cr}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export function SearchPage({ index, search }: { index: RefIndex; search: SearchState }) {
   const { setFilter, saveSnapshot } = search;
   const firstResultRef = useRef<HTMLAnchorElement>(null);
@@ -183,6 +224,11 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
     setFilter((f) => ({ ...f, collection, facets: keepFacets(f.facets, collection) }));
   const setSpells = (patch: Partial<SpellFacets>) =>
     setFilter((f) => ({ ...f, facets: { ...f.facets, spells: { ...f.facets.spells, ...patch } } }));
+  const setMonsters = (patch: Partial<MonsterFacets>) =>
+    setFilter((f) => ({
+      ...f,
+      facets: { ...f.facets, monsters: { ...f.facets.monsters, ...patch } },
+    }));
   const setFeatType = (type: string | null) =>
     setFilter((f) => ({ ...f, facets: { ...f.facets, feats: { type } } }));
   const spells = filter.facets.spells;
@@ -290,6 +336,78 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
             </div>
           ),
         };
+      case "monsters": {
+        const monsters = filter.facets.monsters;
+        return {
+          active: monsterActive(monsters),
+          controls: (
+            <>
+              <div className="chip-row cr-row" role="group" aria-label="Filter by challenge rating">
+                <CrBound
+                  label="Minimum CR"
+                  value={monsters.crMin}
+                  onChange={(crMin) => setMonsters({ crMin })}
+                />
+                <CrBound
+                  label="Maximum CR"
+                  value={monsters.crMax}
+                  onChange={(crMax) => setMonsters({ crMax })}
+                />
+                <span className="cr-hint">The same value twice is an exact CR.</span>
+              </div>
+              <div className="chip-row">
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by creature type"
+                  value={monsters.type ?? ""}
+                  onChange={(e) => setMonsters({ type: knownCreatureType(e.target.value || null) })}
+                >
+                  <option value="">Every type</option>
+                  {CREATURE_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {creatureTypeLabel(type)}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by size"
+                  value={monsters.size ?? ""}
+                  onChange={(e) => setMonsters({ size: knownSize(e.target.value || null) })}
+                >
+                  <option value="">Every size</option>
+                  {MONSTER_SIZES.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="kind-filter"
+                  aria-label="Filter by environment"
+                  value={monsters.environment ?? ""}
+                  onChange={(e) =>
+                    setMonsters({ environment: facetId(ENVIRONMENT_LABELS, e.target.value) })
+                  }
+                >
+                  <option value="">Every environment</option>
+                  {ENVIRONMENT_TERMS.map((term) => (
+                    <option key={term} value={term}>
+                      {ENVIRONMENT_LABELS[term]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {monsters.environment !== null && (
+                <p className="filter-basis">
+                  An environment match reads the printed terrain: a statblock that says
+                  &ldquo;temperate forests or plains&rdquo; counts as both forests and plains.
+                </p>
+              )}
+            </>
+          ),
+        };
+      }
       case "class-options": {
         const kind = filter.facets["class-options"].kind;
         return {
@@ -393,9 +511,11 @@ export function SearchPage({ index, search }: { index: RefIndex; search: SearchS
             ))}
           </div>
           {panel?.controls}
-          {filter.collection === "spells" && panel && panel.active.length > 0 && (
-            <ActiveFilters active={panel.active} onClear={clearFacets} />
-          )}
+          {panel &&
+            panel.active.length > 0 &&
+            (filter.collection === "spells" || filter.collection === "monsters") && (
+              <ActiveFilters active={panel.active} onClear={clearFacets} />
+            )}
         </>
       )}
 
@@ -491,6 +611,7 @@ function ResultList({
                     {entry.collection === "spells" && !entry.anchor && (
                       <SpellFacts entry={entry} spells={spells} classNames={classNames} />
                     )}
+                    {entry.collection === "monsters" && <MonsterFacts entry={entry} />}
                   </span>
                 </a>
               </li>
@@ -579,6 +700,13 @@ function SpellFacts({
       ))}
     </>
   );
+}
+
+/** The terrain a statblock names, so two monsters at the same CR and type stay distinguishable. */
+function MonsterFacts({ entry }: { entry: IndexEntry }) {
+  const terms = monsterEnvironmentTerms(entry.monsterBits ?? 0).filter((term) => term !== "any");
+  if (terms.length === 0) return null;
+  return <> · {terms.map((term) => ENVIRONMENT_LABELS[term]).join(", ")}</>;
 }
 
 /**

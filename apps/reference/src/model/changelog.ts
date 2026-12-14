@@ -10,6 +10,24 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-monster-search-filters",
+    date: "2026-12-13",
+    title: "Find monsters by CR, type, size and terrain",
+    note: "Ask for a CR 5 undead or everything from CR 1/3 to 2 in the forests. Set a minimum, a maximum, or both, then narrow by creature type, size and environment.",
+  },
+  {
+    id: "2026-12-13-summon-reveal",
+    date: "2026-12-13",
+    title: "Summons jump to your creature",
+    note: "Pick a creature and the page scrolls to its statblock, with feats and template folded into a short summary you can edit. Change creature takes you back to the list, right where you were.",
+  },
+  {
+    id: "2026-12-13-related-rules",
+    date: "2026-12-13",
+    title: "Related rules on the page you opened",
+    note: "Grappled, Prone, Unconscious, Haste, Invisibility and Power Attack end with the rules players reach for next: escaping a grapple, standing from prone, countering haste, or stabilizing a dying character. Each link opens the exact passage.",
+  },
+  {
     id: "2026-12-13-spell-search-filters",
     date: "2026-12-13",
     title: "Find spells by school, casting time and save",
