@@ -1840,6 +1840,11 @@ a:focus-visible,
   font-weight: 600;
 }
 
+.feat-leads-to-anyof {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
 .feat-leads-to-status {
   font-family: var(--mono);
   font-size: 0.6875rem;
@@ -1872,7 +1877,7 @@ a:focus-visible,
   }
 
   .feat-leads-to-item > summary {
-    min-height: 36px;
+    min-height: var(--tap-min);
   }
 }
 

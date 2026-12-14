@@ -7,8 +7,13 @@ import { featPrereqEdges, type FeatPrereqEdge, type RefData } from "@pf1/schema"
 
 import { prereqVerdicts, type PrereqResult } from "./prereqs.js";
 
-/** One feat that names another directly, with the kind of requirement it is. */
-export type FeatDependent = FeatPrereqEdge;
+/** A feat that names another as a prerequisite. */
+export interface FeatDependent {
+  id: string;
+  name: string;
+  /** `anyOf`: the named feat is one of several alternatives, not required outright. */
+  kind: FeatPrereqEdge["kind"];
+}
 
 /** Direct dependents per feat id, sorted by name. */
 export type FeatDependents = ReadonlyMap<string, readonly FeatDependent[]>;
@@ -37,16 +42,18 @@ export interface DependentStatus {
 
 /**
  * The one-line status a "Leads to" row shows for a dependent: already taken,
- * granted by a class feature, or the existing evaluator's first failing check
- * (a manual `Check:` when the only leftover requirement is prose).
+ * granted by a class feature, waived by the ranger's combat style, or the
+ * existing evaluator's first failing check (a manual `Check:` when the only
+ * leftover requirement is prose).
  */
 export function dependentStatus(
-  res: Pick<PrereqResult, "checks" | "softText"> | undefined,
+  res: Pick<PrereqResult, "checks" | "softText" | "bypassed"> | undefined,
   owned: boolean,
   granted: boolean,
 ): DependentStatus {
   if (owned) return { kind: "owned", text: "owned" };
   if (granted) return { kind: "granted", text: "granted" };
+  if (res?.bypassed) return { kind: "met", text: "✓ combat style" };
   const verdicts = res ? prereqVerdicts(res) : [];
   const unmet = verdicts.find((v) => v.kind === "unmet");
   if (unmet) return { kind: "unmet", text: `${unmet.mark} ${unmet.text}` };

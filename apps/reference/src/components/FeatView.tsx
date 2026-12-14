@@ -156,7 +156,7 @@ export function FeatView({
 
       {p.prereqText && (
         <p className="muted-note">
-          <span className="muted-note-label">Check:</span> {p.prereqText}
+          <span className="muted-note-label">As printed:</span> {p.prereqText}
         </p>
       )}
 

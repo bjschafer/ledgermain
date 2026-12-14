@@ -226,10 +226,10 @@ export function PrereqChecklist({
 
 /**
  * A taken feat's direct dependents, collapsed behind "Leads to (n)". Each row
- * states what the current build already satisfies (owned, granted, or the
- * first failing check) and opens that feat's own checklist in place. There is
- * no Add button: the normal catalog remains the only purchase path, and the
- * list is one hop deep because the next hop lives on the dependent's own page.
+ * states what the current build already satisfies (owned, granted, waived, or
+ * the first failing check) and opens that feat's own checklist in place. There
+ * is no Add button: the normal catalog remains the only purchase path. The list
+ * is one hop deep; a dependent's own dependents appear once it is taken.
  */
 function FeatLeadsTo({ feat, fx }: { feat: Feat; fx: FeatRenderContext }) {
   const [open, setOpen] = useState(false);
@@ -251,6 +251,9 @@ function FeatLeadsTo({ feat, fx }: { feat: Feat; fx: FeatRenderContext }) {
                 <details className="feat-leads-to-item">
                   <summary>
                     <span className="feat-leads-to-name">{dependent.name}</span>
+                    {dependent.kind === "anyOf" ? (
+                      <span className="feat-leads-to-anyof">or an alternative</span>
+                    ) : null}
                     <span className={`feat-leads-to-status is-${status.kind}`}>{status.text}</span>
                   </summary>
                   {res ? <PrereqChecklist res={res} /> : null}

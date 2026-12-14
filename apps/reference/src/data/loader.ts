@@ -44,9 +44,8 @@ export function loadIndex(): Promise<RefIndex> {
 let featGraphCache: Promise<FeatGraph> | undefined;
 
 /**
- * Load (and memoise) the feat prerequisite graph. Fetched only by feat pages
- * and #263's requires filter: it is ~17 KB gzipped that every other visitor
- * would otherwise pay for.
+ * Load (and memoise) the feat prerequisite graph. Fetched only by feat pages:
+ * it is ~16 KB gzipped that every other visitor would otherwise pay for.
  */
 export function loadFeatGraph(): Promise<FeatGraph> {
   if (!featGraphCache) {

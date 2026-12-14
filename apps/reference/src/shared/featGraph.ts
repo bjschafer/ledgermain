@@ -1,8 +1,8 @@
 /**
  * The wire shape of `ref/feat-graph.json`: the inverse of the feats' resolved
- * prerequisite refs, fetched only by feat pages (and #263's requires filter),
- * never baked into the startup index. Keyed by prerequisite URL id; each list
- * holds the direct dependents' URL ids.
+ * prerequisite refs, fetched only by feat pages, never baked into the startup
+ * index. Keyed by prerequisite URL id; each list holds the direct dependents'
+ * URL ids.
  */
 export interface FeatGraph {
   v: 1;

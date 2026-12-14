@@ -514,4 +514,10 @@ describe("prerequisite stand-ins: class levels, virtual feats, ability scores", 
       )?.met,
     ).toBe(false);
   });
+
+  it("a wizard's class-granted Scribe Scroll meets Scribe Spell Equation", () => {
+    const doc = docWith([{ tag: "wizard", level: 1 }], { abilities: { int: 15 } });
+    const res = evaluatePrereqs(featByName("Scribe Spell Equation"), contextFor(doc));
+    expect(res.checks.find((c) => c.label === "Scribe Scroll")?.met).toBe(true);
+  });
 });

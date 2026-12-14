@@ -1119,6 +1119,12 @@ code {
     columns: 1;
   }
 
+  .feat-dependents li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .feat-dependents-more {
     min-height: 44px;
   }

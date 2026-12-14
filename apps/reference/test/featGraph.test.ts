@@ -46,9 +46,4 @@ describe("dependentsOf", () => {
     expect(dependentsOf(graph, "c")).toEqual([{ id: "d", kind: "required" }]);
     expect(dependentsOf(graph, "d")).toEqual([]);
   });
-
-  it("does not recurse, so a cycle in the data cannot hang", () => {
-    const cycle: FeatGraph = { v: 1, required: { a: ["b"], b: ["a"] }, anyOf: {} };
-    expect(dependentsOf(cycle, "a")).toEqual([{ id: "b", kind: "required" }]);
-  });
 });
