@@ -4,8 +4,18 @@ import type { RawDoc } from "../util/packs.js";
 import { makeUuid } from "../util/uuid.js";
 import { asNumber, asStringArray, normalizeSources, readPrice, readWeight } from "./common.js";
 
-/** Weapon subtypes we vendor. Ammunition, siege, and magical excluded. */
-const PROFICIENCIES = new Set(["simple", "martial", "exotic"]);
+/**
+ * Weapon subtypes we vendor, mapped to the proficiency category they need.
+ * Ammunition, siege, and magical excluded. Upstream files firearms under
+ * their own subtype, but they are exotic weapons, learned through Exotic
+ * Weapon Proficiency (firearms) (Ultimate Combat).
+ */
+const PROFICIENCY_BY_SUBTYPE: Readonly<Record<string, "simple" | "martial" | "exotic">> = {
+  simple: "simple",
+  martial: "martial",
+  exotic: "exotic",
+  firearm: "exotic",
+};
 
 /**
  * Transform a raw `weapons-and-ammo` pack document into a {@link WeaponRef}.
@@ -54,7 +64,7 @@ export function transformWeapon(doc: RawDoc): WeaponRef {
     // ability cap, which only composites test their wielder against.
     composite: str(action?.attackBonus)?.includes("@action.ability.max") ? true : undefined,
     damageMultiplier: weaponSubtype === "2h" ? 1.5 : undefined,
-    proficiency: subType,
+    proficiency: PROFICIENCY_BY_SUBTYPE[subType] ?? subType,
     weaponGroups: emittedWeaponGroups.length > 0 ? emittedWeaponGroups : undefined,
     weaponSubtype,
     nonlethal: asStringArray(sys.properties).includes("nnl") ? true : undefined,
@@ -90,7 +100,7 @@ export function isMundaneWeapon(doc: RawDoc): boolean {
   if (doc.type !== "weapon") return false;
   const sys = (doc.system ?? {}) as Record<string, unknown>;
   const subType = str(sys.subType);
-  if (!subType || !PROFICIENCIES.has(subType)) return false;
+  if (!subType || !Object.hasOwn(PROFICIENCY_BY_SUBTYPE, subType)) return false;
   return !isMagical(sys);
 }
 

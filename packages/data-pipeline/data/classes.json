@@ -4267,7 +4267,7 @@
       },
       {
         "featureId": "aYdjgDZJCNvKpLQP",
-        "level": 16,
+        "level": 17,
         "name": "Tireless Rage",
         "resolved": true,
         "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP"
@@ -4716,18 +4716,18 @@
         "uuid": "Compendium.pf1.class-abilities.Item.3lbjP8Yvs1Jtbsqh"
       },
       {
-        "featureId": "3wfFDagWXK5x1nQW",
-        "level": 12,
-        "name": "Spirit (true)",
-        "resolved": true,
-        "uuid": "Compendium.pf1.class-abilities.Item.3wfFDagWXK5x1nQW"
-      },
-      {
         "featureId": "AxKECwPCNHbQeCxT",
         "level": 12,
         "name": "Wandering Spirit (greater)",
         "resolved": true,
         "uuid": "Compendium.pf1.class-abilities.Item.AxKECwPCNHbQeCxT"
+      },
+      {
+        "featureId": "3wfFDagWXK5x1nQW",
+        "level": 16,
+        "name": "Spirit (true)",
+        "resolved": true,
+        "uuid": "Compendium.pf1.class-abilities.Item.3wfFDagWXK5x1nQW"
       },
       {
         "featureId": "Z2sZPjplxeUu0KNh",

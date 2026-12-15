@@ -5366,6 +5366,7 @@
     "id": "barbarian:deepwater-rager:full-lungs:17",
     "level": 17,
     "name": "Full Lungs",
+    "pairedBaseFeatureUuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP",
     "sources": [
       {
         "id": "PZO9480",
@@ -5447,6 +5448,7 @@
     "id": "barbarian:dreadnought:instant-dispassion:17",
     "level": 17,
     "name": "Instant Dispassion",
+    "pairedBaseFeatureUuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP",
     "sources": [
       {
         "id": "PZO1135",
@@ -7019,7 +7021,6 @@
     "id": "barbarian:superstitious:keen-senses-blindsense-30ft:16",
     "level": 16,
     "name": "Keen Senses (Blindsense 30ft.)",
-    "pairedBaseFeatureUuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP",
     "sources": [
       {
         "id": "PZO1115",
@@ -73780,6 +73781,7 @@
     "id": "shaman:animist:contact-with-the-spirit-world:12",
     "level": 12,
     "name": "Contact with the Spirit World",
+    "pairedBaseFeatureUuid": "Compendium.pf1.class-abilities.Item.AxKECwPCNHbQeCxT",
     "sources": [
       {
         "id": "PZO1129",
@@ -74256,6 +74258,7 @@
     "id": "shaman:primal-warden:greater-primal-blessing:12",
     "level": 12,
     "name": "Greater Primal Blessing",
+    "pairedBaseFeatureUuid": "Compendium.pf1.class-abilities.Item.AxKECwPCNHbQeCxT",
     "sources": [
       {
         "id": "PZO9486",

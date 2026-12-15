@@ -168,7 +168,7 @@
     "damageAbility": "str",
     "damageDice": "1d6",
     "damageMultiplier": 1.5,
-    "damageTypes": ["bludgeoning", "piercing"],
+    "damageTypes": ["bludgeoning"],
     "group": "weighted-spear",
     "id": "1Jmh8NgyCJFL7C5Q",
     "name": "Weighted Spear",
@@ -3230,6 +3230,11 @@
     "name": "Flickmace",
     "price": 20,
     "proficiency": "exotic",
+    "sources": [
+      {
+        "id": "PZO9463"
+      }
+    ],
     "uuid": "Compendium.pf1.weapons-and-ammo.Item.LLxwE2hkeMFFGUHz",
     "weaponGroups": ["flails"],
     "weaponSubtype": "1h",
@@ -4181,6 +4186,12 @@
     "name": "Tailblade",
     "price": 11,
     "proficiency": "martial",
+    "sources": [
+      {
+        "id": "PZO1121",
+        "pages": "154"
+      }
+    ],
     "uuid": "Compendium.pf1.weapons-and-ammo.Item.QigjqjvJ8j6f62Mo",
     "weaponGroups": ["bladesLight"],
     "weaponSubtype": "light",

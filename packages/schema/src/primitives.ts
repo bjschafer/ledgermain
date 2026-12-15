@@ -53,10 +53,11 @@ export type SkillId = string;
 
 /**
  * Foundry renamed its skill keys from three-letter ids to full names
- * (`kna` -> `knowledge.nature`) in class-skill lists, change targets and
- * actor skills, while formulas kept `@skills.<short>`. Every saved
- * CharacterDoc keys ranks by the short id, so both the data pipeline and the
- * Foundry importer map back rather than letting the rename through.
+ * (`kna` -> `knowledge.nature`) in class-skill lists, change targets, actor
+ * skills and some `@skills.*` formula paths, while most formulas still say
+ * `@skills.<short>`. Every saved CharacterDoc keys ranks by the short id, so
+ * both the data pipeline and the Foundry importer map back rather than
+ * letting the rename through.
  */
 export const FOUNDRY_LONG_SKILL_IDS: Readonly<Record<string, SkillId>> = {
   acrobatics: "acr",

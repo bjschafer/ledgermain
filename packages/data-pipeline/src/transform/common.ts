@@ -36,7 +36,7 @@ function str(v: unknown): string | undefined {
 export function normalizeChanges(value: unknown): Change[] {
   return asRecordArray(value)
     .map((c) => ({
-      formula: String(c.formula ?? ""),
+      formula: normalizeSkillFormula(String(c.formula ?? "")),
       target: normalizeSkillTarget(String(c.target ?? "")),
       type: String(c.type ?? "untyped"),
       // Only "set" is a meaningful departure from the default additive
@@ -58,7 +58,7 @@ export function normalizeUntargetedChanges(value: unknown): Change[] {
   return asRecordArray(value)
     .filter((c) => String(c.target ?? "") === "")
     .map((c) => ({
-      formula: String(c.formula ?? ""),
+      formula: normalizeSkillFormula(String(c.formula ?? "")),
       target: "",
       type: String(c.type ?? "untyped"),
       ...(c.operator === "set" ? { operator: "set" as const } : {}),
@@ -95,6 +95,19 @@ export function asStringArray(value: unknown): string[] {
 /** {@link normalizeSkillId} for a `skill.<id>` target; other targets pass through. */
 export function normalizeSkillTarget(target: string): string {
   return target.startsWith("skill.") ? `skill.${normalizeSkillId(target.slice(6))}` : target;
+}
+
+const LONG_SKILL_REF = new RegExp(
+  `@skills\\.(${Object.keys(FOUNDRY_LONG_SKILL_IDS)
+    .sort((a, b) => b.length - a.length)
+    .map((id) => id.replace(".", "\\."))
+    .join("|")})\\b`,
+  "g",
+);
+
+/** Rewrites `@skills.<long id>` roll-data paths to the short ids roll data is keyed by. */
+export function normalizeSkillFormula(formula: string): string {
+  return formula.replace(LONG_SKILL_REF, (_, long: string) => `@skills.${normalizeSkillId(long)}`);
 }
 
 const KNOWLEDGE_IDS = Object.entries(FOUNDRY_LONG_SKILL_IDS)
