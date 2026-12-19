@@ -4058,8 +4058,14 @@ button.delta-line[aria-expanded="true"] .delta-label {
    numeric Damage Reduction & Resistances group. Qualified with `.prof-chip` so
    it outranks that base, which is defined later in this file. */
 .prof-chip.immunity-chip {
+  gap: 4px;
   color: var(--sage);
   border-color: var(--gold-dim);
+}
+
+/* InfoTip owns the open state, so the caret turns from its `aria-expanded`. */
+.immunity-chip[aria-expanded="true"] .panel-caret {
+  transform: none;
 }
 
 .hp-pool-row {
@@ -10384,13 +10390,15 @@ button.prof-chip.damage-mode-chip {
   margin-top: 2px;
 }
 
-/* Disclosure chevron inside seals, sheet skill rows and saved-roll values:
-   the same Caret every collapsible header uses, sized down. ▲/▼ glyphs are
-   reserved for the baseline tint marker, which means higher/lower. */
+/* Disclosure chevron inside seals, sheet skill rows, saved-roll values and
+   immunity chips: the same Caret every collapsible header uses, sized down.
+   ▲/▼ glyphs are reserved for the baseline tint marker, which means
+   higher/lower. */
 .seal .caret,
 .sheet-skill-toggle .caret,
 .sheet-skill-fold .caret,
-.saved-roll-value-btn .caret {
+.saved-roll-value-btn .caret,
+.immunity-chip .caret {
   display: inline-flex;
   line-height: 0;
 }
@@ -10398,7 +10406,8 @@ button.prof-chip.damage-mode-chip {
 .seal .caret .panel-caret,
 .sheet-skill-toggle .caret .panel-caret,
 .sheet-skill-fold .caret .panel-caret,
-.saved-roll-value-btn .caret .panel-caret {
+.saved-roll-value-btn .caret .panel-caret,
+.immunity-chip .caret .panel-caret {
   width: 0.75rem;
   height: 0.75rem;
   margin-left: 0;

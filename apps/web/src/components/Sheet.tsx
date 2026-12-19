@@ -15,6 +15,7 @@ import type {
   CharacterDoc,
   DerivedSheet,
   DerivedSkill,
+  ModifierComponent,
   RefData,
   SituationalNote,
 } from "@pf1/schema";
@@ -66,6 +67,25 @@ import { StatSeal } from "./StatSeal.js";
 import { PinButton } from "./tracker/PinToggle.js";
 import { Caret } from "./Caret.js";
 import { SituationalNoteButton, SituationalNoteList } from "./SituationalNotes.js";
+
+function appliedSources(components: readonly ModifierComponent[]): string {
+  return components
+    .filter((c) => c.applied)
+    .map((c) => c.source)
+    .join(", ");
+}
+
+/** Immunity flag chip; the caret marks it as tappable for its source, like an expandable seal. */
+function ImmunityChip({ content, children }: { content: string; children: ReactNode }) {
+  return (
+    <InfoTip className="prof-chip immunity-chip" content={content}>
+      {children}
+      <span className="caret">
+        <Caret open={false} />
+      </span>
+    </InfoTip>
+  );
+}
 
 /**
  * One skill row — split out from `Sheet` so it can own its own `useFlashKey`
@@ -476,47 +496,35 @@ export function Sheet({
               (sheet.defenses.conversions?.length ?? 0) > 0) && (
               <div className="prof-strip">
                 {sheet.defenses.immunities?.map((entry) => (
-                  <InfoTip
+                  <ImmunityChip
                     key={`imm-${entry.qualifier}`}
-                    className="prof-chip immunity-chip"
-                    content={`Immune to ${qualifierLabel(entry.qualifier)} damage, from ${entry.components
-                      .filter((c) => c.applied)
-                      .map((c) => c.source)
-                      .join(", ")}`}
+                    content={`Immune to ${qualifierLabel(entry.qualifier)} damage, from ${appliedSources(entry.components)}`}
                   >
                     Immune: {capitalizeFirst(qualifierLabel(entry.qualifier))}
-                  </InfoTip>
+                  </ImmunityChip>
                 ))}
                 {/* Immunity to something that isn't a damage type (magic
                     sleep, paralysis, critical hits) — same chip. Only the
                     precision and nonlethal ones feed the damage box. */}
                 {sheet.defenses.effectImmunities?.map((entry) => (
-                  <InfoTip
+                  <ImmunityChip
                     key={`immEffect-${entry.qualifier}`}
-                    className="prof-chip immunity-chip"
-                    content={`Immune to ${EFFECT_IMMUNITY_LABELS[entry.qualifier]}, from ${entry.components
-                      .filter((c) => c.applied)
-                      .map((c) => c.source)
-                      .join(", ")}. ${
+                    content={`Immune to ${EFFECT_IMMUNITY_LABELS[entry.qualifier]}, from ${appliedSources(entry.components)}. ${
                       entry.qualifier === "precisionDamage" || entry.qualifier === "nonlethalDamage"
                         ? "Damage you type as precision or nonlethal is dropped automatically."
                         : "Nothing rolls against this; it's here so you and your GM can see it."
                     }`}
                   >
                     Immune: {capitalizeFirst(EFFECT_IMMUNITY_LABELS[entry.qualifier] ?? "")}
-                  </InfoTip>
+                  </ImmunityChip>
                 ))}
                 {sheet.defenses.conversions?.map((entry) => (
-                  <InfoTip
+                  <ImmunityChip
                     key={`convert-${entry.qualifier}`}
-                    className="prof-chip immunity-chip"
-                    content={`${capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}, from ${entry.components
-                      .filter((c) => c.applied)
-                      .map((c) => c.source)
-                      .join(", ")}. The damage box applies it automatically.`}
+                    content={`${capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}, from ${appliedSources(entry.components)}. The damage box applies it automatically.`}
                   >
                     {capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}
-                  </InfoTip>
+                  </ImmunityChip>
                 ))}
               </div>
             )}
