@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 
 import type { DerivedSense } from "@pf1/schema";
 
-import { senseChipLabel, senseTip } from "../src/model/sensesDisplay.js";
+import { senseChipLabel, senseSources } from "../src/model/sensesDisplay.js";
 
 function sense(over: Partial<DerivedSense> = {}): DerivedSense {
   return {
@@ -28,12 +28,12 @@ describe("senseChipLabel", () => {
   });
 });
 
-describe("senseTip", () => {
-  it("names the granting source", () => {
-    expect(senseTip(sense())).toBe("Granted by Dwarf");
+describe("senseSources", () => {
+  it("names the granting source with its range", () => {
+    expect(senseSources(sense())).toEqual([{ source: "Dwarf", detail: "60 ft.", applied: true }]);
   });
 
-  it("spells out which shorter-ranged grants the winner supersedes", () => {
+  it("puts the winner first and strikes the shorter-ranged grants it supersedes", () => {
     const overridden = sense({
       range: 90,
       components: [
@@ -41,10 +41,13 @@ describe("senseTip", () => {
         { source: "Acute Darkvision", type: "base", value: 90, applied: true },
       ],
     });
-    expect(senseTip(overridden)).toBe("Granted by Acute Darkvision · overrides Half-Orc 60 ft.");
+    expect(senseSources(overridden)).toEqual([
+      { source: "Acute Darkvision", detail: "90 ft.", applied: true },
+      { source: "Half-Orc", detail: "60 ft.", applied: false },
+    ]);
   });
 
-  it("omits the range on an overridden flag sense, where a value would be meaningless", () => {
+  it("omits the range on a flag sense, where a value would be meaningless", () => {
     const flag = sense({
       kind: "lowLight",
       label: "Low-light vision",
@@ -54,6 +57,9 @@ describe("senseTip", () => {
         { source: "Shadow's Sight", type: "untyped", value: 1, applied: false },
       ],
     });
-    expect(senseTip(flag)).toBe("Granted by Elf · overrides Shadow's Sight");
+    expect(senseSources(flag)).toEqual([
+      { source: "Elf", applied: true },
+      { source: "Shadow's Sight", applied: false },
+    ]);
   });
 });

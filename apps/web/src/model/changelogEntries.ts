@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-18-chip-sources",
+    date: "2026-12-18",
+    title: "Where it comes from",
+    note: "Tap an immunity, sense or proficiency on the sheet to see what grants it, listed right under it. A sense you get from two places shows the one being overridden, struck through.",
+  },
+  {
     id: "2026-12-18-loading-bar",
     date: "2026-12-18",
     title: "Loading bar",

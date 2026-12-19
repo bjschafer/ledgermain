@@ -234,6 +234,15 @@ test("an immunity zeroes its damage type and shows on the sheet", async ({ page 
   // The sheet advertises it as a flag chip, not a number.
   await expect(page.locator(".immunity-chip")).toContainText("Immune: Fire");
 
+  // Tapping the chip lists what grants it, directly beneath; tapping again closes it.
+  const chip = page.getByRole("button", { name: "Immune: Fire" });
+  await chip.click();
+  const sources = page.locator(".chip-sources");
+  await expect(sources).toContainText("Source");
+  await expect(sources).toContainText("Damage you type as fire is dropped automatically.");
+  await chip.click();
+  await expect(sources).toHaveCount(0);
+
   const amount = page.getByLabel("Amount");
   await amount.fill("30 fire");
   await expect(page.locator(".hp-damage-result")).toContainText("0");

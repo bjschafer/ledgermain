@@ -13,6 +13,7 @@ import {
 } from "@pf1/engine";
 import type {
   CharacterDoc,
+  Defenses,
   DerivedSheet,
   DerivedSkill,
   ModifierComponent,
@@ -46,7 +47,7 @@ import {
 import { portraitSrc } from "../model/portrait.js";
 import { ruleReferenceHref, skillReferenceHref, type RuleTopic } from "../model/referenceLinks.js";
 import { d20Formula, d20FormulaFor, damageFormula } from "../model/rollFormula.js";
-import { senseChipLabel, senseTip } from "../model/sensesDisplay.js";
+import { senseChipLabel, senseSources } from "../model/sensesDisplay.js";
 import { skillBreakdownComponents } from "../model/skillBreakdown.js";
 import { groupSituationalNotes } from "../model/situationalNotes.js";
 import { sheetSkillView } from "../model/sheetSkills.js";
@@ -59,6 +60,7 @@ import { AbilityDcList } from "./AbilityDcList.js";
 import { isPinned, type PinTarget } from "../model/pins.js";
 import { CopyButton } from "./CopyButton.js";
 import { HomebrewBadge } from "./HomebrewBadge.js";
+import { ChipStrip, type ChipEntry, type ChipSource } from "./ChipStrip.js";
 import { InfoTip } from "./InfoTip.js";
 import { PrecisionRiders } from "./PrecisionRiders.js";
 import { Provenance } from "./Provenance.js";
@@ -68,23 +70,40 @@ import { PinButton } from "./tracker/PinToggle.js";
 import { Caret } from "./Caret.js";
 import { SituationalNoteButton, SituationalNoteList } from "./SituationalNotes.js";
 
-function appliedSources(components: readonly ModifierComponent[]): string {
-  return components
-    .filter((c) => c.applied)
-    .map((c) => c.source)
-    .join(", ");
+function componentSources(components: readonly ModifierComponent[]): ChipSource[] {
+  return components.map((c) => ({ source: c.source, applied: c.applied }));
 }
 
-/** Immunity flag chip; the caret marks it as tappable for its source, like an expandable seal. */
-function ImmunityChip({ content, children }: { content: string; children: ReactNode }) {
-  return (
-    <InfoTip className="prof-chip immunity-chip" content={content}>
-      {children}
-      <span className="caret">
-        <Caret open={false} />
-      </span>
-    </InfoTip>
-  );
+/** Immunity and damage-conversion chips for the Damage Reduction & Resistances group. */
+function defenseChips(defenses: Defenses): ChipEntry[] {
+  return [
+    ...(defenses.immunities ?? []).map((e) => ({
+      key: `imm-${e.qualifier}`,
+      className: "immunity-chip",
+      label: `Immune: ${capitalizeFirst(qualifierLabel(e.qualifier))}`,
+      sources: componentSources(e.components),
+      note: `Damage you type as ${qualifierLabel(e.qualifier)} is dropped automatically.`,
+    })),
+    // Immunity to something that isn't a damage type (magic sleep, paralysis,
+    // critical hits). Only the precision and nonlethal ones feed the damage box.
+    ...(defenses.effectImmunities ?? []).map((e) => ({
+      key: `immEffect-${e.qualifier}`,
+      className: "immunity-chip",
+      label: `Immune: ${capitalizeFirst(EFFECT_IMMUNITY_LABELS[e.qualifier] ?? "")}`,
+      sources: componentSources(e.components),
+      note:
+        e.qualifier === "precisionDamage" || e.qualifier === "nonlethalDamage"
+          ? "Damage you type as precision or nonlethal is dropped automatically."
+          : "Nothing rolls against this; it's here so you and your GM can see it.",
+    })),
+    ...(defenses.conversions ?? []).map((e) => ({
+      key: `convert-${e.qualifier}`,
+      className: "immunity-chip",
+      label: capitalizeFirst(DAMAGE_CONVERSION_LABELS[e.qualifier] ?? ""),
+      sources: componentSources(e.components),
+      note: "The damage box applies it automatically.",
+    })),
+  ];
 }
 
 /**
@@ -263,6 +282,7 @@ export function Sheet({
   const hpEffective = effectiveHp(doc.live.hp);
   const hpPct = hpMax > 0 ? Math.max(0, Math.min(1, hpEffective / hpMax)) : 0;
   const hpLow = isHpLow(hpEffective, hpMax);
+  const defenseChipList = sheet.defenses ? defenseChips(sheet.defenses) : [];
 
   return (
     <section className="sheet" aria-label="Live character sheet">
@@ -485,49 +505,11 @@ export function Sheet({
               />
             ) : null}
             {/* Immunity is a flag, not a magnitude, so it gets a chip rather
-                than a StatSeal — there is no number to seal. Chips live in
-                their own full-width `.prof-strip` row (`.stat-group-grid >
-                .prof-strip` spans every column) instead of as `--3` grid
-                items directly, so each chip sizes to its text and wraps into
-                a flowing row instead of stretching to a full 1fr column and
-                wrapping its own label across two lines. */}
-            {((sheet.defenses.immunities?.length ?? 0) > 0 ||
-              (sheet.defenses.effectImmunities?.length ?? 0) > 0 ||
-              (sheet.defenses.conversions?.length ?? 0) > 0) && (
-              <div className="prof-strip">
-                {sheet.defenses.immunities?.map((entry) => (
-                  <ImmunityChip
-                    key={`imm-${entry.qualifier}`}
-                    content={`Immune to ${qualifierLabel(entry.qualifier)} damage, from ${appliedSources(entry.components)}`}
-                  >
-                    Immune: {capitalizeFirst(qualifierLabel(entry.qualifier))}
-                  </ImmunityChip>
-                ))}
-                {/* Immunity to something that isn't a damage type (magic
-                    sleep, paralysis, critical hits) — same chip. Only the
-                    precision and nonlethal ones feed the damage box. */}
-                {sheet.defenses.effectImmunities?.map((entry) => (
-                  <ImmunityChip
-                    key={`immEffect-${entry.qualifier}`}
-                    content={`Immune to ${EFFECT_IMMUNITY_LABELS[entry.qualifier]}, from ${appliedSources(entry.components)}. ${
-                      entry.qualifier === "precisionDamage" || entry.qualifier === "nonlethalDamage"
-                        ? "Damage you type as precision or nonlethal is dropped automatically."
-                        : "Nothing rolls against this; it's here so you and your GM can see it."
-                    }`}
-                  >
-                    Immune: {capitalizeFirst(EFFECT_IMMUNITY_LABELS[entry.qualifier] ?? "")}
-                  </ImmunityChip>
-                ))}
-                {sheet.defenses.conversions?.map((entry) => (
-                  <ImmunityChip
-                    key={`convert-${entry.qualifier}`}
-                    content={`${capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}, from ${appliedSources(entry.components)}. The damage box applies it automatically.`}
-                  >
-                    {capitalizeFirst(DAMAGE_CONVERSION_LABELS[entry.qualifier] ?? "")}
-                  </ImmunityChip>
-                ))}
-              </div>
-            )}
+                than a StatSeal — there is no number to seal. The strip is its
+                own full-width row (`.stat-group-grid > .prof-strip` spans every
+                column), so each chip sizes to its text and wraps into a
+                flowing row instead of stretching to a full 1fr column. */}
+            {defenseChipList.length > 0 && <ChipStrip chips={defenseChipList} />}
           </div>
         </div>
       ) : null}
@@ -1019,13 +1001,13 @@ export function Sheet({
             <span className="stat-group-legend">Senses</span>
             <div className="stat-group-rule" />
           </div>
-          <div className="prof-strip">
-            {sheet.senses.map((sense) => (
-              <InfoTip key={sense.kind} className="prof-chip" content={senseTip(sense)}>
-                {senseChipLabel(sense)}
-              </InfoTip>
-            ))}
-          </div>
+          <ChipStrip
+            chips={sheet.senses.map((sense) => ({
+              key: sense.kind,
+              label: senseChipLabel(sense),
+              sources: senseSources(sense),
+            }))}
+          />
         </div>
       )}
 
@@ -1161,7 +1143,7 @@ export function Sheet({
         </div>
       </div>
 
-      {/* Proficiencies — read-only, provenance on hover/tap. Last
+      {/* Proficiencies — read-only, provenance on tap. Last
           on the sheet on purpose: what you're proficient with is settled at
           build time and almost never consulted mid-combat, so it shouldn't
           push the numbers that are down the page. */}
@@ -1171,17 +1153,15 @@ export function Sheet({
             <span className="stat-group-legend">Proficiencies</span>
             <div className="stat-group-rule" />
           </div>
-          <div className="prof-strip">
-            {[...sheet.proficiencies.weapons, ...sheet.proficiencies.armor].map((line, i) => (
-              <InfoTip
-                key={`${line.label}-${i}`}
-                className="prof-chip"
-                content={`Granted by ${line.grants.map((g) => g.source).join(", ")}`}
-              >
-                {line.label}
-              </InfoTip>
-            ))}
-          </div>
+          <ChipStrip
+            chips={[...sheet.proficiencies.weapons, ...sheet.proficiencies.armor].map(
+              (line, i) => ({
+                key: `${line.label}-${i}`,
+                label: line.label,
+                sources: line.grants.map((g) => ({ source: g.source, applied: true })),
+              }),
+            )}
+          />
         </div>
       )}
     </section>

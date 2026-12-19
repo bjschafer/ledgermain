@@ -4058,14 +4058,8 @@ button.delta-line[aria-expanded="true"] .delta-label {
    numeric Damage Reduction & Resistances group. Qualified with `.prof-chip` so
    it outranks that base, which is defined later in this file. */
 .prof-chip.immunity-chip {
-  gap: 4px;
   color: var(--sage);
   border-color: var(--gold-dim);
-}
-
-/* InfoTip owns the open state, so the caret turns from its `aria-expanded`. */
-.immunity-chip[aria-expanded="true"] .panel-caret {
-  transform: none;
 }
 
 .hp-pool-row {
@@ -10318,9 +10312,8 @@ button.prof-chip.damage-mode-chip {
 
 /* Proficiencies stat-group (issue #81) — a compact wrapped strip of
    read-only chips (Simple Weapons, Light Armor, Longsword, ...); each opens
-   an InfoTip on hover/tap showing which class/feat/race granted it. Same
-   resting look as `.chip.display-only` (dashed border, no press affordance)
-   since there's nothing to toggle here. */
+   a panel showing which class/feat/race granted it. Same resting look as
+   `.chip.display-only` (dashed border) since there's nothing to toggle. */
 .prof-strip {
   display: flex;
   flex-wrap: wrap;
@@ -10346,6 +10339,30 @@ button.prof-chip.damage-mode-chip {
 .prof-chip:focus-visible {
   border-color: var(--gold-dim);
   opacity: 1;
+}
+
+/* A chip that opens its sources (`ChipStrip`). The panel takes a full line of
+   the strip, landing directly under the chip that opened it. */
+button.prof-chip.source-chip {
+  gap: 4px;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.prof-chip.source-chip[aria-expanded="true"] {
+  border-color: var(--gold);
+  opacity: 1;
+}
+
+.prof-strip > .chip-sources {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.chip-sources-note {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 /* Empty-search affordance (issue #88) — sits inside the existing `.empty`
@@ -10391,14 +10408,14 @@ button.prof-chip.damage-mode-chip {
 }
 
 /* Disclosure chevron inside seals, sheet skill rows, saved-roll values and
-   immunity chips: the same Caret every collapsible header uses, sized down.
+   source chips: the same Caret every collapsible header uses, sized down.
    ▲/▼ glyphs are reserved for the baseline tint marker, which means
    higher/lower. */
 .seal .caret,
 .sheet-skill-toggle .caret,
 .sheet-skill-fold .caret,
 .saved-roll-value-btn .caret,
-.immunity-chip .caret {
+.source-chip .caret {
   display: inline-flex;
   line-height: 0;
 }
@@ -10407,7 +10424,7 @@ button.prof-chip.damage-mode-chip {
 .sheet-skill-toggle .caret .panel-caret,
 .sheet-skill-fold .caret .panel-caret,
 .saved-roll-value-btn .caret .panel-caret,
-.immunity-chip .caret .panel-caret {
+.source-chip .caret .panel-caret {
   width: 0.75rem;
   height: 0.75rem;
   margin-left: 0;
