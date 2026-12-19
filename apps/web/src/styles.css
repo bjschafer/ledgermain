@@ -3215,6 +3215,28 @@ button.delta-line[aria-expanded="true"] .delta-label {
   color: var(--gold-dim-ink);
 }
 
+.load-progress {
+  width: min(240px, 60vw);
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.load-progress-fill {
+  height: 100%;
+  background: var(--gold-dim);
+  transform-origin: left;
+  transition: transform 150ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-progress-fill {
+    transition: none;
+  }
+}
+
 /* Share-link reader (SharedSheet.tsx): the sheet alone, with no rail or
    tracker column beside it to share the width with. */
 .shared-sheet {

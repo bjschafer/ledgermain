@@ -12,7 +12,15 @@
  * where the data lives.
  */
 import { basename, dirname, join } from "node:path";
-import { copyFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -34,6 +42,17 @@ cpSync(src, dest, {
 });
 // An earlier build may have left them behind; this copy is not a clean slate.
 for (const file of REFERENCE_ONLY) rmSync(join(dest, file), { force: true });
+
+// The loader weights its loading bar by these byte lengths, so they must
+// measure the files exactly as served: the vendored copies, after oxfmt.
+const metaPath = join(dest, "meta.json");
+const meta = JSON.parse(readFileSync(metaPath, "utf8")) as { hashes: Record<string, string> };
+const sizes = Object.fromEntries(
+  Object.keys(meta.hashes)
+    .filter((file) => !REFERENCE_ONLY.includes(file))
+    .map((file) => [file, statSync(join(dest, file)).size]),
+);
+writeFileSync(metaPath, JSON.stringify({ ...meta, sizes }));
 
 // Ship the OGL + NOTICE alongside the data so the deployed app is compliant.
 for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {

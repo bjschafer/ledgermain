@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-18-loading-bar",
+    date: "2026-12-18",
+    title: "Loading bar",
+    note: "When the app has rules to download, as on the first visit after a rules update, a bar shows how far along it is. While it loads, the top bar already shows you signed in instead of offering a sign-in.",
+  },
+  {
     id: "2026-12-13-open-in-reference",
     date: "2026-12-13",
     title: "Open it in Reference",

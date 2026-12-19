@@ -15,10 +15,52 @@ import { cachedJson, openRefDataCache } from "./cache.js";
 
 const BASE = `${import.meta.env.BASE_URL}data`;
 
-async function fetchText(file: string, init?: RequestInit): Promise<string> {
+/** The served `meta.json`: `scripts/copy-refdata.ts` adds each served file's byte length. */
+type ServedMeta = RefDataMeta & { sizes?: Record<string, number> };
+
+async function fetchText(
+  file: string,
+  init?: RequestInit,
+  onBytes?: (bytes: number) => void,
+): Promise<string> {
   const res = await fetch(`${BASE}/${file}`, init);
   if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status} ${res.statusText}`);
-  return await res.text();
+  if (!onBytes || !res.body) return await res.text();
+  // Counted as the body streams in, so the loading screen can move. These are
+  // decoded bytes, the unit `sizes` is in, not what crossed the wire.
+  const counted = res.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        onBytes(chunk.byteLength);
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+  return await new Response(counted).text();
+}
+
+let progress = 0;
+const progressListeners = new Set<() => void>();
+
+/** How much of the dataset is in hand, from 0 to 1. Only ever grows. */
+export function getRefDataProgress(): number {
+  return progress;
+}
+
+export function subscribeRefDataProgress(listener: () => void): () => void {
+  progressListeners.add(listener);
+  return () => {
+    progressListeners.delete(listener);
+  };
+}
+
+function reportProgress(fraction: number): void {
+  // Whole percents: a report per network chunk would re-render the loading
+  // screen hundreds of times for no visible change.
+  const next = Math.min(1, Math.floor(fraction * 100) / 100);
+  if (next <= progress) return;
+  progress = next;
+  for (const listener of progressListeners) listener();
 }
 
 let cache: Promise<RefData> | undefined;
@@ -30,10 +72,35 @@ export function loadRefData(): Promise<RefData> {
 }
 
 async function fetchAll(): Promise<RefData> {
-  const meta = JSON.parse(await fetchText("meta.json", { cache: "no-cache" })) as RefDataMeta;
+  const meta = JSON.parse(await fetchText("meta.json", { cache: "no-cache" })) as ServedMeta;
   const store = await openRefDataCache(meta.hashes);
 
-  const getJson = cachedJson(store, fetchText);
+  // Progress is weighted by size: a handful of collections carry most of the
+  // bytes, so counting files would sit near full while most of the download
+  // is still to come. A cache hit counts whole once it has parsed. Every
+  // `getJson` call below is made before any of them settles, so `total` is
+  // complete before the first report.
+  let total = 0;
+  let arrived = 0;
+  const arrive = (bytes: number) => {
+    arrived += bytes;
+    if (total > 0) reportProgress(arrived / total);
+  };
+  const getJson = <T>(file: string): Promise<T> => {
+    const size = meta.sizes?.[file] ?? 0;
+    total += size;
+    let streamed = 0;
+    const read = cachedJson(store, (f) =>
+      fetchText(f, undefined, (bytes) => {
+        streamed += bytes;
+        arrive(bytes);
+      }),
+    );
+    return read<T>(file).then((value) => {
+      arrive(Math.max(0, size - streamed));
+      return value;
+    });
+  };
 
   const [
     races,

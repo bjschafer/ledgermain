@@ -1,4 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import type { CharacterDoc } from "@pf1/schema";
 
@@ -29,6 +37,7 @@ import { Welcome } from "./components/Welcome.js";
 import { PlayNav } from "./components/tracker/PlayNav.js";
 import { StatStrip } from "./components/tracker/StatStrip.js";
 import { Tracker } from "./components/tracker/Tracker.js";
+import { getRefDataProgress, subscribeRefDataProgress } from "./refdata/loader.js";
 import { RollDataProvider } from "./state/rollData.js";
 import { LinkRefDataProvider } from "./state/linkRefData.js";
 import { SpellBonusesProvider } from "./state/spellBonuses.js";
@@ -59,11 +68,23 @@ const PrintView = lazy(() =>
 
 /** Held between "reference data is still loading" and "a mode chunk is still loading". */
 function LoadingScreen() {
+  const progress = useSyncExternalStore(subscribeRefDataProgress, getRefDataProgress);
+  const percent = Math.round(progress * 100);
   return (
     <div className="state-screen">
       <div>
         <div className="glyph">✦</div>
         <p>Unrolling the compendium…</p>
+        <div
+          className="load-progress"
+          role="progressbar"
+          aria-label="Loading the rules"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+        >
+          <div className="load-progress-fill" style={{ transform: `scaleX(${progress})` }} />
+        </div>
       </div>
     </div>
   );

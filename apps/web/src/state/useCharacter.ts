@@ -58,6 +58,7 @@ import {
   isSessionExpired,
   loginUrl,
   markSessionExpired,
+  parseSessionFragment,
 } from "../sync/session.js";
 import { dexieSyncStore } from "../sync/store.js";
 import type { SyncStatus } from "../sync/status.js";
@@ -199,12 +200,14 @@ export function useCharacter(): CharacterStore {
   const [firstVisit, setFirstVisit] = useState(false);
   const [actionPending, setActionPending] = useState(false);
   const [actionError, setActionError] = useState<string>();
-  // Seeded synchronously (no flash of "disabled" then "signed-out") — the
-  // open-sync effect below upgrades this to "syncing"/"idle"/"error" once it
-  // has actually checked the stored token against the API.
+  // Seeded synchronously, so the masthead never offers a signed-in player a
+  // sign-in while the data loads. A stored token, or one the sign-in redirect
+  // just left in the fragment, means the open-sync pass below runs the moment
+  // the load finishes and settles this to "idle", "error" or "expired".
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(() => {
     if (!apiBaseUrl()) return { kind: "disabled" };
-    return !getStoredToken() && isSessionExpired() ? { kind: "expired" } : { kind: "signed-out" };
+    if (getStoredToken() || parseSessionFragment(window.location.hash)) return { kind: "syncing" };
+    return isSessionExpired() ? { kind: "expired" } : { kind: "signed-out" };
   });
 
   const clearActionError = useCallback(() => setActionError(undefined), []);
