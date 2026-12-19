@@ -7150,17 +7150,18 @@ input[type="text"].saved-roll-name:focus {
   margin-top: 4px;
 }
 
-/* Each feature is a row on a two-column grid: name (grows) beside a
-   FIXED-width caret gutter, so the disclosure triangle sits at the same x
-   offset on every row regardless of name length — the flex layout this
-   replaced let a wrapping name push its trailing toggle onto an orphaned
-   line of its own. A row with no description renders no toggle at all (see
-   `ClassFeatureRow`/`ArchetypeFeatureRow`), leaving column 2 empty rather
-   than a dead triangle. The `+` selector borders give the list row
-   separation and a scannable "catalog" feel, matching `.pick-row`. */
+/* Each feature is a row on a three-column grid: name (grows), an optional
+   Reference link, then a FIXED-width caret gutter, so the disclosure triangle
+   sits at the same x offset on every row regardless of name length. A row
+   with no description renders no toggle at all (see
+   `ClassFeatureRow`/`ArchetypeFeatureRow`), leaving the gutter empty rather
+   than a dead triangle. The link needs its own `auto` column: auto-placed
+   into the 20px gutter, its nowrap text spills past the row's right edge.
+   The `+` selector borders give the list row separation and a scannable
+   "catalog" feel, matching `.pick-row`. */
 .cf-archetype-feature {
   display: grid;
-  grid-template-columns: 1fr 20px;
+  grid-template-columns: 1fr auto 20px;
   align-items: start;
   column-gap: 8px;
   padding: 7px 6px;
@@ -7189,6 +7190,11 @@ input[type="text"].saved-roll-name:focus {
   min-width: 0;
 }
 
+.cf-archetype-feature > .ref-entry-link {
+  grid-column: 2;
+  font-size: 0.75rem;
+}
+
 /* A replaces/context note is a sentence, not a row suffix — always its own
    full-width line under the name rather than squeezed into the name column
    or the caret gutter. Matches the block layout's gold left-rule treatment
@@ -7203,12 +7209,12 @@ input[type="text"].saved-roll-name:focus {
 
 /* FeatureDescription's markup/behavior is untouched (see its docstring) —
    this only repositions the `<details>` as a grid item: collapsed, it's the
-   fixed-width caret gutter (column 2); open, it spans the full row width and
+   fixed-width caret gutter (column 3); open, it spans the full row width and
    drops to its own line below, with the same left-rule treatment as
    `.feature-note` so the expanded prose reads as a distinct block rather
    than squeezed into the row grid. */
 .cf-archetype-feature .spell-detail {
-  grid-column: 2;
+  grid-column: 3;
   margin: 0;
 }
 
