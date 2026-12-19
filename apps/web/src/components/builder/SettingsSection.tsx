@@ -44,6 +44,7 @@ import type { ImportReport } from "../../model/externalImport.js";
 import { HERO_POINT_CAP } from "../../model/heroPoints.js";
 import { spellsPanelVisible } from "../../model/spellcasting.js";
 import { DEFAULT_XP_TRACK, type XpTrack } from "../../model/xp.js";
+import { loadChunk } from "../../state/loadChunk.js";
 import { showToast } from "../../state/toast.js";
 import { TEXT_SIZE_LABEL, TEXT_SIZES, type TextSize } from "../../state/useTextSize.js";
 import { CopyButton, writeClipboard } from "../CopyButton.js";
@@ -159,7 +160,7 @@ export function SettingsSection({
     e.target.value = "";
     if (!file) return;
     try {
-      const { importPickedFile } = await import("../../model/importPickedFile.js");
+      const { importPickedFile } = await loadChunk(() => import("../../model/importPickedFile.js"));
       const { doc: parsed, report, message } = await importPickedFile(file, refData, doc.id);
       setImportError(undefined);
       setImportReport(report);

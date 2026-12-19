@@ -5,11 +5,14 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 import { SAMPLE_ID } from "../db/characters.js";
 import type { ImportReport } from "../model/externalImport.js";
 import { setWelcomeDismissed } from "../model/welcome.js";
+import { loadChunk } from "../state/loadChunk.js";
 import { showToast } from "../state/toast.js";
 import { apiBaseUrl } from "../sync/config.js";
 
 const ImportReportPanel = lazy(() =>
-  import("./ImportReportPanel.js").then((m) => ({ default: m.ImportReportPanel })),
+  loadChunk(() => import("./ImportReportPanel.js")).then((m) => ({
+    default: m.ImportReportPanel,
+  })),
 );
 
 type Destination = "play" | "build";
@@ -64,7 +67,7 @@ export function Welcome({
     setBusy(true);
     setError(undefined);
     try {
-      const { importPickedFile } = await import("../model/importPickedFile.js");
+      const { importPickedFile } = await loadChunk(() => import("../model/importPickedFile.js"));
       const picked = await importPickedFile(file, refData, activeId);
       await onImport(picked.doc);
       showToast({ message: picked.message });

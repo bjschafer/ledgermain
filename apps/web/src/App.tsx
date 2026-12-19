@@ -44,6 +44,7 @@ import { SpellBonusesProvider } from "./state/spellBonuses.js";
 import { prefersReducedMotion } from "./state/motion.js";
 import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
 import { expandPanelsIn } from "./state/panelExpand.js";
+import { loadChunk } from "./state/loadChunk.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./state/useMediaQuery.js";
@@ -57,13 +58,15 @@ import { useTextSize, type TextSize } from "./state/useTextSize.js";
  * component.
  */
 const BuildMode = lazy(() =>
-  import("./components/BuildMode.js").then((m) => ({ default: m.BuildMode })),
+  loadChunk(() => import("./components/BuildMode.js")).then((m) => ({ default: m.BuildMode })),
 );
 const SettingsMode = lazy(() =>
-  import("./components/SettingsMode.js").then((m) => ({ default: m.SettingsMode })),
+  loadChunk(() => import("./components/SettingsMode.js")).then((m) => ({
+    default: m.SettingsMode,
+  })),
 );
 const PrintView = lazy(() =>
-  import("./components/PrintView.js").then((m) => ({ default: m.PrintView })),
+  loadChunk(() => import("./components/PrintView.js")).then((m) => ({ default: m.PrintView })),
 );
 
 /** Held between "reference data is still loading" and "a mode chunk is still loading". */

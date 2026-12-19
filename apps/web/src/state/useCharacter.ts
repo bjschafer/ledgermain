@@ -64,6 +64,7 @@ import { dexieSyncStore } from "../sync/store.js";
 import type { SyncStatus } from "../sync/status.js";
 import { requestJump } from "./navigation.js";
 import { deviceName, stampLocalSave } from "./deviceName.js";
+import { setFlushBeforeReload } from "./loadChunk.js";
 import { clearAllSessionLogs, readSessionLog, writeSessionLog } from "./sessionLog.js";
 import { showToast } from "./toast.js";
 import {
@@ -378,6 +379,7 @@ export function useCharacter(): CharacterStore {
   useEffect(() => {
     flushSaveRef.current = flushPendingSave;
   }, [flushPendingSave]);
+  useEffect(() => setFlushBeforeReload(() => flushSaveRef.current()), []);
 
   // One sync operation at a time. A focus-triggered pass racing a debounced
   // push could otherwise send an older copy after a newer one.

@@ -5,16 +5,21 @@ import { App } from "./App.js";
 import { ErrorBoundary } from "./components/ErrorBoundary.js";
 import { isLegacyHost, parseHandoffHash } from "./model/legacyHost.js";
 import { parseShareHash } from "./model/shareLink.js";
+import { loadChunk } from "./state/loadChunk.js";
 import "./styles.css";
 
 const SharedSheet = lazy(() =>
-  import("./components/SharedSheet.js").then((m) => ({ default: m.SharedSheet })),
+  loadChunk(() => import("./components/SharedSheet.js")).then((m) => ({
+    default: m.SharedSheet,
+  })),
 );
 const LegacyMove = lazy(() =>
-  import("./components/LegacyMove.js").then((m) => ({ default: m.LegacyMove })),
+  loadChunk(() => import("./components/LegacyMove.js")).then((m) => ({ default: m.LegacyMove })),
 );
 const HandoffImport = lazy(() =>
-  import("./components/HandoffImport.js").then((m) => ({ default: m.HandoffImport })),
+  loadChunk(() => import("./components/HandoffImport.js")).then((m) => ({
+    default: m.HandoffImport,
+  })),
 );
 
 /**
