@@ -143,8 +143,22 @@ describe("formatRoundsLeft", () => {
     expect(formatRoundsLeft(1)).toBe("1 rd");
   });
 
-  it("stays in rounds rather than borrowing formatDuration's min/hr units", () => {
+  it("stays in rounds under 10 minutes rather than borrowing formatDuration's min/hr units", () => {
     expect(formatRoundsLeft(40)).toBe("40 rds");
+    expect(formatRoundsLeft(99)).toBe("99 rds");
+  });
+
+  it("reads long durations in minutes and hours", () => {
+    expect(formatRoundsLeft(100)).toBe("10 min");
+    expect(formatRoundsLeft(3000)).toBe("5 hr");
+    expect(formatRoundsLeft(3600)).toBe("6 hr");
+    expect(formatRoundsLeft(2990)).toBe("4 hr 59 min");
+  });
+
+  it("rounds partial minutes up, so a running effect never reads as shorter than it is", () => {
+    expect(formatRoundsLeft(101)).toBe("11 min");
+    expect(formatRoundsLeft(2999)).toBe("5 hr");
+    expect(formatRoundsLeft(599)).toBe("1 hr");
   });
 });
 

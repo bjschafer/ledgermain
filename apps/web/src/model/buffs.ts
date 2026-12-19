@@ -538,10 +538,17 @@ export function formatDuration(rounds: number | undefined): string {
 }
 
 /**
- * Rounds-left label for the next-expiry summary. Always in rounds (the unit
- * the round control advances), unlike {@link formatDuration}'s coarser
- * min/hr reading, with a singular that reads correctly.
+ * Rounds-left label for the next-expiry summary. Counts in rounds (the unit
+ * the round control advances) while the effect is under 10 minutes out, with
+ * a singular that reads correctly. Past that, round-level precision is noise
+ * (Mage Armor reads "5 hr", not "3000 rds"), so it rounds up to whole minutes:
+ * an effect isn't shown as gone a minute early.
  */
 export function formatRoundsLeft(rounds: number): string {
-  return `${rounds} ${rounds === 1 ? "rd" : "rds"}`;
+  if (rounds < 100) return `${rounds} ${rounds === 1 ? "rd" : "rds"}`;
+  const minutes = Math.ceil(rounds / 10);
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) return `${rest} min`;
+  return rest === 0 ? `${hours} hr` : `${hours} hr ${rest} min`;
 }
