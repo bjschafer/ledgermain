@@ -91,8 +91,8 @@ function damageLabel(part: { text: string; types: string[]; count?: number }): s
  * The sheet's Spell Focus / Spell Penetration-family bonuses come from
  * `useSpellBonuses` (see `state/spellBonuses.tsx` for why a context): the DC
  * chip silently folds the matching school bonus in (the details Save row
- * names the source), and the details SR row gains the character's full check
- * vs SR when a CL-check bonus exists.
+ * names the source), and the details SR row's check folds in any CL-check
+ * bonus, naming its source.
  */
 export function SpellDetail({
   spell,
@@ -246,6 +246,7 @@ function SpellDetailBody({
   const duration = formatSpellDuration(spell, casterLevel, fx);
   const components = formatSpellComponents(spell);
   const concDC = concentrationDC(spellLevel);
+  const srDetail = srCheckDetail(clChecks);
   const linkRefData = useLinkRefData();
   const referenceHref = linkRefData ? spellReferenceHref(linkRefData, spell.id, casterLevel) : null;
   const showSlot = slotLevel !== undefined && slotLevel !== spellLevel;
@@ -305,13 +306,10 @@ function SpellDetailBody({
           <span className="spell-detail-label">SR</span>
           <span className="spell-detail-value">
             {spell.sr.charAt(0).toUpperCase() + spell.sr.slice(1)}
-            {/* The full check only renders for a character with a CL-check
-                bonus — the base 1d20+CL case stays unannotated, and a spell
-                SR never applies to (sr starts with "no") gets no line. */}
-            {clChecks?.sr && !/^no\b/i.test(spell.sr) && (
+            {!/^no\b/i.test(spell.sr) && (
               <span className="spell-detail-fine">
-                your check 1d20+{casterLevel + srCheckBonus(clChecks)} vs SR (CL {casterLevel},{" "}
-                {srCheckDetail(clChecks)})
+                your check 1d20+{casterLevel + srCheckBonus(clChecks)} vs SR
+                {srDetail && ` (CL ${casterLevel}, ${srDetail})`}
               </span>
             )}
           </span>

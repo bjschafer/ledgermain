@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-18-sr-check",
+    date: "2026-12-18",
+    title: "Your check against spell resistance",
+    note: "A spell that allows spell resistance shows your full check in its details, 1d20 plus your caster level and any bonus, the same way concentration shows its DC. The printed sheet lists it next to your caster level.",
+  },
+  {
     id: "2026-12-18-chip-sources",
     date: "2026-12-18",
     title: "Where it comes from",

@@ -156,8 +156,8 @@ export interface PrintCaster {
   ability: string;
   preparation: "prepared" | "spontaneous" | "hybrid";
   levels: PrintSpellLevel[];
-  /** Bonus on CL checks to overcome SR (Spell Penetration family); absent when zero. */
-  srCheckBonus?: number;
+  /** Caster level check total to overcome SR: CL plus any Spell Penetration-family bonus. */
+  srCheck: number;
   /** Concentration check bonus; absent for extract casters. */
   concentration?: number;
   /**
@@ -347,17 +347,17 @@ function buildCasters(doc: CharacterDoc, sheet: DerivedSheet, refData: RefData):
         spells: spellsByLevel.get(level) ?? [],
       }));
 
-    const srBonus = srCheckBonus(sheet.clChecks);
+    const casterLevel = casterLevelForClass(tag, classLevel);
     const concentration = sheet.concentration?.find((c) => c.classTag === tag)?.total;
     const dcNotes = spellDCSchoolDeltas(sheet.spellDCs);
     out.push({
       classTag: tag,
       className: classDef?.name ?? tag,
-      casterLevel: casterLevelForClass(tag, classLevel),
+      casterLevel,
       ability: ABILITY_ABBR[model.ability],
       preparation: model.preparation,
       levels,
-      ...(srBonus !== 0 ? { srCheckBonus: srBonus } : {}),
+      srCheck: casterLevel + srCheckBonus(sheet.clChecks),
       ...(concentration !== undefined ? { concentration } : {}),
       ...(dcNotes.length > 0 ? { dcNotes } : {}),
     });

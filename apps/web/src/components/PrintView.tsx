@@ -335,8 +335,7 @@ export function PrintView({
               {c.className} Spells{" "}
               <span className="print-hint">
                 CL {c.casterLevel}
-                {c.srCheckBonus !== undefined &&
-                  ` (${c.srCheckBonus > 0 ? "+" : ""}${c.srCheckBonus} vs SR)`}
+                {` · SR check +${c.srCheck}`}
                 {c.concentration !== undefined &&
                   ` · Concentration ${c.concentration >= 0 ? "+" : ""}${c.concentration}`}
                 {c.dcNotes !== undefined && ` · DC ${c.dcNotes.join(", ")}`}
