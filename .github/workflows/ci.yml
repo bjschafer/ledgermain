@@ -50,6 +50,11 @@ jobs:
       # Workers pool) via the root --filter '*' fan-out.
       - name: Unit tests
         run: bun run test
+        # Miniflare's "in-memory" KV storage is SQLite under os.tmpdir(),
+        # fsynced on every write. The runner's /tmp is disk, so a slow-disk
+        # moment times out the storage-heavy api tests (100 KV puts per cap test).
+        env:
+          TMPDIR: /dev/shm
 
   e2e:
     name: E2E (Playwright ${{ matrix.shard }}/${{ strategy.job-total }})
