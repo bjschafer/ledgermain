@@ -196,6 +196,15 @@
   flex: 1 1 320px;
 }
 
+/* A heads-up rather than a fault, so it keeps the neutral hairline. */
+.sync-banner.local-copy-notice {
+  border-color: var(--line);
+}
+
+.local-copy-notice .sync-banner-body strong {
+  color: var(--ink);
+}
+
 .sync-banner-body strong {
   color: var(--oxblood-ink);
 }

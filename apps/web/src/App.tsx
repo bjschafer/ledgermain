@@ -28,6 +28,7 @@ import { CharacterSwitcher } from "./components/CharacterSwitcher.js";
 import { Dialog } from "./components/Dialog.js";
 import { FeedbackButton } from "./components/FeedbackButton.js";
 import { FloatingControls } from "./components/FloatingControls.js";
+import { LocalCopyNotice } from "./components/LocalCopy.js";
 import { ReferenceLink } from "./components/ReferenceLink.js";
 import { ScrollTopButton } from "./components/ScrollTopButton.js";
 import { Sheet } from "./components/Sheet.js";
@@ -44,6 +45,7 @@ import { SpellBonusesProvider } from "./state/spellBonuses.js";
 import { prefersReducedMotion } from "./state/motion.js";
 import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
 import { expandPanelsIn } from "./state/panelExpand.js";
+import { requestPersistenceQuietly } from "./state/storageSafety.js";
 import { loadChunk } from "./state/loadChunk.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
@@ -187,6 +189,12 @@ export function App() {
       hash: arrivedHash,
     });
 
+  // Browsers judge the request by how much the site is used, so a first visit is too early.
+  const returning = store.status === "ready" && !store.firstVisit;
+  useEffect(() => {
+    if (returning) requestPersistenceQuietly();
+  }, [returning]);
+
   if (printOpen && store.doc && store.sheet && store.refData) {
     return (
       <Suspense fallback={<LoadingScreen />}>
@@ -320,6 +328,13 @@ export function App() {
         onResolveConflict={(action) => void store.resolveConflict(action)}
         refData={store.refData}
       />
+      {store.status === "ready" && store.doc && (
+        <LocalCopyNotice
+          doc={store.doc}
+          status={store.syncStatus}
+          onSignIn={() => void store.signIn()}
+        />
+      )}
 
       <main>
         <div

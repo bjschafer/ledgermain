@@ -16,7 +16,6 @@ import { absoluteLink, whatsNewHash } from "../../model/appLocation.js";
 import { formatEntryDate } from "../../model/changelog.js";
 import { CHANGELOG } from "../../model/changelogEntries.js";
 import { COVERAGE_NOTES } from "../../model/coverageNotes.js";
-import { characterExportFilename, characterExportJson } from "../../model/exportCharacter.js";
 import { spellbookFilename, spellbookMarkdown } from "../../model/exportSpellbook.js";
 import {
   setBackgroundSkills,
@@ -45,6 +44,7 @@ import { HERO_POINT_CAP } from "../../model/heroPoints.js";
 import { spellsPanelVisible } from "../../model/spellcasting.js";
 import { DEFAULT_XP_TRACK, type XpTrack } from "../../model/xp.js";
 import { loadChunk } from "../../state/loadChunk.js";
+import { downloadCharacter } from "../../state/storageSafety.js";
 import { showToast } from "../../state/toast.js";
 import { TEXT_SIZE_LABEL, TEXT_SIZES, type TextSize } from "../../state/useTextSize.js";
 import { CopyButton, writeClipboard } from "../CopyButton.js";
@@ -52,6 +52,7 @@ import { Explainer } from "../Explainer.js";
 import { GearIcon, HeartIcon, SparklesIcon } from "../icons.js";
 import { AccountErasePanel, AccountPanel } from "./AccountPanel.js";
 import { ImportReportPanel } from "../ImportReportPanel.js";
+import { LocalCopyStatus } from "../LocalCopy.js";
 import { ConfirmAction } from "./ConfirmAction.js";
 import { SharePanel } from "./SharePanel.js";
 import { NumberField } from "./NumberField.js";
@@ -123,18 +124,6 @@ export function SettingsSection({
   const gmFeatSlots = doc.build.gmGrants?.featSlots;
   const [importError, setImportError] = useState<string>();
   const [importReport, setImportReport] = useState<ImportReport>();
-
-  function handleExport() {
-    const blob = new Blob([characterExportJson(doc)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = characterExportFilename(doc);
-    a.click();
-    URL.revokeObjectURL(url);
-  }
 
   function handleExportSpellbook() {
     const blob = new Blob([spellbookMarkdown(doc, sheet, refData)], {
@@ -860,7 +849,7 @@ export function SettingsSection({
                   type="button"
                   className="btn-ghost"
                   disabled={actionPending}
-                  onClick={handleExport}
+                  onClick={() => downloadCharacter(doc)}
                 >
                   Export character (.json)
                 </button>
@@ -878,6 +867,7 @@ export function SettingsSection({
                   />
                 </label>
               </div>
+              <LocalCopyStatus doc={doc} />
               {spellsPanelVisible(doc, refData) && (
                 <>
                   <p className="hint" style={{ margin: "12px 0" }}>

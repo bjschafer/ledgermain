@@ -48,6 +48,24 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-21-tap-your-stats",
+    date: "2026-12-21",
+    title: "Take a hit from anywhere",
+    note: "On a phone, tap HP at the top of Play to take damage or heal without leaving the spell you were reading. Tap AC, a save or initiative to see where the number comes from.",
+  },
+  {
+    id: "2026-12-21-shorter-spell-rows",
+    date: "2026-12-21",
+    title: "Shorter spell lists",
+    note: "Spells you can cast take up less room, mostly on a phone: Cast sits beside the name, and tapping the name opens the full details.",
+  },
+  {
+    id: "2026-12-21-keep-your-characters",
+    date: "2026-12-21",
+    title: "Keeping your characters safe",
+    note: "Settings now says when you last exported a character and whether this browser has agreed to keep it. If you don't sync and use Safari, or any browser on an iPhone or iPad, you get a one-time heads-up: it deletes a site's data after about a week without a visit.",
+  },
+  {
     id: "2026-12-18-sr-check",
     date: "2026-12-18",
     title: "Your check against spell resistance",

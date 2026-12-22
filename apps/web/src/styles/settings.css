@@ -11,6 +11,17 @@
   width: 80px;
 }
 
+.local-copy-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.local-copy-status .hint {
+  margin: 0;
+}
+
 .danger-confirm {
   width: 180px;
 }

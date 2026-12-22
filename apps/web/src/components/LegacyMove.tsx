@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import type { CharacterDoc } from "@pf1/schema";
 
 import { charactersToMove, getStoredActiveId } from "../db/characters.js";
-import { characterExportFilename, characterExportJson } from "../model/exportCharacter.js";
 import {
   APP_ORIGIN,
   handoffUrl,
@@ -13,6 +12,7 @@ import {
 } from "../model/legacyHost.js";
 import { parseShareHash } from "../model/shareLink.js";
 import { readSessionLog } from "../state/sessionLog.js";
+import { downloadCharacter } from "../state/storageSafety.js";
 
 type ViewState =
   | { kind: "loading" }
@@ -147,7 +147,7 @@ function MoveOffer({ docs, plan }: { docs: CharacterDoc[]; plan: HandoffPlan }) 
           <ul className="legacy-move-names">
             {plan.tooLarge.map((doc) => (
               <li key={doc.id}>
-                <button type="button" className="btn-ghost" onClick={() => download(doc)}>
+                <button type="button" className="btn-ghost" onClick={() => downloadCharacter(doc)}>
                   Download {doc.identity.name || "character"}
                 </button>
               </li>
@@ -161,14 +161,4 @@ function MoveOffer({ docs, plan }: { docs: CharacterDoc[]; plan: HandoffPlan }) 
       </p>
     </main>
   );
-}
-
-function download(doc: CharacterDoc) {
-  const blob = new Blob([characterExportJson(doc)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = characterExportFilename(doc);
-  a.click();
-  URL.revokeObjectURL(url);
 }

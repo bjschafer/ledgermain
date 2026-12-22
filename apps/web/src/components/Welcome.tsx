@@ -6,6 +6,7 @@ import { SAMPLE_ID } from "../db/characters.js";
 import type { ImportReport } from "../model/externalImport.js";
 import { setWelcomeDismissed } from "../model/welcome.js";
 import { loadChunk } from "../state/loadChunk.js";
+import { browserClearsUnvisitedSites } from "../state/storageSafety.js";
 import { showToast } from "../state/toast.js";
 import { apiBaseUrl } from "../sync/config.js";
 
@@ -155,6 +156,8 @@ export function Welcome({
                   or backup. Clearing site data or switching devices loses it for good.
                 </>
               )}
+              {browserClearsUnvisitedSites() &&
+                " This browser also deletes it after about seven days of browsing without a visit."}
             </p>
             <div className="welcome-choices">
               <button
