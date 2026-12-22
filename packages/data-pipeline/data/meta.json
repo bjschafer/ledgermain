@@ -69,7 +69,7 @@
     "witchPatrons": 61,
     "wizardSchools": 17
   },
-  "dataVersion": "11.11+d7afcea81747",
+  "dataVersion": "12.1+d7afcea81747",
   "generatedAt": "2026-12-22T01:56:42+02:00",
   "hashes": {
     "alchemist-discoveries.json": "812036552c7bd5597c4b65befef2742f755bc7ff6d5e0e9e6aaed2e7ca67948c",
@@ -143,5 +143,5 @@
   },
   "sourceRepo": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git",
   "sourceSha": "d7afcea81747c1b5621983783f43a617a2e733a1",
-  "systemVersion": "11.11"
+  "systemVersion": "12.1"
 }

@@ -70,7 +70,7 @@ This is derivative Open Game Content drawn from four pinned, upstream sources:
 ### a. Foundry VTT Pathfinder 1e system
 
 - Repo: `https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1`
-- Pinned commit: `10b87c070c86d4782e7bcc35ed8c49c7e7e3cec4` (system v11.11)
+- Pinned commit: `d7afcea81747c1b5621983783f43a617a2e733a1` (system v12.1)
 - The upstream ships an `OGL.txt` whose Section 15 covers Wizards of the Coast
   (System Reference Document) and Foundry Gaming LLC. The compendium packs
   (`packs/**/*.yaml`) are themselves derivative OGC from Paizo's PRD/Open

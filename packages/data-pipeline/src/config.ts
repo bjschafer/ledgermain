@@ -19,11 +19,11 @@ import { fileURLToPath } from "node:url";
  */
 export const FOUNDRY_REPO = "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git";
 
-/** Pinned upstream commit (Foundry PF1 system v11.11). */
+/** Pinned upstream commit (Foundry PF1 system v12.1). */
 export const FOUNDRY_SHA = "d7afcea81747c1b5621983783f43a617a2e733a1";
 
 /** Human-readable system version corresponding to FOUNDRY_SHA. */
-export const SYSTEM_VERSION = "11.11";
+export const SYSTEM_VERSION = "12.1";
 
 /**
  * Bumped when the RefData *shape* changes (mirrors schema package intent). v2
