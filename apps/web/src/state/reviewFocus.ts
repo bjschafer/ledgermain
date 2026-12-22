@@ -12,7 +12,7 @@
  * for three one-line reactions.
  */
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import type { ReviewTarget } from "../model/buildReview.js";
 import { expandCollapsed } from "./panelExpand.js";
@@ -49,18 +49,26 @@ export function focusReviewTarget(target: ReviewTarget): void {
   el.focus({ preventScroll: true });
 }
 
-/** The caster class a multiclass Spells section should preselect. */
+/** The caster class a multiclass Spells section should preselect, until it does. */
 let nextCaster: string | null = null;
 const casterListeners = new Set<() => void>();
 
-/** Preselect `classTag` in the Build Spells section's class switcher. */
-export function buildReviewCaster(classTag: string): void {
+function publishCaster(classTag: string | null): void {
   nextCaster = classTag;
   for (const listener of casterListeners) listener();
 }
 
-export function useReviewCaster(): string | null {
-  return useSyncExternalStore(
+/** Preselect `classTag` in the Build Spells section's class switcher. */
+export function buildReviewCaster(classTag: string): void {
+  publishCaster(classTag);
+}
+
+/**
+ * Runs `select` for each requested class. A request is spent once applied, so
+ * remounting the section keeps whatever the player picked since.
+ */
+export function useReviewCaster(select: (classTag: string) => void): void {
+  const requested = useSyncExternalStore(
     (listener) => {
       casterListeners.add(listener);
       return () => casterListeners.delete(listener);
@@ -68,4 +76,9 @@ export function useReviewCaster(): string | null {
     () => nextCaster,
     () => null,
   );
+  useEffect(() => {
+    if (requested === null) return;
+    select(requested);
+    publishCaster(null);
+  }, [requested, select]);
 }

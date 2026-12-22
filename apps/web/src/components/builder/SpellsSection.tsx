@@ -39,6 +39,7 @@ import {
 } from "../../model/preparedSpells.js";
 import { undercastGrant, undercastGrantLabel } from "../../model/undercasting.js";
 import type { SpellEntry } from "../../model/spellSearch.js";
+import { useReviewCaster } from "../../state/reviewFocus.js";
 import { useCollapsed } from "../../state/useCollapsed.js";
 import { Caret } from "../Caret.js";
 import { Explainer } from "../Explainer.js";
@@ -61,6 +62,7 @@ export function SpellsSection({ doc, sheet, refData, update }: BuilderProps) {
   // shows.
   const casters = useMemo(() => casterClassesOf(doc, refData), [doc, refData]);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  useReviewCaster(setSelectedTag);
   const casterTag =
     (selectedTag && casters.some((c) => c.tag === selectedTag) ? selectedTag : casters[0]?.tag) ??
     undefined;
