@@ -1,0 +1,134 @@
+/* --------------------------------------------------------------------- toast
+   Toasts and undo — `ToastHost.tsx`, mounted once in
+   `App.tsx`. One transient toast at a time (last-wins); bottom-center,
+   dismiss on click/Escape/auto-timeout. The entrance animation is disabled
+   under reduced motion below, matching the existing `* { transition: none }`
+   rule in class-features.css. ------------------------------------------ */
+
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  /* The host spans the full toast width but isn't itself clickable — only
+     the toast inside it should intercept clicks. */
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: min(90vw, 520px);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+  cursor: pointer;
+  animation: toast-in 180ms ease-out;
+}
+
+.toast-message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.toast-action {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold-2);
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.toast-action:hover {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #2c2718, #211d12);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* Repeatable-feat instance group (issue #58: Weapon Focus taken twice, Extra
+   Rage taken twice, …) — a plain wrapper around one `.pick-row` per instance
+   plus a trailing "take again" row; no border/background of its own so the
+   nested rows read identically to any other feat row in the list. */
+.feat-instance-group {
+  display: contents;
+}
+
+.feat-take-again-row {
+  opacity: 0.85;
+}
+
+.feat-take-again-row .pmain {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------- level-up toast
+   Issue #63: a celebratory "ding" for a genuine total-level increase —
+   `toast--level-up` (`ToastHost.tsx`, `state/toast.ts`'s `tone`). Same shape
+   as every other toast, just gold-accented (border + a one-shot glow that
+   echoes the seal recompute-flash above) instead of a new component or a
+   confetti dependency. --------------------------------------------------- */
+
+.toast--level-up {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--gold-dim);
+  background: linear-gradient(180deg, #2c2718, var(--surface-2) 70%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(232, 195, 74, 0.35) inset;
+}
+
+.toast--level-up .toast-message {
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+.toast--level-up::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(232, 195, 74, 0.3), transparent 70%);
+  animation: seal-flash-fade 900ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast--level-up::before {
+    animation: none;
+    display: none;
+  }
+}

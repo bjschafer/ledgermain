@@ -1,0 +1,139 @@
+/* ---------------------------------------------------------- feedback modal -- */
+/* Mirrors the welcome modal's backdrop/surface vocabulary so the
+   feedback dialog reads as a sibling of the app's other overlays. */
+.feedback-open {
+  white-space: nowrap;
+}
+
+.feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-feedback);
+  display: grid;
+  place-items: center;
+  background: rgba(10, 11, 14, 0.72);
+  padding: 16px;
+}
+
+/* ------------------------------------------------------------------ dialog --
+   Full-screen modal surface (`Dialog.tsx`), used by the spell manager. Sized
+   to the viewport rather than to its content: the things that open in it are
+   list-picking tasks that want every pixel they can get. --------------- */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: grid;
+  place-items: center;
+  background: rgba(10, 11, 14, 0.72);
+  padding: var(--space-4);
+}
+
+.dialog-surface {
+  display: flex;
+  flex-direction: column;
+  width: min(1400px, 100%);
+  height: min(900px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Short confirms (ConfirmDialog) shrink-to-fit instead of claiming the whole
+   viewport like the list-picking dialogs above. */
+.dialog-surface.compact {
+  width: min(420px, 100%);
+  height: auto;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.dialog-title {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  color: var(--gold);
+  text-transform: capitalize;
+}
+
+.dialog-subtitle {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.dialog-header-right {
+  margin-left: auto;
+}
+
+.dialog-header-right .ref-entry-link {
+  margin-right: 12px;
+}
+
+.dialog-esc-hint {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+.dialog-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  color: var(--ink);
+}
+
+.dialog-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* The mobile "Sheet" button opens the whole derived sheet in here — a single
+   tall document rather than the self-scrolling panes the picker dialogs put in
+   `.dialog-body`, so it needs a scroller of its own. `min-width: 0` because a
+   flex item's automatic minimum is its content's min-content width, which the
+   sheet's widest row would otherwise push past the surface. */
+.sheet-dialog-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+/* Inside the dialog the sheet's own frame doubles the surface's — drop it and
+   let the scroller run edge to edge. */
+.sheet-dialog-scroll > .sheet {
+  border: none;
+  border-radius: 0;
+}
+
+/* ConfirmDialog's body: a message plus two actions, stacked and padded
+   rather than the edge-to-edge two-pane layout the picker dialogs use. */
+.confirm-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  width: 100%;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}

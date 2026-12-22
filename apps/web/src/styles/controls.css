@@ -1,0 +1,743 @@
+/* --------------------------------------------------------------- controls -- */
+
+label.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+label.field > span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 8px 10px;
+  font-family: var(--body);
+  font-size: 0.875rem;
+}
+
+textarea {
+  min-height: 64px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+/* The dropdown a <select> opens is drawn by the browser, not by us — without
+   these it falls back to a white system list in the middle of a dark sheet. */
+option,
+optgroup {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+optgroup {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+optgroup > option {
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.875rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--gold);
+}
+
+/* Collapsible subsection for the optional "extra" identity fields. */
+.identity-more > summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+.identity-more[open] > summary {
+  margin-bottom: 16px;
+}
+
+input[type="number"] {
+  font-family: var(--mono);
+}
+
+/* Hide native number-input spinners everywhere — every numeric control is a
+   `.stepper` pill (see NumberField), so the browser arrows are redundant and
+   visually inconsistent across browsers. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* The single numeric control shared by builder + tracker: a `− value +` pill. */
+.stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+  vertical-align: middle;
+  /* Never let a flex/grid parent squeeze the pill — the value must stay readable. */
+  flex-shrink: 0;
+}
+
+.stepper > button {
+  background: var(--surface-2);
+  border: 0;
+  width: 30px;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.stepper > button:hover:not(:disabled) {
+  background: #2c303a;
+}
+
+.stepper > button:disabled {
+  cursor: not-allowed;
+  color: var(--faint);
+}
+
+.stepper input[type="number"],
+.stepper .stepper-val {
+  /* content-box so the inline `width: <size>ch` is the visible-digit width;
+	   under the global border-box the 6px padding would clip a narrow field
+	   (e.g. the size=2 round-advance counter). */
+  box-sizing: content-box;
+  min-width: 0;
+  flex: 0 0 auto;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px 6px;
+  font-size: 0.875rem;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper .stepper-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2ch;
+  color: var(--ink);
+}
+
+.stepper input[type="number"]:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: -2px;
+}
+
+/* `block` variant: fill the container, value flexes between the buttons. */
+.stepper-block {
+  display: flex;
+  width: 100%;
+}
+
+.stepper-block input[type="number"],
+.stepper-block .stepper-val {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+.seal:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+}
+
+/* `:active` press feedback on the shared tap targets — fires identically for
+   a mouse click and a touch tap (unlike `:hover`, which a touchscreen never
+   reliably sends), so every primary control gets a visible "this registered"
+   response instead of only a hover treatment that phone/iPad users never see. */
+.chip:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+.btn-act:active:not(:disabled),
+.pick-btn:active:not(:disabled),
+.mode-tab:active,
+.field-toggle:active,
+.filter-toggle:active,
+.fcb-chip:active,
+.stepper > button:active:not(:disabled),
+.seal[data-expandable="true"]:active {
+  transform: scale(0.96);
+}
+
+/* ability score grid */
+.abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .abilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ability-cell {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  text-align: center;
+}
+
+.ability-cell .abbr {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.ability-cell input {
+  text-align: center;
+  margin-top: 6px;
+  font-size: 1.125rem;
+}
+
+/* Ability scores fill their cell as a full-width `− value +` bar. */
+.ability-cell .stepper {
+  margin-top: 6px;
+}
+
+.ability-cell .stepper input[type="number"] {
+  font-size: 1.125rem;
+  padding: 6px 4px;
+}
+
+.ability-cell .mod {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.ability-cell .mod b {
+  color: var(--ink);
+}
+
+/* ability score increases (level-up) */
+.ability-inc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .ability-inc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ability-inc-cell {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  text-align: center;
+}
+
+.ability-inc-cell .abbr {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.ability-inc-cell .stepper {
+  margin: 0 auto;
+}
+
+/* chip toggles (race / class) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Rarity-tier section within the race picker (Core / Featured / …). */
+.race-group + .race-group {
+  margin-top: 14px;
+}
+
+.race-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+  margin-bottom: 6px;
+}
+
+.race-group-header .section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.race-group-header:hover .section-label {
+  color: var(--ink);
+}
+
+.race-group-count {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+.race-group-header .panel-caret {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: auto;
+}
+
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.chip:hover {
+  border-color: var(--gold-dim);
+}
+
+.chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2c2718, #211d12);
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.chip:disabled,
+.chip[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip:disabled:hover,
+.chip[aria-disabled="true"]:hover {
+  border-color: var(--line);
+}
+
+/* A non-interactive chip that only shows a value (e.g. racial languages) —
+   same shape as a toggle .chip, but no press/hover affordance. */
+.chip.display-only {
+  opacity: 0.82;
+  border-style: dashed;
+  cursor: default;
+}
+
+.ability-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.ability-chips-section {
+  margin: 4px 0 14px;
+}
+
+.ability-chips-section .section-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.ability-chips-section .hint {
+  margin: 0 0 8px;
+}
+
+.ability-chips-section .ability-chips {
+  padding: 0;
+}
+
+/* Enhancement-equivalent ("+2") or flat-gp ("1,000 gp") cost pill on an
+   ability picker row's name — same pill shape as `.homebrew-badge`, neutral
+   color since it's informational, not a status. */
+.ability-cost-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.625rem;
+  color: var(--muted);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.enh-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+
+.enh-field > span {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.enh-field select {
+  width: auto;
+  min-width: 60px;
+}
+
+/*
+ * Two-state toggle button for a boolean field (e.g. "Masterwork"), sized
+ * like a real text/select control (same box model as the generic
+ * input/select rule above) so it sits flush with sibling fields instead of
+ * leaving dead space the way a small native checkbox would. Unpressed looks
+ * like an ordinary control; pressed borrows the same gold-gradient
+ * treatment as a selected .chip / .filter-toggle for visual consistency.
+ */
+.field-toggle {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s,
+    color 0.12s;
+}
+
+.field-toggle:hover {
+  border-color: var(--gold-dim);
+}
+
+.field-toggle[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2c2718, #211d12);
+  border-color: var(--gold);
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+/* Compact variant for an inline toolbar row (paired with .enh-field). */
+.field-toggle.compact {
+  width: auto;
+  min-width: 60px;
+  padding: 5px 10px;
+  font-size: 0.8125rem;
+}
+
+/*
+ * Swapped in for the toggle when its value is implied rather than user-set
+ * (e.g. masterwork once a weapon has a magic enhancement bonus) — plain
+ * static text in the same box footprint as .field-toggle, so the layout
+ * doesn't shift between the two states.
+ */
+.field-implied {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.field-implied.compact {
+  width: auto;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Qualified so it outranks `.btn-ghost`, which is defined later in the cascade. */
+.btn-ghost.armor-custom-link {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+
+/* Shared "preview" box for the free-choice L1 subsection pickers (Mystery,
+   Curse, Bloodline, …) — a bordered readout of what the chosen option grants,
+   same bordered-box language as `.prov`/`.gear-armor-form` so it reads as a
+   sub-panel rather than bare running text after the select. Was previously
+   an unstyled div for each picker (issue-class bug: className with no rule). */
+.mystery-preview,
+.curse-preview,
+.bloodline-preview,
+.order-preview,
+.discipline-preview {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #181b21;
+}
+
+.mystery-preview > * + *,
+.curse-preview > * + *,
+.bloodline-preview > * + *,
+.order-preview > * + *,
+.discipline-preview > * + * {
+  margin-top: 8px;
+}
+
+.mystery-bonus-spells,
+.curse-bonus-spells,
+.bloodline-powers,
+.bloodline-bonus-spells,
+.order-abilities,
+.discipline-bonus-spells {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mystery-bonus-spells li,
+.curse-bonus-spells li,
+.bloodline-powers li,
+.bloodline-bonus-spells li,
+.order-abilities li,
+.discipline-bonus-spells li {
+  font-size: 0.75rem;
+}
+
+/* A power or bonus spell the character hasn't reached the level for yet. Dimmed
+   rather than hidden, so the list doubles as a preview of what's coming. */
+.bloodline-powers .not-yet,
+.bloodline-bonus-spells .not-yet {
+  opacity: 0.55;
+}
+
+.order-ability-summary {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+/* Labeled readout: a `.hint` caption stacked over its value, the unit the
+   subsection pickers build their preview boxes out of. The value is usually a
+   <p>, and nothing resets <p>'s 1em browser margin, which otherwise swamps the
+   caption and doubles the gap between adjacent blocks. */
+.mystery-class-skills,
+.domain-description,
+.discipline-pool-ability,
+.bloodline-arcana,
+.bloodline-bonus-feats,
+.order-class-skills,
+.order-challenge,
+.blessing-power,
+.animal-companion-feats,
+.animal-companion-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mystery-class-skills > p,
+.domain-description > p,
+.discipline-pool-ability > p,
+.bloodline-arcana > p,
+.bloodline-bonus-feats > p,
+.order-class-skills > p,
+.order-challenge > p,
+.blessing-power > p,
+.animal-companion-feats > p,
+.animal-companion-skills > p,
+.order-edicts {
+  margin: 0;
+}
+
+/* Repeated sub-blocks inside a picker: one per weapon-training tier, per bonus
+   class-skill slot, per optional bloodline sub-choice. Each is a select with
+   its own caption, so without rhythm the group reads as one run-on stack. */
+.weapon-training-tier + .weapon-training-tier,
+.bonus-class-skill-slot + .bonus-class-skill-slot,
+.bloodline-variant-picker,
+.bloodline-mutation-picker {
+  margin-top: 10px;
+}
+
+.bonus-class-skill-grant + .bonus-class-skill-grant {
+  margin-top: 14px;
+}
+
+/* The grant's source label. <h4> has no global reset, so this is a
+   browser-default heading otherwise. */
+.bonus-class-skill-grant > h4 {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+}
+
+/* Deeds panel (tracker) — a level-gated reference list of gunslinger grit /
+   swashbuckler panache deeds, reusing ClassFeaturesList's `.cf-*` layout
+   classes. `.deed-summary` is the one-line paraphrase under each deed's
+   name/cost header; `.deed-live-number` (Precise Strike only) highlights the
+   character-specific computed bonus. */
+/* A deed row is never expandable, so it drops `.cf-archetype-feature`'s
+   fixed 20px caret gutter and runs one full-width column: the summary is a
+   sentence that belongs under the name, and auto-placing it into that gutter
+   squeezed it to one word per line. Qualified by the class it overrides
+   because that rule is defined far below this one and would otherwise win the
+   cascade on equal specificity. */
+.cf-archetype-feature.deed-row {
+  grid-template-columns: 1fr;
+}
+
+.deed-summary {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.deed-live-number {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.deeds-group + .deeds-group {
+  margin-top: 14px;
+}
+
+/* Archetype picker: breathing room between per-class chip groups (previously
+   ran edge-to-edge with no vertical rhythm). */
+.archetype-class-group {
+  margin-top: 14px;
+}
+
+.archetype-class-group:first-of-type {
+  margin-top: 10px;
+}
+
+.archetype-class-group > .hint {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* class rows */
+.class-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.class-row:last-child {
+  border-bottom: 0;
+}
+
+.class-row .cname {
+  flex: 1 1 auto;
+  /* Real min-content width, not 0 — a short class name (e.g. "Wizard") should
+     never shrink below its own text and overflow into the next sibling (a
+     genuine bug found in the phone pass: at ~340px the row's other controls
+     left less space than "Wizard" needed, and the name rendered on top of
+     the "Hit Die dN" label next to it). `flex-wrap` on `.class-row` above is
+     the other half of the fix — if a row still can't fit everything, the
+     trailing controls drop to a second line instead of forcing an overlap. */
+  min-width: max-content;
+  font-weight: 600;
+}
+
+.class-row .favstar {
+  background: none;
+  border: 0;
+  color: var(--faint);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.class-row .favstar[aria-pressed="true"] {
+  color: var(--gold);
+}
+
+/* 2nd favored class (Half-Elf Multitalented, issue #4) — distinct color so it
+   reads as a different slot from the primary favored-class star. */
+.class-row .favstar2[aria-pressed="true"] {
+  color: var(--gold-2);
+}
+
+.class-row .favstar2:disabled,
+.class-row .favstar2[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* (legacy `.lvl-stepper` removed — class level and the round-step counter
+   now use the shared `.stepper` pill via NumberField) */
+
+.btn-ghost {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+
+.btn-ghost:disabled,
+.btn-ghost.btn-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-ghost:hover {
+  border-color: var(--oxblood);
+  color: var(--ink);
+}

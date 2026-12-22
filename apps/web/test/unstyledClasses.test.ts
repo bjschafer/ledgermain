@@ -4,7 +4,7 @@ import { findNakedElements } from "./unstyledClasses";
 /**
  * Classes that match no CSS rule on purpose. Everything else that renders with
  * no styling at all is a bug: add the class to the selector group it belongs to
- * in `styles.css` rather than listing it here.
+ * in the app's stylesheet rather than listing it here.
  */
 const APPS = [
   {

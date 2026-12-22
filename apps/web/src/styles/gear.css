@@ -1,0 +1,378 @@
+/* ---------------------------------------------------------- gear / inventory -- */
+
+/* Wealth (coin purse) — always-on inventory bookkeeping, issue #16. */
+.wealth-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.wealth-fields {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wealth-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+}
+
+.wealth-field > span {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Load readout — only rendered when settings.encumbranceEnabled, issue #16. */
+.load-row {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.load-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.load-weight {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.load-thresholds {
+  font-size: 0.6875rem;
+}
+
+.load-tier-badge {
+  cursor: default;
+}
+
+.load-tier-badge.load-tier-medium {
+  border-color: var(--gold-dim);
+  color: var(--gold-dim-ink);
+}
+
+.load-tier-badge.load-tier-heavy {
+  border-color: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+.load-penalty-note {
+  margin-top: 4px;
+  font-size: 0.6875rem;
+}
+
+/* Per-row quantity stepper + charge tracker, issue #16. */
+.gear-qty {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.gear-qty > span {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gear-charges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gear-list {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+/* One category section (Armor & Shields, Potions & Consumables, ...) within
+   the gear list — a plain header, not collapsible, since a full inventory is
+   short enough to want visible at a glance. */
+.gear-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 4px;
+}
+
+.gear-group:not(:first-child) .gear-group-header {
+  border-top: 1px solid var(--line-soft);
+  margin-top: 4px;
+}
+
+.gear-group-header .section-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gear-group-count {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+  margin-left: auto;
+}
+
+/* Name/meta and the trailing controls (qty stepper + Edit + Remove) share one
+   line only while the name still gets a readable column; below that the whole
+   control cluster drops to its own line rather than squeezing item names down
+   to one word per line. The builder column is narrow enough at desktop widths
+   for this to bite well before the phone breakpoint. */
+.gear-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.gear-actions {
+  display: flex;
+  /* Wraps internally on phone, where the tap-sized stepper + two buttons are
+     wider than the row itself. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 10px;
+  margin-left: auto;
+}
+
+.gear-row:last-child {
+  border-bottom: 0;
+}
+
+.gear-row.is-unequipped {
+  opacity: 0.55;
+}
+
+.gear-equip {
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.gear-equip input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
+/* A weapon row's readied toggle: checked = shown on the sheet's attacks,
+   unchecked = stowed. The word stays beside it because a bare checkbox here
+   would read as "equipped" rather than "ready". */
+.gear-ready {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.gear-ready input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
+.gear-main {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+
+.gear-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.gear-meta {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.gear-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 3px;
+}
+
+.gear-change {
+  font-size: 0.625rem;
+  font-family: var(--mono);
+  color: var(--gold-dim-ink);
+}
+
+/* Wear-slot badge on a gear row (e.g. "Neck", "Ring") — which body slot a
+   resolved item occupies. `.badge-slot-conflict` marks it when more equipped
+   items claim the slot than PF1 allows (soft warning only; equipping is
+   never blocked). */
+.badge-slot {
+  display: inline-block;
+  font-size: 0.65em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-left: 0.5em;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.badge-slot-conflict {
+  color: var(--oxblood-ink);
+  background: transparent;
+  border-color: var(--oxblood);
+}
+
+/* gear add-row buttons (below the list) */
+.gear-add-row {
+  margin-top: 8px;
+}
+
+.gear-add-row + .gear-add-row {
+  margin-top: 6px;
+}
+
+/* magic-item picker */
+.gear-picker {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gear-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px 0;
+}
+
+/* Wide enough to still read as a search box once the kind chips and the
+   buy/craft toggle have taken their share of the row; below that it wraps to
+   its own line rather than shrinking to a few characters. */
+.gear-picker-head .search {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+/* Consumable-kind selector (Potions / Scrolls / Wands, issue #36) — a small
+   segmented row of toggle chips ahead of the spell search. */
+.kind-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Craft-mode controls in the consumables picker: which caster class is doing
+   the work, at what caster level, and the two opt-ins (pay from the purse,
+   widen the list past what you can cast). Sits between the search head and the
+   result list, so it carries the head's padding rather than the list's. */
+.picker-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px 0;
+}
+
+.picker-controls .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.picker-controls .check input {
+  width: auto;
+  margin: 0;
+}
+
+.picker-controls .purse-note {
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+/* The craft row's numbers are a wrapping list of separate facts, so they need
+   a separator of their own: run together they read as one broken sentence. */
+.pick-row .craft-meta > span:not(:last-child)::after {
+  content: " \00b7";
+  color: var(--faint);
+}
+
+.gear-picker > .hint {
+  margin: 0;
+  padding: 10px 12px 0;
+}
+
+.gear-picker .scroll {
+  max-height: 300px;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  border-radius: 0;
+  margin-top: 10px;
+}
+
+/* worn armor inline form */
+.gear-armor-form {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.gear-armor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* Button cluster on the right of a `.gear-armor-head` (e.g. "Back to list" +
+   "Cancel") — previously unstyled, so the two buttons ran together with only
+   incidental inline-block whitespace between them. */
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gear-armor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 520px) {
+  .gear-armor-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,348 @@
+/* ------------------------------------------------ equipment sets (#257) -- */
+
+/* The panel clips its contents for its rounded corners; let the open Sets
+   menu hang over what follows instead of growing the header around it. */
+.panel:has(> header .gear-sets .prep-recipes-menu) {
+  overflow: visible;
+}
+
+.gear-sets .prep-recipes-menu {
+  overflow-wrap: anywhere;
+}
+
+.equip-set-inspect-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.equip-set-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.equip-set-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.equip-set-head .res-name {
+  font-size: 0.875rem;
+}
+
+.equip-set-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.equip-set-preview-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.equip-set-change {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.75rem;
+}
+
+.equip-set-change.is-skip > span:first-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.equip-set-conflict {
+  margin: 0;
+}
+
+.new-day-controls {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.new-day-caret {
+  padding: 4px 6px;
+}
+
+.new-day-picks {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: max-content;
+  min-width: 240px;
+  padding: var(--space-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.new-day-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-height: var(--tap-min);
+}
+
+.new-day-pick span {
+  flex: none;
+}
+
+.new-day-pick select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 4px 6px;
+}
+
+/* hero points */
+.hero-display {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.hero-pips {
+  display: flex;
+  gap: 6px;
+}
+
+.hero-pip {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.hero-pip.filled {
+  color: var(--gold);
+}
+
+.hero-pip.empty {
+  color: var(--faint);
+}
+
+.hero-count {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.hero-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-controls .btn-act:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.hero-spend-ref {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.hero-spend-ref li {
+  margin-bottom: 4px;
+}
+
+.hero-spend-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* session log — the passive "what hit me?" record (model/sessionLog.ts).
+   Damage/healing borrow the tracker's existing oxblood/sage reading so a
+   glance down the list sorts itself without a legend. */
+.session-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.session-log-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 6px var(--space-2);
+  border-left: 3px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.875rem;
+}
+
+.session-log-row--damage {
+  border-left-color: var(--oxblood);
+}
+
+.session-log-row--healing {
+  border-left-color: var(--sage);
+}
+
+.session-log-row--condition {
+  border-left-color: var(--gold-dim);
+}
+
+.session-log-time {
+  flex: none;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.session-log-text {
+  color: var(--ink);
+}
+
+.session-log-row--undo-next {
+  outline: 1px dashed var(--gold-dim);
+  outline-offset: -1px;
+}
+
+.session-log-undo-tag {
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Round markers: the clock passing, drawn as a rule rather than a row so they
+   read as structure, not as something Undo could take back. */
+.session-log-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 0;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
+.session-log-divider::before,
+.session-log-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.session-log-divider-text {
+  flex: none;
+  max-width: 75%;
+  text-align: center;
+}
+
+/* portrait picker (builder Identity panel). Not a `label.field`, so it repeats
+   that rule's label register rather than inheriting it. */
+.portrait-field > label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.portrait-field {
+  margin-bottom: 12px;
+}
+
+.portrait-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.portrait-preview {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.portrait-preview--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+  font-size: 1.5rem;
+  background: var(--surface-2);
+}
+
+.portrait-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.portrait-controls .hint {
+  margin: 0;
+}
+
+/* A file input sizes itself to its button plus the filename, which on a phone
+   is wider than the column it sits in (e2e/layout.spec.ts catches the spill).
+   Clamp it and let it wrap instead. */
+.portrait-controls input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.75rem;
+}
+
+/* xp tracking */
+.xp-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.xp-count {
+  font-size: 1.125rem;
+}
+
+.xp-ready {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.xp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-controls .btn-act:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}

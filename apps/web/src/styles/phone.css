@@ -1,0 +1,234 @@
+/* ============================================================ phone pass --
+   Below 640px (phone width — iPad's 768px portrait stays above this and keeps
+   the tighter tablet/desktop density) the controls used during at-the-table
+   play grow to a comfortable ~44px tap target. Desktop/iPad are untouched. */
+@media (max-width: 640px) {
+  /* Near the header's right edge a trigger-anchored menu would run off the
+     screen, so on a phone it spans the header instead. */
+  .panel > header:has(.gear-sets) {
+    position: relative;
+  }
+
+  .gear-sets {
+    position: static;
+  }
+
+  .gear-sets .prep-recipes-menu {
+    left: var(--space-2);
+    right: var(--space-2);
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .mode-tab {
+    min-height: var(--tap-min);
+    padding-inline: var(--space-2);
+  }
+
+  .hp-controls .hp-amt {
+    font-size: 1rem;
+  }
+
+  .btn-act {
+    min-height: var(--tap-min);
+    padding: 10px 16px;
+  }
+
+  .btn-ghost {
+    min-height: var(--tap-min);
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Small square icon-only ghost buttons (saved-roll/resource remove "×",
+     prep-row cast/recover "✓") keep their compact width but still gain the
+     taller tap height. */
+  .res-btns .btn-ghost,
+  .prep-x {
+    min-height: var(--tap-min);
+  }
+
+  .spell-jump,
+  .prep-ready-count {
+    min-height: var(--tap-min);
+    padding-inline: 12px;
+  }
+
+  .chip,
+  .pick-btn,
+  .res-linked-buff,
+  .field-toggle,
+  .filter-toggle,
+  .fcb-chip {
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .delta-btn {
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+  }
+
+  button.delta-line {
+    min-height: var(--tap-min);
+  }
+
+  .situational-badge {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    justify-content: center;
+  }
+
+  .spell-detail-summary,
+  .buff-rounds :is(input, .dur-unit) {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  .field-toggle,
+  .field-toggle.compact {
+    justify-content: flex-start;
+  }
+
+  .stepper > button {
+    width: 40px;
+    min-height: var(--tap-min);
+  }
+
+  .round-advance,
+  .round-reset {
+    min-height: var(--tap-min);
+  }
+
+  .round-reset {
+    width: var(--tap-min);
+  }
+
+  .stepper input[type="number"],
+  .stepper .stepper-val {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  /* Checkbox toggles: the whole label (not just the native box) is the tap
+     target, so give it the same comfortable height as a button. */
+  .hp-inline,
+  .hp-nl,
+  .hp-stable-toggle,
+  .familiar-in-reach,
+  .buff-share-toggle {
+    min-height: var(--tap-min);
+  }
+
+  .hp-inline,
+  .hp-stable-toggle,
+  .familiar-in-reach {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .gear-equip {
+    min-width: var(--tap-min);
+    justify-content: center;
+  }
+
+  .gear-equip input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Panel headers can carry a `right`-slot hint/control alongside the title
+     (e.g. Ability Scores' "base scores · racial mods shown below") — let it
+     wrap to its own line on phone instead of squeezing the title or forcing
+     the header (and with it the whole page) wider than the viewport. */
+  .panel > header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* The round control is wider than a phone header leaves beside the title,
+     so give it a full-width row of its own and keep the disclosure caret on
+     the title row instead of stranding it on a line below the controls. */
+  .panel > header:has(.round-ctl) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "title size caret"
+      "round round round";
+    column-gap: 12px;
+    row-gap: 8px;
+  }
+
+  .panel > header:has(.round-ctl) h2 {
+    grid-area: title;
+  }
+
+  .panel > header:has(.round-ctl) > .btn-ghost {
+    grid-area: size;
+  }
+
+  .panel > header:has(.round-ctl) .panel-caret-btn {
+    grid-area: caret;
+    margin-left: 0;
+  }
+
+  .panel > header:has(.round-ctl) .round-ctl {
+    grid-area: round;
+  }
+
+  /* Tighten the advance stepper's inline padding so the two-digit step plus
+     its buttons still fit the panel's row at 320px with extra-large text. The
+     buttons keep their full tap size. */
+  .round-advance-group .stepper input[type="number"] {
+    padding-inline: 4px;
+  }
+
+  /* "Hit Die dN" is flavor, not a control — drop it so the class row's
+     actual controls (favorite star, level stepper, remove) have room. */
+  .class-row .cls-hd-label {
+    display: none;
+  }
+
+  /* A gear row's controls grow to their tap-sized widths on phone, so the name
+     never gets its column back — force the wrap the base rule only takes when
+     it has to, and split the controls into a stepper line and a button line
+     rather than letting Remove strand on a line of its own. */
+  .gear-main {
+    flex-basis: 100%;
+  }
+
+  .gear-actions {
+    flex-basis: 100%;
+  }
+
+  .gear-qty {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  /* Same fix for an active-buff row (name + duration value/unit + share
+     toggles + remove all competing for one line). */
+  .buff-row {
+    flex-wrap: wrap;
+  }
+
+  .buff-main {
+    flex-basis: 100%;
+  }
+
+  /* Small inline "remove" glyphs (attached-feat chip ✕, skill-instance ✕):
+     not primary play-loop controls, but still worth a slightly larger hit
+     area than the bare glyph on a touch screen. */
+  .chip-x,
+  .skill-remove {
+    padding: 8px;
+    margin: -8px;
+  }
+}

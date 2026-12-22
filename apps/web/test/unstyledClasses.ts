@@ -1,8 +1,8 @@
 /**
  * Finds elements that render with no styling at all: every `className` token on
- * them matches zero rules in `styles.css`, and their tag carries no global rule
- * either. This is a recurring bug here because the shared selector groups in
- * `styles.css` enumerate their members (`.mystery-preview, .curse-preview, …`),
+ * them matches zero rules in the app's stylesheet, and their tag carries no
+ * global rule either. This is a recurring bug here because the shared selector
+ * groups in the stylesheet enumerate their members (`.mystery-preview, .curse-preview, …`),
  * so a new picker copied from an old one gets the markup and the class name but
  * never joins the group, and renders as bare running text.
  *
@@ -12,6 +12,8 @@
  */
 import { readFileSync } from "node:fs";
 import { Glob } from "bun";
+
+import { readStylesheet } from "./stylesheet";
 
 /** Tags with no global rule, so an unstyled class means an unstyled element. */
 const BARE_TAGS = new Set([
@@ -53,8 +55,8 @@ export type NakedElement = {
 };
 
 /** Every class named in a selector, at any position and any nesting depth. */
-export function definedClasses(cssPath: string): Set<string> {
-  const css = readFileSync(cssPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+function definedClasses(cssPath: string): Set<string> {
+  const css = readStylesheet(cssPath).css.replace(/\/\*[\s\S]*?\*\//g, "");
   const out = new Set<string>();
   for (const block of css.matchAll(/([^{}]*)\{/g)) {
     for (const cls of block[1]!.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)) out.add(cls[1]!);

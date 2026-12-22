@@ -1,0 +1,51 @@
+/* ---------------------------------------------------------------- settings -- */
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.settings-row .num {
+  width: 80px;
+}
+
+.danger-confirm {
+  width: 180px;
+}
+
+.btn-danger {
+  border-color: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+.btn-danger:disabled {
+  border-color: var(--line);
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+/* stat-override editor */
+.stat-overrides-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-override-row {
+  display: grid;
+  grid-template-columns: 160px 60px auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-override-label {
+  font-size: 0.8125rem;
+}
+
+.stat-override-computed {
+  text-align: right;
+  color: var(--faint);
+  font-size: 0.8125rem;
+}

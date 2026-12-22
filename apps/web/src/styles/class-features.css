@@ -1,0 +1,685 @@
+/* -------------------------------------------------------- collapsible panel -- */
+
+.panel.collapsible > header {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Deepen the band's own tint on hover rather than swapping in a surface color
+   — that would erase the band on the very affordance cue telling you it's
+   clickable. The tinted band is dark enough that brightness() alone reads as
+   almost nothing, so step the gold mix up instead. */
+.panel.collapsible > header:hover {
+  background: color-mix(in oklab, var(--gold) 26%, var(--surface));
+}
+
+.panel-caret {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--gold-dim-ink);
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+/* The real collapse toggle in a `Panel` header. Invisible chrome: the caret is
+   the whole affordance, and the header around it is clickable anyway. */
+.panel-caret-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: auto;
+  display: flex;
+  cursor: pointer;
+  color: inherit;
+}
+
+.panel-caret-btn .panel-caret {
+  margin-left: 0;
+}
+
+.panel-caret.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+/* subsection collapsible (ability increases, FCB) */
+.subsection {
+  margin-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
+
+.subsection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.domain-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* The bonus-slot sections that hang off the prepared-spell loadout (cleric and
+   inquisitor domains, wizard school, shaman spirit magic). Each is a titled
+   block between the loadout's own level groups, so it needs the rule and the
+   breathing room that separate it from the level above. */
+.domain-slots,
+.school-slots,
+.spirit-magic-slots {
+  margin-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+}
+
+.domain-slots-head,
+.school-slots-head {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* <h4> has no global reset, so without this these read as browser-default
+   headings among the mono small-caps ones the rest of the tracker uses. */
+.domain-slots-title,
+.school-slots-title {
+  margin: 0 0 2px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+}
+
+/* `min-width: 0` because a flex item's automatic minimum is its content, and a
+   <select>'s content is its longest option ("Competition (subdomain)"): without
+   this the picker refuses to shrink and hangs off the end of its header row on
+   a phone. */
+.subdomain-select {
+  /* A fixed width so stacked domain slots line up instead of each select
+     sizing to its own longest subdomain name. */
+  width: 15rem;
+  max-width: 60%;
+  min-width: 0;
+}
+
+.subsection-header h3 {
+  font-size: 0.8125rem;
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+}
+
+.subsection-header .panel-caret {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: 0;
+}
+
+.subsection-header h4.tracker-sub {
+  margin: 0;
+}
+
+.subsection h4.tracker-sub {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+/* class features list (base grants + archetype swaps) — grouped into one
+   header + row-list block per level, same "labeled group of rows" shape as
+   `.cf-group`/`.cf-group-head` (the Play tab's read-only counterpart) rather
+   than the level acting as a narrow flex-item gutter squeezed beside a
+   paragraph of wrapping feature rows. */
+/* Container for the per-level groups (class-features timeline) or per-level
+   rows (Deeds). Owns nothing but the stack; the rows carry their own rhythm. */
+.cf-levels {
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-level-group + .cf-level-group,
+.cf-level-row + .cf-level-row {
+  margin-top: 10px;
+}
+
+.cf-level-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 2px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+}
+
+.cf-level-count {
+  color: var(--faint);
+  letter-spacing: 0;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.cf-name {
+  font-size: 0.75rem;
+  color: var(--ink);
+}
+
+/* Inline "Lv N" / "Oracle Lv N" label ahead of a feature or bonus-spell name
+   in a preview list (Mystery, Curse, Bloodline, Discipline, Order, Deeds,
+   Patron, Spirit) — small and muted so it reads as metadata, not part of the
+   name (previously an unstyled span, i.e. plain inline text). */
+.cf-level {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cf-name.struck {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+
+.cf-replaced {
+  color: var(--gold-dim-ink);
+}
+
+.cf-detail {
+  color: var(--muted);
+}
+
+/* Marks an archetype with a real numeric effect — hand-verified (issue #7,
+   solid fill) or machine-extracted (issue #45, hollow/outlined — see
+   `.badge-modeled--extracted` below) — used both inline in an
+   ArchetypePicker chip and in its explanatory hint text. */
+.badge-modeled {
+  display: inline-block;
+  font-size: 0.7em;
+  font-weight: 700;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: var(--bg);
+  background: var(--gold-dim);
+  vertical-align: middle;
+  /* The gap to the label lives here, not as a text space inside the padded
+     box, so the M stays centered and the badge clears the chip text. */
+  margin-left: 0.35em;
+}
+
+/* Machine-extracted (issue #45): hollow/outlined so it reads as visibly
+   lower-confidence than the solid-fill hand-verified badge at a glance, not
+   just on hover — never rely on `title` alone to distinguish the two. */
+.badge-modeled--extracted {
+  color: var(--gold-dim-ink);
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+}
+
+/* Used inline next to a `cf-detail` summary in ClassFeaturesList (a short
+   "extracted" text label, not a bare "M") rather than the picker chip's
+   single-letter form. */
+.badge-modeled--inline {
+  margin-left: 4px;
+  font-size: 0.65em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cf-origin {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.cf-archetype {
+  margin-top: 8px;
+}
+
+.cf-archetype-features {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+/* Each feature is a row on a three-column grid: name (grows), an optional
+   Reference link, then a FIXED-width caret gutter, so the disclosure triangle
+   sits at the same x offset on every row regardless of name length. A row
+   with no description renders no toggle at all (see
+   `ClassFeatureRow`/`ArchetypeFeatureRow`), leaving the gutter empty rather
+   than a dead triangle. The link needs its own `auto` column: auto-placed
+   into the 20px gutter, its nowrap text spills past the row's right edge.
+   The `+` selector borders give the list row separation and a scannable
+   "catalog" feel, matching `.pick-row`. */
+.cf-archetype-feature {
+  display: grid;
+  grid-template-columns: 1fr auto 20px;
+  align-items: start;
+  column-gap: 8px;
+  padding: 7px 6px;
+  border-radius: 5px;
+}
+
+.cf-archetype-feature + .cf-archetype-feature {
+  border-top: 1px solid var(--line-soft);
+}
+
+/* `.cf-has-desc` (has a description to toggle, set by ClassFeatureRow /
+   ArchetypeFeatureRow) is the whole row's click target — see
+   `toggleFeatureDescription` — so only it gets the pointer cursor and hover
+   fill. A row with no description used to hover-highlight anyway, promising
+   a click target that wasn't there. */
+.cf-archetype-feature.cf-has-desc {
+  cursor: pointer;
+}
+
+.cf-archetype-feature.cf-has-desc:hover {
+  background: var(--surface-2);
+}
+
+.cf-archetype-feature .cf-name {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.cf-archetype-feature > .ref-entry-link {
+  grid-column: 2;
+  font-size: 0.75rem;
+}
+
+/* A replaces/context note is a sentence, not a row suffix — always its own
+   full-width line under the name rather than squeezed into the name column
+   or the caret gutter. Matches the block layout's gold left-rule treatment
+   (`.cf-block .feature-note`) so a rules reminder reads the same way in
+   both places. */
+.cf-archetype-feature .feature-note {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding-left: 8px;
+  border-left: 2px solid var(--gold-dim);
+}
+
+/* FeatureDescription's markup/behavior is untouched (see its docstring) —
+   this only repositions the `<details>` as a grid item: collapsed, it's the
+   fixed-width caret gutter (column 3); open, it spans the full row width and
+   drops to its own line below, with the same left-rule treatment as
+   `.feature-note` so the expanded prose reads as a distinct block rather
+   than squeezed into the row grid. */
+.cf-archetype-feature .spell-detail {
+  grid-column: 3;
+  margin: 0;
+}
+
+.cf-archetype-feature .spell-detail[open] {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 2px solid var(--gold-dim);
+}
+
+/* Swap the "description" text label for a bare chevron here, matching the
+   subsection-caret idiom (`.panel-caret`) — the repeated label text was most
+   of the per-row noise. The text stays in the DOM (still in the accessible
+   name assistive tech announces for the toggle); this only hides it
+   visually. `.spell-detail-summary::before` (the ▸/▾ glyph) sets its own
+   font-size, so it's unaffected by the parent going to 0. Centered in its
+   20px gutter and full-height so the whole cell is the click target, not
+   just the glyph. */
+.cf-archetype-feature .spell-detail-summary {
+  font-size: 0;
+  width: 100%;
+  justify-content: center;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+
+.cf-archetype-feature .spell-detail[open] > .spell-detail-summary {
+  width: auto;
+  justify-content: flex-start;
+}
+
+/* Base rule sets this to 9px, sized to sit next to the "description" text it
+   accompanies elsewhere — legible on its own there, but reduced to near-
+   invisible specks at that size once it's the row's only visible marker
+   here. Bumped up (and to the caret's own gold-dim, matching `.panel-caret`)
+   so it actually reads as a chevron. */
+.cf-archetype-feature .spell-detail-summary::before {
+  font-size: 0.8125rem;
+  color: var(--gold-dim-ink);
+}
+
+/* ------------------------------------- class features, block layout (play) -- */
+/* The play tab reads one feature at a time (what does this hex do, right
+   now) rather than scanning a level list, so the row stops being a row: name
+   on its own line, summary and rules reminders stacked under it. Undoes the
+   inline layout's flex row wholesale rather than tweaking it. */
+.cf-archetype-feature.cf-block {
+  display: block;
+  padding: 0;
+}
+
+.cf-block .cf-name {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cf-block .cf-summary {
+  margin: 3px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Rules reminders (save DC, duration, "once per target per day") are a
+   different kind of text from the summary above them — a gold rule marks
+   them as the at-the-table lookup rather than more description. */
+.cf-block .feature-note {
+  margin-top: 5px;
+  padding-left: 8px;
+  border-left: 2px solid var(--gold-dim);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.cf-block .spell-detail {
+  margin-top: 6px;
+}
+
+/* The inline layout hides this label and keeps only the chevron, which works
+   as a trailing marker on a name row. Stacked on its own line it's a bare
+   arrow pointing at nothing, so the block layout takes the word back. */
+.cf-block .spell-detail-summary {
+  font-size: 0.625rem;
+}
+
+.cf-block .spell-detail-summary::before {
+  font-size: 0.5625rem;
+  color: inherit;
+}
+
+/* ------------------------------------------------ Feats panel (play tab) -- */
+.feat-prereq {
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+/* Open, the prose hangs off a gold rule under the row, the same treatment as
+   an expanded class feature, so it reads as part of the feat rather than a
+   separate block of fine print. */
+.feat-detail[open] > .spell-detail-desc {
+  margin-top: 6px;
+  padding-left: 10px;
+  padding-top: 0;
+  border-top: 0;
+  border-left: 2px solid var(--gold-dim);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+/* --------------------------------------- Class Features panel (play tab) -- */
+/* Feature entries are multi-line blocks here, so they need a real separator:
+   the shared `.subsection` this used to lean on drew a stray hairline against
+   the scroll box's own border instead. */
+.cf-panel-scroll {
+  max-height: 460px;
+}
+
+.cf-panel-scroll .cf-archetype-feature {
+  padding: 9px 12px;
+}
+
+.cf-panel-scroll .cf-archetype-feature + .cf-archetype-feature {
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Sticky so the group a feature belongs to stays named while scrolling a long
+   hex/talent list. Clipped to the scroll box, so a low literal z-index is
+   correct here (see the --z-* scale note in base.css). */
+.cf-group-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.cf-group + .cf-group .cf-group-head {
+  border-top: 1px solid var(--line-soft);
+}
+
+.cf-group-count {
+  color: var(--faint);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------- Arcane Bond picker -- */
+/* Vertical rhythm between the hint paragraph, the Familiar/Bonded-object
+   chip row, the bonded-object name input, and its description toggle —
+   previously all sat flush against each other since `.chips` and
+   `input[type=text]` carry no margin of their own (user-reported). Spacing
+   values match the ~12px rhythm used by adjacent subsections (e.g. the FCB
+   list below). */
+.arcane-bond-hint {
+  margin: 12px 0;
+}
+
+.arcane-bond-picker .chips.arcane-bond-type {
+  margin-bottom: 12px;
+}
+
+.arcane-bond-effect {
+  margin: 12px 0 0;
+}
+
+.arcane-bond-picker .spell-detail {
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------- FCB picker -- */
+
+.fcb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.fcb-row {
+  display: grid;
+  /* Wide enough for the italic "All levels" label (the widest value in this
+     column) to stay on one line, not just "Lv N" — it was wrapping into two
+     cramped lines against its chips. */
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.fcb-level {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fcb-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fcb-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.1s,
+    background 0.1s;
+}
+
+.fcb-chip:hover {
+  border-color: var(--gold-dim);
+}
+
+.fcb-chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2c2718, #211d12);
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+/* "Apply to all levels" shortcut row (20 per-level rows at L20 is a lot of
+   clicking) — sits above the per-level list, visually set off since its
+   chips are one-shot actions rather than a persisted per-level selection. */
+.fcb-row-all {
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.fcb-row-all .fcb-level {
+  color: var(--gold-dim-ink);
+  font-style: italic;
+}
+
+.fcb-chip-all {
+  border-style: dashed;
+}
+
+.fcb-chip-all:hover {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+/* --------------------------------------------------------- HP rolled mode -- */
+
+.hp-rolls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.hp-roll-row {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.hp-roll-level {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.hp-roll-info {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------- feat filter toggle -- */
+
+.feat-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-toggle {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  transition:
+    border-color 0.12s,
+    color 0.12s,
+    background 0.12s;
+}
+
+.filter-toggle:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.filter-toggle[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2c2718, #211d12);
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+/* class row metadata */
+.class-row .smeta {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+.class-row .cls-hd-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.class-row .cls-lv-label {
+  font-size: 0.6875rem;
+  color: var(--faint);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* The shimmer/pip-fill animations below rely on @keyframes rather than
+     transitions, so the broad `animation: none` above already neutralizes
+     them; this rule just makes sure the one-shot flash overlay never paints
+     at all (no flash of a static translucent layer left behind at 0%). */
+  .seal-flash {
+    display: none;
+  }
+}

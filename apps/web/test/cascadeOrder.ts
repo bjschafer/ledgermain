@@ -17,6 +17,7 @@
 import { readFileSync } from "node:fs";
 import { Glob } from "bun";
 
+import { readStylesheet } from "./stylesheet";
 import { attributeValue } from "./unstyledClasses";
 
 interface Declaration {
@@ -24,9 +25,10 @@ interface Declaration {
   important: boolean;
 }
 
-export interface Rule {
+interface Rule {
   /** Source order: the tiebreaker when specificity is equal. */
   order: number;
+  /** 1-based line in the inlined stylesheet. */
   line: number;
   selector: string;
   /** Rules in different at-rule contexts are never compared. */
@@ -74,7 +76,7 @@ function splitSelectors(prelude: string): string[] {
   return out.filter(Boolean);
 }
 
-export function parseRules(source: string): Rule[] {
+function parseRules(source: string): Rule[] {
   const css = stripComments(source);
   const rules: Rule[] = [];
   const atRules: string[] = [];
@@ -143,7 +145,7 @@ export function parseRules(source: string): Rule[] {
   return rules;
 }
 
-export function specificity(selector: string): number {
+function specificity(selector: string): number {
   const s = selector.replace(/::[\w-]+/g, " ELEMENT ");
   const ids = (s.match(/#[\w-]+/g) ?? []).length;
   const classes =
@@ -299,7 +301,7 @@ export function parseClassAttr(raw: string, where: string): ElementUse {
   return { required, all, exclusive, where };
 }
 
-export function collectElements(srcDir: string): ElementUse[] {
+function collectElements(srcDir: string): ElementUse[] {
   const out: ElementUse[] = [];
   for (const rel of new Glob("**/*.tsx").scanSync({ cwd: srcDir })) {
     const text = readFileSync(`${srcDir}/${rel}`, "utf8");
@@ -378,10 +380,10 @@ export function findCascadeConflicts(css: string, elements: ElementUse[]): Confl
 }
 
 export function findConflicts(srcDir: string, cssPath: string): Conflict[] {
-  return findCascadeConflicts(readFileSync(cssPath, "utf8"), collectElements(srcDir));
+  return findCascadeConflicts(readStylesheet(cssPath).css, collectElements(srcDir));
 }
 
-export const formatConflict = (c: Conflict): string =>
-  `  ${c.property}: ${c.loser.selector} (line ${c.loser.line}) wants ${c.loser.value}, ` +
-  `but ${c.winner.selector} (line ${c.winner.line}) wins with ${c.winner.value}\n` +
+export const formatConflict = (c: Conflict, locate: (line: number) => string): string =>
+  `  ${c.property}: ${c.loser.selector} (${locate(c.loser.line)}) wants ${c.loser.value}, ` +
+  `but ${c.winner.selector} (${locate(c.winner.line)}) wins with ${c.winner.value}\n` +
   `      seen on ${c.where}`;

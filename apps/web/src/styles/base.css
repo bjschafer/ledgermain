@@ -1,0 +1,106 @@
+:root {
+  /* Dark form controls + scrollbars from the browser; palette-matched thumb. */
+  color-scheme: dark;
+  scrollbar-color: var(--line) transparent;
+
+  --gap: 16px;
+
+  /* Spacing scale for new rules. Older rules still carry one-off values. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  /* Minimum comfortable tap target (WCAG 2.5.5 / Apple HIG). Applied inside
+     the phone-width media query below to the controls used during at-the-
+     table play (chips, ghost/act buttons, stepper pills, mode tabs) —
+     desktop keeps its tighter mouse-oriented density. */
+  --tap-min: 44px;
+
+  /* Z-index scale for elements that must stack correctly against each other
+     regardless of DOM position (portalled overlays, fixed chrome). Small
+     in-context dropdowns and sticky table/nav headers stay off this scale —
+     they're clipped to their own scroll container and never compete with an
+     overlay, so a low literal z-index (1-5) is fine and self-contained.
+     `--z-tooltip` sits above every backdrop tier, including `--z-dialog`,
+     because `InfoTip`'s bubble is portalled to `document.body` and must
+     stay readable no matter which modal it was opened from (issue #107).
+     `--z-toast` stays topmost since a toast can fire while a dialog or
+     tooltip is open and should never be hidden by either. */
+  --z-floating-controls: 90;
+  --z-dropdown: 40;
+  --z-welcome: 100;
+  --z-feedback: 110;
+  --z-dialog: 120;
+  --z-tooltip: 150;
+  --z-toast: 200;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints used throughout the stylesheet (documented here since plain CSS has
+   no shared media-query variables):
+     max-width: 1100px  — dense 4-col stat grids drop to 2
+     max-width: 940px   — the build/sheet or tracker/sheet two-column layout
+                           collapses to one column (iPad portrait and below)
+     max-width: 700px   — small-tablet/large-phone: internal grids simplify
+     max-width: 640px   — phone: tap targets grow to --tap-min, chrome tightens
+     max-width: 520px / 420px — narrowest phones: grids drop to 2/1 columns
+   iPad landscape (1024×768) lands above the 940px break and gets the full
+   two-column layout; iPad portrait (768×1024) is below it and gets the
+   single-column layout with wider internal grids than phone.
+   -------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold-2);
+}
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* utility: eyebrow label */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}

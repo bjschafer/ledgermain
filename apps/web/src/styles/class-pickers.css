@@ -1,0 +1,213 @@
+/* ── Ranger picker (favored enemy/terrain + combat style) ──────────────── */
+.ranger-block {
+  margin-top: 10px;
+}
+
+.ranger-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ranger-style-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.ranger-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.ranger-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ranger-row .bloodline-select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Keep the bonus stepper from stretching; the type select takes the slack. */
+.ranger-row .stepper {
+  flex: 0 0 auto;
+}
+
+.ranger-budget.warn {
+  color: var(--danger, var(--oxblood-ink));
+}
+
+/* At-table reminders from applied feat effects ("within 30 ft · full attack
+   only") — one muted line under the roll's value row. */
+.saved-roll-notes {
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 2px 2px;
+}
+
+.saved-roll-feat-add select {
+  width: auto;
+  flex: 1;
+  max-width: 260px;
+}
+
+.res-row:last-child {
+  border-bottom: 0;
+}
+
+/* A derived pool and the sub-rows hanging off it. The group owns the divider
+   below it: the pool's own row is always its group's last child when nothing
+   hangs off it, so `.res-row:last-child` would drop the line. */
+.res-group:not(:last-child) {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Resources-panel pool rows: name | counter | buttons on one line, then the
+   body full-width underneath. Fixed counter and button columns keep every
+   row's numbers and −/+ on the same x, whether or not the row has a ✕. */
+.res-row.pool-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto) calc(3 * 30px + 2 * 4px);
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.pool-row .res-count {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.res-body {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.res-ref-link {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Full width already gives the prose room; a scroll box inside the page's own
+   scroll just clipped it mid-sentence. */
+.res-body .spell-detail-desc {
+  max-height: none;
+  overflow: visible;
+}
+
+.res-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Name and cadence chip share a line, so a two-word label like "PER DAY"
+   doesn't cost a whole row of its own. */
+.res-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.res-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.res-sub {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* A pool's prose summary (`DerivedResourcePool.detail`): normal case, normal
+   face, wrapping like the sentence it is. */
+.res-detail {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* Saved-rolls' rename field: reads as plain text until focused. Selector
+   needs the `input[type="text"]` element+attribute specificity to actually
+   override the global input styling above, not just a bare class.
+   `width: 100%` (not `auto`) is load-bearing: an input's intrinsic width comes
+   from its `size` attribute and does NOT shrink with its container, so on a
+   narrow panel the name would spill over the attack numbers to its right —
+   visibly so in Firefox, whose default input is wider than Chrome's. */
+/* Sized/weighted explicitly (not `inherit`) so the roll's name reads as a
+   heading over the value line beside it, rather than blending into body
+   text — the one thing that visually says "this is the roll", edit chrome
+   or not. */
+input[type="text"].saved-roll-name {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+input[type="text"].saved-roll-name:hover,
+input[type="text"].saved-roll-name:focus {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+.res-count {
+  font-size: 1rem;
+  color: var(--gold-2);
+}
+
+.res-count .res-slash {
+  color: var(--muted);
+  margin: 0 3px;
+}
+
+/* Activate/deactivate toggle for a pool's linked buff (Rage, Inspire
+   Courage, Aura of Protection domain power — see
+   `DerivedResourcePool.linkedBuffIds`). Same pill language as `.pick-btn`/
+   `.buff-already-active` in the Buffs panel, so an active linked buff reads
+   the same way whether it was toggled from here or added there. */
+.res-linked-buffs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Same size as the sub-rows' spend buttons below, so the panel has one small
+   button, not three. */
+.res-linked-buff,
+.res-sub-row .pick-btn {
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  min-width: 0;
+}
+
+.res-linked-buff:hover {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.res-linked-buff.active {
+  border-color: var(--sage);
+  color: var(--sage);
+}

@@ -9,7 +9,7 @@ import type { BuilderProps } from "../builder/types.js";
 
 /**
  * Sticky compact stat strip — the "what's your AC" answer. Below the 940px
- * breakpoint (styles.css:44-56) `.sheet-col` stops being sticky and drops
+ * breakpoint (styles/base.css) `.sheet-col` stops being sticky and drops
  * below the entire tracker column, so AC/saves/init can be thousands of
  * pixels down the page. This strip surfaces the same numbers as `Sheet.tsx`'s
  * seals, pinned under the viewport top while the player scrolls the tracker.

@@ -1,0 +1,883 @@
+/* ================================================================ the SHEET -- */
+
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* Portrait — floated so the name/race/class lines wrap beside it instead of
+   being pushed down a whole square on a column this narrow. */
+.sheet .char-portrait {
+  float: right;
+  width: 76px;
+  height: 76px;
+  margin: 0 0 var(--space-2) var(--space-3);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+/* Freeform player notes. Preserves the line breaks they typed; the sheet is
+   the only place it renders, and never as markup. */
+.sheet .char-notes {
+  clear: both;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--gold-dim);
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.sheet .char-name {
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.sheet .char-sub {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.sheet .char-sub.char-caster {
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* Alignment/deity/gender/age/height-weight line + languages line — same quiet
+   register as .char-sub (was previously unstyled default body text, which
+   read louder than the race/class line above it). */
+.sheet .char-identity {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.sheet .char-identity.char-languages {
+  margin-top: 2px;
+}
+
+/* seal-cell wraps expandable seals so the button fills the grid cell height */
+.seal-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.seal-cell > .seal {
+  flex: 1 0 auto;
+}
+
+.seal {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 10px 11px;
+  text-align: center;
+  width: 100%;
+  /* flex column with centered content gives all seals uniform height regardless
+     of whether they have a foot line */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+}
+
+.seal[data-expandable="true"] {
+  cursor: pointer;
+}
+
+.seal[data-expandable="true"]:hover {
+  border-color: var(--gold-dim);
+}
+
+.seal[aria-expanded="true"] {
+  border-color: var(--gold);
+}
+
+.seal .seal-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.seal .seal-value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--gold-2);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.seal .seal-foot {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Situational save totals ("+13 poison"). Sage, matching the baseline-tint
+   convention for "higher than normal" elsewhere on the sheet. The seal grid
+   sizes rows to the tallest cell, so a two-line entry here pulls its
+   neighbours up; they stay centered, which reads as breathing room. */
+.seal .seal-conditionals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
+.seal .seal-conditionals b {
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.seal .caret {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  color: var(--faint);
+  font-size: 0.5625rem;
+}
+
+/* --------------------------------------------------- situational notes -- */
+/* The `ⓘ N` marker a seal, skill row, or the skills header shows when an
+   active source has a hand-apply reminder for that stat. Deliberately the same
+   glyph as `RulesNote`'s source-row copy: this is the same note, reachable
+   where the stat is consulted. */
+.situational {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.seal-cell > .situational {
+  align-items: flex-end;
+  margin-top: 2px;
+}
+
+.situational-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.situational-badge:hover,
+.situational-badge:focus-visible {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.situational-badge[aria-expanded="true"] {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+}
+
+.situational-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-align: left;
+}
+
+.situational-note .hint {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.situational-source {
+  margin-top: 1px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stat-group > .situational-panel {
+  margin: -2px 0 8px;
+}
+
+/* compact (de-emphasised) seal variant — used for BAB, Init, Speed */
+.seal.seal--compact {
+  min-height: 64px;
+}
+
+.seal.seal--compact .seal-value {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------ stat groups -- */
+
+/* The full seal is the gauge; the fill stops at the live HP percentage. */
+.stat-hero-band {
+  margin: var(--space-4) 0;
+  --hp-fill: color-mix(in srgb, var(--gold) 42%, var(--surface-2));
+}
+
+.stat-hero-band[data-hp-low="true"] {
+  --hp-fill: color-mix(in srgb, var(--oxblood) 60%, var(--surface-2));
+}
+
+.stat-hero-band .seal {
+  min-height: 100px;
+  border-color: var(--gold-dim);
+  background: linear-gradient(to right, var(--hp-fill) var(--hp-pct), var(--surface-2) 0);
+}
+
+.stat-hero-band .seal .seal-value {
+  font-size: 2.75rem;
+}
+
+.stat-hero-band[data-hp-low="true"] .seal {
+  border-color: var(--oxblood);
+}
+
+.stat-hero-band :is(.seal-label, .seal-foot, .caret),
+.stat-hero-band[data-hp-low="true"] .seal-value {
+  color: var(--ink);
+}
+
+.stat-hero-band .seal .seal-foot {
+  font-size: 0.6875rem;
+}
+
+.sheet :is(.stat-group-grid, .weapon-attack-stats) > * {
+  min-width: 0;
+}
+
+/* The caret and tint arrow own a strip above the label rather than sharing its
+   line: a four-across tile is too narrow to spare side gutters, and a label
+   like ARMOR CLASS spans nearly the full width. */
+.sheet :is(.stat-group-grid, .weapon-attack-stats) .seal {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 18px 6px 8px;
+}
+
+.sheet :is(.stat-group-grid, .weapon-attack-stats) .seal :is(.caret, .seal-tint-marker) {
+  top: 4px;
+}
+
+.sheet .seal.seal--key .seal-label {
+  color: var(--gold);
+}
+
+.sheet .stat-group .seal-conditionals {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.sheet .stat-group :is(.seal-label, .seal-value, .seal-foot, .seal-conditionals) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sheet .stat-group .seal-value:not([data-tint]) {
+  color: var(--ink);
+}
+
+.sheet .stat-group .seal--key .seal-value:not([data-tint]) {
+  color: var(--gold-2);
+}
+
+.sheet .stat-group .seal-value {
+  font-size: 1.5rem;
+}
+
+.sheet .stat-group .seal:is(.seal--compact, .seal--sequence) .seal-value {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+
+.sheet .stat-group-header {
+  margin-bottom: var(--space-1);
+}
+
+.sheet .stat-group-legend {
+  color: var(--gold);
+  min-width: 0;
+  flex-shrink: 1;
+  white-space: normal;
+  font: 600 0.8125rem var(--body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* A labeled group: legend + hairline + sub-grid */
+.stat-group {
+  margin-top: 20px;
+}
+
+.stat-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.stat-group-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Neutral ink, not gold: the dim-gold heading blended into the saturated
+     gold seal numerals beside it. A separate hue reads as a heading; the gold
+     tick below keeps the accent intentional. */
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stat-group-legend::before {
+  content: "";
+  width: 3px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.stat-group-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+/* Sub-grids within each group */
+.stat-group-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.stat-group-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stat-group-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-group-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .stat-group-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .stat-group-grid--4,
+  .stat-group-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* A `.prof-strip` chip row nested inside a stat grid (Damage Reduction &
+   Resistances' immunity chips alongside its DR/resistance/SR tiles) spans
+   every column instead of sitting in a single 1fr cell, which used to
+   stretch each chip to a full column and wrap its label across two lines. */
+.stat-group-grid > .prof-strip {
+  grid-column: 1 / -1;
+}
+
+/* provenance */
+.prov {
+  margin: 8px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #181b21;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.prov .prov-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.prov .prov-title {
+  display: flex;
+  /* Pin the copy button to the corner; the title itself can wrap to two lines
+     inside a narrow seal cell. */
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+/* copy-to-clipboard (issue #96) — lift a computed roll out as a VTT-pasteable
+   formula. Sits in the corner of an expanded breakdown, or inline on rows that
+   don't expand (skills, saved rolls). */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 3px;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.copy-btn svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--gold-2);
+  border-color: var(--gold-dim);
+}
+
+.copy-btn[data-copied="true"] {
+  color: var(--sage);
+  border-color: transparent;
+}
+
+/* Inline variant: invisible until the row is hovered or the button itself is
+   focused, so a long skill list doesn't turn into a wall of icons. Always
+   visible on touch, where there is no hover to reveal it. */
+.copy-btn--row {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.sheet-skill:hover .copy-btn--row,
+.saved-roll-row:hover .copy-btn--row,
+.copy-btn--row:focus-visible,
+.copy-btn--row[data-copied="true"] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .copy-btn--row {
+    opacity: 1;
+  }
+}
+
+.prov .prov-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  padding: 2px 0;
+}
+
+.prov .prov-row .src {
+  color: var(--ink);
+}
+
+.prov .prov-row .type {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+}
+
+.prov .prov-row .val {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+.prov .prov-row.struck .src,
+.prov .prov-row.struck .val {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+
+/* ability column on the sheet */
+.ability-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: var(--space-3) 0;
+}
+
+@media (max-width: 420px) {
+  .ability-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ability-pip {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 2px;
+  text-align: center;
+}
+
+.ability-pip:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--surface-2);
+}
+
+.ability-pip .ap-abbr {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.ability-pip .ap-mod {
+  font-family: var(--mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ability-pip .ap-score {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+/* Same higher/lower cue as a seal's baseline tint, on the modifier. */
+.ability-pip .ap-mod[data-tint="higher"] {
+  color: var(--sage);
+}
+
+.ability-pip .ap-mod[data-tint="lower"] {
+  color: var(--oxblood-ink);
+}
+
+/* Damage, drain or penalty on this ability, even when it hasn't moved the
+   modifier yet (1 point of damage does nothing until the second). */
+.ability-pip--afflicted {
+  border-color: var(--oxblood-ink);
+}
+
+.ability-pip .ap-afflict {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--oxblood-ink);
+}
+
+.seal--afflicted {
+  border-color: var(--oxblood-ink);
+}
+
+.seal--afflicted .seal-foot {
+  color: var(--oxblood-ink);
+}
+
+/* saves + AC line block */
+.sheet h3 {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-weight: 500;
+  margin: 18px 0 8px;
+}
+
+/* No height cap: `.sheet-col` already scrolls, and a second scroller nested
+   in it swallowed wheel input and hid rows below its fold. */
+.sheet-skill-list {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+/* A plain text box as the list's first row, so it reads as something to type
+   into. */
+.sheet-skill-filter-row {
+  padding: 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.sheet-skill-filter {
+  width: 100%;
+  padding: 5px 9px;
+  font-size: 0.8125rem;
+}
+
+.sheet-skill-fold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 10px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-skill-fold:hover {
+  color: var(--ink);
+}
+
+/* A skill row is a column (like `.saved-roll-row`): the head line stays the
+   old 3-column grid, and an expanded breakdown sits full-width below it. */
+.sheet-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.8125rem;
+}
+
+.sheet-skill:last-child {
+  border-bottom: 0;
+}
+
+.sheet-skill-head {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Reset native <button> chrome so the name+caret read as the row's label,
+   not a button — same posture as `.saved-roll-value-btn`. */
+.sheet-skill-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-skill-toggle .caret {
+  flex-shrink: 0;
+  color: var(--faint);
+  font-size: 0.5625rem;
+}
+
+.sheet-skill-detail {
+  padding: 0 2px 4px;
+}
+
+/* untrained (0 ranks) skills are shown so they can still be rolled on demand,
+   but dimmed to keep invested skills visually prominent. */
+.sheet-skill.is-untrained {
+  color: var(--muted);
+}
+
+.sheet-skill.is-untrained .sk-total {
+  color: var(--muted);
+}
+
+.sheet-skill .sk-total {
+  font-family: var(--mono);
+  color: var(--ink);
+  /* Anchors the recompute-shimmer overlay (`.seal-flash`, in living-sheet.css)
+     to just the number, not the whole row. */
+  position: relative;
+}
+
+/* states */
+.state-screen {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+}
+
+.state-screen .glyph {
+  font-size: 2.5rem;
+  color: var(--gold-dim-ink);
+}
+
+.load-progress {
+  width: min(240px, 60vw);
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.load-progress-fill {
+  height: 100%;
+  background: var(--gold-dim);
+  transform-origin: left;
+  transition: transform 150ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .load-progress-fill {
+    transition: none;
+  }
+}
+
+/* Share-link reader (SharedSheet.tsx): the sheet alone, with no rail or
+   tracker column beside it to share the width with. */
+.shared-sheet {
+  max-width: 720px;
+  margin: 24px auto 0;
+}
+
+.shared-status.is-stale {
+  font-style: italic;
+}
+
+/* Moving from the app's old address (LegacyMove.tsx, HandoffImport.tsx). */
+.legacy-move {
+  max-width: 560px;
+  margin: var(--space-5) auto 0;
+  padding: 0 var(--space-4);
+}
+
+.legacy-move h1 {
+  font-size: 1.375rem;
+  margin-bottom: var(--space-4);
+}
+
+.legacy-move-names {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.legacy-move-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.legacy-move a.btn-gold {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Published links in Settings (SharePanel.tsx). */
+.share-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.share-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.share-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.share-row-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Crash details: readable enough to retype into a bug report, quiet enough
+   not to be the loudest thing on the screen. */
+.crash-detail {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--faint);
+  max-width: 44ch;
+  margin: 12px auto;
+  overflow-wrap: anywhere;
+}
+
+/* Reload sits first and gold; "Send a report" is the deliberate second choice,
+   so it stays ghost. Wraps because the crash screen is the one place we can't
+   assume anything about the viewport. */
+.crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* A panel whose render threw (`PanelBoundary`). Keeps the panel's own chrome so
+   it stays in place in the stack, but drops the gold header band: nothing here
+   is worth the accent budget, and the muted header reads as "this one is out"
+   next to its working neighbours. */
+.panel-crashed > header {
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--line);
+}
+
+/* .crash-detail is centred for the full-screen notice; in a panel it sits in
+   the normal text flow. */
+.panel-crashed .crash-detail {
+  margin: 8px 0 0;
+  max-width: none;
+}
+
+.empty {
+  color: var(--faint);
+  font-style: italic;
+  font-size: 0.8125rem;
+  padding: 8px 2px;
+}

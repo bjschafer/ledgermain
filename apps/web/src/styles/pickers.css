@@ -1,0 +1,956 @@
+/* ---------------------------------------------------- skill / feat / spell lists -- */
+
+.search {
+  margin-bottom: 12px;
+}
+
+/* The row that opens the full-screen SpellManager. Searching/adding doesn't
+   happen in this panel — it's half a grid column wide, which is enough to read
+   a known list and not enough to pick from a class list. */
+.spell-manager-launch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Qualified so it outranks `.empty`, which is defined later in the cascade. */
+.empty.spell-level-empty {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* feat category + legality filter controls */
+.feat-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.skill-row:last-child {
+  border-bottom: 0;
+}
+
+.skill-row .sname {
+  font-size: 0.875rem;
+}
+
+.skill-row .smeta {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+
+/* shared class-skill badge — used in both the builder list and the live sheet */
+.tag-cls {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold-dim-ink);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* trained-only badge — muted, distinct from the gold class badge */
+.tag-trained {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--faint);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* background-skill badge (Background Skills variant) — reads like the class
+   badge but muted, since it labels which pool a rank comes out of */
+.tag-bg {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--faint);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* the Skills panel/dialog shows two rank pools side by side under the variant */
+.skill-budget-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+/* remove button for a parameterized Craft/Profession/Perform instance */
+.skill-remove {
+  background: none;
+  border: none;
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1;
+  margin-left: 6px;
+  padding: 0 2px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.skill-remove:hover {
+  color: var(--ink);
+}
+
+/* "add a Craft/Profession/Perform instance" row, below the skill list */
+.skill-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* The global `select { width: 100% }` (see ~line 395) makes the <select>'s
+   flex-basis resolve to 100% of the row instead of its content — without
+   this override it claims nearly the whole row (its flex-shrink competes
+   against the input's `flex: 1`, which starts from a 0% basis and only gets
+   whatever's left), squeezing the text input down to a few px. Same fix as
+   `.dur-unit` elsewhere: shrink the select back to its content width so the
+   input actually gets the room `flex: 1` promises it. */
+.skill-add-row select {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.skill-add-row input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+/* bloodline-spell badge — marks auto-granted sorcerer bloodline spells (not
+   part of the chosen known list, exempt from the known-spell cap).
+   `inline-block` makes the pill wrap as a single unit (the title text before
+   it can still wrap normally) — as a plain `inline` element its rounded
+   border/background could split mid-badge across a line break. */
+.tag-bloodline {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold-2);
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* mystery/curse-spell badge — marks auto-granted oracle mystery/curse bonus
+   spells (not part of the chosen known list, exempt from the known-spell cap).
+   See `.tag-bloodline` above re: `inline-block`. */
+.tag-mystery {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold-2);
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* skill total when the skill cannot be used (trained-only, 0 ranks) */
+.stotal.unusable {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.skill-row .stotal {
+  font-family: var(--mono);
+  color: var(--ink);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* feat / spell selectable rows. The feat catalog alone runs to ~1500 of
+   these, revealed in growing chunks (useIncrementalReveal) rather than
+   windowed — so a long browsing session leaves hundreds mounted at once.
+   `content-visibility: auto` skips layout/paint for rows currently off
+   screen; `contain-intrinsic-size` gives the browser a placeholder height
+   for those so the scrollbar doesn't jump around before a row's first real
+   measurement. Harmless where lists are short (that's most callers of this
+   class), so it's applied unconditionally rather than per-picker. */
+.pick-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60px;
+}
+
+.pick-row:last-child {
+  border-bottom: 0;
+}
+
+.pick-row .pmain {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-row .pname {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Marks a race/feat name authored on this character (`isHomebrewId`) rather
+   than vendored — deliberately duller than `.style-badge`/`.unqualified-badge`
+   (neutral `--muted`, not gold/oxblood) so it reads as provenance, not a
+   warning or a call to action. */
+.homebrew-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Marks a feat that belongs to the ranger's chosen combat-style tree (prereqs
+   waived). Gold pill so it reads as a granted allowance, not a warning. */
+.style-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.pick-row .preq {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.preq .ck-met {
+  color: var(--sage);
+}
+
+/* A failed structured check is the only verdict that gets strong treatment:
+   bold and oxblood. The ✗ already states it without color. */
+.preq .ck-unmet {
+  color: var(--oxblood-ink);
+  font-weight: 600;
+}
+
+/* Prose the engine can't verify: a quiet prompt, not a warning. `.desc-text`
+   carries the body face and muted color for paragraph-length source text. */
+.preq .ck-manual {
+  color: var(--muted);
+}
+
+.preq .ck-mark {
+  font-weight: 600;
+}
+
+.preq .soft {
+  color: var(--gold-dim-ink);
+  font-style: italic;
+}
+
+/* Multi-sentence rules-text descriptions (racial-trait summaries, arcanist
+   exploit summaries, feat prereq prose) that regularly wrap to 2+ lines —
+   the default `.preq`/`.soft` italic gold mono reads fine for a one-line
+   effect summary but is fatiguing at paragraph length. Switch these to the
+   body face at a neutral muted color; one-line summaries/numbers/provenance
+   elsewhere (including sibling `.ck-met`/`.ck-unmet` prereq checks) keep the
+   mono treatment. */
+.desc-text {
+  font-family: var(--body);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* A taken feat's direct dependents: collapsed by default, one hop deep, and
+   read-only. The status line states the verdict in text (owned / granted /
+   the first ✗ or Check:) so it never depends on color. */
+.feat-leads-to {
+  margin-top: 6px;
+}
+
+.feat-ref-link {
+  margin-top: 2px;
+}
+
+.feat-leads-to > summary {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold-dim-ink);
+  cursor: pointer;
+}
+
+.feat-leads-to-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+}
+
+.feat-leads-to-item > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feat-leads-to-name {
+  font-weight: 600;
+}
+
+.feat-leads-to-anyof {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.feat-leads-to-status {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.feat-leads-to-status.is-owned,
+.feat-leads-to-status.is-granted,
+.feat-leads-to-status.is-met {
+  color: var(--sage);
+}
+
+.feat-leads-to-status.is-unmet {
+  color: var(--oxblood-ink);
+  font-weight: 600;
+}
+
+.feat-leads-to-status.is-manual {
+  color: var(--muted);
+}
+
+.feat-leads-to-item .preq {
+  margin-left: 14px;
+}
+
+@media (max-width: 640px) {
+  .feat-leads-to > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .feat-leads-to-item > summary {
+    min-height: var(--tap-min);
+  }
+}
+
+/* Wrapper around always-on class-granted feats (no feat slot used) — sits
+   above the searchable feat list, so it needs separation from the filter
+   controls above it. */
+.granted-feats {
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Prestige-class picker (issue #66 chunk 3) — a bordered `.pick-row` list,
+   same wrapper shape as `.granted-feats`, used for the "Prestige" category
+   tier in the Classes picker (richer than the plain `.chips` pill list every
+   other tier uses, since each entry needs its own live prereq check list). */
+.prestige-class-list {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Small inline marker next to an added prestige class's name in the class
+   row list (distinguishes it from a base/hybrid/etc class at a glance). */
+.prestige-tag {
+  font-style: italic;
+}
+
+/* Casting-advancement target pickers (issue #66 chunk 3) — one block per
+   prestige class on the build that has castingAdvancement slots, each with
+   one labeled <select> per slot. */
+.casting-advancement-class + .casting-advancement-class {
+  margin-top: 10px;
+}
+
+.casting-advancement-class-name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  margin-bottom: 4px;
+}
+
+.casting-advancement-slot + .casting-advancement-slot {
+  margin-top: 4px;
+}
+
+/* Typed feat-slot budget summary (issue #54/#57) — one chip per restricted
+   slot group (Fighter combat feats, a ranger's chosen combat style, a
+   sorcerer's chosen bloodline, …), plus a chip for chosen feats that don't
+   fit any open slot. Only rendered when the character has at least one
+   restricted slot type, so unrestricted characters see no extra UI. */
+.feat-slot-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.slot-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.slot-chip-warn {
+  border-color: var(--danger, var(--oxblood-ink));
+  color: var(--danger, var(--oxblood-ink));
+}
+
+/* The warn variant's text ("⚠ Wizard bonus feat (metamagic / item creation /
+   Spell Mastery)") can run longer than a narrow panel is wide — `nowrap`
+   keeps the pill look everywhere it fits, but on narrow viewports let it
+   wrap onto multiple lines rather than clip at the panel edge. */
+@media (max-width: 480px) {
+  .slot-chip {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
+
+.pick-row.is-selected {
+  background: #20231c;
+}
+
+.pick-row.is-blocked {
+  opacity: 0.78;
+}
+
+/* A selected feat whose structured prereqs no longer hold (issue #9) — e.g. a
+   required feat was removed after this one was taken. Distinct from
+   `is-blocked` (never-taken feats only): kept, per the hybrid policy, but
+   flagged so it doesn't silently look like a fully-qualified pick. */
+.pick-row.is-unqualified {
+  border-left: 2px solid var(--oxblood);
+}
+
+.unqualified-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--oxblood);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oxblood-ink);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* A kineticist wild talent above the character's current effective-level
+   gate (e.g. "Level 6") — same pill language as `.unqualified-badge`, next
+   to a locked pick's name rather than an already-taken one that lapsed. */
+.level-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--oxblood);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oxblood-ink);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* inline choice picker (Skill Focus, future weapon feats, …) */
+.feat-choice {
+  margin-top: 5px;
+}
+
+.feat-choice-label {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feat-choice-select {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  padding: 2px 6px;
+}
+
+.pick-btn {
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  min-width: 74px;
+}
+
+.pick-btn.add:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.pick-btn.remove {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+/* Removing something you own: as quiet as its Edit neighbour until hovered. */
+.pick-btn.drop:hover:not(:disabled) {
+  border-color: var(--oxblood-ink);
+  color: var(--oxblood-ink);
+}
+
+.pick-btn:disabled,
+.pick-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Explicit before/after preview: one Δ per candidate row, a compact ledger
+   block inside the row it belongs to. Quiet by default so a long picker
+   doesn't turn into a wall of controls. */
+.delta-btn {
+  flex-shrink: 0;
+  min-width: 28px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.delta-btn:hover,
+.delta-btn[aria-expanded="true"] {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+}
+
+.delta {
+  margin-top: 6px;
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--gold-dim);
+  font-size: 0.75rem;
+}
+
+.delta-head {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.delta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.75rem;
+}
+
+button.delta-line:hover .delta-label,
+button.delta-line[aria-expanded="true"] .delta-label {
+  color: var(--gold-2);
+}
+
+.delta-label {
+  font-weight: 600;
+}
+
+.delta-values,
+.delta-detail {
+  font-family: var(--mono);
+}
+
+.delta-detail {
+  color: var(--muted);
+}
+
+.delta-more {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.delta-message {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.delta-note {
+  margin: 4px 0 0;
+  color: var(--gold-dim-ink);
+  font-size: 0.6875rem;
+}
+
+.prov.delta-prov {
+  margin: 4px 0 2px;
+}
+
+/* Compendium row marker for a buff that's already active (issue: no double-add). */
+.buff-already-active {
+  flex-shrink: 0;
+  min-width: 74px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  text-align: center;
+  color: var(--sage);
+}
+
+/* Apply-as-buff control on a castable spell row. Compact and sage-tinted so it
+   sits quietly beside the gold Cast button (a spell can have a dense row of
+   detail chips) yet reads as a distinct, opt-in action — casting a buff-spell
+   doesn't imply you targeted yourself. Active state = the buff is live. */
+.buff-apply {
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 5px 10px;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--sage);
+}
+
+.buff-apply:hover:not(:disabled) {
+  border-color: var(--sage);
+}
+
+/* --sage on the sage-tinted active fill lands at 4.4:1, just under AA (it
+   clears easily on the untinted --surface the inactive chip sits on). Same hue,
+   lightened until it holds (5.0:1). */
+.buff-apply.is-active {
+  border-color: var(--sage);
+  background: rgba(136, 160, 106, 0.16);
+  color: #94aa79;
+}
+
+/* Variant chooser for a spell mapping to several buffs (Resist Energy's energy
+   types, Prayer). The summary IS the .buff-apply chip; the list drops below. */
+.buff-apply-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.buff-apply-menu > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.buff-apply-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.buff-apply-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 168px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.buff-apply-hint {
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 0.6875rem;
+}
+
+.buff-apply-item {
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.buff-apply-item:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.buff-apply-item.is-active {
+  color: var(--sage);
+  border-color: var(--sage);
+  background: rgba(136, 160, 106, 0.16);
+}
+
+.buff-apply-item.is-active::before {
+  content: "✓ ";
+}
+
+.conversion-cast-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.conversion-cast-menu > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.conversion-cast-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.conversion-cast-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.conversion-cast-hint {
+  padding: 2px 8px;
+  margin: 0;
+}
+
+.conversion-cast-item {
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.75rem;
+}
+
+.spell-hints {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spell-hint-line {
+  margin: 0;
+}
+
+/* Undercast grant note on a known spell that's the higher version of an
+   undercastable chain (Occult Adventures) — small enough not to compete with
+   the spell name/detail line above it. */
+.spell-undercast-note {
+  margin: 2px 0 0;
+  font-size: 0.6875rem;
+}
+
+/* One collapsible level section within a spellbook/known-list scroll —
+   previously unstyled, so adjacent groups (Cantrips, Level 1, granted
+   cantrips, domain spells, …) had no vertical separation. */
+.spell-level-group + .spell-level-group {
+  border-top: 1px solid var(--line-soft);
+}
+
+.spell-level-head {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 8px 12px 4px;
+  background: var(--surface-2);
+  position: sticky;
+  top: 0;
+  /* `.pick-row`'s `content-visibility: auto` makes every row its own stacking
+     context, so the rows paint over a stuck heading and swallow its clicks,
+     which is what broke collapsing a level. Lift the heading above them. */
+  z-index: 1;
+}
+
+.spell-level-head.is-collapsible {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  padding-right: 8px;
+}
+
+.spell-level-head.is-collapsible:hover {
+  filter: brightness(1.15);
+}
+
+.spell-level-head .spell-level-count {
+  margin-left: auto;
+  font-size: 0.625rem;
+  color: var(--faint);
+  letter-spacing: 0.05em;
+}
+
+.spell-level-head .panel-caret {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: 0;
+}
+
+/* granted-cantrip rows: read-only, no toggle button */
+.pick-row.is-granted {
+  color: var(--faint);
+}
+
+.pick-row.is-granted .pname {
+  font-style: italic;
+  /* Brighter than the row's own --faint so the name reads as the primary
+	   content and the "details" toggle beneath it reads as secondary, rather
+	   than the two blending into one dim block. */
+  color: var(--muted);
+}
+
+.spell-level-head.is-granted {
+  color: var(--gold-dim-ink);
+}
+
+/* sub-level headers nested inside a granted block (e.g. domain spells grouped
+   by level within the Domain Spells reference) — same family as
+   .spell-level-head, one notch quieter since they're a level deeper. */
+.spell-domain-level {
+  margin-bottom: 2px;
+}
+
+.spell-domain-level:last-child {
+  margin-bottom: 0;
+}
+
+.spell-domain-level-head {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  padding: 6px 12px 4px;
+  background: var(--surface-2);
+}
+
+/* ---------------------------------------------------- HP override (builder) -- */
+
+.hp-override-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hp-override-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.hp-override-badge {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-2);
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-weight: 400;
+}
+
+.hp-override-badge--auto {
+  color: var(--muted);
+  background: none;
+  border-color: var(--line);
+}

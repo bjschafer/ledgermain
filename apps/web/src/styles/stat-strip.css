@@ -1,0 +1,172 @@
+/* ============================================================================
+   Stat strip — sticky compact HP/AC/saves chrome. Below the 940px breakpoint
+   (see the breakpoint list in base.css) the full sheet isn't in the document flow
+   — it opens on demand from the floating "Sheet" button (FloatingControls)
+   — so at the table "what's your AC?" needs an always-visible answer that
+   doesn't require opening anything. This strip mirrors the same seal numbers
+   (HP, AC, Touch, Flat-Footed, Fort/Ref/Will, Init) pinned under the viewport
+   top while the Play tab scrolls. It reads as chrome, not another panel — a
+   hairline-bordered strip at seal micro scale, not a boxed panel. Hidden
+   entirely above 940px, where the sheet itself is already sticky alongside
+   the tracker.
+   ========================================================================== */
+
+/* Build mode reuses the strip too (App.tsx): on desktop the wrapper is
+   `display: contents`, so its children (the display:none strip + BuildNav)
+   fall through into the layout grid and BuildNav keeps its rail column. Below
+   940px the wrapper becomes one sticky block that stacks the strip over the
+   nav chips as a single unit — no per-child sticky-offset math, and the pair
+   pins together (chosen "strip above nav chips" layout). */
+.mobile-build-header {
+  display: contents;
+}
+
+@media (max-width: 940px) {
+  .mobile-build-header {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  /* Inside the shared header the children are static (the wrapper does the
+     pinning) and flush (the strip drops its bottom margin so the two rows read
+     as one header). The Play-tab strip inside Tracker keeps its own sticky. */
+  .mobile-build-header .stat-strip,
+  .mobile-build-header .build-nav {
+    position: static;
+  }
+
+  .mobile-build-header .stat-strip {
+    margin-bottom: 0;
+  }
+}
+
+.stat-strip {
+  display: none;
+}
+
+@media (max-width: 940px) {
+  .stat-strip {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    gap: 10px;
+    padding: 8px 14px;
+    margin: 0 0 var(--gap);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The clock stays in view even if the numbers need to scroll. */
+  .stat-strip-scroll {
+    display: flex;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+    overflow-x: auto;
+    /* Scrollable, but reads as chrome — no visible scrollbar track/thumb. */
+    scrollbar-width: none;
+    /* With no scrollbar, a stat sliced at the edge reads as a stray glyph.
+       Fade the edge so it reads as "more this way"; the end padding lets the
+       last stat scroll clear of the fade. */
+    padding-right: 24px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .stat-strip-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stat-strip-round {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+  }
+
+  .round-advance {
+    padding: 2px 8px;
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius);
+    background: none;
+  }
+
+  .round-advance:hover,
+  .round-advance:active {
+    border-color: var(--gold-2);
+  }
+
+  .stat-strip-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    min-width: 40px;
+  }
+
+  .stat-strip-label {
+    font-family: var(--mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-strip-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-2);
+    line-height: 1.2;
+  }
+
+  /* Low-HP treatment mirrors `.stat-hero-band[data-hp-low="true"]` in Sheet.tsx. */
+  .stat-strip-item[data-low="true"] .stat-strip-value {
+    color: var(--oxblood-ink);
+  }
+
+  /* Baseline tint mirrors the sheet seals (see "Living sheet" section below). */
+  .stat-strip-value[data-tint="higher"] {
+    color: var(--sage);
+  }
+
+  .stat-strip-value[data-tint="lower"] {
+    color: var(--oxblood-ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-strip {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  /* Keep saves in sight as well as AC. Only scroll at very narrow widths
+     with enlarged text rather than shrinking the numbers. */
+  .stat-strip-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(max-content, 1fr));
+    gap: var(--space-1);
+    padding-right: 0;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .stat-strip-scroll::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+  }
+
+  .stat-strip-scroll .stat-strip-item {
+    min-width: 0;
+  }
+
+  .stat-strip-round {
+    padding-left: var(--space-2);
+  }
+}

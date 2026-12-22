@@ -1,0 +1,407 @@
+/* ---------------------------------------------- metamagic (issue #71) -- */
+
+.prep-mm-badge {
+  font-size: 0.625rem;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-2, var(--muted));
+}
+
+.prep-metamagic {
+  margin-top: 4px;
+}
+
+.prep-metamagic-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.625rem;
+  font-family: var(--mono);
+  color: var(--faint);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.prep-metamagic-summary:hover {
+  color: var(--muted);
+}
+
+.prep-metamagic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.prep-metamagic-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mm-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.6875rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.mm-chip:hover:not(:disabled) {
+  border-color: var(--gold-dim);
+}
+
+.mm-chip.is-active {
+  background: linear-gradient(180deg, #2c2718, #211d12);
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.mm-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* "Free via <ability>" row: the resource-spend free-metamagic arm above the
+   feat chips (see model/freeMetamagic.ts). */
+.prep-metamagic-free {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mm-free-remaining {
+  font-size: 0.625rem;
+}
+
+.mm-free-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.625rem;
+}
+
+.mm-levels {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.mm-levels-select {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  padding: 1px 4px;
+}
+
+.spell-detail-metamagic {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* ------------------------------------------------- spell detail (Task 2) -- */
+
+/* Always-visible stat strip: the at-the-table facts (range · save DC · damage)
+   shown under the spell name without opening `details`. A wrapping row of
+   compact pills. */
+.spell-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 2px;
+}
+
+.spell-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.spell-chip.is-save {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+}
+
+/* --oxblood is a border/fill token (3:1 bar); text uses the AA-compliant
+   --oxblood-ink (see the palette note in @pf1/tokens). */
+.spell-chip.is-damage {
+  border-color: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+/* A rider a metamagic feat hangs on the spell (Dazing's daze, Persistent's
+   second save). Dashed rather than solid: it's a conditional effect the target
+   may still avoid, which also keeps it apart from the solid gold save chip it
+   sits beside. Hover for how they avoid it. */
+.spell-chip.is-rider {
+  border-style: dashed;
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+}
+
+/* The summon-helper deep link (SpellDetail.tsx) is a chip that's also an
+   <a>, so it needs the anchor reset the span-based chips don't. */
+.spell-chip.is-link {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.spell-chip.is-link:hover {
+  color: var(--gold-2);
+  border-color: var(--gold-dim);
+}
+
+.spell-detail {
+  margin-top: 6px;
+}
+
+.spell-detail-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding-block: 2px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-family: var(--mono);
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.spell-detail-summary:hover {
+  color: var(--ink);
+}
+
+.spell-detail-summary::-webkit-details-marker {
+  display: none;
+}
+
+.spell-detail-summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.875em;
+  transition: transform 0.15s ease;
+}
+
+.spell-detail[open] > .spell-detail-summary::before {
+  transform: rotate(90deg);
+}
+
+.spell-detail-body {
+  margin-top: 6px;
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spell-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.spell-detail-label {
+  flex: 0 1 7rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.spell-detail-value {
+  flex: 1 1 7rem;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Secondary line under a Save/SR detail value — Spell Focus provenance, the
+   full check vs SR. Block display so it wraps under the value, not beside. */
+.spell-detail-fine {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.conc-scenarios {
+  margin-top: 2px;
+}
+
+.conc-scenarios > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.conc-scenarios-list {
+  margin: 4px 0 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.spell-detail-desc {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+  max-height: 200px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 6px;
+}
+
+.spell-detail-desc p {
+  margin: 0 0 6px;
+}
+
+.spell-detail-desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------- spontaneous pips (Task 1d) -- */
+
+.spontaneous-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.spontaneous-pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+  background: var(--surface-2);
+  cursor: default;
+  padding: 0;
+}
+
+.spontaneous-pip.is-used {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.spontaneous-pip.is-used:hover {
+  opacity: 1;
+  border-color: var(--oxblood);
+}
+
+/* --------------------------------- collapsible explainer blocks -----
+   Shared `<Explainer>` component (apps/web/src/components/Explainer.tsx):
+   a collapsed-by-default "HOW X WORKS ▸" summary that expands into guidance
+   prose. Originally the Spellbook panel's "How X spellcasting works" idiom,
+   now reused by ConditionsPanel, SavedRollsPanel, PreparedSpellsPanel, and
+   AfflictionsPanel. */
+
+.explainer {
+  margin-bottom: 10px;
+}
+
+.explainer-summary {
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.explainer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.explainer-summary:hover {
+  color: var(--gold);
+}
+
+.explainer-summary .panel-caret {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0;
+}
+
+.explainer-body {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.explainer-body > p {
+  margin: 0;
+}
+
+/* ----------------------------- known-count badge (Task 1e) -- */
+
+.spell-known-count {
+  font-size: 0.625rem;
+  font-family: var(--mono);
+  color: var(--faint);
+  letter-spacing: 0.05em;
+}
+
+.spell-known-count.is-full {
+  color: var(--gold-dim-ink);
+}
+
+.spell-known-count.is-over {
+  color: var(--danger, var(--oxblood-ink));
+}
+
+/* ----------------------------- re-prepare row (Task 3) -- */
+
+.prep-clear-row,
+.prep-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 8px;
+}
+
+.prep-clear-confirm-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  flex: 1;
+}

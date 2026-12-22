@@ -1,0 +1,1313 @@
+/* ============================================================ the TRACKER -- */
+
+/* A flat folio rail: the active mode shares its rule with the page edge. */
+.mode-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin-bottom: -1px;
+}
+
+.mode-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mode-tab:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mode-tab[aria-selected="true"] {
+  border-bottom-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.mode-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Aggregate unfinished-business count on the Build tab (see App.tsx's
+   BuildTabBadge) — same whisper-not-shout treatment as .build-nav-badge. */
+.mode-tab-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  min-width: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-dim);
+  font-size: 0.625rem;
+  line-height: 14px;
+  letter-spacing: 0;
+  color: var(--gold-2);
+  vertical-align: 1px;
+}
+
+/* A quieter sibling of .mode-tab-badge: a count reads as "unspent choices you
+   owe the sheet", which is wrong for an announcement. A dot just points. */
+.mode-tab-dot {
+  display: inline-block;
+  margin-left: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gold-2);
+  vertical-align: 3px;
+}
+
+.tracker-col h4.tracker-sub {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  margin: 16px 0 8px;
+  font-weight: 500;
+}
+
+/* The Stances panel has two independent toggle axes. Keep the labels, current
+   state, and chips in a compact rhythm instead of crowding status text into
+   Panel's multi-item header. */
+.stance-groups {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.stance-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tracker-col .stance-group-head h4.tracker-sub {
+  margin: 0;
+}
+
+.stance-group-head > .hint {
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.stance-chips {
+  column-gap: 12px;
+  row-gap: 8px;
+}
+
+.stance-summary {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+}
+
+.stance-empty {
+  margin: 0;
+}
+
+.stance-style-description {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.stance-style-description > :first-child {
+  margin-top: 0;
+}
+
+.stance-style-description > :last-child {
+  margin-bottom: 0;
+}
+
+/* shared action buttons */
+.btn-act {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-size: 0.8125rem;
+}
+
+.btn-act.dmg:hover {
+  border-color: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+.btn-act.heal:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.btn-act.round {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+  font-size: 0.75rem;
+  padding: 6px 12px;
+}
+
+.new-day-bar {
+  position: relative;
+  min-width: 0;
+  text-align: right;
+}
+
+.btn-ghost.new-day:hover {
+  border-color: var(--gold-dim);
+}
+
+.new-day-reminder {
+  font-size: 0.75rem;
+  margin-top: var(--space-1);
+}
+
+/* HP panel */
+.hp-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.hp-fill-track {
+  height: 3px;
+  background: var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.hp-fill-bar {
+  height: 100%;
+  background: var(--gold-dim);
+  border-radius: 2px;
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.hp-fill-bar[data-low="true"] {
+  background: var(--oxblood);
+}
+
+.hp-big {
+  font-size: 2.125rem;
+  font-weight: 600;
+  color: var(--gold-2);
+}
+
+.hp-big[data-low="true"] {
+  color: var(--oxblood-ink);
+}
+
+.hp-big .hp-slash {
+  color: var(--faint);
+  font-size: 1.375rem;
+  margin: 0 4px;
+}
+
+.hp-side {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hp-chip {
+  font-size: 0.6875rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.hp-chip.temp {
+  color: var(--sage);
+  border-color: var(--gold-dim);
+}
+
+.hp-chip.nl {
+  color: var(--muted);
+}
+
+/* HP dying/disabled/staggered status (issue #20) — reuses the .affliction-warn
+   color introduced for the Afflictions panel so the two read as one system. */
+.hp-status-line {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Neutral variant for `no-hp` (no class levels yet) — not a warning. */
+.hp-status-line:not(.affliction-warn) {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.hp-stable-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hp-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 1fr 1fr;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+}
+
+.hp-controls .hp-amt {
+  min-width: 0;
+  font-family: var(--mono);
+}
+
+.hp-damage-help {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.hp-damage-help-link {
+  color: var(--gold-2);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.hp-damage-note code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* Typed-damage preview: what the parser read and what the defenses did to it.
+   Shown only when there is something to say (a reduction, or more than one
+   damage term) so a bare number on an undefended character stays silent. */
+.hp-damage-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -4px 0 10px;
+  font-size: 0.75rem;
+}
+
+.hp-damage-terms {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hp-chip.dmg-term {
+  color: var(--muted);
+}
+
+.hp-damage-result {
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.hp-damage-note {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin: -4px 0 10px;
+}
+
+/* Immunity has no magnitude, so it reads as a chip inside the otherwise
+   numeric Damage Reduction & Resistances group. Qualified with `.prof-chip` so
+   it outranks that base, which is defined later in the cascade. */
+.prof-chip.immunity-chip {
+  color: var(--sage);
+  border-color: var(--gold-dim);
+}
+
+.hp-pool-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hp-chip.pool {
+  color: var(--sage);
+  border-color: var(--gold-dim);
+}
+
+.hp-bypass-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hp-bypass-chip[data-on="true"] {
+  color: var(--sage);
+  border-color: var(--gold-dim);
+}
+
+.hp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hp-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hp-nl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hp-inline-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.btn-ghost.rest {
+  margin-left: auto;
+}
+
+/* The header caret also carries its own margin-left: auto (for panels with no
+   `right` content), which would otherwise split the free space between it and
+   a preceding .btn-ghost.rest, floating the button away from the edge instead
+   of sitting flush next to the caret. Let the button's own auto margin do the
+   pushing and keep the caret adjacent. */
+.panel > header .btn-ghost.rest ~ .panel-caret-btn {
+  margin-left: 0;
+}
+
+/* conditions */
+/* A ladder member covered by a stricter active sibling (e.g. shaken while
+   frightened is on): pressed, since it is in effect, but dimmed because it
+   can't be toggled on its own. Overrides `.chip[aria-disabled]`'s opacity. */
+.chip.cond.implied {
+  opacity: 0.6;
+}
+
+/* A condition the character is immune to. Still toggleable (only the table
+   knows why it might apply anyway), so this is a hint, not a disabled state. */
+.chip.cond.immune {
+  opacity: 0.7;
+  border-style: dotted;
+}
+
+.chip.cond .cond-immune {
+  margin-left: 4px;
+  color: var(--faint);
+}
+
+/* Rounds left on a timed condition (a rage's fatigue aftermath) — a quiet
+   trailing count, not a second label, so the chip still reads as its name. */
+.chip.cond .cond-rounds {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85em;
+}
+
+.cond-caveat {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.explainer-body .cond-glossary {
+  margin: 0;
+}
+
+/* The lookup list stands in for a hover tooltip, so only touch needs it. */
+@media (hover: hover) {
+  .cond-glossary-explainer {
+    display: none;
+  }
+}
+
+.cond-notes {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.cond-notes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cond-note-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Rounds-left entry for an active condition, next to its summary text.
+   Same compact metrics as `.buff-rounds`'s NumberField (BuffsPanel) so the
+   two rounds-editing affordances read as one idiom across panels; conditions
+   are rounds-native (no unit selector like a buff's min/hr), so this is just
+   the label + field, no `.dur-unit` select. */
+.cond-rounds-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.cond-rounds-edit input {
+  flex: 0 0 40px;
+  text-align: center;
+  padding: 4px 6px;
+  font-size: 0.6875rem;
+}
+
+.cond-notes b {
+  color: var(--ink);
+}
+
+/* what's-new list (Settings) */
+.changelog {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.changelog li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.changelog li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.changelog b {
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+.changelog p {
+  margin: 3px 0 0;
+}
+
+.changelog-date {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-dim-ink);
+  white-space: nowrap;
+}
+
+/* afflictions (ability damage/drain/penalty + negative levels) */
+.affliction-warnings {
+  margin-top: 10px;
+}
+
+.affliction-warn {
+  color: var(--danger, var(--oxblood-ink));
+}
+
+.affliction-warn b {
+  color: var(--danger, var(--oxblood-ink));
+}
+
+/* Two labelled number fields and nothing else — no name column for the
+   controls to line up with, so this one keeps `.res-row`'s old centering.
+   Qualified so it outranks `.res-row`, which is defined later in the cascade.
+   Flush left: it sits outside a `.res-list` box, under a flush heading. */
+.res-row.affliction-neglevels {
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-inline: 0;
+}
+
+.tracker-col .body > h4.tracker-sub:first-child {
+  margin-top: 0;
+}
+
+/* Kind, then ability, then amount. Equal columns keep all six abilities on one
+   line at panel width and line the two chip rows up edge to edge. */
+.affliction-picker {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.affliction-picker .chips {
+  display: grid;
+  gap: 6px;
+}
+
+.affliction-kinds {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.affliction-abilities {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.affliction-picker .chip {
+  padding-inline: 0;
+}
+
+.affliction-abilities .chip {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.affliction-picker .res-add {
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+
+.affliction-picker .res-add > button {
+  flex: 1 1 auto;
+}
+
+.affliction-picker .hint {
+  margin: 0;
+}
+
+/* buffs */
+.round-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  /* Wrap whole groups rather than letting the panel header's flex layout
+	   compress this block past the panel's overflow:hidden boundary. */
+}
+
+/* The clock/reset pair stays on one line; only whole groups wrap. The advance
+   group splits as a last resort on a narrow desktop window, where the header
+   cannot give the control a row of its own. */
+.round-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.round-advance-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Next timed effect(s) due to run out, wrapped under the round controls so the
+   warning survives the Buffs body collapsing. Names are quiet inline links to
+   the panel that can edit the effect. */
+.round-next {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.round-next-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.round-next-effect {
+  white-space: nowrap;
+}
+
+.round-next-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-dim-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.round-next-name:hover,
+.round-next-name:focus-visible {
+  color: var(--gold-2);
+  text-decoration-color: var(--gold-2);
+}
+
+.round-next-rds {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Round clock readout in the Buffs panel header; the Play tab's stat strip
+   shows the same number (StatStrip.tsx) on the viewports where it exists. */
+.round-now {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.round-now .num {
+  color: var(--gold-2);
+  font-size: 0.875rem;
+}
+
+/* Shared by both round clocks (panel header and stat strip). */
+.round-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.round-reset:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold-2);
+}
+
+.round-reset svg {
+  width: 14px;
+  height: 14px;
+}
+
+.buff-list {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+
+.buff-search {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.buff-search input {
+  min-width: 0;
+}
+
+.buff-search button {
+  flex-shrink: 0;
+}
+
+.buff-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.buff-row:last-child {
+  border-bottom: 0;
+}
+
+.buff-off {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.buff-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.buff-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Energy-type select plus its Add button, for buffs that need an element
+   chosen before they can be applied. */
+.buff-element-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.buff-element-add > select {
+  width: auto;
+}
+
+.buff-changes {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 2px;
+}
+
+.buff-changes em {
+  font-style: normal;
+}
+
+/* An appearance:none select can omit its padding and width from its
+   intrinsic contribution in Firefox and WebKit. Reserve both controls'
+   actual widths so they cannot paint over the neighbouring Remove button. */
+.buff-rounds {
+  --duration-number-width: 3.25rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: calc(var(--duration-number-width) + 4px + 4.5em);
+  font-size: 0.8125rem;
+}
+
+/* Same trick as `.dur-field input` below: the stepper-less NumberField
+   carries an inline `width: 3ch` that border-box padding eats down to a
+   ~15px sliver, and inline styles outrank any CSS `width` (a plain
+   `width: 48px` here was dead) — but a definite flex-basis beats `width`
+   for a flex item's main size, and `.buff-rounds` is already flex. */
+.buff-rounds input {
+  flex: 0 0 var(--duration-number-width);
+  text-align: center;
+  padding: 4px 6px;
+}
+
+.buff-rounds :is(input, .dur-unit) {
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+.buff-rounds input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* The "apply to Self / Familiar / Companion / …" toggles on an active-buff
+   row, grouped so they read as one cluster of targets set off from the
+   duration controls to their left (the divider) rather than crowding the
+   unit <select>. */
+.buff-share-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line-soft);
+}
+
+/* Each target toggle: a native checkbox + its label reading as one compact
+   control. `margin: 0` on the box drops the default UA margin that otherwise
+   made the spacing between toggles look uneven. */
+.buff-share-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.buff-share-toggle input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Compact unit selector used next to duration NumberFields (buff rows + custom-buff form).
+   Overrides the global `select { width: 100% }` so it shrinks to content, and
+   replaces the native dropdown arrow (which renders inconsistently across
+   browsers and crowds the text at this size) with a custom chevron that has
+   dedicated right padding so it never overlaps "rds/min/hr".
+
+   The width is definite rather than `auto` so that the parents that have to
+   reserve room for this select (see `.buff-rounds`) can name the same number.
+   4.5em holds three mono characters ("rds"/"min") plus the padding, and scales
+   with the font-size below rather than pinning a magic pixel count. */
+.dur-unit {
+  width: 4.5em;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 4px 18px 4px 8px;
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  color: var(--muted);
+  background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%23a49e91' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
+  background-size: 9px;
+  border-color: var(--line-soft);
+  cursor: pointer;
+}
+
+/* Flex container for the duration value + unit select in the custom-buff form. */
+.dur-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The duration NumberField is stepper-less, so its input isn't inside a
+   `.stepper` and misses that wrapper's content-box treatment — under the
+   global border-box + 8px/10px input padding, its inline `width: 3ch`
+   (~25px) leaves ~3px of visible content: an unreadable sliver. Inline
+   styles outrank any CSS `width`, but a definite flex-basis takes precedence
+   over `width` for a flex item's main size, so this reclaims a usable width
+   without fighting the inline style: three digits at rest, growing when the
+   grid cell has room to spare. */
+.dur-field input[type="number"] {
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  text-align: center;
+}
+
+/* Stepper-less, so the inline `width: 3ch` lands on a bare input under the
+   global border-box + 10px side padding: a few pixels of visible content.
+   content-box makes the inline width the digit width, as `.stepper` does. */
+label.sr-check-field input[type="number"] {
+  box-sizing: content-box;
+  display: block;
+  text-align: center;
+  padding: 6px 10px;
+}
+
+.scroll.short {
+  max-height: 200px;
+}
+
+.custom-buff {
+  margin-top: 12px;
+}
+
+.custom-buff summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+}
+
+/* The name gets its own line: the two dropdowns below it spell out what the
+   bonus hits ("Electricity resistance") and would otherwise be squeezed to a
+   few characters in this narrow column. */
+.cb-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr auto auto auto;
+  gap: 6px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.cb-grid > input[type="text"] {
+  grid-column: 1 / -1;
+}
+
+/* A <select>'s intrinsic width is its longest option, which would push the
+   grid's fr columns past the panel. */
+.cb-grid > select {
+  min-width: 0;
+}
+
+@media (max-width: 620px) {
+  .cb-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Homebrew race/feat authoring (`HomebrewRaceEditor`/`HomebrewFeatEditor`) —
+   same collapsed-`<details>` "expert door" idiom as `.custom-buff`, but a
+   taller form (name/size/speeds/languages/…) needs a stacked layout rather
+   than `.cb-grid`'s compact grid. */
+.hb-editor {
+  margin-top: 12px;
+}
+
+.hb-editor summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.hb-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hb-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.hb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hb-field label,
+.hb-field-label {
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.hb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hb-row > .hb-field {
+  flex: 1 1 140px;
+}
+
+/* A field's controls sitting on one line (a count beside its period, say),
+   shrink-wrapped rather than stretched the way `.hb-change-row`'s grid
+   columns are. */
+.hb-inline-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A tracked creature's permanent bonuses: the homebrew change rows, reused
+   inside a builder subsection. */
+.creature-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.hb-change-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+/* A <select>'s intrinsic width is its longest option ("DR bypassed by
+   adamantine"), which would blow the grid's fr columns out past the form. */
+.hb-change-row > select {
+  min-width: 0;
+}
+
+/* Column captions above the first row — the selects alone don't say which is
+   the target and which is the stacking type. Presentational, hence
+   aria-hidden: each control carries its own aria-label. */
+.hb-change-head {
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+@media (max-width: 620px) {
+  .hb-change-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hb-change-head {
+    display: none;
+  }
+}
+
+.hb-error {
+  color: var(--oxblood-ink);
+  font-size: 0.75rem;
+}
+
+/* resources */
+.res-list {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+/* Top-aligned, not centered: a pool's detail sentence and its description
+   disclosure make `.res-main` several lines tall, and centering floated the
+   counter and its buttons into the middle of that block, away from the name
+   they belong to. */
+.res-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Saved rolls: the name/value/remove line stays a row, but the row itself
+   becomes a column so an expanded provenance breakdown can sit full-width
+   below it instead of being squeezed into a narrow flex cell. */
+.saved-roll-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* Head: the roll's name (left, flexes + truncates) and its value block
+   (right), with the remove button trailing. Baseline-aligned rather than
+   top-aligned: the value button carries its own padding and border, so
+   top-alignment left its number sitting a few pixels below the name it
+   belongs to. */
+.saved-roll-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* Two-weapon rolls: name (and the remove button) on row 1, both hand
+   sequences full-width on row 2. Nothing about a full-attack sequence fits
+   beside a name in a sidebar-width panel.
+
+   Every child is placed explicitly: a `grid-column: 1 / -1` on the value
+   block alone would auto-flow it onto its own row AND push the remove button
+   down to a third one. */
+.saved-roll-head--stacked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.saved-roll-head--stacked .saved-roll-title {
+  grid-area: 1 / 1;
+}
+
+.saved-roll-head--stacked > .res-btns {
+  grid-area: 1 / 2;
+}
+
+.saved-roll-head--stacked .saved-roll-values {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
+.saved-roll-title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The value block: one line for a normal roll, two labelled lines (Main / Off)
+   for a two-weapon roll so both hands of the full attack read as one unit. */
+.saved-roll-values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.saved-roll-value-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* Both hand lines carry the value button's own padding + border so the caret,
+   hand label and number columns line up between them — the off-hand line has
+   no button to supply that inset of its own. */
+.saved-roll-value-line--off {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+}
+
+.saved-roll-value-num {
+  font-family: var(--mono);
+}
+
+/* "Main" / "Off" tag before each hand's sequence. A fixed min-width lines the
+   two sequences up in a column. Only rendered on two-weapon rolls. */
+.saved-roll-hand-label {
+  min-width: 5em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Off-hand line: a hair dimmer than the main sequence, and an invisible caret
+   placeholder keeps its number aligned under the main-hand number. Same type
+   size as the main hand — a smaller one made the digits fall out of column. */
+.saved-roll-value-line--off {
+  color: var(--gold-dim);
+  font-size: 1rem;
+}
+
+.caret-ghost {
+  visibility: hidden;
+}
+
+/* Reset native <button> chrome — .res-count previously only styled a <div>,
+   so as a real button it needs its own background/border or it inherits the
+   browser's light default (low-contrast gold-on-white in the dark theme). */
+.saved-roll-value-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  display: flex;
+  align-items: baseline;
+  /* Matches `.saved-roll-value-line`'s gap so the off-hand line, which lays
+     the same three parts out itself, columns up with this one. */
+  gap: 8px;
+}
+
+.saved-roll-value-btn:hover {
+  border-color: var(--gold-dim);
+}
+
+/* The off-hand line's ghost caret is a spacer, so it has to match the real
+   one's width exactly or the two sequences drift apart. */
+.saved-roll-value-btn .caret,
+.saved-roll-value-line--off .caret {
+  font-size: 0.625rem;
+  color: var(--faint);
+}
+
+.saved-roll-damage {
+  font-size: 0.8125rem;
+  font-family: var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.saved-roll-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 2px 4px;
+}
+
+.saved-roll-adjust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.saved-roll-adjust input[type="text"] {
+  width: auto;
+  flex: 1;
+}
+
+.saved-roll-adjust--wide {
+  align-items: center;
+}
+
+/* Attached-feat chips under a saved roll's label. Reuses the base .chip pill;
+   compact so a few fit on one line inside the row. */
+.saved-roll-chips {
+  gap: 4px;
+}
+
+.chip.feat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  font-size: 0.6875rem;
+}
+
+/* A feat the character no longer owns: struck through + dimmed (same visual
+   language as ModifierComponent.applied: false in Provenance). */
+.chip.feat-chip.unowned {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* A chip the two-weapon mode supplies from the character's own feats. Outlined
+   rather than filled to read as "applied for you", and it carries no ✕ — the
+   mode toggle is what removes it. */
+.chip.feat-chip.auto {
+  border-style: dashed;
+}
+
+/* Two-weapon toggle + its grip / off-hand weapon selects: wraps rather than
+   squeezing the selects on a narrow panel, and the selects shrink back to
+   their content width (the global `select { width: 100% }` would otherwise
+   give each one its own full-width line). */
+.saved-roll-twf {
+  flex-wrap: wrap;
+}
+
+.saved-roll-twf select {
+  width: auto;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.saved-roll-twf-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Brawler's flurry lends the two-weapon chain with strings attached (only
+   certain weapons qualify). `flex: 1 1 100%` forces it onto its own line
+   within `.saved-roll-twf`'s wrapping flex row, right under the grip/off-hand
+   selects rather than buried in the roll's general notes line. */
+.saved-roll-twf-restriction {
+  flex: 1 1 100%;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.chip.feat-chip .chip-x {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.625rem;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.chip.feat-chip .chip-x:hover {
+  color: var(--ink);
+}
+
+/* Ranger favored-enemy/terrain chips: a faint accent tint to set them apart
+   from feat chips, but the same shape / unowned strike-through language. */
+.chip.feat-chip.ranger-chip {
+  border-style: dashed;
+}

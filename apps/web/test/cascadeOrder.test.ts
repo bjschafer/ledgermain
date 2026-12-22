@@ -6,6 +6,7 @@ import {
   formatConflict,
   parseClassAttr,
 } from "./cascadeOrder";
+import { readStylesheet } from "./stylesheet";
 
 /**
  * A modifier rule placed above the base it refines loses on source order and
@@ -38,7 +39,8 @@ describe.each(APPS)("cascade order ($name)", ({ src, css, allowed }) => {
 
   test("no rule is silently overridden by one defined later", () => {
     const conflicts = findConflicts(src, css).filter((c) => !allowed.has(key(c)));
-    expect(conflicts.map(formatConflict).join("\n\n")).toBe("");
+    const { locate } = readStylesheet(css);
+    expect(conflicts.map((c) => formatConflict(c, locate)).join("\n\n")).toBe("");
   });
 
   test("the allowlist has no stale entries", () => {

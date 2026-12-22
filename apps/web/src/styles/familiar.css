@@ -1,0 +1,175 @@
+/* --------------------------------------------------------- Familiar panel -- */
+/* `FamiliarPanel.tsx` reuses the sheet's stat-group/StatSeal/weapon-attack-list
+   vocabulary at compact scale (`seal--compact`) so the familiar reads as a
+   smaller sibling of the main sheet rather than its own ad-hoc look. Skills
+   get a dedicated compact grid (aligned name + modifier) instead of the seal
+   treatment, since a dozen-plus skills as full seals would be too heavy. */
+
+.familiar-summary {
+  margin-bottom: 10px;
+}
+
+.familiar-in-reach {
+  margin-bottom: 14px;
+}
+
+.familiar-stat-group {
+  margin-top: 16px;
+}
+
+.familiar-attack-list {
+  margin-top: 10px;
+}
+
+.familiar-attack-stats {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.familiar-defenses-line {
+  margin-top: 10px;
+}
+
+.familiar-sla-list {
+  margin-top: 10px;
+}
+
+.familiar-special-notes {
+  margin-top: 8px;
+}
+
+.familiar-special-note {
+  margin: 0 0 6px;
+}
+
+.familiar-template-select {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.familiar-template-select select {
+  display: block;
+  margin-top: 4px;
+}
+
+.familiar-improved-heading {
+  margin-top: 18px;
+}
+
+.familiar-prereq-warning {
+  color: var(--oxblood-ink);
+}
+
+.familiar-archetypes {
+  margin: 14px 0 10px;
+}
+
+.familiar-archetype-applied,
+.familiar-own-ranks {
+  margin-bottom: 10px;
+}
+
+.familiar-own-ranks .familiar-skill-grid {
+  margin-top: 6px;
+}
+
+/* A row of controls in a companion picker (focus/size selects, the name field,
+   the per-level ability-increase selects). Inline-block controls would
+   otherwise sit on one another's whitespace with no gap and no wrapping. */
+.familiar-fields,
+.animal-companion-fields,
+.animal-companion-asi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.familiar-fields + .familiar-fields,
+.animal-companion-asi {
+  margin-top: 8px;
+}
+
+/* Controls default to `width: 100%`, which in a flex row would push every one
+   of them onto its own line. */
+.familiar-fields > select,
+.familiar-fields > input[type="text"],
+.animal-companion-fields > select,
+.animal-companion-fields > input[type="text"],
+.animal-companion-asi > select {
+  width: auto;
+  flex: 1 1 120px;
+}
+
+.familiar-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 6px;
+}
+
+.familiar-skill,
+.companion-skill-rank-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* The relevant-at-the-table skills (physical checks + anything with a
+   genuinely useful total) get a gold-dim accent so they read as primary at a
+   glance; everything else lives behind the "show more" disclosure below. */
+.familiar-skill--primary {
+  border-color: var(--gold-dim);
+}
+
+.familiar-skill .fs-name,
+.companion-skill-rank-row .fs-name {
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.familiar-skill--primary .fs-name {
+  color: var(--gold-2);
+}
+
+.familiar-skill .fs-val,
+.companion-skill-rank-row .fs-val {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+/* The companion's rows are editable: name, stepper and total, against the
+   familiar's name and total. They need a wider track to fit the third child. */
+.animal-companion-skills .familiar-skill-grid {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.familiar-skill--primary .fs-val {
+  color: var(--gold-2);
+}
+
+.familiar-skills-more {
+  margin-top: 8px;
+}
+
+.familiar-skills-more .familiar-skill-grid {
+  margin-top: 8px;
+}
+
+.familiar-abilities {
+  margin-bottom: 4px;
+}
+
+/* The condition chips and ability damage at the foot of each companion panel.
+   Each heading needs clearance from the controls directly above it. */
+.familiar-conditions,
+.phantom-conditions,
+.eidolon-conditions,
+.animal-companion-conditions,
+.creature-afflictions {
+  margin-top: 12px;
+}

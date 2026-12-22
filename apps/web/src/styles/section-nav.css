@@ -1,0 +1,420 @@
+/* ============================================================================
+   Build nav — section-jump navigation for Build mode, with
+   attention badges. One `<nav class="build-nav">` (see
+   components/builder/BuildNav.tsx) whose shape flips at the existing 940px
+   layout breakpoint: a slim sticky vertical rail on wide viewports (its own
+   grid column, `.layout--with-nav` above), a sticky horizontal chip row
+   under the masthead on narrow ones, once the layout has already collapsed
+   to a single column.
+   ========================================================================== */
+
+.build-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  /* Grid item in a fixed 142px track — without this, the flex column's
+     intrinsic content width (the longest label) can force the track wider. */
+  min-width: 0;
+}
+
+.build-nav-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  padding: 5px 8px;
+  text-align: left;
+  color: var(--faint);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.build-nav-item:hover {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.build-nav-item:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: -2px;
+}
+
+.build-nav-item.active {
+  border-left-color: var(--gold);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.build-nav-step {
+  font-family: var(--mono);
+  color: var(--gold-dim-ink);
+  flex-shrink: 0;
+}
+
+.build-nav-item.active .build-nav-step {
+  color: var(--gold);
+}
+
+.build-nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small gold count chip — "whispers" the way `.step` does, not a loud alert. */
+.build-nav-badge {
+  flex-shrink: 0;
+  min-width: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-2);
+}
+
+.build-nav-badge--dim {
+  border-color: var(--line);
+  color: var(--faint);
+}
+
+.build-nav-badge--warn {
+  border-color: var(--oxblood);
+  color: var(--oxblood-ink);
+}
+
+@media (max-width: 940px) {
+  .build-nav {
+    flex-direction: row;
+    align-items: stretch;
+    position: sticky;
+    top: 0;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+    gap: 4px;
+    /* With no visible scrollbar, a chip sliced at the edge reads as a stray
+       word. Fade the edge so it reads as "more this way" (same treatment as
+       `.stat-strip-scroll`); the end padding lets the last chip scroll clear
+       of the fade. `--rail-fade` is read back by useActiveSection so the
+       active chip is revealed fully opaque. */
+    --rail-fade: 28px;
+    padding: 0 var(--rail-fade) 0 0;
+    margin: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    mask-image:
+      linear-gradient(to right, #000 calc(100% - var(--rail-fade)), transparent),
+      /* The fade must not take the rail's hairline with it. */
+      linear-gradient(to bottom, transparent calc(100% - 1px), #000 calc(100% - 1px));
+    z-index: 5;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .build-nav-item {
+    align-items: center;
+    flex-shrink: 0;
+    width: auto;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--radius);
+    min-height: var(--tap-min);
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .build-nav-item.active {
+    border-bottom-color: var(--gold);
+  }
+
+  .build-nav-label {
+    white-space: nowrap;
+  }
+}
+
+/* Narrow-layout "Sections" control: pinned to the start of the chip row, its
+   list is portalled under the sticky header (components/SectionIndex.tsx). */
+.section-index-toggle {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  background: var(--bg);
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--gold-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.section-index-toggle:focus-visible,
+.section-index-item:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: -2px;
+}
+
+.section-index-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+}
+
+.section-index {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 4px 0;
+}
+
+.section-index-heading {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  padding: 8px 12px 2px;
+}
+
+.section-index-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.section-index-item.active {
+  border-left-color: var(--gold);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.section-index-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-index-hint {
+  flex-shrink: 1;
+  min-width: 0;
+  color: var(--faint);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+/* Anchor targets for the rails' scrollIntoView. `--section-scroll-offset` is
+   the measured height of the sticky header plus a little air, published by
+   `useActiveSection`; the fallback only covers the frame before it runs. */
+.build-col > [id^="section-"] {
+  scroll-margin-top: var(--section-scroll-offset, 16px);
+}
+
+/* ============================================================================
+   Play nav — section-jump navigation for the Play tab (components/tracker/
+   PlayNav). Reuses the `build-nav*` item/badge classes (same sticky rail on
+   desktop, horizontal chip row on mobile); the additions here are the group
+   labels ("Combat", "Encounter", "Companions", "Reference") that split the
+   rail into a map. Group blocks are `display: contents` so their child buttons
+   flow as direct nav children in both the vertical and horizontal layouts.
+   ========================================================================== */
+
+.play-nav-group-block {
+  display: contents;
+}
+
+.play-nav-group {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  padding: 6px 8px 2px;
+  margin-top: 8px;
+}
+
+.play-nav-group-block:first-child .play-nav-group {
+  margin-top: 0;
+}
+
+/* Group dividers between the panel clusters in the tracker/settings column
+   itself. Settings uses the same shape (SettingsSection + SettingsNav). */
+.play-group,
+.settings-group {
+  display: block;
+}
+
+.play-group-head,
+.settings-group-head {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  font-weight: 500;
+  margin: 20px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.play-group-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.tracker-col > .play-group:first-of-type .play-group-head,
+.settings-col > .settings-group:first-of-type .settings-group-head {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.play-group-toolbar .play-group-head {
+  margin-bottom: 0;
+}
+
+/* Collapse a whole group (label included) when none of its panels rendered —
+   every conditional panel self-hides to `null`, so a group with no `.panel`
+   inside is empty. */
+.play-group:not(:has(.panel)),
+.settings-group:not(:has(.panel)) {
+  display: none;
+}
+
+.play-section,
+.settings-section {
+  scroll-margin-top: var(--section-scroll-offset, 16px);
+}
+
+.settings-section:focus {
+  outline: none;
+}
+
+.settings-search {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.settings-search-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dim-ink);
+  margin-bottom: 4px;
+}
+
+.settings-search-field {
+  position: relative;
+}
+
+.settings-search-field input {
+  padding-right: 36px;
+}
+
+.settings-search-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.settings-search-results {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.settings-search-result {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.settings-search-result.active {
+  border-left-color: var(--gold);
+  background: var(--surface-2);
+}
+
+.settings-search-result-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-search-result-context {
+  color: var(--faint);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.settings-search-empty {
+  margin-top: 6px;
+}
+
+.settings-search-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-search-hit] {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 940px) {
+  /* Chip row has no room for group labels; the ordering still groups visually. */
+  .play-nav .play-nav-group {
+    display: none;
+  }
+}

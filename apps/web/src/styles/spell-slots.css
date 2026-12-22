@@ -1,0 +1,656 @@
+/* ----------------------------------------------------------- res sub-rows --
+   Elemental Defense, Mental Focus investment, and Martial Flexibility all
+   hang off the pool row above them, dividing or spending that one pool. They
+   had no rule at all, so they sat flush against the list's border with no
+   padding and read as unrelated blocks. The left rule and inset say "this
+   belongs to the row above". */
+.res-sub-row {
+  padding: 8px 12px 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  border-left: 2px solid var(--line);
+  margin-left: 12px;
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+
+.res-sub-row:last-child {
+  border-bottom: 0;
+}
+
+.res-sub-row > .res-name {
+  margin-bottom: 1px;
+}
+
+/* Label + control lines inside a sub-row. The label column is fixed so a
+   stack of them (one per implement school) columns up instead of stepping in
+   and out with label length. */
+.res-field-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.res-field-label {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.res-sub-row > .hint {
+  margin-top: 6px;
+}
+
+.res-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.res-list button:is(:disabled, [aria-disabled="true"]),
+:is(.prep-row, .prep-add-row) button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  color: var(--muted);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--muted) 65%, var(--surface-2));
+}
+
+/* A pool-spending action hanging off its pool (phrenic amplifications,
+   arcanist exploits): named like an ability, with its cost control in a
+   right-hand slot that lines up with the pool's buttons above. */
+.res-sub-row > .res-name + .res-action-row {
+  margin-top: 8px;
+}
+
+.res-action-row + .res-action-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.res-action-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.res-action-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.res-action-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* The one number an exploit scales, resolved at this character's level. */
+.exploit-scale {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exploit-scale b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Polymorph / Wild Shape panel (issue #70) */
+.polymorph-start,
+.polymorph-active {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.polymorph-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.polymorph-picker select,
+.polymorph-picker input {
+  width: auto;
+  flex: 1 1 140px;
+}
+
+.polymorph-any-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.polymorph-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.polymorph-summary .pname {
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex: 1 1 auto;
+}
+
+.polymorph-name,
+.polymorph-player-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.polymorph-attacks {
+  display: flex;
+  flex-direction: column;
+}
+
+.polymorph-attack-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.polymorph-attack-row input,
+.polymorph-attack-row select {
+  width: auto;
+  flex: 1 1 90px;
+}
+
+.polymorph-attack-total {
+  flex-shrink: 0;
+  color: var(--gold-dim-ink);
+  font-size: 0.6875rem;
+}
+
+.polymorph-notes p {
+  margin: 2px 0;
+}
+
+.res-btns .btn-ghost {
+  width: 30px;
+  text-align: center;
+  padding: 4px 0;
+}
+
+/* On narrow viewports the `1fr` text input used to lose the sizing fight to
+   the two `auto` columns (the `.stepper` max/min pill and the Add button,
+   both content-sized) — a grid's `1fr` track still respects the fixed-width
+   siblings first, so once they claimed their content width there wasn't
+   enough left for the placeholder to be legible. Flex + wrap instead: give
+   the input a real minimum width and let the row wrap the stepper/button
+   onto their own line when the container's too tight to fit everyone. */
+.res-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.res-add input[type="text"] {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.res-add > button {
+  flex: 0 0 auto;
+}
+
+/* prepared spells */
+.prep-empty {
+  margin: 0 0 12px;
+}
+
+.prep-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cast / Prepare mode switch (hybrid caster) — a segmented control that swaps
+   the panel body between the in-play Cast view and the daily Prepare view, so
+   only one is on screen at a time. */
+.spell-mode-toggle {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 12px;
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.spell-mode-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spell-mode-btn:hover {
+  color: var(--ink);
+}
+
+.spell-mode-btn.is-active {
+  /* --gold-dim behind --ink is 3.6:1; darkening the fill clears 4.5:1 for
+     this 11px uppercase label while keeping the bronze active state. */
+  background: color-mix(in srgb, var(--gold-dim) 35%, var(--surface-2));
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.spell-mode-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.625rem;
+  color: var(--gold-dim-ink);
+}
+
+.spell-mode-btn.is-active .spell-mode-count {
+  background: var(--surface);
+  color: var(--gold-2);
+}
+
+.spell-mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Level sections are jump targets: land them under the sticky chrome. */
+.prep-level,
+.domain-slots,
+.school-slots,
+.spirit-magic-slots {
+  scroll-margin-top: var(--section-scroll-offset, 12px);
+}
+
+/* Cast view: name search, Ready only, level jump chips. */
+.spell-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spell-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spell-filter-search {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.spell-filter-row .filter-toggle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.spell-jump-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.spell-jump {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.spell-jump:hover {
+  border-color: var(--gold-dim);
+  color: var(--ink);
+}
+
+/* An inline text action ("2 open", "Prepare spells"): reads as a link, not a button. */
+.spell-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-dim-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.spell-link:hover {
+  color: var(--gold-2);
+}
+
+.spell-filter-miss {
+  margin: 0;
+}
+
+/* The cantrips line: a section header that is itself the disclosure button. */
+.spell-cantrips-toggle {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.spell-cantrips-toggle:hover .prep-head-label {
+  color: var(--gold-2);
+}
+
+/* A grouped row: the name with its count and metamagic tags on one wrapping line. */
+.prep-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.prep-row .prep-name-line .prep-name {
+  flex: 0 1 auto;
+}
+
+.prep-ready-count {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--gold-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.prep-ready-count:hover,
+.prep-ready-count[aria-expanded="true"] {
+  border-color: var(--gold-dim);
+}
+
+.prep-spent-tag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Metamagic variants nest under their plain spell, indented off a rule. */
+.prep-variants {
+  margin-left: 12px;
+  border-left: 2px solid var(--line-soft);
+}
+
+.prep-copies {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 12px 8px 24px;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+}
+
+.prep-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.prep-displaced {
+  font-style: italic;
+}
+
+.prep-level {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.prep-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 12px;
+  background: var(--surface-2);
+}
+
+.prep-head-label {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.prep-count {
+  text-align: right;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.prep-count.is-over {
+  color: var(--danger, var(--oxblood-ink));
+}
+
+.prep-bonus {
+  color: var(--gold-dim-ink);
+}
+
+.prep-rows {
+  /* A column, but not always section-wide: the Cast view also names a family
+     block with it (a spell and its nested variants). */
+  display: flex;
+  flex-direction: column;
+}
+
+.prep-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* One-shot gold shimmer when a prepared row re-buckets into a new slot level
+   after a metamagic change — echoes the `.seal-flash` recompute cue so the
+   row's jump between sections reads as a deliberate move (issue #71). The row
+   remounts on the move, so the overlay paints its animation on mount. */
+.prep-row-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(232, 195, 74, 0.32), transparent 72%);
+  box-shadow: inset 0 0 0 1px rgba(232, 195, 74, 0.5);
+  animation: seal-flash-fade 700ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prep-row-flash {
+    animation: none !important;
+    display: none;
+  }
+}
+
+.prep-row .prep-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+/* prep-row-main: wraps name + inline spell detail expander. Its basis is the
+   least width the name and meta chips stay readable in: when the actions
+   beside it would squeeze it below that, they wrap onto their own line as a
+   group, so wrapping follows the row's usable width (a narrow tracker column,
+   a resized panel, larger text), not the viewport. */
+.prep-row-main {
+  flex: 1 1 10rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prep-row.is-expended .prep-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* The controls after a row's name column: one unit, so a wrapped row moves
+   them together and keeps them against the right edge. */
+.prep-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.prep-atwill {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.prep-cast {
+  min-width: 64px;
+}
+
+/* Armed "Recover" awaiting a confirming second click. */
+.prep-cast.prep-confirm {
+  background: var(--gold-2);
+  color: var(--bg, #1a1a1a);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* Task 5: hover keeps the same gold-on-dark look so text stays readable */
+.prep-cast.prep-confirm:hover {
+  background: var(--gold);
+  color: var(--bg, #1a1a1a);
+  border-color: var(--gold-2);
+}
+
+.prep-full {
+  color: var(--gold-dim-ink);
+  font-style: italic;
+}
+
+.prep-x {
+  /* Kept a step apart from Cast so a hurried tap doesn't unprepare. */
+  margin-left: 6px;
+  width: 28px;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.prep-none {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--faint);
+  border-top: 1px solid var(--line-soft);
+}
+
+.prep-nobook {
+  font-style: italic;
+}
+
+.prep-add {
+  border-top: 1px solid var(--line-soft);
+}
+
+.prep-add > summary {
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--gold-dim-ink);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.prep-add-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-soft);
+}
+
+.prep-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 12px;
+}
+
+.prep-add-row .prep-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.prep-have {
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  color: var(--gold-2);
+}
+
+.prep-opposition-badge {
+  font-size: 0.625rem;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--danger, var(--oxblood-ink));
+}
