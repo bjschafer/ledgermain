@@ -9,6 +9,36 @@ import { Provenance, type ProvenanceCopy } from "./Provenance.js";
 import { Caret } from "./Caret.js";
 import { SituationalNotes } from "./SituationalNotes.js";
 
+/** The situational totals under a stat's headline number: "+12 fear", "19 traps". */
+export function ConditionalTotals({
+  conditionals,
+  unsigned,
+}: {
+  conditionals: readonly ConditionalTotal[];
+  /** Print bare totals, for a target number rather than a modifier. */
+  unsigned?: boolean;
+}) {
+  return (
+    <div className="seal-conditionals">
+      {conditionals.map((c) => (
+        <span key={c.categories.join("/")}>
+          <b className="num">{unsigned ? c.total : signed(c.total)}</b>{" "}
+          {c.labels.map((label, index) => (
+            <Fragment key={label}>
+              {index ? (
+                <>
+                  /<wbr />
+                </>
+              ) : null}
+              {label}
+            </Fragment>
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /**
  * A gilded stat "seal" — the big tabular total for one derived value. When given
  * provenance `components`, it expands to reveal the modifier breakdown. The seal +
@@ -115,23 +145,7 @@ export function StatSeal({
       </div>
       {foot ? <div className="seal-foot">{foot}</div> : null}
       {conditionals && conditionals.length > 0 ? (
-        <div className="seal-conditionals">
-          {conditionals.map((c) => (
-            <span key={c.categories.join("/")}>
-              <b className="num">{unsignedConditionals ? c.total : signed(c.total)}</b>{" "}
-              {c.labels.map((label, index) => (
-                <Fragment key={label}>
-                  {index ? (
-                    <>
-                      /<wbr />
-                    </>
-                  ) : null}
-                  {label}
-                </Fragment>
-              ))}
-            </span>
-          ))}
-        </div>
+        <ConditionalTotals conditionals={conditionals} unsigned={unsignedConditionals} />
       ) : null}
       {flashKey > 0 ? <span key={flashKey} className="seal-flash" aria-hidden="true" /> : null}
     </>

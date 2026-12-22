@@ -45,7 +45,7 @@ import {
   naturalAttackTypeSuffix,
 } from "../model/naturalAttackDisplay.js";
 import { portraitSrc } from "../model/portrait.js";
-import { ruleReferenceHref, skillReferenceHref, type RuleTopic } from "../model/referenceLinks.js";
+import { ruleReferenceHref, SAVE_RULE, skillReferenceHref } from "../model/referenceLinks.js";
 import { d20Formula, d20FormulaFor, damageFormula } from "../model/rollFormula.js";
 import { senseChipLabel, senseSources } from "../model/sensesDisplay.js";
 import { skillBreakdownComponents } from "../model/skillBreakdown.js";
@@ -197,12 +197,6 @@ function SkillRow({
     </div>
   );
 }
-
-const SAVE_RULE: Record<"fort" | "ref" | "will", RuleTopic> = {
-  fort: "fortitude",
-  ref: "reflex",
-  will: "will",
-};
 
 /**
  * The live character sheet — a pure render of `compute()` output. It holds no

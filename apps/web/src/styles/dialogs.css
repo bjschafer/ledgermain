@@ -30,6 +30,11 @@
   padding: var(--space-4);
 }
 
+/* Held to the top on every width: a phone's keyboard covers the middle. */
+.dialog-backdrop.dialog-backdrop--top {
+  place-items: start center;
+}
+
 .dialog-surface {
   display: flex;
   flex-direction: column;
@@ -120,6 +125,54 @@
 .sheet-dialog-scroll > .sheet {
   border: none;
   border-radius: 0;
+}
+
+/* A phone strip stat, opened: its totals, then the same breakdown the sheet has. */
+.stat-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  max-height: 80dvh;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.stat-dialog-totals {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.stat-dialog-total {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-dialog-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-2);
+}
+
+.stat-dialog-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stat-dialog .seal-conditionals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.stat-dialog .seal-conditionals b {
+  color: var(--sage);
+  font-weight: 600;
 }
 
 /* ConfirmDialog's body: a message plus two actions, stacked and padded

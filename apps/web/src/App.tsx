@@ -555,7 +555,7 @@ function Workbench({
                   {/* Same header machinery as Build: StatStrip over the PlayNav
                     jump rail (see components/tracker/PlayNav). */}
                   <div className="mobile-build-header">
-                    <StatStrip {...props} showRound />
+                    <StatStrip {...props} playing />
                     <PlayNav {...props} narrow={narrow} onActiveChange={onPlaySection} />
                   </div>
                   <div className="build-col">

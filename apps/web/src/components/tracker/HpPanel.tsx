@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type Ref } from "react";
 
 import { qualifierLabel } from "@pf1/engine";
 
@@ -56,8 +56,30 @@ function statusLabel(state: HpState): string {
   }
 }
 
-/** Current/temp/nonlethal HP with fast damage + healing controls. */
-export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
+export function HpPanel(props: BuilderProps) {
+  return (
+    <Panel resizable={false} title="Hit Points" icon={<HeartIcon />} storageKey="panel:PlayHP">
+      <HpControls {...props} />
+    </Panel>
+  );
+}
+
+/**
+ * Current/temp/nonlethal HP with fast damage + healing controls. The Play panel
+ * and the phone strip's dialog both show it.
+ */
+export function HpControls({
+  doc,
+  sheet,
+  update,
+  undoLast,
+  amountRef,
+  onApplied,
+}: BuilderProps & {
+  amountRef?: Ref<HTMLInputElement>;
+  /** Runs after Damage or Heal, once the change is on its way. */
+  onApplied?: () => void;
+}) {
   // Free text rather than a number, so "12b 6c" and "9 damage, 3 of which are
   // cold" are typeable; a bare number still behaves exactly as it always did.
   const [amountText, setAmountText] = useState("");
@@ -90,7 +112,7 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
   const nonlethalImmune = isImmuneToNonlethal(sheet);
 
   return (
-    <Panel resizable={false} title="Hit Points" icon={<HeartIcon />} storageKey="panel:PlayHP">
+    <>
       <div className="hp-display">
         <div className="hp-big num" data-low={isLow}>
           {current}
@@ -127,6 +149,7 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
 
       <div className="hp-controls">
         <input
+          ref={amountRef}
           type="text"
           className="hp-amt num"
           value={amountText}
@@ -161,6 +184,7 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
                 action: undoLast ? { label: "Undo", onAction: undoLast } : undefined,
               });
             }
+            onApplied?.();
           }}
         >
           Damage
@@ -178,6 +202,7 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
                 action: undoLast ? { label: "Undo", onAction: undoLast } : undefined,
               });
             }
+            onApplied?.();
           }}
         >
           Heal
@@ -367,6 +392,6 @@ export function HpPanel({ doc, sheet, update, undoLast }: BuilderProps) {
           </InfoTip>
         </span>
       </div>
-    </Panel>
+    </>
   );
 }

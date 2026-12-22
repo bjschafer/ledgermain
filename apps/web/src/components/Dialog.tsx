@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
@@ -54,6 +54,8 @@ export function Dialog({
   onClose,
   children,
   compact,
+  atTop,
+  initialFocus,
 }: {
   title: string;
   subtitle?: ReactNode;
@@ -62,15 +64,20 @@ export function Dialog({
   onClose: () => void;
   children: ReactNode;
   /** Shrink the surface to fit its content instead of filling the viewport
-   *  (see `.dialog-surface.compact` in styles.css) — for short confirms
+   *  (see `.dialog-surface.compact` in dialogs.css) — for short confirms
    *  rather than full-screen pickers. */
   compact?: boolean;
+  /** Sit at the top of the screen, clear of a phone's on-screen keyboard. */
+  atTop?: boolean;
+  /** What takes focus on opening, instead of the surface itself. */
+  initialFocus?: RefObject<HTMLElement | null>;
 }) {
   const surfaceRef = useRef<HTMLDivElement>(null);
   // Callers pass an inline `onClose`; depending on it directly would re-run the
   // mount effect on every parent render, yanking focus back to the surface.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const initialFocusRef = useRef(initialFocus);
 
   useEffect(() => {
     const previouslyFocused = lastOutsideDialog;
@@ -87,7 +94,7 @@ export function Dialog({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    surfaceRef.current?.focus();
+    (initialFocusRef.current?.current ?? surfaceRef.current)?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
@@ -98,7 +105,7 @@ export function Dialog({
 
   return createPortal(
     <div
-      className="dialog-backdrop"
+      className={atTop ? "dialog-backdrop dialog-backdrop--top" : "dialog-backdrop"}
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();

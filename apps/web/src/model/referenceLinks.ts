@@ -208,6 +208,12 @@ export const RULE_TITLES: Record<RuleTopic, string> = {
   concentration: "Concentration",
 };
 
+export const SAVE_RULE: Record<"fort" | "ref" | "will", RuleTopic> = {
+  fort: "fortitude",
+  ref: "reflex",
+  will: "will",
+};
+
 export function ruleReferenceHref(topic: RuleTopic): string {
   const { page, section } = RULE_TARGETS[topic] as RuleTarget;
   return referenceHref(detailHash("rules", page, { section }));

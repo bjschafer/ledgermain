@@ -101,6 +101,21 @@
     border-color: var(--gold-2);
   }
 
+  .stat-strip-open {
+    padding: 3px 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: inherit;
+  }
+
+  /* The hairline is what says these open; the round button's box says it acts. */
+  .stat-strip-open .stat-strip-value {
+    text-decoration: underline dotted var(--faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
   .stat-strip-item {
     flex: 0 0 auto;
     display: flex;
