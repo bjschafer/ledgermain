@@ -25,7 +25,7 @@ export interface CompareRow {
   remote: string;
 }
 
-export interface CompareSection {
+interface CompareSection {
   title: string;
   rows: CompareRow[];
 }

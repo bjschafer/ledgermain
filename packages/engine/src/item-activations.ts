@@ -73,7 +73,7 @@ export const ITEM_ACTIVATIONS: Readonly<Record<string, ItemActivationDef>> = {
 };
 
 /** Pool-id prefix for an item activation, so the tracker can tell them apart from manual pools. */
-export const ITEM_ACTIVATION_POOL_PREFIX = "item:";
+const ITEM_ACTIVATION_POOL_PREFIX = "item:";
 
 export function itemActivationPoolId(itemId: string): string {
   return `${ITEM_ACTIVATION_POOL_PREFIX}${itemId}`;

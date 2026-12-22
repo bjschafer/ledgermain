@@ -20,9 +20,9 @@ export const FEEDBACK_CATEGORIES: readonly FeedbackCategory[] = [
 ];
 
 export const MAX_MESSAGE_LENGTH = 4000;
-export const MAX_CONTACT_LENGTH = 200;
+const MAX_CONTACT_LENGTH = 200;
 /** The Worker rejects a context over 500 chars; the page is its only unbounded part. */
-export const MAX_PAGE_LENGTH = 200;
+const MAX_PAGE_LENGTH = 200;
 
 export interface FeedbackDraft {
   category: string;
@@ -67,7 +67,7 @@ export function validateDraft(draft: FeedbackDraft): string | null {
   return null;
 }
 
-export function formatContext(context: FeedbackContext): string {
+function formatContext(context: FeedbackContext): string {
   const raw = context.page || "#/";
   const page = raw.length > MAX_PAGE_LENGTH ? `${raw.slice(0, MAX_PAGE_LENGTH - 1)}…` : raw;
   return [

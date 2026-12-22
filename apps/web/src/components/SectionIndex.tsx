@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "../state/useMediaQuery.js";
 
 /** One destination in a section index: what the rail chip and the index row both draw. */
-export interface IndexEntry {
+interface IndexEntry {
   id: string;
   label: string;
   /** Step numeral printed before the label (Build). */

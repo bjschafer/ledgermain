@@ -44,7 +44,7 @@ export const CLASS_CATEGORY_ORDER: readonly ClassCategory[] = [
   "other",
 ];
 
-export const CLASS_CATEGORY_LABEL: Record<ClassCategory, string> = {
+const CLASS_CATEGORY_LABEL: Record<ClassCategory, string> = {
   core: "Core",
   base: "Base",
   hybrid: "Hybrid",

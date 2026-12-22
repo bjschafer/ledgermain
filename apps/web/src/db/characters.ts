@@ -2,8 +2,8 @@
  * Local persistence for character documents via Dexie (IndexedDB). This module
  * never talks to the server; `src/sync/` reconciles with it separately.
  *
- * `save()` bumps the optimistic-concurrency `version` and `updatedAt` so the
- * server can reject stale writes without changing the storage shape.
+ * The caller stamps the optimistic-concurrency `version` and `updatedAt`, so
+ * the server can reject stale writes without changing the storage shape.
  */
 import Dexie, { type Table } from "dexie";
 
@@ -21,7 +21,7 @@ import { stampLocalSave } from "../state/deviceName.js";
  * common ancestor that tells "only I edited" apart from "we both edited".
  * Kept out of `CharacterDoc` because it's per-device, never per-document.
  */
-export interface SyncStateRow {
+interface SyncStateRow {
   id: string;
   syncedVersion: number;
 }
@@ -38,17 +38,6 @@ class CharacterDb extends Dexie {
 }
 
 export const db = new CharacterDb();
-
-/** Persist a document, bumping its sync metadata. Returns the saved doc. */
-export async function saveCharacter(doc: CharacterDoc): Promise<CharacterDoc> {
-  const next: CharacterDoc = {
-    ...doc,
-    version: doc.version + 1,
-    updatedAt: new Date().toISOString(),
-  };
-  await db.characters.put(next);
-  return next;
-}
 
 // Which character is "active" is recorded explicitly in localStorage (shared
 // synchronously across same-origin tabs), not derived from `updatedAt`

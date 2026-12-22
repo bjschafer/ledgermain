@@ -161,7 +161,7 @@ export function eidolonUnchainedAbilityIncreaseSlots(level: number): number {
 }
 
 /** One energy resistance a subtype grant carries (e.g. cold 10). */
-export interface EidolonGrantResistance {
+interface EidolonGrantResistance {
   /** Energy slug in the character sheet's `eres.<energy>` vocabulary ("fire", "cold", "electricity", "acid", "sonic"). */
   energy: string;
   amount: number;
@@ -178,7 +178,7 @@ export interface EidolonGrantResistance {
 }
 
 /** Damage reduction a subtype grant carries. */
-export interface EidolonGrantDr {
+interface EidolonGrantDr {
   amount: number;
   /** Bypass qualifier in the character sheet's dr convention — a material/alignment word ("evil", "good", "silver") or `DR_NONE_QUALIFIER` ("—") for DR n/—. */
   bypass: string;

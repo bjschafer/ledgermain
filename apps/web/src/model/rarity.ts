@@ -26,7 +26,7 @@ export type Rarity = "core" | "featured" | "uncommon" | "exotic";
 /** Display order, least → most exotic (drives the picker's section order). */
 export const RARITY_ORDER: readonly Rarity[] = ["core", "featured", "uncommon", "exotic"];
 
-export const RARITY_LABEL: Record<Rarity, string> = {
+const RARITY_LABEL: Record<Rarity, string> = {
   core: "Core",
   featured: "Featured",
   uncommon: "Uncommon",

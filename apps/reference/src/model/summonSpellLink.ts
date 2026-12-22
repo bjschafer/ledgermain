@@ -15,7 +15,7 @@ const ROMAN_NUMERALS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"] 
 const SUMMON_SPELL_RE = /^summon (monster|nature's ally) (i|ii|iii|iv|v|vi|vii|viii|ix)$/i;
 
 /** Summon Monster / Summon Nature's Ally I through IX by exact name; null for every other spell. */
-export function detectSummonSpell(spellName: string): { list: SummonSpell; level: number } | null {
+function detectSummonSpell(spellName: string): { list: SummonSpell; level: number } | null {
   // Typographic apostrophes name the same spell; the vendored records use the
   // straight one, but copied prose often doesn't.
   const normalized = spellName.trim().replace(/[‘’]/g, "'");

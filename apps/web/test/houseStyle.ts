@@ -10,7 +10,7 @@
  */
 
 /** Words in a string, for the per-entry length budgets. */
-export function wordCount(text: string): number {
+function wordCount(text: string): number {
   const trimmed = text.trim();
   return trimmed.length === 0 ? 0 : trimmed.split(/\s+/).length;
 }

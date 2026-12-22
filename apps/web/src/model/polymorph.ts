@@ -70,7 +70,7 @@ function allKnownSpellIds(doc: CharacterDoc): string[] {
 }
 
 /** Whether the character knows/has prepared any polymorph-family spell. */
-export function hasPolymorphSpell(doc: CharacterDoc, refData: RefData): boolean {
+function hasPolymorphSpell(doc: CharacterDoc, refData: RefData): boolean {
   return allKnownSpellIds(doc).some((id) => {
     const name = refData.spells[id]?.name.toLowerCase();
     return name !== undefined && POLYMORPH_SPELL_PREFIXES.some((p) => name.startsWith(p));

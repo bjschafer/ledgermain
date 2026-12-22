@@ -73,7 +73,7 @@ export function defaultDeviceName(): string {
 }
 
 /** The player's own name for this device, or `""` when unset. */
-export function getCustomDeviceName(): string {
+function getCustomDeviceName(): string {
   return customName;
 }
 
@@ -82,7 +82,7 @@ export function deviceName(): string {
   return customName || defaultDeviceName();
 }
 
-export function setCustomDeviceName(value: string): void {
+function setCustomDeviceName(value: string): void {
   customName = value.trim().slice(0, DEVICE_NAME_MAX);
   try {
     if (customName) localStorage.setItem(STORAGE_KEY, customName);

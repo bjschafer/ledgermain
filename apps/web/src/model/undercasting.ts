@@ -49,7 +49,7 @@ function toRoman(value: number): string {
 }
 
 /** One spell within an undercast chain, ordered by its roman-numeral position. */
-export interface UndercastChainSpell {
+interface UndercastChainSpell {
   id: string;
   name: string;
   level: number;
@@ -58,7 +58,7 @@ export interface UndercastChainSpell {
 }
 
 /** A full undercast chain (e.g. every "Mind Thrust" version), ordered ascending by numeral. */
-export interface UndercastChain {
+interface UndercastChain {
   family: string;
   spells: UndercastChainSpell[];
 }

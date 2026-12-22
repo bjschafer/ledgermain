@@ -13,7 +13,7 @@
  * unknown, never assumed extraordinary.
  */
 
-export type AbilityTypeCode = "ex" | "su" | "sp";
+type AbilityTypeCode = "ex" | "su" | "sp";
 
 export interface AbilityTypeTagInfo {
   code: AbilityTypeCode;

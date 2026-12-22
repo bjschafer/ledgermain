@@ -22,7 +22,7 @@ export type AbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
 export type AbilityDeltas = Partial<Record<AbilityKey, number>>;
 
 /** Pick the entry with the highest `minHd` that is <= the creature's HD count. */
-export interface HdTier<T> {
+interface HdTier<T> {
   minHd: number;
   value: T;
 }
@@ -125,7 +125,7 @@ export interface StatblockAdjustment {
   notes?: string[];
 }
 
-export type FieldChangeKind = "recomputed" | "shifted" | "appended";
+type FieldChangeKind = "recomputed" | "shifted" | "appended";
 
 export interface FieldChange {
   field: keyof Monster;

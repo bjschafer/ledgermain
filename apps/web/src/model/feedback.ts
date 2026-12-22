@@ -31,7 +31,7 @@ export const FEEDBACK_CATEGORIES: readonly FeedbackCategory[] = [
 export const DEFAULT_CATEGORY = "missing-content";
 
 export const MAX_MESSAGE_LENGTH = 4000;
-export const MAX_CONTACT_LENGTH = 200;
+const MAX_CONTACT_LENGTH = 200;
 /**
  * Ceiling on the attached CharacterDoc JSON. A doc is normally a few KB; this
  * only guards the pathological case, and mirrors the server's own cap so an

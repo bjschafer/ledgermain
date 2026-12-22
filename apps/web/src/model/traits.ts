@@ -49,7 +49,7 @@ export const EXPECTED_TRAIT_COUNT = 2;
  * is Foundry's `traitType` Title-Cased (`traitCategoryFromType` in
  * `@pf1/engine`), while a homebrew author could type it in any case.
  */
-export function isDrawbackTrait(trait: TraitDef): boolean {
+function isDrawbackTrait(trait: TraitDef): boolean {
   return trait.category.toLowerCase() === "drawback";
 }
 

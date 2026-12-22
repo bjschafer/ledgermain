@@ -134,7 +134,7 @@ function RecoverButton({
 }
 
 /** One group's row, with its copies when expanded. */
-export function CastGroupRow({
+function CastGroupRow({
   group,
   env,
   nested = false,

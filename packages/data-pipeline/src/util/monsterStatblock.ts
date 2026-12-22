@@ -420,7 +420,7 @@ export function newMonsterParseStats(): MonsterParseStats {
 type Props = Record<string, string | true>;
 
 /** A statblock's fields sans the identity trio the transform supplies. */
-export type MonsterFields = Omit<Monster, "id" | "uuid" | "name">;
+type MonsterFields = Omit<Monster, "id" | "uuid" | "name">;
 
 function checkKeys(
   directive: string,

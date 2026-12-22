@@ -21,14 +21,14 @@ export function isUnauthorized(e: unknown): boolean {
   return e instanceof ApiError && e.status === 401;
 }
 
-export interface RemoteCharacterSummary {
+interface RemoteCharacterSummary {
   id: string;
   version: number;
   updatedAt: string;
 }
 
 /** A server-side delete record: this id was deleted at `deletedAt`. */
-export interface RemoteTombstone {
+interface RemoteTombstone {
   id: string;
   deletedAt: string;
 }

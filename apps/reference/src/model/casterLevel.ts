@@ -1,7 +1,7 @@
 import type { Spell } from "@pf1/schema";
 
-export const MIN_CASTER_LEVEL = 1;
-export const MAX_CASTER_LEVEL = 40;
+const MIN_CASTER_LEVEL = 1;
+const MAX_CASTER_LEVEL = 40;
 
 /**
  * The caster level a full caster first gets this spell at (1st level at CL 1,

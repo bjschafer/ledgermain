@@ -551,7 +551,7 @@ function mimicKey(slot: 1 | 2): string {
   return `psychicAmplification:${MIMIC_METAMAGIC_ID}:feat${slot}`;
 }
 
-export function hasMimicMetamagic(doc: CharacterDoc): boolean {
+function hasMimicMetamagic(doc: CharacterDoc): boolean {
   return (doc.build.psychicAmplifications ?? []).includes(MIMIC_METAMAGIC_ID);
 }
 
@@ -582,7 +582,7 @@ export function setMimicMetamagicFeat(
 // ---------------------------------------------------------------------------
 
 /** The archetype id whose 5th-level feature grants Domain Secret. */
-export const THEOLOGIAN_ARCHETYPE_ID = "cleric:theologian";
+const THEOLOGIAN_ARCHETYPE_ID = "cleric:theologian";
 
 /** The nine feats Domain Secret may name, in the order the ability lists them. */
 export const DOMAIN_SECRET_FEAT_SLUGS: readonly string[] = [

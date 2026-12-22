@@ -393,7 +393,7 @@ export function currentRound(doc: CharacterDoc): number {
   return Math.max(1, Math.floor(doc.live.round ?? 1));
 }
 
-export interface ExpiringEffect {
+interface ExpiringEffect {
   /** Which panel owns the effect, so the summary can link to its editor. */
   kind: "buff" | "condition";
   /** Stable identity: an active buff's `instanceId`, or a condition id. */

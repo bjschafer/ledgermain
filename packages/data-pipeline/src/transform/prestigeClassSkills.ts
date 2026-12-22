@@ -149,7 +149,7 @@ function readChassis(description: string[]): PfDataChassis {
 }
 
 /** One class the pass changed, for the build log. */
-export interface PrestigeChassisFix {
+interface PrestigeChassisFix {
   name: string;
   addedSkills: SkillId[];
   removedSkills: SkillId[];

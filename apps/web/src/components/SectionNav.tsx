@@ -17,7 +17,7 @@ import { SectionIndex, type IndexGroup } from "./SectionIndex.js";
  * vertical rail on wide viewports, a sticky horizontal chip row on narrow ones.
  */
 
-export type NavBadgeTone = "gold" | "dim" | "warn";
+type NavBadgeTone = "gold" | "dim" | "warn";
 
 export interface NavBadge {
   count: number;
@@ -62,7 +62,7 @@ export function useNavSections(containerSelector: string, revision: unknown): Se
   return sections;
 }
 
-export function groupSections(sections: readonly Section[]) {
+function groupSections(sections: readonly Section[]) {
   const order: string[] = [];
   const byGroup = new Map<string, Section[]>();
   for (const section of sections) {

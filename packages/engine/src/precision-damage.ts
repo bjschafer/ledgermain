@@ -20,7 +20,7 @@ import { classFeatureLevel } from "./class-feature-level.js";
 import type { CollectedModifier } from "./collect/shared.js";
 import { hiddenStrikeDice } from "./tables.js";
 
-export const PRECISION_TARGET_PREFIX = "precision.";
+const PRECISION_TARGET_PREFIX = "precision.";
 
 type PrecisionScope = "any" | "melee" | "ranged" | "firearm";
 
@@ -45,7 +45,7 @@ interface PrecisionKindDef {
 const PRECISION_NOT_MULTIPLIED = "Precision damage: not multiplied on a critical hit.";
 
 /** Display order is the key order. */
-export const PRECISION_KINDS: Readonly<Record<string, PrecisionKindDef>> = {
+const PRECISION_KINDS: Readonly<Record<string, PrecisionKindDef>> = {
   sneakAttack: {
     label: "Sneak attack",
     die: 6,
@@ -174,7 +174,7 @@ function reaches(scope: PrecisionScope, line: LineShape): boolean {
 }
 
 /** The riders that can apply to one attack line, in `PRECISION_KINDS` order. */
-export function precisionRidersFor(
+function precisionRidersFor(
   sources: readonly PrecisionSource[],
   line: LineShape,
 ): PrecisionRider[] | undefined {

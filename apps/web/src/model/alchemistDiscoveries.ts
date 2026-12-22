@@ -29,10 +29,6 @@ export function alchemistLevel(doc: CharacterDoc): number {
   return classFeatureLevel(doc, "alchemist");
 }
 
-export function hasAlchemistDiscovery(doc: CharacterDoc, id: string): boolean {
-  return (doc.build.alchemistDiscoveries ?? []).includes(id);
-}
-
 /** Add or remove a discovery id. No-op add if already present (no duplicates). */
 export function toggleAlchemistDiscovery(doc: CharacterDoc, discoveryId: string): CharacterDoc {
   const current = doc.build.alchemistDiscoveries ?? [];

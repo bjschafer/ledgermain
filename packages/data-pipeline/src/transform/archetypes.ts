@@ -451,7 +451,7 @@ function classTagsForArchetypeDoc(folderName: string, fileBase: string): string[
  * swap. Used only as a fallback when a feature carries no `replacesText` at
  * all — see `pairBaseFeature`.
  */
-export function pairableBaseFeatureLevels(classDef: Class): Map<number, string> {
+function pairableBaseFeatureLevels(classDef: Class): Map<number, string> {
   const byLevel = new Map<number, { uuid: string; name: string }[]>();
   for (const f of classDef.features) {
     const grants = byLevel.get(f.level) ?? [];

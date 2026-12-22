@@ -1002,7 +1002,7 @@ export function concentrationDC(spellLevel: number): number {
  * silently omitting the row. This is a display/reference surface only — the
  * app computes and explains a DC, it never rolls the check itself.
  */
-export interface ConcentrationScenario {
+interface ConcentrationScenario {
   id: string;
   /** Short label for the triggering situation. */
   label: string;
@@ -1020,7 +1020,7 @@ export interface ConcentrationScenario {
  * motion/weather rows (increasing severity), then entangled, then the
  * generic "affected by a non-damaging spell" catch-all.
  */
-export const CONCENTRATION_SCENARIOS: readonly ConcentrationScenario[] = [
+const CONCENTRATION_SCENARIOS: readonly ConcentrationScenario[] = [
   {
     id: "injured",
     label: "Injured while casting (took damage this turn)",

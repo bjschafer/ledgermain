@@ -9,7 +9,7 @@
  * engine can read.
  */
 
-export type PoisonVector = "contact" | "ingested" | "inhaled" | "injury";
+type PoisonVector = "contact" | "ingested" | "inhaled" | "injury";
 
 export interface NamedPoison {
   label: string;

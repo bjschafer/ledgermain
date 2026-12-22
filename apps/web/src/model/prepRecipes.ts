@@ -153,7 +153,7 @@ export function deleteRecipe(doc: CharacterDoc, recipeId: string): CharacterDoc 
 // ---------------------------------------------------------------------------
 
 /** One preparable spell at one level. */
-export interface PrepChoice {
+interface PrepChoice {
   id: string;
   name: string;
 }
@@ -367,7 +367,7 @@ const EMPTY_SLUGS: ReadonlySet<string> = new Set();
 // ---------------------------------------------------------------------------
 
 /** What became of one recipe entry at apply time. */
-export interface RecipeEntryOutcome {
+interface RecipeEntryOutcome {
   spellId: string;
   /** Slot kind the entry asked for ("normal" when the recipe omitted it). */
   kind: "normal" | "domain" | "school";

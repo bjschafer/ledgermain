@@ -213,7 +213,7 @@ export function setStable(doc: CharacterDoc, stable: boolean): CharacterDoc {
 }
 
 /** Discriminated HP-total status. See `hpState`'s doc comment for the state machine. */
-export type HpStatus =
+type HpStatus =
   | "ok"
   | "no-hp"
   | "disabled"

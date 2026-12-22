@@ -2,7 +2,7 @@ import type { Spell, SpellAction } from "@pf1/schema";
 
 import { SCHOOL_NAME } from "./format.js";
 
-export type SpellSchool = keyof typeof SCHOOL_NAME;
+type SpellSchool = keyof typeof SCHOOL_NAME;
 export const CASTING_LABELS = {
   immediate: "Immediate action",
   swift: "Swift action",
@@ -15,7 +15,7 @@ export const CASTING_LABELS = {
   hour: "Hours",
   special: "Special casting time",
 } as const;
-export type CastingUnit = keyof typeof CASTING_LABELS;
+type CastingUnit = keyof typeof CASTING_LABELS;
 
 export const SAVE_LABELS = {
   fort: "Fortitude",

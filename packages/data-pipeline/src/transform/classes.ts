@@ -292,7 +292,7 @@ const ELEMENT_NAME_TO_TAG: Record<string, ElementalSchoolTag> = {
  * and Aether offer ("Air, Earth, Fire or Water"). `<sup>` source citations and
  * `@UUID`/`@Source` markup are stripped before splitting on commas and "or".
  */
-export function parseElementalOpposition(html: string): ElementalSchoolTag[] {
+function parseElementalOpposition(html: string): ElementalSchoolTag[] {
   const norm = html.replace(/\s+/g, " ");
   const m = /Opposing[^<]*?:?\s*<\/strong>\s*(.*?)<\/p>/i.exec(norm);
   if (!m) return [];

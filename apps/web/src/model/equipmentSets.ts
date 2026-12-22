@@ -34,7 +34,7 @@ function withSets(doc: CharacterDoc, sets: EquipmentSet[]): CharacterDoc {
  * first save, so a document that never uses sets carries no ids. Stacking a
  * duplicate keeps the existing row (and its id); a new row never inherits one.
  */
-export function stampEquipmentIds(doc: CharacterDoc): CharacterDoc {
+function stampEquipmentIds(doc: CharacterDoc): CharacterDoc {
   let changed = false;
   const gear = doc.build.gear.map((inst) => {
     if (inst.instanceId) return inst;
@@ -201,7 +201,7 @@ export function inspectEquipmentSet(
 }
 
 /** One row whose flag the set would change. */
-export interface EquipmentSetChange {
+interface EquipmentSetChange {
   kind: "gear" | "weapon";
   /** Index into `build.gear` / `build.weapons` in the current document. */
   index: number;
@@ -211,7 +211,7 @@ export interface EquipmentSetChange {
 }
 
 /** An entry whose row no longer exists. */
-export interface EquipmentSetSkip {
+interface EquipmentSetSkip {
   kind: "gear" | "weapon";
   /** The set entry's `instanceId`, unique within one plan; use as the list key. */
   instanceId: string;
@@ -219,7 +219,7 @@ export interface EquipmentSetSkip {
 }
 
 /** A round-metered buff a set switch ends. */
-export interface EquipmentSetEndedBuff {
+interface EquipmentSetEndedBuff {
   /** The active buff's instance id, unique within one plan; use as the list key. */
   instanceId: string;
   buff: string;
@@ -227,7 +227,7 @@ export interface EquipmentSetEndedBuff {
 }
 
 /** A body-slot clash the switch would introduce. Never blocks applying. */
-export interface EquipmentSetConflict {
+interface EquipmentSetConflict {
   /** Canonical slot id (`model/gearCategories.ts` `SLOT_LABEL` names it). */
   slot: string;
   /** Display names of every equipped item in that slot afterwards. */

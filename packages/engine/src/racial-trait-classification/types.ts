@@ -30,7 +30,7 @@
  *                    numbers are the worst failure mode.
  */
 
-export type RacialTraitClassificationBucket = "numeric" | "situational" | "subsystem" | "blocked";
+type RacialTraitClassificationBucket = "numeric" | "situational" | "subsystem" | "blocked";
 
 export interface RacialTraitClassificationEntry {
   /** Vendored pack id — the `RefData.racialTraits` key this verdict covers. */

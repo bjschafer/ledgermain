@@ -12,12 +12,12 @@
  */
 import type { ItemAbilityRef, WeaponRef } from "@pf1/schema";
 
-export type AbilitySlot = "weapon" | "armor";
+type AbilitySlot = "weapon" | "armor";
 
 /** Which item kinds an ability can be applied to, matching `ItemAbilityRef.appliesTo`. */
-export type AbilityAppliesTo = "weapon" | "armor" | "shield";
+type AbilityAppliesTo = "weapon" | "armor" | "shield";
 
-export interface AbilityDef {
+interface AbilityDef {
   id: string;
   name: string;
   slot: AbilitySlot;
@@ -252,14 +252,6 @@ const ABILITIES: Record<string, AbilityDef> = {
     note: "SR 19",
   },
 };
-
-export { ABILITIES };
-
-/** Abilities applicable to weapons (for UI chips). */
-export const WEAPON_ABILITIES = Object.values(ABILITIES).filter((a) => a.slot === "weapon");
-
-/** Abilities applicable to armor/shields (for UI chips). */
-export const ARMOR_ABILITIES = Object.values(ABILITIES).filter((a) => a.slot === "armor");
 
 /**
  * The hand-curated id for a stored ability pick. A catalog pick made before an

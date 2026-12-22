@@ -51,7 +51,7 @@ import {
 /** Past this many pins the panel says so, quietly. It never blocks a pin. */
 export const PIN_SOFT_CAP = 8;
 
-export type PinView =
+type PinView =
   | { kind: "attack"; index: number; attack: ResolvedWeaponAttack }
   | { kind: "consumable"; item: PlayItem }
   | { kind: "resource"; key: string; left: number; max: number; pool?: DerivedResourcePool }
@@ -122,7 +122,7 @@ function sameRef(a: PinRef, b: PinRef): boolean {
  * hand-edited or in-flight doc loadable: a missing `variant` is rebuilt from
  * the legacy fields.
  */
-export function normalizePin(p: Pin): Pin {
+function normalizePin(p: Pin): Pin {
   if (p.kind !== "spell" || p.variant) return p;
 
   const legacy = p as unknown as {
@@ -254,7 +254,7 @@ export function movePinRelative(
 }
 
 /** The resource rows a player can see and spend: derived pools not owned by another panel, then manual pools. */
-export interface ResourceRowModel {
+interface ResourceRowModel {
   key: string;
   name: string;
   left: number;
@@ -262,7 +262,7 @@ export interface ResourceRowModel {
   pool?: DerivedResourcePool;
 }
 
-export function visibleResourceRows(
+function visibleResourceRows(
   doc: CharacterDoc,
   sheet: DerivedSheet,
   derived: readonly DerivedResourcePool[],

@@ -119,7 +119,7 @@ export function amplificationBelowLevel(doc: CharacterDoc, minLevel: number): bo
 }
 
 /** One requirement check against an amplification's own prerequisite prose. */
-export interface PhrenicAmplificationPrereqCheck {
+interface PhrenicAmplificationPrereqCheck {
   label: string;
   met: boolean;
 }

@@ -21,10 +21,10 @@ import type {
 import { ABILITY_ABBR, capitalizeFirst, SAVE_NAMES, signed, skillName } from "./names.js";
 
 /** How many changed lines the panel shows before collapsing the rest into "N more". */
-export const DELTA_LINE_CAP = 8;
+const DELTA_LINE_CAP = 8;
 
 /** Modifiers a candidate added or removed on one stat, for the tap-to-expand view. */
-export interface DeltaComponents {
+interface DeltaComponents {
   added: ModifierComponent[];
   removed: ModifierComponent[];
 }
@@ -42,7 +42,7 @@ export interface DeltaLine {
 }
 
 /** A candidate bonus that lost the stacking contest, and the source that beat it. */
-export interface SuppressedBonus {
+interface SuppressedBonus {
   /** Human label of the stat it targeted, e.g. "STR". */
   stat: string;
   source: string;
@@ -56,7 +56,7 @@ export interface SheetDiff {
   suppressed: SuppressedBonus[];
 }
 
-export type PreviewStatus =
+type PreviewStatus =
   | "changed"
   | "suppressed"
   | "no-change"
@@ -729,7 +729,7 @@ function suppressionNote(s: SuppressedBonus): string {
 }
 
 /** One sentence for the no-change panel, e.g. "No change: +2 enhancement to STR beaten by Bull's Strength (+4)". */
-export function suppressionSentence(s: SuppressedBonus): string {
+function suppressionSentence(s: SuppressedBonus): string {
   const bonus = `${signed(s.value)} ${typeLabel(s.type)}`;
   const stat = s.stat ? ` to ${s.stat}` : "";
   if (s.by) {

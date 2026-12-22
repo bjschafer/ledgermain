@@ -6,7 +6,6 @@
  */
 
 import {
-  BASE_FAMILIARS,
   buildRollData,
   CONDITION_LADDERS,
   deriveFamiliar,
@@ -563,5 +562,3 @@ export function hasFamiliarSource(
     return slug === "familiar-bond" || slug === "improved-familiar-bond";
   });
 }
-
-export { BASE_FAMILIARS };

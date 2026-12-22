@@ -46,7 +46,7 @@ export interface SkillBudget {
   background: BackgroundSkillPool | null;
 }
 
-export interface BackgroundSkillPool {
+interface BackgroundSkillPool {
   total: number;
   spent: number;
   remaining: number;

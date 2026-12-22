@@ -30,7 +30,7 @@ import { listAllKeys } from "./kv.js";
 import { overRateLimit, tooManyRequests, type RateLimitRule } from "./rateLimit.js";
 import { randomToken } from "./session.js";
 
-export type ShareKind = "snapshot" | "live";
+type ShareKind = "snapshot" | "live";
 
 interface ShareMeta {
   ownerId: string;

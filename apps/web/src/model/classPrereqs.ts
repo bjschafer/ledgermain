@@ -21,7 +21,7 @@ import { featNameSlug, CASTER_KIND, effectiveCasterClassLevel } from "@pf1/engin
 import { ordinal, SKILL_NAMES } from "./names.js";
 import { accessibleSpellLevels, casterModelFor } from "./spellcasting.js";
 
-export interface PrereqCheck {
+interface PrereqCheck {
   label: string;
   met: boolean;
 }

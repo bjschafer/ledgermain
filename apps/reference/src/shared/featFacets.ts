@@ -22,7 +22,7 @@ export const FEAT_ABILITY_LABEL: Record<AbilityId, string> = {
   cha: "Charisma",
 };
 
-export interface FeatAbilityRequirement {
+interface FeatAbilityRequirement {
   ability: string;
   min: number;
 }

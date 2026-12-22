@@ -22,7 +22,7 @@ export type DamageTerm =
   /** Non-numeric damage text: "special", "see below", "by spell", etc. */
   | { kind: "raw"; text: string };
 
-export interface ParsedDamage {
+interface ParsedDamage {
   core: DamageTerm;
   /** "/"-separated trailing segments (crit range, multiplier), kept verbatim and never shifted. */
   extras: string[];
@@ -43,7 +43,7 @@ export interface ParsedAttack {
   damage: ParsedDamage | null;
 }
 
-export interface AttackGroup {
+interface AttackGroup {
   attacks: ParsedAttack[];
   /** The ", " separator text between consecutive attacks; `seps.length === attacks.length - 1`. */
   seps: string[];

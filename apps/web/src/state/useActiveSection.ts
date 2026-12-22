@@ -19,7 +19,7 @@ import { expandPanelsIn } from "./panelExpand.js";
  * until the reader scrolls on their own.
  */
 
-export const SCROLL_OFFSET_VAR = "--section-scroll-offset";
+const SCROLL_OFFSET_VAR = "--section-scroll-offset";
 
 /** Air between the sticky chrome and a section's top edge. */
 const GAP_PX = 12;

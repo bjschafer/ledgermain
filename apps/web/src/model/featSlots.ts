@@ -113,7 +113,7 @@ function slotKey(type: FeatSlotType): string {
 }
 
 /** Short display label for a slot type, used as the group heading. */
-export function slotTypeLabel(type: FeatSlotType): string {
+function slotTypeLabel(type: FeatSlotType): string {
   switch (type.kind) {
     case "generic":
       return "Feat";

@@ -18,7 +18,7 @@ import { RACIAL_TRAIT_CLASSIFICATION_RACES_EG } from "./racesEG.js";
 import { RACIAL_TRAIT_CLASSIFICATION_RACES_HR } from "./racesHR.js";
 import { RACIAL_TRAIT_CLASSIFICATION_RACES_SZ } from "./racesSZ.js";
 
-export type { RacialTraitClassificationBucket, RacialTraitClassificationEntry } from "./types.js";
+export type { RacialTraitClassificationEntry } from "./types.js";
 
 export const RACIAL_TRAIT_CLASSIFICATION_SHARDS: readonly Readonly<
   Record<string, RacialTraitClassificationEntry>

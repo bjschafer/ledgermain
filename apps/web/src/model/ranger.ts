@@ -23,15 +23,7 @@ import {
   type CombatStyle,
 } from "@pf1/engine";
 
-export {
-  COMBAT_STYLES,
-  FAVORED_ENEMY_TYPES,
-  FAVORED_TERRAIN_TYPES,
-  favoredBonusBudget,
-  favoredEnemySlots,
-  favoredTerrainSlots,
-  rangerLevel,
-} from "@pf1/engine";
+export { COMBAT_STYLES, FAVORED_ENEMY_TYPES, FAVORED_TERRAIN_TYPES } from "@pf1/engine";
 
 /** True when the character has any ranger levels (gate for the pickers). */
 export function isRanger(doc: CharacterDoc): boolean {
@@ -39,7 +31,7 @@ export function isRanger(doc: CharacterDoc): boolean {
 }
 
 /** A favored-enemy / favored-terrain row on the build doc. */
-export type FavoredEntry = { type: string; bonus: number };
+type FavoredEntry = { type: string; bonus: number };
 
 /** The default bonus a freshly-added favored enemy/terrain starts at (CRB: +2). */
 const DEFAULT_BONUS = 2;

@@ -126,7 +126,7 @@ export function encodeTrackState(state: TrackState): string {
   return JSON.stringify(state);
 }
 
-export type HpStatusKind = "up" | "disabled" | "dying" | "dead" | "destroyed";
+type HpStatusKind = "up" | "disabled" | "dying" | "dead" | "destroyed";
 
 export interface HpStatusResult {
   kind: HpStatusKind;
@@ -250,11 +250,11 @@ export function encodeCasting(c: Casting): string {
 }
 
 /** Total rounds: the caster level when known, else the typed-in figure; null means unknown, never a guess. */
-export function castingDuration(c: Casting, cl: number | undefined): number | null {
+function castingDuration(c: Casting, cl: number | undefined): number | null {
   return cl ?? c.manualDuration ?? null;
 }
 
-export type CastingPhase = "unknown" | "running" | "last" | "expired";
+type CastingPhase = "unknown" | "running" | "last" | "expired";
 
 export interface CastingView {
   /** Total rounds, or null while neither a caster level nor a manual figure is set. */

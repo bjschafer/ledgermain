@@ -46,10 +46,10 @@ import {
  * the character actually has. `unspecified` stays reachable by typing it, for
  * the case where DR genuinely shouldn't apply.
  */
-export const DEFAULT_DAMAGE_TYPE: DamageTypeId = "weapon";
+const DEFAULT_DAMAGE_TYPE: DamageTypeId = "weapon";
 
 /** One component of an incoming attack. */
-export interface DamageTerm {
+interface DamageTerm {
   amount: number;
   type: DamageTypeId;
   /**
@@ -70,7 +70,7 @@ export interface DamageTerm {
  * Which reading the parser took. Surfaced so the UI can show it and offer the
  * other one — a misread must cost a keystroke, not a wrong HP total.
  */
-export type DamageParseMode = "additive" | "carve-out";
+type DamageParseMode = "additive" | "carve-out";
 
 export interface DamageParse {
   /** False when the input contained no number at all; `terms` is then empty. */

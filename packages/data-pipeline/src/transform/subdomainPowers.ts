@@ -34,7 +34,7 @@ import { normalizeEntityName } from "./subdomains.js";
  */
 
 /** One granted power parsed out of a subdomain's section. */
-export interface SubdomainPower {
+interface SubdomainPower {
   /** Display name, ability-type suffix stripped (e.g. "Sudden Shift"). */
   name: string;
   /** "ex" | "su" | "sp", from the stripped suffix; absent when the source states none. */

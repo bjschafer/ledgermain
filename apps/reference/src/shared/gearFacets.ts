@@ -41,16 +41,11 @@ export function priceBoundLabel(bound: number): string {
   return formatPrice(bound)!;
 }
 
-/** Hundredths of a gp, exact for every price the vendored data records. */
-export function priceCp(price: number | undefined): number | null {
-  return price === undefined ? null : Math.round(price * 100);
-}
-
 /** Facts occupy six low bits; the price code sits above them so 0 means "nothing recorded". */
 const FACTS_RADIX = 64;
 
 /** One integer per gear row: price code plus the collection's packed facts. */
-export function encodeGearBits(price: number | undefined, facts: number): number {
+function encodeGearBits(price: number | undefined, facts: number): number {
   if (!Number.isInteger(facts) || facts < 0 || facts >= FACTS_RADIX) {
     throw new Error(`gear facts ${facts} do not fit six bits`);
   }
@@ -68,12 +63,12 @@ export function gearPriceCp(bits: number): number | null {
 }
 
 /** The collection-specific facts packed below the price code. */
-export function gearFacts(bits: number): number {
+function gearFacts(bits: number): number {
   return bits % FACTS_RADIX;
 }
 
 /** Whether a row's recorded price passes inclusive bounds; an unpriced row never passes. */
-export function priceFacetMatches(price: number | null, { min, max }: PriceBounds): boolean {
+function priceFacetMatches(price: number | null, { min, max }: PriceBounds): boolean {
   if (min === null && max === null) return true;
   if (price === null) return false;
   if (min !== null && max !== null && min > max) return false;
@@ -114,7 +109,7 @@ export function priceRangeProblem({ min, max }: PriceBounds): PriceRangeProblem 
  * ("neck or shoulders") match no single slot, and a missing slot is unknown,
  * never slotless.
  */
-export const ITEM_SLOTS = [
+const ITEM_SLOTS = [
   "head",
   "headband",
   "eyes",

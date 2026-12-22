@@ -458,7 +458,7 @@ export function moveCollectionEntry(
   };
 }
 
-export interface SavedBackup {
+interface SavedBackup {
   format: typeof BACKUP_FORMAT;
   version: 1;
   exportedAt: string;

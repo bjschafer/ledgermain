@@ -11,21 +11,15 @@ import { ARMOR_MATERIALS } from "../../../model/materials.js";
 import { AbilityPicker, pruneAbilityInfo, toggleAbilityPick } from "../AbilityPicker.js";
 import { NumberField } from "../NumberField.js";
 
-export const ARMOR_SLOTS = ["armor", "shield"] as const;
-export const ARMOR_TYPES = [
+const ARMOR_SLOTS = ["armor", "shield"] as const;
+const ARMOR_TYPES = [
   { value: 0, label: "None" },
   { value: 1, label: "Light" },
   { value: 2, label: "Medium" },
   { value: 3, label: "Heavy" },
 ] as const;
 
-export const WEIGHT_LABEL: Record<number, string> = {
-  0: "None",
-  1: "Light",
-  2: "Medium",
-  3: "Heavy",
-};
-export const SHIELD_TIERS = [
+const SHIELD_TIERS = [
   { value: "light" as const, label: "Light (incl. buckler)" },
   { value: "heavy" as const, label: "Heavy" },
   { value: "tower" as const, label: "Tower" },

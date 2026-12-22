@@ -11,7 +11,7 @@
  */
 import type { CharacterDoc, RefData } from "@pf1/schema";
 
-export type LanguageCategory = "common" | "racial" | "exotic";
+type LanguageCategory = "common" | "racial" | "exotic";
 
 export interface LanguageEntry {
   /** Lowercase id. Matches the vendored `Race.languages` id where one exists (e.g. `"elven"`). */

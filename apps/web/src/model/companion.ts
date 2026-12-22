@@ -9,11 +9,9 @@
  */
 
 import {
-  BASE_COMPANIONS,
   buildRollData,
   classFeatureLevel,
   collectCompanionMasterEffects,
-  companionAbilityIncreaseSlots,
   companionEffectiveLevel,
   CONDITION_LADDERS,
   deriveCompanion,
@@ -409,5 +407,3 @@ export function deriveCompanionSheet(
     companionMasterEffects(doc, refData),
   );
 }
-
-export { BASE_COMPANIONS, companionAbilityIncreaseSlots, companionEffectiveLevel };

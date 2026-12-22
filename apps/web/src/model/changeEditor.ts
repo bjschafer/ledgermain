@@ -170,7 +170,7 @@ export const CHANGE_TYPE_OPTIONS: readonly ChangeOption[] = [
 ];
 
 /** Flat list of every offered stacking type id. */
-export const CHANGE_TYPES: readonly string[] = CHANGE_TYPE_OPTIONS.map((o) => o.id);
+const CHANGE_TYPES: readonly string[] = CHANGE_TYPE_OPTIONS.map((o) => o.id);
 
 /** One editable row in a Change-list form — the UI-facing draft of a `Change`. */
 export interface ChangeDraft {

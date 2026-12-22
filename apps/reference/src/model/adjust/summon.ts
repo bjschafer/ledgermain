@@ -61,7 +61,7 @@ const VERSATILE_SNA_TYPES = new Set(["animal", "humanoid", "vermin"]);
  */
 export const EVOLVED_SLUG = "evolved-summoned-monster";
 
-export interface SummonEntryMatch {
+interface SummonEntryMatch {
   entry: SummonListEntry;
   /** Which table the row came from: the standard one, or an unlocked alignment list. */
   list: "standard" | SummonAltList;
@@ -73,7 +73,7 @@ export interface SummonEntryMatch {
  * creature printed on both (lantern archon, say) is taken from the feat's
  * list, since that is what earns it the feat's rider.
  */
-export function findSummonEntry(
+function findSummonEntry(
   spell: SummonSpell,
   uptoLevel: number,
   creatureId: string,

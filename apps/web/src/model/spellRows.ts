@@ -184,8 +184,3 @@ export function groupFamilies<R extends GroupableRow>(
     };
   });
 }
-
-/** Copies still ready across a family: its head and every variant. */
-export function familyReady<R extends GroupableRow>(family: SpellFamily<R>): number {
-  return family.variants.reduce((n, g) => n + g.ready.length, family.head.ready.length);
-}

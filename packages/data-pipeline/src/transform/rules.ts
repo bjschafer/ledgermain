@@ -57,7 +57,7 @@ const SOURCE_PARA_RE =
   /<p>\s*(?:<strong>\s*Source:?\s*<\/strong>\s*)?(?:@Source\[[^\]]*\][\s,;]*)+<\/p>/g;
 
 /** "2.02.7.1. Take 5-Foot Step" -> "Take 5-Foot Step"; "(Index) Combat Rules" -> "Combat Rules". */
-export function displayName(raw: string): string {
+function displayName(raw: string): string {
   const name = raw.replace(/\s+/g, " ").trim();
   if (name === "(Index)") return "Rules";
   if (name.startsWith("(Index)")) {

@@ -25,8 +25,8 @@ import type { CharacterDoc } from "@pf1/schema";
 import { parseImportedDoc } from "./importCharacter.js";
 import { parseSessionLog, type SessionLogEntry } from "./sessionLog.js";
 
-export const LEGACY_APP_HOST = "ledgermain.whizkid.dev";
-export const LEGACY_APP_ORIGIN = `https://${LEGACY_APP_HOST}`;
+const LEGACY_APP_HOST = "ledgermain.whizkid.dev";
+const LEGACY_APP_ORIGIN = `https://${LEGACY_APP_HOST}`;
 export const APP_ORIGIN = "https://ledgermain.app";
 
 /**
@@ -34,7 +34,7 @@ export const APP_ORIGIN = "https://ledgermain.app";
  * and WebKit go higher, so this leaves room for the origin and the prefix with
  * margin to spare.
  */
-export const HANDOFF_BUDGET = 1_000_000;
+const HANDOFF_BUDGET = 1_000_000;
 
 const PAYLOAD_VERSION = 1;
 const HANDOFF_HASH = /^#handoff=([A-Za-z0-9_-]+)$/;

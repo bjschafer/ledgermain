@@ -103,7 +103,7 @@ export function availableSavedRollSources(sheet: DerivedSheet): SavedRollOption[
 }
 
 /** One ranger situational bonus attached to a saved roll, resolved for chip display. */
-export interface SavedRollRangerChip {
+interface SavedRollRangerChip {
   kind: "favored-enemy" | "favored-terrain";
   type: string;
   name: string;
@@ -114,7 +114,7 @@ export interface SavedRollRangerChip {
 }
 
 /** A resolved damage line, shown alongside a saved roll's attack value. */
-export interface ResolvedSavedRollDamage {
+interface ResolvedSavedRollDamage {
   /** e.g. "1d8+6" (dice + signed bonus), or a freeform note for a custom roll. */
   display: string;
   /** The same damage as a VTT-pasteable formula, e.g. "1d8 + 6". */
@@ -124,7 +124,7 @@ export interface ResolvedSavedRollDamage {
 }
 
 /** One feat attached to a saved roll, resolved for display as a chip. */
-export interface SavedRollFeatChip {
+interface SavedRollFeatChip {
   slug: string;
   name: string;
   option?: string;
@@ -212,10 +212,7 @@ export interface ResolvedSavedRoll {
  * ranged one is not, since a flurry off the ranged attack bonus would need a
  * flurry weapon the roll never names.
  */
-export function flurryForSource(
-  source: SavedRollSource,
-  sheet: DerivedSheet,
-): FlurryMode | undefined {
+function flurryForSource(source: SavedRollSource, sheet: DerivedSheet): FlurryMode | undefined {
   if (!sheet.flurry) return undefined;
   switch (source.kind) {
     case "weapon":
@@ -1026,7 +1023,7 @@ export function ownedFeatSlugs(doc: CharacterDoc, refData: RefData): Set<string>
 }
 
 /** One feat pickable as a saved-roll attachment (the "+ feat" picker). */
-export interface AttachableFeat {
+interface AttachableFeat {
   slug: string;
   name: string;
   /** True when the feat has a `SITUATIONAL_FEAT_EFFECTS` entry. */

@@ -33,7 +33,7 @@ const ABILITY_NAMES: Record<string, AbilityId> = {
 };
 
 /** Extract the "Prerequisite(s): ... </p>" section from description HTML. */
-export function extractPrereqSection(html: string): string | null {
+function extractPrereqSection(html: string): string | null {
   const flat = html.replace(/\r?\n/g, " ");
   const idx = flat.search(/Prerequisite/i);
   if (idx === -1) return null;
@@ -338,7 +338,7 @@ function parseCharacterLevel(text: string): number | undefined {
  * to mirror when deciding which prose fragment a met `casterType` check
  * covers — kept here as the single source of the phrasing this parses.
  */
-export const CASTER_TYPE_FRAG_RE =
+const CASTER_TYPE_FRAG_RE =
   /\b(?:ability|able)\s+to\s+(?:cast|prepare|spontaneously\s+cast)\b.*\b(arcane|divine|psychic)\s+spells?\b|\b(arcane|divine|psychic)\s+spellcaster\b/i;
 
 /**

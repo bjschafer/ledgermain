@@ -13,7 +13,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-export interface ToastAction {
+interface ToastAction {
   label: string;
   onAction: () => void;
 }
@@ -57,13 +57,13 @@ export function dismissToast(): void {
 }
 
 /** `useSyncExternalStore` subscribe function. */
-export function subscribeToast(listener: Listener): () => void {
+function subscribeToast(listener: Listener): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
 /** `useSyncExternalStore` snapshot getter. */
-export function getToastSnapshot(): Toast | null {
+function getToastSnapshot(): Toast | null {
   return current;
 }
 

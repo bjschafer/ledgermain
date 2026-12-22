@@ -38,10 +38,6 @@ export function witchLevel(doc: CharacterDoc): number {
   return classFeatureLevel(doc, "witch");
 }
 
-export function hasWitchHex(doc: CharacterDoc, id: string): boolean {
-  return (doc.build.witchHexes ?? []).includes(id);
-}
-
 /** Add or remove a hex id. No-op add if already present (no duplicates). */
 export function toggleWitchHex(doc: CharacterDoc, hexId: string): CharacterDoc {
   const current = doc.build.witchHexes ?? [];

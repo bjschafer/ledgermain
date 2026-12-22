@@ -31,7 +31,7 @@ function read(): boolean {
 // on every add.
 let payFromPurse = read();
 
-export function setPayFromPurse(value: boolean): void {
+function setPayFromPurse(value: boolean): void {
   payFromPurse = value;
   try {
     localStorage.setItem(STORAGE_KEY, value ? "1" : "0");
@@ -41,7 +41,7 @@ export function setPayFromPurse(value: boolean): void {
   for (const listener of listeners) listener();
 }
 
-export function getPayFromPurse(): boolean {
+function getPayFromPurse(): boolean {
   return payFromPurse;
 }
 

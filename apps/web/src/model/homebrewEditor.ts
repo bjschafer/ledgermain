@@ -24,7 +24,7 @@ import { ABILITY_IDS } from "@pf1/schema";
 
 import { type ChangeDraft, changesToDrafts, draftsToChanges } from "./changeEditor.js";
 
-export type AbilityMode = "flexible" | "fixed";
+type AbilityMode = "flexible" | "fixed";
 
 const SIZE_IDS: readonly SizeId[] = [
   "fine",
@@ -56,7 +56,7 @@ export const SIZE_OPTIONS: readonly { id: SizeId; label: string }[] = SIZE_IDS.m
 }));
 
 /** A movement mode other than land, e.g. `{ mode: "fly", value: 40 }`. */
-export interface SpeedDraft {
+interface SpeedDraft {
   mode: string;
   value: number;
 }

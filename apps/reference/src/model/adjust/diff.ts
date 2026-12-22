@@ -15,7 +15,7 @@ import { flattenAttacks, parseAttackLine, renderAttack } from "./attackLine.js";
 import type { AdjustNote, AdjustResult, StatblockAdjustment } from "./types.js";
 
 export const DIFF_SECTIONS = ["Defense", "Abilities", "Movement", "Offense", "Other"] as const;
-export type DiffSection = (typeof DIFF_SECTIONS)[number];
+type DiffSection = (typeof DIFF_SECTIONS)[number];
 
 export interface DiffRow {
   /** Stable across runs on the same base, so rows from one source match the combined result's. */
@@ -28,7 +28,7 @@ export interface DiffRow {
   sources: string[];
 }
 
-export interface ByHandNote {
+interface ByHandNote {
   text: string;
   sources: string[];
 }

@@ -1779,7 +1779,7 @@ export function setMoney(doc: CharacterDoc, field: MoneyField, value: number): C
 }
 
 /** Total purse value in copper pieces. */
-export function purseInCopper(doc: CharacterDoc): number {
+function purseInCopper(doc: CharacterDoc): number {
   const m = doc.live.money ?? {};
   return (m.pp ?? 0) * 1000 + (m.gp ?? 0) * 100 + (m.sp ?? 0) * 10 + (m.cp ?? 0);
 }
@@ -2243,18 +2243,6 @@ export function addAbilityIncrease(doc: CharacterDoc, ability: AbilityId): Chara
     ...doc,
     build: { ...doc.build, abilityIncreases: [...current, ability] },
   };
-}
-
-/**
- * Remove the LAST occurrence of `ability` from `build.abilityIncreases`.
- * No-op if that ability has no entries.
- */
-export function removeAbilityIncrease(doc: CharacterDoc, ability: AbilityId): CharacterDoc {
-  const current = doc.build.abilityIncreases ?? [];
-  const lastIdx = current.lastIndexOf(ability);
-  if (lastIdx === -1) return doc;
-  const next = [...current.slice(0, lastIdx), ...current.slice(lastIdx + 1)];
-  return { ...doc, build: { ...doc.build, abilityIncreases: next } };
 }
 
 /**

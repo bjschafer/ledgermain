@@ -38,7 +38,7 @@ import { type CategoryGroup, groupByCategory } from "./grouping.js";
 export type GearCategory = "armor" | "consumables" | "magic" | "adventuring" | "other";
 
 /** Display order for the gear panel's group headers. */
-export const GEAR_CATEGORY_ORDER: readonly GearCategory[] = [
+const GEAR_CATEGORY_ORDER: readonly GearCategory[] = [
   "armor",
   "consumables",
   "magic",
@@ -46,7 +46,7 @@ export const GEAR_CATEGORY_ORDER: readonly GearCategory[] = [
   "other",
 ];
 
-export const GEAR_CATEGORY_LABEL: Readonly<Record<GearCategory, string>> = {
+const GEAR_CATEGORY_LABEL: Readonly<Record<GearCategory, string>> = {
   armor: "Armor & Shields",
   consumables: "Potions & Consumables",
   magic: "Magic Items",

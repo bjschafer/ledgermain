@@ -15,7 +15,7 @@ import {
  * block is open recomputes it. Callers close it when they commit or hide the
  * row, or every later edit keeps paying for a preview nobody sees.
  */
-export interface DeltaCandidate {
+interface DeltaCandidate {
   key: string;
   transition: (doc: CharacterDoc) => CharacterDoc;
   hints?: PreviewHints;

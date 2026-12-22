@@ -51,7 +51,7 @@ import { combatStyleFeatSlugs } from "./ranger.js";
 
 type CasterKind = "arcane" | "divine" | "psychic";
 
-export interface PrereqCheck {
+interface PrereqCheck {
   label: string;
   met: boolean;
   /** The stand-ins that met this check, when the character's own build didn't. */
@@ -454,7 +454,7 @@ export function evaluatePrereqs(feat: Feat, ctx: PrereqContext): PrereqResult {
 }
 
 /** How one line of a prerequisite readout reads: met, failed, or manual. */
-export type PrereqVerdictKind = "met" | "unmet" | "manual";
+type PrereqVerdictKind = "met" | "unmet" | "manual";
 
 export interface PrereqVerdict {
   kind: PrereqVerdictKind;

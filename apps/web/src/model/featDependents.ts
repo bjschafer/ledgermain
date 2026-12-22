@@ -8,7 +8,7 @@ import { featPrereqEdges, type FeatPrereqEdge, type RefData } from "@pf1/schema"
 import { prereqVerdicts, type PrereqResult } from "./prereqs.js";
 
 /** A feat that names another as a prerequisite. */
-export interface FeatDependent {
+interface FeatDependent {
   id: string;
   name: string;
   /** `anyOf`: the named feat is one of several alternatives, not required outright. */
@@ -32,7 +32,7 @@ export function featDependents(refData: RefData): FeatDependents {
   return map;
 }
 
-export type DependentStatusKind = "owned" | "granted" | "met" | "unmet" | "manual";
+type DependentStatusKind = "owned" | "granted" | "met" | "unmet" | "manual";
 
 export interface DependentStatus {
   kind: DependentStatusKind;

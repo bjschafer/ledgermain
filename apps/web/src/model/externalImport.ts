@@ -296,7 +296,7 @@ export function matchAbilityId(rawName: string): AbilityId | undefined {
  * replace these. An importer that later learns to bring alternate traits
  * across has to revisit this.
  */
-export function racialAbilityModifiers(
+function racialAbilityModifiers(
   refData: RefData,
   raceId: string,
   flexibleAbility?: AbilityId,

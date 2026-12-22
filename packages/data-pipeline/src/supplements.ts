@@ -84,7 +84,7 @@ function hasChangeTarget(changes: readonly Change[], target: string): boolean {
  * (1–9), listing spell **names** (resolved to ids at build time). PF1 grants a
  * bloodline's level-`L` spell at sorcerer level `2L+1`.
  */
-export const SUPPLEMENTAL_BLOODLINE_SPELLS: Record<string, Record<number, string[]>> = {
+const SUPPLEMENTAL_BLOODLINE_SPELLS: Record<string, Record<number, string[]>> = {
   // Aberrant sorcerer bloodline — CRB p. 73.
   Aberrant: {
     1: ["Enlarge Person"],
@@ -322,7 +322,7 @@ export function resolveBloodlineSupplements(
  *   monk-level bonus, not off a single class's level alone — so it's left
  *   untouched.)
  */
-export const SUPPLEMENTAL_CLASS_FEATURE_USES_MAX_FORMULA: Record<string, string> = {
+const SUPPLEMENTAL_CLASS_FEATURE_USES_MAX_FORMULA: Record<string, string> = {
   // Destructive Aura (Destruction domain, Core Rulebook p. 43) is RAW "a
   // number of rounds per day equal to your cleric level", but the vendored
   // formula halves it (`floor(@class.unlevel / 2)`), so an 8th-level cleric
@@ -373,7 +373,7 @@ export function applyClassFeatureUsesSupplements(features: ClassFeature[]): void
  * the light-armor/unencumbered gate multiplier is unchanged from the vendored
  * formula.
  */
-export const SUPPLEMENTAL_CLASS_FEATURE_CHANGES: Record<string, Change[]> = {
+const SUPPLEMENTAL_CLASS_FEATURE_CHANGES: Record<string, Change[]> = {
   "AC Bonus (BRA)": [
     {
       formula:
@@ -420,7 +420,7 @@ export function applyClassFeatureChangesSupplements(features: ClassFeature[]): v
  * `system.classSkills` drops `crf` — Craft is a cleric class skill (CRB
  * p. 40). Ranks in any Craft subskill therefore missed the +3 trained bonus.
  */
-export const SUPPLEMENTAL_CLASS_SKILLS: Record<string, readonly string[]> = {
+const SUPPLEMENTAL_CLASS_SKILLS: Record<string, readonly string[]> = {
   cleric: ["crf"],
 };
 
@@ -1193,7 +1193,7 @@ export function addHandAuthoredBuffs(buffs: Buff[], spellNames: ReadonlySet<stri
  *   bleed damage while the ring's regeneration is active". The regeneration
  *   runs until the triggering damage is healed, so the buff has no duration.
  */
-export const ITEM_POWER_BUFFS: readonly { item: string; buff: Buff }[] = [
+const ITEM_POWER_BUFFS: readonly { item: string; buff: Buff }[] = [
   {
     item: "Ring of Resumption",
     buff: {
@@ -1242,7 +1242,7 @@ export function addItemPowerBuffs(buffs: Buff[], items: readonly Item[]): void {
  * way to record; the per-element Resist Energy variants, which do name their
  * energy, are covered in `SUPPLEMENTAL_BUFF_CHANGES`.
  */
-export const SUPPLEMENTAL_RACE_ENERGY_RESISTANCE: Record<string, readonly string[]> = {
+const SUPPLEMENTAL_RACE_ENERGY_RESISTANCE: Record<string, readonly string[]> = {
   Aasimar: ["acid", "cold", "electricity"],
   Tiefling: ["cold", "electricity", "fire"],
   Ifrit: ["fire"],
@@ -1295,7 +1295,7 @@ export function applyRaceEnergyResistanceSupplements(races: Race[]): void {
  * type's usual immunities, and Ganzi's Entropic Flesh, which is one outcome
  * of a lineage roll rather than a trait every ganzi has.
  */
-export const SUPPLEMENTAL_RACE_EFFECT_IMMUNITY: Record<string, readonly string[]> = {
+const SUPPLEMENTAL_RACE_EFFECT_IMMUNITY: Record<string, readonly string[]> = {
   // "Elves are immune to magic sleep effects..." (Elven Immunities)
   Elf: ["magicSleep"],
   "Half-Elf": ["magicSleep"],
@@ -1376,7 +1376,7 @@ export function applyRaceEffectImmunitySupplements(races: Race[]): void {
  * uuid scheme that can never collide with a real Foundry id or
  * `Compendium....` uuid.
  */
-export const SUPPLEMENTAL_DOMAIN_FEATURES: Record<
+const SUPPLEMENTAL_DOMAIN_FEATURES: Record<
   string,
   { slug: string; name: string; abilityType?: string; level: number; description: string }[]
 > = {
@@ -1484,7 +1484,7 @@ export function applyDomainFeatureSupplements(
  * Stride and Wasteland Stride rather than one replacing the other. Prose is
  * accurate either way; only the redundant display is a known simplification.
  */
-export const SUPPLEMENTAL_DRUID_DOMAIN_FEATURES: Record<
+const SUPPLEMENTAL_DRUID_DOMAIN_FEATURES: Record<
   string,
   { name: string; abilityType?: string; level: number; description: string }[]
 > = {
@@ -1912,7 +1912,7 @@ export const SUPPLEMENTAL_DRUID_DOMAIN_FEATURES: Record<
  * the actual feat grant is resolved by name in the web layer, see
  * `DRUID_DOMAIN_GRANTED_FEATS` in `apps/web/src/model/feats.ts`.
  */
-export const DRUID_DOMAIN_BONUS_FEAT_CHANGES: Record<string, Change[]> = {
+const DRUID_DOMAIN_BONUS_FEAT_CHANGES: Record<string, Change[]> = {
   Wolf: [{ formula: "1", target: "bonusFeats", type: "untyped" }],
 };
 
@@ -2000,7 +2000,7 @@ export function applyDruidDomainFeatureSupplements(
  * gates on `@class.unlevel` directly rather than this level field — see that
  * entry's note in `archetype-extracted/druid.ts`) is deliberately left out.
  */
-export const SUPPLEMENTAL_ARCHETYPE_FEATURE_LEVEL: Record<string, number> = {
+const SUPPLEMENTAL_ARCHETYPE_FEATURE_LEVEL: Record<string, number> = {
   // Prose: "At 3rd level, a seeker of the lost gains a +1 competence bonus
   // on Perception checks to notice magical traps..." — vendored level reads 2.
   "rogue:seeker-of-the-lost:arcana-breaker:2": 3,
@@ -2018,7 +2018,7 @@ export const SUPPLEMENTAL_ARCHETYPE_FEATURE_LEVEL: Record<string, number> = {
  * posture as every other vendored alternate trait (`collect.ts`'s doc
  * comment) applies here too, so this is not wired to any trait swap.
  */
-export const SUPPLEMENTAL_RACE_SPELL_RESISTANCE: Record<string, string> = {
+const SUPPLEMENTAL_RACE_SPELL_RESISTANCE: Record<string, string> = {
   Svirfneblin: "11 + @attributes.hd.total",
 };
 
@@ -2297,7 +2297,7 @@ export function applyArchetypeFeaturePairingSupplements(features: ArchetypeFeatu
  *   - Scorching Ray   — 1 + 1/4 levels beyond 3rd, max 3 (3 at CL 11).
  * The `max(1, …)` floor guards a below-minimum caster level from yielding 0.
  */
-export const SPELL_PROJECTILE_COUNTS: Record<string, string> = {
+const SPELL_PROJECTILE_COUNTS: Record<string, string> = {
   "Magic Missile": "min(5, max(1, 1 + floor((@cl - 1) / 2)))",
   "Scorching Ray": "min(3, max(1, 1 + floor((@cl - 3) / 4)))",
 };
@@ -2346,7 +2346,7 @@ export function applySpellProjectileSupplements(spells: Spell[]): void {
  *
  * Prophet of Kalistrade: PZO9249 p. 42. Red Mantis Assassin: PZO1138 p. 154.
  */
-export const PRESTIGE_SPELL_LISTS: Record<
+const PRESTIGE_SPELL_LISTS: Record<
   string,
   { schools: readonly string[]; added: Readonly<Record<string, number>> }
 > = {
@@ -3305,7 +3305,7 @@ const STUDENT_OF_WAR_FEATURES: ClassFeature[] = [
 ];
 
 /** Hand-authored `ClassFeature`s granted by the two chunk-1 prestige classes. */
-export const SUPPLEMENTAL_PRESTIGE_CLASS_FEATURES: ClassFeature[] = [
+const SUPPLEMENTAL_PRESTIGE_CLASS_FEATURES: ClassFeature[] = [
   ...ELDRITCH_KNIGHT_FEATURES,
   ...MYSTIC_THEURGE_FEATURES,
   ...ARCANE_ARCHER_FEATURES,
@@ -3919,7 +3919,7 @@ export function applyPrestigeClassSupplements(
  */
 const SKINWALKER_CHANGE_SHAPE_GATE: BuffGate = { effectTags: ["skinwalker:changeShape"] };
 
-export const SUPPLEMENTAL_RACIAL_TRAIT_CHANGES: Record<
+const SUPPLEMENTAL_RACIAL_TRAIT_CHANGES: Record<
   string,
   { name: string; keyword: string; changes: Change[] }
 > = {
@@ -4345,7 +4345,7 @@ export function applyRacialTraitChangesSupplements(traits: RacialTrait[]): void 
  * bundle tag). Same drift-guard posture as
  * `SUPPLEMENTAL_RACIAL_TRAIT_CHANGES`.
  */
-export const SUPPLEMENTAL_RACIAL_TRAIT_ALIASES: Record<
+const SUPPLEMENTAL_RACIAL_TRAIT_ALIASES: Record<
   string,
   { name: string; keyword: string; openChanges: Change[]; replacedTraitNames: string[] }
 > = {
@@ -4740,7 +4740,7 @@ export const SUPPLEMENTAL_ITEM_CHANGES: Record<string, Change[]> = {
  * activated, situational, or has no sheet surface at all (endure elements,
  * water walking) are not listed: display-only is the default, not a blocker.
  */
-export const ITEM_PROMOTION_BLOCKERS: Record<string, string> = {
+const ITEM_PROMOTION_BLOCKERS: Record<string, string> = {
   "Aegis of Recovery": "saves against continuing effects have no save category",
   "Headband of Deathless Devotion": "saves against recurring effects have no save category",
   "Goggles of Brilliant Light": "visual effects have no save category",

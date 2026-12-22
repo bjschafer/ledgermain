@@ -7,14 +7,7 @@
  * manifestation-state toggle unique to phantoms.
  */
 
-import {
-  buildRollData,
-  CONDITION_LADDERS,
-  derivePhantom,
-  EMOTIONAL_FOCI,
-  phantomAbilityIncreaseSlots,
-  type DerivedPhantom,
-} from "@pf1/engine";
+import { buildRollData, CONDITION_LADDERS, derivePhantom, type DerivedPhantom } from "@pf1/engine";
 import type { AbilityId, CharacterDoc, PhantomBuild, RefData } from "@pf1/schema";
 
 import { toggleConditionIn } from "./conditions.js";
@@ -204,5 +197,3 @@ export function derivePhantomSheet(
   const rollData = buildRollData(doc, refData);
   return derivePhantom(doc, rollData);
 }
-
-export { EMOTIONAL_FOCI, phantomAbilityIncreaseSlots };

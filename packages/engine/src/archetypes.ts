@@ -117,7 +117,7 @@ export { domainCasterLevel } from "./granted-features/shared.js";
  * `pf1e-archetypes` module's `kineticist:psychokinetcist`. Matching on the id
  * keeps this stable if the display name is ever corrected upstream.
  */
-export const PSYCHOKINETCIST_ARCHETYPE_ID = "kineticist:psychokinetcist";
+const PSYCHOKINETCIST_ARCHETYPE_ID = "kineticist:psychokinetcist";
 
 /**
  * Whether this build channels its kinetic power through the mind rather than

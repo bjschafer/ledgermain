@@ -424,7 +424,7 @@ export function searchIndex(
 }
 
 /** One step out of an empty search: a link that keeps the query and drops one constraint. */
-export interface SearchRelaxation {
+interface SearchRelaxation {
   /** What the link says; the view shows `count` beside it. */
   label: string;
   /** The filter the link opens. */
@@ -434,7 +434,7 @@ export interface SearchRelaxation {
 }
 
 /** A credible near name for a query nothing matched. */
-export interface SearchSuggestion {
+interface SearchSuggestion {
   name: string;
   filter: SearchFilter;
   count: number;

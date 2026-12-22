@@ -162,7 +162,7 @@ export function paperStyle(card: CardSize): Record<string, string> {
   };
 }
 
-export interface PlannedCard<E> {
+interface PlannedCard<E> {
   ref: PrintRef;
   entry: E;
 }

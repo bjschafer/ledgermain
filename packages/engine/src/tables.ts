@@ -269,7 +269,7 @@ export const SKILL_GROUPS: Record<string, readonly string[]> = {
  * character with 0 ranks in one of these skills cannot attempt the check.
  * All other skills in {@link SKILL_ABILITY} can be used untrained.
  */
-export const SKILL_TRAINED_ONLY: ReadonlySet<string> = new Set([
+const SKILL_TRAINED_ONLY: ReadonlySet<string> = new Set([
   "dev", // Disable Device
   "han", // Handle Animal
   "kar", // Knowledge (arcana)

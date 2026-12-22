@@ -363,10 +363,7 @@ export function setOracleChannelAlignment(
  * deliberately permissive spot in an otherwise RAW-exact mechanic. Every
  * other caster gets `[]` — the exception simply doesn't exist for them.
  */
-export function spontaneousConversionLines(
-  doc: CharacterDoc,
-  casterTag: string,
-): ChannelSpellLine[] {
+function spontaneousConversionLines(doc: CharacterDoc, casterTag: string): ChannelSpellLine[] {
   if (casterTag === "druid") return ["summonNature"];
   if (casterTag === "cleric") {
     const alignment = clericSpontaneousAlignment(doc);

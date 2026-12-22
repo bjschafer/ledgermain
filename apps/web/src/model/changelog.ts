@@ -69,7 +69,7 @@ export function hasUnseenEntries(latest: string | null, lastSeen: string | null)
 }
 
 /** The stored high-water mark, or `null` if none has been written. */
-export function readLastSeen(): string | null {
+function readLastSeen(): string | null {
   try {
     return localStorage.getItem(LAST_SEEN_KEY);
   } catch {

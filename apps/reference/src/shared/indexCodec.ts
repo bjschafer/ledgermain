@@ -62,7 +62,7 @@ export interface IndexEntry {
 /** A spellcasting class tag (`summonerUnchained`) and the level it casts a spell at. */
 export type ClassLevel = readonly [tag: string, level: number];
 
-export interface IndexMeta {
+interface IndexMeta {
   /** Foundry content core version, e.g. "13.351". */
   contentVersion: string;
   /** Pinned dataset version, e.g. "11.11+10b87c070c86". */

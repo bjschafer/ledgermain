@@ -49,7 +49,7 @@ import {
  * item stream. Priced in enhancement-bonus equivalents rather than gp, which is
  * why it can't be an {@link Item}.
  */
-export interface MagicItemAbility {
+interface MagicItemAbility {
   id: string;
   name: string;
   /** Which of weapon / armor / shield the ability can be applied to. */

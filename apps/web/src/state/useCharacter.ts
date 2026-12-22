@@ -90,7 +90,7 @@ function reconcileLoadedDoc(doc: CharacterDoc, refData: RefData): CharacterDoc {
   );
 }
 
-export type LoadStatus = "loading" | "ready" | "error";
+type LoadStatus = "loading" | "ready" | "error";
 
 export type ConflictResolution = "reload" | "overwrite" | "keep-both";
 

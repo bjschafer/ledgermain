@@ -574,7 +574,7 @@ export function setExtraFeatChoice(
  *    Flesh's Brazen/Golden/Silver/Steel) — see `options` below.
  *  - "energy": the shared 5-type vocabulary (`ENERGY_TYPES`).
  */
-export type FeatChoiceType = "skill" | "weapon" | "school" | "options" | "energy";
+type FeatChoiceType = "skill" | "weapon" | "school" | "options" | "energy";
 
 export interface FeatChoiceDescriptor {
   type: FeatChoiceType;

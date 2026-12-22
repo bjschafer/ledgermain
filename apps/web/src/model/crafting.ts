@@ -51,7 +51,7 @@ export interface ItemCreationFeatDef {
   featCasterLevel: number;
 }
 
-export const ITEM_CREATION_FEATS: readonly ItemCreationFeatDef[] = [
+const ITEM_CREATION_FEATS: readonly ItemCreationFeatDef[] = [
   { kind: "potion", featName: "Brew Potion", featCasterLevel: 3 },
   { kind: "scroll", featName: "Scribe Scroll", featCasterLevel: 1 },
   { kind: "wand", featName: "Craft Wand", featCasterLevel: 5 },

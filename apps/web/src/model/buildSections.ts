@@ -50,9 +50,9 @@ export function sectionStep(sectionId: string): string | undefined {
   return BUILD_SECTIONS.find((s) => s.id === sectionId)?.step;
 }
 
-export type BadgeTone = "gold" | "dim" | "warn";
+type BadgeTone = "gold" | "dim" | "warn";
 
-export interface Badge {
+interface Badge {
   count: number;
   tone: BadgeTone;
   title: string;

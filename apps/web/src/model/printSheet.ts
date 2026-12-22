@@ -48,7 +48,7 @@ import {
 } from "./spellcasting.js";
 import { weaponAttackSubLine, weaponManeuverLine } from "./weaponAttackDisplay.js";
 
-export interface PrintHeader {
+interface PrintHeader {
   name: string;
   raceName?: string;
   size?: string;
@@ -62,14 +62,14 @@ export interface PrintHeader {
   languages: string[];
 }
 
-export interface PrintAbility {
+interface PrintAbility {
   id: AbilityId;
   abbr: string;
   total: number;
   mod: string;
 }
 
-export interface PrintSave {
+interface PrintSave {
   label: string;
   total: string;
   /**
@@ -80,7 +80,7 @@ export interface PrintSave {
   conditionals: string[];
 }
 
-export interface PrintAttack {
+interface PrintAttack {
   name: string;
   attack: string;
   damage: string;
@@ -112,19 +112,19 @@ export interface PrintAttack {
   maneuvers?: string;
 }
 
-export interface PrintSkill {
+interface PrintSkill {
   name: string;
   total: string;
   classSkill: boolean;
 }
 
-export interface PrintFeat {
+interface PrintFeat {
   key: string;
   name: string;
   tags: string[];
 }
 
-export interface PrintClassFeature {
+interface PrintClassFeature {
   /**
    * 0 for an unleveled class-table alteration an archetype grants (a hex
    * chassis row, a patron, a proficiency swap) rather than something gained
@@ -141,7 +141,7 @@ export interface PrintClassFeature {
   abilityType?: string;
 }
 
-export interface PrintSpellLevel {
+interface PrintSpellLevel {
   level: number;
   isCantrip: boolean;
   slots: number;
@@ -149,7 +149,7 @@ export interface PrintSpellLevel {
   spells: { name: string; ready: boolean }[];
 }
 
-export interface PrintCaster {
+interface PrintCaster {
   classTag: string;
   className: string;
   casterLevel: number;
@@ -167,7 +167,7 @@ export interface PrintCaster {
   dcNotes?: string[];
 }
 
-export interface PrintResource {
+interface PrintResource {
   id: string;
   name: string;
   used: number;
@@ -176,7 +176,7 @@ export interface PrintResource {
   detail?: string;
 }
 
-export interface PrintDefenseEntry {
+interface PrintDefenseEntry {
   qualifier: string;
   total: number;
   /** DR only: reduces nonlethal damage and nothing else. */

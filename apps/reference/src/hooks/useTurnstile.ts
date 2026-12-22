@@ -48,7 +48,7 @@ function loadScript(): Promise<void> {
   return scriptPromise;
 }
 
-export type TurnstileStatus = "loading" | "ready" | "error";
+type TurnstileStatus = "loading" | "ready" | "error";
 
 export interface UseTurnstile {
   containerRef: RefObject<HTMLDivElement | null>;

@@ -111,7 +111,7 @@ export const KIND_INFO: Record<ClassOptionKind, KindInfo> = KINDS;
  * skald rage powers, cavalier and samurai orders, summoner eidolon subtypes).
  * Tags are stable ids from `classes.json`; the UI maps them to printed names.
  */
-export const KIND_CLASSES: Record<ClassOptionKind, readonly string[]> = {
+const KIND_CLASSES: Record<ClassOptionKind, readonly string[]> = {
   "cleric-domain": ["cleric", "inquisitor"],
   "cleric-subdomain": ["cleric"],
   "druid-domain": ["druid"],
@@ -195,7 +195,7 @@ export function optionMinimumLevel(
   return minimum;
 }
 
-export interface OptionLink {
+interface OptionLink {
   id: string;
   name: string;
 }
@@ -261,7 +261,7 @@ const PARENTHETICALS = /(?:\s*\([^)]*\))+$/;
 const GENERIC_SECTION_PAGES = 3;
 
 /** `1st level`. A level-0 power comes with the option, at 1st. */
-export function powerLevelLabel(level: number): string {
+function powerLevelLabel(level: number): string {
   const n = Math.max(1, level);
   const teen = n % 100 >= 11 && n % 100 <= 13;
   const suffix = teen ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");

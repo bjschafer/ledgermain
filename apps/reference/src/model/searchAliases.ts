@@ -1,7 +1,7 @@
 import type { CollectionId } from "../shared/collections.js";
 
 /** An entry an alias resolves to; `anchor` names a section inside a rules page. */
-export interface AliasTarget {
+interface AliasTarget {
   collection: CollectionId;
   id: string;
   anchor?: string;
@@ -20,14 +20,14 @@ export interface SearchAlias {
  * exact name and above every substring match. "DR" should reach Damage
  * Reduction, not Drag.
  */
-export const SHORTHAND_ALIAS_RANK = 0.5;
+const SHORTHAND_ALIAS_RANK = 0.5;
 
 /**
  * A related term sorts after names that start with the query and ahead of
  * mid-name substrings: "sneak" keeps the Sneak Attack entries first and puts
  * Stealth right after them, not at the bottom of the page.
  */
-export const RELATED_ALIAS_RANK = 1.5;
+const RELATED_ALIAS_RANK = 1.5;
 
 export const SEARCH_ALIASES: readonly SearchAlias[] = [
   {

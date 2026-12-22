@@ -153,7 +153,7 @@ export interface MediumSpiritPower {
 }
 
 /** One real, unconditional `Change` target the flat Spirit Bonus applies to. */
-export interface MediumSpiritBonusFlatTarget {
+interface MediumSpiritBonusFlatTarget {
   kind: "flat";
   /** A confirmed-applied `Change` target (see `targets.ts` `APPLIED_TARGETS`). */
   target: string;
@@ -165,7 +165,7 @@ export interface MediumSpiritBonusFlatTarget {
  * "<Ability>-based skill checks" bonus, since no group target like
  * `chaSkills` is actually consumed by `compute.ts` (see file doc comment).
  */
-export interface MediumSpiritBonusAbilitySkillsTarget {
+interface MediumSpiritBonusAbilitySkillsTarget {
   kind: "abilitySkills";
   ability: AbilityId;
 }

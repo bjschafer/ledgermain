@@ -552,4 +552,4 @@ export function deriveEidolonSheet(
   return deriveEidolon(doc, rollData, eidolonHasWeaponFinesse(doc, refData));
 }
 
-export { EIDOLON_BASE_FORMS, EIDOLON_EVOLUTIONS, eidolonSummonerLevel };
+export { eidolonSummonerLevel };

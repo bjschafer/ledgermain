@@ -19,7 +19,7 @@ import { referenceHref } from "./referenceSite.js";
 type Named = { name: string; sources?: SourceRef[] };
 
 /** `Strength Surge` -> `strength-surge`; the Reference generator's `slug`. */
-export function referenceSlug(value: string): string {
+function referenceSlug(value: string): string {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")

@@ -354,7 +354,7 @@ export function kineticistTalentBelowLevel(
 }
 
 /** One requirement check against a wild talent's RAW "Prerequisite" clause — see file doc comment. */
-export interface KineticistTalentPrereqCheck {
+interface KineticistTalentPrereqCheck {
   label: string;
   met: boolean;
 }

@@ -16,7 +16,7 @@ import type { CharacterDoc, RefData } from "@pf1/schema";
 import { featInstances, grantedFeats } from "./feats.js";
 import { referenceHref } from "./referenceSite.js";
 
-export type SummonSpellList = "sm" | "sna";
+type SummonSpellList = "sm" | "sna";
 
 export interface DetectedSummonSpell {
   list: SummonSpellList;

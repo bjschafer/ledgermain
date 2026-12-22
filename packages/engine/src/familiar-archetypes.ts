@@ -96,7 +96,7 @@ export interface FamiliarArchetypeSkillMod {
 }
 
 /** An extra attack line, resolved by `deriveFamiliar` at BAB + Dex + size. */
-export interface FamiliarArchetypeAttack {
+interface FamiliarArchetypeAttack {
   name: string;
   damageDice: string;
   note: string;
@@ -163,7 +163,7 @@ export interface FamiliarArchetype {
   apply: (ctx: FamiliarArchetypeContext) => FamiliarArchetypeGrant;
 }
 
-export interface FamiliarArchetypeBlockContext {
+interface FamiliarArchetypeBlockContext {
   speciesId: string;
   improved: boolean;
 }
