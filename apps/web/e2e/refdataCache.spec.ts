@@ -21,8 +21,21 @@ function trackCollectionRequests(page: Page): string[] {
 }
 
 async function sheetReady(page: Page): Promise<void> {
-  await page.goto("/");
   await expect(page.locator(".seal", { hasText: "Armor Class" })).toBeVisible({ timeout: 30_000 });
+}
+
+async function firstVisit(page: Page): Promise<void> {
+  await page.goto("/");
+  await sheetReady(page);
+}
+
+/**
+ * A reload, not a second `goto("/")`: the app has put its own `#/build` in the
+ * URL by now, and Firefox can abort a goto that races it.
+ */
+async function secondVisit(page: Page): Promise<void> {
+  await page.reload();
+  await sheetReady(page);
 }
 
 /**
@@ -60,18 +73,18 @@ function storedCollections(page: Page): Promise<number> {
 
 test("a second visit paints the sheet without refetching the data", async ({ page }) => {
   const cold = trackCollectionRequests(page);
-  await sheetReady(page);
+  await firstVisit(page);
   expect(cold.length).toBeGreaterThan(10);
   await expect.poll(() => storedCollections(page), { timeout: 30_000 }).toBe(cold.length);
 
   const warm = trackCollectionRequests(page);
-  await sheetReady(page);
+  await secondVisit(page);
   expect(warm).toEqual([]);
 });
 
 test("a moved hash invalidates just that collection", async ({ page }) => {
   const cold = trackCollectionRequests(page);
-  await sheetReady(page);
+  await firstVisit(page);
   const total = cold.length;
   await expect.poll(() => storedCollections(page), { timeout: 30_000 }).toBe(total);
 
@@ -83,7 +96,7 @@ test("a moved hash invalidates just that collection", async ({ page }) => {
   });
 
   const warm = trackCollectionRequests(page);
-  await sheetReady(page);
+  await secondVisit(page);
   expect(warm).toEqual(["races.json"]);
   // The superseded row is dropped rather than accumulating across bumps.
   await expect.poll(() => storedCollections(page), { timeout: 30_000 }).toBe(total);
