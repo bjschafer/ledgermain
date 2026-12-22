@@ -154,22 +154,26 @@ function auditSpellRows(): string[] {
     if (!visible(row)) continue;
     const name = row.querySelector(".prep-name")?.textContent?.trim() ?? "?";
     const rowBox = row.getBoundingClientRect();
-    const main = row.querySelector(":scope > .prep-row-main");
+    const main = row.querySelector(":scope > .prep-row-main, .cast-row-head > .prep-name-line");
     if (main && main.getBoundingClientRect().width < 120) {
       findings.push(
         `${name}: name column squeezed to ${Math.round(main.getBoundingClientRect().width)}px`,
       );
     }
     const meta = [
-      ...row.querySelectorAll(
-        ":scope > .prep-row-main .prep-name, .spell-chip, .spell-detail-summary",
-      ),
+      ...(main?.querySelectorAll(".prep-name") ?? []),
+      ...row.querySelectorAll(".spell-chip, .spell-detail-summary"),
     ].filter(visible);
     const controls = [...row.querySelectorAll("button, summary, .prep-atwill, .prep-have")]
       .filter(visible)
       // The name column's own controls and the menus that open as overlays
       // are not part of the action cluster.
-      .filter((c) => !c.closest(".prep-row-main, .buff-apply-list, .conversion-cast-list"));
+      .filter(
+        (c) =>
+          !c.closest(
+            ".prep-row-main, .cast-row-head > .prep-name-line, .buff-apply-list, .conversion-cast-list",
+          ),
+      );
     for (const c of controls) {
       const cb = c.getBoundingClientRect();
       const what = (c.getAttribute("aria-label") ?? c.textContent ?? "").trim();

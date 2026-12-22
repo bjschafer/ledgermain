@@ -25,8 +25,8 @@ import { setExpendedAt } from "../../../model/preparedSpells.js";
 import { spellKeyId, type SpellFamily, type SpellGroup } from "../../../model/spellRows.js";
 import { showToast } from "../../../state/toast.js";
 import type { BuilderProps } from "../../builder/types.js";
-import { SpellDetail } from "../../SpellDetail.js";
 import { PinButton } from "../PinToggle.js";
+import { CastRow } from "./CastRow.js";
 import {
   ApplyBuffButton,
   ConversionCastMenu,
@@ -170,14 +170,21 @@ function CastGroupRow({
 
   return (
     <>
-      <div
-        className={`prep-row${spentOnly && !atWill ? " is-expended" : ""}${nested ? " prep-variant" : ""}`}
-        role="group"
-        aria-label={nested ? `${headName ?? group.name}, ${mmNames}` : group.name}
-      >
-        <div className="prep-row-main">
-          <div className="prep-name-line">
-            <span className="prep-name">{label}</span>
+      <CastRow
+        className={`${spentOnly && !atWill ? "is-expended" : ""}${nested ? " prep-variant" : ""}`.trim()}
+        groupLabel={nested ? `${headName ?? group.name}, ${mmNames}` : group.name}
+        name={label}
+        spokenName={spokenName}
+        spell={spellData}
+        detail={{
+          spellLevel: effectiveLevel,
+          slotLevel: group.slotLevel,
+          abilityMod: env.abilityMod,
+          casterLevel: env.casterLevel,
+          metamagic: applied,
+        }}
+        tags={
+          <>
             {!atWill && (
               <PinButton
                 pinned={isPinned(env.doc, { kind: "spell", variant: group.variant })}
@@ -208,50 +215,10 @@ function CastGroupRow({
                 {nested ? `L${group.slotLevel} slot` : `${mmNames} · L${group.slotLevel} slot`}
               </span>
             )}
-          </div>
-          {spellData && (
-            <SpellDetail
-              spell={spellData}
-              spellLevel={effectiveLevel}
-              slotLevel={group.slotLevel}
-              abilityMod={env.abilityMod}
-              casterLevel={env.casterLevel}
-              metamagic={applied}
-            />
-          )}
-          {canArm && (
-            <FreeMetamagicOffers
-              plan={plan}
-              onToggleFree={(sourceId) => env.toggleArmed!(spellKeyId(group.variant), sourceId)}
-            />
-          )}
-        </div>
-        <div className="prep-controls">
-          {spellData && (
-            <ApplyBuffButton
-              spell={spellData}
-              refData={env.refData}
-              doc={env.doc}
-              update={env.update}
-              casterLevel={env.casterLevel}
-              spends={!atWill && !spentOnly}
-              onCast={(d) =>
-                atWill || nextReady === undefined ? d : castCopy(d, env, nextReady, plan)
-              }
-            />
-          )}
-          {!atWill && nextReady !== undefined && (
-            <ConversionCastMenu
-              spellName={spokenName}
-              doc={env.doc}
-              refData={env.refData}
-              update={env.update}
-              casterTag={env.casterTag}
-              index={nextReady}
-              maxLevel={first.baseLevel}
-            />
-          )}
-          {atWill ? (
+          </>
+        }
+        action={
+          atWill ? (
             <span className="prep-atwill">at will</span>
           ) : nextReady !== undefined ? (
             <CastButton
@@ -269,9 +236,44 @@ function CastGroupRow({
               confirming={confirming === nextSpent}
               setConfirming={(c) => setConfirming(c ? nextSpent! : null)}
             />
-          )}
-        </div>
-      </div>
+          )
+        }
+        extras={
+          <>
+            {spellData && (
+              <ApplyBuffButton
+                spell={spellData}
+                refData={env.refData}
+                doc={env.doc}
+                update={env.update}
+                casterLevel={env.casterLevel}
+                spends={!atWill && !spentOnly}
+                onCast={(d) =>
+                  atWill || nextReady === undefined ? d : castCopy(d, env, nextReady, plan)
+                }
+              />
+            )}
+            {!atWill && nextReady !== undefined && (
+              <ConversionCastMenu
+                spellName={spokenName}
+                doc={env.doc}
+                refData={env.refData}
+                update={env.update}
+                casterTag={env.casterTag}
+                index={nextReady}
+                maxLevel={first.baseLevel}
+              />
+            )}
+          </>
+        }
+      >
+        {canArm && (
+          <FreeMetamagicOffers
+            plan={plan}
+            onToggleFree={(sourceId) => env.toggleArmed!(spellKeyId(group.variant), sourceId)}
+          />
+        )}
+      </CastRow>
       {expanded && total > 1 && (
         <ol className="prep-copies" aria-label={`${group.name} copies`}>
           {group.rows.map((row, i) => {

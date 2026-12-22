@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import {
   NO_METAMAGIC_EFFECTS,
@@ -93,6 +93,9 @@ function damageLabel(part: { text: string; types: string[]; count?: number }): s
  * chip silently folds the matching school bonus in (the details Save row
  * names the source), and the details SR row's check folds in any CL-check
  * bonus, naming its source.
+ *
+ * A row with its own way to open the details passes `expanded` and gets no
+ * "details" line. `aside` puts the row's secondary actions beside the strip.
  */
 export function SpellDetail({
   spell,
@@ -102,6 +105,8 @@ export function SpellDetail({
   slotLevel,
   metamagic,
   castTime,
+  expanded,
+  aside,
 }: {
   spell: Spell;
   spellLevel: number;
@@ -110,6 +115,8 @@ export function SpellDetail({
   slotLevel?: number;
   metamagic?: AppliedMetamagic[];
   castTime?: CastTimeMetamagic;
+  expanded?: boolean;
+  aside?: ReactNode;
 }) {
   const { spellDCs, clChecks, summonFeats } = useSpellBonuses();
   const save = spellSave(spell);
@@ -149,65 +156,80 @@ export function SpellDetail({
   // the page and made opening the manager take seconds.
   const [open, setOpen] = useState(false);
 
+  const strip = hasStrip ? (
+    <div className="spell-strip">
+      {castingTime && (
+        <span className="spell-chip" title={castingTime.note ?? undefined}>
+          {castingTime.text}
+        </span>
+      )}
+      {range && <span className="spell-chip">{range}</span>}
+      {dc !== null && (
+        <span className="spell-chip is-save" title={save!.description}>
+          {saveLabel} DC {dc}
+        </span>
+      )}
+      {damage.map((d, i) => (
+        <span key={i} className="spell-chip is-damage">
+          {damageLabel(d)}
+        </span>
+      ))}
+      {fx.riders.map((r) => (
+        <span key={r.short} className="spell-chip is-rider" title={r.full}>
+          {r.short}
+        </span>
+      ))}
+      {summonLink && (
+        <a
+          className="spell-chip is-link"
+          href={summonLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open the reference site's summoning helper for this spell, with your feats and caster level preselected (opens in a new tab)"
+        >
+          Summon helper
+        </a>
+      )}
+    </div>
+  ) : null;
+
+  const showBody = expanded ?? open;
+  const body = showBody ? (
+    <SpellDetailBody
+      spell={spell}
+      spellLevel={spellLevel}
+      casterLevel={casterLevel}
+      castingTime={castingTime}
+      range={range}
+      damage={damage}
+      dc={dc}
+      dcDetail={dcAdjust.detail}
+      save={save}
+      slotLevel={slotLevel}
+      metamagic={applied}
+      fx={fx}
+      clChecks={clChecks}
+    />
+  ) : null;
+
   return (
     <>
-      {hasStrip && (
-        <div className="spell-strip">
-          {castingTime && (
-            <span className="spell-chip" title={castingTime.note ?? undefined}>
-              {castingTime.text}
-            </span>
-          )}
-          {range && <span className="spell-chip">{range}</span>}
-          {dc !== null && (
-            <span className="spell-chip is-save" title={save!.description}>
-              {saveLabel} DC {dc}
-            </span>
-          )}
-          {damage.map((d, i) => (
-            <span key={i} className="spell-chip is-damage">
-              {damageLabel(d)}
-            </span>
-          ))}
-          {fx.riders.map((r) => (
-            <span key={r.short} className="spell-chip is-rider" title={r.full}>
-              {r.short}
-            </span>
-          ))}
-          {summonLink && (
-            <a
-              className="spell-chip is-link"
-              href={summonLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Open the reference site's summoning helper for this spell, with your feats and caster level preselected (opens in a new tab)"
-            >
-              Summon helper
-            </a>
-          )}
+      {aside ? (
+        <div className="spell-strip-line">
+          {strip}
+          {aside}
         </div>
+      ) : (
+        strip
       )}
-
-      <details className="spell-detail" onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary className="spell-detail-summary">details</summary>
-        {open && (
-          <SpellDetailBody
-            spell={spell}
-            spellLevel={spellLevel}
-            casterLevel={casterLevel}
-            castingTime={castingTime}
-            range={range}
-            damage={damage}
-            dc={dc}
-            dcDetail={dcAdjust.detail}
-            save={save}
-            slotLevel={slotLevel}
-            metamagic={applied}
-            fx={fx}
-            clChecks={clChecks}
-          />
-        )}
-      </details>
+      {expanded === undefined ? (
+        <details className="spell-detail" onToggle={(e) => setOpen(e.currentTarget.open)}>
+          <summary className="spell-detail-summary">details</summary>
+          {body}
+        </details>
+      ) : (
+        body
+      )}
     </>
   );
 }

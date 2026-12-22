@@ -59,6 +59,7 @@ import { Explainer } from "../../Explainer.js";
 import { TipButton } from "../../InfoTip.js";
 import { SparklesIcon } from "../../icons.js";
 import { SpellDetail } from "../../SpellDetail.js";
+import { CastRow } from "./CastRow.js";
 import { PrepRecipes } from "./PrepRecipes.js";
 import {
   CantripsLine,
@@ -356,20 +357,13 @@ export function HybridView({
             >
               <div className="prep-rows">
                 {shownCantrips.map((r) => (
-                  <div key={r.index} className="prep-row">
-                    <div className="prep-row-main">
-                      <span className="prep-name">{r.name}</span>
-                      {refData.spells[r.spellId] && (
-                        <SpellDetail
-                          spell={refData.spells[r.spellId]!}
-                          spellLevel={0}
-                          abilityMod={abilityMod}
-                          casterLevel={casterLevel}
-                        />
-                      )}
-                    </div>
-                    <span className="prep-atwill">at will</span>
-                  </div>
+                  <CastRow
+                    key={r.index}
+                    name={r.name}
+                    spell={refData.spells[r.spellId]}
+                    detail={{ spellLevel: 0, abilityMod, casterLevel }}
+                    action={<span className="prep-atwill">at will</span>}
+                  />
                 ))}
               </div>
             </CantripsLine>
@@ -455,47 +449,19 @@ export function HybridView({
                         const castRemaining = castStatusByLevel.get(castLevel)?.remaining ?? 0;
                         const castExhausted = castRemaining <= 0;
                         return (
-                          <div key={sp.id} className="prep-row">
-                            <div className="prep-row-main">
-                              <span className="prep-name">{sp.name}</span>
-                              {spellData && (
-                                <SpellDetail
-                                  spell={spellData}
-                                  spellLevel={effectiveLevel}
-                                  slotLevel={castLevel}
-                                  abilityMod={abilityMod}
-                                  casterLevel={casterLevel}
-                                  metamagic={applied}
-                                  castTime={{ waived: freePlan.castingTimeWaived }}
-                                />
-                              )}
-                              <MetamagicControl
-                                chips={metamagicChips(owned, grantedSlugs, [])}
-                                applied={applied}
-                                baseLevel={level}
-                                maxSlotLevel={maxSlotLevel}
-                                discount={discount}
-                                plan={freePlan}
-                                onToggleFree={(sourceId) => {
-                                  const key = `${sp.id}:${sourceId}`;
-                                  setFreeArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
-                                }}
-                                onToggle={(slug) => toggleCastMM(sp.id, slug)}
-                                onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
-                              />
-                            </div>
-                            <div className="prep-controls">
-                              {spellData && (
-                                <ApplyBuffButton
-                                  spell={spellData}
-                                  refData={refData}
-                                  doc={doc}
-                                  update={update}
-                                  casterLevel={casterLevel}
-                                  castExhausted={castExhausted}
-                                  onCast={(d) => castSlot(d, castLevel, freePlan)}
-                                />
-                              )}
+                          <CastRow
+                            key={sp.id}
+                            name={sp.name}
+                            spell={spellData}
+                            detail={{
+                              spellLevel: effectiveLevel,
+                              slotLevel: castLevel,
+                              abilityMod,
+                              casterLevel,
+                              metamagic: applied,
+                              castTime: { waived: freePlan.castingTimeWaived },
+                            }}
+                            action={
                               <TipButton
                                 aria-label={`Cast ${sp.name}`}
                                 className="pick-btn remove prep-cast"
@@ -517,8 +483,36 @@ export function HybridView({
                               >
                                 Cast
                               </TipButton>
-                            </div>
-                          </div>
+                            }
+                            extras={
+                              spellData && (
+                                <ApplyBuffButton
+                                  spell={spellData}
+                                  refData={refData}
+                                  doc={doc}
+                                  update={update}
+                                  casterLevel={casterLevel}
+                                  castExhausted={castExhausted}
+                                  onCast={(d) => castSlot(d, castLevel, freePlan)}
+                                />
+                              )
+                            }
+                          >
+                            <MetamagicControl
+                              chips={metamagicChips(owned, grantedSlugs, [])}
+                              applied={applied}
+                              baseLevel={level}
+                              maxSlotLevel={maxSlotLevel}
+                              discount={discount}
+                              plan={freePlan}
+                              onToggleFree={(sourceId) => {
+                                const key = `${sp.id}:${sourceId}`;
+                                setFreeArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
+                              }}
+                              onToggle={(slug) => toggleCastMM(sp.id, slug)}
+                              onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
+                            />
+                          </CastRow>
                         );
                       })}
                     </div>

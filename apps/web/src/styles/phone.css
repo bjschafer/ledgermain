@@ -51,10 +51,32 @@
     min-height: var(--tap-min);
   }
 
-  .spell-jump,
-  .prep-ready-count {
+  .spell-jump {
     min-height: var(--tap-min);
     padding-inline: 12px;
+  }
+
+  /* Drawn shorter than a tap target so it doesn't add a full line of height to
+     its row; the overlay makes up the difference. */
+  .prep-ready-count {
+    position: relative;
+    min-height: 32px;
+    padding-inline: 10px;
+  }
+
+  .prep-ready-count::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .cast-row .spell-strip {
+    gap: 3px 4px;
+  }
+
+  .cast-row .spell-chip {
+    padding-inline: 5px;
+    font-size: 0.75rem;
   }
 
   .chip,

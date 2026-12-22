@@ -545,8 +545,86 @@
   text-decoration: line-through;
 }
 
+/* A castable spell (CastRow.tsx): name and main action, then the facts with the
+   other actions beside them. */
+.prep-row.cast-row {
+  flex-flow: column nowrap;
+  align-items: stretch;
+}
+
+.cast-row-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cast-row-head .prep-name-line {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+}
+
+.cast-row-head > :last-child {
+  flex: none;
+}
+
+.prep-row .cast-row-name {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.prep-row .cast-row-name::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  font-size: 0.8em;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.prep-row .cast-row-name[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.prep-row .cast-row-name:hover {
+  color: var(--gold-2);
+}
+
+/* A block, so an opened spell's details keep their own column layout. */
+.cast-row-facts {
+  min-width: 0;
+}
+
+.spell-strip-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+/* Chips stay whole here, so the strip's basis is its widest one: the actions take
+   their own line before a chip would have to break. */
+.spell-strip-line > .spell-strip {
+  flex: 1 1 min-content;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.spell-strip-line .spell-chip {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
 /* The controls after a row's name column: one unit, so a wrapped row moves
    them together and keeps them against the right edge. */
+.prep-controls:empty {
+  display: none;
+}
+
 .prep-controls {
   display: flex;
   flex-wrap: wrap;

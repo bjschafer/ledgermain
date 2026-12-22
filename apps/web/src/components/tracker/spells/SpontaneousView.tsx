@@ -53,7 +53,7 @@ import { Panel } from "../../builder/Panel.js";
 import type { BuilderProps } from "../../builder/types.js";
 import { TipButton } from "../../InfoTip.js";
 import { SparklesIcon } from "../../icons.js";
-import { SpellDetail } from "../../SpellDetail.js";
+import { CastRow } from "./CastRow.js";
 import {
   CantripsLine,
   nameMatches,
@@ -264,25 +264,15 @@ export function SpontaneousView({
           onToggle={() => setCantripsOpen((v) => !v)}
         >
           <div className="prep-rows">
-            {shownCantrips.map((c) => {
-              const spellData = refData.spells[c.id];
-              return (
-                <div key={c.id} className="prep-row">
-                  <div className="prep-row-main">
-                    <span className="prep-name">{c.name}</span>
-                    {spellData && (
-                      <SpellDetail
-                        spell={spellData}
-                        spellLevel={0}
-                        abilityMod={abilityMod}
-                        casterLevel={casterLevel}
-                      />
-                    )}
-                  </div>
-                  <span className="prep-atwill">at will</span>
-                </div>
-              );
-            })}
+            {shownCantrips.map((c) => (
+              <CastRow
+                key={c.id}
+                name={c.name}
+                spell={refData.spells[c.id]}
+                detail={{ spellLevel: 0, abilityMod, casterLevel }}
+                action={<span className="prep-atwill">at will</span>}
+              />
+            ))}
           </div>
         </CantripsLine>
       )}
@@ -384,55 +374,29 @@ export function SpontaneousView({
                         freePlan,
                       );
                     return (
-                      <div key={sp.id} className="prep-row">
-                        <div className="prep-row-main">
-                          <span className="prep-name">{sp.name}</span>
-                          {sp.undercastOf && (
+                      <CastRow
+                        key={sp.id}
+                        name={sp.name}
+                        spell={spellData}
+                        detail={{
+                          spellLevel: effectiveLevel,
+                          slotLevel: castLevel,
+                          abilityMod,
+                          casterLevel,
+                          metamagic: applied,
+                          castTime: { waived: freePlan.castingTimeWaived },
+                        }}
+                        tags={
+                          sp.undercastOf && (
                             <span
                               className="tag-mystery"
                               title={`Undercast from your known ${sp.undercastOf}`}
                             >
                               undercast
                             </span>
-                          )}
-                          {spellData && (
-                            <SpellDetail
-                              spell={spellData}
-                              spellLevel={effectiveLevel}
-                              slotLevel={castLevel}
-                              abilityMod={abilityMod}
-                              casterLevel={casterLevel}
-                              metamagic={applied}
-                              castTime={{ waived: freePlan.castingTimeWaived }}
-                            />
-                          )}
-                          <MetamagicControl
-                            chips={metamagicChips(owned, grantedSlugs, [])}
-                            applied={applied}
-                            baseLevel={level}
-                            maxSlotLevel={maxSlotLevel}
-                            discount={discount}
-                            plan={freePlan}
-                            onToggleFree={(sourceId) => {
-                              const key = `${sp.id}:${sourceId}`;
-                              setFreeArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
-                            }}
-                            onToggle={(slug) => toggleCastMM(sp.id, slug)}
-                            onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
-                          />
-                        </div>
-                        <div className="prep-controls">
-                          {spellData && (
-                            <ApplyBuffButton
-                              spell={spellData}
-                              refData={refData}
-                              doc={doc}
-                              update={update}
-                              casterLevel={casterLevel}
-                              castExhausted={castExhausted}
-                              onCast={castSpend}
-                            />
-                          )}
+                          )
+                        }
+                        action={
                           <TipButton
                             aria-label={`Cast ${sp.name}`}
                             className="pick-btn remove prep-cast"
@@ -454,8 +418,36 @@ export function SpontaneousView({
                           >
                             Cast
                           </TipButton>
-                        </div>
-                      </div>
+                        }
+                        extras={
+                          spellData && (
+                            <ApplyBuffButton
+                              spell={spellData}
+                              refData={refData}
+                              doc={doc}
+                              update={update}
+                              casterLevel={casterLevel}
+                              castExhausted={castExhausted}
+                              onCast={castSpend}
+                            />
+                          )
+                        }
+                      >
+                        <MetamagicControl
+                          chips={metamagicChips(owned, grantedSlugs, [])}
+                          applied={applied}
+                          baseLevel={level}
+                          maxSlotLevel={maxSlotLevel}
+                          discount={discount}
+                          plan={freePlan}
+                          onToggleFree={(sourceId) => {
+                            const key = `${sp.id}:${sourceId}`;
+                            setFreeArmed((prev) => ({ ...prev, [key]: prev[key] !== true }));
+                          }}
+                          onToggle={(slug) => toggleCastMM(sp.id, slug)}
+                          onSetLevels={(slug, n) => setCastMMLevels(sp.id, slug, n)}
+                        />
+                      </CastRow>
                     );
                   })}
                 </div>
