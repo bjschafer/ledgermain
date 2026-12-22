@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { expect, type Page, test } from "@playwright/test";
 
 /**
@@ -129,6 +131,42 @@ test("a blank build reviews the missing race and class, and each Go lands on its
 
   await goEntry(page, "No race chosen");
   await expect(page.locator("#section-race")).toBeVisible();
+
+  expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
+  expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+});
+
+test("with two caster classes, Go opens the Spells section on the class the entry names", async ({
+  page,
+}) => {
+  const { consoleErrors, pageErrors } = guard(page);
+  await page.goto("/#/settings");
+  const sample = JSON.parse(
+    readFileSync(new URL("../src/data/sample-character.json", import.meta.url), "utf8"),
+  );
+  const classes = [...sample.identity.classes, { tag: "sorcerer", level: 1 }];
+  await page.locator("#settings-export-import input[type=file]").setInputFiles({
+    name: "two-casters.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ ...sample, id: "two-casters", identity: { ...sample.identity, classes } }),
+    ),
+  });
+  await expect(page.locator(".char-switcher-trigger")).toContainText("Kordrek Ironvein");
+  await page.getByRole("tab", { name: /^Build/ }).click();
+
+  const switcher = page.getByRole("tablist", { name: "Caster class" });
+  const cleric = switcher.getByRole("tab", { name: /^Cleric/ });
+  const sorcerer = switcher.getByRole("tab", { name: /^Sorcerer/ });
+  await expect(cleric).toHaveAttribute("aria-selected", "true");
+  await goEntry(page, "Spells known unchosen");
+  await expect(sorcerer).toHaveAttribute("aria-selected", "true");
+
+  // The same entry works again after the player has switched back by hand.
+  await cleric.click();
+  await expect(cleric).toHaveAttribute("aria-selected", "true");
+  await goEntry(page, "Spells known unchosen");
+  await expect(sorcerer).toHaveAttribute("aria-selected", "true");
 
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
