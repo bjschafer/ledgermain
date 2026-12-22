@@ -1066,7 +1066,6 @@ export {
 } from "./archetype-tier-replacements.js";
 export {
   ARCHETYPE_FEATURE_EFFECTS_EXTRACTED,
-  ARCHETYPE_FEATURE_CLASSIFICATION,
   // Per-class slices, re-exported directly for callers that want one class's
   // table without importing the merged aggregator (e.g. fixture tests
   // spot-checking a single class) — consistently exported for every class in

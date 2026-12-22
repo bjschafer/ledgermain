@@ -37,7 +37,7 @@ import { loadRefData } from "../packages/data-pipeline/src/index.js";
 import { mergedAlchemistDiscoveryCatalog } from "../packages/engine/src/alchemist-discoveries.js";
 import { mergedArcanistExploitCatalog } from "../packages/engine/src/arcanist-exploits.js";
 import { resolveArchetypeFeatureEffect } from "../packages/engine/src/archetype-effects-resolve.js";
-import { ARCHETYPE_FEATURE_CLASSIFICATION } from "../packages/engine/src/archetype-extracted/index.js";
+import { ARCHETYPE_FEATURE_CLASSIFICATION } from "../packages/engine/src/archetype-extracted/classification.js";
 import { mergedSorcererBloodlineCatalog } from "../packages/engine/src/bloodlines.js";
 import { mergedBloodragerBloodlineCatalog } from "../packages/engine/src/bloodrager-bloodlines.js";
 import { BUFF_CHANGE_PATCHES, BUFF_PROSE_RULINGS } from "../packages/engine/src/buff-effects.js";

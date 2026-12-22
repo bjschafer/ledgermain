@@ -3,8 +3,8 @@ import { describe, expect, it } from "bun:test";
 import type { CharacterDoc } from "@pf1/schema";
 import { loadRefData } from "@pf1/data-pipeline";
 
+import { ARCHETYPE_FEATURE_CLASSIFICATION } from "../src/archetype-extracted/classification.js";
 import {
-  ARCHETYPE_FEATURE_CLASSIFICATION,
   SORCERER_ARCHETYPE_EFFECTS_EXTRACTED,
   compute,
   resolveArchetypeFeatureEffect,
