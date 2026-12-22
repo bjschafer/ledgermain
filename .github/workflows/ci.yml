@@ -38,13 +38,8 @@ jobs:
       - name: Format check
         run: bun run fmt:check
 
-      # Reports unused exports and dependencies. Non-blocking on purpose: the
-      # baseline is 130 findings, mostly exports written once by extraction
-      # agents, and nobody should be forced to triage them to land a fix. Drop
-      # continue-on-error once the report reads clean.
-      - name: Dead code report (knip)
+      - name: Unused code (knip)
         run: bun run knip
-        continue-on-error: true
 
       # Covers engine/data-pipeline/web (bun test) and apps/api (vitest +
       # Workers pool) via the root --filter '*' fan-out.
@@ -57,7 +52,7 @@ jobs:
           TMPDIR: /dev/shm
 
   e2e:
-    name: E2E (Playwright ${{ matrix.shard }}/${{ strategy.job-total }})
+    name: E2E (sheet, Playwright ${{ matrix.shard }}/${{ strategy.job-total }})
     # Pin the browser ABI; ubuntu-latest can move ahead of the cached WebKit build.
     runs-on: ubuntu-24.04
     # A cold browser cache can take longer than the tests on a shard.
@@ -126,10 +121,57 @@ jobs:
           path: apps/web/playwright-report/
           retention-days: 7
 
-  # Production waits for Checks and every shard of the E2E matrix.
+  e2e-reference:
+    name: E2E (Reference)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Resolve Playwright version
+        id: playwright
+        run: |
+          echo "version=$(node -p "require('./apps/reference/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      # Shares the sheet job's cache. A miss installs the same three browsers,
+      # so whichever job saves the entry first leaves it complete for both.
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-ubuntu-24.04-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install Playwright browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: apps/reference/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: apps/reference/node_modules/.bin/playwright install-deps chromium firefox
+
+      - name: Run e2e tests
+        run: bun run e2e:ref -- --workers=2
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ github.run_attempt }}-reference
+          path: apps/reference/playwright-report/
+          retention-days: 7
+
+  # Production waits for Checks, every shard of the sheet's E2E, and Reference's.
   deploy:
     name: Deploy (Workers)
-    needs: [checks, e2e]
+    needs: [checks, e2e, e2e-reference]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15

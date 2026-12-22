@@ -12,6 +12,10 @@ Toolchain is **bun**, not npm/npx.
 **Don't run `bunx playwright test`** — see the two-instances gotcha below. Use
 the package scripts, or `apps/web/node_modules/.bin/playwright` directly.
 
+The reference site has its own small suite in `apps/reference/e2e`, run from the
+root with `bun run e2e:ref` (port `LM_REF_PORT`, default 5174). Everything below
+about `bunx`, ports and browser installs applies to it too.
+
 ## First run in a new checkout or worktree
 
 Playwright browsers are cached globally (`~/.cache/ms-playwright` on Linux,

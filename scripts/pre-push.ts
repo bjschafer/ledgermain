@@ -3,14 +3,17 @@
  * Git pre-push hook body (installed by `bun install` via `.githooks/`).
  *
  * CI deploys `main` only when it passes, so a red push blocks every deploy
- * until it's fixed. The commits being pushed must pass the same gates CI
- * runs, checked out into a throwaway worktree first: the working tree may hold
- * unstaged edits or another agent's work, and a green run there says nothing
- * about what was committed.
+ * until it's fixed. The commits being pushed to `main` must pass the same gates
+ * CI runs, checked out into a throwaway worktree first: the working tree may
+ * hold unstaged edits or another agent's work, and a green run there says
+ * nothing about what was committed.
+ *
+ * Any other push goes straight through, a fork's own `main` included: CI runs
+ * the same gates on the pull request, and nothing deploys from it.
  *
  * Escape hatches, for the one push that has to land anyway:
  * - LM_PUSH_ON_RED=1: push to a `main` whose latest CI run failed (the fix).
- * - LM_PREPUSH_PORT: dev-server port for the e2e run (default 5190).
+ * - LM_PREPUSH_PORT: dev-server port for the e2e runs (default 5190).
  */
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,13 +22,15 @@ import { $ } from "bun";
 
 const ZERO_SHA = /^0+$/;
 
-// e2e only covers the sheet, which builds on every shared package.
-const E2E_PATHS = [
-  /^apps\/web\//,
-  /^packages\//,
-  /^package\.json$/,
-  /^bun\.lock$/,
-  /^\.bun-version$/,
+/** The repository whose `main` deploys, by any remote URL form. */
+const UPSTREAM = /[:/]bjschafer\/ledgermain(\.git)?\/?$/;
+
+// Both front ends build on every shared package.
+const SHARED_PATHS = [/^packages\//, /^package\.json$/, /^bun\.lock$/, /^\.bun-version$/];
+
+const E2E_SUITES = [
+  { script: "e2e", portVar: "LM_WEB_PORT", paths: [/^apps\/web\//, ...SHARED_PATHS] },
+  { script: "e2e:ref", portVar: "LM_REF_PORT", paths: [/^apps\/reference\//, ...SHARED_PATHS] },
 ];
 
 interface PushedRef {
@@ -83,9 +88,14 @@ async function run(cwd: string, label: string, cmd: string[], env: Record<string
   if ((await proc.exited) !== 0) throw new Error(`${label} failed`);
 }
 
-const refs = parsePushedRefs(await Bun.stdin.text());
+// Git passes the remote's name and URL as arguments.
+const remoteUrl = process.argv[3] ?? "";
+const refs = parsePushedRefs(await Bun.stdin.text()).filter(
+  (ref) => ref.remoteRef === "refs/heads/main" && UPSTREAM.test(remoteUrl),
+);
+if (refs.length === 0) process.exit(0);
 
-if (process.env.LM_PUSH_ON_RED !== "1" && refs.some((ref) => ref.remoteRef === "refs/heads/main")) {
+if (process.env.LM_PUSH_ON_RED !== "1") {
   const red = await mainIsRed();
   if (red) {
     console.error(
@@ -109,8 +119,8 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 
 for (const sha of new Set(refs.map((ref) => ref.localSha))) {
   const paths = await Promise.all(refs.filter((ref) => ref.localSha === sha).map(changedPaths));
-  const needsE2e = paths.some(
-    (p) => p === null || p.some((path) => E2E_PATHS.some((re) => re.test(path))),
+  const suites = E2E_SUITES.filter((suite) =>
+    paths.some((p) => p === null || p.some((path) => suite.paths.some((re) => re.test(path)))),
   );
 
   const dir = mkdtempSync(join(tmpdir(), "lm-prepush-"));
@@ -121,16 +131,18 @@ for (const sha of new Set(refs.map((ref) => ref.localSha))) {
     await run(dir, "typecheck", ["bun", "run", "typecheck"]);
     await run(dir, "lint", ["bun", "run", "lint"]);
     await run(dir, "fmt:check", ["bun", "run", "fmt:check"]);
+    await run(dir, "knip", ["bun", "run", "knip"]);
     await run(dir, "unit tests", ["bun", "run", "test"]);
-    if (needsE2e) {
+    for (const { script, portVar } of suites) {
       // CI=1 so Playwright boots a server from this worktree instead of reusing
       // whatever already listens on the port.
-      await run(dir, "e2e", ["bun", "run", "e2e"], {
+      await run(dir, script, ["bun", "run", script], {
         CI: "1",
-        LM_WEB_PORT: process.env.LM_PREPUSH_PORT ?? "5190",
+        [portVar]: process.env.LM_PREPUSH_PORT ?? "5190",
       });
-    } else {
-      console.log("[pre-push] e2e skipped: nothing under apps/web or packages changed");
+    }
+    if (suites.length === 0) {
+      console.log("[pre-push] e2e skipped: no front end or shared package changed");
     }
   } catch (err) {
     console.error(`[pre-push] ${(err as Error).message} for ${sha.slice(0, 8)}; push refused.`);

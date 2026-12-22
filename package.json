@@ -22,6 +22,7 @@
     "fmt:check": "oxfmt . --check",
     "knip": "knip-bun --no-progress",
     "e2e": "bun run --filter @pf1/web e2e",
+    "e2e:ref": "bun run --filter @pf1/reference e2e",
     "e2e:install": "bun run --filter @pf1/web e2e:install",
     "e2e:webkit": "bun run --filter @pf1/web e2e:webkit",
     "screenshots": "bun run --filter @pf1/web screenshots",
@@ -29,8 +30,7 @@
     "data:build": "bun run --filter @pf1/data-pipeline generate",
     "data:bump": "bun scripts/refdata-bump.ts",
     "coverage:mech": "bun scripts/mech-coverage.ts",
-    "feedback:pull": "bun scripts/feedback-pull.ts",
-    "deploy": "bun run build && bun run --filter @pf1/web deploy"
+    "feedback:pull": "bun scripts/feedback-pull.ts"
   },
   "devDependencies": {
     "knip": "^6.34.0",

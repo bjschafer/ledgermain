@@ -12,14 +12,16 @@ conventions that aren't obvious from the code. Orientation reading order:
 
 ## Setup
 
-The toolchain is [Bun](https://bun.sh) `1.3+` with workspaces; nothing else to
-install.
+The toolchain is [Bun](https://bun.sh) `1.3+` with workspaces.
 
 ```bash
 bun install
 bun run dev          # http://localhost:5173 (copies reference data, then starts Vite)
 bun run dev:ref      # http://localhost:5174 the companion quick-reference site
 ```
+
+Playwright's browsers are a separate download, needed only to run the browser
+tests yourself: `bun run e2e:install`.
 
 ## The gates
 
@@ -29,19 +31,26 @@ CI runs all of these on every push and PR; they must stay green.
 bun run typecheck    # tsc --noEmit across all packages — the primary gate
 bun run lint         # oxlint (errors block; warnings tolerated — don't add new ones)
 bun run fmt:check    # oxfmt --check
-bun run test         # unit tests (engine + data-pipeline + web + api)
-bun run e2e          # Playwright (Chromium); boots its own dev server
+bun run knip         # unused exports and dependencies
+bun run test         # unit tests (engine + data-pipeline + web + reference + api)
+bun run e2e          # Playwright on the sheet: Chromium, Firefox, a WebKit layout check
+bun run e2e:ref      # Playwright on the reference site: Chromium and Firefox
 ```
 
 Run `bun run fmt` before committing. If you disagree with a formatting result,
 change your code; don't fight the tool or hand-format around it.
 `bun run lint:fix` auto-fixes the safe lint rules.
 
-`bun install` points git at `.githooks/`, whose pre-push hook runs every gate
-above (e2e only when `apps/web` or `packages/` changed) against the commits
-being pushed, in a throwaway worktree, and refuses the push if any fail. It
-also refuses to push onto a `main` whose latest CI run is red; set
-`LM_PUSH_ON_RED=1` for the push that fixes it.
+Both e2e suites boot their own dev server. WebKit needs system libraries that
+Playwright can only install on Debian and Ubuntu; elsewhere its check is skipped
+with a notice, and CI covers it.
+
+`bun install` points git at `.githooks/`. The pre-push hook there does nothing
+for a branch or a fork: open the PR and CI runs the gates. A push to this
+repository's `main` runs every gate (each e2e suite only when something it
+covers changed) against the commits being pushed, in a throwaway worktree, and
+is refused if any fail. It's also refused onto a `main` whose latest CI run is
+red; set `LM_PUSH_ON_RED=1` for the push that fixes it.
 
 One wrinkle in `bun run test`: everything runs on `bun test` except `apps/api`,
 whose Worker routes need a real Workers runtime
@@ -54,7 +63,7 @@ There is no deploy command. All three Workers -- `apps/web`
 (ledgermain.app), `apps/api` (api.ledgermain.app), and
 `apps/reference` (ref.ledgermain.app) -- deploy from the `deploy` job in
 `.github/workflows/ci.yml`, which runs only on a push to `main` and only after
-the Checks and E2E jobs pass. A red run deploys nothing. When runs finish out
+the Checks and both E2E jobs pass. A red run deploys nothing. When runs finish out
 of order, only the commit still at `main`'s tip deploys. Don't run
 `wrangler deploy` by hand.
 

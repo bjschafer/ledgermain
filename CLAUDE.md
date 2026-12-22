@@ -15,8 +15,10 @@ bun run lint         # oxlint across the workspace (must stay green; warnings to
 bun run lint:fix     # oxlint --fix (auto-fixes safe rules)
 bun run fmt          # oxfmt across the workspace
 bun run fmt:check    # oxfmt --check (CI-shaped gate)
-bun run test         # all unit tests (engine + data-pipeline + web)
-bun run e2e          # Playwright (Chromium); boots its own dev server
+bun run knip         # unused exports and dependencies (must stay clean)
+bun run test         # all unit tests (engine + data-pipeline + web + reference + api)
+bun run e2e          # Playwright on the sheet: Chromium + Firefox, WebKit layout; boots its own dev server
+bun run e2e:ref      # Playwright on the reference site: Chromium + Firefox
 bun run screenshots  # regenerate docs/images/{tracker,builder}.png from the sample character
 ```
 
@@ -58,7 +60,7 @@ The engine has two genuinely hard pieces, both clean-room (see licensing below):
 
 `apps/web/CLAUDE.md` covers the pure-logic-in-`model/` split, RefData loading, Dexie persistence, and the Vite alias gotcha. `apps/reference/CLAUDE.md` covers the lookup site: its build-time index/shard payload, hash routing and the `#/summon` deep-link contract the sheet calls into, and why the engine is imported through a subpath alias.
 
-The two front ends share `packages/tokens` (palette and type stack) and nothing else. Don't copy token values between stylesheets; app-specific tokens (spacing, z-index, tap targets) stay in each app's own `styles.css`.
+The two front ends share `packages/tokens` (palette and type stack) and nothing else. Don't copy token values between stylesheets; app-specific tokens (spacing, z-index, tap targets) stay in each app: `apps/web/src/styles/base.css` and `apps/reference/src/styles.css`.
 
 ## Licensing — clean-room discipline (important)
 
@@ -82,6 +84,6 @@ The engine is a **clean-room reimplementation** from the published PF1 rules. Th
 ## Git
 
 - This is a personal project: **commit directly to `main` by default** — no feature branch or PR needed unless explicitly asked. **Commit working changes by default** once they typecheck (don't leave the tree dirty waiting to be asked). This applies to subagents too. Do not add `Co-Authored-By` trailers.
-- **A push to `main` is gated before and after.** `bun install` installs a pre-push hook (`.githooks/pre-push` → `scripts/pre-push.ts`) that runs typecheck, lint, fmt:check, unit tests and, when `apps/web` or `packages/` changed, the full e2e suite against the exact commits being pushed, in a throwaway worktree (about 4 minutes). It also refuses to push onto a `main` whose latest CI run failed, unless `LM_PUSH_ON_RED=1` marks the push as that fix. Never bypass it with `--no-verify`. Push when no other e2e run is going: with four agents running Firefox specs alongside it, dozens of specs time out. After pushing, `gh run watch` the run: it deploys only if green, so a push isn't done until CI on it is green and its Deploy job ran. A subagent's targeted specs passing in its own worktree don't count: other specs pin the text, names and layout it changed.
+- **A push to `main` is gated before and after.** `bun install` installs a pre-push hook (`.githooks/pre-push` → `scripts/pre-push.ts`). For a push to this repository's `main` it runs typecheck, lint, fmt:check, knip, unit tests and the full e2e suite of each front end whose code or shared packages changed, against the exact commits being pushed, in a throwaway worktree (about 4 minutes); any other push goes straight through. It also refuses to push onto a `main` whose latest CI run failed, unless `LM_PUSH_ON_RED=1` marks the push as that fix. Never bypass it with `--no-verify`. Push when no other e2e run is going: with four agents running Firefox specs alongside it, dozens of specs time out. After pushing, `gh run watch` the run: it deploys only if green, so a push isn't done until CI on it is green and its Deploy job ran. A subagent's targeted specs passing in its own worktree don't count: other specs pin the text, names and layout it changed.
 - Issues are tracked and viewable on GitHub via the `gh` CLI tool.
 - Do not respond directly to issues or PRs without user confirmation.

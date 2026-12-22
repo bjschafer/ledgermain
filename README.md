@@ -19,7 +19,7 @@ _The builder. Every choice updates the same sheet the same engine drives at the 
 - Tracker and builder, in one. The live sheet is, well, live. Buffs have durations that tick down, conditions cascade into the numbers that depend on them, and resources (spell slots, ki, rounds/day, charges) are tracked, wired up, and recover on rest.
 - It actually does the math. An exhaustively-tested rules engine handles the two hard parts of _Mathfinder_: typed bonus stacking (highest-within-type, dodge and untyped stack, penalties always stack, with per-source provenance so overridden bonuses show struck through) and a formula evaluator. Both run locally, so they're fast.
 - Deliberately not a dice roller. Ledgermain tells you what your modifiers _are_ and hands you clean, explained roll lines. It doesn't roll for you. It complements a physical table or a VTT instead of trying to replace them.
-- Offline-capable and private. Your character lives in your browser (IndexedDB). Optional cloud sync is optional. The app never needs the network to compute anything. Don't trust me? Run it locally and move your character around in JSON.
+- Local and private. Your character lives in your browser (IndexedDB), and no number on the sheet ever waits on a server. Cloud sync is optional. Don't trust me? Run it locally and move your character around in JSON.
 
 ## Comparison to other tools
 
@@ -96,7 +96,7 @@ Deliberately out of scope, so you know what _not_ to expect:
 
 - No dice roller. It computes and explains modifiers; it doesn't roll.
 - No party, GM, or real-time multiplayer. The architecture keeps this cheap to add later, but it isn't on the roadmap.
-- Not every published option moves numbers. The builder is honest about what it can't enforce rather than silently wrong, and the "What's Not Covered" panel in Settings lists exactly what still reads as text.
+- Not every published option moves numbers. The builder is honest about what it can't enforce rather than silently wrong: pickers mark the options that change your numbers with an "M", and the rest are rules text for you to apply.
 
 Content breadth and known gaps are tracked in the [issue tracker](https://github.com/bjschafer/ledgermain/issues).
 
@@ -111,9 +111,13 @@ Contributions are welcome: bug reports, rules corrections, and PRs alike. See [`
   bun run typecheck    # tsc --noEmit across all packages — the primary gate
   bun run lint         # oxlint (errors block; warnings tolerated)
   bun run fmt:check    # oxfmt --check
-  bun run test         # unit tests (engine + data-pipeline + web + api)
-  bun run e2e          # Playwright (Chromium); boots its own dev server
+  bun run knip         # unused exports and dependencies
+  bun run test         # unit tests (engine + data-pipeline + web + reference + api)
+  bun run e2e          # Playwright on the sheet: Chromium and Firefox, plus a WebKit layout check
+  bun run e2e:ref      # Playwright on the reference site: Chromium and Firefox
   ```
+
+  The browser tests need `bun run e2e:install` once. You can leave them to CI on a pull request.
 
 - Where logic goes: game logic is pure and tested, living in `packages/engine` or `apps/web/src/model/`, never in React components (which are thin views). Add a fixture/model test with any behavior change. [`docs/engine-cookbook.md`](./docs/engine-cookbook.md) walks through the engine's structure and the common kinds of change.
 - Clean-room discipline, and this one matters: the rules engine is a clean-room reimplementation from the published PF1 rules. Foundry's GPL-3.0 system _code_ may be used **only as a behavioral test oracle** -- compare outputs, never copy, transcribe, or port. Do not paste upstream source into this repo. See [`NOTICE.md`](./NOTICE.md) §1.
