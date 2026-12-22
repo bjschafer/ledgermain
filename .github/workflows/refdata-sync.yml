@@ -86,6 +86,10 @@ jobs:
           # others, and then refuses to rebase it.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # `bun install` points git at the contributor pre-push hook, which
+          # runs the whole suite including e2e. This runner has no Playwright
+          # browsers, so the hook would refuse every push.
+          git config --unset core.hooksPath
           git add -A
           git commit -m "chore(data): regenerate vendored RefData for the new pin"
           git push origin "HEAD:$HEAD_REF"
