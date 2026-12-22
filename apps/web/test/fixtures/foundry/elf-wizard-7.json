@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "elf-wizard-7",
     "race": "Elf",
@@ -35,7 +35,7 @@
         "name": "elf-wizard-7 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "YeNSsNBMnANsJD6E",
+        "_id": "0csjnXXhRZbYEQz1",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -78,7 +78,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "RD9FQkvIOfIWLt42",
+            "_id": "4OAHvWUyVbQNEUwF",
             "folder": null,
             "sort": 0
           },
@@ -99,7 +99,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "GRXI9wVzDIlyy8cf",
+            "_id": "6kVnVUMGucae8vT2",
             "folder": null,
             "sort": 0
           },
@@ -121,7 +121,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Yf5UxxEnas5Jqd4e",
+            "_id": "KE2NXvU8F9PuQjRT",
             "folder": null,
             "sort": 0
           },
@@ -142,7 +142,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "mm3hDTZdi0vUvHt0",
+            "_id": "wqmZgogxBnl8it0g",
             "folder": null,
             "sort": 0
           },
@@ -164,7 +164,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jVUCWheKa9hbNSfL",
+            "_id": "nZoVt4tEaowkWPQZ",
             "folder": null,
             "sort": 0
           },
@@ -222,7 +222,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "59wV4SsgOlwGoc6Y",
+            "_id": "tAAE2DtnkIdIErqW",
             "sort": 0
           },
           {
@@ -282,18 +282,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "ClJszWq9RlhbDVMI": 1,
-                    "KOpt1LgsjRQyCK5g": 1,
-                    "C0fjh4XFnk8Q5oHn": 1,
-                    "Q8D1p5f6jDU3drGq": 1,
-                    "j7BeRqoZXB0IDqlY": 1,
-                    "4N1HCn9C1u5IbZ33": 5,
-                    "Fmt70fNfwBHajf4D": 1
+                    "D34g0qjnnGR4BBNa": 1,
+                    "4G1awDFvcjC9T9p5": 1,
+                    "XEYCJvaSOCB7vKJO": 1,
+                    "3UcLn0SH27GfB8I1": 1,
+                    "Erb4DZdavIusb4Av": 1,
+                    "8ySRGup1dHey3Dxz": 5,
+                    "vM2Uo9SWS11q7wMw": 1
                   }
                 }
               }
             },
-            "_id": "ibIMdYCUyRZGAkRR",
+            "_id": "05oD8hiPsTfJL82j",
             "sort": 0
           },
           {
@@ -308,7 +308,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -329,7 +329,7 @@
               },
               "restrictions": []
             },
-            "_id": "912DDJutyqocwo5t",
+            "_id": "6l87IULKC6ZvZzpu",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -338,12 +338,12 @@
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV"
             },
-            "name": "Arcane Bond",
+            "name": "Arcane School",
             "system": {
               "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "78" }],
+              "sources": [{ "id": "PZO1110", "pages": "78-79, 79-82" }],
               "subType": "classFeat",
               "class": "wizard",
               "alignments": {}
@@ -351,39 +351,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 100000,
-            "_id": "ClJszWq9RlhbDVMI",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9"
-            },
-            "name": "Scribe Scroll",
-            "system": {
-              "associations": { "classes": ["Wizard", "Skald"] },
-              "changes": {
-                "grspmq57": {
-                  "_id": "grspmq57",
-                  "formula": "1",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.blrAA5sdgbIMUagY" }]
-              },
-              "sources": [{ "id": "PZO1110", "pages": "79" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 300000,
-            "_id": "KOpt1LgsjRQyCK5g",
+            "sort": 200000,
+            "_id": "D34g0qjnnGR4BBNa",
             "folder": null
           },
           {
@@ -420,17 +389,29 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "C0fjh4XFnk8Q5oHn",
+            "_id": "4G1awDFvcjC9T9p5",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9"
             },
-            "name": "Arcane School",
+            "name": "Scribe Scroll",
             "system": {
-              "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "78-79, 79-82" }],
+              "associations": { "classes": ["Wizard", "Skald"] },
+              "changes": {
+                "grspmq57": {
+                  "_id": "grspmq57",
+                  "formula": "1",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
+                "children": [{ "uuid": ".Item.2VuzeCA1fVFBm2G8" }]
+              },
+              "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
               "class": "wizard",
               "alignments": {}
@@ -438,18 +419,18 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 200000,
-            "_id": "Q8D1p5f6jDU3drGq",
+            "sort": 300000,
+            "_id": "XEYCJvaSOCB7vKJO",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
             },
-            "name": "Wizard Spells",
+            "name": "Arcane Bond",
             "system": {
               "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "77" }],
+              "sources": [{ "id": "PZO1110", "pages": "78" }],
               "subType": "classFeat",
               "class": "wizard",
               "alignments": {}
@@ -457,8 +438,31 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 600000,
-            "_id": "j7BeRqoZXB0IDqlY",
+            "sort": 100000,
+            "_id": "3UcLn0SH27GfB8I1",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K"
+            },
+            "name": "Spellbooks (WIZ)",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
+                "children": [{ "uuid": ".Item.oyW4q7pj6onAW7NL" }]
+              },
+              "sources": [{ "id": "PZO1110", "pages": "79" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "Erb4DZdavIusb4Av",
             "folder": null
           },
           {
@@ -485,21 +489,17 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "4N1HCn9C1u5IbZ33",
+            "_id": "8ySRGup1dHey3Dxz",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ"
             },
-            "name": "Spellbooks (WIZ)",
+            "name": "Wizard Spells",
             "system": {
               "associations": { "classes": ["Wizard"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.uu6Z7VA61r5ikzec" }]
-              },
-              "sources": [{ "id": "PZO1110", "pages": "79" }],
+              "sources": [{ "id": "PZO1110", "pages": "77" }],
               "subType": "classFeat",
               "class": "wizard",
               "alignments": {}
@@ -507,8 +507,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 500000,
-            "_id": "Fmt70fNfwBHajf4D",
+            "sort": 600000,
+            "_id": "vM2Uo9SWS11q7wMw",
             "folder": null
           },
           {
@@ -524,7 +524,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
             "sort": 700000,
-            "_id": "blrAA5sdgbIMUagY",
+            "_id": "2VuzeCA1fVFBm2G8",
             "folder": null
           },
           {
@@ -546,7 +546,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "uu6Z7VA61r5ikzec",
+            "_id": "oyW4q7pj6onAW7NL",
             "folder": null
           },
           {
@@ -570,7 +570,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "SwIiOVMcZdAurnp2",
+            "_id": "3tGdD5DldE3PqzDX",
             "sort": 0
           },
           {
@@ -594,7 +594,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ptkivySphNI6MIpY",
+            "_id": "8XyqCqdvwGXs0PPS",
             "sort": 0
           },
           {
@@ -618,7 +618,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "gM5ru4M9viurBJ6x",
+            "_id": "6b60AKgyIjOnFSGR",
             "sort": 0
           },
           {
@@ -642,7 +642,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "OoUjrEWkD865VnFn",
+            "_id": "oc7Tyssdihud98yV",
             "sort": 0
           },
           {
@@ -674,7 +674,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "MOoRKaHCJGGxMkRt",
+            "_id": "yJo1oEOYcDyxvtaQ",
             "sort": 0
           },
           {
@@ -723,7 +723,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "NuzytkZ8WzDAr0Iv",
+            "_id": "rSP5zntjbtyZZ4Eb",
             "sort": 0
           }
         ],
@@ -785,7 +785,7 @@
           "craft": 4,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 1,
           "perform": 0,
           "bluff": 0
         }
@@ -797,7 +797,7 @@
         "name": "elf-wizard-7 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "XYXLyjAzD91If9n1",
+        "_id": "TVxDuJjPYzLlWWIH",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -840,7 +840,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "QPSxuMjqeYSV0yJP",
+            "_id": "Y0CcPWMuIRI8a3VL",
             "folder": null,
             "sort": 0
           },
@@ -861,7 +861,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "28u8NQ0N7v3Jh70N",
+            "_id": "UfFF9z8IpH3QlltA",
             "folder": null,
             "sort": 0
           },
@@ -883,7 +883,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "gV0L8zl3Qu1hW6o1",
+            "_id": "jS1XJvg9rp0KGBlU",
             "folder": null,
             "sort": 0
           },
@@ -904,7 +904,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "qT0sLBuUE11pu5cL",
+            "_id": "A0t5hyb2iB8lDGAw",
             "folder": null,
             "sort": 0
           },
@@ -926,7 +926,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jWPNabgmlbz3YOFZ",
+            "_id": "zWEFuWbjrcbQlaiV",
             "folder": null,
             "sort": 0
           },
@@ -984,7 +984,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "HGyboh1sBCTCLaHS",
+            "_id": "sTp4hFPok4VKIsYp",
             "sort": 0
           },
           {
@@ -1044,18 +1044,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "AJmaMtYIOsT3O78U": 1,
-                    "9S5CwXwMPv1rV5I0": 1,
-                    "VcKgICqmSPAsfRsU": 1,
-                    "PaJttHKDL2QArdau": 1,
-                    "9lmDQ92PG3Prn1gN": 1,
-                    "7zZE3iMVu0xG7vcc": 1,
-                    "OatZ7C1MDDiZHBi5": 5
+                    "fwBaZ3BKNx0OMt0Q": 1,
+                    "mgW6tTKqBhsZTzMt": 1,
+                    "Rdq3mzLSiHCPo9bD": 1,
+                    "9G9rOn1RcooP2PJD": 1,
+                    "X41Kkp9Y7HVXKdeN": 1,
+                    "R3hcK1X06Vpk4q5o": 5,
+                    "VbxuL8AnFpxtwvDo": 1
                   }
                 }
               }
             },
-            "_id": "bVuIiWB5mFUbMmi7",
+            "_id": "iRSTeiyjHpMWVEqn",
             "sort": 0
           },
           {
@@ -1070,7 +1070,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1091,31 +1091,12 @@
               },
               "restrictions": []
             },
-            "_id": "wT4XEF7kZbsKV3ck",
+            "_id": "WUKaLJkOCzqfKB0g",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
-            },
-            "name": "Arcane Bond",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "78" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "AJmaMtYIOsT3O78U",
-            "folder": null
           },
           {
             "_stats": {
@@ -1133,7 +1114,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "9S5CwXwMPv1rV5I0",
+            "_id": "fwBaZ3BKNx0OMt0Q",
             "folder": null
           },
           {
@@ -1153,7 +1134,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.x2LlWxp9VsPRIPXI" }]
+                "children": [{ "uuid": ".Item.c8nhSjUeqYVqaufO" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -1164,7 +1145,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "VcKgICqmSPAsfRsU",
+            "_id": "mgW6tTKqBhsZTzMt",
             "folder": null
           },
           {
@@ -1201,7 +1182,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "PaJttHKDL2QArdau",
+            "_id": "Rdq3mzLSiHCPo9bD",
             "folder": null
           },
           {
@@ -1213,7 +1194,7 @@
               "associations": { "classes": ["Wizard"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.jhGg8ejjgbgV0gps" }]
+                "children": [{ "uuid": ".Item.GaJ1Za5lit4PVMyS" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -1224,7 +1205,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "9lmDQ92PG3Prn1gN",
+            "_id": "9G9rOn1RcooP2PJD",
             "folder": null
           },
           {
@@ -1243,7 +1224,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "7zZE3iMVu0xG7vcc",
+            "_id": "X41Kkp9Y7HVXKdeN",
             "folder": null
           },
           {
@@ -1270,7 +1251,26 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "OatZ7C1MDDiZHBi5",
+            "_id": "R3hcK1X06Vpk4q5o",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
+            },
+            "name": "Arcane Bond",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "sources": [{ "id": "PZO1110", "pages": "78" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "VbxuL8AnFpxtwvDo",
             "folder": null
           },
           {
@@ -1286,7 +1286,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
             "sort": 700000,
-            "_id": "x2LlWxp9VsPRIPXI",
+            "_id": "c8nhSjUeqYVqaufO",
             "folder": null
           },
           {
@@ -1308,7 +1308,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "jhGg8ejjgbgV0gps",
+            "_id": "GaJ1Za5lit4PVMyS",
             "folder": null
           },
           {
@@ -1332,7 +1332,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "UTcPjHtrOkoMAJjg",
+            "_id": "2NPkyJmnEYLYZCo9",
             "sort": 0
           },
           {
@@ -1356,7 +1356,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "tM3bV3Xx4z9Vj7DP",
+            "_id": "shh0Gj86wRtiFB09",
             "sort": 0
           },
           {
@@ -1380,7 +1380,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "bK8QgfrGxCgjZsRb",
+            "_id": "9Lffk52daLrDNkTo",
             "sort": 0
           },
           {
@@ -1404,7 +1404,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "eSGRXDT4WZ0PV2uZ",
+            "_id": "mHZTNuRkYIoWI5u8",
             "sort": 0
           },
           {
@@ -1436,7 +1436,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "iTFH1NUQYE3OobEz",
+            "_id": "wVM92v3hFR6QgmQR",
             "sort": 0
           },
           {
@@ -1485,7 +1485,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "RNxhn5qGn4HnsrNv",
+            "_id": "a6YbZIAezLroVmUX",
             "sort": 0
           },
           {
@@ -1511,7 +1511,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "0LRRTMyIO0nsc04C",
+            "_id": "x3aNC9cFDopDZOgJ",
             "sort": 0
           },
           {
@@ -1537,7 +1537,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "ZkvsbsIcwVmAslC9",
+            "_id": "QSsmAJ2ty0IKRDdn",
             "sort": 0
           }
         ],
@@ -1599,7 +1599,7 @@
           "craft": 4,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 1,
           "perform": 0,
           "bluff": 0
         }
@@ -1611,7 +1611,7 @@
         "name": "elf-wizard-7 [drained]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "kwrSY864fyhHDrYQ",
+        "_id": "BiTTjRWlTEXQpCdN",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -1654,7 +1654,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "tFdsxw1qTf1i86I5",
+            "_id": "2AnLH8iSnvJ4rapJ",
             "folder": null,
             "sort": 0
           },
@@ -1675,7 +1675,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "N4KpYRnCZ0E74uml",
+            "_id": "ZOzgre7HzYi6qu7Z",
             "folder": null,
             "sort": 0
           },
@@ -1697,7 +1697,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "3GR6mdiBXLcz4Aux",
+            "_id": "dWVHs9FaOOmzBd5U",
             "folder": null,
             "sort": 0
           },
@@ -1718,7 +1718,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "kK7ziIAP1iWItLGB",
+            "_id": "HnfaNE5TTKRnQEur",
             "folder": null,
             "sort": 0
           },
@@ -1740,7 +1740,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "EXIwVRVMTAcDi4ey",
+            "_id": "Puz63ORkeD0GG2Mi",
             "folder": null,
             "sort": 0
           },
@@ -1798,7 +1798,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "nbiCOMExoRhIqn9x",
+            "_id": "lLJ5eBXcpE2BBpUN",
             "sort": 0
           },
           {
@@ -1858,18 +1858,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "rZJfoqYVPz7xjnRg": 1,
-                    "ZnEh6bgv8MiRhQ7U": 1,
-                    "0xLlxrcIVm8MQKVh": 1,
-                    "oLv95WdrILHIp5lW": 1,
-                    "tW8tRE9DfOcvKxcF": 1,
-                    "tgbsTKj2LOEQO1aE": 5,
-                    "elhdIjjBxa86gR5A": 1
+                    "MXkj2sWs0elCAATt": 1,
+                    "DCr8aG8Pd14IO1rO": 1,
+                    "VDSKwbaXwfYpPRCM": 1,
+                    "MD7vnyI4IygeqAjU": 1,
+                    "WmoNqnwsxarOHX3n": 1,
+                    "kdu8Kl9YA25lTnHJ": 5,
+                    "1rqas2Q0D5vYGU9n": 1
                   }
                 }
               }
             },
-            "_id": "IdRVwr4QjNy3YJlF",
+            "_id": "zKT6kZetxUoS2NHi",
             "sort": 0
           },
           {
@@ -1884,7 +1884,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1905,7 +1905,7 @@
               },
               "restrictions": []
             },
-            "_id": "V4LNBLRFxzdsHq7a",
+            "_id": "sWuptCxxyteaLpqg",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -1928,7 +1928,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "rZJfoqYVPz7xjnRg",
+            "_id": "MXkj2sWs0elCAATt",
             "folder": null
           },
           {
@@ -1948,7 +1948,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.8B6zP3Oy4CJlqQYQ" }]
+                "children": [{ "uuid": ".Item.wxcasRcDG7ud4Sqa" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -1959,7 +1959,95 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "ZnEh6bgv8MiRhQ7U",
+            "_id": "DCr8aG8Pd14IO1rO",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
+            },
+            "name": "Arcane Bond",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "sources": [{ "id": "PZO1110", "pages": "78" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "VDSKwbaXwfYpPRCM",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K"
+            },
+            "name": "Spellbooks (WIZ)",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
+                "children": [{ "uuid": ".Item.zjTr8OGz85Y3TVPW" }]
+              },
+              "sources": [{ "id": "PZO1110", "pages": "79" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "MD7vnyI4IygeqAjU",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ"
+            },
+            "name": "Wizard Spells",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "sources": [{ "id": "PZO1110", "pages": "77" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 600000,
+            "_id": "WmoNqnwsxarOHX3n",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.2h3lI574tmVjOalQ"
+            },
+            "name": "Bonus Feats (WIZ)",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "changes": {
+                "6l06zvcu": {
+                  "_id": "6l06zvcu",
+                  "formula": "floor(@class.unlevel / 5)",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "79" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 700000,
+            "_id": "kdu8Kl9YA25lTnHJ",
             "folder": null
           },
           {
@@ -1996,95 +2084,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "0xLlxrcIVm8MQKVh",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K"
-            },
-            "name": "Spellbooks (WIZ)",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.NJ3g1woByTM2kokk" }]
-              },
-              "sources": [{ "id": "PZO1110", "pages": "79" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "oLv95WdrILHIp5lW",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.LrjNAKP05lZq2tZZ"
-            },
-            "name": "Wizard Spells",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "77" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 600000,
-            "_id": "tW8tRE9DfOcvKxcF",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.2h3lI574tmVjOalQ"
-            },
-            "name": "Bonus Feats (WIZ)",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "changes": {
-                "6l06zvcu": {
-                  "_id": "6l06zvcu",
-                  "formula": "floor(@class.unlevel / 5)",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "79" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 700000,
-            "_id": "tgbsTKj2LOEQO1aE",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
-            },
-            "name": "Arcane Bond",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "78" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "elhdIjjBxa86gR5A",
+            "_id": "1rqas2Q0D5vYGU9n",
             "folder": null
           },
           {
@@ -2100,7 +2100,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
             "sort": 700000,
-            "_id": "8B6zP3Oy4CJlqQYQ",
+            "_id": "wxcasRcDG7ud4Sqa",
             "folder": null
           },
           {
@@ -2122,7 +2122,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "NJ3g1woByTM2kokk",
+            "_id": "zjTr8OGz85Y3TVPW",
             "folder": null
           },
           {
@@ -2146,31 +2146,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "GziW112J7UdBGPlB",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "f7wBSWwwMZ8BYK2Y",
+            "_id": "PsJwhGIDK06hHer6",
             "sort": 0
           },
           {
@@ -2194,7 +2170,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Sl0Va0QHL5OxrA8Q",
+            "_id": "ucr3aSITAX99YI2Y",
             "sort": 0
           },
           {
@@ -2218,7 +2194,63 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QMtBewDZa52LKfnT",
+            "_id": "9l6EKX2Eeziw0jpH",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "seWMda4ujyEyO1GD",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.w7NKnt0TAYj17XSK" },
+            "folder": "SbFyTToC7yBBC8Sb",
+            "name": "Bracers of Armor +1",
+            "system": {
+              "armor": { "value": 1, "alignments": {} },
+              "aura": { "school": "con" },
+              "cl": 7,
+              "creation": {
+                "cost": { "unit": "gp", "value": 500 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.ucc0a31d1y86oleh]{mage armor}, creator's caster level must be at least two times that of the bonus placed on the bracers, plus any requirements of the armor special abilities</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 1000, "unit": "gp" },
+              "quantity": 1,
+              "slot": "wrists",
+              "sources": [
+                { "id": "PZO1123", "pages": "271" },
+                { "id": "PZO1110", "pages": "504" }
+              ],
+              "subType": "wondrous",
+              "weight": { "value": 1 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "qORLor7PnDCgcTGa",
             "sort": 0
           },
           {
@@ -2267,39 +2299,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Fw2antmaVJp4nQrr",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.w7NKnt0TAYj17XSK" },
-            "folder": "SbFyTToC7yBBC8Sb",
-            "name": "Bracers of Armor +1",
-            "system": {
-              "armor": { "value": 1, "alignments": {} },
-              "aura": { "school": "con" },
-              "cl": 7,
-              "creation": {
-                "cost": { "unit": "gp", "value": 500 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.ucc0a31d1y86oleh]{mage armor}, creator's caster level must be at least two times that of the bonus placed on the bracers, plus any requirements of the armor special abilities</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 1000, "unit": "gp" },
-              "quantity": 1,
-              "slot": "wrists",
-              "sources": [
-                { "id": "PZO1123", "pages": "271" },
-                { "id": "PZO1110", "pages": "504" }
-              ],
-              "subType": "wondrous",
-              "weight": { "value": 1 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "2NMoUI36JkDhav8P",
+            "_id": "3RLgdWGC6QjBdST8",
             "sort": 0
           }
         ],
@@ -2361,7 +2361,7 @@
           "craft": 4,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 1,
           "perform": 0,
           "bluff": 0
         }

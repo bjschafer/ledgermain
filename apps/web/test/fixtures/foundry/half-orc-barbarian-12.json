@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "half-orc-barbarian-12",
     "race": "Half-Orc",
@@ -40,7 +40,7 @@
         "name": "half-orc-barbarian-12 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "EREm6PuwCKVgQF8w",
+        "_id": "hhRzorkmVp8Gc75j",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -83,7 +83,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "t0ksn7UOlxzeLjT8",
+            "_id": "7mBr2Nkbn7bbnnr1",
             "folder": null,
             "sort": 0
           },
@@ -104,7 +104,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "PFrqtpQPThjadOD4",
+            "_id": "YTdwZG8UQQ1ud6Ph",
             "folder": null,
             "sort": 0
           },
@@ -125,7 +125,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "MsBZZaVJxDP5Xxmm",
+            "_id": "9NRwonvxaPljddz2",
             "folder": null,
             "sort": 0
           },
@@ -146,7 +146,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "H3ufqYgIku6N0RB7",
+            "_id": "iQeAG0H6AYQQLl0P",
             "folder": null,
             "sort": 0
           },
@@ -183,7 +183,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "TXtDwmkLpCCKJGrh",
+            "_id": "HuQxzooTQEKr9t9I",
             "sort": 0
           },
           {
@@ -221,7 +221,7 @@
                   { "level": 7, "uuid": "Compendium.pf1.class-abilities.Item.RENIeTVjWB7Mq6Mw" },
                   { "level": 11, "uuid": "Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX" },
                   { "level": 14, "uuid": "Compendium.pf1.class-abilities.Item.Q3x319WbNkCssApD" },
-                  { "level": 16, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
+                  { "level": 17, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
                   { "level": 20, "uuid": "Compendium.pf1.class-abilities.Item.0v0NLj0tuVAu2Cla" }
                 ]
               },
@@ -244,19 +244,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "Buf3qs1GaMCih0YE": 1,
-                    "dXTa0ZpwwQthsOeR": 1,
-                    "nRDxOMdnAb0uYZ9C": 2,
-                    "NZCH7khya1Uwly2E": 2,
-                    "urKilxekAJpiZVB4": 3,
-                    "3ey5DSVIRXVpZ8ho": 5,
-                    "a266EQUVAONDiA90": 7,
-                    "AttfMAKJT7s7mL4b": 11
+                    "G4EVnRbbfzES5qnp": 1,
+                    "N6F7xZAIS5MN7Adr": 1,
+                    "P7kpej1fepaY75Lq": 2,
+                    "Uj9c6NKm1gVls9aQ": 2,
+                    "7LJWxBuDXUMsegpQ": 3,
+                    "2fKDQka4zItgM2e5": 5,
+                    "Efv2s5zWdCSKgEYl": 7,
+                    "lVltJqxgOzK37flc": 11
                   }
                 }
               }
             },
-            "_id": "jQvSzzBRQwm6FxJ0",
+            "_id": "HuSbYdOwzpoZWKof",
             "sort": 0
           },
           {
@@ -280,7 +280,7 @@
               "associations": { "classes": ["Barbarian"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" }],
-                "children": [{ "uuid": ".Item.apbVYE25DjxgDm9W" }]
+                "children": [{ "uuid": ".Item.Z8pqVfc523O3WlxD" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "32" }],
               "subType": "classFeat",
@@ -296,7 +296,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "Buf3qs1GaMCih0YE",
+            "_id": "G4EVnRbbfzES5qnp",
             "folder": null
           },
           {
@@ -327,7 +327,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "dXTa0ZpwwQthsOeR",
+            "_id": "N6F7xZAIS5MN7Adr",
             "folder": null
           },
           {
@@ -364,7 +364,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "nRDxOMdnAb0uYZ9C",
+            "_id": "P7kpej1fepaY75Lq",
             "folder": null
           },
           {
@@ -384,7 +384,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "NZCH7khya1Uwly2E",
+            "_id": "Uj9c6NKm1gVls9aQ",
             "folder": null
           },
           {
@@ -414,7 +414,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "urKilxekAJpiZVB4",
+            "_id": "7LJWxBuDXUMsegpQ",
             "folder": null
           },
           {
@@ -442,7 +442,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "3ey5DSVIRXVpZ8ho",
+            "_id": "2fKDQka4zItgM2e5",
             "folder": null
           },
           {
@@ -465,7 +465,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "a266EQUVAONDiA90",
+            "_id": "Efv2s5zWdCSKgEYl",
             "folder": null
           },
           {
@@ -485,7 +485,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "AttfMAKJT7s7mL4b",
+            "_id": "lVltJqxgOzK37flc",
             "folder": null
           },
           {
@@ -541,49 +541,8 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" } },
             "sort": 0,
-            "_id": "apbVYE25DjxgDm9W",
+            "_id": "Z8pqVfc523O3WlxD",
             "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "MHi4RBR4IDypRcsf",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "u93v6Z6eXrSfWD0y",
-            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
@@ -606,7 +565,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "f50Vd4SnPMrqHX8o",
+            "_id": "pcOuRJSYFI6bELax",
             "sort": 0
           },
           {
@@ -636,7 +595,72 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "XF0qb83uuoZZrjJH",
+            "_id": "vptTPQRddgr5Ee8z",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.Uuiu3p982omhMEPj" },
+            "name": "Improved Initiative",
+            "system": {
+              "changes": {
+                "ign7okhi": {
+                  "_id": "ign7okhi",
+                  "formula": "4",
+                  "target": "init",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 127" }],
+              "subType": "feat",
+              "tags": ["Combat"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "zgMj9NxWjBpfBwiG",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "tojMn8YPxKxE1awh",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "RvFA1nNTxUD9cdw6",
             "sort": 0
           },
           {
@@ -666,31 +690,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "tiFYAmd2FZCLzpbR",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.Uuiu3p982omhMEPj" },
-            "name": "Improved Initiative",
-            "system": {
-              "changes": {
-                "ign7okhi": {
-                  "_id": "ign7okhi",
-                  "formula": "4",
-                  "target": "init",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 127" }],
-              "subType": "feat",
-              "tags": ["Combat"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "GQjk95Znvvz5KMWN",
+            "_id": "szi32Z5UsPujoFaF",
             "sort": 0
           },
           {
@@ -724,7 +724,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "L2LJdMXwY7hGFof8",
+            "_id": "EyrJa627bb7B6OVa",
             "sort": 0
           },
           {
@@ -772,56 +772,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "GOqV4Z6I62wrQXkK",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.MrxwYWWezbJTZLog" },
-            "folder": "TQir6rREbQbhFUtK",
-            "name": "Cloak of Resistance +1",
-            "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "abj" },
-              "changes": {
-                "7okw4xq4": {
-                  "_id": "7okw4xq4",
-                  "formula": "1",
-                  "target": "allSavingThrows",
-                  "type": "resist"
-                }
-              },
-              "cl": 5,
-              "creation": {
-                "cost": { "unit": "gp", "value": 500 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's caster level must be at least three times the cloak's bonus</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 1000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "shoulders",
-              "sources": [
-                { "id": "PZO1123", "pages": "264" },
-                { "id": "PZO1110", "pages": "507" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Cloak", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "4wWBrxbqCF06lYrs",
+            "_id": "tEDUoJuhTlcxr3qx",
             "sort": 0
           },
           {
@@ -876,7 +827,56 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "oviSwzot73aChtlQ",
+            "_id": "RTZrmRVs4yzV9hr1",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.MrxwYWWezbJTZLog" },
+            "folder": "TQir6rREbQbhFUtK",
+            "name": "Cloak of Resistance +1",
+            "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "abj" },
+              "changes": {
+                "7okw4xq4": {
+                  "_id": "7okw4xq4",
+                  "formula": "1",
+                  "target": "allSavingThrows",
+                  "type": "resist"
+                }
+              },
+              "cl": 5,
+              "creation": {
+                "cost": { "unit": "gp", "value": 500 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's caster level must be at least three times the cloak's bonus</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 1000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "shoulders",
+              "sources": [
+                { "id": "PZO1123", "pages": "264" },
+                { "id": "PZO1110", "pages": "507" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Cloak", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "ZMmhjGUm64ntNNky",
             "sort": 0
           }
         ],
@@ -938,7 +938,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -969,7 +969,7 @@
         "name": "half-orc-barbarian-12 [rage]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "Kjg4iSBy0KQyIiM9",
+        "_id": "oGINiRU18lXW9PEL",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1012,7 +1012,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "tpFCc3bz5z1zRukb",
+            "_id": "Fw2HaAWDkfCP5bbo",
             "folder": null,
             "sort": 0
           },
@@ -1033,7 +1033,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jCUlb71AGWMHosJb",
+            "_id": "WjH5RITvUfNkKZdY",
             "folder": null,
             "sort": 0
           },
@@ -1054,7 +1054,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "yIOhvBUh67vDoWet",
+            "_id": "49JN1wLj9CWsEilz",
             "folder": null,
             "sort": 0
           },
@@ -1075,7 +1075,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "qEDj30CnSSQ4iUun",
+            "_id": "q05fmDiRdtxrD7KU",
             "folder": null,
             "sort": 0
           },
@@ -1112,7 +1112,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "KElsl9BLPU1gYRzq",
+            "_id": "0ak0pmTzOrBNR2kW",
             "sort": 0
           },
           {
@@ -1150,7 +1150,7 @@
                   { "level": 7, "uuid": "Compendium.pf1.class-abilities.Item.RENIeTVjWB7Mq6Mw" },
                   { "level": 11, "uuid": "Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX" },
                   { "level": 14, "uuid": "Compendium.pf1.class-abilities.Item.Q3x319WbNkCssApD" },
-                  { "level": 16, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
+                  { "level": 17, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
                   { "level": 20, "uuid": "Compendium.pf1.class-abilities.Item.0v0NLj0tuVAu2Cla" }
                 ]
               },
@@ -1173,19 +1173,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "zABsAuC3lvGnxNwC": 1,
-                    "IxnKGaOxDSg5NNjn": 1,
-                    "sYlkNSVBhikY8jdF": 2,
-                    "vP2PxD0zwYtslNJg": 2,
-                    "Uh1UjOYTbf0KsNSs": 3,
-                    "X9cVV6fH32AoRe63": 5,
-                    "sxCoVJrv6eDvt4cA": 7,
-                    "JkdkZ3BZgrTU6EaO": 11
+                    "wO5KeA45sNt0MZSG": 1,
+                    "zOJTodwdGbv0eVdB": 2,
+                    "JcGuFPnJcIVCpABE": 2,
+                    "uYZFn07sOtd2cM7e": 3,
+                    "4gHkOy7iQpS2D0aO": 5,
+                    "UeFudxQg3Ni1fHA5": 7,
+                    "XLDrJLrow7IyKluT": 11,
+                    "zXONZGAsyNk4TR8T": 1
                   }
                 }
               }
             },
-            "_id": "mT8X5ZKdggdeMo2G",
+            "_id": "8n9SnmM78ZAvh4H1",
             "sort": 0
           },
           {
@@ -1209,7 +1209,7 @@
               "associations": { "classes": ["Barbarian"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" }],
-                "children": [{ "uuid": ".Item.eoUzT6JURBL8Lh1M" }]
+                "children": [{ "uuid": ".Item.Rz9iB45XGL9uQi5s" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "32" }],
               "subType": "classFeat",
@@ -1225,38 +1225,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "zABsAuC3lvGnxNwC",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.9EX00obqhGHcrOdp"
-            },
-            "name": "Fast Movement",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Barbarian", "Barbarian (Unchained)", "Bloodrager"] },
-              "changes": {
-                "cu5r7fnq": {
-                  "_id": "cu5r7fnq",
-                  "formula": "if(and(lte(@armor.type, 2), lt(@attributes.encumbrance.level, 2)), 10)",
-                  "target": "landSpeed",
-                  "type": "base"
-                }
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "31" },
-                { "id": "PZO1129", "pages": "16" }
-              ],
-              "subType": "classFeat",
-              "class": "barbarian",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 200000,
-            "_id": "IxnKGaOxDSg5NNjn",
+            "_id": "wO5KeA45sNt0MZSG",
             "folder": null
           },
           {
@@ -1293,7 +1262,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "sYlkNSVBhikY8jdF",
+            "_id": "zOJTodwdGbv0eVdB",
             "folder": null
           },
           {
@@ -1313,7 +1282,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "vP2PxD0zwYtslNJg",
+            "_id": "JcGuFPnJcIVCpABE",
             "folder": null
           },
           {
@@ -1343,7 +1312,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "Uh1UjOYTbf0KsNSs",
+            "_id": "uYZFn07sOtd2cM7e",
             "folder": null
           },
           {
@@ -1371,7 +1340,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "X9cVV6fH32AoRe63",
+            "_id": "4gHkOy7iQpS2D0aO",
             "folder": null
           },
           {
@@ -1394,7 +1363,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "sxCoVJrv6eDvt4cA",
+            "_id": "UeFudxQg3Ni1fHA5",
             "folder": null
           },
           {
@@ -1414,7 +1383,38 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "JkdkZ3BZgrTU6EaO",
+            "_id": "XLDrJLrow7IyKluT",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.9EX00obqhGHcrOdp"
+            },
+            "name": "Fast Movement",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Barbarian", "Barbarian (Unchained)", "Bloodrager"] },
+              "changes": {
+                "cu5r7fnq": {
+                  "_id": "cu5r7fnq",
+                  "formula": "if(and(lte(@armor.type, 2), lt(@attributes.encumbrance.level, 2)), 10)",
+                  "target": "landSpeed",
+                  "type": "base"
+                }
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "31" },
+                { "id": "PZO1129", "pages": "16" }
+              ],
+              "subType": "classFeat",
+              "class": "barbarian",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "zXONZGAsyNk4TR8T",
             "folder": null
           },
           {
@@ -1470,8 +1470,25 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" } },
             "sort": 0,
-            "_id": "eoUzT6JURBL8Lh1M",
+            "_id": "Rz9iB45XGL9uQi5s",
             "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "4qYOboQln4SO8evd",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
@@ -1494,7 +1511,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "1snLP0Vk6FPDgZHy",
+            "_id": "2Ygk2J6EGvYsddOR",
             "sort": 0
           },
           {
@@ -1518,7 +1535,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "9xjIyXR4OLefopNm",
+            "_id": "oTkkWvE7vIzyOAt6",
             "sort": 0
           },
           {
@@ -1548,7 +1565,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jmQ5jHkc2Z6AzQTb",
+            "_id": "1PFJluhs3wQATTjY",
             "sort": 0
           },
           {
@@ -1578,7 +1595,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jG6GNV0bmFhlllvn",
+            "_id": "t7ogGa3uzqdjQwts",
             "sort": 0
           },
           {
@@ -1602,24 +1619,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ZGmaJtUCNNI4Rgdt",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "eDSRgJX8qNdx5C4r",
+            "_id": "FlGE6XWBfvRvrMa2",
             "sort": 0
           },
           {
@@ -1653,7 +1653,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "aOlnuaIpY9sAxjof",
+            "_id": "nuzVukWfYvqBVWBP",
             "sort": 0
           },
           {
@@ -1701,7 +1701,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "rS85RPZUjlgUOM2s",
+            "_id": "k81UWZD5Jnpmthuw",
             "sort": 0
           },
           {
@@ -1750,7 +1750,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "iax6WLkgJ4lwOPex",
+            "_id": "qDclG6jj6qv5WzGC",
             "sort": 0
           },
           {
@@ -1805,7 +1805,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "HOEg9mvBsMyvcLil",
+            "_id": "Ggzfs3iKDHcPBQok",
             "sort": 0
           },
           {
@@ -1862,7 +1862,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "goY62XnGQPYK0w2J",
+            "_id": "HFuvBMmzSzPP9d3F",
             "sort": 0
           }
         ],
@@ -1924,7 +1924,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -1955,7 +1955,7 @@
         "name": "half-orc-barbarian-12 [fatigued]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "14vxYmYGClSKHi3p",
+        "_id": "5JzztmtVS7BXS5Pp",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1998,7 +1998,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "HiVgZ2b680szgvRh",
+            "_id": "n2L7w8UfDnDnBVfl",
             "folder": null,
             "sort": 0
           },
@@ -2019,7 +2019,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "v8JCXvc9UFtcH4lA",
+            "_id": "kEJa1xtLqMlTIIKi",
             "folder": null,
             "sort": 0
           },
@@ -2040,7 +2040,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "x0zx5okuJ5CxCBXh",
+            "_id": "KPbK1IqRzjY5zeGO",
             "folder": null,
             "sort": 0
           },
@@ -2061,7 +2061,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Rd3RbOU2urNVKRwy",
+            "_id": "B8GHYdoVzi7ueOSy",
             "folder": null,
             "sort": 0
           },
@@ -2098,7 +2098,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "c17u3ZTCmfQONC05",
+            "_id": "BCNjFrEhjQoV3dMV",
             "sort": 0
           },
           {
@@ -2136,7 +2136,7 @@
                   { "level": 7, "uuid": "Compendium.pf1.class-abilities.Item.RENIeTVjWB7Mq6Mw" },
                   { "level": 11, "uuid": "Compendium.pf1.class-abilities.Item.IWNz5tJCnpig4UtX" },
                   { "level": 14, "uuid": "Compendium.pf1.class-abilities.Item.Q3x319WbNkCssApD" },
-                  { "level": 16, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
+                  { "level": 17, "uuid": "Compendium.pf1.class-abilities.Item.aYdjgDZJCNvKpLQP" },
                   { "level": 20, "uuid": "Compendium.pf1.class-abilities.Item.0v0NLj0tuVAu2Cla" }
                 ]
               },
@@ -2159,19 +2159,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "MZslb3OsXyUPpm6y": 1,
-                    "VqgabcX46Z0zO0dh": 1,
-                    "Ec4zmCmzceknlUGk": 2,
-                    "yxRFAYtxEoch3tKp": 2,
-                    "L2D3VThc9x3ClgAS": 3,
-                    "AtDj2dsRemdLmfhE": 5,
-                    "GjxsE4TqTIby84Eg": 7,
-                    "XSeYVUsAEISNN7DZ": 11
+                    "qi05v9i4Ns9vy3b6": 1,
+                    "g4NNOvji8YzO5VBP": 1,
+                    "4onBkttyak2uNmet": 2,
+                    "dJnwIQc5cyQ2UkNS": 2,
+                    "jd7hvX4vjMLn3aK1": 3,
+                    "TlVH6TULe7xz7gW3": 5,
+                    "wRNYFPmb3MgTMNby": 7,
+                    "IazJleIeuQYpFG6s": 11
                   }
                 }
               }
             },
-            "_id": "451UDxdqh8YqNX7a",
+            "_id": "0NOEa9t0tmtfPesa",
             "sort": 0
           },
           {
@@ -2195,7 +2195,7 @@
               "associations": { "classes": ["Barbarian"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" }],
-                "children": [{ "uuid": ".Item.G4VXga9RjnDsriM4" }]
+                "children": [{ "uuid": ".Item.9jOZPZMxMDqzCCnC" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "32" }],
               "subType": "classFeat",
@@ -2211,7 +2211,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "MZslb3OsXyUPpm6y",
+            "_id": "qi05v9i4Ns9vy3b6",
             "folder": null
           },
           {
@@ -2242,7 +2242,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "VqgabcX46Z0zO0dh",
+            "_id": "g4NNOvji8YzO5VBP",
             "folder": null
           },
           {
@@ -2279,7 +2279,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "Ec4zmCmzceknlUGk",
+            "_id": "4onBkttyak2uNmet",
             "folder": null
           },
           {
@@ -2299,7 +2299,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "yxRFAYtxEoch3tKp",
+            "_id": "dJnwIQc5cyQ2UkNS",
             "folder": null
           },
           {
@@ -2329,7 +2329,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "L2D3VThc9x3ClgAS",
+            "_id": "jd7hvX4vjMLn3aK1",
             "folder": null
           },
           {
@@ -2357,7 +2357,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "AtDj2dsRemdLmfhE",
+            "_id": "TlVH6TULe7xz7gW3",
             "folder": null
           },
           {
@@ -2380,7 +2380,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "GjxsE4TqTIby84Eg",
+            "_id": "wRNYFPmb3MgTMNby",
             "folder": null
           },
           {
@@ -2400,7 +2400,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "XSeYVUsAEISNN7DZ",
+            "_id": "IazJleIeuQYpFG6s",
             "folder": null
           },
           {
@@ -2456,7 +2456,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.UgjpRD8vtiSWRxuL" } },
             "sort": 0,
-            "_id": "G4VXga9RjnDsriM4",
+            "_id": "9jOZPZMxMDqzCCnC",
             "folder": null
           },
           {
@@ -2473,7 +2473,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "nk3FLKYCreVQC1g8",
+            "_id": "xdHRkpslidHm5cRl",
             "sort": 0
           },
           {
@@ -2497,7 +2497,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ZuqxMgKjxP9uoI14",
+            "_id": "v5Wxv7P9tiK7NWFz",
             "sort": 0
           },
           {
@@ -2521,7 +2521,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "6vBmkUDkxpzunsFW",
+            "_id": "JRSIIdmPahUox2oI",
             "sort": 0
           },
           {
@@ -2551,7 +2551,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rviWy9ykLR4bpTzO",
+            "_id": "0jnrJmj1spwwBRKc",
             "sort": 0
           },
           {
@@ -2581,7 +2581,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "fMtxzpJYo4SPByFt",
+            "_id": "kUYcshgpDoY4xsgk",
             "sort": 0
           },
           {
@@ -2605,7 +2605,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Hi4NniACQzFnx7fi",
+            "_id": "QYQBRJbhSd95AjuL",
             "sort": 0
           },
           {
@@ -2639,7 +2639,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "CwT0HKIMOZGkNVlZ",
+            "_id": "zvel2rWrOtXRRDIW",
             "sort": 0
           },
           {
@@ -2687,7 +2687,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Ty8FweJm7HjxWEz5",
+            "_id": "6aBsz0TTXgtQQuro",
             "sort": 0
           },
           {
@@ -2736,7 +2736,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "VGScwYYddJnzS3hL",
+            "_id": "Wmc4uxkISVkBA9kP",
             "sort": 0
           },
           {
@@ -2791,7 +2791,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "4hxZ7eJgLGukHP49",
+            "_id": "PUyC10rtWCfz28i8",
             "sort": 0
           }
         ],
@@ -2801,7 +2801,7 @@
             "img": "icons/svg/unconscious.svg",
             "statuses": ["fatigued"],
             "showIcon": 2,
-            "_id": "t7TFflp9sBLQDb2b",
+            "_id": "FbVzMQKRvmOoUFXY",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -2824,9 +2824,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407342457,
-              "modifiedTime": 1795407342457,
+              "systemVersion": "12.1",
+              "createdTime": 1797912100864,
+              "modifiedTime": 1797912100864,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -2891,7 +2891,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }

@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "dwarf-monk-6",
     "race": "Dwarf",
@@ -32,7 +32,7 @@
         "name": "dwarf-monk-6 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "tDIo57KWKaFwOYrY",
+        "_id": "YZVKWZOe8eXhPIUe",
         "system": {
           "abilities": {
             "str": { "value": 13 },
@@ -75,7 +75,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ndD3mFEi3bMt7pev",
+            "_id": "4iLSAV3chWFO0cqy",
             "folder": null,
             "sort": 0
           },
@@ -96,7 +96,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "gbklSQoNJWm8AMgH",
+            "_id": "CXELcO88FYM1ZaEV",
             "folder": null,
             "sort": 0
           },
@@ -117,7 +117,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "VDiJKT39Y4YqMT2I",
+            "_id": "HlX42puFR4ytLGz2",
             "folder": null,
             "sort": 0
           },
@@ -138,7 +138,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "lkZ6xt1GRFFldrtc",
+            "_id": "SllcnzNpuQBulB3g",
             "folder": null,
             "sort": 0
           },
@@ -215,7 +215,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "ND1s8W2UwOqtQMtM",
+            "_id": "QXpFcToQatRasg4t",
             "sort": 0
           },
           {
@@ -311,24 +311,24 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "T80wmOJyeq95sEXQ": 1,
-                    "Xc0LhMpnxaRSIKCw": 1,
-                    "0AaYQCgv6Vic7nve": 1,
-                    "3R2DfxPFSnEs8sZx": 1,
-                    "37yLdEEhHBqlFo7t": 1,
-                    "973LMQsi5j6hffC4": 2,
-                    "Y6Fjtb7Uie9dVqaF": 3,
-                    "WwssEaPPa827N5P2": 3,
-                    "5x4yvulEpZcA9IwR": 4,
-                    "TO5VA3xWks3jS9wN": 4,
-                    "t1qFzwrmvUZJtaQG": 5,
-                    "C5YYksGFeK3TCfj9": 5,
-                    "5FGpiAnkSVK9MBie": 3
+                    "rsgd7hy4VfG5GPR6": 1,
+                    "e2gI7Bo5LhKuXVA7": 1,
+                    "aSOgTMLNQkISF6BL": 1,
+                    "5uiAvhgULoeelc71": 1,
+                    "oAhzGjSCcJCmtIgw": 1,
+                    "6OuPN7CKHzH5OWl6": 2,
+                    "ifUrFbg4LsCigZHB": 3,
+                    "JgOOD0Y8QLGl2wHF": 3,
+                    "a0Vtwq50mNH5Ftkq": 3,
+                    "RN0cTShWNT8bOz9G": 4,
+                    "MK8vOqWarV2XSpvP": 4,
+                    "holJfAkDf5UjDRU0": 5,
+                    "cfTOhDws3qXXfzD5": 5
                   }
                 }
               }
             },
-            "_id": "jzJrekSRmF2wpS4j",
+            "_id": "fi7BhZ4UVunxuL90",
             "sort": 0
           },
           {
@@ -358,7 +358,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "T80wmOJyeq95sEXQ",
+            "_id": "rsgd7hy4VfG5GPR6",
             "folder": null
           },
           {
@@ -406,7 +406,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "Xc0LhMpnxaRSIKCw",
+            "_id": "e2gI7Bo5LhKuXVA7",
             "folder": null
           },
           {
@@ -441,7 +441,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" }],
-                "children": [{ "uuid": ".Item.ZCE19uZE5EsbSVPv" }]
+                "children": [{ "uuid": ".Item.7LY0IkGtY0kEe0BQ" }]
               },
               "sources": [
                 { "id": "PZO1110", "pages": "59" },
@@ -460,7 +460,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "0AaYQCgv6Vic7nve",
+            "_id": "aSOgTMLNQkISF6BL",
             "folder": null
           },
           {
@@ -506,7 +506,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" }],
-                "children": [{ "uuid": ".Item.VrkoiQrqAjQdcsvV" }]
+                "children": [{ "uuid": ".Item.Cw9adQaw2udpwIYT" }]
               },
               "showInCombat": true,
               "sources": [
@@ -521,7 +521,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "3R2DfxPFSnEs8sZx",
+            "_id": "5uiAvhgULoeelc71",
             "folder": null
           },
           {
@@ -558,7 +558,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "37yLdEEhHBqlFo7t",
+            "_id": "oAhzGjSCcJCmtIgw",
             "folder": null
           },
           {
@@ -589,7 +589,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "973LMQsi5j6hffC4",
+            "_id": "6OuPN7CKHzH5OWl6",
             "folder": null
           },
           {
@@ -620,7 +620,35 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "Y6Fjtb7Uie9dVqaF",
+            "_id": "ifUrFbg4LsCigZHB",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.E7enBZN7FCsoyIof"
+            },
+            "name": "Maneuver Training",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Monk"] },
+              "changes": {
+                "0iguyvon": {
+                  "_id": "0iguyvon",
+                  "formula": "@class.unlevel - @attributes.bab.total",
+                  "target": "cmb",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "59" }],
+              "subType": "classFeat",
+              "class": "monk",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 800000,
+            "_id": "JgOOD0Y8QLGl2wHF",
             "folder": null
           },
           {
@@ -646,7 +674,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "WwssEaPPa827N5P2",
+            "_id": "a0Vtwq50mNH5Ftkq",
             "folder": null
           },
           {
@@ -679,7 +707,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "5x4yvulEpZcA9IwR",
+            "_id": "RN0cTShWNT8bOz9G",
             "folder": null
           },
           {
@@ -699,7 +727,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "TO5VA3xWks3jS9wN",
+            "_id": "MK8vOqWarV2XSpvP",
             "folder": null
           },
           {
@@ -729,7 +757,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "t1qFzwrmvUZJtaQG",
+            "_id": "holJfAkDf5UjDRU0",
             "folder": null
           },
           {
@@ -758,35 +786,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "C5YYksGFeK3TCfj9",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.E7enBZN7FCsoyIof"
-            },
-            "name": "Maneuver Training",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Monk"] },
-              "changes": {
-                "0iguyvon": {
-                  "_id": "0iguyvon",
-                  "formula": "@class.unlevel - @attributes.bab.total",
-                  "target": "cmb",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "59" }],
-              "subType": "classFeat",
-              "class": "monk",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 800000,
-            "_id": "5FGpiAnkSVK9MBie",
+            "_id": "cfTOhDws3qXXfzD5",
             "folder": null
           },
           {
@@ -802,7 +802,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" } },
             "sort": 1300000,
-            "_id": "ZCE19uZE5EsbSVPv",
+            "_id": "7LY0IkGtY0kEe0BQ",
             "folder": null
           },
           {
@@ -818,24 +818,8 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" } },
             "sort": 1400000,
-            "_id": "VrkoiQrqAjQdcsvV",
+            "_id": "Cw9adQaw2udpwIYT",
             "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" },
-            "name": "Improved Unarmed Strike",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "115, 128" }],
-              "subType": "feat",
-              "tags": ["Combat", "Unarmed", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "wASLHSV9pj3Tjjza",
-            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.ACEQfonKVqh0fwkK" },
@@ -864,7 +848,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QO9gutNSmXPTRxPO",
+            "_id": "20ViCOXTbu6tNfn7",
             "sort": 0
           },
           {
@@ -895,7 +879,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rfg7ypO79jqhqMtT",
+            "_id": "MZDEMd5zwlFs0MC6",
             "sort": 0
           },
           {
@@ -932,7 +916,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "CZB0CH0eCxAcc7Tx",
+            "_id": "1wHfciLk9JLAK3Oh",
             "sort": 0
           },
           {
@@ -951,7 +935,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "0pbtdi8HrektgdqL",
+            "_id": "Rjac07xdKvHPmn8i",
             "sort": 0
           },
           {
@@ -975,7 +959,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "MJdkPISUT1lv4Q53",
+            "_id": "9n9uk9HOohmAvGjj",
             "sort": 0
           },
           {
@@ -999,7 +983,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ocHxCdE03RDDAkil",
+            "_id": "h9mtXyTYHX1m3AyC",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" },
+            "name": "Improved Unarmed Strike",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "115, 128" }],
+              "subType": "feat",
+              "tags": ["Combat", "Unarmed", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "Qqw4LmyimPoDuwOT",
             "sort": 0
           },
           {
@@ -1031,7 +1031,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "DKiSgRSRcHHmA10d",
+            "_id": "aE040sKBWWqDX5Cg",
             "sort": 0
           },
           {
@@ -1075,7 +1075,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "FTg9uLZDZ4RWoHOg",
+            "_id": "pCJEA5CxaXKiJuE9",
             "sort": 0
           }
         ],
@@ -1137,7 +1137,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 4,
           "perform": -1,
           "bluff": -1
         }
@@ -1149,7 +1149,7 @@
         "name": "dwarf-monk-6 [haste]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "kz4CNHBHOuJ4U1bH",
+        "_id": "J2sK10aZWAAH8M48",
         "system": {
           "abilities": {
             "str": { "value": 13 },
@@ -1192,7 +1192,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "IVkElXQLzcXBBDv3",
+            "_id": "DMLqhvLz3h96MA5s",
             "folder": null,
             "sort": 0
           },
@@ -1213,7 +1213,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "rzaeoReHunf33pNx",
+            "_id": "iHASjTHQeoBWibf6",
             "folder": null,
             "sort": 0
           },
@@ -1234,7 +1234,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "yZxDHx56JkeiCFiJ",
+            "_id": "DDuUMzUFGX1ODlSt",
             "folder": null,
             "sort": 0
           },
@@ -1255,7 +1255,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ME5mWvFDr0vOBvWW",
+            "_id": "hxoBjNnyeRnqxjPF",
             "folder": null,
             "sort": 0
           },
@@ -1332,7 +1332,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "ONLMKCgRNTH7K7Yk",
+            "_id": "Jzesdh7SMjVzeIkt",
             "sort": 0
           },
           {
@@ -1428,24 +1428,24 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "6f92kw8iNkd0KV0a": 1,
-                    "k36zMbkcAP2HBnhV": 1,
-                    "es8u7O8QbFtYxHOo": 1,
-                    "rnbOxyMbvFgwUdng": 1,
-                    "uw9SGQUmyfJmDSh0": 1,
-                    "SoFj6oqdpM3PppJb": 2,
-                    "qgNglrRt39lectr4": 3,
-                    "IT2BfY6ckLivIxUq": 3,
-                    "uRZ3wNXOe7SNecKh": 3,
-                    "Xjwj2aqVplgG0uM5": 4,
-                    "XdurPJnwqwZjflIg": 4,
-                    "F2onx5kDKYiezY9a": 5,
-                    "7Sccfwh3ohoCxCxX": 5
+                    "koooJ5B8DdPdl5WJ": 1,
+                    "pVEobF2MLKS4eyCR": 1,
+                    "BC1ZzjF4bU8vDVg8": 1,
+                    "IBOLy28SGCOVlykx": 1,
+                    "0dcyYifxbQGhqMZn": 1,
+                    "TFc6mrkMoS6qqgnC": 2,
+                    "2dm5f9gNBfqcQNRy": 3,
+                    "8i6Rpz99Oa0eSzgk": 3,
+                    "E0nygyAzBU0Fs2Q1": 3,
+                    "TqQg7abQGfmJy22x": 4,
+                    "pKmS5W6xkF3vUV0J": 4,
+                    "FMIabCd2FCZW4OYo": 5,
+                    "VB9WbVKgvjHteVxb": 5
                   }
                 }
               }
             },
-            "_id": "nnDi9Com2L2UduxH",
+            "_id": "3NgWIHiijvQ9Cjbt",
             "sort": 0
           },
           {
@@ -1475,7 +1475,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "6f92kw8iNkd0KV0a",
+            "_id": "koooJ5B8DdPdl5WJ",
             "folder": null
           },
           {
@@ -1523,7 +1523,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "k36zMbkcAP2HBnhV",
+            "_id": "pVEobF2MLKS4eyCR",
             "folder": null
           },
           {
@@ -1558,7 +1558,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" }],
-                "children": [{ "uuid": ".Item.twZBIBGJe2jIqcvU" }]
+                "children": [{ "uuid": ".Item.OjPcCJc3iLPvjjoo" }]
               },
               "sources": [
                 { "id": "PZO1110", "pages": "59" },
@@ -1577,7 +1577,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "es8u7O8QbFtYxHOo",
+            "_id": "BC1ZzjF4bU8vDVg8",
             "folder": null
           },
           {
@@ -1623,7 +1623,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" }],
-                "children": [{ "uuid": ".Item.x5Gmtrel1WhzpEuV" }]
+                "children": [{ "uuid": ".Item.bcu3jyxQF5Lp3wwc" }]
               },
               "showInCombat": true,
               "sources": [
@@ -1638,7 +1638,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "rnbOxyMbvFgwUdng",
+            "_id": "IBOLy28SGCOVlykx",
             "folder": null
           },
           {
@@ -1675,7 +1675,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "uw9SGQUmyfJmDSh0",
+            "_id": "0dcyYifxbQGhqMZn",
             "folder": null
           },
           {
@@ -1706,7 +1706,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "SoFj6oqdpM3PppJb",
+            "_id": "TFc6mrkMoS6qqgnC",
             "folder": null
           },
           {
@@ -1737,7 +1737,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "qgNglrRt39lectr4",
+            "_id": "2dm5f9gNBfqcQNRy",
             "folder": null
           },
           {
@@ -1765,7 +1765,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "IT2BfY6ckLivIxUq",
+            "_id": "8i6Rpz99Oa0eSzgk",
             "folder": null
           },
           {
@@ -1791,7 +1791,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "uRZ3wNXOe7SNecKh",
+            "_id": "E0nygyAzBU0Fs2Q1",
             "folder": null
           },
           {
@@ -1824,7 +1824,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "Xjwj2aqVplgG0uM5",
+            "_id": "TqQg7abQGfmJy22x",
             "folder": null
           },
           {
@@ -1844,7 +1844,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "XdurPJnwqwZjflIg",
+            "_id": "pKmS5W6xkF3vUV0J",
             "folder": null
           },
           {
@@ -1874,7 +1874,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "F2onx5kDKYiezY9a",
+            "_id": "FMIabCd2FCZW4OYo",
             "folder": null
           },
           {
@@ -1903,7 +1903,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "7Sccfwh3ohoCxCxX",
+            "_id": "VB9WbVKgvjHteVxb",
             "folder": null
           },
           {
@@ -1919,7 +1919,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" } },
             "sort": 1300000,
-            "_id": "twZBIBGJe2jIqcvU",
+            "_id": "OjPcCJc3iLPvjjoo",
             "folder": null
           },
           {
@@ -1935,7 +1935,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" } },
             "sort": 1400000,
-            "_id": "x5Gmtrel1WhzpEuV",
+            "_id": "bcu3jyxQF5Lp3wwc",
             "folder": null
           },
           {
@@ -1951,7 +1951,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jm3BZSkdO4ZKEK1R",
+            "_id": "B0D7egZqedd8bXYE",
             "sort": 0
           },
           {
@@ -1981,7 +1981,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "OYlGFB77dDCe9aT3",
+            "_id": "FoeILvOSkHZeydJw",
             "sort": 0
           },
           {
@@ -2012,7 +2012,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hvZ8TwoKjbQ2tlYB",
+            "_id": "nm87fCNWoHmsQcgY",
             "sort": 0
           },
           {
@@ -2049,26 +2049,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Ce5AbmKidTLjkduw",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
-            "name": "Dodge",
-            "system": {
-              "changes": {
-                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
-              "subType": "feat",
-              "tags": ["Combat", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "Ik8en7gpcvfsXZzx",
+            "_id": "ICGmWkU9YdDd2ypH",
             "sort": 0
           },
           {
@@ -2092,7 +2073,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "vWX3qrC61tb884Al",
+            "_id": "d05mGaWmbrwcgoz0",
             "sort": 0
           },
           {
@@ -2116,7 +2097,26 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QhkBnMOkIdL6uX2Y",
+            "_id": "TyzvhS6XjgiGnj4Z",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
+            "name": "Dodge",
+            "system": {
+              "changes": {
+                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
+              "subType": "feat",
+              "tags": ["Combat", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "zIerpQHwpQT2KtSn",
             "sort": 0
           },
           {
@@ -2160,7 +2160,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "lf3wvbJSk4hevjMB",
+            "_id": "3HprOJQSJRRbefAf",
             "sort": 0
           },
           {
@@ -2192,7 +2192,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "4G67TPRIl1oanCgq",
+            "_id": "A45ftVtMgtNk8Hie",
             "sort": 0
           },
           {
@@ -2204,13 +2204,13 @@
               "changes": {
                 "4iimhrzg": {
                   "_id": "4iimhrzg",
-                  "formula": "min(@attributes.speed.burrow.base, 30)",
+                  "formula": "min(@movement.burrow.base, 30)",
                   "target": "burrowSpeed",
                   "type": "enh"
                 },
                 "8chno7s8": {
                   "_id": "8chno7s8",
-                  "formula": "min(@attributes.speed.climb.base, 30)",
+                  "formula": "min(@movement.climb.base, 30)",
                   "target": "climbSpeed",
                   "type": "enh"
                 },
@@ -2223,19 +2223,19 @@
                 },
                 "o3i44my7": {
                   "_id": "o3i44my7",
-                  "formula": "min(@attributes.speed.swim.base, 30)",
+                  "formula": "min(@movement.swim.base, 30)",
                   "target": "swimSpeed",
                   "type": "enh"
                 },
                 "t7kdmcvh": {
                   "_id": "t7kdmcvh",
-                  "formula": "min(@attributes.speed.land.base, 30)",
+                  "formula": "min(@movement.land.base, 30)",
                   "target": "landSpeed",
                   "type": "enh"
                 },
                 "uog1v33r": {
                   "_id": "uog1v33r",
-                  "formula": "min(@attributes.speed.fly.base, 30)",
+                  "formula": "min(@movement.fly.base, 30)",
                   "target": "flySpeed",
                   "type": "enh"
                 },
@@ -2250,7 +2250,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "wFKpyp9lWALArsbR",
+            "_id": "aRAwhCDcplHjpaYI",
             "sort": 0
           }
         ],
@@ -2312,7 +2312,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 4,
           "perform": -1,
           "bluff": -1
         }
@@ -2324,7 +2324,7 @@
         "name": "dwarf-monk-6 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "JpKGFpOA6El7o43b",
+        "_id": "8HBG8cNdoBAUkjoY",
         "system": {
           "abilities": {
             "str": { "value": 13 },
@@ -2367,7 +2367,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ZzHuRYHAg34yXZHy",
+            "_id": "8B8b677lCLwNEXLO",
             "folder": null,
             "sort": 0
           },
@@ -2388,7 +2388,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "0jqLlYWL5gYFov0N",
+            "_id": "fI3XiJxf3iHKtjRi",
             "folder": null,
             "sort": 0
           },
@@ -2409,7 +2409,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "5H97p6fJIieqQRfN",
+            "_id": "1vuItLjQ1o5S8G8p",
             "folder": null,
             "sort": 0
           },
@@ -2430,7 +2430,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ZSS4O9rudMjFEoYW",
+            "_id": "ufQ16KApiUoCiTUI",
             "folder": null,
             "sort": 0
           },
@@ -2507,7 +2507,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "b3AKz134pO1Llyoy",
+            "_id": "ie94JPtmqVW7mDvD",
             "sort": 0
           },
           {
@@ -2603,24 +2603,24 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "6AFmGYqoxRsMxYpq": 1,
-                    "C4ObVQfFvX7fzvej": 1,
-                    "raUKJLSFscA5XURR": 1,
-                    "ok8YUvdJmpsdi8Un": 1,
-                    "07za504nq16lz3gR": 1,
-                    "lnYYxQhJEafhIyJ7": 2,
-                    "KnU89eSEO790RfLm": 3,
-                    "jnnPKMmioCHud8ZJ": 3,
-                    "v6Z1EBrfhUDLXyiV": 3,
-                    "lTmnjsllhAa03jem": 4,
-                    "cgrMdxgwO3XVhlW9": 4,
-                    "fBdw7IaeUgN6OBMp": 5,
-                    "CpnK8mDAN5oomp8P": 5
+                    "zWFXfLO2JW4vYb5X": 1,
+                    "QQ9NCixxwXRGXvG8": 1,
+                    "K4oSsdRcMBMA61cj": 1,
+                    "LK6OVPdD9ksobi4g": 1,
+                    "EMyKo92uh2c50pvE": 1,
+                    "XsOkcrjbf28GQ7oq": 2,
+                    "h0x1DMI1f1hKvQhY": 3,
+                    "34oEMjkSnTRJdzqw": 3,
+                    "jS6dYGGFNhyJ4J4i": 3,
+                    "Zj6xDige0Os14Ed2": 4,
+                    "pY47Y1QHtfXwMNEi": 4,
+                    "9ZgQn4Je79n0v4KP": 5,
+                    "qqWAz1Qb3dSp2vqc": 5
                   }
                 }
               }
             },
-            "_id": "KUI77Qv1KO2oVY3n",
+            "_id": "tCKFaDylrHvIXnqI",
             "sort": 0
           },
           {
@@ -2650,7 +2650,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "6AFmGYqoxRsMxYpq",
+            "_id": "zWFXfLO2JW4vYb5X",
             "folder": null
           },
           {
@@ -2698,7 +2698,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "C4ObVQfFvX7fzvej",
+            "_id": "QQ9NCixxwXRGXvG8",
             "folder": null
           },
           {
@@ -2733,7 +2733,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" }],
-                "children": [{ "uuid": ".Item.skTVnPLBocdVWL8A" }]
+                "children": [{ "uuid": ".Item.eKo8FcdUU3AB4Bxc" }]
               },
               "sources": [
                 { "id": "PZO1110", "pages": "59" },
@@ -2752,7 +2752,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "raUKJLSFscA5XURR",
+            "_id": "K4oSsdRcMBMA61cj",
             "folder": null
           },
           {
@@ -2798,7 +2798,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" }],
-                "children": [{ "uuid": ".Item.K6VJrecNC4KPG9yV" }]
+                "children": [{ "uuid": ".Item.UQRW4uETeX3Mc622" }]
               },
               "showInCombat": true,
               "sources": [
@@ -2813,7 +2813,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "ok8YUvdJmpsdi8Un",
+            "_id": "LK6OVPdD9ksobi4g",
             "folder": null
           },
           {
@@ -2850,7 +2850,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "07za504nq16lz3gR",
+            "_id": "EMyKo92uh2c50pvE",
             "folder": null
           },
           {
@@ -2881,7 +2881,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "lnYYxQhJEafhIyJ7",
+            "_id": "XsOkcrjbf28GQ7oq",
             "folder": null
           },
           {
@@ -2912,7 +2912,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "KnU89eSEO790RfLm",
+            "_id": "h0x1DMI1f1hKvQhY",
             "folder": null
           },
           {
@@ -2940,7 +2940,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "jnnPKMmioCHud8ZJ",
+            "_id": "34oEMjkSnTRJdzqw",
             "folder": null
           },
           {
@@ -2966,7 +2966,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "v6Z1EBrfhUDLXyiV",
+            "_id": "jS6dYGGFNhyJ4J4i",
             "folder": null
           },
           {
@@ -2999,7 +2999,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "lTmnjsllhAa03jem",
+            "_id": "Zj6xDige0Os14Ed2",
             "folder": null
           },
           {
@@ -3019,7 +3019,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "cgrMdxgwO3XVhlW9",
+            "_id": "pY47Y1QHtfXwMNEi",
             "folder": null
           },
           {
@@ -3049,7 +3049,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "fBdw7IaeUgN6OBMp",
+            "_id": "9ZgQn4Je79n0v4KP",
             "folder": null
           },
           {
@@ -3078,23 +3078,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "CpnK8mDAN5oomp8P",
-            "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" },
-            "name": "Stunning Fist",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "115, 135" }],
-              "subType": "feat",
-              "tags": ["Combat", "Unarmed", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" } },
-            "sort": 1300000,
-            "_id": "skTVnPLBocdVWL8A",
+            "_id": "qqWAz1Qb3dSp2vqc",
             "folder": null
           },
           {
@@ -3110,8 +3094,40 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" } },
             "sort": 1400000,
-            "_id": "K6VJrecNC4KPG9yV",
+            "_id": "UQRW4uETeX3Mc622",
             "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" },
+            "name": "Stunning Fist",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "115, 135" }],
+              "subType": "feat",
+              "tags": ["Combat", "Unarmed", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.GsjouI6B8X7BA5wN" } },
+            "sort": 1300000,
+            "_id": "eKo8FcdUU3AB4Bxc",
+            "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" },
+            "name": "Improved Unarmed Strike",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "115, 128" }],
+              "subType": "feat",
+              "tags": ["Combat", "Unarmed", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "wHV3w26ZJiIbNFpm",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.ACEQfonKVqh0fwkK" },
@@ -3140,7 +3156,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "53ukW7CYyGq8kn4n",
+            "_id": "fLr0lSXmdmhtb5g5",
             "sort": 0
           },
           {
@@ -3171,7 +3187,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QCcYOfNp6E6RRcyC",
+            "_id": "mlAzToZH0ZB0PGWV",
             "sort": 0
           },
           {
@@ -3208,7 +3224,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "M53nDzbUOUrOVPxS",
+            "_id": "RUTAs2JGc6d9XfXA",
             "sort": 0
           },
           {
@@ -3227,7 +3243,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "iK5uK9nR4AE76Dfq",
+            "_id": "VxkJhBxhVpnTeF0Z",
             "sort": 0
           },
           {
@@ -3251,7 +3267,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "R31tdjQI66dLKnEc",
+            "_id": "ApNNODHHLejsLb1b",
             "sort": 0
           },
           {
@@ -3275,23 +3291,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "EgCloBnlPXMdO4yc",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.2aTFNMs3pW6nUBlr" },
-            "name": "Improved Unarmed Strike",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "115, 128" }],
-              "subType": "feat",
-              "tags": ["Combat", "Unarmed", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "3JvVzRoJcvEWACvE",
+            "_id": "LODGBAoseY0fGzGF",
             "sort": 0
           },
           {
@@ -3323,7 +3323,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "sE29ghoGg1qHQa1E",
+            "_id": "IBs1v96u2JaiPweo",
             "sort": 0
           },
           {
@@ -3367,7 +3367,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "aXYK4B7DuJ5Zi552",
+            "_id": "aMSPmr2ECSsi0Xhf",
             "sort": 0
           }
         ],
@@ -3377,7 +3377,7 @@
             "img": "icons/svg/unconscious.svg",
             "statuses": ["fatigued"],
             "showIcon": 2,
-            "_id": "UrqgcL3t0oSZqDoI",
+            "_id": "3SRBgk9V4WcIqAtx",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -3400,9 +3400,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407352479,
-              "modifiedTime": 1795407352479,
+              "systemVersion": "12.1",
+              "createdTime": 1797912116153,
+              "modifiedTime": 1797912116153,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -3414,7 +3414,7 @@
             "img": "systems/pf1/icons/conditions/shaken.svg",
             "statuses": ["shaken"],
             "showIcon": 2,
-            "_id": "MW5pTY1evcKOJDvb",
+            "_id": "bO06TXTIBVgfaNIp",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -3437,9 +3437,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407352599,
-              "modifiedTime": 1795407352599,
+              "systemVersion": "12.1",
+              "createdTime": 1797912116295,
+              "modifiedTime": 1797912116295,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -3504,7 +3504,7 @@
           "craft": -2,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": -3,
+          "senseMotive": 2,
           "perform": -3,
           "bluff": -3
         }

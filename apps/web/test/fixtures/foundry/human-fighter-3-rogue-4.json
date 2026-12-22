@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-fighter-3-rogue-4",
     "race": "Human",
@@ -53,7 +53,7 @@
         "name": "human-fighter-3-rogue-4 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "rm8LfvxIMYcn3ZlL",
+        "_id": "lcT3STJplomXcd65",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -96,7 +96,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "oqYELiSqInXk06sg",
+            "_id": "VBEHbinBuOnEiiRd",
             "folder": null,
             "sort": 0
           },
@@ -117,7 +117,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "snFYayr9n7NqNJgg",
+            "_id": "MCJ75K86ZBZtaS7g",
             "folder": null,
             "sort": 0
           },
@@ -138,7 +138,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "TmtfkYb5MGJ65rZN",
+            "_id": "biwAPlhP1yyCW6jI",
             "folder": null,
             "sort": 0
           },
@@ -159,7 +159,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "AgckJoknyQUHvUg3",
+            "_id": "qAFfNeHj4iBqQhdS",
             "folder": null,
             "sort": 0
           },
@@ -180,7 +180,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "bV7SPFgaqpcaOy5b",
+            "_id": "d1H5N3eMqSzLVH0v",
             "folder": null,
             "sort": 0
           },
@@ -201,7 +201,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "rAGR94JmMxLFiwzI",
+            "_id": "0sDXCkFfkFHfBTpW",
             "folder": null,
             "sort": 0
           },
@@ -236,7 +236,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "X4IZKxN5sMhNm0r8",
+            "_id": "d51oXFn22gWwrwnp",
             "sort": 0
           },
           {
@@ -291,14 +291,14 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "ffThwwi0PTWKm12B": 1,
-                    "mf7MDNPhvQGVJjyC": 2,
-                    "e7RJ3SwdoFQCyu8o": 3
+                    "VmCOVW1kcXvaQHGa": 1,
+                    "wI7Kja51vU0KrBWK": 2,
+                    "kcyfKK7GTdpXEaIY": 3
                   }
                 }
               }
             },
-            "_id": "oOInlLVh4WLCYETd",
+            "_id": "JWliFufeXyU3kEDI",
             "sort": 0
           },
           {
@@ -325,7 +325,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "ffThwwi0PTWKm12B",
+            "_id": "VmCOVW1kcXvaQHGa",
             "folder": null
           },
           {
@@ -351,7 +351,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "mf7MDNPhvQGVJjyC",
+            "_id": "wI7Kja51vU0KrBWK",
             "folder": null
           },
           {
@@ -386,7 +386,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "e7RJ3SwdoFQCyu8o",
+            "_id": "kcyfKK7GTdpXEaIY",
             "folder": null
           },
           {
@@ -455,165 +455,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "DrHvOl3o20AkZiWf": 1,
-                    "4PLOIfGQOfjsvtml": 2,
-                    "XB25a38efblMZoow": 2,
-                    "zRXypL1S0erH2SVR": 3,
-                    "Cj710Z6gEqA45OZk": 4,
-                    "TZ8Ftunb5cM5VAhl": 1
+                    "CmP5cQyulfs37uOu": 1,
+                    "9O00f28fbyn6OH4C": 1,
+                    "XRFoXYEKDhsGuUMi": 2,
+                    "pStdV6Hy5R9ZPlpn": 3,
+                    "2X2co5ngZUzgQQFZ": 4,
+                    "7h6Q3TkC2AdqZoYa": 2
                   }
                 }
               }
             },
-            "_id": "yDpzeOAenhcR5ssB",
+            "_id": "ac8QyWoP4tAuzg1I",
             "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk"
-            },
-            "name": "Sneak Attack",
-            "system": {
-              "actions": {
-                "3121tfns5ck508lz": {
-                  "_id": "3121tfns5ck508lz",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "damage": {
-                    "parts": [{ "formula": "(ceil(@class.unlevel / 2))d6", "types": ["precision"] }]
-                  },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Rogue", "Ninja"] },
-              "sources": [{ "id": "PZO1110", "pages": "68" }],
-              "subType": "classFeat",
-              "class": "rogue",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "DrHvOl3o20AkZiWf",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.iBTrvPtn3jczInbn"
-            },
-            "name": "Rogue Talents",
-            "system": {
-              "associations": { "classes": ["Rogue", "Rogue (Unchained)"] },
-              "sources": [{ "id": "PZO1110", "pages": "68-69" }],
-              "subType": "classFeat",
-              "class": "rogue",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 600000,
-            "_id": "4PLOIfGQOfjsvtml",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak"
-            },
-            "name": "Evasion",
-            "system": {
-              "abilityType": "ex",
-              "associations": {
-                "classes": ["Monk", "Monk (Unchained)", "Rogue", "Rogue (Unchained)"]
-              },
-              "contextNotes": {
-                "uBtS14C1NE0b1zR5": {
-                  "target": "ref",
-                  "text": "Reflex halves becomes Reflex negates"
-                }
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "59, 68" },
-                { "id": "PZO1131", "pages": "15" }
-              ],
-              "subType": "classFeat",
-              "class": "rogue",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 700000,
-            "_id": "XB25a38efblMZoow",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj"
-            },
-            "name": "Trap Sense",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Rogue", "Barbarian", "Investigator", "Slayer"] },
-              "contextNotes": {
-                "JJ0NsLIk5pxQy7Sa": {
-                  "target": "ac",
-                  "text": "+[[floor(@class.unlevel / 3)]] dodge vs. traps"
-                },
-                "nXRlpKQ385bKsKPa": {
-                  "target": "ref",
-                  "text": "+[[floor(@class.unlevel / 3)]] vs. traps"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "31, 69" }],
-              "subType": "classFeat",
-              "class": "rogue",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 800000,
-            "_id": "zRXypL1S0erH2SVR",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8"
-            },
-            "name": "Uncanny Dodge",
-            "system": {
-              "abilityType": "ex",
-              "associations": {
-                "classes": ["Barbarian", "Bloodrager", "Rogue", "Rogue (Unchained)", "Skald"]
-              },
-              "contextNotes": {
-                "ImkN87j6iTdKqStP": {
-                  "target": "cmd",
-                  "text": "Does not lose Dex bonus to AC if the attacker is invisible."
-                },
-                "leDfptnNLCyIJ57K": {
-                  "target": "ac",
-                  "text": "Does not lose Dex bonus to AC if the attacker is invisible."
-                },
-                "pzUE7ahoDiS0M0ia": { "target": "ac", "text": "Cannot be caught flat-footed." },
-                "uHEAXucUem1Cx6br": { "target": "cmd", "text": "Cannot be caught flat-footed." }
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "34, 69" },
-                { "id": "PZO1129", "pages": "15" }
-              ],
-              "subType": "classFeat",
-              "class": "rogue",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 900000,
-            "_id": "Cj710Z6gEqA45OZk",
-            "folder": null
           },
           {
             "_stats": {
@@ -651,7 +504,154 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "TZ8Ftunb5cM5VAhl",
+            "_id": "CmP5cQyulfs37uOu",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.6pjr8jMFSKqXkBKk"
+            },
+            "name": "Sneak Attack",
+            "system": {
+              "actions": {
+                "3121tfns5ck508lz": {
+                  "_id": "3121tfns5ck508lz",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "damage": {
+                    "parts": [{ "formula": "(ceil(@class.unlevel / 2))d6", "types": ["precision"] }]
+                  },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Rogue", "Ninja"] },
+              "sources": [{ "id": "PZO1110", "pages": "68" }],
+              "subType": "classFeat",
+              "class": "rogue",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "9O00f28fbyn6OH4C",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak"
+            },
+            "name": "Evasion",
+            "system": {
+              "abilityType": "ex",
+              "associations": {
+                "classes": ["Monk", "Monk (Unchained)", "Rogue", "Rogue (Unchained)"]
+              },
+              "contextNotes": {
+                "uBtS14C1NE0b1zR5": {
+                  "target": "ref",
+                  "text": "Reflex halves becomes Reflex negates"
+                }
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "59, 68" },
+                { "id": "PZO1131", "pages": "15" }
+              ],
+              "subType": "classFeat",
+              "class": "rogue",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 700000,
+            "_id": "XRFoXYEKDhsGuUMi",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.BoEkMviJrW0PKmhj"
+            },
+            "name": "Trap Sense",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Rogue", "Barbarian", "Investigator", "Slayer"] },
+              "contextNotes": {
+                "JJ0NsLIk5pxQy7Sa": {
+                  "target": "ac",
+                  "text": "+[[floor(@class.unlevel / 3)]] dodge vs. traps"
+                },
+                "nXRlpKQ385bKsKPa": {
+                  "target": "ref",
+                  "text": "+[[floor(@class.unlevel / 3)]] vs. traps"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "31, 69" }],
+              "subType": "classFeat",
+              "class": "rogue",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 800000,
+            "_id": "pStdV6Hy5R9ZPlpn",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8"
+            },
+            "name": "Uncanny Dodge",
+            "system": {
+              "abilityType": "ex",
+              "associations": {
+                "classes": ["Barbarian", "Bloodrager", "Rogue", "Rogue (Unchained)", "Skald"]
+              },
+              "contextNotes": {
+                "ImkN87j6iTdKqStP": {
+                  "target": "cmd",
+                  "text": "Does not lose Dex bonus to AC if the attacker is invisible."
+                },
+                "leDfptnNLCyIJ57K": {
+                  "target": "ac",
+                  "text": "Does not lose Dex bonus to AC if the attacker is invisible."
+                },
+                "pzUE7ahoDiS0M0ia": { "target": "ac", "text": "Cannot be caught flat-footed." },
+                "uHEAXucUem1Cx6br": { "target": "cmd", "text": "Cannot be caught flat-footed." }
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "34, 69" },
+                { "id": "PZO1129", "pages": "15" }
+              ],
+              "subType": "classFeat",
+              "class": "rogue",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 900000,
+            "_id": "2X2co5ngZUzgQQFZ",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.iBTrvPtn3jczInbn"
+            },
+            "name": "Rogue Talents",
+            "system": {
+              "associations": { "classes": ["Rogue", "Rogue (Unchained)"] },
+              "sources": [{ "id": "PZO1110", "pages": "68-69" }],
+              "subType": "classFeat",
+              "class": "rogue",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 600000,
+            "_id": "7h6Q3TkC2AdqZoYa",
             "folder": null
           },
           {
@@ -662,19 +662,19 @@
             "name": "Heart of the Streets",
             "system": {
               "changes": {
-                "HiXYbAgw7mffatrw": {
-                  "_id": "HiXYbAgw7mffatrw",
+                "PTC0tBqzAhqSyDUD": {
+                  "_id": "PTC0tBqzAhqSyDUD",
                   "formula": "1",
                   "target": "ref",
                   "type": "racial"
                 }
               },
               "contextNotes": {
-                "mKyWsIf775vcoh3p": {
+                "92agAawbN6xkWn1x": {
                   "target": "ac",
                   "text": "+[[1]] Dodge bonus when adjacent to at least two other allies."
                 },
-                "5GK5qJWr0jEHcMWM": {
+                "GgcP6ZGX43wCpXSt": {
                   "target": "landSpeed",
                   "text": "Crowds do not count as difficult terrain for you"
                 }
@@ -692,31 +692,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "mkxMTU30dQq1G8X0",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "z372cRJY5ViSWVFK",
+            "_id": "5IPlpxDqjcEmVe6T",
             "sort": 0
           },
           {
@@ -740,7 +716,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "4lg5lEROtU0e27Yq",
+            "_id": "5eXsrDBJRauVsBJB",
             "sort": 0
           },
           {
@@ -764,7 +740,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "NFKGSRmrcBP5h9Yp",
+            "_id": "M5nEtJcwOTXgk5yh",
             "sort": 0
           },
           {
@@ -788,7 +764,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "wcU8guLBo48HnXpp",
+            "_id": "3dwfBZRuotIenTlN",
             "sort": 0
           },
           {
@@ -807,7 +783,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "lVnyMeWQBaiib5XR",
+            "_id": "nH0O0nBuLBgcVRFt",
             "sort": 0
           },
           {
@@ -823,7 +799,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "5xKEMnpFfv2mAghU",
+            "_id": "krHoc8NEmCuwhci9",
             "sort": 0
           },
           {
@@ -840,7 +816,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "HLWcuc2swnE6RchO",
+            "_id": "xsLCukHzsxzQcfRN",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "yRuYznNpVGkxM0xX",
             "sort": 0
           },
           {
@@ -874,7 +874,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "yDiZDxmAEnLC4mMJ",
+            "_id": "ItoaqBlvZ10VYxtL",
             "sort": 0
           },
           {
@@ -923,7 +923,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "QdyZDyIr47XhYp1U",
+            "_id": "w0EjlLtBSCIkV2AN",
             "sort": 0
           }
         ],
@@ -985,7 +985,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -997,7 +997,7 @@
         "name": "human-fighter-3-rogue-4 [grappled]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "aCjvQx7KEuuqwLn4",
+        "_id": "G3hOSsq3SmPiI7ZQ",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1040,7 +1040,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "XSVMo5TAXeIjNJfm",
+            "_id": "qd3rKpv5hpj3lUnF",
             "folder": null,
             "sort": 0
           },
@@ -1061,7 +1061,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "QbRtwITqzi739HqR",
+            "_id": "DP1H31IflrU8Tsi7",
             "folder": null,
             "sort": 0
           },
@@ -1082,7 +1082,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "gXY0OHBEjOyNEAwR",
+            "_id": "cXwBdFX41LTDSA1G",
             "folder": null,
             "sort": 0
           },
@@ -1103,7 +1103,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "KNjVZ3ZDmFxuqrDd",
+            "_id": "8WXxopHRQSlHz8rg",
             "folder": null,
             "sort": 0
           },
@@ -1124,7 +1124,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "BPV7aN72WynNUXsL",
+            "_id": "BRhJRNGCnPU9B0fg",
             "folder": null,
             "sort": 0
           },
@@ -1145,7 +1145,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "6fupXSjFiMQIu3fv",
+            "_id": "GrqsyATzUhH8O39S",
             "folder": null,
             "sort": 0
           },
@@ -1180,7 +1180,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "OLpVDz2ZEuPoa9n5",
+            "_id": "KS8h1WvLtpAlXicS",
             "sort": 0
           },
           {
@@ -1235,15 +1235,42 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "yfiv0AGpWi2SPrR8": 2,
-                    "5wFSDtlngyScHhmi": 3,
-                    "urm7PNaEsFsatwTM": 1
+                    "4RygkoQZ8tEaIOHK": 1,
+                    "RvM1EprvNzfu2S1q": 2,
+                    "wi5Cs3MDr0nazpYF": 3
                   }
                 }
               }
             },
-            "_id": "RAs7BiJ6yOS5goFi",
+            "_id": "51U9BcpixueMVScM",
             "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
+            },
+            "name": "Bonus Feats (FGT)",
+            "system": {
+              "associations": { "classes": ["Fighter"] },
+              "changes": {
+                "yoxm5fp1": {
+                  "_id": "yoxm5fp1",
+                  "formula": "1 + floor(@class.unlevel / 2)",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "55" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "4RygkoQZ8tEaIOHK",
+            "folder": null
           },
           {
             "_stats": {
@@ -1268,7 +1295,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "yfiv0AGpWi2SPrR8",
+            "_id": "RvM1EprvNzfu2S1q",
             "folder": null
           },
           {
@@ -1303,34 +1330,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "5wFSDtlngyScHhmi",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
-            },
-            "name": "Bonus Feats (FGT)",
-            "system": {
-              "associations": { "classes": ["Fighter"] },
-              "changes": {
-                "yoxm5fp1": {
-                  "_id": "yoxm5fp1",
-                  "formula": "1 + floor(@class.unlevel / 2)",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "55" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "urm7PNaEsFsatwTM",
+            "_id": "wi5Cs3MDr0nazpYF",
             "folder": null
           },
           {
@@ -1399,17 +1399,17 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "DY0HcU28P8hxB7D6": 1,
-                    "WganVhEigDVqR9Or": 1,
-                    "OqKTNzuDQm7TCa8d": 2,
-                    "ljsJuv8k5LsCHnlz": 2,
-                    "N3q9fQbZ8fxvj7fO": 3,
-                    "sLujVC5HcsSzmjUC": 4
+                    "UVjN3XOKQpQKosJC": 1,
+                    "3rfYBrCV4WPiKNVx": 1,
+                    "z9HslvSlo35NHwZf": 2,
+                    "RaYH2ho1N8NL8CDl": 2,
+                    "y3JnoW5blbEeKeoh": 3,
+                    "t1OYXwDXxSGcvATw": 4
                   }
                 }
               }
             },
-            "_id": "zXZ1iyzbZp2tiLM2",
+            "_id": "fvyHUglJbhXWxK7T",
             "sort": 0
           },
           {
@@ -1448,7 +1448,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "DY0HcU28P8hxB7D6",
+            "_id": "UVjN3XOKQpQKosJC",
             "folder": null
           },
           {
@@ -1478,7 +1478,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "WganVhEigDVqR9Or",
+            "_id": "3rfYBrCV4WPiKNVx",
             "folder": null
           },
           {
@@ -1497,7 +1497,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "OqKTNzuDQm7TCa8d",
+            "_id": "z9HslvSlo35NHwZf",
             "folder": null
           },
           {
@@ -1528,7 +1528,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "ljsJuv8k5LsCHnlz",
+            "_id": "RaYH2ho1N8NL8CDl",
             "folder": null
           },
           {
@@ -1558,7 +1558,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "N3q9fQbZ8fxvj7fO",
+            "_id": "y3JnoW5blbEeKeoh",
             "folder": null
           },
           {
@@ -1595,7 +1595,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "sLujVC5HcsSzmjUC",
+            "_id": "t1OYXwDXxSGcvATw",
             "folder": null
           },
           {
@@ -1606,19 +1606,19 @@
             "name": "Heart of the Streets",
             "system": {
               "changes": {
-                "HiXYbAgw7mffatrw": {
-                  "_id": "HiXYbAgw7mffatrw",
+                "PTC0tBqzAhqSyDUD": {
+                  "_id": "PTC0tBqzAhqSyDUD",
                   "formula": "1",
                   "target": "ref",
                   "type": "racial"
                 }
               },
               "contextNotes": {
-                "mKyWsIf775vcoh3p": {
+                "92agAawbN6xkWn1x": {
                   "target": "ac",
                   "text": "+[[1]] Dodge bonus when adjacent to at least two other allies."
                 },
-                "5GK5qJWr0jEHcMWM": {
+                "GgcP6ZGX43wCpXSt": {
                   "target": "landSpeed",
                   "text": "Crowds do not count as difficult terrain for you"
                 }
@@ -1636,7 +1636,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "DOv4E5tz1h9v9yz4",
+            "_id": "OdqM1vTPQQczqhwA",
             "sort": 0
           },
           {
@@ -1660,7 +1660,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "SPC4ynVWoKH6MiY6",
+            "_id": "dbSAaSDbcZ0xf6jA",
             "sort": 0
           },
           {
@@ -1684,7 +1684,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "aoLysthwlwr072kd",
+            "_id": "a1nXue1uzolK3u2s",
             "sort": 0
           },
           {
@@ -1708,7 +1708,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "4KUMb02fjbooyDYg",
+            "_id": "7tczEmw1HIApGdCZ",
             "sort": 0
           },
           {
@@ -1732,40 +1732,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Yn3W6tqW0h8BU30g",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme" },
-            "name": "Weapon Finesse",
-            "system": {
-              "changeFlags": ["weaponFinesse"],
-              "sources": [{ "id": "PZO1110", "pages": "117, 136" }],
-              "subType": "feat",
-              "tags": ["Combat", "Weapon"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "nRQJRlmTUBAi49t7",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.R7L4SlGRlnThqFrP" },
-            "name": "Mobility",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 130" }],
-              "subType": "feat",
-              "tags": ["Combat", "Movement", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "7neOdFgxjIzf9kx9",
+            "_id": "PvXa2uCHumbSMftp",
             "sort": 0
           },
           {
@@ -1784,7 +1751,40 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "GHKnJLEgjTR91HLd",
+            "_id": "NvZaiY0C2fIxy6zb",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.R7L4SlGRlnThqFrP" },
+            "name": "Mobility",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "114, 130" }],
+              "subType": "feat",
+              "tags": ["Combat", "Movement", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "IAgjzA5JpziU4oUX",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme" },
+            "name": "Weapon Finesse",
+            "system": {
+              "changeFlags": ["weaponFinesse"],
+              "sources": [{ "id": "PZO1110", "pages": "117, 136" }],
+              "subType": "feat",
+              "tags": ["Combat", "Weapon"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "5PrvU4XPCE1NNbIq",
             "sort": 0
           },
           {
@@ -1818,7 +1818,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "H1Wt5xC5Xe5NxuKa",
+            "_id": "S6dzbkPdoYBxUMqx",
             "sort": 0
           },
           {
@@ -1867,7 +1867,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "CYoeY9iFQyBoahGr",
+            "_id": "B2Mff703uGSlgk4W",
             "sort": 0
           }
         ],
@@ -1877,7 +1877,7 @@
             "img": "systems/pf1/icons/conditions/grappled.svg",
             "statuses": ["grappled"],
             "showIcon": 2,
-            "_id": "lsMHkDSISF4NuI0B",
+            "_id": "FGTc0goVcqhlXcls",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -1900,9 +1900,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407425823,
-              "modifiedTime": 1795407425823,
+              "systemVersion": "12.1",
+              "createdTime": 1797912229492,
+              "modifiedTime": 1797912229492,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -1967,7 +1967,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -1979,7 +1979,7 @@
         "name": "human-fighter-3-rogue-4 [haste]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "LaUga9WDLeA2ozjB",
+        "_id": "xs9bveT9hqLL425i",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -2022,7 +2022,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "1Jvy2JXfREyuPlRE",
+            "_id": "Ee496iNCfyLoDJTa",
             "folder": null,
             "sort": 0
           },
@@ -2043,7 +2043,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "U8UsHfRlMd6j8k4A",
+            "_id": "cw25o9ZhLVCgIIjw",
             "folder": null,
             "sort": 0
           },
@@ -2064,7 +2064,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "C3YpznA6MWUtGRBk",
+            "_id": "J88PmWpa9k5s8wuk",
             "folder": null,
             "sort": 0
           },
@@ -2085,7 +2085,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "rARDDNTx1eo0erb6",
+            "_id": "fNQLTNMkp9rJMp5N",
             "folder": null,
             "sort": 0
           },
@@ -2106,7 +2106,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "msHqdC5VRgHZMBTU",
+            "_id": "tg4DNXlu9rEeQ9xs",
             "folder": null,
             "sort": 0
           },
@@ -2127,7 +2127,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "PBoeHlaFP53VUdfq",
+            "_id": "aF76IQ68SSQIj6eo",
             "folder": null,
             "sort": 0
           },
@@ -2162,7 +2162,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "j2R1SOxUjjxo9VGw",
+            "_id": "bipVDgCYNQb6umVf",
             "sort": 0
           },
           {
@@ -2217,14 +2217,14 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "cMTH4BNgEGkYXjQZ": 1,
-                    "3vvw8eCgeXH5UmPA": 2,
-                    "DTlJe8ZBWfANTunv": 3
+                    "3Xmj5QUXtCx44UEe": 1,
+                    "9g9tHtsE02qQePam": 3,
+                    "tzEj563CyoSRoxmP": 2
                   }
                 }
               }
             },
-            "_id": "fPx2tYx4hukg1rex",
+            "_id": "vGOBEuzQ2EiHrUR0",
             "sort": 0
           },
           {
@@ -2251,33 +2251,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "cMTH4BNgEGkYXjQZ",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.h0Brxw6khcjlEf1T"
-            },
-            "name": "Bravery",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Fighter"] },
-              "contextNotes": {
-                "8o852MvQnKASJDU4": {
-                  "target": "will",
-                  "text": "+[[floor((@class.level + 2) / 4)]] vs fear effects"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "55" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 200000,
-            "_id": "3vvw8eCgeXH5UmPA",
+            "_id": "3Xmj5QUXtCx44UEe",
             "folder": null
           },
           {
@@ -2312,7 +2286,33 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "DTlJe8ZBWfANTunv",
+            "_id": "9g9tHtsE02qQePam",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.h0Brxw6khcjlEf1T"
+            },
+            "name": "Bravery",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Fighter"] },
+              "contextNotes": {
+                "8o852MvQnKASJDU4": {
+                  "target": "will",
+                  "text": "+[[floor((@class.level + 2) / 4)]] vs fear effects"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "55" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "tzEj563CyoSRoxmP",
             "folder": null
           },
           {
@@ -2381,17 +2381,17 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "wXSZPhucgG7CRAfM": 1,
-                    "XLjTEvNzep2dAcnW": 1,
-                    "n0GrsNEhazQ4XNNO": 2,
-                    "13GUrcqm5kJNbxCO": 2,
-                    "IdZs1fGFBDkmaLCz": 3,
-                    "yv1b8bp3ojESqtSD": 4
+                    "aeyWDRnHojkLqWAL": 1,
+                    "o9XBkAGjsKYuiNQm": 1,
+                    "7s12U2UXXnsnNO0l": 2,
+                    "f0rfM3Aso8kqLhBp": 2,
+                    "s36MsFWxgY6IMppi": 3,
+                    "V6Ua1vS3mwLvGcdY": 4
                   }
                 }
               }
             },
-            "_id": "YiemXcOnPngzutAo",
+            "_id": "MdRW6InQ7eGdGD7R",
             "sort": 0
           },
           {
@@ -2430,7 +2430,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "wXSZPhucgG7CRAfM",
+            "_id": "aeyWDRnHojkLqWAL",
             "folder": null
           },
           {
@@ -2460,7 +2460,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "XLjTEvNzep2dAcnW",
+            "_id": "o9XBkAGjsKYuiNQm",
             "folder": null
           },
           {
@@ -2479,7 +2479,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "n0GrsNEhazQ4XNNO",
+            "_id": "7s12U2UXXnsnNO0l",
             "folder": null
           },
           {
@@ -2510,7 +2510,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "13GUrcqm5kJNbxCO",
+            "_id": "f0rfM3Aso8kqLhBp",
             "folder": null
           },
           {
@@ -2540,7 +2540,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "IdZs1fGFBDkmaLCz",
+            "_id": "s36MsFWxgY6IMppi",
             "folder": null
           },
           {
@@ -2577,7 +2577,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "yv1b8bp3ojESqtSD",
+            "_id": "V6Ua1vS3mwLvGcdY",
             "folder": null
           },
           {
@@ -2588,19 +2588,19 @@
             "name": "Heart of the Streets",
             "system": {
               "changes": {
-                "HiXYbAgw7mffatrw": {
-                  "_id": "HiXYbAgw7mffatrw",
+                "PTC0tBqzAhqSyDUD": {
+                  "_id": "PTC0tBqzAhqSyDUD",
                   "formula": "1",
                   "target": "ref",
                   "type": "racial"
                 }
               },
               "contextNotes": {
-                "mKyWsIf775vcoh3p": {
+                "92agAawbN6xkWn1x": {
                   "target": "ac",
                   "text": "+[[1]] Dodge bonus when adjacent to at least two other allies."
                 },
-                "5GK5qJWr0jEHcMWM": {
+                "GgcP6ZGX43wCpXSt": {
                   "target": "landSpeed",
                   "text": "Crowds do not count as difficult terrain for you"
                 }
@@ -2618,31 +2618,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "sqGO5b7dL714V80h",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "uM4dkoezSln6zRaX",
+            "_id": "qpV87X89853XuLgy",
             "sort": 0
           },
           {
@@ -2666,7 +2642,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hrUzWleQaE9oAdyw",
+            "_id": "y6X40ke1HkkGfXIs",
             "sort": 0
           },
           {
@@ -2690,7 +2666,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Ah6VT1d4yc4f3LST",
+            "_id": "e1738ZXVCNixw9Qk",
             "sort": 0
           },
           {
@@ -2714,7 +2690,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "xP65bqP8dr4VoQHn",
+            "_id": "ua4PLPAhw1KdEOUt",
             "sort": 0
           },
           {
@@ -2733,7 +2709,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "iU5ZidN0XuQwT3v4",
+            "_id": "8EA8gv5p4dvcfyG0",
             "sort": 0
           },
           {
@@ -2749,7 +2725,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "f1hSTKLZqDC8WYZ7",
+            "_id": "tFp8qIhE7wYCt9Gj",
             "sort": 0
           },
           {
@@ -2766,7 +2742,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "VD3PbcDtNC3f5MA8",
+            "_id": "ASXDDTTaUdcx6kmp",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "d1buBDAIliZF2wcZ",
             "sort": 0
           },
           {
@@ -2800,7 +2800,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "4wz8s19PBVIjNY9r",
+            "_id": "0TG1sC1OsNAqJKNx",
             "sort": 0
           },
           {
@@ -2849,7 +2849,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "5zQLD8vI8P6Imcw7",
+            "_id": "6XnrnjCE0gLBHXlg",
             "sort": 0
           },
           {
@@ -2861,13 +2861,13 @@
               "changes": {
                 "4iimhrzg": {
                   "_id": "4iimhrzg",
-                  "formula": "min(@attributes.speed.burrow.base, 30)",
+                  "formula": "min(@movement.burrow.base, 30)",
                   "target": "burrowSpeed",
                   "type": "enh"
                 },
                 "8chno7s8": {
                   "_id": "8chno7s8",
-                  "formula": "min(@attributes.speed.climb.base, 30)",
+                  "formula": "min(@movement.climb.base, 30)",
                   "target": "climbSpeed",
                   "type": "enh"
                 },
@@ -2880,19 +2880,19 @@
                 },
                 "o3i44my7": {
                   "_id": "o3i44my7",
-                  "formula": "min(@attributes.speed.swim.base, 30)",
+                  "formula": "min(@movement.swim.base, 30)",
                   "target": "swimSpeed",
                   "type": "enh"
                 },
                 "t7kdmcvh": {
                   "_id": "t7kdmcvh",
-                  "formula": "min(@attributes.speed.land.base, 30)",
+                  "formula": "min(@movement.land.base, 30)",
                   "target": "landSpeed",
                   "type": "enh"
                 },
                 "uog1v33r": {
                   "_id": "uog1v33r",
-                  "formula": "min(@attributes.speed.fly.base, 30)",
+                  "formula": "min(@movement.fly.base, 30)",
                   "target": "flySpeed",
                   "type": "enh"
                 },
@@ -2907,7 +2907,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "491OmpMjrhLPb1zr",
+            "_id": "xBNJUMMYTKLYWTiM",
             "sort": 0
           }
         ],
@@ -2969,7 +2969,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -2981,7 +2981,7 @@
         "name": "human-fighter-3-rogue-4 [enlarged]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "o56uvafP9G2obW8i",
+        "_id": "xPww3CQRko9tgLwV",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -3024,7 +3024,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "93iA40znVjIsmdZs",
+            "_id": "27lxWZFxl8jYPwu4",
             "folder": null,
             "sort": 0
           },
@@ -3045,7 +3045,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "NTTYpKE4fWY8XseV",
+            "_id": "KttjhPB49xp9rCJC",
             "folder": null,
             "sort": 0
           },
@@ -3066,7 +3066,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "973z5qNEUBJaAbVv",
+            "_id": "VU28XG8Mj6PV8PHX",
             "folder": null,
             "sort": 0
           },
@@ -3087,7 +3087,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "klmcattXLH7Uogwq",
+            "_id": "vsSV6HIscC6uoqfi",
             "folder": null,
             "sort": 0
           },
@@ -3108,7 +3108,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "tjL0g3xYLMidBZAp",
+            "_id": "OhcRRlmJximpRsPs",
             "folder": null,
             "sort": 0
           },
@@ -3129,7 +3129,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "kmSwY8ZiVBmy454E",
+            "_id": "zDrwWOduKxIYFuVa",
             "folder": null,
             "sort": 0
           },
@@ -3164,7 +3164,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "6ThHVLNzRg9QbApR",
+            "_id": "FnEVxMuIFzuzE2n8",
             "sort": 0
           },
           {
@@ -3219,14 +3219,14 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "URQlsUlHpZ2CkxCi": 1,
-                    "lR6O3Ga0fgQ0Hvsg": 2,
-                    "DeCd0kSs9nH6qGuo": 3
+                    "uJKdB4xc6vtvX6cf": 1,
+                    "i2SF4FfUp8g87Ets": 2,
+                    "TsQKZp4Q0CZ4DIfi": 3
                   }
                 }
               }
             },
-            "_id": "V6CILBwbfarSlJO2",
+            "_id": "aAYQIImNN4FAt0qw",
             "sort": 0
           },
           {
@@ -3253,7 +3253,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "URQlsUlHpZ2CkxCi",
+            "_id": "uJKdB4xc6vtvX6cf",
             "folder": null
           },
           {
@@ -3279,7 +3279,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "lR6O3Ga0fgQ0Hvsg",
+            "_id": "i2SF4FfUp8g87Ets",
             "folder": null
           },
           {
@@ -3314,7 +3314,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "DeCd0kSs9nH6qGuo",
+            "_id": "TsQKZp4Q0CZ4DIfi",
             "folder": null
           },
           {
@@ -3383,17 +3383,17 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "YTaPwzONKguX3opP": 1,
-                    "ALTI68ILvobeajfI": 1,
-                    "5YlFskJPrTZ0DdU4": 2,
-                    "GV9n5dEOA6QRg7h6": 2,
-                    "otczSYmr82kkEPBp": 3,
-                    "exJvhoUAQSFywgIX": 4
+                    "FFB8nME2PD1AGS3S": 1,
+                    "3kCKe5qamKuIvKaI": 1,
+                    "6GGkKwLYMWRgKpIw": 2,
+                    "30Au7daX9w7fmORb": 2,
+                    "CrQ0k9iBMmNT1T7i": 3,
+                    "nD45g1uotn4YOdlN": 4
                   }
                 }
               }
             },
-            "_id": "qh6ff5KIEjZl25X9",
+            "_id": "KQliAvUDo2eb3SRX",
             "sort": 0
           },
           {
@@ -3432,7 +3432,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "YTaPwzONKguX3opP",
+            "_id": "FFB8nME2PD1AGS3S",
             "folder": null
           },
           {
@@ -3462,7 +3462,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "ALTI68ILvobeajfI",
+            "_id": "3kCKe5qamKuIvKaI",
             "folder": null
           },
           {
@@ -3481,7 +3481,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "5YlFskJPrTZ0DdU4",
+            "_id": "6GGkKwLYMWRgKpIw",
             "folder": null
           },
           {
@@ -3512,7 +3512,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "GV9n5dEOA6QRg7h6",
+            "_id": "30Au7daX9w7fmORb",
             "folder": null
           },
           {
@@ -3542,7 +3542,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "otczSYmr82kkEPBp",
+            "_id": "CrQ0k9iBMmNT1T7i",
             "folder": null
           },
           {
@@ -3579,7 +3579,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "exJvhoUAQSFywgIX",
+            "_id": "nD45g1uotn4YOdlN",
             "folder": null
           },
           {
@@ -3590,19 +3590,19 @@
             "name": "Heart of the Streets",
             "system": {
               "changes": {
-                "HiXYbAgw7mffatrw": {
-                  "_id": "HiXYbAgw7mffatrw",
+                "PTC0tBqzAhqSyDUD": {
+                  "_id": "PTC0tBqzAhqSyDUD",
                   "formula": "1",
                   "target": "ref",
                   "type": "racial"
                 }
               },
               "contextNotes": {
-                "mKyWsIf775vcoh3p": {
+                "92agAawbN6xkWn1x": {
                   "target": "ac",
                   "text": "+[[1]] Dodge bonus when adjacent to at least two other allies."
                 },
-                "5GK5qJWr0jEHcMWM": {
+                "GgcP6ZGX43wCpXSt": {
                   "target": "landSpeed",
                   "text": "Crowds do not count as difficult terrain for you"
                 }
@@ -3620,7 +3620,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "wO5RBUfDMZLfTbL2",
+            "_id": "1sXkWPh402eXZ38e",
             "sort": 0
           },
           {
@@ -3644,7 +3644,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "uJy7azCVCC6TtPzO",
+            "_id": "FexKaAPt7VCuN3r4",
             "sort": 0
           },
           {
@@ -3668,7 +3668,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jy8cIgtjxpq9Ah1e",
+            "_id": "mbRHOhjn9hWemBrp",
             "sort": 0
           },
           {
@@ -3692,7 +3692,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "EiI7HbhTYhdaVYQs",
+            "_id": "touXyRmVdj9kwsw7",
             "sort": 0
           },
           {
@@ -3716,7 +3716,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "pXsvesJGulOD4iS0",
+            "_id": "lIFIDMCZeSRurXPj",
             "sort": 0
           },
           {
@@ -3735,7 +3735,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "eqzHDFySwR7fBFC8",
+            "_id": "kbwQYG3LQ79lDKMc",
             "sort": 0
           },
           {
@@ -3751,7 +3751,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "2rog5LaOb6poPyzn",
+            "_id": "4IqnNTGWecm5ZJbN",
             "sort": 0
           },
           {
@@ -3768,7 +3768,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "GAIf2G70laBkRNNy",
+            "_id": "IwBo4Jz0l98IJ6ZN",
             "sort": 0
           },
           {
@@ -3802,7 +3802,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "vvSfeiFrBfwvVnTA",
+            "_id": "fxGBswJ8e7aI0GqN",
             "sort": 0
           },
           {
@@ -3851,7 +3851,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "bzxIONK7WrAAt6Fm",
+            "_id": "35Algx050ObVQp87",
             "sort": 0
           },
           {
@@ -3890,7 +3890,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "v2I7l7vdnx2aGBrW",
+            "_id": "U5FqeUGT9gF6hikd",
             "sort": 0
           }
         ],
@@ -3952,7 +3952,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }

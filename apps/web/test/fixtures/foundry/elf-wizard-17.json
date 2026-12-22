@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "elf-wizard-17",
     "race": "Elf",
@@ -50,7 +50,7 @@
         "name": "elf-wizard-17 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "9Zfj981XPeVormvy",
+        "_id": "TBJeFDzV6ESXPtzL",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -93,7 +93,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "GQRRGWMAKMY3eOrB",
+            "_id": "IEldoAXlxWHtT7wI",
             "folder": null,
             "sort": 0
           },
@@ -114,7 +114,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "6jgLpD0Vvj7aFB4N",
+            "_id": "5HXlAdlRCbf2Ksr7",
             "folder": null,
             "sort": 0
           },
@@ -135,7 +135,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "g9Mu0c36GOBfDKSh",
+            "_id": "ZoxmhFuPXifhWYMk",
             "folder": null,
             "sort": 0
           },
@@ -157,7 +157,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "rv8NzsAYK6Vkd1PC",
+            "_id": "aHn1PDTVtcfPcDqv",
             "folder": null,
             "sort": 0
           },
@@ -178,7 +178,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "4SoszF9BzpVUKJcq",
+            "_id": "x4FdlKO5pmbEtQNQ",
             "folder": null,
             "sort": 0
           },
@@ -200,7 +200,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ayGYykXED000iRTZ",
+            "_id": "x74261xnHASP2EQy",
             "folder": null,
             "sort": 0
           },
@@ -258,7 +258,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "EOZNoTdx8HheMcFn",
+            "_id": "BQ50zqczsxhsWvXk",
             "sort": 0
           },
           {
@@ -318,18 +318,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "ET2Y8B1B3S5mg8U4": 1,
-                    "rp54yVARX9DnOElY": 1,
-                    "MVz89eJS0OYW3Pbd": 1,
-                    "9UQ6G5MjuwtEMhNt": 1,
-                    "pXp66HTgEUh8IzKe": 1,
-                    "RO1QF3x4HZKXmDND": 1,
-                    "oa5vrcWjVIDsAkjl": 5
+                    "Xqb5Gg4odMDNgKfK": 1,
+                    "FuGha4p5SZu6a0Hk": 1,
+                    "aoey220zW7YI31By": 1,
+                    "ONavXSesdPFKkNuz": 1,
+                    "7eSdXvzUv53rQWl9": 1,
+                    "2KAnYfTU4jjgyP8k": 1,
+                    "dcYYU6inWVx2bcrm": 5
                   }
                 }
               }
             },
-            "_id": "dBXMV3DbBqQmNspF",
+            "_id": "2QRsOPW0BQtdWsjk",
             "sort": 0
           },
           {
@@ -344,7 +344,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -365,7 +365,7 @@
               },
               "restrictions": []
             },
-            "_id": "N3Ks2IKGQPJEs6Df",
+            "_id": "JJ2OzMB5qvfJQzOY",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -388,7 +388,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "ET2Y8B1B3S5mg8U4",
+            "_id": "Xqb5Gg4odMDNgKfK",
             "folder": null
           },
           {
@@ -407,7 +407,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "rp54yVARX9DnOElY",
+            "_id": "FuGha4p5SZu6a0Hk",
             "folder": null
           },
           {
@@ -427,7 +427,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.y0sw4FYn6kOx8EmZ" }]
+                "children": [{ "uuid": ".Item.9KnQxWfEK26gRFBs" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -438,7 +438,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "MVz89eJS0OYW3Pbd",
+            "_id": "aoey220zW7YI31By",
             "folder": null
           },
           {
@@ -475,7 +475,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "9UQ6G5MjuwtEMhNt",
+            "_id": "ONavXSesdPFKkNuz",
             "folder": null
           },
           {
@@ -487,7 +487,7 @@
               "associations": { "classes": ["Wizard"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.rJHDF2gluJTJzhGD" }]
+                "children": [{ "uuid": ".Item.1U4RcebpRguLEuZH" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -498,7 +498,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "pXp66HTgEUh8IzKe",
+            "_id": "7eSdXvzUv53rQWl9",
             "folder": null
           },
           {
@@ -517,7 +517,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "RO1QF3x4HZKXmDND",
+            "_id": "2KAnYfTU4jjgyP8k",
             "folder": null
           },
           {
@@ -544,7 +544,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "oa5vrcWjVIDsAkjl",
+            "_id": "dcYYU6inWVx2bcrm",
             "folder": null
           },
           {
@@ -560,7 +560,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
             "sort": 700000,
-            "_id": "y0sw4FYn6kOx8EmZ",
+            "_id": "9KnQxWfEK26gRFBs",
             "folder": null
           },
           {
@@ -582,7 +582,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "rJHDF2gluJTJzhGD",
+            "_id": "1U4RcebpRguLEuZH",
             "folder": null
           },
           {
@@ -606,7 +606,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "LXU6OxjeEoscn1Cn",
+            "_id": "KNDpjgntSM3yapMh",
             "sort": 0
           },
           {
@@ -630,23 +630,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "s40T4YlmAj3H1t0r",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
-            "name": "Combat Casting",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
-              "subType": "feat",
-              "tags": ["General", "Magic", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "o8hLLS2ZZeQjyV3b",
+            "_id": "beBILF5y0gwvpjC3",
             "sort": 0
           },
           {
@@ -670,31 +654,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "LUF4yXh4X6cJpgeo",
+            "_id": "bxYGnDA3pvUIZTll",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
-            "name": "Great Fortitude",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
+            "name": "Combat Casting",
             "system": {
-              "changes": {
-                "0rubibb4": {
-                  "_id": "0rubibb4",
-                  "formula": "2",
-                  "target": "fort",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
+              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
               "subType": "feat",
-              "tags": ["General", "Saving Throw", "Defensive"],
+              "tags": ["General", "Magic", "Defensive"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "5MuP6LJVzSA60AGd",
+            "_id": "yVpmJ4jL56j3tTQb",
             "sort": 0
           },
           {
@@ -718,7 +694,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hPGjbzGDm6yiMHUd",
+            "_id": "UWQ7wJwLjCp61mXD",
             "sort": 0
           },
           {
@@ -737,7 +713,47 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "mPSKOX8H2UwdtkNv",
+            "_id": "g4pxL8AR7XQ0PN7K",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
+            "name": "Great Fortitude",
+            "system": {
+              "changes": {
+                "0rubibb4": {
+                  "_id": "0rubibb4",
+                  "formula": "2",
+                  "target": "fort",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "dKMBqDCVU7MmBkEK",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.QvlxYVVsBDlykPKe" },
+            "name": "Arcane Strike",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "114, 118" }],
+              "subType": "feat",
+              "tags": ["Combat", "Weapon", "Magic", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "JY5YbiGgcCbTCkJQ",
             "sort": 0
           },
           {
@@ -756,23 +772,51 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "29xJxPlWXqqIpChS",
+            "_id": "t47YoGp1omopaP5I",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.QvlxYVVsBDlykPKe" },
-            "name": "Arcane Strike",
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.FIMH8jUpVdQXyMBj" },
+            "folder": "LhglMTF2yolyMayX",
+            "name": "Headband of Vast Intelligence +4",
             "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 118" }],
-              "subType": "feat",
-              "tags": ["Combat", "Weapon", "Magic", "Offensive"],
-              "alignments": {}
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
+              "changes": {
+                "4pjutymj": { "_id": "4pjutymj", "formula": "4", "target": "int", "type": "enh" }
+              },
+              "cl": 8,
+              "creation": {
+                "cost": { "unit": "gp", "value": 8000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 16000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "headband",
+              "sources": [
+                { "id": "PZO1123", "pages": "251" },
+                { "id": "PZO1110", "pages": "517" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
             },
-            "type": "feat",
+            "type": "equipment",
             "effects": [],
-            "folder": null,
             "flags": {},
-            "_id": "hZdCUCrcKOxA4O1M",
+            "_id": "B6kIbRDpXbtG37Td",
             "sort": 0
           },
           {
@@ -821,51 +865,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "jif39vGcjeSHDWeQ",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.FIMH8jUpVdQXyMBj" },
-            "folder": "LhglMTF2yolyMayX",
-            "name": "Headband of Vast Intelligence +4",
-            "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "trs" },
-              "changes": {
-                "4pjutymj": { "_id": "4pjutymj", "formula": "4", "target": "int", "type": "enh" }
-              },
-              "cl": 8,
-              "creation": {
-                "cost": { "unit": "gp", "value": 8000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 16000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "headband",
-              "sources": [
-                { "id": "PZO1123", "pages": "251" },
-                { "id": "PZO1110", "pages": "517" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "ibkic79VxLy6ezlN",
+            "_id": "8FA6S2ZqXVakZgjB",
             "sort": 0
           },
           {
@@ -913,7 +913,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "XsMJ3evJyJ1pAwio",
+            "_id": "D756jNZGUx9Sgndj",
             "sort": 0
           },
           {
@@ -956,7 +956,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "nTCNrCOAyl8f757Y",
+            "_id": "4IxN1Rl19FbP7muo",
             "sort": 0
           }
         ],
@@ -1018,7 +1018,7 @@
           "craft": 7,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 0,
           "perform": -1,
           "bluff": -1
         }
@@ -1030,7 +1030,7 @@
         "name": "elf-wizard-17 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "g8ubx326hmYc3gDA",
+        "_id": "GrQQTvySU3UjVcsa",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -1073,7 +1073,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "m3VaS56jPGbuB6tc",
+            "_id": "63djaIaZnbc9NDcr",
             "folder": null,
             "sort": 0
           },
@@ -1094,7 +1094,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "39BSmB2ttKDjsZb0",
+            "_id": "MTPV0J2aDCBBifOo",
             "folder": null,
             "sort": 0
           },
@@ -1115,7 +1115,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "6sg6TKagD2PuqXOb",
+            "_id": "VqI2At1y9eYThJQA",
             "folder": null,
             "sort": 0
           },
@@ -1137,7 +1137,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "TurQDbRKW2JyHdSZ",
+            "_id": "ad8IunmmBUq9bzVd",
             "folder": null,
             "sort": 0
           },
@@ -1158,7 +1158,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "crPP7s4XerjOHlVj",
+            "_id": "79OOHbTE75wgiGGH",
             "folder": null,
             "sort": 0
           },
@@ -1180,7 +1180,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "MdBzzuoztEUeihER",
+            "_id": "chwyh8QDoEnD82cA",
             "folder": null,
             "sort": 0
           },
@@ -1238,7 +1238,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "h4Eq8P2Ecf22YoKb",
+            "_id": "E7ShonWXemMPUgfw",
             "sort": 0
           },
           {
@@ -1298,18 +1298,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "GfyhgQVd6AKGq3oL": 1,
-                    "ZzDRQNAdezfmBhQr": 1,
-                    "Uebic73PCVVXKxas": 1,
-                    "Cwh91lcqNXjOCMK9": 1,
-                    "5pQhZ67tEw0GoQhp": 1,
-                    "5Iq2ZslIYWBa2BzX": 1,
-                    "gMV86jFc0DSOYZEP": 5
+                    "tnLwEBKRCr2RQZaX": 1,
+                    "8kJ06D1bpE0UTT4Y": 1,
+                    "BdtsHDlqEp8e7i35": 1,
+                    "zXSjnJU7vXFPbdso": 1,
+                    "oiJ73xd9v28ffUmk": 1,
+                    "n8a0doNYuXCXCyRy": 5,
+                    "kwcWMMYmoRMVFlBQ": 1
                   }
                 }
               }
             },
-            "_id": "hIcMw65P7E8MbOKq",
+            "_id": "aTzjTVcmYThigKfJ",
             "sort": 0
           },
           {
@@ -1324,7 +1324,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1345,31 +1345,12 @@
               },
               "restrictions": []
             },
-            "_id": "WgC9mEqN0DKiQxTZ",
+            "_id": "uEz0Vb0seVTPFRUy",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
-            },
-            "name": "Arcane Bond",
-            "system": {
-              "associations": { "classes": ["Wizard"] },
-              "sources": [{ "id": "PZO1110", "pages": "78" }],
-              "subType": "classFeat",
-              "class": "wizard",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "GfyhgQVd6AKGq3oL",
-            "folder": null
           },
           {
             "_stats": {
@@ -1387,7 +1368,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "ZzDRQNAdezfmBhQr",
+            "_id": "tnLwEBKRCr2RQZaX",
             "folder": null
           },
           {
@@ -1407,7 +1388,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.7wrfpICJ7evJM132" }]
+                "children": [{ "uuid": ".Item.v2ytOk89SuzMF6Uk" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -1418,7 +1399,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "Uebic73PCVVXKxas",
+            "_id": "8kJ06D1bpE0UTT4Y",
             "folder": null
           },
           {
@@ -1455,7 +1436,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "Cwh91lcqNXjOCMK9",
+            "_id": "BdtsHDlqEp8e7i35",
             "folder": null
           },
           {
@@ -1467,7 +1448,7 @@
               "associations": { "classes": ["Wizard"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.ycAYBDIyJeq00LLa" }]
+                "children": [{ "uuid": ".Item.pxnNd6wWMwDKQbEt" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -1478,7 +1459,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "5pQhZ67tEw0GoQhp",
+            "_id": "zXSjnJU7vXFPbdso",
             "folder": null
           },
           {
@@ -1497,7 +1478,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "5Iq2ZslIYWBa2BzX",
+            "_id": "oiJ73xd9v28ffUmk",
             "folder": null
           },
           {
@@ -1524,7 +1505,42 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "gMV86jFc0DSOYZEP",
+            "_id": "n8a0doNYuXCXCyRy",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa"
+            },
+            "name": "Arcane Bond",
+            "system": {
+              "associations": { "classes": ["Wizard"] },
+              "sources": [{ "id": "PZO1110", "pages": "78" }],
+              "subType": "classFeat",
+              "class": "wizard",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "kwcWMMYmoRMVFlBQ",
+            "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" },
+            "name": "Scribe Scroll",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "117, 133" }],
+              "subType": "feat",
+              "tags": ["General", "Item Creation"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
+            "sort": 700000,
+            "_id": "v2ytOk89SuzMF6Uk",
             "folder": null
           },
           {
@@ -1546,24 +1562,32 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "ycAYBDIyJeq00LLa",
+            "_id": "pxnNd6wWMwDKQbEt",
             "folder": null
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" },
-            "name": "Scribe Scroll",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
             "system": {
-              "sources": [{ "id": "PZO1110", "pages": "117, 133" }],
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
               "subType": "feat",
-              "tags": ["General", "Item Creation"],
+              "tags": ["General", "Defensive"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
-            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
-            "sort": 700000,
-            "_id": "7wrfpICJ7evJM132",
-            "folder": null
+            "folder": null,
+            "flags": {},
+            "_id": "aE1c2Ji7zc7G0iP5",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.Uuiu3p982omhMEPj" },
@@ -1586,7 +1610,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "EKhuxIm3C0JvEXfo",
+            "_id": "WhUDiXbXmiSENmOI",
             "sort": 0
           },
           {
@@ -1602,7 +1626,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "8XVmkty44VVm88v2",
+            "_id": "Jqkv9elrmob2WZK0",
             "sort": 0
           },
           {
@@ -1626,7 +1650,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "6NBK9nVJcHEsDXZu",
+            "_id": "dYacK7sqKia3pzsA",
             "sort": 0
           },
           {
@@ -1650,85 +1674,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "7SjH1Buu2jby0tKG",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "l90ASNH7bSYUzvk3",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.nWFr8SNcjcMqsXSH" },
-            "name": "Spell Penetration",
-            "system": {
-              "contextNotes": {
-                "f1RD3rCyxmNuLYzM": { "target": "cl", "text": "+[[2]] spell penetration" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 134" }],
-              "subType": "feat",
-              "tags": ["General", "Magic"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "4DTVumkh2LNd17P8",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.3HjwKckDBDDPcY2c" },
-            "name": "Greater Spell Penetration",
-            "system": {
-              "contextNotes": {
-                "W8RUMk79ZfDbAqbo": { "target": "cl", "text": "+[[2]] spell penetration" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "114, 125" }],
-              "subType": "feat",
-              "tags": ["General", "Magic"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "DNQnU2BsF9F6aEfu",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.QvlxYVVsBDlykPKe" },
-            "name": "Arcane Strike",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 118" }],
-              "subType": "feat",
-              "tags": ["Combat", "Weapon", "Magic", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "5T9iSrNZ5femtHrX",
+            "_id": "gCjEfw6BvCS6vgBb",
             "sort": 0
           },
           {
@@ -1752,51 +1698,61 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ROuP47FtVlBmzjBA",
+            "_id": "kcMrXnW9uQn8tcAI",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.FIMH8jUpVdQXyMBj" },
-            "folder": "LhglMTF2yolyMayX",
-            "name": "Headband of Vast Intelligence +4",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.nWFr8SNcjcMqsXSH" },
+            "name": "Spell Penetration",
             "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
+              "contextNotes": {
+                "f1RD3rCyxmNuLYzM": { "target": "cl", "text": "+[[2]] spell penetration" }
               },
-              "aura": { "school": "trs" },
-              "changes": {
-                "4pjutymj": { "_id": "4pjutymj", "formula": "4", "target": "int", "type": "enh" }
-              },
-              "cl": 8,
-              "creation": {
-                "cost": { "unit": "gp", "value": 8000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 16000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "headband",
-              "sources": [
-                { "id": "PZO1123", "pages": "251" },
-                { "id": "PZO1110", "pages": "517" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
+              "sources": [{ "id": "PZO1110", "pages": "116, 134" }],
+              "subType": "feat",
+              "tags": ["General", "Magic"],
+              "alignments": {}
             },
-            "type": "equipment",
+            "type": "feat",
             "effects": [],
+            "folder": null,
             "flags": {},
-            "_id": "kP9QsbjNex913o9r",
+            "_id": "9mL3ge9OS0AKcGOI",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.3HjwKckDBDDPcY2c" },
+            "name": "Greater Spell Penetration",
+            "system": {
+              "contextNotes": {
+                "W8RUMk79ZfDbAqbo": { "target": "cl", "text": "+[[2]] spell penetration" }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "114, 125" }],
+              "subType": "feat",
+              "tags": ["General", "Magic"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "n95mhBmDrm4iKWuF",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.QvlxYVVsBDlykPKe" },
+            "name": "Arcane Strike",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "114, 118" }],
+              "subType": "feat",
+              "tags": ["Combat", "Weapon", "Magic", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "pEGH3QfJACuQBYdf",
             "sort": 0
           },
           {
@@ -1845,7 +1801,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "xaDFaPvjQzUjxl38",
+            "_id": "Ks2iQE0Kf3inOELA",
             "sort": 0
           },
           {
@@ -1893,7 +1849,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Lc8waDRqET7h0kc2",
+            "_id": "RLRKtiAWRCuwQirF",
             "sort": 0
           },
           {
@@ -1936,33 +1892,51 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "WfOv9jN7lskNiRDd",
+            "_id": "AbTovziQwR5GHKje",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.buffs.Item.IlO0CNpAIKZtNYu8" },
-            "folder": "abSp08elNrsecBYc",
-            "name": "Mage Armor",
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.FIMH8jUpVdQXyMBj" },
+            "folder": "LhglMTF2yolyMayX",
+            "name": "Headband of Vast Intelligence +4",
             "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
               "changes": {
-                "o4qpth3y": { "_id": "o4qpth3y", "formula": "4", "target": "aac", "type": "base" }
+                "4pjutymj": { "_id": "4pjutymj", "formula": "4", "target": "int", "type": "enh" }
               },
-              "contextNotes": {
-                "LARPbl0LyE8LPqCq": {
-                  "target": "ac",
-                  "text": "+[[4]] against incorporeal touch attacks."
-                }
+              "cl": 8,
+              "creation": {
+                "cost": { "unit": "gp", "value": 8000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
               },
-              "duration": { "end": "initiative", "units": "hour", "value": "@item.level" },
-              "level": 17,
-              "sources": [{ "id": "PZO1110", "pages": "306" }],
-              "subType": "spell",
-              "active": true
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 16000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "headband",
+              "sources": [
+                { "id": "PZO1123", "pages": "251" },
+                { "id": "PZO1110", "pages": "517" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
             },
-            "type": "buff",
+            "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "rr9naIYwusWQGSky",
+            "_id": "lA5VQ2tOLHlNxEud",
             "sort": 0
           },
           {
@@ -1988,65 +1962,33 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "IOtqNFwNdmLF8zwF",
+            "_id": "b67qHwxVvv3HF63v",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.buffs.Item.NWImcWGTjCtw1Zf0" },
+            "_stats": { "compendiumSource": "Compendium.pf1.buffs.Item.IlO0CNpAIKZtNYu8" },
             "folder": "abSp08elNrsecBYc",
-            "name": "Haste",
+            "name": "Mage Armor",
             "system": {
-              "changeFlags": ["haste"],
               "changes": {
-                "4iimhrzg": {
-                  "_id": "4iimhrzg",
-                  "formula": "min(@attributes.speed.burrow.base, 30)",
-                  "target": "burrowSpeed",
-                  "type": "enh"
-                },
-                "8chno7s8": {
-                  "_id": "8chno7s8",
-                  "formula": "min(@attributes.speed.climb.base, 30)",
-                  "target": "climbSpeed",
-                  "type": "enh"
-                },
-                "i5jeb69f": { "_id": "i5jeb69f", "formula": "1", "target": "ac", "type": "haste" },
-                "kvfxvcqw": {
-                  "_id": "kvfxvcqw",
-                  "formula": "1",
-                  "target": "attack",
-                  "type": "haste"
-                },
-                "o3i44my7": {
-                  "_id": "o3i44my7",
-                  "formula": "min(@attributes.speed.swim.base, 30)",
-                  "target": "swimSpeed",
-                  "type": "enh"
-                },
-                "t7kdmcvh": {
-                  "_id": "t7kdmcvh",
-                  "formula": "min(@attributes.speed.land.base, 30)",
-                  "target": "landSpeed",
-                  "type": "enh"
-                },
-                "uog1v33r": {
-                  "_id": "uog1v33r",
-                  "formula": "min(@attributes.speed.fly.base, 30)",
-                  "target": "flySpeed",
-                  "type": "enh"
-                },
-                "uv25ffcw": { "_id": "uv25ffcw", "formula": "1", "target": "ref", "type": "haste" }
+                "o4qpth3y": { "_id": "o4qpth3y", "formula": "4", "target": "aac", "type": "base" }
               },
-              "duration": { "end": "initiative", "units": "round", "value": "@item.level" },
+              "contextNotes": {
+                "LARPbl0LyE8LPqCq": {
+                  "target": "ac",
+                  "text": "+[[4]] against incorporeal touch attacks."
+                }
+              },
+              "duration": { "end": "initiative", "units": "hour", "value": "@item.level" },
               "level": 17,
-              "sources": [{ "id": "PZO1110", "pages": "293" }],
+              "sources": [{ "id": "PZO1110", "pages": "306" }],
               "subType": "spell",
               "active": true
             },
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "2Xq40IBaUKyLANlI",
+            "_id": "sFermT6miN0G0r7B",
             "sort": 0
           },
           {
@@ -2066,7 +2008,65 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "dDQULs4YwjELeEbw",
+            "_id": "EbcIY9BXuOSweqKO",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.buffs.Item.NWImcWGTjCtw1Zf0" },
+            "folder": "abSp08elNrsecBYc",
+            "name": "Haste",
+            "system": {
+              "changeFlags": ["haste"],
+              "changes": {
+                "4iimhrzg": {
+                  "_id": "4iimhrzg",
+                  "formula": "min(@movement.burrow.base, 30)",
+                  "target": "burrowSpeed",
+                  "type": "enh"
+                },
+                "8chno7s8": {
+                  "_id": "8chno7s8",
+                  "formula": "min(@movement.climb.base, 30)",
+                  "target": "climbSpeed",
+                  "type": "enh"
+                },
+                "i5jeb69f": { "_id": "i5jeb69f", "formula": "1", "target": "ac", "type": "haste" },
+                "kvfxvcqw": {
+                  "_id": "kvfxvcqw",
+                  "formula": "1",
+                  "target": "attack",
+                  "type": "haste"
+                },
+                "o3i44my7": {
+                  "_id": "o3i44my7",
+                  "formula": "min(@movement.swim.base, 30)",
+                  "target": "swimSpeed",
+                  "type": "enh"
+                },
+                "t7kdmcvh": {
+                  "_id": "t7kdmcvh",
+                  "formula": "min(@movement.land.base, 30)",
+                  "target": "landSpeed",
+                  "type": "enh"
+                },
+                "uog1v33r": {
+                  "_id": "uog1v33r",
+                  "formula": "min(@movement.fly.base, 30)",
+                  "target": "flySpeed",
+                  "type": "enh"
+                },
+                "uv25ffcw": { "_id": "uv25ffcw", "formula": "1", "target": "ref", "type": "haste" }
+              },
+              "duration": { "end": "initiative", "units": "round", "value": "@item.level" },
+              "level": 17,
+              "sources": [{ "id": "PZO1110", "pages": "293" }],
+              "subType": "spell",
+              "active": true
+            },
+            "type": "buff",
+            "effects": [],
+            "flags": {},
+            "_id": "7xssYXnML1RrXvT1",
             "sort": 0
           }
         ],
@@ -2128,7 +2128,7 @@
           "craft": 7,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 0,
           "perform": -1,
           "bluff": -1
         }
@@ -2140,7 +2140,7 @@
         "name": "elf-wizard-17 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "jWEAGQVPid4pJla6",
+        "_id": "RRVjVQ3Vd5tfZ5dQ",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -2184,7 +2184,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "SZuUtKkCsQDSOIas",
+            "_id": "bF97UiIsqmpnY4Vj",
             "folder": null,
             "sort": 0
           },
@@ -2205,7 +2205,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "sYc3hmgnODmIeesd",
+            "_id": "jEDyo4cCHBUXViKX",
             "folder": null,
             "sort": 0
           },
@@ -2226,7 +2226,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "W3Vj0a1hYNpIH3yO",
+            "_id": "cTRgRVdwsihmxFbV",
             "folder": null,
             "sort": 0
           },
@@ -2248,7 +2248,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "KFre5AgAgBgh1epQ",
+            "_id": "43buNoWWtXcegX3Q",
             "folder": null,
             "sort": 0
           },
@@ -2269,7 +2269,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "U14ERiTEDt3BWNI8",
+            "_id": "ERwSjH907FPEwtOM",
             "folder": null,
             "sort": 0
           },
@@ -2291,7 +2291,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "6GqJ0SOTbNb5TuvJ",
+            "_id": "9L35VfduJUMVxE7e",
             "folder": null,
             "sort": 0
           },
@@ -2349,7 +2349,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "thxNAUUbwfluDpdS",
+            "_id": "VD2Jneilqv6pRtMU",
             "sort": 0
           },
           {
@@ -2409,18 +2409,18 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "wIVOd4Mn9A2ptSgw": 1,
-                    "qx5LQ94vac5jJ8ZK": 1,
-                    "Q1bzPHpORMIOG6TM": 1,
-                    "PSFy6wANbctjRjei": 1,
-                    "ZUOKaOFZDWUzPux1": 1,
-                    "JzPkW3LHWU5MFBwZ": 1,
-                    "X3MANluc4iz9zCk6": 5
+                    "9u3nkBG50ZfhagAY": 1,
+                    "NGeASDQ5NAxUaDkz": 1,
+                    "NCwVT4cFZkxHNqax": 1,
+                    "23WBg0jRhDFFd9nu": 1,
+                    "yxm5QEuBEmV2OL2N": 1,
+                    "M6HQYif68GeecsgL": 1,
+                    "ab1l0RN99SpW4PdP": 5
                   }
                 }
               }
             },
-            "_id": "jITr6dgRrfRPXMTt",
+            "_id": "R4kS6gYT60KgEYxV",
             "sort": 0
           },
           {
@@ -2435,7 +2435,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -2456,7 +2456,7 @@
               },
               "restrictions": []
             },
-            "_id": "S0f8cGWOh1RvxZuJ",
+            "_id": "j7vvsBB04KW8SYte",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -2479,7 +2479,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "wIVOd4Mn9A2ptSgw",
+            "_id": "9u3nkBG50ZfhagAY",
             "folder": null
           },
           {
@@ -2498,7 +2498,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "qx5LQ94vac5jJ8ZK",
+            "_id": "NGeASDQ5NAxUaDkz",
             "folder": null
           },
           {
@@ -2518,7 +2518,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" }],
-                "children": [{ "uuid": ".Item.az85Epq6QIWxotIp" }]
+                "children": [{ "uuid": ".Item.esjJC2ormgDZV2Di" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -2529,7 +2529,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "Q1bzPHpORMIOG6TM",
+            "_id": "NCwVT4cFZkxHNqax",
             "folder": null
           },
           {
@@ -2566,7 +2566,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "PSFy6wANbctjRjei",
+            "_id": "23WBg0jRhDFFd9nu",
             "folder": null
           },
           {
@@ -2578,7 +2578,7 @@
               "associations": { "classes": ["Wizard"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.items.Item.onurpjwtdogsedsg" }],
-                "children": [{ "uuid": ".Item.Ud9YLNIMl0iyfjkJ" }]
+                "children": [{ "uuid": ".Item.6otUflnW6o6D9LVX" }]
               },
               "sources": [{ "id": "PZO1110", "pages": "79" }],
               "subType": "classFeat",
@@ -2589,7 +2589,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "ZUOKaOFZDWUzPux1",
+            "_id": "yxm5QEuBEmV2OL2N",
             "folder": null
           },
           {
@@ -2608,7 +2608,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "JzPkW3LHWU5MFBwZ",
+            "_id": "M6HQYif68GeecsgL",
             "folder": null
           },
           {
@@ -2635,23 +2635,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "X3MANluc4iz9zCk6",
-            "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" },
-            "name": "Scribe Scroll",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "117, 133" }],
-              "subType": "feat",
-              "tags": ["General", "Item Creation"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
-            "sort": 700000,
-            "_id": "az85Epq6QIWxotIp",
+            "_id": "ab1l0RN99SpW4PdP",
             "folder": null
           },
           {
@@ -2673,8 +2657,48 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.items.Item.onurpjwtdogsedsg" } },
             "sort": 0,
-            "_id": "Ud9YLNIMl0iyfjkJ",
+            "_id": "6otUflnW6o6D9LVX",
             "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" },
+            "name": "Scribe Scroll",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "117, 133" }],
+              "subType": "feat",
+              "tags": ["General", "Item Creation"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7" } },
+            "sort": 700000,
+            "_id": "esjJC2ormgDZV2Di",
+            "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "vHIJrqszp5imCKkw",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.Uuiu3p982omhMEPj" },
@@ -2697,23 +2721,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "v3KpgnyRsFTO65lJ",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
-            "name": "Combat Casting",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
-              "subType": "feat",
-              "tags": ["General", "Magic", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "CZrmiC3vgFDeOtmp",
+            "_id": "96ZZ7TMIruwK7qPJ",
             "sort": 0
           },
           {
@@ -2737,7 +2745,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "zzWCygbvUX3azmHO",
+            "_id": "CsKTcZd1ld2cuzxG",
             "sort": 0
           },
           {
@@ -2761,7 +2769,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ZSmnyCfeHjJEsosr",
+            "_id": "PoxcT2GUHaCPCcbJ",
             "sort": 0
           },
           {
@@ -2785,7 +2793,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "CdcsTUypkFQR57Bc",
+            "_id": "zZPTxBUD4gywPtDv",
             "sort": 0
           },
           {
@@ -2804,7 +2812,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "m7vEjAhmWG9IZ0NI",
+            "_id": "tGpTcXbD00VcFGfR",
             "sort": 0
           },
           {
@@ -2823,7 +2831,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "GlvrsyJrwgYcfwrE",
+            "_id": "c8dFUeowgdA4TaUz",
             "sort": 0
           },
           {
@@ -2839,31 +2847,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "JZRDk9HE3dbwOgKB",
+            "_id": "MgKGkby7bjnCO3YK",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
+            "name": "Combat Casting",
             "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
               "subType": "feat",
-              "tags": ["General", "Defensive"],
+              "tags": ["General", "Magic", "Defensive"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "NwJH5W5KQLXkH43Z",
+            "_id": "Rla9hSRw5jv9woIE",
             "sort": 0
           },
           {
@@ -2907,7 +2907,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "USo7v8KDvAOuvHMx",
+            "_id": "fQ9WcxmWtaUUlzv0",
             "sort": 0
           },
           {
@@ -2956,7 +2956,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "my6Usb52wI7vWOOv",
+            "_id": "DJuQpc9RmVafdcJ5",
             "sort": 0
           },
           {
@@ -3004,7 +3004,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Jst7vWPnvGVjGxtm",
+            "_id": "q5Vmz44vvTuYKkq7",
             "sort": 0
           },
           {
@@ -3047,7 +3047,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "2kXhPZuamq4eijbO",
+            "_id": "1t6WsgZRmqCkabeV",
             "sort": 0
           }
         ],
@@ -3109,7 +3109,7 @@
           "craft": 5,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": -3,
+          "senseMotive": -2,
           "perform": -3,
           "bluff": -3
         }

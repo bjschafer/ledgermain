@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "dwarf-cleric-17",
     "race": "Dwarf",
@@ -55,7 +55,7 @@
         "name": "dwarf-cleric-17 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "7aFGpGLjQYher8qg",
+        "_id": "1F75jZTjvHtI57Lu",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -99,7 +99,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ZnvTvEVwuOxS1uH0",
+            "_id": "OqWTvZMGZqixIB6M",
             "folder": null,
             "sort": 0
           },
@@ -120,7 +120,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "I1qJgbuBrSXt66bh",
+            "_id": "ltZ0VjDMLbxEDtCb",
             "folder": null,
             "sort": 0
           },
@@ -197,7 +197,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "LFhzaXLNPg439NG1",
+            "_id": "1TIq7UckpJcVMGIX",
             "sort": 0
           },
           {
@@ -263,19 +263,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "K4DWMiwFjkIWNKsK": 1,
-                    "LpomU7p0kak09N0A": 1,
-                    "j87tttiLZLhpfWLa": 1,
-                    "WLtagcv4jaYCvmyS": 1,
-                    "mIv9pbeVbTDDo97B": 1,
-                    "6d7IBicl941a6z4a": 1,
-                    "dLkdGTEThZJ99S5C": 1,
-                    "tgZCYxEAZNgnEMH4": 1
+                    "fAmrYplBPx1hDMv6": 1,
+                    "5jfwaFCsdofItd59": 1,
+                    "TbSTbGsSkVtkj8V9": 1,
+                    "O3PLwjsLOzi1M83I": 1,
+                    "queXbkJYYk0qeODl": 1,
+                    "C6YDnokztTe5GHJL": 1,
+                    "NEwHWulDTcdTn7N1": 1,
+                    "LQO3M55KeHUtuE0r": 1
                   }
                 }
               }
             },
-            "_id": "w84fvVr1fR8HbTiK",
+            "_id": "fdm1Xe8cdrykqwTa",
             "sort": 0
           },
           {
@@ -290,7 +290,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -311,12 +311,31 @@
               },
               "restrictions": []
             },
-            "_id": "2vyYsfPFqOnh1um1",
+            "_id": "g5pTIsqlvULeNSAt",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
+            },
+            "name": "Domains",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "40" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "fAmrYplBPx1hDMv6",
+            "folder": null
           },
           {
             "_stats": {
@@ -374,7 +393,7 @@
                     "type": "will"
                   },
                   "sort": 300000,
-                  "target": { "value": "Undead" }
+                  "target": { "value": "Living creatures" }
                 },
                 "eUIoqEbx1rQqZbaG": {
                   "_id": "eUIoqEbx1rQqZbaG",
@@ -440,46 +459,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "K4DWMiwFjkIWNKsK",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
-            },
-            "name": "Domains",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "40" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 200000,
-            "_id": "LpomU7p0kak09N0A",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm"
-            },
-            "name": "Aura",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Cleric", "Warpriest"] },
-              "sources": [{ "id": "PZO1110", "pages": "39" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 300000,
-            "_id": "j87tttiLZLhpfWLa",
+            "_id": "5jfwaFCsdofItd59",
             "folder": null
           },
           {
@@ -498,7 +478,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "WLtagcv4jaYCvmyS",
+            "_id": "TbSTbGsSkVtkj8V9",
             "folder": null
           },
           {
@@ -520,7 +500,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "mIv9pbeVbTDDo97B",
+            "_id": "O3PLwjsLOzi1M83I",
             "folder": null
           },
           {
@@ -539,26 +519,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "6d7IBicl941a6z4a",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.W4PGylYL7ghRfy5G"
-            },
-            "name": "Cleric Spells",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "39-40" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 800000,
-            "_id": "dLkdGTEThZJ99S5C",
+            "_id": "queXbkJYYk0qeODl",
             "folder": null
           },
           {
@@ -583,8 +544,71 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "tgZCYxEAZNgnEMH4",
+            "_id": "C6YDnokztTe5GHJL",
             "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.W4PGylYL7ghRfy5G"
+            },
+            "name": "Cleric Spells",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "39-40" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 800000,
+            "_id": "NEwHWulDTcdTn7N1",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm"
+            },
+            "name": "Aura",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Cleric", "Warpriest"] },
+              "sources": [{ "id": "PZO1110", "pages": "39" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "LQO3M55KeHUtuE0r",
+            "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "kzewtCBfLJbb1OWE",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
@@ -607,7 +631,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "nZttRU3k5FSY4dBf",
+            "_id": "f1WIHGn91FmsPKib",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "JL91h4x2ocfLaYFy",
             "sort": 0
           },
           {
@@ -631,7 +679,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "bQmFxhFbIwWr5y74",
+            "_id": "l5iA24fNxjR8LJ1T",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
+            "name": "Combat Casting",
+            "system": {
+              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
+              "subType": "feat",
+              "tags": ["General", "Magic", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "2R5apILvh3kIlJSW",
             "sort": 0
           },
           {
@@ -655,23 +719,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "4LitmrQgvMbfhggy",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
-            "name": "Combat Casting",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
-              "subType": "feat",
-              "tags": ["General", "Magic", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "QjIDpf3DSNYOOnXC",
+            "_id": "QSsRw96w0zOFkXX6",
             "sort": 0
           },
           {
@@ -724,23 +772,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rEnyMzcNK63uuYyY",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.O7Dn4bXZtMW0UstG" },
-            "name": "Turn Undead",
-            "system": {
-              "sources": [{ "id": "PZO1110", "pages": "116, 136" }],
-              "subType": "feat",
-              "tags": ["Channeling"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "H9HrfaWFG3yjWmPo",
+            "_id": "tz6K2g2rLC32msCc",
             "sort": 0
           },
           {
@@ -756,7 +788,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "FcDV2okoMqPc2ugv",
+            "_id": "V15ydspw1XgoaWfP",
             "sort": 0
           },
           {
@@ -772,90 +804,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "g1hlcNVakJfdlsHi",
+            "_id": "XoKfS92juB7RrndM",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.O7Dn4bXZtMW0UstG" },
+            "name": "Turn Undead",
             "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "sources": [{ "id": "PZO1110", "pages": "116, 136" }],
               "subType": "feat",
-              "tags": ["General", "Defensive"],
+              "tags": ["Channeling"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ULCtCIpeS6lj27nU",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "l4D0q13SdJSxvqxj",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.h65qEp22nsyRoeRa"
-            },
-            "folder": "cTxChlqZ2nSmuKP5",
-            "name": "Full Plate",
-            "system": {
-              "armor": {
-                "acp": 3,
-                "dex": 3,
-                "material": { "base": { "value": "mithral" }, "addon": [] },
-                "value": 9,
-                "enh": 2,
-                "alignments": {}
-              },
-              "baseTypes": ["Full Plate"],
-              "equipmentSubtype": "heavyArmor",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 45 },
-              "price": { "base": 1500, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
-              "spellFailure": 25,
-              "subType": "armor",
-              "weight": { "value": 50 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "hI2QCswuZPt2o5XZ",
+            "_id": "dNehdjtpHqGH0RLE",
             "sort": 0
           },
           {
@@ -904,7 +869,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "ENwOgFGMpn1Gd3lM",
+            "_id": "i0KMwoa0vVpaRfEs",
             "sort": 0
           },
           {
@@ -953,7 +918,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "VEUITVGDTeJjs8jg",
+            "_id": "KL0q7K1erJy5E4jQ",
             "sort": 0
           },
           {
@@ -997,7 +962,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "SBlYutMhy2INhy8W",
+            "_id": "IIcYYToBqSbziddE",
             "sort": 0
           },
           {
@@ -1045,7 +1010,42 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "HRmp4JEfsnNK3Evn",
+            "_id": "ETMjdZMimXuwZ0wh",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.h65qEp22nsyRoeRa"
+            },
+            "folder": "cTxChlqZ2nSmuKP5",
+            "name": "Full Plate",
+            "system": {
+              "armor": {
+                "acp": 3,
+                "dex": 3,
+                "material": { "base": { "value": "mithral" }, "addon": [] },
+                "value": 9,
+                "enh": 2,
+                "alignments": {}
+              },
+              "baseTypes": ["Full Plate"],
+              "equipmentSubtype": "heavyArmor",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 45 },
+              "price": { "base": 1500, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
+              "spellFailure": 25,
+              "subType": "armor",
+              "weight": { "value": 50 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "a0XyhmRoCgjlQhlK",
             "sort": 0
           }
         ],
@@ -1107,7 +1107,7 @@
           "craft": -1,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 6,
           "perform": -1,
           "bluff": -1
         }
@@ -1119,7 +1119,7 @@
         "name": "dwarf-cleric-17 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "4T9Uhi4VOx6THOhF",
+        "_id": "w5n81JyfM6qFQhHH",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1163,7 +1163,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "hel6RiALmZgsfurX",
+            "_id": "DerS1c0piNx4wnnV",
             "folder": null,
             "sort": 0
           },
@@ -1184,7 +1184,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "OkH8cVjGV82pvEuK",
+            "_id": "iuM6znDF69nQ7VjS",
             "folder": null,
             "sort": 0
           },
@@ -1261,7 +1261,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "JnCvnDuJmDK8gDB7",
+            "_id": "MX2VqWD5thOkAufw",
             "sort": 0
           },
           {
@@ -1327,19 +1327,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "1EaAL1nLeqoMAj4f": 1,
-                    "J9Ko4GA4gUQTHGlc": 1,
-                    "L4lQWSODZbNsnfUB": 1,
-                    "Izy8yrj5KJAwzVoJ": 1,
-                    "olb4jsWM7vvvufv0": 1,
-                    "wHqf6wC9G9RuM44X": 1,
-                    "eD1c2M8ZVbJvQTPn": 1,
-                    "bz12ciIscYYjjNhu": 1
+                    "btcokksCuSQ9kKnL": 1,
+                    "H5e589k1mQlak6oh": 1,
+                    "QOImxcNEjkaBqPmS": 1,
+                    "Pi2vE4oHhQJ35kuY": 1,
+                    "XLlnTWcTIybQ3o2H": 1,
+                    "ZdCA83i6ZtPFrglj": 1,
+                    "u2iBSxSJg1g9rC6V": 1,
+                    "pgmTGyyrzeMnIcOI": 1
                   }
                 }
               }
             },
-            "_id": "R4AqeROBgkEUT8XO",
+            "_id": "yvCbW0LqL6u3mNDX",
             "sort": 0
           },
           {
@@ -1354,7 +1354,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1375,12 +1375,31 @@
               },
               "restrictions": []
             },
-            "_id": "pcrNyjjbun8xfrLe",
+            "_id": "v3pKjh9PqYK0Ptoa",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
+            },
+            "name": "Domains",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "40" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "btcokksCuSQ9kKnL",
+            "folder": null
           },
           {
             "_stats": {
@@ -1399,111 +1418,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "1EaAL1nLeqoMAj4f",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E"
-            },
-            "name": "Spontaneous Casting (CLE)",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "41" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 400000,
-            "_id": "J9Ko4GA4gUQTHGlc",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD"
-            },
-            "name": "Chaotic, Evil, Good, and Lawful Spells",
-            "system": {
-              "associations": { "classes": ["Cleric", "Druid", "Hunter", "Warpriest"] },
-              "sources": [
-                { "id": "PZO1110", "pages": "41, 49" },
-                { "id": "PZO1129", "pages": "26, 60" }
-              ],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "L4lQWSODZbNsnfUB",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb"
-            },
-            "name": "Bonus Languages (CLE)",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "41" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 600000,
-            "_id": "Izy8yrj5KJAwzVoJ",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk"
-            },
-            "name": "Orisons",
-            "system": {
-              "associations": {
-                "classes": ["Cleric", "Druid", "Inquisitor", "Oracle", "Shaman", "Warpriest"]
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "38, 48" },
-                { "id": "PZO1115", "pages": "38, 42" },
-                { "id": "PZO1129", "pages": "35, 60" }
-              ],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 700000,
-            "_id": "olb4jsWM7vvvufv0",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.W4PGylYL7ghRfy5G"
-            },
-            "name": "Cleric Spells",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "39-40" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 800000,
-            "_id": "wHqf6wC9G9RuM44X",
+            "_id": "H5e589k1mQlak6oh",
             "folder": null
           },
           {
@@ -1562,7 +1477,7 @@
                     "type": "will"
                   },
                   "sort": 300000,
-                  "target": { "value": "Undead" }
+                  "target": { "value": "Living creatures" }
                 },
                 "eUIoqEbx1rQqZbaG": {
                   "_id": "eUIoqEbx1rQqZbaG",
@@ -1628,17 +1543,17 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "eD1c2M8ZVbJvQTPn",
+            "_id": "QOImxcNEjkaBqPmS",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E"
             },
-            "name": "Domains",
+            "name": "Spontaneous Casting (CLE)",
             "system": {
               "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "40" }],
+              "sources": [{ "id": "PZO1110", "pages": "41" }],
               "subType": "classFeat",
               "class": "cleric",
               "alignments": {}
@@ -1646,8 +1561,93 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 200000,
-            "_id": "bz12ciIscYYjjNhu",
+            "sort": 400000,
+            "_id": "Pi2vE4oHhQJ35kuY",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk"
+            },
+            "name": "Orisons",
+            "system": {
+              "associations": {
+                "classes": ["Cleric", "Druid", "Inquisitor", "Oracle", "Shaman", "Warpriest"]
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "38, 48" },
+                { "id": "PZO1115", "pages": "38, 42" },
+                { "id": "PZO1129", "pages": "35, 60" }
+              ],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 700000,
+            "_id": "XLlnTWcTIybQ3o2H",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.W4PGylYL7ghRfy5G"
+            },
+            "name": "Cleric Spells",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "39-40" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 800000,
+            "_id": "ZdCA83i6ZtPFrglj",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb"
+            },
+            "name": "Bonus Languages (CLE)",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "41" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 600000,
+            "_id": "u2iBSxSJg1g9rC6V",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD"
+            },
+            "name": "Chaotic, Evil, Good, and Lawful Spells",
+            "system": {
+              "associations": { "classes": ["Cleric", "Druid", "Hunter", "Warpriest"] },
+              "sources": [
+                { "id": "PZO1110", "pages": "41, 49" },
+                { "id": "PZO1129", "pages": "26, 60" }
+              ],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "pgmTGyyrzeMnIcOI",
             "folder": null
           },
           {
@@ -1671,7 +1671,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hQJ1tnvZAYwRrNmx",
+            "_id": "6KJrLTAPgyOUWK3x",
             "sort": 0
           },
           {
@@ -1695,7 +1695,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "YYiFEKZI2ZW6HKiY",
+            "_id": "fH5ohxnB2vDKwf2R",
             "sort": 0
           },
           {
@@ -1719,7 +1719,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "tWnxySBilYWwB30J",
+            "_id": "kfmSLGNZjdbQhX7Y",
             "sort": 0
           },
           {
@@ -1743,7 +1743,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "P3St0xoKbUFUR4OE",
+            "_id": "iPMKMhb6Hrz8eBzz",
             "sort": 0
           },
           {
@@ -1767,7 +1767,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "X9kUbK1md1riXPRT",
+            "_id": "0ajLmlcCSXEPMbgu",
             "sort": 0
           },
           {
@@ -1783,7 +1783,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "65WDLdYIax7nk9cM",
+            "_id": "TBU4qZZQEJaydKZP",
             "sort": 0
           },
           {
@@ -1836,7 +1836,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "MJ5pCHWGGnEo8n7H",
+            "_id": "FFFaN3kUuXTuasp1",
             "sort": 0
           },
           {
@@ -1852,7 +1852,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "8etSh8okLZHIpTYf",
+            "_id": "mGs806H40qbNkJN4",
             "sort": 0
           },
           {
@@ -1868,7 +1868,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ZAIqD3nUMearRqYr",
+            "_id": "5NGLVUKRcn6iVD9M",
             "sort": 0
           },
           {
@@ -1884,7 +1884,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "bp0Uzxj4g6Ea2NoM",
+            "_id": "ujliEMHM00KwionJ",
             "sort": 0
           },
           {
@@ -1919,7 +1919,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "pEsJHx09HdeaoLIi",
+            "_id": "CDlEDMBWiZfhS2Vu",
             "sort": 0
           },
           {
@@ -1968,7 +1968,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "j7O7SWSPyjs5Ivr8",
+            "_id": "AzaYnsZuxeUrcmh6",
             "sort": 0
           },
           {
@@ -2017,7 +2017,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "1R3CXxp7HEc3J9HB",
+            "_id": "7TTvIWHHg6xSfdch",
             "sort": 0
           },
           {
@@ -2061,7 +2061,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "U60U7V0yA7EIh0TJ",
+            "_id": "VVHkEA1cmpf4GIT2",
             "sort": 0
           },
           {
@@ -2109,7 +2109,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "6GOtEoHjD9BbF9Ok",
+            "_id": "0XjD4qdIMBYm9z5Z",
             "sort": 0
           },
           {
@@ -2140,7 +2140,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "JdGkB9jv1Heflou9",
+            "_id": "fnQXRoJvyKEoaFO9",
             "sort": 0
           },
           {
@@ -2183,7 +2183,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "EO2yeElVMJC8gDZX",
+            "_id": "6ro8p2IFsIcRnyrs",
             "sort": 0
           },
           {
@@ -2225,7 +2225,7 @@
                   "category": "use",
                   "hidden": false,
                   "name": "Add Temporary Hit Points",
-                  "value": "if (state) {\n  const tempHP = item.level\n  actor.addTempHP(tempHP);\n}"
+                  "value": "if (state) {\n  actor.addTempHP(item.system.level);\n}"
                 }
               },
               "sources": [{ "id": "PZO1110", "pages": "273" }],
@@ -2235,7 +2235,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "wZp9KSR5Ay5ikcig",
+            "_id": "aoqUwancxLB6gGqh",
             "sort": 0
           }
         ],
@@ -2297,7 +2297,7 @@
           "craft": 0,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 7,
           "perform": 0,
           "bluff": 0
         }
@@ -2309,7 +2309,7 @@
         "name": "dwarf-cleric-17 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "7ipDioNpIFjbLQ7Z",
+        "_id": "DFwZjfJvBMoIgTei",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -2353,7 +2353,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "DlOLdkhwNoZuSg5C",
+            "_id": "54YkelXqoFif64W3",
             "folder": null,
             "sort": 0
           },
@@ -2374,7 +2374,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "5slj8JOysHuy84ys",
+            "_id": "EdIyGyL2KsxuWNnH",
             "folder": null,
             "sort": 0
           },
@@ -2451,7 +2451,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "gP8SPHIpU5lRctlo",
+            "_id": "E4NFs8Ald9Kujrz1",
             "sort": 0
           },
           {
@@ -2517,19 +2517,19 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "loPZCjJdy0Dm4FKL": 1,
-                    "iuvjQnX6SHdZlkIO": 1,
-                    "5GIsn8OAZtDoEzux": 1,
-                    "Gnp9KzANaSVGFf85": 1,
-                    "RJfBdMJPamEE8AHx": 1,
-                    "2p3zM41XAR1Opw2b": 1,
-                    "7tzZfkqdH1yGSWhW": 1,
-                    "YSmAFYIVfhpe0g0A": 1
+                    "jL9rWiCAnNWsEgis": 1,
+                    "SviggdTmPf14CIbM": 1,
+                    "r8i8iU9v9ztLS1K9": 1,
+                    "73B4bCvQOXGT1g1a": 1,
+                    "LcFzE8fmP4vXNY5M": 1,
+                    "oqpIgS7a45hjHvkH": 1,
+                    "Q0euJHtclvYYXyDO": 1,
+                    "h19Yy4aAnbtb8Sa1": 1
                   }
                 }
               }
             },
-            "_id": "Kumt5RxeSYt3rZf5",
+            "_id": "8qgDusNV7SCrXyfB",
             "sort": 0
           },
           {
@@ -2544,7 +2544,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -2565,31 +2565,12 @@
               },
               "restrictions": []
             },
-            "_id": "7O11V728RRN3PPDg",
+            "_id": "mzYtNaDsUH2Zk1QP",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
-            },
-            "name": "Domains",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "40" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 200000,
-            "_id": "loPZCjJdy0Dm4FKL",
-            "folder": null
           },
           {
             "_stats": {
@@ -2647,7 +2628,7 @@
                     "type": "will"
                   },
                   "sort": 300000,
-                  "target": { "value": "Undead" }
+                  "target": { "value": "Living creatures" }
                 },
                 "eUIoqEbx1rQqZbaG": {
                   "_id": "eUIoqEbx1rQqZbaG",
@@ -2713,7 +2694,87 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "iuvjQnX6SHdZlkIO",
+            "_id": "jL9rWiCAnNWsEgis",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6"
+            },
+            "name": "Domains",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "40" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "SviggdTmPf14CIbM",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm"
+            },
+            "name": "Aura",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Cleric", "Warpriest"] },
+              "sources": [{ "id": "PZO1110", "pages": "39" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "r8i8iU9v9ztLS1K9",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E"
+            },
+            "name": "Spontaneous Casting (CLE)",
+            "system": {
+              "associations": { "classes": ["Cleric"] },
+              "sources": [{ "id": "PZO1110", "pages": "41" }],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 400000,
+            "_id": "73B4bCvQOXGT1g1a",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD"
+            },
+            "name": "Chaotic, Evil, Good, and Lawful Spells",
+            "system": {
+              "associations": { "classes": ["Cleric", "Druid", "Hunter", "Warpriest"] },
+              "sources": [
+                { "id": "PZO1110", "pages": "41, 49" },
+                { "id": "PZO1129", "pages": "26, 60" }
+              ],
+              "subType": "classFeat",
+              "class": "cleric",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "LcFzE8fmP4vXNY5M",
             "folder": null
           },
           {
@@ -2732,7 +2793,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "5GIsn8OAZtDoEzux",
+            "_id": "oqpIgS7a45hjHvkH",
             "folder": null
           },
           {
@@ -2757,7 +2818,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "Gnp9KzANaSVGFf85",
+            "_id": "Q0euJHtclvYYXyDO",
             "folder": null
           },
           {
@@ -2776,68 +2837,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "RJfBdMJPamEE8AHx",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm"
-            },
-            "name": "Aura",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Cleric", "Warpriest"] },
-              "sources": [{ "id": "PZO1110", "pages": "39" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 300000,
-            "_id": "2p3zM41XAR1Opw2b",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E"
-            },
-            "name": "Spontaneous Casting (CLE)",
-            "system": {
-              "associations": { "classes": ["Cleric"] },
-              "sources": [{ "id": "PZO1110", "pages": "41" }],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 400000,
-            "_id": "7tzZfkqdH1yGSWhW",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD"
-            },
-            "name": "Chaotic, Evil, Good, and Lawful Spells",
-            "system": {
-              "associations": { "classes": ["Cleric", "Druid", "Hunter", "Warpriest"] },
-              "sources": [
-                { "id": "PZO1110", "pages": "41, 49" },
-                { "id": "PZO1129", "pages": "26, 60" }
-              ],
-              "subType": "classFeat",
-              "class": "cleric",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "YSmAFYIVfhpe0g0A",
+            "_id": "h19Yy4aAnbtb8Sa1",
             "folder": null
           },
           {
@@ -2861,7 +2861,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "fbizGkV0JBPEgMTM",
+            "_id": "Ls1Hl5xu6T9dy226",
             "sort": 0
           },
           {
@@ -2885,7 +2885,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "15wRTLA2ClPfhWNi",
+            "_id": "hc7u9SprDeNDZ2iv",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
+            "name": "Great Fortitude",
+            "system": {
+              "changes": {
+                "0rubibb4": {
+                  "_id": "0rubibb4",
+                  "formula": "2",
+                  "target": "fort",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "VEo0YSb9C2Qy21k2",
             "sort": 0
           },
           {
@@ -2909,7 +2933,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hyQhS5ni2i0psjve",
+            "_id": "1Y9NgCxLSxOoKWcY",
             "sort": 0
           },
           {
@@ -2933,7 +2957,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "MFn0FatR1Exhv9ww",
+            "_id": "jAqJuoqJVWN70AZP",
             "sort": 0
           },
           {
@@ -2949,7 +2973,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "SaQx7H7UkrCr4S2B",
+            "_id": "F8i23ixv7gI0omn0",
             "sort": 0
           },
           {
@@ -3002,7 +3026,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "mfYEpwM6hz5YjMZh",
+            "_id": "gdU4BO18FZtaxTKb",
             "sort": 0
           },
           {
@@ -3018,7 +3042,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "S75PaIdUlYjPhmso",
+            "_id": "oehMKOxIup5XBiAo",
             "sort": 0
           },
           {
@@ -3034,7 +3058,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jzRB67FdpQAPq5JP",
+            "_id": "iLMRXfwEIFtKfNls",
             "sort": 0
           },
           {
@@ -3050,31 +3074,42 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Z4XoOJXpemBEVBd0",
+            "_id": "JZrZ45RqcIirFwSt",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
-            "name": "Great Fortitude",
-            "system": {
-              "changes": {
-                "0rubibb4": {
-                  "_id": "0rubibb4",
-                  "formula": "2",
-                  "target": "fort",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw", "Defensive"],
-              "alignments": {}
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.h65qEp22nsyRoeRa"
             },
-            "type": "feat",
+            "folder": "cTxChlqZ2nSmuKP5",
+            "name": "Full Plate",
+            "system": {
+              "armor": {
+                "acp": 3,
+                "dex": 3,
+                "material": { "base": { "value": "mithral" }, "addon": [] },
+                "value": 9,
+                "enh": 2,
+                "alignments": {}
+              },
+              "baseTypes": ["Full Plate"],
+              "equipmentSubtype": "heavyArmor",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 45 },
+              "price": { "base": 1500, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
+              "spellFailure": 25,
+              "subType": "armor",
+              "weight": { "value": 50 },
+              "mods": {}
+            },
+            "type": "equipment",
             "effects": [],
-            "folder": null,
             "flags": {},
-            "_id": "Z3stadhXxtSpf2Ek",
+            "_id": "yS0qFWkK6c7uqO2p",
             "sort": 0
           },
           {
@@ -3123,7 +3158,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "k9UmVrn5ssilIh1l",
+            "_id": "COuFzXGkX3nE9WUi",
             "sort": 0
           },
           {
@@ -3172,7 +3207,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "8g0QeYbEU7yxerXF",
+            "_id": "zkHGNnDtvEov3jFa",
             "sort": 0
           },
           {
@@ -3216,7 +3251,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "ySRrzjVXZDPsXBNp",
+            "_id": "OlaGF0jIcAiZPlDc",
             "sort": 0
           },
           {
@@ -3264,42 +3299,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "g2gVk8SWNKHQivPl",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.h65qEp22nsyRoeRa"
-            },
-            "folder": "cTxChlqZ2nSmuKP5",
-            "name": "Full Plate",
-            "system": {
-              "armor": {
-                "acp": 3,
-                "dex": 3,
-                "material": { "base": { "value": "mithral" }, "addon": [] },
-                "value": 9,
-                "enh": 2,
-                "alignments": {}
-              },
-              "baseTypes": ["Full Plate"],
-              "equipmentSubtype": "heavyArmor",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 45 },
-              "price": { "base": 1500, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
-              "spellFailure": 25,
-              "subType": "armor",
-              "weight": { "value": 50 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "ijTzLQxH3WjDMAHL",
+            "_id": "okGBg7zQ55n8CIVR",
             "sort": 0
           }
         ],
@@ -3309,7 +3309,7 @@
             "img": "systems/pf1/icons/conditions/shaken.svg",
             "statuses": ["shaken"],
             "showIcon": 2,
-            "_id": "aUnk16hxp2nLvyEf",
+            "_id": "kWo7Yydgy4Z54NEy",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -3332,9 +3332,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407400262,
-              "modifiedTime": 1795407400262,
+              "systemVersion": "12.1",
+              "createdTime": 1797912191160,
+              "modifiedTime": 1797912191160,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -3399,7 +3399,7 @@
           "craft": -3,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": -3,
+          "senseMotive": 4,
           "perform": -3,
           "bluff": -3
         }

@@ -166,14 +166,6 @@ export const DIVERGENCES: Divergence[] = [
     WEAPON_TRAINING,
   ),
   {
-    actor: "*",
-    scenario: "*",
-    stat: "skills.sen",
-    verdict: "foundry-departs",
-    citation: "CRB p. 104",
-    why: "Sense Motive is a Wisdom skill. This pf1 build keys it to Charisma.",
-  },
-  {
     actor: "elf-wizard-6",
     scenario: "conditions",
     stat: "saves.fort",
@@ -318,6 +310,7 @@ export const DIVERGENCES: Divergence[] = [
       ["saves.will", 19, 17],
       ["skills.per", 4, 2],
       ["skills.pro", 4, 2],
+      ["skills.sen", 4, 2],
       ["skills.hea", 24, 22],
       ["skills.sur", 4, 2],
     ],

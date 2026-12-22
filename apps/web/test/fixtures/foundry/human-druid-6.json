@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-druid-6",
     "race": "Human",
@@ -32,7 +32,7 @@
         "name": "human-druid-6 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "80LWieQR9AA2e2nm",
+        "_id": "rBl4VvcQBlJk1Hwp",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -75,7 +75,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "qXD30A7x2txpqNwK",
+            "_id": "rX63hB2POe6Ly2ky",
             "folder": null,
             "sort": 0
           },
@@ -96,7 +96,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "qogImOVp0daqbWcA",
+            "_id": "iQ4Y5FZi4poxcKNG",
             "folder": null,
             "sort": 0
           },
@@ -118,7 +118,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Sc0e5U9nQwuO4GfK",
+            "_id": "bxVTWtJhjbIpHvuo",
             "folder": null,
             "sort": 0
           },
@@ -139,7 +139,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "uWZnJXcfm7HSFrah",
+            "_id": "pbuaSlr4nr7ZsNlW",
             "folder": null,
             "sort": 0
           },
@@ -180,7 +180,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "shTq90Lz1GV1wcmZ",
+            "_id": "67XNlCXld4ueZuLb",
             "sort": 0
           },
           {
@@ -267,23 +267,23 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "LtzJ9cKAGVK0BKOC": 1,
-                    "V0HL8N6ZzSeCYtjT": 1,
-                    "g7FvBKdrTJ7EDRhw": 1,
-                    "rr2jHnLH4Qf8lfZ3": 1,
-                    "rOS5z3sCdhzPpujE": 1,
-                    "pkjONDqUDKCLvzu2": 1,
-                    "sdOYchj5jh5KzLyX": 1,
-                    "wG5dVociFZZdvAG5": 1,
-                    "Jj5DaENvkuW8IivP": 2,
-                    "bH1Hwshy4AWblnsH": 3,
-                    "sIN0WWvABef2htrK": 4,
-                    "i4Csm45cwShOZyGd": 4
+                    "zbY14sAgzeafykZl": 1,
+                    "lEk7XrwOFqDdWhAD": 1,
+                    "uJIwETSIITpUIFDu": 1,
+                    "rk1ITnzUHtW3aYJU": 1,
+                    "cQxbm1f6DH7kz1Br": 1,
+                    "rbVqLuJ7Z16UNZUf": 1,
+                    "qWVZGOsMujWfnIA8": 1,
+                    "EODQ3NDsnyQo5ILk": 1,
+                    "TVaz5u3g6ITg0Azs": 2,
+                    "wM4Ha2OcSkzmCVYJ": 3,
+                    "wceLqf6PzbzLRUz5": 4,
+                    "hP0R9mbJQLF24MlX": 4
                   }
                 }
               }
             },
-            "_id": "GQgSubVKpJp3LM8B",
+            "_id": "awAYbPgH1RoTNcOL",
             "sort": 0
           },
           {
@@ -298,7 +298,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -319,7 +319,7 @@
               },
               "restrictions": []
             },
-            "_id": "cQW13A77BPK9EfUK",
+            "_id": "xS02AsK9MzFBHJCM",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -343,7 +343,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "LtzJ9cKAGVK0BKOC",
+            "_id": "zbY14sAgzeafykZl",
             "folder": null
           },
           {
@@ -377,7 +377,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "V0HL8N6ZzSeCYtjT",
+            "_id": "lEk7XrwOFqDdWhAD",
             "folder": null
           },
           {
@@ -401,7 +401,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "g7FvBKdrTJ7EDRhw",
+            "_id": "uJIwETSIITpUIFDu",
             "folder": null
           },
           {
@@ -420,7 +420,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "rr2jHnLH4Qf8lfZ3",
+            "_id": "rk1ITnzUHtW3aYJU",
             "folder": null
           },
           {
@@ -442,7 +442,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "rOS5z3sCdhzPpujE",
+            "_id": "cQxbm1f6DH7kz1Br",
             "folder": null
           },
           {
@@ -462,7 +462,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "pkjONDqUDKCLvzu2",
+            "_id": "rbVqLuJ7Z16UNZUf",
             "folder": null
           },
           {
@@ -487,7 +487,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "sdOYchj5jh5KzLyX",
+            "_id": "qWVZGOsMujWfnIA8",
             "folder": null
           },
           {
@@ -506,7 +506,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "wG5dVociFZZdvAG5",
+            "_id": "EODQ3NDsnyQo5ILk",
             "folder": null
           },
           {
@@ -538,7 +538,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "Jj5DaENvkuW8IivP",
+            "_id": "TVaz5u3g6ITg0Azs",
             "folder": null
           },
           {
@@ -561,7 +561,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "bH1Hwshy4AWblnsH",
+            "_id": "wM4Ha2OcSkzmCVYJ",
             "folder": null
           },
           {
@@ -587,7 +587,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "sIN0WWvABef2htrK",
+            "_id": "wceLqf6PzbzLRUz5",
             "folder": null
           },
           {
@@ -623,7 +623,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "i4Csm45cwShOZyGd",
+            "_id": "hP0R9mbJQLF24MlX",
             "folder": null
           },
           {
@@ -647,7 +647,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "JKqUWW620NpZVrkS",
+            "_id": "yWK6A7O7hgbfQsip",
             "sort": 0
           },
           {
@@ -671,7 +671,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "PYae1fKkNJWShCGq",
+            "_id": "IIgV8dED7MLuIJI7",
             "sort": 0
           },
           {
@@ -695,7 +695,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Qo0j6apq4NhC4IWh",
+            "_id": "t4yXX68s4EO1QsZv",
             "sort": 0
           },
           {
@@ -711,41 +711,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "YCBpzQb0rhBJg38X",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0"
-            },
-            "folder": "33jGfHlDL34jvwnX",
-            "name": "Hide Armor",
-            "system": {
-              "armor": {
-                "acp": 3,
-                "dex": 4,
-                "material": { "base": { "value": "leather" }, "addon": [] },
-                "value": 4,
-                "alignments": {}
-              },
-              "baseTypes": ["Hide Armor"],
-              "equipmentSubtype": "mediumArmor",
-              "equipped": true,
-              "hardness": 2,
-              "hp": { "base": 20 },
-              "price": { "base": 15, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "151" }],
-              "spellFailure": 20,
-              "subType": "armor",
-              "weight": { "value": 25 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "y8k48swvASljU2yU",
+            "_id": "Mo8BF19RkF8k2hHv",
             "sort": 0
           },
           {
@@ -793,7 +759,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "ig9cfdehHyW9wwnl",
+            "_id": "gAgZzFd6hcJoqEX2",
             "sort": 0
           },
           {
@@ -842,7 +808,41 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "qiYxzGwI11eKwZ4q",
+            "_id": "YWbt0KaNGonv80lZ",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0"
+            },
+            "folder": "33jGfHlDL34jvwnX",
+            "name": "Hide Armor",
+            "system": {
+              "armor": {
+                "acp": 3,
+                "dex": 4,
+                "material": { "base": { "value": "leather" }, "addon": [] },
+                "value": 4,
+                "alignments": {}
+              },
+              "baseTypes": ["Hide Armor"],
+              "equipmentSubtype": "mediumArmor",
+              "equipped": true,
+              "hardness": 2,
+              "hp": { "base": 20 },
+              "price": { "base": 15, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "151" }],
+              "spellFailure": 20,
+              "subType": "armor",
+              "weight": { "value": 25 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "rVPbznJOzQFTFml3",
             "sort": 0
           }
         ],
@@ -904,7 +904,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 4,
           "perform": -1,
           "bluff": -1
         }
@@ -916,7 +916,7 @@
         "name": "human-druid-6 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "ezcz1taHdd9o96Qg",
+        "_id": "MDoJDVtkXeHhOYeu",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -959,7 +959,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "4P0lFbQp750UxaW8",
+            "_id": "pZi5JhPu9OskbBGH",
             "folder": null,
             "sort": 0
           },
@@ -980,7 +980,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "JabYDwaGZyyyc7Ld",
+            "_id": "azqHvSMxvKsT4VZJ",
             "folder": null,
             "sort": 0
           },
@@ -1002,7 +1002,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "3fy1fMyNbCDYucRL",
+            "_id": "miMEkOxlPyTzr5Pa",
             "folder": null,
             "sort": 0
           },
@@ -1023,7 +1023,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "aXks3DBoAlT5Pb8A",
+            "_id": "yt3yxWnKxbt060Ht",
             "folder": null,
             "sort": 0
           },
@@ -1064,7 +1064,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "UQll9FjTXvIomTA0",
+            "_id": "V0dywu0AbwdknRJe",
             "sort": 0
           },
           {
@@ -1151,23 +1151,23 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "bH6M84inQSSGWkjx": 1,
-                    "Uz8pJjLFHEGQBx0P": 1,
-                    "x9YTIqhb0UD24XOK": 1,
-                    "oiQtGCbxxhVYdMEj": 1,
-                    "vRRsPUVG6JBaVlto": 1,
-                    "QgbJZk9mWwsHiNlq": 1,
-                    "6DXSRybP71dmabzF": 1,
-                    "sEYm73ITQK9Ko9F2": 2,
-                    "n6F7pDZ22D59HMTR": 3,
-                    "s53UdPDNSHdzstFc": 4,
-                    "FDFudUMCb9QnXXtn": 4,
-                    "GgCe8aHmXS3QkTZW": 1
+                    "DuA8Dg9LERTqqD0q": 1,
+                    "n8btmDmlHvg3hZFV": 1,
+                    "QCOAlAuqcgR1hzoW": 1,
+                    "KxSo1IzsnQpQKSZH": 1,
+                    "8CLRyY8NGZLy61BA": 1,
+                    "zgrKSCrBZjj6Z3Kb": 1,
+                    "tvNGahrMTMLiTTuf": 1,
+                    "TOx18WUTbO5ipNpY": 1,
+                    "xvgFubNIqqRScQ1z": 2,
+                    "exclzENaHh7iO7Nh": 3,
+                    "fS6OsrCuFBuYxfHV": 4,
+                    "uDGATza5VABq5zf9": 4
                   }
                 }
               }
             },
-            "_id": "ELQGj3tzUubEqaTK",
+            "_id": "PelJXqE76fBKbBZh",
             "sort": 0
           },
           {
@@ -1182,7 +1182,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1203,32 +1203,12 @@
               },
               "restrictions": []
             },
-            "_id": "emH2J2BHfuJ9dJf7",
+            "_id": "RnpukR5Zb5b0ZbnX",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.wZ40bxNVn95BbLBV"
-            },
-            "name": "Nature Bond",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Druid"] },
-              "sources": [{ "id": "PZO1110", "pages": "50" }],
-              "subType": "classFeat",
-              "class": "druid",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "bH6M84inQSSGWkjx",
-            "folder": null
           },
           {
             "_stats": {
@@ -1261,7 +1241,51 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "Uz8pJjLFHEGQBx0P",
+            "_id": "DuA8Dg9LERTqqD0q",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.wZ40bxNVn95BbLBV"
+            },
+            "name": "Nature Bond",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Druid"] },
+              "sources": [{ "id": "PZO1110", "pages": "50" }],
+              "subType": "classFeat",
+              "class": "druid",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "n8btmDmlHvg3hZFV",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr"
+            },
+            "name": "Wild Empathy",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Druid", "Hunter", "Ranger", "Shifter"] },
+              "sources": [
+                { "id": "PZO1110", "pages": "50, 64-65" },
+                { "id": "PZO1129", "pages": "28" },
+                { "id": "PZO1140", "pages": "27" }
+              ],
+              "subType": "classFeat",
+              "class": "druid",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "QCOAlAuqcgR1hzoW",
             "folder": null
           },
           {
@@ -1280,7 +1304,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "x9YTIqhb0UD24XOK",
+            "_id": "KxSo1IzsnQpQKSZH",
             "folder": null
           },
           {
@@ -1302,7 +1326,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "oiQtGCbxxhVYdMEj",
+            "_id": "8CLRyY8NGZLy61BA",
             "folder": null
           },
           {
@@ -1322,7 +1346,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "vRRsPUVG6JBaVlto",
+            "_id": "zgrKSCrBZjj6Z3Kb",
             "folder": null
           },
           {
@@ -1347,7 +1371,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "QgbJZk9mWwsHiNlq",
+            "_id": "tvNGahrMTMLiTTuf",
             "folder": null
           },
           {
@@ -1366,7 +1390,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "6DXSRybP71dmabzF",
+            "_id": "TOx18WUTbO5ipNpY",
             "folder": null
           },
           {
@@ -1398,7 +1422,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "sEYm73ITQK9Ko9F2",
+            "_id": "xvgFubNIqqRScQ1z",
             "folder": null
           },
           {
@@ -1421,7 +1445,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "n6F7pDZ22D59HMTR",
+            "_id": "exclzENaHh7iO7Nh",
             "folder": null
           },
           {
@@ -1447,7 +1471,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "s53UdPDNSHdzstFc",
+            "_id": "fS6OsrCuFBuYxfHV",
             "folder": null
           },
           {
@@ -1483,31 +1507,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "FDFudUMCb9QnXXtn",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr"
-            },
-            "name": "Wild Empathy",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Druid", "Hunter", "Ranger", "Shifter"] },
-              "sources": [
-                { "id": "PZO1110", "pages": "50, 64-65" },
-                { "id": "PZO1129", "pages": "28" },
-                { "id": "PZO1140", "pages": "27" }
-              ],
-              "subType": "classFeat",
-              "class": "druid",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 300000,
-            "_id": "GgCe8aHmXS3QkTZW",
+            "_id": "uDGATza5VABq5zf9",
             "folder": null
           },
           {
@@ -1531,7 +1531,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Ezr7uljlF64gpf4X",
+            "_id": "ueP0I8DG7Wz6nXqt",
             "sort": 0
           },
           {
@@ -1555,7 +1555,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "hjEEyB1qmb8OlSG4",
+            "_id": "ic8tapOb4vS5rmjh",
             "sort": 0
           },
           {
@@ -1579,7 +1579,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "okXuQHK0J8o4m0BP",
+            "_id": "nrtKDpKOl4HyFzyo",
             "sort": 0
           },
           {
@@ -1595,7 +1595,55 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "uxk4bvzvSzYoAArc",
+            "_id": "IX19bDAP3aUw81w6",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY"
+            },
+            "folder": "DtVJVwL87ELQxk7u",
+            "name": "Light Wooden Shield",
+            "system": {
+              "actions": {
+                "ssnk6JSRh4Vo04Z9": {
+                  "_id": "ssnk6JSRh4Vo04Z9",
+                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
+                  "actionType": "mwak",
+                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
+                  "damage": {
+                    "parts": [{ "formula": "sizeRoll(1, 3, @size)", "types": ["bludgeoning"] }]
+                  },
+                  "duration": { "units": "inst" },
+                  "extraAttacks": { "type": "standard" },
+                  "name": "Bash",
+                  "range": { "units": "melee" },
+                  "sort": 0
+                }
+              },
+              "armor": {
+                "acp": 1,
+                "material": { "base": { "value": "wood" }, "addon": [] },
+                "value": 1,
+                "alignments": {}
+              },
+              "equipmentSubtype": "lightShield",
+              "equipped": true,
+              "hardness": 5,
+              "hp": { "base": 7 },
+              "price": { "base": 3, "unit": "gp" },
+              "quantity": 1,
+              "slot": "shield",
+              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151, 152" }],
+              "spellFailure": 5,
+              "subType": "shield",
+              "weight": { "value": 5 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "vit6HwwR2ICz7wBJ",
             "sort": 0
           },
           {
@@ -1629,7 +1677,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "v3VO9z8RT3sn3VWH",
+            "_id": "hZicGSMSqf8k5OH4",
             "sort": 0
           },
           {
@@ -1678,55 +1726,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "5unszdEwrNVagPk7",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY"
-            },
-            "folder": "DtVJVwL87ELQxk7u",
-            "name": "Light Wooden Shield",
-            "system": {
-              "actions": {
-                "ssnk6JSRh4Vo04Z9": {
-                  "_id": "ssnk6JSRh4Vo04Z9",
-                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
-                  "actionType": "mwak",
-                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
-                  "damage": {
-                    "parts": [{ "formula": "sizeRoll(1, 3, @size)", "types": ["bludgeoning"] }]
-                  },
-                  "duration": { "units": "inst" },
-                  "extraAttacks": { "type": "standard" },
-                  "name": "Bash",
-                  "range": { "units": "melee" },
-                  "sort": 0
-                }
-              },
-              "armor": {
-                "acp": 1,
-                "material": { "base": { "value": "wood" }, "addon": [] },
-                "value": 1,
-                "alignments": {}
-              },
-              "equipmentSubtype": "lightShield",
-              "equipped": true,
-              "hardness": 5,
-              "hp": { "base": 7 },
-              "price": { "base": 3, "unit": "gp" },
-              "quantity": 1,
-              "slot": "shield",
-              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151, 152" }],
-              "spellFailure": 5,
-              "subType": "shield",
-              "weight": { "value": 5 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "UWQdWc1Ossz15f5Y",
+            "_id": "zwip4eqwTfbQNCvs",
             "sort": 0
           },
           {
@@ -1751,7 +1751,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "oy1GsP8RfeYpsfRD",
+            "_id": "BxAMWZ8OUeVSLbnZ",
             "sort": 0
           },
           {
@@ -1771,7 +1771,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "wj2cUHu02Mb4PLLk",
+            "_id": "OpcfqINGBCMkr32F",
             "sort": 0
           },
           {
@@ -1796,7 +1796,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "1pcBqRzvIODtu1R3",
+            "_id": "3on77AgiMMgYtgGQ",
             "sort": 0
           }
         ],
@@ -1858,7 +1858,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 6,
           "perform": -1,
           "bluff": -1
         }
@@ -1870,7 +1870,7 @@
         "name": "human-druid-6 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "ON1oyLfu4dgZAwpK",
+        "_id": "KvsEtjADkuxMsUEZ",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -1913,7 +1913,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "xI0XlbUWA7duEHaT",
+            "_id": "GXjWLRLVVePrsFPp",
             "folder": null,
             "sort": 0
           },
@@ -1934,7 +1934,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "owaOwOSxi03YjUue",
+            "_id": "YGmTLCscRIU7puab",
             "folder": null,
             "sort": 0
           },
@@ -1956,7 +1956,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "idphFQs4bXrMHdvJ",
+            "_id": "FzqwI6Z42r2Lo0W1",
             "folder": null,
             "sort": 0
           },
@@ -1977,7 +1977,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "oLF22I2D6oM4bbQK",
+            "_id": "j6AT4HRPHOLE2k6R",
             "folder": null,
             "sort": 0
           },
@@ -2018,7 +2018,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "NlzNZ94WaO2fjrNI",
+            "_id": "41m8FCY1DYLmrLrW",
             "sort": 0
           },
           {
@@ -2105,23 +2105,23 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "PT4Shh1KDyNM7ZtJ": 1,
-                    "JKmx4UQA8fdj3IOX": 1,
-                    "SGutOX6lV1TH3B09": 1,
-                    "uTnHteHHUYPlR0O4": 1,
-                    "3IHA5ariL4laGIuj": 1,
-                    "8zjq901Wlh279pIy": 1,
-                    "RePe3hij057U0vet": 1,
-                    "nCCGNmEdgcbq4YWb": 2,
-                    "6KGcB2cAbZSzsqvP": 3,
-                    "QWpJ7lDox460cUfa": 4,
-                    "5rmOYE2AI0RFJZo1": 4,
-                    "wcEcxlDIVwfKLG7a": 1
+                    "3GQHfSWkH7mzyqLi": 1,
+                    "zQYsYhWbTlEhA0JL": 1,
+                    "APWomfdilD4vwhtQ": 1,
+                    "eFuqnnY2ktggwZWG": 1,
+                    "6bceXlzcXjc5cIQi": 1,
+                    "AbL2cjnIx65xVhKb": 2,
+                    "9LJObdMV6H54vyPT": 3,
+                    "n1Ro6UG34183R4JV": 4,
+                    "8ld7BZjqUS7SmGCX": 4,
+                    "8U0LudsDlSgsGA9c": 1,
+                    "euNLlDvLDVbp4qnx": 1,
+                    "5Zyma6DgpRLXpGTE": 1
                   }
                 }
               }
             },
-            "_id": "biHJh4LRHZoWCUEd",
+            "_id": "ddWP9aoiNmg91wtT",
             "sort": 0
           },
           {
@@ -2136,7 +2136,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 1 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 1 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -2157,7 +2157,7 @@
               },
               "restrictions": []
             },
-            "_id": "pAxONrdt0Rdl3PLS",
+            "_id": "KdeGC6IN0cxAgnLB",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -2166,12 +2166,26 @@
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.wZ40bxNVn95BbLBV"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.UJPlPj3RUKLvmKzM"
             },
-            "name": "Nature Bond",
+            "name": "Nature Sense",
             "system": {
               "abilityType": "ex",
               "associations": { "classes": ["Druid"] },
+              "changes": {
+                "02pgkjh1": {
+                  "_id": "02pgkjh1",
+                  "formula": "2",
+                  "target": "skill.survival",
+                  "type": "untyped"
+                },
+                "ghuk6l76": {
+                  "_id": "ghuk6l76",
+                  "formula": "2",
+                  "target": "skill.knowledge.nature",
+                  "type": "untyped"
+                }
+              },
               "sources": [{ "id": "PZO1110", "pages": "50" }],
               "subType": "classFeat",
               "class": "druid",
@@ -2180,51 +2194,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 100000,
-            "_id": "PT4Shh1KDyNM7ZtJ",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr"
-            },
-            "name": "Wild Empathy",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Druid", "Hunter", "Ranger", "Shifter"] },
-              "sources": [
-                { "id": "PZO1110", "pages": "50, 64-65" },
-                { "id": "PZO1129", "pages": "28" },
-                { "id": "PZO1140", "pages": "27" }
-              ],
-              "subType": "classFeat",
-              "class": "druid",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 300000,
-            "_id": "JKmx4UQA8fdj3IOX",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.utbMg45UlQKSuak9"
-            },
-            "name": "Spontaneous Casting (DRU)",
-            "system": {
-              "associations": { "classes": ["Druid"] },
-              "sources": [{ "id": "PZO1110", "pages": "49" }],
-              "subType": "classFeat",
-              "class": "druid",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 400000,
-            "_id": "SGutOX6lV1TH3B09",
+            "sort": 200000,
+            "_id": "3GQHfSWkH7mzyqLi",
             "folder": null
           },
           {
@@ -2246,7 +2217,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "uTnHteHHUYPlR0O4",
+            "_id": "zQYsYhWbTlEhA0JL",
             "folder": null
           },
           {
@@ -2266,7 +2237,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "3IHA5ariL4laGIuj",
+            "_id": "APWomfdilD4vwhtQ",
             "folder": null
           },
           {
@@ -2291,7 +2262,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "8zjq901Wlh279pIy",
+            "_id": "eFuqnnY2ktggwZWG",
             "folder": null
           },
           {
@@ -2310,7 +2281,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "RePe3hij057U0vet",
+            "_id": "6bceXlzcXjc5cIQi",
             "folder": null
           },
           {
@@ -2342,7 +2313,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "nCCGNmEdgcbq4YWb",
+            "_id": "AbL2cjnIx65xVhKb",
             "folder": null
           },
           {
@@ -2365,7 +2336,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "6KGcB2cAbZSzsqvP",
+            "_id": "9LJObdMV6H54vyPT",
             "folder": null
           },
           {
@@ -2391,7 +2362,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "QWpJ7lDox460cUfa",
+            "_id": "n1Ro6UG34183R4JV",
             "folder": null
           },
           {
@@ -2427,31 +2398,36 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "5rmOYE2AI0RFJZo1",
+            "_id": "8ld7BZjqUS7SmGCX",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.UJPlPj3RUKLvmKzM"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.utbMg45UlQKSuak9"
             },
-            "name": "Nature Sense",
+            "name": "Spontaneous Casting (DRU)",
+            "system": {
+              "associations": { "classes": ["Druid"] },
+              "sources": [{ "id": "PZO1110", "pages": "49" }],
+              "subType": "classFeat",
+              "class": "druid",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 400000,
+            "_id": "8U0LudsDlSgsGA9c",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.wZ40bxNVn95BbLBV"
+            },
+            "name": "Nature Bond",
             "system": {
               "abilityType": "ex",
               "associations": { "classes": ["Druid"] },
-              "changes": {
-                "02pgkjh1": {
-                  "_id": "02pgkjh1",
-                  "formula": "2",
-                  "target": "skill.survival",
-                  "type": "untyped"
-                },
-                "ghuk6l76": {
-                  "_id": "ghuk6l76",
-                  "formula": "2",
-                  "target": "skill.knowledge.nature",
-                  "type": "untyped"
-                }
-              },
               "sources": [{ "id": "PZO1110", "pages": "50" }],
               "subType": "classFeat",
               "class": "druid",
@@ -2460,8 +2436,32 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 200000,
-            "_id": "wcEcxlDIVwfKLG7a",
+            "sort": 100000,
+            "_id": "euNLlDvLDVbp4qnx",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr"
+            },
+            "name": "Wild Empathy",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Druid", "Hunter", "Ranger", "Shifter"] },
+              "sources": [
+                { "id": "PZO1110", "pages": "50, 64-65" },
+                { "id": "PZO1129", "pages": "28" },
+                { "id": "PZO1140", "pages": "27" }
+              ],
+              "subType": "classFeat",
+              "class": "druid",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "5Zyma6DgpRLXpGTE",
             "folder": null
           },
           {
@@ -2485,7 +2485,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "mvy5ZiQC2oGgtt18",
+            "_id": "swF1nt1hHkyiaFVD",
             "sort": 0
           },
           {
@@ -2509,7 +2509,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "vKGDNQeZquXgYx2J",
+            "_id": "uDLPBHov8WXAgr04",
             "sort": 0
           },
           {
@@ -2533,7 +2533,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rJufLGe7M6MlSZwo",
+            "_id": "RCoBXTOwdYoSsjVH",
             "sort": 0
           },
           {
@@ -2549,7 +2549,89 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "cAKis94FNjNZ8yTr",
+            "_id": "PDhW24E1gDDTKWVz",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0"
+            },
+            "folder": "33jGfHlDL34jvwnX",
+            "name": "Hide Armor",
+            "system": {
+              "armor": {
+                "acp": 3,
+                "dex": 4,
+                "material": { "base": { "value": "leather" }, "addon": [] },
+                "value": 4,
+                "alignments": {}
+              },
+              "baseTypes": ["Hide Armor"],
+              "equipmentSubtype": "mediumArmor",
+              "equipped": true,
+              "hardness": 2,
+              "hp": { "base": 20 },
+              "price": { "base": 15, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "151" }],
+              "spellFailure": 20,
+              "subType": "armor",
+              "weight": { "value": 25 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "wQXJ2R87TbrfbuQZ",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY"
+            },
+            "folder": "DtVJVwL87ELQxk7u",
+            "name": "Light Wooden Shield",
+            "system": {
+              "actions": {
+                "ssnk6JSRh4Vo04Z9": {
+                  "_id": "ssnk6JSRh4Vo04Z9",
+                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
+                  "actionType": "mwak",
+                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
+                  "damage": {
+                    "parts": [{ "formula": "sizeRoll(1, 3, @size)", "types": ["bludgeoning"] }]
+                  },
+                  "duration": { "units": "inst" },
+                  "extraAttacks": { "type": "standard" },
+                  "name": "Bash",
+                  "range": { "units": "melee" },
+                  "sort": 0
+                }
+              },
+              "armor": {
+                "acp": 1,
+                "material": { "base": { "value": "wood" }, "addon": [] },
+                "value": 1,
+                "alignments": {}
+              },
+              "equipmentSubtype": "lightShield",
+              "equipped": true,
+              "hardness": 5,
+              "hp": { "base": 7 },
+              "price": { "base": 3, "unit": "gp" },
+              "quantity": 1,
+              "slot": "shield",
+              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151, 152" }],
+              "spellFailure": 5,
+              "subType": "shield",
+              "weight": { "value": 5 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "6T2SK4TJHedyT6xF",
             "sort": 0
           },
           {
@@ -2598,89 +2680,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "V6FpYOJQ9t4ViT4a",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY"
-            },
-            "folder": "DtVJVwL87ELQxk7u",
-            "name": "Light Wooden Shield",
-            "system": {
-              "actions": {
-                "ssnk6JSRh4Vo04Z9": {
-                  "_id": "ssnk6JSRh4Vo04Z9",
-                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
-                  "actionType": "mwak",
-                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
-                  "damage": {
-                    "parts": [{ "formula": "sizeRoll(1, 3, @size)", "types": ["bludgeoning"] }]
-                  },
-                  "duration": { "units": "inst" },
-                  "extraAttacks": { "type": "standard" },
-                  "name": "Bash",
-                  "range": { "units": "melee" },
-                  "sort": 0
-                }
-              },
-              "armor": {
-                "acp": 1,
-                "material": { "base": { "value": "wood" }, "addon": [] },
-                "value": 1,
-                "alignments": {}
-              },
-              "equipmentSubtype": "lightShield",
-              "equipped": true,
-              "hardness": 5,
-              "hp": { "base": 7 },
-              "price": { "base": 3, "unit": "gp" },
-              "quantity": 1,
-              "slot": "shield",
-              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151, 152" }],
-              "spellFailure": 5,
-              "subType": "shield",
-              "weight": { "value": 5 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "44WdrLkHtNj5EesR",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.aI6gSI7gnCLCucw0"
-            },
-            "folder": "33jGfHlDL34jvwnX",
-            "name": "Hide Armor",
-            "system": {
-              "armor": {
-                "acp": 3,
-                "dex": 4,
-                "material": { "base": { "value": "leather" }, "addon": [] },
-                "value": 4,
-                "alignments": {}
-              },
-              "baseTypes": ["Hide Armor"],
-              "equipmentSubtype": "mediumArmor",
-              "equipped": true,
-              "hardness": 2,
-              "hp": { "base": 20 },
-              "price": { "base": 15, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "151" }],
-              "spellFailure": 20,
-              "subType": "armor",
-              "weight": { "value": 25 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "TiskgVVgnDXjzPfx",
+            "_id": "SMT7TGwioIWg0g37",
             "sort": 0
           }
         ],
@@ -2690,7 +2690,7 @@
             "img": "icons/svg/unconscious.svg",
             "statuses": ["fatigued"],
             "showIcon": 2,
-            "_id": "Ywp9ar65SDhqBZvK",
+            "_id": "7DqLuIt8dCYw9mp8",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -2713,9 +2713,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407405022,
-              "modifiedTime": 1795407405022,
+              "systemVersion": "12.1",
+              "createdTime": 1797912198087,
+              "modifiedTime": 1797912198087,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -2780,7 +2780,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 4,
           "perform": -1,
           "bluff": -1
         }

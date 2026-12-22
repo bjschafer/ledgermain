@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-fighter-12",
     "race": "Human",
@@ -56,7 +56,7 @@
         "name": "human-fighter-12 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "MZ7nA598eeR5R8SZ",
+        "_id": "iR8b1yOEvxe98ANZ",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -99,7 +99,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "NRpXF4kklgTPDM4k",
+            "_id": "784NOQn8WfrBsRsb",
             "folder": null,
             "sort": 0
           },
@@ -120,7 +120,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "csomDiTdyIfH4k4U",
+            "_id": "ThP9JO0RK50fZtSA",
             "folder": null,
             "sort": 0
           },
@@ -141,7 +141,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "zZjb8uDXgWdsduGQ",
+            "_id": "kRO6I8DRphEH3DSa",
             "folder": null,
             "sort": 0
           },
@@ -162,7 +162,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "9ORMjygpwAY8Cn1k",
+            "_id": "f6tApk4AgM9GJKux",
             "folder": null,
             "sort": 0
           },
@@ -203,7 +203,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "1egQSbxnUwL8S4om",
+            "_id": "WN0Q4WwXt0kvoY18",
             "sort": 0
           },
           {
@@ -258,17 +258,44 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "mdYwhK2IJ6WLWgEr": 2,
-                    "FqmmpGpbXgvYdGn3": 3,
-                    "lhIsWFZzfFy1Ix8V": 5,
-                    "uZA3EGzruMd6kTNX": 7,
-                    "Lg4XSfGR7V10Agg9": 1
+                    "7hNKdrutCrksU4qZ": 1,
+                    "aE1PtNfv2oKp1OT4": 2,
+                    "erjtd6fJeGtqeKcB": 3,
+                    "sN3MgMalt3PTbB7n": 5,
+                    "bbGBLJmvbziKNd5p": 7
                   }
                 }
               }
             },
-            "_id": "lIoxow7Ia9FzyEyo",
+            "_id": "add976T0aqRu7YHA",
             "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
+            },
+            "name": "Bonus Feats (FGT)",
+            "system": {
+              "associations": { "classes": ["Fighter"] },
+              "changes": {
+                "yoxm5fp1": {
+                  "_id": "yoxm5fp1",
+                  "formula": "1 + floor(@class.unlevel / 2)",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "55" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "7hNKdrutCrksU4qZ",
+            "folder": null
           },
           {
             "_stats": {
@@ -293,7 +320,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "mdYwhK2IJ6WLWgEr",
+            "_id": "aE1PtNfv2oKp1OT4",
             "folder": null
           },
           {
@@ -328,7 +355,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "FqmmpGpbXgvYdGn3",
+            "_id": "erjtd6fJeGtqeKcB",
             "folder": null
           },
           {
@@ -348,7 +375,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "lhIsWFZzfFy1Ix8V",
+            "_id": "sN3MgMalt3PTbB7n",
             "folder": null
           },
           {
@@ -369,34 +396,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "uZA3EGzruMd6kTNX",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
-            },
-            "name": "Bonus Feats (FGT)",
-            "system": {
-              "associations": { "classes": ["Fighter"] },
-              "changes": {
-                "yoxm5fp1": {
-                  "_id": "yoxm5fp1",
-                  "formula": "1 + floor(@class.unlevel / 2)",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "55" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "Lg4XSfGR7V10Agg9",
+            "_id": "bbGBLJmvbziKNd5p",
             "folder": null
           },
           {
@@ -413,7 +413,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "oIaWcC2fAgDXcbpT",
+            "_id": "tjBJ4m35IBnXB9Qg",
             "sort": 0
           },
           {
@@ -437,7 +437,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "6n43kbnmAWgf7BJ2",
+            "_id": "Z5my1GmqzxyNk7mj",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "zfMK9izcISnAa451",
             "sort": 0
           },
           {
@@ -461,7 +485,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QnECx2BYy82eb8M3",
+            "_id": "TeMPmVVmLoPCYp74",
             "sort": 0
           },
           {
@@ -485,7 +509,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "HReoDoqBySALOI8M",
+            "_id": "Hpn95PxjnX2sax6S",
             "sort": 0
           },
           {
@@ -509,7 +533,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "V2wROWheCbuilf9S",
+            "_id": "NGTUcL331PYute8m",
             "sort": 0
           },
           {
@@ -525,7 +549,26 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "qbq7sVv15OA1obNe",
+            "_id": "wILoLFmZbgJHmU8z",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
+            "name": "Dodge",
+            "system": {
+              "changes": {
+                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
+              "subType": "feat",
+              "tags": ["Combat", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "wiwiCQLHlI1Ua1wG",
             "sort": 0
           },
           {
@@ -541,7 +584,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "b4twORrgBoBtg61O",
+            "_id": "y8gulwXpyL5JfPmv",
             "sort": 0
           },
           {
@@ -568,7 +611,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Ht5sT2IOnuwHgFnV",
+            "_id": "snrMxxk8EfrRiJ8o",
             "sort": 0
           },
           {
@@ -598,7 +641,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "QBbHaoZ0vVP8hsp3",
+            "_id": "WRedyelH71Fp56Wm",
             "sort": 0
           },
           {
@@ -628,7 +671,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "NxIFdqcaPsJgxKhT",
+            "_id": "ZPWdfkKN8y6AcKLQ",
             "sort": 0
           },
           {
@@ -654,7 +697,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "wruHycY8twuOOkZZ",
+            "_id": "cJeQilxD8e0VQbcP",
             "sort": 0
           },
           {
@@ -691,50 +734,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "DRP38bJpm3MkZuPY",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
-            "name": "Dodge",
-            "system": {
-              "changes": {
-                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
-              "subType": "feat",
-              "tags": ["Combat", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "53OZmv3GhsSK0MZk",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "gLbCuFxYPsFrq6XU",
+            "_id": "8CGZFsHOGcJX15FL",
             "sort": 0
           },
           {
@@ -769,7 +769,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "K40FcH5297rKFMUf",
+            "_id": "jtSJo7wf8E8bdGbq",
             "sort": 0
           },
           {
@@ -817,7 +817,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "zMNcm4Te4nL1qHFB",
+            "_id": "fnEFjjx3QLkKiMlS",
             "sort": 0
           },
           {
@@ -861,7 +861,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "VbmG9LvYZSL9ZklY",
+            "_id": "XogqgMR1sPcmlSmn",
             "sort": 0
           },
           {
@@ -910,7 +910,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "j9yb1bjhRusNocJ6",
+            "_id": "0u1DX4iGmAMwGYvK",
             "sort": 0
           },
           {
@@ -965,7 +965,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "rBhUuarm2E6M8y4f",
+            "_id": "ezhDo0NjbNyW1klH",
             "sort": 0
           }
         ],
@@ -1027,7 +1027,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -1058,7 +1058,7 @@
         "name": "human-fighter-12 [haste]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "MitHvBlwWOTZqHXw",
+        "_id": "JqsMZjH2GDFy6B4p",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1101,7 +1101,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "t6RA9VafDCEiLohg",
+            "_id": "A7GWPGVYKBdBQSVy",
             "folder": null,
             "sort": 0
           },
@@ -1122,7 +1122,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "wZJDaPcj2vYtxsaK",
+            "_id": "6hd3wscARheHtU6n",
             "folder": null,
             "sort": 0
           },
@@ -1143,7 +1143,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "cLbuOLp4opUP0D0B",
+            "_id": "pMGabb1YYgjRX85p",
             "folder": null,
             "sort": 0
           },
@@ -1164,7 +1164,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "7YCypZy1u8B8WEkS",
+            "_id": "YjqrCC7gkE4rzEFg",
             "folder": null,
             "sort": 0
           },
@@ -1205,7 +1205,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "uan7FayD4nrxiQTL",
+            "_id": "jRjzgF58Li3ttLhT",
             "sort": 0
           },
           {
@@ -1260,44 +1260,17 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "lcoaTT7iY23G2S02": 1,
-                    "VsuBVudkacaxxhdB": 2,
-                    "vUu8ykET7PwmnD6P": 5,
-                    "itRpVM8XvtPxpZPR": 7,
-                    "5Ka5Soa5t0DxTw32": 3
+                    "g4Ax6R0Z4bl3TF4y": 2,
+                    "wGw2MNptZzCe1996": 3,
+                    "3BLpjCuPQ69fZiX5": 5,
+                    "HdSBZhy508attRK0": 7,
+                    "nCHBk05Pc2T320ga": 1
                   }
                 }
               }
             },
-            "_id": "FmxV9LxjtBqypnzb",
+            "_id": "s0DbGMdhx9VlrhW3",
             "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
-            },
-            "name": "Bonus Feats (FGT)",
-            "system": {
-              "associations": { "classes": ["Fighter"] },
-              "changes": {
-                "yoxm5fp1": {
-                  "_id": "yoxm5fp1",
-                  "formula": "1 + floor(@class.unlevel / 2)",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "55" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "lcoaTT7iY23G2S02",
-            "folder": null
           },
           {
             "_stats": {
@@ -1322,48 +1295,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "VsuBVudkacaxxhdB",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF"
-            },
-            "name": "Weapon Training",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Fighter"] },
-              "sources": [{ "id": "PZO1110", "pages": "56" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 400000,
-            "_id": "vUu8ykET7PwmnD6P",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.iqeyCQIIVnNt0p3h"
-            },
-            "name": "Armor Training (Heavy Armor)",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Fighter"] },
-              "changeFlags": ["heavyArmorFullSpeed"],
-              "sources": [{ "id": "PZO1110", "pages": "56" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "itRpVM8XvtPxpZPR",
+            "_id": "g4Ax6R0Z4bl3TF4y",
             "folder": null
           },
           {
@@ -1398,7 +1330,75 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "5Ka5Soa5t0DxTw32",
+            "_id": "wGw2MNptZzCe1996",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.RzEzudurxQFirFoF"
+            },
+            "name": "Weapon Training",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Fighter"] },
+              "sources": [{ "id": "PZO1110", "pages": "56" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 400000,
+            "_id": "3BLpjCuPQ69fZiX5",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.iqeyCQIIVnNt0p3h"
+            },
+            "name": "Armor Training (Heavy Armor)",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Fighter"] },
+              "changeFlags": ["heavyArmorFullSpeed"],
+              "sources": [{ "id": "PZO1110", "pages": "56" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 500000,
+            "_id": "HdSBZhy508attRK0",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.CV8BsY3ciUb9TA1Y"
+            },
+            "name": "Bonus Feats (FGT)",
+            "system": {
+              "associations": { "classes": ["Fighter"] },
+              "changes": {
+                "yoxm5fp1": {
+                  "_id": "yoxm5fp1",
+                  "formula": "1 + floor(@class.unlevel / 2)",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "55" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "nCHBk05Pc2T320ga",
             "folder": null
           },
           {
@@ -1415,7 +1415,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "lGfJrYa5YGDm7exL",
+            "_id": "I0qZctFwXZZU4n7T",
             "sort": 0
           },
           {
@@ -1439,7 +1439,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "xMQyX0ghX4lW4hau",
+            "_id": "LI7QGhyCvnDl3Sdy",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "uprpSFetBruOraX7",
             "sort": 0
           },
           {
@@ -1463,7 +1487,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ITKhskroW5hbmnDT",
+            "_id": "bB3unV6J7j1wK8kz",
             "sort": 0
           },
           {
@@ -1487,7 +1511,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "zjfyGca4J3rY5vJ0",
+            "_id": "gditbfp5pbzW6NW5",
             "sort": 0
           },
           {
@@ -1511,7 +1535,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "xA32Nbj3eNovnQjW",
+            "_id": "13QzcqBDWDBeZp0d",
             "sort": 0
           },
           {
@@ -1527,7 +1551,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rC5bY9zCkzv4KFvV",
+            "_id": "z7cKuAneq0o8BDnA",
             "sort": 0
           },
           {
@@ -1546,7 +1570,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "wm6oPVb0wnVxKRlW",
+            "_id": "iDRGZQxXWB8F1Y2A",
             "sort": 0
           },
           {
@@ -1562,7 +1586,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "SyUp0NLVgaEEZuvB",
+            "_id": "dluSEHCGWdhrBHKi",
             "sort": 0
           },
           {
@@ -1589,7 +1613,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "NQKZZHLIPpVj2s46",
+            "_id": "dVWqOS57TKS4ixGU",
             "sort": 0
           },
           {
@@ -1619,7 +1643,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "FQO8gBd6VRzPCHCa",
+            "_id": "hHN0CYQtBH7xqQ6O",
             "sort": 0
           },
           {
@@ -1649,7 +1673,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "pEmpOpmy2RIeyRTN",
+            "_id": "gO6QWhkWyT4VGpow",
             "sort": 0
           },
           {
@@ -1675,7 +1699,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "DMaJJFbLJ1fgLmCM",
+            "_id": "xEMWmlOA8TemqxL0",
             "sort": 0
           },
           {
@@ -1712,31 +1736,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "MrZjb0iGuj3OPXkG",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "NLjE99ZoJtHjdBky",
+            "_id": "sIjUEfFuLFFk6YdG",
             "sort": 0
           },
           {
@@ -1771,7 +1771,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "LN0Fe52W7vKiCXzt",
+            "_id": "VnxFX38rBgEtzk0k",
             "sort": 0
           },
           {
@@ -1819,7 +1819,51 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Ks7U9vLXT9gnunwA",
+            "_id": "hA9VTTQVcF5DzTZz",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.eIxzoEGDNZXWgnKk" },
+            "folder": "qhnlPkeZecr9UJfi",
+            "name": "Belt of Giant Strength +2",
+            "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
+              "changes": {
+                "t520pbf6": { "_id": "t520pbf6", "formula": "2", "target": "str", "type": "enh" }
+              },
+              "cl": 8,
+              "creation": {
+                "cost": { "unit": "gp", "value": 2000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull's strength}</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 4000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "belt",
+              "sources": [
+                { "id": "PZO1123", "pages": "208" },
+                { "id": "PZO1110", "pages": "502" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Belt", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "9RA7xCYfiOKcqt4u",
             "sort": 0
           },
           {
@@ -1868,7 +1912,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "rZQdEBRlfWVivMKK",
+            "_id": "l17gdxpYVOyatsuH",
             "sort": 0
           },
           {
@@ -1923,51 +1967,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "sPQMjt61PzkjVZq9",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.eIxzoEGDNZXWgnKk" },
-            "folder": "qhnlPkeZecr9UJfi",
-            "name": "Belt of Giant Strength +2",
-            "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "trs" },
-              "changes": {
-                "t520pbf6": { "_id": "t520pbf6", "formula": "2", "target": "str", "type": "enh" }
-              },
-              "cl": 8,
-              "creation": {
-                "cost": { "unit": "gp", "value": 2000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull's strength}</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 4000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "belt",
-              "sources": [
-                { "id": "PZO1123", "pages": "208" },
-                { "id": "PZO1110", "pages": "502" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Belt", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "4S7fRAPduflIIGyg",
+            "_id": "dwkRdqpCwfZKDRek",
             "sort": 0
           },
           {
@@ -1979,13 +1979,13 @@
               "changes": {
                 "4iimhrzg": {
                   "_id": "4iimhrzg",
-                  "formula": "min(@attributes.speed.burrow.base, 30)",
+                  "formula": "min(@movement.burrow.base, 30)",
                   "target": "burrowSpeed",
                   "type": "enh"
                 },
                 "8chno7s8": {
                   "_id": "8chno7s8",
-                  "formula": "min(@attributes.speed.climb.base, 30)",
+                  "formula": "min(@movement.climb.base, 30)",
                   "target": "climbSpeed",
                   "type": "enh"
                 },
@@ -1998,19 +1998,19 @@
                 },
                 "o3i44my7": {
                   "_id": "o3i44my7",
-                  "formula": "min(@attributes.speed.swim.base, 30)",
+                  "formula": "min(@movement.swim.base, 30)",
                   "target": "swimSpeed",
                   "type": "enh"
                 },
                 "t7kdmcvh": {
                   "_id": "t7kdmcvh",
-                  "formula": "min(@attributes.speed.land.base, 30)",
+                  "formula": "min(@movement.land.base, 30)",
                   "target": "landSpeed",
                   "type": "enh"
                 },
                 "uog1v33r": {
                   "_id": "uog1v33r",
-                  "formula": "min(@attributes.speed.fly.base, 30)",
+                  "formula": "min(@movement.fly.base, 30)",
                   "target": "flySpeed",
                   "type": "enh"
                 },
@@ -2025,7 +2025,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "PlstQoeqiWWh3bHV",
+            "_id": "Q5MilrdtTHNylk4h",
             "sort": 0
           }
         ],
@@ -2087,7 +2087,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -2118,7 +2118,7 @@
         "name": "human-fighter-12 [enlarged]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "8ospLTUbVspidt41",
+        "_id": "XYKtEXreAPNVwZuz",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -2161,7 +2161,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "BwPu4eXeHvowlhgO",
+            "_id": "mNwq5UTMe3T14uhh",
             "folder": null,
             "sort": 0
           },
@@ -2182,7 +2182,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "bfBdz7FurbqfUnq4",
+            "_id": "GICXFTQ7SUXRgtME",
             "folder": null,
             "sort": 0
           },
@@ -2203,7 +2203,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "V53xtlr9jSfclHj8",
+            "_id": "1UEH0oakHtO92Zx6",
             "folder": null,
             "sort": 0
           },
@@ -2224,7 +2224,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "FSZQtAuTtzQPbV36",
+            "_id": "uV0UohKgY8iOHXqG",
             "folder": null,
             "sort": 0
           },
@@ -2265,7 +2265,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "gRh3UYa9GpEsH5ES",
+            "_id": "69qH52qWpJIluCHd",
             "sort": 0
           },
           {
@@ -2320,16 +2320,16 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "dhdt3KE05l4H2T4x": 1,
-                    "gsFkmrD1Ai8ZvZDi": 3,
-                    "sK9SMAw4x47abass": 5,
-                    "Wc6ImVvSVIqw7tGs": 7,
-                    "1UyCWAvkziLSuYAI": 2
+                    "DYA3Z0FoCKNxVQiY": 1,
+                    "dKve75EZy3I0W1AI": 2,
+                    "zUk46HNFxQBkeSnw": 3,
+                    "5WCMIu0kF9uxwZwN": 5,
+                    "rravjW5uEm3mHvNU": 7
                   }
                 }
               }
             },
-            "_id": "geKEV1G6nmBkHGdx",
+            "_id": "zq9EADZd6iaKyFaq",
             "sort": 0
           },
           {
@@ -2356,7 +2356,33 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "dhdt3KE05l4H2T4x",
+            "_id": "DYA3Z0FoCKNxVQiY",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.h0Brxw6khcjlEf1T"
+            },
+            "name": "Bravery",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Fighter"] },
+              "contextNotes": {
+                "8o852MvQnKASJDU4": {
+                  "target": "will",
+                  "text": "+[[floor((@class.level + 2) / 4)]] vs fear effects"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "55" }],
+              "subType": "classFeat",
+              "class": "fighter",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 200000,
+            "_id": "dKve75EZy3I0W1AI",
             "folder": null
           },
           {
@@ -2391,7 +2417,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "gsFkmrD1Ai8ZvZDi",
+            "_id": "zUk46HNFxQBkeSnw",
             "folder": null
           },
           {
@@ -2411,7 +2437,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "sK9SMAw4x47abass",
+            "_id": "5WCMIu0kF9uxwZwN",
             "folder": null
           },
           {
@@ -2432,33 +2458,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "Wc6ImVvSVIqw7tGs",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.h0Brxw6khcjlEf1T"
-            },
-            "name": "Bravery",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Fighter"] },
-              "contextNotes": {
-                "8o852MvQnKASJDU4": {
-                  "target": "will",
-                  "text": "+[[floor((@class.level + 2) / 4)]] vs fear effects"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "55" }],
-              "subType": "classFeat",
-              "class": "fighter",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 200000,
-            "_id": "1UyCWAvkziLSuYAI",
+            "_id": "rravjW5uEm3mHvNU",
             "folder": null
           },
           {
@@ -2475,7 +2475,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "z0o6t3sajkI8ZDEZ",
+            "_id": "gZmOvRykcJ5T9Hne",
             "sort": 0
           },
           {
@@ -2499,7 +2499,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "kcELkBZdGIKyNMCK",
+            "_id": "rU1ZWMCpkP25WuBF",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "aDtmSFYvdyVWM2ck",
             "sort": 0
           },
           {
@@ -2523,7 +2547,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "atPr4gutqJUTodZg",
+            "_id": "9I0PQeIlhtqg7hLq",
             "sort": 0
           },
           {
@@ -2547,7 +2571,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "JC0cJEsJXdfHUdE0",
+            "_id": "9lvnWjWDVO6vpEVy",
             "sort": 0
           },
           {
@@ -2571,7 +2595,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "tIgI25WBbc13cWIW",
+            "_id": "VvItbmSwsvMapK5W",
             "sort": 0
           },
           {
@@ -2587,7 +2611,26 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "cRJlijjidjCr0PVt",
+            "_id": "kOu6jWADYOop8R92",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
+            "name": "Dodge",
+            "system": {
+              "changes": {
+                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
+              "subType": "feat",
+              "tags": ["Combat", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "iY16QjZ1AAeuhWlG",
             "sort": 0
           },
           {
@@ -2603,7 +2646,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "dvqVj93wktqBGdcx",
+            "_id": "K4kN3nF6rvY9awig",
             "sort": 0
           },
           {
@@ -2630,7 +2673,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "guI3ZXzxhMoy8XAG",
+            "_id": "RSFt59ceNlUib3vl",
             "sort": 0
           },
           {
@@ -2660,7 +2703,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Y0kpVt87VZGyZ1Ib",
+            "_id": "fVymcCReOWbCGvls",
             "sort": 0
           },
           {
@@ -2690,7 +2733,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "wSRVnbpYAEeORRGO",
+            "_id": "qH7VO9GsVwmMt3gH",
             "sort": 0
           },
           {
@@ -2716,7 +2759,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "lE2uLau9uog1zpI8",
+            "_id": "hq2e5B1BMr44y89j",
             "sort": 0
           },
           {
@@ -2753,50 +2796,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "crtPal1XQVWX7Xns",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "mG3kqinDjno8f1Pb",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
-            "name": "Dodge",
-            "system": {
-              "changes": {
-                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
-              "subType": "feat",
-              "tags": ["Combat", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "6JwuHSnY0xZBZcR2",
+            "_id": "66FUeOpzKqWajgXv",
             "sort": 0
           },
           {
@@ -2831,7 +2831,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "wzK5fbgN489MJk6t",
+            "_id": "HMO9Dg5dlD4QZV6o",
             "sort": 0
           },
           {
@@ -2879,7 +2879,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "SbRqFbWmUvQM3Afw",
+            "_id": "eM8HzP2yh068eY4S",
             "sort": 0
           },
           {
@@ -2923,7 +2923,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "udOAzygpPtg7mZnI",
+            "_id": "Hd4LNhAsMY1QUiPD",
             "sort": 0
           },
           {
@@ -2972,7 +2972,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "a0j59t54F3HtXnRG",
+            "_id": "tNr9giM2xpeLHDeZ",
             "sort": 0
           },
           {
@@ -3027,7 +3027,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "gTSNRbpwnReZjeyz",
+            "_id": "Oxf9mv4pt2pHYnSr",
             "sort": 0
           },
           {
@@ -3066,7 +3066,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "4o5UeZZq04EURtO8",
+            "_id": "zEkAWSq9DRHb49ix",
             "sort": 0
           }
         ],
@@ -3128,7 +3128,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }

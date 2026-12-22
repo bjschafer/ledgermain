@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-witch-6",
     "race": "Human",
@@ -37,7 +37,7 @@
         "name": "human-witch-6 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "FLVxgu0pAFXn5bZ4",
+        "_id": "n42Mhc5lVU1LQcai",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -80,7 +80,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "zE15jzXn0r7MjSpz",
+            "_id": "46nabSaEUa0xrYbe",
             "folder": null,
             "sort": 0
           },
@@ -102,7 +102,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "31Yi5orrTFv9ea2V",
+            "_id": "DuAq2UV7VgwFUYZs",
             "folder": null,
             "sort": 0
           },
@@ -124,7 +124,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "1REwNI4gomIq7bAL",
+            "_id": "7XTiKXcOq2XFGKbr",
             "folder": null,
             "sort": 0
           },
@@ -145,7 +145,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "7RGCfRUqDYzV0DXZ",
+            "_id": "jbtNRMaypNOuQ8UU",
             "folder": null,
             "sort": 0
           },
@@ -166,7 +166,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "MArW4eXk9iXFGokY",
+            "_id": "x0bytJXQHYSCN7mW",
             "folder": null,
             "sort": 0
           },
@@ -207,7 +207,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "hjcAODiyPzWVBGZl",
+            "_id": "oFeHFsRVQv1DLMdx",
             "sort": 0
           },
           {
@@ -271,16 +271,16 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "Za5ZOPU1FtDSUN50": 1,
-                    "sO741K7GLaDudWA8": 1,
-                    "IHsFlZ1qaxmJHJEF": 1,
-                    "zOqNS2HFYFTMSL1X": 1,
-                    "okGhdGVcfVBlncRn": 1
+                    "yZDzbgXMKoJmvY7D": 1,
+                    "4VylUkcY4HD7I2YD": 1,
+                    "oF7WpZs0bpYcsZhV": 1,
+                    "8yGdSB5xSuTBDEK4": 1,
+                    "2cX9ZDu2qpfRF8m4": 1
                   }
                 }
               }
             },
-            "_id": "vM0KbiZmAwmEaRYq",
+            "_id": "wryOsd2NozTRuq8O",
             "sort": 0
           },
           {
@@ -295,7 +295,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -316,7 +316,7 @@
               },
               "restrictions": []
             },
-            "_id": "XTTZsimSoeyrTOTB",
+            "_id": "T42ajeEDmvGqWMXf",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -342,7 +342,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "Za5ZOPU1FtDSUN50",
+            "_id": "yZDzbgXMKoJmvY7D",
             "folder": null
           },
           {
@@ -362,7 +362,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "sO741K7GLaDudWA8",
+            "_id": "4VylUkcY4HD7I2YD",
             "folder": null
           },
           {
@@ -399,7 +399,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "IHsFlZ1qaxmJHJEF",
+            "_id": "oF7WpZs0bpYcsZhV",
             "folder": null
           },
           {
@@ -418,7 +418,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "zOqNS2HFYFTMSL1X",
+            "_id": "8yGdSB5xSuTBDEK4",
             "folder": null
           },
           {
@@ -437,7 +437,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "okGhdGVcfVBlncRn",
+            "_id": "2cX9ZDu2qpfRF8m4",
             "folder": null
           },
           {
@@ -461,7 +461,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "PFb9SXWfoFRhW83Y",
+            "_id": "ZvXt1m1PNePtvFCl",
             "sort": 0
           },
           {
@@ -485,7 +485,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "JEYqzdUbKb3o95tz",
+            "_id": "1RKbySxOCTp1cpqd",
             "sort": 0
           },
           {
@@ -501,7 +501,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "AKlcJHxrm2U81oMA",
+            "_id": "pKyeVa1SSqkPhC8s",
             "sort": 0
           },
           {
@@ -525,7 +525,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ROMWKXsPudftN0zC",
+            "_id": "6U4eZfJROp6BwkyK",
             "sort": 0
           },
           {
@@ -569,7 +569,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "yRw9YyiY1a5PFFNN",
+            "_id": "gBiqKu6ygvvYQgpa",
             "sort": 0
           },
           {
@@ -618,7 +618,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "UyjdAifP3oZGR9xL",
+            "_id": "39hh9rwtFbr4jYFP",
             "sort": 0
           },
           {
@@ -650,7 +650,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "jV1ZWNgmhPsYVU6d",
+            "_id": "S8diNbV92JwMDrq6",
             "sort": 0
           }
         ],
@@ -712,7 +712,7 @@
           "craft": 5,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 1,
           "perform": 0,
           "bluff": 0
         }
@@ -724,7 +724,7 @@
         "name": "human-witch-6 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "Qj8kKWGPh31PK28i",
+        "_id": "BXtvpgAKoahcb0BF",
         "system": {
           "abilities": {
             "str": { "value": 8 },
@@ -767,7 +767,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "m26njsuuXdJTRrFE",
+            "_id": "KOEJTt00w8AHUukB",
             "folder": null,
             "sort": 0
           },
@@ -789,7 +789,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "mKixFpKMHCwQ5tK8",
+            "_id": "awmLEcCe2HoWpMWQ",
             "folder": null,
             "sort": 0
           },
@@ -811,7 +811,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jDMz3NraX71CG04f",
+            "_id": "OAEgs5bFjlYoMYjV",
             "folder": null,
             "sort": 0
           },
@@ -832,7 +832,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Lb7iYZLqRzem6oPW",
+            "_id": "mI0DcsFGBD2By8jH",
             "folder": null,
             "sort": 0
           },
@@ -853,7 +853,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "XDO7tpDML8YcnL6j",
+            "_id": "7bL8wzPSsbN3lIgL",
             "folder": null,
             "sort": 0
           },
@@ -894,7 +894,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "NLwngYCHrJA3kVyu",
+            "_id": "aAOIgNecEiSYUsfq",
             "sort": 0
           },
           {
@@ -958,16 +958,16 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "j48PQLbS51GQ3Nzi": 1,
-                    "P2P5heH88AZO48eO": 1,
-                    "0pM0CyluQKSPo2HR": 1,
-                    "frqToJzWsKXMWIdz": 1,
-                    "PcO3bRmvr8oumJ2h": 1
+                    "6tautQs4A5qMf2Gh": 1,
+                    "UGrXZAv8YLf1nyaC": 1,
+                    "ZDcjuw4uGzy64VDL": 1,
+                    "tQSGBsPQvInVOsKf": 1,
+                    "m5iUtoPQDig2ZE7S": 1
                   }
                 }
               }
             },
-            "_id": "p1GJkJ8DiITObdDd",
+            "_id": "6JcRaJz5oZhudVGD",
             "sort": 0
           },
           {
@@ -982,7 +982,7 @@
               "ability": "int",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1003,7 +1003,7 @@
               },
               "restrictions": []
             },
-            "_id": "Mo76NOAw8NwqJFUe",
+            "_id": "VlhwuSO9OlsxhK4K",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -1029,7 +1029,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "j48PQLbS51GQ3Nzi",
+            "_id": "6tautQs4A5qMf2Gh",
             "folder": null
           },
           {
@@ -1049,7 +1049,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "P2P5heH88AZO48eO",
+            "_id": "UGrXZAv8YLf1nyaC",
             "folder": null
           },
           {
@@ -1086,7 +1086,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "0pM0CyluQKSPo2HR",
+            "_id": "ZDcjuw4uGzy64VDL",
             "folder": null
           },
           {
@@ -1105,7 +1105,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "frqToJzWsKXMWIdz",
+            "_id": "tQSGBsPQvInVOsKf",
             "folder": null
           },
           {
@@ -1124,32 +1124,8 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "PcO3bRmvr8oumJ2h",
+            "_id": "m5iUtoPQDig2ZE7S",
             "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "E2jPCyzuR2wuuS7t",
-            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.Uuiu3p982omhMEPj" },
@@ -1172,23 +1148,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "TB2oQ4m4nYDr47Rj",
+            "_id": "yJHqyaGPJMXNCEqS",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
-            "name": "Combat Casting",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
             "system": {
-              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
               "subType": "feat",
-              "tags": ["General", "Magic", "Defensive"],
+              "tags": ["General", "Defensive"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "g2beUvUuNZMYEFZE",
+            "_id": "7s9gsE7vGEnq0smQ",
             "sort": 0
           },
           {
@@ -1212,51 +1196,23 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "uWzK7WP1g33wslk5",
+            "_id": "Bw8pyCDRDnJoQWkL",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.lrKImXw2wiv8DCD1" },
-            "folder": "LhglMTF2yolyMayX",
-            "name": "Headband of Vast Intelligence +2",
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.u7rGDZUL296QIuA0" },
+            "name": "Combat Casting",
             "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "trs" },
-              "changes": {
-                "bhtggif7": { "_id": "bhtggif7", "formula": "2", "target": "int", "type": "enh" }
-              },
-              "cl": 8,
-              "creation": {
-                "cost": { "unit": "gp", "value": 2000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 4000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "headband",
-              "sources": [
-                { "id": "PZO1123", "pages": "251" },
-                { "id": "PZO1110", "pages": "517" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
+              "sources": [{ "id": "PZO1110", "pages": "114, 119" }],
+              "subType": "feat",
+              "tags": ["General", "Magic", "Defensive"],
+              "alignments": {}
             },
-            "type": "equipment",
+            "type": "feat",
             "effects": [],
+            "folder": null,
             "flags": {},
-            "_id": "S98sD3wgHErp3D9T",
+            "_id": "e1M2OBBcgDY6X52n",
             "sort": 0
           },
           {
@@ -1305,7 +1261,51 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "PSLZNUWR7McABPhy",
+            "_id": "bCcXrGb7Qz5v2V2o",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.lrKImXw2wiv8DCD1" },
+            "folder": "LhglMTF2yolyMayX",
+            "name": "Headband of Vast Intelligence +2",
+            "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
+              "changes": {
+                "bhtggif7": { "_id": "bhtggif7", "formula": "2", "target": "int", "type": "enh" }
+              },
+              "cl": 8,
+              "creation": {
+                "cost": { "unit": "gp", "value": 2000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.743anqr1ahefv8zd]{Fox's Cunning}</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 4000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "headband",
+              "sources": [
+                { "id": "PZO1123", "pages": "251" },
+                { "id": "PZO1110", "pages": "517" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "KmUJZaiSq3abBdR7",
             "sort": 0
           },
           {
@@ -1337,7 +1337,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "eRSTFbIqJXKRbe92",
+            "_id": "RcUsCWXb0BuH0ZBV",
             "sort": 0
           },
           {
@@ -1363,7 +1363,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "OkvcJNNXkNfD1xxS",
+            "_id": "Rfz5W0zc4drvJSVh",
             "sort": 0
           },
           {
@@ -1389,7 +1389,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "pAwC1mmRFcVzSOlb",
+            "_id": "bVqTZnhdHsBbqXHI",
             "sort": 0
           },
           {
@@ -1409,7 +1409,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "pXSBjimq0Iv6FWVh",
+            "_id": "ffWg0GtbyGrLo2IG",
             "sort": 0
           }
         ],
@@ -1471,7 +1471,7 @@
           "craft": 6,
           "disguise": 0,
           "diplomacy": 0,
-          "senseMotive": 0,
+          "senseMotive": 1,
           "perform": 0,
           "bluff": 0
         }

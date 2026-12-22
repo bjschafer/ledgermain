@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "half-orc-paladin-5-sorcerer-2",
     "race": "Half-Orc",
@@ -36,7 +36,7 @@
         "name": "half-orc-paladin-5-sorcerer-2 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "CINAvYyeYttRAx5X",
+        "_id": "GiK9yQPiavRvuvur",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -80,7 +80,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Y2WQUJ0wtgfdHQ46",
+            "_id": "wcrVtYphhwPFESEa",
             "folder": null,
             "sort": 0
           },
@@ -102,7 +102,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "6qvA0YaWUn6Nh1wv",
+            "_id": "kcse2fkrsNb8VWjj",
             "folder": null,
             "sort": 0
           },
@@ -123,7 +123,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "x6Vb0xpTJ6PCYeuu",
+            "_id": "ZUrjvoYy6S2JI5eN",
             "folder": null,
             "sort": 0
           },
@@ -131,7 +131,7 @@
             "_stats": { "compendiumSource": "Compendium.pf1.skills-core.Item.v1zUHeQd2iGbICXb" },
             "name": "Sense Motive",
             "system": {
-              "ability": "cha",
+              "ability": "wis",
               "identifier": "senseMotive",
               "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
               "sets": ["adventure"],
@@ -144,7 +144,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "TYQaF0R5t0I4XpCU",
+            "_id": "O0QMtk5KDV7FK0y7",
             "folder": null,
             "sort": 0
           },
@@ -181,7 +181,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "raoISvPEy9VLpEdv",
+            "_id": "A5gc9y13tttUiDFZ",
             "sort": 0
           },
           {
@@ -256,22 +256,22 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "yHHLIpwaqFRaVvqG": 1,
-                    "QTZKn5P3e9NK0F80": 1,
-                    "ZtwGuWx7Hq4WYyqf": 1,
-                    "cC5KS2RqiaeDsTBR": 2,
-                    "uGew4hu8iaOvkljA": 2,
-                    "FHhKtKgnd0i09czU": 3,
-                    "W4cz0FlIoDn7bmws": 3,
-                    "R11krIfpd6soDyGr": 4,
-                    "JI3iIwuTgkjKRKqQ": 4,
-                    "ld570YPVEyliVViv": 5,
-                    "k44RENChF9Dg8PNy": 3
+                    "byrnoo8uzkbUUQTN": 1,
+                    "YTXJ1hVwNdsZ8wmq": 1,
+                    "5IJvXAtIyCSS66bl": 1,
+                    "COSVrm5z46MLWJ1B": 2,
+                    "hzjpgLIZLTclXrcg": 2,
+                    "JgvJC9b5A0OzBtoF": 3,
+                    "2tnlAYhvKJCx6lat": 3,
+                    "pmdCIvifvRMoe5jQ": 4,
+                    "X6SWcnMN0wRbLCcV": 4,
+                    "HDbb4TR5knIAArLT": 5,
+                    "DnpAJK6VL4eSiHv9": 3
                   }
                 }
               }
             },
-            "_id": "KeVl36zPDmosI9Rj",
+            "_id": "5OHObQceKEoawyMH",
             "sort": 0
           },
           {
@@ -286,7 +286,7 @@
               "ability": "cha",
               "asf": { "enabled": false },
               "cantrips": { "enabled": false },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "-3" },
               "casts": {},
               "preparation": {},
@@ -307,32 +307,12 @@
               },
               "restrictions": []
             },
-            "_id": "KSJ28eK9izoctqEb",
+            "_id": "b85G5n4DmbT3jRh3",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
-            },
-            "name": "Aura of Good",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Paladin"] },
-              "sources": [{ "id": "PZO1110", "pages": "60" }],
-              "subType": "classFeat",
-              "class": "paladin",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "yHHLIpwaqFRaVvqG",
-            "folder": null
           },
           {
             "_stats": {
@@ -359,7 +339,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "QTZKn5P3e9NK0F80",
+            "_id": "byrnoo8uzkbUUQTN",
             "folder": null
           },
           {
@@ -391,26 +371,18 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "ZtwGuWx7Hq4WYyqf",
+            "_id": "YTXJ1hVwNdsZ8wmq",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
             },
-            "name": "Divine Grace",
+            "name": "Aura of Good",
             "system": {
-              "abilityType": "su",
+              "abilityType": "ex",
               "associations": { "classes": ["Paladin"] },
-              "changes": {
-                "ojf9ujzu": {
-                  "_id": "ojf9ujzu",
-                  "formula": "@abilities.cha.mod",
-                  "target": "allSavingThrows",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "61" }],
+              "sources": [{ "id": "PZO1110", "pages": "60" }],
               "subType": "classFeat",
               "class": "paladin",
               "alignments": {}
@@ -418,8 +390,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 400000,
-            "_id": "cC5KS2RqiaeDsTBR",
+            "sort": 100000,
+            "_id": "5IJvXAtIyCSS66bl",
             "folder": null
           },
           {
@@ -462,16 +434,44 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "uGew4hu8iaOvkljA",
+            "_id": "COSVrm5z46MLWJ1B",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.RNIkkvqaq2iVrahs"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO"
             },
-            "name": "Aura of Courage",
+            "name": "Divine Grace",
             "system": {
               "abilityType": "su",
+              "associations": { "classes": ["Paladin"] },
+              "changes": {
+                "ojf9ujzu": {
+                  "_id": "ojf9ujzu",
+                  "formula": "@abilities.cha.mod",
+                  "target": "allSavingThrows",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "61" }],
+              "subType": "classFeat",
+              "class": "paladin",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 400000,
+            "_id": "hzjpgLIZLTclXrcg",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.C5tWPm12qyz5ND9u"
+            },
+            "name": "Divine Health",
+            "system": {
+              "abilityType": "ex",
               "associations": { "classes": ["Paladin"] },
               "sources": [{ "id": "PZO1110", "pages": "61" }],
               "subType": "classFeat",
@@ -481,8 +481,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 600000,
-            "_id": "FHhKtKgnd0i09czU",
+            "sort": 700000,
+            "_id": "JgvJC9b5A0OzBtoF",
             "folder": null
           },
           {
@@ -502,7 +502,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "W4cz0FlIoDn7bmws",
+            "_id": "2tnlAYhvKJCx6lat",
             "folder": null
           },
           {
@@ -521,7 +521,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "R11krIfpd6soDyGr",
+            "_id": "pmdCIvifvRMoe5jQ",
             "folder": null
           },
           {
@@ -581,7 +581,7 @@
                     "type": "will"
                   },
                   "sort": 100000,
-                  "target": { "value": "self; affects all living" },
+                  "target": { "value": "Undead" },
                   "uses": { "cost": "2" }
                 }
               },
@@ -596,7 +596,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "JI3iIwuTgkjKRKqQ",
+            "_id": "X6SWcnMN0wRbLCcV",
             "folder": null
           },
           {
@@ -616,16 +616,16 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "ld570YPVEyliVViv",
+            "_id": "HDbb4TR5knIAArLT",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.C5tWPm12qyz5ND9u"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.RNIkkvqaq2iVrahs"
             },
-            "name": "Divine Health",
+            "name": "Aura of Courage",
             "system": {
-              "abilityType": "ex",
+              "abilityType": "su",
               "associations": { "classes": ["Paladin"] },
               "sources": [{ "id": "PZO1110", "pages": "61" }],
               "subType": "classFeat",
@@ -635,8 +635,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 700000,
-            "_id": "k44RENChF9Dg8PNy",
+            "sort": 600000,
+            "_id": "DnpAJK6VL4eSiHv9",
             "folder": null
           },
           {
@@ -698,15 +698,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "G7TG1UWlbvnLX9Pc": 1,
-                    "XnvNd1jgVb7zO0Vr": 1,
-                    "vcyzbHlKR5H3v80G": 1,
-                    "2a5SfGcPzEndGA3c": 1
+                    "JDCMSBIzyhMv2cvL": 1,
+                    "FSBAX1KcFwnnkpEQ": 1,
+                    "Lz9jY4O1hcaGcbNE": 1,
+                    "8p4RRu9zQjIx42fF": 1
                   }
                 }
               }
             },
-            "_id": "u3w6U8QtP0BbtnEh",
+            "_id": "0tpERqJUegf2VrwQ",
             "sort": 0
           },
           {
@@ -721,7 +721,7 @@
               "ability": "cha",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -742,12 +742,46 @@
               },
               "restrictions": []
             },
-            "_id": "ER2F5zGL0HwzcN3F",
+            "_id": "Ekb9Jo4j0zXteAWY",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.vVkKDPniD09W5JgO"
+            },
+            "name": "Eschew Materials",
+            "system": {
+              "associations": { "classes": ["Bloodrager", "Sorcerer"] },
+              "changes": {
+                "5aeppvE3": {
+                  "_id": "5aeppvE3",
+                  "formula": "1",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" }],
+                "children": [{ "uuid": ".Item.UgwO0ujTY38VbK0f" }]
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "71" },
+                { "id": "PZO1129", "pages": "16" }
+              ],
+              "subType": "classFeat",
+              "class": "sorcerer",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 1200000,
+            "_id": "JDCMSBIzyhMv2cvL",
+            "folder": null
           },
           {
             "_stats": {
@@ -765,7 +799,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "G7TG1UWlbvnLX9Pc",
+            "_id": "FSBAX1KcFwnnkpEQ",
             "folder": null
           },
           {
@@ -802,7 +836,7 @@
             "effects": [],
             "flags": {},
             "sort": 1400000,
-            "_id": "XnvNd1jgVb7zO0Vr",
+            "_id": "Lz9jY4O1hcaGcbNE",
             "folder": null
           },
           {
@@ -821,41 +855,7 @@
             "effects": [],
             "flags": {},
             "sort": 1500000,
-            "_id": "vcyzbHlKR5H3v80G",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.vVkKDPniD09W5JgO"
-            },
-            "name": "Eschew Materials",
-            "system": {
-              "associations": { "classes": ["Bloodrager", "Sorcerer"] },
-              "changes": {
-                "5aeppvE3": {
-                  "_id": "5aeppvE3",
-                  "formula": "1",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" }],
-                "children": [{ "uuid": ".Item.HZ1rVDVbs8psyndi" }]
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "71" },
-                { "id": "PZO1129", "pages": "16" }
-              ],
-              "subType": "classFeat",
-              "class": "sorcerer",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 1200000,
-            "_id": "2a5SfGcPzEndGA3c",
+            "_id": "8p4RRu9zQjIx42fF",
             "folder": null
           },
           {
@@ -871,7 +871,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" } },
             "sort": 1500000,
-            "_id": "HZ1rVDVbs8psyndi",
+            "_id": "UgwO0ujTY38VbK0f",
             "folder": null
           },
           {
@@ -882,8 +882,8 @@
             "name": "City-Raised",
             "system": {
               "changes": {
-                "J7OWwbm6K6jMw2cu": {
-                  "_id": "J7OWwbm6K6jMw2cu",
+                "OcmCtz10hsgqbnGr": {
+                  "_id": "OcmCtz10hsgqbnGr",
                   "formula": "2",
                   "target": "skill.klo",
                   "type": "racial"
@@ -900,31 +900,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "MGRdElfy3VVSCjSA",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "hKjUr4L4ZIlF584C",
+            "_id": "vZFJAOId3lcrcDu6",
             "sort": 0
           },
           {
@@ -948,7 +924,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "rv6enAJvvmDFBsl1",
+            "_id": "3xceNi4nAO32swAC",
             "sort": 0
           },
           {
@@ -972,7 +948,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "CBpZprJQx7MU19ON",
+            "_id": "pUbEx9IfqTY8PDGX",
             "sort": 0
           },
           {
@@ -996,7 +972,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "qkrZbUgUmym3CuSY",
+            "_id": "E2FjbypGrLDi0R71",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "59CVDxGjh6Uex3eb",
             "sort": 0
           },
           {
@@ -1030,98 +1030,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "SLUEiC4FNoN9PW34",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.2fK608aSYU9QDmzw"
-            },
-            "folder": "DtVJVwL87ELQxk7u",
-            "name": "Heavy Steel Shield",
-            "system": {
-              "actions": {
-                "6JirvCBGQLj1EafK": {
-                  "_id": "6JirvCBGQLj1EafK",
-                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
-                  "actionType": "mwak",
-                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
-                  "damage": {
-                    "parts": [{ "formula": "sizeRoll(1, 4, @size)", "types": ["bludgeoning"] }]
-                  },
-                  "duration": { "units": "inst" },
-                  "extraAttacks": { "type": "standard" },
-                  "name": "Bash",
-                  "range": { "units": "melee" },
-                  "sort": 0
-                }
-              },
-              "armor": {
-                "acp": 2,
-                "material": { "base": { "value": "steel" }, "addon": [] },
-                "value": 2,
-                "alignments": {}
-              },
-              "equipmentSubtype": "heavyShield",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 20 },
-              "price": { "base": 20, "unit": "gp" },
-              "quantity": 1,
-              "slot": "shield",
-              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151-152" }],
-              "spellFailure": 15,
-              "subType": "shield",
-              "weight": { "value": 15 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "sKbbVkEfcz9OJ1UM",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.9Uxwqax0pLPyT2j7" },
-            "folder": "VOvPhMVX9rdVJGdy",
-            "name": "Amulet of Natural Armor +1",
-            "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "trs" },
-              "changes": {
-                "2cr1je17": { "_id": "2cr1je17", "formula": "1", "target": "nac", "type": "enh" }
-              },
-              "cl": 5,
-              "creation": {
-                "cost": { "unit": "gp", "value": 1000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's caster level must be at least three times the amulet's bonus</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 2000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "neck",
-              "sources": [
-                { "id": "PZO1123", "pages": "256" },
-                { "id": "PZO1110", "pages": "500" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Amulet", "price": { "base": 0, "unit": "gp" } },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "OCY1icAspku5PUSc",
+            "_id": "fXCTpsJPca7VzZfu",
             "sort": 0
           },
           {
@@ -1170,7 +1079,98 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "1xAf4Tn6r8NRuXxM",
+            "_id": "YESE0BLdrKlwiVkh",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.9Uxwqax0pLPyT2j7" },
+            "folder": "VOvPhMVX9rdVJGdy",
+            "name": "Amulet of Natural Armor +1",
+            "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
+              "changes": {
+                "2cr1je17": { "_id": "2cr1je17", "formula": "1", "target": "nac", "type": "enh" }
+              },
+              "cl": 5,
+              "creation": {
+                "cost": { "unit": "gp", "value": 1000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.la7kuehewu85ybnt]{barkskin}, creator's caster level must be at least three times the amulet's bonus</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 2000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "neck",
+              "sources": [
+                { "id": "PZO1123", "pages": "256" },
+                { "id": "PZO1110", "pages": "500" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Amulet", "price": { "base": 0, "unit": "gp" } },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "1Ox1ao6ZKphclPb1",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.2fK608aSYU9QDmzw"
+            },
+            "folder": "DtVJVwL87ELQxk7u",
+            "name": "Heavy Steel Shield",
+            "system": {
+              "actions": {
+                "6JirvCBGQLj1EafK": {
+                  "_id": "6JirvCBGQLj1EafK",
+                  "ability": { "attack": "str", "critMult": 2, "critRange": 20, "damage": "str" },
+                  "actionType": "mwak",
+                  "activation": { "type": "attack", "unchained": { "type": "attack" } },
+                  "damage": {
+                    "parts": [{ "formula": "sizeRoll(1, 4, @size)", "types": ["bludgeoning"] }]
+                  },
+                  "duration": { "units": "inst" },
+                  "extraAttacks": { "type": "standard" },
+                  "name": "Bash",
+                  "range": { "units": "melee" },
+                  "sort": 0
+                }
+              },
+              "armor": {
+                "acp": 2,
+                "material": { "base": { "value": "steel" }, "addon": [] },
+                "value": 2,
+                "alignments": {}
+              },
+              "equipmentSubtype": "heavyShield",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 20 },
+              "price": { "base": 20, "unit": "gp" },
+              "quantity": 1,
+              "slot": "shield",
+              "sources": [{ "id": "PZO1110", "pages": "142, 148, 151-152" }],
+              "spellFailure": 15,
+              "subType": "shield",
+              "weight": { "value": 15 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "2bSGwScIpQszq5WU",
             "sort": 0
           }
         ],
@@ -1232,7 +1232,7 @@
           "craft": 0,
           "disguise": 3,
           "diplomacy": 12,
-          "senseMotive": 7,
+          "senseMotive": 4,
           "perform": 3,
           "bluff": 3
         }
@@ -1244,7 +1244,7 @@
         "name": "half-orc-paladin-5-sorcerer-2 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "CDgz0750GlLMaUEN",
+        "_id": "uSBpqbTKfKlxMs64",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1288,7 +1288,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "d3X473TfImZuM9fL",
+            "_id": "RKortMwBQmtVjTJ7",
             "folder": null,
             "sort": 0
           },
@@ -1310,7 +1310,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "kWbd5czwzR7JUtwn",
+            "_id": "iDCtV6L5h9if3BlB",
             "folder": null,
             "sort": 0
           },
@@ -1331,7 +1331,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "zMOIwwfsAasnWyWq",
+            "_id": "yUoDsJqopWAIVUC3",
             "folder": null,
             "sort": 0
           },
@@ -1339,7 +1339,7 @@
             "_stats": { "compendiumSource": "Compendium.pf1.skills-core.Item.v1zUHeQd2iGbICXb" },
             "name": "Sense Motive",
             "system": {
-              "ability": "cha",
+              "ability": "wis",
               "identifier": "senseMotive",
               "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
               "sets": ["adventure"],
@@ -1352,7 +1352,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "4uaTT4DhLLxpsjnE",
+            "_id": "cLksOxEqLPaC0P6m",
             "folder": null,
             "sort": 0
           },
@@ -1389,7 +1389,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "NWPna6mXrOtxYESo",
+            "_id": "JDzd369aIX4YBPqn",
             "sort": 0
           },
           {
@@ -1464,22 +1464,22 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "hHVHgDvwztrhVhjL": 1,
-                    "RNamFtjRQQsjHtkm": 1,
-                    "M9rqAPiUKoUBgLXw": 1,
-                    "ioDxAoPjvJCDiZhL": 2,
-                    "llIw7BQjl0ruHcRu": 2,
-                    "XTGrw3geNEbxiPdC": 3,
-                    "z3FtJz8vMLvytiEa": 3,
-                    "H8UoeF7Unsmcip7T": 3,
-                    "8CQfLet2DhG2QlHV": 4,
-                    "ma1OzLqkVcGl3nua": 4,
-                    "tl2UjFuIM7bDgYjW": 5
+                    "iRfmaIbLMHmRZnlR": 1,
+                    "g4xhrzIKe1NRBFrX": 1,
+                    "GxVy30puefX76l0e": 1,
+                    "O3FdfNyJ2BY1geRE": 2,
+                    "YnurUSTmGeyUIACU": 2,
+                    "iS3g10spKcAr2tw9": 3,
+                    "Wfj5KBwyyqQ0F2kr": 3,
+                    "1vnwa2syrFrVQBNa": 3,
+                    "9eSXCTnUh599fpO7": 4,
+                    "HoAJYNjYFS4LqtGf": 4,
+                    "brGQ8NivfZxv5haP": 5
                   }
                 }
               }
             },
-            "_id": "3mKmgIWpBTSjirLS",
+            "_id": "sAP8Idtud0IthGRR",
             "sort": 0
           },
           {
@@ -1494,7 +1494,7 @@
               "ability": "cha",
               "asf": { "enabled": false },
               "cantrips": { "enabled": false },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "-3" },
               "casts": {},
               "preparation": {},
@@ -1515,32 +1515,12 @@
               },
               "restrictions": []
             },
-            "_id": "jsw5jvAgVotGBQ8H",
+            "_id": "eRKSKafg6l6hwNVA",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
-            },
-            "name": "Aura of Good",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Paladin"] },
-              "sources": [{ "id": "PZO1110", "pages": "60" }],
-              "subType": "classFeat",
-              "class": "paladin",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "hHVHgDvwztrhVhjL",
-            "folder": null
           },
           {
             "_stats": {
@@ -1567,7 +1547,27 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "RNamFtjRQQsjHtkm",
+            "_id": "iRfmaIbLMHmRZnlR",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
+            },
+            "name": "Aura of Good",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Paladin"] },
+              "sources": [{ "id": "PZO1110", "pages": "60" }],
+              "subType": "classFeat",
+              "class": "paladin",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "g4xhrzIKe1NRBFrX",
             "folder": null
           },
           {
@@ -1599,7 +1599,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "M9rqAPiUKoUBgLXw",
+            "_id": "GxVy30puefX76l0e",
             "folder": null
           },
           {
@@ -1627,7 +1627,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "ioDxAoPjvJCDiZhL",
+            "_id": "O3FdfNyJ2BY1geRE",
             "folder": null
           },
           {
@@ -1670,7 +1670,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "llIw7BQjl0ruHcRu",
+            "_id": "YnurUSTmGeyUIACU",
             "folder": null
           },
           {
@@ -1690,7 +1690,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "XTGrw3geNEbxiPdC",
+            "_id": "iS3g10spKcAr2tw9",
             "folder": null
           },
           {
@@ -1710,7 +1710,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "z3FtJz8vMLvytiEa",
+            "_id": "Wfj5KBwyyqQ0F2kr",
             "folder": null
           },
           {
@@ -1730,7 +1730,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "H8UoeF7Unsmcip7T",
+            "_id": "1vnwa2syrFrVQBNa",
             "folder": null
           },
           {
@@ -1749,7 +1749,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "8CQfLet2DhG2QlHV",
+            "_id": "9eSXCTnUh599fpO7",
             "folder": null
           },
           {
@@ -1809,7 +1809,7 @@
                     "type": "will"
                   },
                   "sort": 100000,
-                  "target": { "value": "self; affects all living" },
+                  "target": { "value": "Undead" },
                   "uses": { "cost": "2" }
                 }
               },
@@ -1824,7 +1824,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "ma1OzLqkVcGl3nua",
+            "_id": "HoAJYNjYFS4LqtGf",
             "folder": null
           },
           {
@@ -1844,7 +1844,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "tl2UjFuIM7bDgYjW",
+            "_id": "brGQ8NivfZxv5haP",
             "folder": null
           },
           {
@@ -1906,15 +1906,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "NtrJPRYCxzEOakvs": 1,
-                    "Ex1TqAwDs9a9JkDD": 1,
-                    "8Fn7IXWcBMrIqY96": 1,
-                    "pncUdG4yri1DKNNC": 1
+                    "hjkbUFECqPST61Dv": 1,
+                    "Jcy5Rn7NpxF3vLkW": 1,
+                    "vDtDTg5jwmlr1JLr": 1,
+                    "vnRzyWBIaLXKV3rx": 1
                   }
                 }
               }
             },
-            "_id": "RnJOiCR5bCoi40ZB",
+            "_id": "6AtO59q2XcnAAZcd",
             "sort": 0
           },
           {
@@ -1929,7 +1929,7 @@
               "ability": "cha",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1950,7 +1950,7 @@
               },
               "restrictions": []
             },
-            "_id": "WFLt3EBUZNfg4YUN",
+            "_id": "qPzWQyr4uItY4WcX",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -1974,7 +1974,7 @@
               },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" }],
-                "children": [{ "uuid": ".Item.MvdIfg5v7APfqFRk" }]
+                "children": [{ "uuid": ".Item.Y8uTUHQbdDswcf4U" }]
               },
               "sources": [
                 { "id": "PZO1110", "pages": "71" },
@@ -1988,7 +1988,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "NtrJPRYCxzEOakvs",
+            "_id": "hjkbUFECqPST61Dv",
             "folder": null
           },
           {
@@ -2007,7 +2007,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "Ex1TqAwDs9a9JkDD",
+            "_id": "Jcy5Rn7NpxF3vLkW",
             "folder": null
           },
           {
@@ -2044,7 +2044,7 @@
             "effects": [],
             "flags": {},
             "sort": 1400000,
-            "_id": "8Fn7IXWcBMrIqY96",
+            "_id": "vDtDTg5jwmlr1JLr",
             "folder": null
           },
           {
@@ -2063,7 +2063,7 @@
             "effects": [],
             "flags": {},
             "sort": 1500000,
-            "_id": "pncUdG4yri1DKNNC",
+            "_id": "vnRzyWBIaLXKV3rx",
             "folder": null
           },
           {
@@ -2079,7 +2079,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" } },
             "sort": 1500000,
-            "_id": "MvdIfg5v7APfqFRk",
+            "_id": "Y8uTUHQbdDswcf4U",
             "folder": null
           },
           {
@@ -2090,8 +2090,8 @@
             "name": "City-Raised",
             "system": {
               "changes": {
-                "J7OWwbm6K6jMw2cu": {
-                  "_id": "J7OWwbm6K6jMw2cu",
+                "OcmCtz10hsgqbnGr": {
+                  "_id": "OcmCtz10hsgqbnGr",
                   "formula": "2",
                   "target": "skill.klo",
                   "type": "racial"
@@ -2108,31 +2108,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "wy5f22qybfEhhwZN",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "JGXH4Cxk0UpYmL8N",
+            "_id": "6DZsmC1BOYWg63o7",
             "sort": 0
           },
           {
@@ -2156,7 +2132,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "muDOcApmY9oFhWdL",
+            "_id": "RJvHsn9VU7qibZod",
             "sort": 0
           },
           {
@@ -2180,7 +2156,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "zpsvcRVZUsG78tJQ",
+            "_id": "lSdoWkCTdTSXoPva",
             "sort": 0
           },
           {
@@ -2204,7 +2180,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "wSTQtYPyhBCkqVQA",
+            "_id": "S5iD7OzJhbnzVOzc",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "k5K76w4aiVkldUgk",
             "sort": 0
           },
           {
@@ -2238,7 +2238,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "kQlNGUHGaqqAt8hf",
+            "_id": "EedKBeKB4sr3l5tS",
             "sort": 0
           },
           {
@@ -2286,7 +2286,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "P2tb6Va57y8TKalA",
+            "_id": "dFZ04F2JDwQPaQnN",
             "sort": 0
           },
           {
@@ -2335,7 +2335,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "FegHkcv5ANMEBrIu",
+            "_id": "jeTs6hJ7OJexMxso",
             "sort": 0
           },
           {
@@ -2378,7 +2378,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "iGrm6h2tbOu8nxYH",
+            "_id": "cteOPggGc71JcS1R",
             "sort": 0
           },
           {
@@ -2409,7 +2409,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "QC14isWxvE6dIHfn",
+            "_id": "GqdKGm8IHWXXoF8u",
             "sort": 0
           },
           {
@@ -2440,7 +2440,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "3JAFwNCHy7UVcx0Q",
+            "_id": "J8oChEpLyznacwUP",
             "sort": 0
           }
         ],
@@ -2502,7 +2502,7 @@
           "craft": 0,
           "disguise": 3,
           "diplomacy": 12,
-          "senseMotive": 7,
+          "senseMotive": 4,
           "perform": 3,
           "bluff": 3
         }
@@ -2514,7 +2514,7 @@
         "name": "half-orc-paladin-5-sorcerer-2 [shaken]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "07dPeecyZeTQrhXV",
+        "_id": "rmSknWPNMysDxMvq",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -2558,7 +2558,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "NwWRpam29xyGr0BT",
+            "_id": "Ofal0HfwJqIq60bg",
             "folder": null,
             "sort": 0
           },
@@ -2580,7 +2580,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "kNx2DNl3suqHPhJH",
+            "_id": "SUSkgTw9Y2Y9Xzma",
             "folder": null,
             "sort": 0
           },
@@ -2601,7 +2601,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "4dJvxzThwP78Dtba",
+            "_id": "Bleh9NmFHAJIjvGn",
             "folder": null,
             "sort": 0
           },
@@ -2609,7 +2609,7 @@
             "_stats": { "compendiumSource": "Compendium.pf1.skills-core.Item.v1zUHeQd2iGbICXb" },
             "name": "Sense Motive",
             "system": {
-              "ability": "cha",
+              "ability": "wis",
               "identifier": "senseMotive",
               "reference": "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
               "sets": ["adventure"],
@@ -2622,7 +2622,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Cq3djrE3sZd0UPC5",
+            "_id": "G8RcIxWwIuJhveSx",
             "folder": null,
             "sort": 0
           },
@@ -2659,7 +2659,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "M268YusoG4o9DIGD",
+            "_id": "T1PuYG3reeVUmMGl",
             "sort": 0
           },
           {
@@ -2734,22 +2734,22 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "r69rdD7D5x2XU5bF": 1,
-                    "oPUFwuURkldCtPvt": 1,
-                    "ReB7X6RXp0vCfOLi": 2,
-                    "TFU61dzj2mx7jS9I": 1,
-                    "a7wfkUEPGCjlBChA": 2,
-                    "n1i2mzun0gs4q3RU": 3,
-                    "KMufrGvroWGzmfMD": 3,
-                    "aeCNi71yl57QHg4T": 4,
-                    "gJubevQfwYYWWtRA": 4,
-                    "cXFdGauuQmpL5bsA": 5,
-                    "i7378eja2ZDL8I53": 3
+                    "gvyKoFtsJxTZGteT": 1,
+                    "Jpq5NKRcg6LdXAKW": 1,
+                    "IvyisI4MRuR7sta0": 2,
+                    "rV885GzjJyB1Afgn": 2,
+                    "z2CzVTDoDQYKvfa3": 3,
+                    "Wi6Y3ZBZ46t68U0b": 3,
+                    "tZWL9J2zkCedyBKb": 3,
+                    "9jI53NwrWbyLEHuj": 4,
+                    "wbocfVF215QASvrU": 4,
+                    "EIAOePgmAhV6soJT": 5,
+                    "TNKW2Bnr3Q8EVijL": 1
                   }
                 }
               }
             },
-            "_id": "Zq0vs2JQn477PJrf",
+            "_id": "kus7xW8rZySgMzJL",
             "sort": 0
           },
           {
@@ -2764,7 +2764,7 @@
               "ability": "cha",
               "asf": { "enabled": false },
               "cantrips": { "enabled": false },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "-3" },
               "casts": {},
               "preparation": {},
@@ -2785,7 +2785,7 @@
               },
               "restrictions": []
             },
-            "_id": "dPUHxP2nc51BZk7r",
+            "_id": "yfHkgwAmrcZINFKy",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -2817,55 +2817,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "r69rdD7D5x2XU5bF",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
-            },
-            "name": "Aura of Good",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Paladin"] },
-              "sources": [{ "id": "PZO1110", "pages": "60" }],
-              "subType": "classFeat",
-              "class": "paladin",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "oPUFwuURkldCtPvt",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO"
-            },
-            "name": "Divine Grace",
-            "system": {
-              "abilityType": "su",
-              "associations": { "classes": ["Paladin"] },
-              "changes": {
-                "ojf9ujzu": {
-                  "_id": "ojf9ujzu",
-                  "formula": "@abilities.cha.mod",
-                  "target": "allSavingThrows",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "61" }],
-              "subType": "classFeat",
-              "class": "paladin",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 400000,
-            "_id": "ReB7X6RXp0vCfOLi",
+            "_id": "gvyKoFtsJxTZGteT",
             "folder": null
           },
           {
@@ -2897,7 +2849,35 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "TFU61dzj2mx7jS9I",
+            "_id": "Jpq5NKRcg6LdXAKW",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.eYuNS8kf9Z3V6kjO"
+            },
+            "name": "Divine Grace",
+            "system": {
+              "abilityType": "su",
+              "associations": { "classes": ["Paladin"] },
+              "changes": {
+                "ojf9ujzu": {
+                  "_id": "ojf9ujzu",
+                  "formula": "@abilities.cha.mod",
+                  "target": "allSavingThrows",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "61" }],
+              "subType": "classFeat",
+              "class": "paladin",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 400000,
+            "_id": "IvyisI4MRuR7sta0",
             "folder": null
           },
           {
@@ -2940,7 +2920,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "a7wfkUEPGCjlBChA",
+            "_id": "rV885GzjJyB1Afgn",
             "folder": null
           },
           {
@@ -2960,7 +2940,27 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "n1i2mzun0gs4q3RU",
+            "_id": "z2CzVTDoDQYKvfa3",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.C5tWPm12qyz5ND9u"
+            },
+            "name": "Divine Health",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Paladin"] },
+              "sources": [{ "id": "PZO1110", "pages": "61" }],
+              "subType": "classFeat",
+              "class": "paladin",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 700000,
+            "_id": "Wi6Y3ZBZ46t68U0b",
             "folder": null
           },
           {
@@ -2980,7 +2980,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "KMufrGvroWGzmfMD",
+            "_id": "tZWL9J2zkCedyBKb",
             "folder": null
           },
           {
@@ -2999,7 +2999,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "aeCNi71yl57QHg4T",
+            "_id": "9jI53NwrWbyLEHuj",
             "folder": null
           },
           {
@@ -3059,7 +3059,7 @@
                     "type": "will"
                   },
                   "sort": 100000,
-                  "target": { "value": "self; affects all living" },
+                  "target": { "value": "Undead" },
                   "uses": { "cost": "2" }
                 }
               },
@@ -3074,7 +3074,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "gJubevQfwYYWWtRA",
+            "_id": "wbocfVF215QASvrU",
             "folder": null
           },
           {
@@ -3094,18 +3094,18 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "cXFdGauuQmpL5bsA",
+            "_id": "EIAOePgmAhV6soJT",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.C5tWPm12qyz5ND9u"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.nzqkSBc6tvAqG8o2"
             },
-            "name": "Divine Health",
+            "name": "Aura of Good",
             "system": {
               "abilityType": "ex",
               "associations": { "classes": ["Paladin"] },
-              "sources": [{ "id": "PZO1110", "pages": "61" }],
+              "sources": [{ "id": "PZO1110", "pages": "60" }],
               "subType": "classFeat",
               "class": "paladin",
               "alignments": {}
@@ -3113,8 +3113,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 700000,
-            "_id": "i7378eja2ZDL8I53",
+            "sort": 100000,
+            "_id": "TNKW2Bnr3Q8EVijL",
             "folder": null
           },
           {
@@ -3176,15 +3176,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "zZPD7qapUJbUII10": 1,
-                    "Tbb7u9dC9DTO9Ori": 1,
-                    "3CjqgE6blv6I5cbE": 1,
-                    "TDg2FcOompkQPwoi": 1
+                    "NdzCeMndvhJqxOEn": 1,
+                    "IDBjV4fHrjsOvmaA": 1,
+                    "oE8qqM7KyIQKhvaE": 1,
+                    "H6XkQo9x8SZhY6q2": 1
                   }
                 }
               }
             },
-            "_id": "du3wsCa3CY43lkRD",
+            "_id": "CSeXV928fGUnbm1i",
             "sort": 0
           },
           {
@@ -3199,7 +3199,7 @@
               "ability": "cha",
               "asf": { "enabled": true },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -3220,12 +3220,65 @@
               },
               "restrictions": []
             },
-            "_id": "nyOWFggHxEfa247V",
+            "_id": "U7Y1WwbibDNJ6Hzb",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.vVkKDPniD09W5JgO"
+            },
+            "name": "Eschew Materials",
+            "system": {
+              "associations": { "classes": ["Bloodrager", "Sorcerer"] },
+              "changes": {
+                "5aeppvE3": {
+                  "_id": "5aeppvE3",
+                  "formula": "1",
+                  "target": "bonusFeats",
+                  "type": "untyped"
+                }
+              },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" }],
+                "children": [{ "uuid": ".Item.ZRII3SHjreruPCkr" }]
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "71" },
+                { "id": "PZO1129", "pages": "16" }
+              ],
+              "subType": "classFeat",
+              "class": "sorcerer",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 1200000,
+            "_id": "NdzCeMndvhJqxOEn",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.F5mCXQR9VZfKfpTH"
+            },
+            "name": "Sorcerer Bloodline",
+            "system": {
+              "associations": { "classes": ["Sorcerer"] },
+              "sources": [{ "id": "PZO1110", "pages": "71-77" }],
+              "subType": "classFeat",
+              "class": "sorcerer",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 1300000,
+            "_id": "IDBjV4fHrjsOvmaA",
+            "folder": null
           },
           {
             "_stats": {
@@ -3261,7 +3314,7 @@
             "effects": [],
             "flags": {},
             "sort": 1400000,
-            "_id": "zZPD7qapUJbUII10",
+            "_id": "oE8qqM7KyIQKhvaE",
             "folder": null
           },
           {
@@ -3280,60 +3333,7 @@
             "effects": [],
             "flags": {},
             "sort": 1500000,
-            "_id": "Tbb7u9dC9DTO9Ori",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.F5mCXQR9VZfKfpTH"
-            },
-            "name": "Sorcerer Bloodline",
-            "system": {
-              "associations": { "classes": ["Sorcerer"] },
-              "sources": [{ "id": "PZO1110", "pages": "71-77" }],
-              "subType": "classFeat",
-              "class": "sorcerer",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 1300000,
-            "_id": "3CjqgE6blv6I5cbE",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.vVkKDPniD09W5JgO"
-            },
-            "name": "Eschew Materials",
-            "system": {
-              "associations": { "classes": ["Bloodrager", "Sorcerer"] },
-              "changes": {
-                "5aeppvE3": {
-                  "_id": "5aeppvE3",
-                  "formula": "1",
-                  "target": "bonusFeats",
-                  "type": "untyped"
-                }
-              },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" }],
-                "children": [{ "uuid": ".Item.f2XCj66BrtdzRDmV" }]
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "71" },
-                { "id": "PZO1129", "pages": "16" }
-              ],
-              "subType": "classFeat",
-              "class": "sorcerer",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 1200000,
-            "_id": "TDg2FcOompkQPwoi",
+            "_id": "H6XkQo9x8SZhY6q2",
             "folder": null
           },
           {
@@ -3349,7 +3349,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.feats.Item.ElqchQT5WB625HPg" } },
             "sort": 1500000,
-            "_id": "f2XCj66BrtdzRDmV",
+            "_id": "ZRII3SHjreruPCkr",
             "folder": null
           },
           {
@@ -3360,8 +3360,8 @@
             "name": "City-Raised",
             "system": {
               "changes": {
-                "J7OWwbm6K6jMw2cu": {
-                  "_id": "J7OWwbm6K6jMw2cu",
+                "OcmCtz10hsgqbnGr": {
+                  "_id": "OcmCtz10hsgqbnGr",
                   "formula": "2",
                   "target": "skill.klo",
                   "type": "racial"
@@ -3378,7 +3378,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "5HKEgiFXvMa7W3J9",
+            "_id": "ckkA7ZGJbwLce8s1",
             "sort": 0
           },
           {
@@ -3402,31 +3402,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "2viPo5m5cWeYj92S",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
-            "name": "Iron Will",
-            "system": {
-              "changes": {
-                "vafl2kz4": {
-                  "_id": "vafl2kz4",
-                  "formula": "2",
-                  "target": "will",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "QTJDEnLIOornURpT",
+            "_id": "cGYkhqJA3X0QfxPr",
             "sort": 0
           },
           {
@@ -3450,7 +3426,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "4paLrxOAEmASlPx3",
+            "_id": "3sWbvcZON0coh73g",
             "sort": 0
           },
           {
@@ -3474,7 +3450,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "txwEUP3guR5ETl1X",
+            "_id": "4LnlqbbX6aNI804n",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
+            "name": "Iron Will",
+            "system": {
+              "changes": {
+                "vafl2kz4": {
+                  "_id": "vafl2kz4",
+                  "formula": "2",
+                  "target": "will",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 129" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "HY9orMGG1AYMqTtg",
             "sort": 0
           },
           {
@@ -3508,7 +3508,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "qH5oLBLTAkak4D03",
+            "_id": "eXkun01jTeZEWjJU",
             "sort": 0
           },
           {
@@ -3556,7 +3556,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "AM36U4Swgr2lRcR3",
+            "_id": "XICnAE5gi7hHSRKm",
             "sort": 0
           },
           {
@@ -3605,7 +3605,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "My0JMoHuyH7dw3Ng",
+            "_id": "MMUMUjQ8BDQS8Ast",
             "sort": 0
           },
           {
@@ -3648,7 +3648,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "a2JQqRcQfAyzPUtk",
+            "_id": "PCVQKyPGVvYYH4h4",
             "sort": 0
           }
         ],
@@ -3658,7 +3658,7 @@
             "img": "systems/pf1/icons/conditions/shaken.svg",
             "statuses": ["shaken"],
             "showIcon": 2,
-            "_id": "Y3SRna9oXIIsC6nr",
+            "_id": "mrOHwAqQKvCbYeRN",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -3681,9 +3681,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407435466,
-              "modifiedTime": 1795407435466,
+              "systemVersion": "12.1",
+              "createdTime": 1797912245300,
+              "modifiedTime": 1797912245300,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -3748,7 +3748,7 @@
           "craft": -2,
           "disguise": 1,
           "diplomacy": 10,
-          "senseMotive": 5,
+          "senseMotive": 2,
           "perform": 1,
           "bluff": 1
         }

@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "half-orc-two-handed-fighter-5",
     "race": "Half-Orc",
@@ -47,7 +47,7 @@
         "name": "half-orc-two-handed-fighter-5 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "0Fe87Qs2vXTzr3Mw",
+        "_id": "1Hgkb1krGDxk826V",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -90,7 +90,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "nSzHBjEGkN6sEnco",
+            "_id": "nGfZolBpyrYTIhna",
             "folder": null,
             "sort": 0
           },
@@ -111,7 +111,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "ZLPTN0lhsJP3oQdQ",
+            "_id": "FKXQhkvHVv4IhWbC",
             "folder": null,
             "sort": 0
           },
@@ -132,7 +132,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jyF9Pi0d9eLVpSHT",
+            "_id": "2vb4UdFPq8r4BDWm",
             "folder": null,
             "sort": 0
           },
@@ -163,7 +163,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "fFDXyfa7oZENzfTb",
+            "_id": "e9ARQxcr7Nc0PYW3",
             "sort": 0
           },
           {
@@ -218,15 +218,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "gdKLm6cOIVfas6wl": 1,
-                    "xgoOYwaNGAc6Ot6c": 2,
-                    "FYnt2aOr8roCVSRp": 3,
-                    "Cy9CL39G2s0YF9d7": 5
+                    "lXp5wRenmkL9PXw3": 2,
+                    "XyQlrImFQV7kGpwI": 5,
+                    "ClwnfYKS9AZTXxLa": 3,
+                    "cZ95LlY4ppmldDRx": 1
                   }
                 }
               }
             },
-            "_id": "Pn7xxAQeLB9Hak7m",
+            "_id": "ECISzovQuKOKDOfT",
             "sort": 0
           },
           {
@@ -253,7 +253,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "gdKLm6cOIVfas6wl",
+            "_id": "cZ95LlY4ppmldDRx",
             "folder": null
           },
           {
@@ -304,7 +304,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "G2VQDbQAd6lpj9wH",
+            "_id": "CAci9pRoLQ6kiDaw",
             "sort": 0
           },
           {
@@ -323,7 +323,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "R0yypfcfI1TrvbMN",
+            "_id": "hnNVnsF44uAkXzlj",
             "sort": 0
           },
           {
@@ -342,7 +342,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "NL8U6Zh27UIho5c9",
+            "_id": "0G6rJGl2w8jGSU8Z",
             "sort": 0
           },
           {
@@ -361,7 +361,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "YbEHlb80nn3D6XIK",
+            "_id": "TftSJzugom84fwEw",
             "sort": 0
           },
           {
@@ -372,8 +372,8 @@
             "name": "Sacred Tattoo",
             "system": {
               "changes": {
-                "V5tvYueDfL5nR7VP": {
-                  "_id": "V5tvYueDfL5nR7VP",
+                "5hpS9BEIaWBmBV2T": {
+                  "_id": "5hpS9BEIaWBmBV2T",
                   "formula": "1",
                   "target": "allSavingThrows",
                   "type": "luck"
@@ -392,7 +392,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "bLhD6Oz0tCd4iZtc",
+            "_id": "kFw46KmvTLF3wk2a",
             "sort": 0
           },
           {
@@ -403,14 +403,14 @@
             "name": "Rock Climber",
             "system": {
               "changes": {
-                "ZTAM7kDAOaTIsxfT": {
-                  "_id": "ZTAM7kDAOaTIsxfT",
+                "KYCBn91oci765w4E": {
+                  "_id": "KYCBn91oci765w4E",
                   "formula": "1",
                   "target": "skill.acr",
                   "type": "racial"
                 },
-                "jvxMg9P7eUKAhtL5": {
-                  "_id": "jvxMg9P7eUKAhtL5",
+                "tzTiaiOCgaBgMuDa": {
+                  "_id": "tzTiaiOCgaBgMuDa",
                   "formula": "1",
                   "target": "skill.clm",
                   "type": "racial"
@@ -430,24 +430,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "boG3LYlZkLmpObx9",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "G4FiMf7BXb9FnQc3",
+            "_id": "16kKQB1mC2GOK5WP",
             "sort": 0
           },
           {
@@ -477,31 +460,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "JuCk4tdXtjVMZgE6",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "q58o5pkGtWC8sfea",
+            "_id": "5LpGnTogVfrZvK6T",
             "sort": 0
           },
           {
@@ -525,7 +484,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "x8za28UOEerT3jzx",
+            "_id": "lrSxjO3oxPPAN34Q",
             "sort": 0
           },
           {
@@ -549,7 +508,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "XGNAzx3GpXakCeC8",
+            "_id": "IiBzcfcnX4lpy83X",
             "sort": 0
           },
           {
@@ -573,7 +532,48 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "0kt2TtwrigXMm4or",
+            "_id": "QoPYeC4CKqP7Dm72",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "NodPhjXM2Ofxr0se",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "p2RDZWY8jFXSVuNL",
             "sort": 0
           },
           {
@@ -607,7 +607,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "4NvtIg1ZhkEBS9Da",
+            "_id": "P5jgMGn61EpBB0zg",
             "sort": 0
           }
         ],
@@ -669,7 +669,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -681,7 +681,7 @@
         "name": "half-orc-two-handed-fighter-5 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "zN9sK2hm2PA2smjz",
+        "_id": "d0twcdbaXpgk47oL",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -724,7 +724,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "R533t5Nrr7uKb9Rb",
+            "_id": "XS0MaX8kit7w8YGB",
             "folder": null,
             "sort": 0
           },
@@ -745,7 +745,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "1pdsBiolf9mjD2n2",
+            "_id": "EjaGuDKArNs1jbCz",
             "folder": null,
             "sort": 0
           },
@@ -766,7 +766,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "HqDMwldRhBqguRFy",
+            "_id": "SIl1ZPsGbz6RuMv2",
             "folder": null,
             "sort": 0
           },
@@ -797,7 +797,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "Pr30SGO32tLSY2bN",
+            "_id": "ClLkXMmbIutkGf3S",
             "sort": 0
           },
           {
@@ -852,15 +852,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "Og9cuSbVXcasfzlm": 1,
-                    "vFe8b5OXt94LAC0n": 2,
-                    "vQAGBatmsggjpc3y": 3,
-                    "MBLBFZVoDegJaYzX": 5
+                    "ntrXy1mX87KYukcl": 3,
+                    "VWayBINdHMeUEFds": 1,
+                    "kcHNx8cMiQzKhYMx": 5,
+                    "jDmezBisLzE7waMp": 2
                   }
                 }
               }
             },
-            "_id": "WSuGadsFnbg2kdJF",
+            "_id": "dLaaPmKN78DCndtT",
             "sort": 0
           },
           {
@@ -887,7 +887,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "Og9cuSbVXcasfzlm",
+            "_id": "VWayBINdHMeUEFds",
             "folder": null
           },
           {
@@ -938,7 +938,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "3T6nDvznAh176GXx",
+            "_id": "gs9AYpwWlPZZvjXp",
             "sort": 0
           },
           {
@@ -957,7 +957,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "vDgI4psfZrFQaPFg",
+            "_id": "04yXxa8nyzuAQXsF",
             "sort": 0
           },
           {
@@ -976,7 +976,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "7echi6rC5oTUfYHx",
+            "_id": "MQe72wcoXSD18m4D",
             "sort": 0
           },
           {
@@ -995,38 +995,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "lHwRx40XOigThID3",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf-content.pf-racial-traits.Item.Awm5U8aA0n8RoC5o"
-            },
-            "folder": "zwPcPvkCuK621YpA",
-            "name": "Sacred Tattoo",
-            "system": {
-              "changes": {
-                "V5tvYueDfL5nR7VP": {
-                  "_id": "V5tvYueDfL5nR7VP",
-                  "formula": "1",
-                  "target": "allSavingThrows",
-                  "type": "luck"
-                }
-              },
-              "sources": [
-                { "id": "PZO1121", "pages": "52" },
-                { "id": "PZO1115", "pages": "19" }
-              ],
-              "subType": "racial",
-              "tags": ["Half-Orc"],
-              "traitCategory": "defense",
-              "_pending": { "changes": true },
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "_id": "mkMsjpswA078AiCB",
+            "_id": "OHpjHyEARf2QEZuJ",
             "sort": 0
           },
           {
@@ -1037,14 +1006,14 @@
             "name": "Rock Climber",
             "system": {
               "changes": {
-                "ZTAM7kDAOaTIsxfT": {
-                  "_id": "ZTAM7kDAOaTIsxfT",
+                "KYCBn91oci765w4E": {
+                  "_id": "KYCBn91oci765w4E",
                   "formula": "1",
                   "target": "skill.acr",
                   "type": "racial"
                 },
-                "jvxMg9P7eUKAhtL5": {
-                  "_id": "jvxMg9P7eUKAhtL5",
+                "tzTiaiOCgaBgMuDa": {
+                  "_id": "tzTiaiOCgaBgMuDa",
                   "formula": "1",
                   "target": "skill.clm",
                   "type": "racial"
@@ -1064,7 +1033,38 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "SFhYh4pk6zFuHrJn",
+            "_id": "f5N7UWVwRIcIP3Tr",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf-content.pf-racial-traits.Item.Awm5U8aA0n8RoC5o"
+            },
+            "folder": "zwPcPvkCuK621YpA",
+            "name": "Sacred Tattoo",
+            "system": {
+              "changes": {
+                "5hpS9BEIaWBmBV2T": {
+                  "_id": "5hpS9BEIaWBmBV2T",
+                  "formula": "1",
+                  "target": "allSavingThrows",
+                  "type": "luck"
+                }
+              },
+              "sources": [
+                { "id": "PZO1121", "pages": "52" },
+                { "id": "PZO1115", "pages": "19" }
+              ],
+              "subType": "racial",
+              "tags": ["Half-Orc"],
+              "traitCategory": "defense",
+              "_pending": { "changes": true },
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "_id": "s8dxHuol66NtDlN7",
             "sort": 0
           },
           {
@@ -1081,7 +1081,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "9DvMwi1dsEJtWAC3",
+            "_id": "xNlFaeaSoU4uaE1y",
             "sort": 0
           },
           {
@@ -1111,7 +1111,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "uybZiRPiFOx0WqQ9",
+            "_id": "MgHzVcwg4zgTFuuT",
             "sort": 0
           },
           {
@@ -1135,7 +1135,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "sJMZ0m3wRLYkM4cf",
+            "_id": "40h0TDepIzOWT2WW",
             "sort": 0
           },
           {
@@ -1159,7 +1159,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ozszXDUfebJQfUe2",
+            "_id": "EdsTHQN9fN2eYDOF",
             "sort": 0
           },
           {
@@ -1183,7 +1183,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "V51FIuck9etrAKhK",
+            "_id": "pj50RZwyeVXMtSqb",
             "sort": 0
           },
           {
@@ -1207,7 +1207,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "x012TAHzALKMVnHR",
+            "_id": "FwzTz1bsNxfjfe71",
             "sort": 0
           },
           {
@@ -1241,7 +1241,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "OCCyMJceHTMJW4sC",
+            "_id": "hm2YRRQwQxuUF2N2",
             "sort": 0
           },
           {
@@ -1278,7 +1278,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "J0GmZ6qTxf5LdLMD",
+            "_id": "zwy3I1kbs7IYsuLq",
             "sort": 0
           },
           {
@@ -1303,7 +1303,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "vneuFPKqcANY8ici",
+            "_id": "ZuthCjFPE6xCVeV6",
             "sort": 0
           }
         ],
@@ -1365,7 +1365,7 @@
           "craft": 2,
           "disguise": 1,
           "diplomacy": 1,
-          "senseMotive": 1,
+          "senseMotive": 3,
           "perform": 1,
           "bluff": 1
         }
@@ -1377,7 +1377,7 @@
         "name": "half-orc-two-handed-fighter-5 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "YhyR0cVBhbG3vl37",
+        "_id": "WYGRaHis3wZUMs4r",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1420,7 +1420,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Fc6da3upj0OaCivQ",
+            "_id": "a6MoPojcbKoMxPGe",
             "folder": null,
             "sort": 0
           },
@@ -1441,7 +1441,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "zLyByDsgyhhxDE7V",
+            "_id": "1qTrUuR4Xi8i6PAw",
             "folder": null,
             "sort": 0
           },
@@ -1462,7 +1462,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Xayrz3rFOYycD3Pe",
+            "_id": "1bJrKAYLBE313Nky",
             "folder": null,
             "sort": 0
           },
@@ -1493,7 +1493,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "TIzq6yPXAQNc14CP",
+            "_id": "kVR2xxVQRpNBXFeq",
             "sort": 0
           },
           {
@@ -1548,15 +1548,15 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "J2psuDET7COwm3Xn": 1,
-                    "IsennuN0R79Ow2nG": 2,
-                    "IHpnqo6kudQbYHQq": 3,
-                    "SdrzQoCj9trdhV1O": 5
+                    "kN7pOn8NJCFqj07a": 1,
+                    "G0IS7PDXhLfuTgrB": 2,
+                    "lawLOF0Nys2wwKL0": 3,
+                    "UMr6epw2e4kpqqkx": 5
                   }
                 }
               }
             },
-            "_id": "9uZrwWrOa5k3vuiC",
+            "_id": "vV1OXURB23T38VYJ",
             "sort": 0
           },
           {
@@ -1583,8 +1583,27 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "J2psuDET7COwm3Xn",
+            "_id": "kN7pOn8NJCFqj07a",
             "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1e-archetypes.pf-arch-features.Item.sE8sf5erj1Zyb2ZL"
+            },
+            "name": "Shattering Strike (Two-Handed Fighter)",
+            "system": {
+              "associations": { "classes": ["Fighter"] },
+              "sources": [{ "id": "PZO1115", "pages": "108" }],
+              "subType": "classFeat",
+              "tags": ["Two-Handed Fighter"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "mKasE0E1pr5BhHtT",
+            "sort": 0
           },
           {
             "_stats": {
@@ -1634,45 +1653,7 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "azeTWwJxDMfqS78g",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1e-archetypes.pf-arch-features.Item.sE8sf5erj1Zyb2ZL"
-            },
-            "name": "Shattering Strike (Two-Handed Fighter)",
-            "system": {
-              "associations": { "classes": ["Fighter"] },
-              "sources": [{ "id": "PZO1115", "pages": "108" }],
-              "subType": "classFeat",
-              "tags": ["Two-Handed Fighter"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "TUZKFtTlkwGXQOmD",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1e-archetypes.pf-arch-features.Item.htSWZSeY9wySuZaM"
-            },
-            "name": "Overhand Chop (Two-Handed Fighter)",
-            "system": {
-              "associations": { "classes": ["Fighter"] },
-              "sources": [{ "id": "PZO1115", "pages": "108" }],
-              "subType": "classFeat",
-              "tags": ["Two-Handed Fighter"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "oL26OPLiz89hFad2",
+            "_id": "PwA0zEJQfwdYNhGP",
             "sort": 0
           },
           {
@@ -1691,38 +1672,26 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "5jLULassH6FqgrmO",
+            "_id": "zzEaf2a1BPTja3oH",
             "sort": 0
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf-content.pf-racial-traits.Item.Awm5U8aA0n8RoC5o"
+              "compendiumSource": "Compendium.pf1e-archetypes.pf-arch-features.Item.htSWZSeY9wySuZaM"
             },
-            "folder": "zwPcPvkCuK621YpA",
-            "name": "Sacred Tattoo",
+            "name": "Overhand Chop (Two-Handed Fighter)",
             "system": {
-              "changes": {
-                "V5tvYueDfL5nR7VP": {
-                  "_id": "V5tvYueDfL5nR7VP",
-                  "formula": "1",
-                  "target": "allSavingThrows",
-                  "type": "luck"
-                }
-              },
-              "sources": [
-                { "id": "PZO1121", "pages": "52" },
-                { "id": "PZO1115", "pages": "19" }
-              ],
-              "subType": "racial",
-              "tags": ["Half-Orc"],
-              "traitCategory": "defense",
-              "_pending": { "changes": true },
+              "associations": { "classes": ["Fighter"] },
+              "sources": [{ "id": "PZO1115", "pages": "108" }],
+              "subType": "classFeat",
+              "tags": ["Two-Handed Fighter"],
               "alignments": {}
             },
             "type": "feat",
             "effects": [],
+            "folder": null,
             "flags": {},
-            "_id": "YecLHlkIzDn63kEA",
+            "_id": "k1NEZ84D4DCsPGYN",
             "sort": 0
           },
           {
@@ -1733,14 +1702,14 @@
             "name": "Rock Climber",
             "system": {
               "changes": {
-                "ZTAM7kDAOaTIsxfT": {
-                  "_id": "ZTAM7kDAOaTIsxfT",
+                "KYCBn91oci765w4E": {
+                  "_id": "KYCBn91oci765w4E",
                   "formula": "1",
                   "target": "skill.acr",
                   "type": "racial"
                 },
-                "jvxMg9P7eUKAhtL5": {
-                  "_id": "jvxMg9P7eUKAhtL5",
+                "tzTiaiOCgaBgMuDa": {
+                  "_id": "tzTiaiOCgaBgMuDa",
                   "formula": "1",
                   "target": "skill.clm",
                   "type": "racial"
@@ -1760,7 +1729,55 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "_id": "wEmnvDDle8WseYJK",
+            "_id": "XAaTso7X17hmtAs5",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf-content.pf-racial-traits.Item.Awm5U8aA0n8RoC5o"
+            },
+            "folder": "zwPcPvkCuK621YpA",
+            "name": "Sacred Tattoo",
+            "system": {
+              "changes": {
+                "5hpS9BEIaWBmBV2T": {
+                  "_id": "5hpS9BEIaWBmBV2T",
+                  "formula": "1",
+                  "target": "allSavingThrows",
+                  "type": "luck"
+                }
+              },
+              "sources": [
+                { "id": "PZO1121", "pages": "52" },
+                { "id": "PZO1115", "pages": "19" }
+              ],
+              "subType": "racial",
+              "tags": ["Half-Orc"],
+              "traitCategory": "defense",
+              "_pending": { "changes": true },
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "_id": "H7m4E3PE7YoysMsC",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "5bnJSnYgDWOSEGqa",
             "sort": 0
           },
           {
@@ -1790,7 +1807,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "ayZ4e6a93XjDeTkd",
+            "_id": "SFjzH5JYysa6xqRj",
             "sort": 0
           },
           {
@@ -1814,7 +1831,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "VvGuMBQqX5IgQq02",
+            "_id": "9A34ugMjFv7hpbZb",
             "sort": 0
           },
           {
@@ -1838,7 +1855,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "jptRzQTeqHvbuaWk",
+            "_id": "34XmwLQ6L6NKpA2c",
             "sort": 0
           },
           {
@@ -1862,7 +1879,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "s5BUK0JNrKldO4mK",
+            "_id": "KyPw1E6pLlzMcuJz",
             "sort": 0
           },
           {
@@ -1886,24 +1903,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "KpPiSaJTuY882O00",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "ET4vuBfzl3G5dh48",
+            "_id": "8jRzoLagdM3HIKvA",
             "sort": 0
           },
           {
@@ -1937,7 +1937,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "Vbb5qHxq4a8da7ft",
+            "_id": "ofTdVFeb29tes5S9",
             "sort": 0
           }
         ],
@@ -1947,7 +1947,7 @@
             "img": "systems/pf1/icons/conditions/frightened.svg",
             "statuses": ["frightened"],
             "showIcon": 2,
-            "_id": "8ViXaoGLnWUJBmBt",
+            "_id": "iWceHP3Z6LtrOavk",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -1970,9 +1970,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407423773,
-              "modifiedTime": 1795407423773,
+              "systemVersion": "12.1",
+              "createdTime": 1797912226218,
+              "modifiedTime": 1797912226218,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -2037,7 +2037,7 @@
           "craft": -2,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": -3,
+          "senseMotive": -1,
           "perform": -3,
           "bluff": -3
         }

@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-fighter-1",
     "race": "Human",
@@ -34,7 +34,7 @@
         "name": "human-fighter-1 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "xkrQBsfAq5ajBx8C",
+        "_id": "qoZteRIXJFYHvUir",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -77,7 +77,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "NHlcDkUSNTY71ABk",
+            "_id": "No0aPrThp1O8Juhs",
             "folder": null,
             "sort": 0
           },
@@ -98,7 +98,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "IXtvhwoLsyxdALw4",
+            "_id": "wOEGRBlMRshFCofj",
             "folder": null,
             "sort": 0
           },
@@ -139,7 +139,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "wtFCjn1UB3dgFLjp",
+            "_id": "Yw0tnYMyvjZbBLQX",
             "sort": 0
           },
           {
@@ -190,8 +190,8 @@
             "type": "class",
             "effects": [],
             "folder": null,
-            "flags": { "pf1": { "links": { "classAssociations": { "DCwAJH0XtslVifbZ": 1 } } } },
-            "_id": "qIaJQUmzJqjm7MIN",
+            "flags": { "pf1": { "links": { "classAssociations": { "1jUADudVeEX9Yy6p": 1 } } } },
+            "_id": "fIANiqjtR8bfSAji",
             "sort": 0
           },
           {
@@ -218,25 +218,8 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "DCwAJH0XtslVifbZ",
+            "_id": "1jUADudVeEX9Yy6p",
             "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "630y6ZYPugG8eGiz",
-            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
@@ -254,7 +237,24 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "SF4o9bBGowxIP9L7",
+            "_id": "Qw8WgCTlJm8IU1FO",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "cZf2aR5FUbZbIRNm",
             "sort": 0
           },
           {
@@ -278,7 +278,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "oW9uwzTQLSATiTsu",
+            "_id": "3SwDSMiOgZvhxBEe",
             "sort": 0
           },
           {
@@ -312,7 +312,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "DTypeNxI9OaVkxXh",
+            "_id": "wg5rW25wCVduSPHh",
             "sort": 0
           },
           {
@@ -360,7 +360,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "NQmFLq8lWWDTY9Dw",
+            "_id": "k799k42N9Ktr5qpq",
             "sort": 0
           },
           {
@@ -413,7 +413,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "TFuRBVHMDtVwLVIn",
+            "_id": "KgRs5mPY1WgplRFE",
             "sort": 0
           },
           {
@@ -467,7 +467,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "Owb4vGpQUjxRH7Oa",
+            "_id": "QZ2z5HAdHLxKzk5T",
             "sort": 0
           },
           {
@@ -485,7 +485,7 @@
             },
             "type": "container",
             "effects": [],
-            "_id": "XuH6zMu1MlZHybe7",
+            "_id": "upKQwhk0bpjKaWV1",
             "sort": 0
           },
           {
@@ -507,7 +507,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "0HDq3jpAHZWFD67y",
+            "_id": "bgHPS9C4nwEB4eGs",
             "sort": 0
           },
           {
@@ -529,7 +529,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "So0aczQbLCtbaPsj",
+            "_id": "S8QhO9ywdoxbhzBA",
             "sort": 0
           },
           {
@@ -562,7 +562,7 @@
             "type": "loot",
             "effects": [],
             "flags": {},
-            "_id": "NzsePDQWJS6BEKyn",
+            "_id": "C4OFj9m8dXtkG0YO",
             "sort": 0
           },
           {
@@ -584,30 +584,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "IQqiTte4OPkgWZIs",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.5vrvV8Z68dhHLjAX" },
-            "folder": "hN7XSgK640IpD3iM",
-            "name": "Anvil, blacksmith (100 lbs)",
-            "system": {
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 5, "unit": "gp" },
-              "quantity": 1,
-              "sources": [
-                { "id": "PZO1123", "pages": "77" },
-                { "id": "PZO9410", "pages": "19" },
-                { "id": "PZO1115", "pages": "184" }
-              ],
-              "subType": "tool",
-              "weight": { "value": 100 }
-            },
-            "type": "loot",
-            "effects": [],
-            "flags": {},
-            "_id": "rhYa3upHWpX2Lrq5",
+            "_id": "DlJZHzZz9AR2gqmN",
             "sort": 0
           },
           {
@@ -630,7 +607,30 @@
             "type": "container",
             "effects": [],
             "flags": {},
-            "_id": "ZzkNZJcUR7GFgx3N",
+            "_id": "lSvld1tDiHMtWeqK",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.5vrvV8Z68dhHLjAX" },
+            "folder": "hN7XSgK640IpD3iM",
+            "name": "Anvil, blacksmith (100 lbs)",
+            "system": {
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 5, "unit": "gp" },
+              "quantity": 1,
+              "sources": [
+                { "id": "PZO1123", "pages": "77" },
+                { "id": "PZO9410", "pages": "19" },
+                { "id": "PZO1115", "pages": "184" }
+              ],
+              "subType": "tool",
+              "weight": { "value": 100 }
+            },
+            "type": "loot",
+            "effects": [],
+            "flags": {},
+            "_id": "nGm1zQd0ZR0kG12a",
             "sort": 0
           }
         ],
@@ -692,7 +692,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -723,7 +723,7 @@
         "name": "human-fighter-1 [buffs]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "DmGc7edtWDY56RF8",
+        "_id": "YWZMpUizoxaLbwA1",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -766,7 +766,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "tNHtUiaF4Eynoz10",
+            "_id": "zjHRM9P9pYW19ERS",
             "folder": null,
             "sort": 0
           },
@@ -787,7 +787,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "nTX6uGvpYjCBxKhT",
+            "_id": "74wqoqdls9MkQCK7",
             "folder": null,
             "sort": 0
           },
@@ -828,7 +828,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "1AEm7C79KTCDfops",
+            "_id": "pbqlMzADLdTrZnib",
             "sort": 0
           },
           {
@@ -879,8 +879,8 @@
             "type": "class",
             "effects": [],
             "folder": null,
-            "flags": { "pf1": { "links": { "classAssociations": { "IDpVZIxVuq21juAC": 1 } } } },
-            "_id": "oMsEb9moDwzhRAVo",
+            "flags": { "pf1": { "links": { "classAssociations": { "lCkfbyOKKl8AGjz5": 1 } } } },
+            "_id": "htTVTO4RUFdltb3H",
             "sort": 0
           },
           {
@@ -907,7 +907,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "IDpVZIxVuq21juAC",
+            "_id": "lCkfbyOKKl8AGjz5",
             "folder": null
           },
           {
@@ -924,7 +924,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "qH3ALqlpGuswKHGW",
+            "_id": "89L7qPKOVs2L2T5G",
             "sort": 0
           },
           {
@@ -943,7 +943,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "dsF7ddY4yHhROIdy",
+            "_id": "l2NOhdXcjeDtMrCn",
             "sort": 0
           },
           {
@@ -967,41 +967,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "L7FTevgyQlphIrOs",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S"
-            },
-            "folder": "33jGfHlDL34jvwnX",
-            "name": "Scale Mail",
-            "system": {
-              "armor": {
-                "acp": 4,
-                "dex": 3,
-                "material": { "base": { "value": "steel" }, "addon": [] },
-                "value": 5,
-                "alignments": {}
-              },
-              "baseTypes": ["Scale Mail"],
-              "equipmentSubtype": "mediumArmor",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 25 },
-              "price": { "base": 50, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "151" }],
-              "spellFailure": 25,
-              "subType": "armor",
-              "weight": { "value": 30 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "BO7VEmI92joZll46",
+            "_id": "44sD5FdtglqMQdVO",
             "sort": 0
           },
           {
@@ -1049,7 +1015,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "UFvvpzA7dLRn9Z5f",
+            "_id": "WMPX3BuPLeznonMJ",
             "sort": 0
           },
           {
@@ -1102,7 +1068,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "Zd9Lob6867w8DjBH",
+            "_id": "FCGk40W9s3YdrU8N",
             "sort": 0
           },
           {
@@ -1156,7 +1122,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "jFQpz5If3yhFSnd9",
+            "_id": "bJwI2Dv3RrdLhPUw",
             "sort": 0
           },
           {
@@ -1174,7 +1140,7 @@
             },
             "type": "container",
             "effects": [],
-            "_id": "DycQ9QU478LYEtBn",
+            "_id": "FLtw0vEva0hVE31L",
             "sort": 0
           },
           {
@@ -1196,7 +1162,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "Cy8BfwLETbBlnKCR",
+            "_id": "FHE5AeeOna8oE1tU",
             "sort": 0
           },
           {
@@ -1218,75 +1184,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "fk6K3Mqu5sf3zqPi",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.1HuqT5PUwrN04Ofe" },
-            "flags": { "pf1": { "container": "NSMSSJ0Gd82OdHtd" } },
-            "folder": "1uDzTmqE6tgpIano",
-            "name": "Waterskin",
-            "system": {
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 1, "unit": "gp" },
-              "quantity": 1,
-              "sources": [
-                { "id": "PZO1123", "pages": "58" },
-                { "id": "PZO1110", "pages": "158" }
-              ],
-              "subType": "adventuring",
-              "weight": { "value": 4 }
-            },
-            "type": "loot",
-            "effects": [],
-            "_id": "Mm5oqFWWuTE1JaMO",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.5vrvV8Z68dhHLjAX" },
-            "folder": "hN7XSgK640IpD3iM",
-            "name": "Anvil, blacksmith (100 lbs)",
-            "system": {
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 5, "unit": "gp" },
-              "quantity": 1,
-              "sources": [
-                { "id": "PZO1123", "pages": "77" },
-                { "id": "PZO9410", "pages": "19" },
-                { "id": "PZO1115", "pages": "184" }
-              ],
-              "subType": "tool",
-              "weight": { "value": 100 }
-            },
-            "type": "loot",
-            "effects": [],
-            "flags": {},
-            "_id": "3GhLnvWSpBLm41DZ",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.dm72XBYOw8W3VGdU" },
-            "folder": "BzkdxtDgGZ96mdwR",
-            "name": "Chest, medium",
-            "system": {
-              "equipped": true,
-              "hp": { "base": 15 },
-              "price": { "base": 5, "unit": "gp" },
-              "quantity": 1,
-              "sources": [
-                { "id": "PZO1123", "pages": "56" },
-                { "id": "PZO1115", "pages": "181" },
-                { "id": "PZO9410", "pages": "19" },
-                { "id": "PZO1110", "pages": "158" }
-              ],
-              "weight": { "value": 50 }
-            },
-            "type": "container",
-            "effects": [],
-            "flags": {},
-            "_id": "Rs2f7EDE1OTSrOER",
+            "_id": "0nukvauZKOcs91Rd",
             "sort": 0
           },
           {
@@ -1319,7 +1217,109 @@
             "type": "loot",
             "effects": [],
             "flags": {},
-            "_id": "mlieUdG6eP55Z95d",
+            "_id": "p50whHIePhkmMToi",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.1HuqT5PUwrN04Ofe" },
+            "flags": { "pf1": { "container": "NSMSSJ0Gd82OdHtd" } },
+            "folder": "1uDzTmqE6tgpIano",
+            "name": "Waterskin",
+            "system": {
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 1, "unit": "gp" },
+              "quantity": 1,
+              "sources": [
+                { "id": "PZO1123", "pages": "58" },
+                { "id": "PZO1110", "pages": "158" }
+              ],
+              "subType": "adventuring",
+              "weight": { "value": 4 }
+            },
+            "type": "loot",
+            "effects": [],
+            "_id": "mecE4Vbo5eT8BPX1",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S"
+            },
+            "folder": "33jGfHlDL34jvwnX",
+            "name": "Scale Mail",
+            "system": {
+              "armor": {
+                "acp": 4,
+                "dex": 3,
+                "material": { "base": { "value": "steel" }, "addon": [] },
+                "value": 5,
+                "alignments": {}
+              },
+              "baseTypes": ["Scale Mail"],
+              "equipmentSubtype": "mediumArmor",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 25 },
+              "price": { "base": 50, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "151" }],
+              "spellFailure": 25,
+              "subType": "armor",
+              "weight": { "value": 30 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "k9HBflqwF7CCDXbO",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.dm72XBYOw8W3VGdU" },
+            "folder": "BzkdxtDgGZ96mdwR",
+            "name": "Chest, medium",
+            "system": {
+              "equipped": true,
+              "hp": { "base": 15 },
+              "price": { "base": 5, "unit": "gp" },
+              "quantity": 1,
+              "sources": [
+                { "id": "PZO1123", "pages": "56" },
+                { "id": "PZO1115", "pages": "181" },
+                { "id": "PZO9410", "pages": "19" },
+                { "id": "PZO1110", "pages": "158" }
+              ],
+              "weight": { "value": 50 }
+            },
+            "type": "container",
+            "effects": [],
+            "flags": {},
+            "_id": "DJvrVzkUZOOZHDJb",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.5vrvV8Z68dhHLjAX" },
+            "folder": "hN7XSgK640IpD3iM",
+            "name": "Anvil, blacksmith (100 lbs)",
+            "system": {
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 5, "unit": "gp" },
+              "quantity": 1,
+              "sources": [
+                { "id": "PZO1123", "pages": "77" },
+                { "id": "PZO9410", "pages": "19" },
+                { "id": "PZO1115", "pages": "184" }
+              ],
+              "subType": "tool",
+              "weight": { "value": 100 }
+            },
+            "type": "loot",
+            "effects": [],
+            "flags": {},
+            "_id": "0Ec5XaXcnfACs2DU",
             "sort": 0
           },
           {
@@ -1350,7 +1350,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "5KKzxuUrUnGZRxGa",
+            "_id": "gn9WrDYSWxEfSrd8",
             "sort": 0
           }
         ],
@@ -1412,7 +1412,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": -1,
+          "senseMotive": 1,
           "perform": -1,
           "bluff": -1
         }
@@ -1443,7 +1443,7 @@
         "name": "human-fighter-1 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "yraSgJniBDK4FLFF",
+        "_id": "Bv9MwK5FPEV82DUz",
         "system": {
           "abilities": {
             "str": { "value": 16 },
@@ -1486,7 +1486,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "vS1sfuonCiYvIkF7",
+            "_id": "D3RGTDgxN4sOmT9m",
             "folder": null,
             "sort": 0
           },
@@ -1507,7 +1507,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "yzcWzdgE3BDoycNC",
+            "_id": "eiqhCcJXe1olTxuz",
             "folder": null,
             "sort": 0
           },
@@ -1548,7 +1548,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "8uzqIc65b6jGDKGU",
+            "_id": "BXboACBRLF1T0k8X",
             "sort": 0
           },
           {
@@ -1599,8 +1599,8 @@
             "type": "class",
             "effects": [],
             "folder": null,
-            "flags": { "pf1": { "links": { "classAssociations": { "62ro7SuGVb2ZbEK3": 1 } } } },
-            "_id": "UgQAA7eOWz2ZvDJ1",
+            "flags": { "pf1": { "links": { "classAssociations": { "7YJpXuNORbIpqqma": 1 } } } },
+            "_id": "t7dBtQ0WsfucsFZN",
             "sort": 0
           },
           {
@@ -1627,8 +1627,44 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "62ro7SuGVb2ZbEK3",
+            "_id": "7YJpXuNORbIpqqma",
             "folder": null
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
+            "name": "Power Attack",
+            "system": {
+              "changeFlags": ["powerAttack"],
+              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
+              "subType": "feat",
+              "tags": ["Combat", "Offensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "9LcooiPNuK4aOp1Z",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
+            "name": "Dodge",
+            "system": {
+              "changes": {
+                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
+              "subType": "feat",
+              "tags": ["Combat", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "XGd9oII7fqA95JZM",
+            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
@@ -1651,77 +1687,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "CC375gLv1uPddcE4",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.FUW5mIXHNBBIQ1Sq" },
-            "name": "Power Attack",
-            "system": {
-              "changeFlags": ["powerAttack"],
-              "sources": [{ "id": "PZO1110", "pages": "116, 131" }],
-              "subType": "feat",
-              "tags": ["Combat", "Offensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "KrtlUy6eTmVrKQu3",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb" },
-            "name": "Dodge",
-            "system": {
-              "changes": {
-                "9onhsept": { "_id": "9onhsept", "formula": "1", "target": "ac", "type": "dodge" }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "114, 122" }],
-              "subType": "feat",
-              "tags": ["Combat", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "eugH71MiRkBMK76D",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S"
-            },
-            "folder": "33jGfHlDL34jvwnX",
-            "name": "Scale Mail",
-            "system": {
-              "armor": {
-                "acp": 4,
-                "dex": 3,
-                "material": { "base": { "value": "steel" }, "addon": [] },
-                "value": 5,
-                "alignments": {}
-              },
-              "baseTypes": ["Scale Mail"],
-              "equipmentSubtype": "mediumArmor",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 25 },
-              "price": { "base": 50, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "151" }],
-              "spellFailure": 25,
-              "subType": "armor",
-              "weight": { "value": 30 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "MJEhudc9BM3wro8h",
+            "_id": "6nPYjifwcqzhUiCL",
             "sort": 0
           },
           {
@@ -1769,7 +1735,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "jiZrp2oomWeZh07t",
+            "_id": "xXhSoy4F3XqUxGAu",
             "sort": 0
           },
           {
@@ -1822,7 +1788,7 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "wRBS6EK2lY849e7i",
+            "_id": "4A2tOZyhN6JCWw1m",
             "sort": 0
           },
           {
@@ -1876,7 +1842,25 @@
             "type": "weapon",
             "effects": [],
             "flags": {},
-            "_id": "F1STMjFY7O1z0apc",
+            "_id": "QAAfbMNZH1sJmolG",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.1BaxoJjpGn6D7Jk0" },
+            "flags": { "pf1": { "container": "xHQnf15yV6edm5lz" } },
+            "folder": "1uDzTmqE6tgpIano",
+            "name": "Backpack, common",
+            "system": {
+              "hp": { "base": 10 },
+              "price": { "base": 2, "unit": "gp" },
+              "quantity": 1,
+              "sources": [{ "id": "PZO1123", "pages": "58" }],
+              "weight": { "value": 2 },
+              "equipped": true
+            },
+            "type": "container",
+            "effects": [],
+            "_id": "nHfPin4KvCx3hRAO",
             "sort": 0
           },
           {
@@ -1898,7 +1882,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "rHjdXqPdK70VRnI1",
+            "_id": "ktB6Pi5GeSMZzxvr",
             "sort": 0
           },
           {
@@ -1920,7 +1904,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "3lV4yzYejygjMFxU",
+            "_id": "NfQ8eSt2hPDB2rYQ",
             "sort": 0
           },
           {
@@ -1953,7 +1937,7 @@
             "type": "loot",
             "effects": [],
             "flags": {},
-            "_id": "Y6qhfB8ZSDS4pzQN",
+            "_id": "ZRvamiJXjnSzEYj8",
             "sort": 0
           },
           {
@@ -1975,7 +1959,7 @@
             },
             "type": "loot",
             "effects": [],
-            "_id": "vYkrM4CEJ2PJAORg",
+            "_id": "REOsddXkX6EmlHkw",
             "sort": 0
           },
           {
@@ -1998,7 +1982,7 @@
             "type": "loot",
             "effects": [],
             "flags": {},
-            "_id": "hIRD2lNPVSrAKUM8",
+            "_id": "MmTvpdHPX7pdsa5Q",
             "sort": 0
           },
           {
@@ -2021,25 +2005,41 @@
             "type": "container",
             "effects": [],
             "flags": {},
-            "_id": "cyZnDYnmJrLmfJJD",
+            "_id": "iMVHzqN8ld80FEpx",
             "sort": 0
           },
           {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.1BaxoJjpGn6D7Jk0" },
-            "flags": { "pf1": { "container": "xHQnf15yV6edm5lz" } },
-            "folder": "1uDzTmqE6tgpIano",
-            "name": "Backpack, common",
-            "system": {
-              "hp": { "base": 10 },
-              "price": { "base": 2, "unit": "gp" },
-              "quantity": 1,
-              "sources": [{ "id": "PZO1123", "pages": "58" }],
-              "weight": { "value": 2 },
-              "equipped": true
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S"
             },
-            "type": "container",
+            "folder": "33jGfHlDL34jvwnX",
+            "name": "Scale Mail",
+            "system": {
+              "armor": {
+                "acp": 4,
+                "dex": 3,
+                "material": { "base": { "value": "steel" }, "addon": [] },
+                "value": 5,
+                "alignments": {}
+              },
+              "baseTypes": ["Scale Mail"],
+              "equipmentSubtype": "mediumArmor",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 25 },
+              "price": { "base": 50, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "151" }],
+              "spellFailure": 25,
+              "subType": "armor",
+              "weight": { "value": 30 },
+              "mods": {}
+            },
+            "type": "equipment",
             "effects": [],
-            "_id": "pDvjbva8FMAkc6eu",
+            "flags": {},
+            "_id": "rXAQQcdCSG5zLfTn",
             "sort": 0
           }
         ],
@@ -2049,7 +2049,7 @@
             "img": "systems/pf1/icons/conditions/shaken.svg",
             "statuses": ["shaken"],
             "showIcon": 2,
-            "_id": "vkpjM30pnSj9gDmV",
+            "_id": "IQFzG3CDrQkCYHBB",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -2072,9 +2072,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407335660,
-              "modifiedTime": 1795407335660,
+              "systemVersion": "12.1",
+              "createdTime": 1797912089791,
+              "modifiedTime": 1797912089791,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -2139,7 +2139,7 @@
           "craft": -2,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": -3,
+          "senseMotive": -1,
           "perform": -3,
           "bluff": -3
         }

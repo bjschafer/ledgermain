@@ -1,5 +1,5 @@
 {
-  "foundry": { "core": "14.370", "system": "11.11" },
+  "foundry": { "core": "14.370", "system": "12.1" },
   "spec": {
     "id": "human-inquisitor-6",
     "race": "Human",
@@ -38,7 +38,7 @@
         "name": "human-inquisitor-6 [base]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "deFdFpUmLv1Si98D",
+        "_id": "wfx6IHTMpX1kx6Uj",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -81,7 +81,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "EPMoiVsnZuB11puu",
+            "_id": "fpfbMbNMJ64Kojqb",
             "folder": null,
             "sort": 0
           },
@@ -102,7 +102,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "7rsb15AXopEsFhL9",
+            "_id": "6MRv5Un1sfbnlK1j",
             "folder": null,
             "sort": 0
           },
@@ -124,7 +124,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "69pYeOIztrmKXfMC",
+            "_id": "SyA7ApEf4z41HDEV",
             "folder": null,
             "sort": 0
           },
@@ -145,7 +145,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "OhZO77SYAQpcaAt9",
+            "_id": "N9W7s1jw2vq36gSI",
             "folder": null,
             "sort": 0
           },
@@ -166,7 +166,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "0q40uSoVLqId735W",
+            "_id": "vMupfcKyEl2bMH0C",
             "folder": null,
             "sort": 0
           },
@@ -187,7 +187,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "A5xQYRbkP4VI3q8G",
+            "_id": "muKIYqqDQggt4sI0",
             "folder": null,
             "sort": 0
           },
@@ -228,7 +228,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "1fQmI0Oyc0BiEA9P",
+            "_id": "86v8Dsd8TtRD0Kw7",
             "sort": 0
           },
           {
@@ -325,25 +325,25 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "d9ZpfcwWZliDy7TJ": 1,
-                    "3DDYqvsaJncpIUSR": 1,
-                    "6khqVl4QzREImIG1": 1,
-                    "9oTHPc2kpAeV7bkf": 1,
-                    "yuFf7SL4qjlaNELX": 1,
-                    "XiCbcStp2JNqMv1e": 2,
-                    "CvZSU3fws72rKva3": 2,
-                    "pLZQiY9qbsiCSc5l": 2,
-                    "OWRxrs2EO8tC2qzz": 3,
-                    "GkEoog8RSKr69Ym3": 3,
-                    "ABR5P39L8qr9ylHA": 5,
-                    "AmMAuJA4gcwW7er8": 5,
-                    "tWPUOLswtjrWERf5": 5,
-                    "uB3fEqf5707zCr7T": 1
+                    "x3gMfKXYKFbdWNVH": 1,
+                    "RA4Ducc4cpQxWbJZ": 1,
+                    "9PM2N1UgFy9KVqlG": 1,
+                    "WtmfwmZGnagyr6IE": 1,
+                    "qmEiTeQCS2EIFsrc": 1,
+                    "C1MyeQKDlufXnq3a": 1,
+                    "X93yxqUkUdeRubSR": 2,
+                    "SQz9PUOyMRql7lpn": 2,
+                    "sRmsyviAheZJdvfd": 2,
+                    "jgjiZVOs4cpdT4kU": 3,
+                    "doCwMyGyvYgTMT8f": 3,
+                    "yT7npYNnUtNAtWEw": 5,
+                    "4wcWv1aYbrc9m2GD": 5,
+                    "C7DSILxfyWGaGZkZ": 5
                   }
                 }
               }
             },
-            "_id": "jBNy8mYp0Aw1STAn",
+            "_id": "LlmFuB4A8psp3UBM",
             "sort": 0
           },
           {
@@ -358,7 +358,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -379,12 +379,31 @@
               },
               "restrictions": []
             },
-            "_id": "BHrsFWv3gF0VstUx",
+            "_id": "1946qdC4xmO8Yt3A",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.dMtxCqoMLtD9nEjU"
+            },
+            "name": "Domain (INQ)",
+            "system": {
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "38" }],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "x3gMfKXYKFbdWNVH",
+            "folder": null
           },
           {
             "_stats": {
@@ -418,15 +437,15 @@
                   { "uuid": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
                 ],
                 "children": [
-                  { "uuid": ".Item.sal44NtlsfIG6Yg2" },
-                  { "uuid": ".Item.IRP9bVyAaoyG4yPH" },
-                  { "uuid": ".Item.SRwHdxSFf75yiVAe" },
-                  { "uuid": ".Item.dWfskMFjtxUZFbOy" },
-                  { "uuid": ".Item.83Ic8sDnPwNWYBv7" },
-                  { "uuid": ".Item.QxQunGSuFTQPBord" },
-                  { "uuid": ".Item.w74ela3QzxWouaCh" },
-                  { "uuid": ".Item.qY7vUwo1SvAeY9m4" },
-                  { "uuid": ".Item.31GSI6ERbRjU0opc" }
+                  { "uuid": ".Item.GnzXykfpuSaPc7Fv" },
+                  { "uuid": ".Item.p0e7wqWXR2s7LHY2" },
+                  { "uuid": ".Item.xjtWT1n3lpxYin4y" },
+                  { "uuid": ".Item.fXVbqgHi2XtEZP8L" },
+                  { "uuid": ".Item.vo7Cp1zfvTq5eyNy" },
+                  { "uuid": ".Item.iXPJHsjkAbwoUTy9" },
+                  { "uuid": ".Item.qnFd0sLZuLUvDPIg" },
+                  { "uuid": ".Item.E2Rk1V5O6guB0UbQ" },
+                  { "uuid": ".Item.qNmcgdgXuux7cGjS" }
                 ]
               },
               "sources": [{ "id": "PZO1115", "pages": "38" }],
@@ -440,7 +459,7 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "d9ZpfcwWZliDy7TJ",
+            "_id": "RA4Ducc4cpQxWbJZ",
             "folder": null
           },
           {
@@ -460,7 +479,7 @@
             "effects": [],
             "flags": {},
             "sort": 300000,
-            "_id": "3DDYqvsaJncpIUSR",
+            "_id": "9PM2N1UgFy9KVqlG",
             "folder": null
           },
           {
@@ -494,7 +513,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "6khqVl4QzREImIG1",
+            "_id": "WtmfwmZGnagyr6IE",
             "folder": null
           },
           {
@@ -519,7 +538,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "9oTHPc2kpAeV7bkf",
+            "_id": "qmEiTeQCS2EIFsrc",
             "folder": null
           },
           {
@@ -538,7 +557,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "yuFf7SL4qjlaNELX",
+            "_id": "C1MyeQKDlufXnq3a",
             "folder": null
           },
           {
@@ -571,7 +590,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "XiCbcStp2JNqMv1e",
+            "_id": "X93yxqUkUdeRubSR",
             "folder": null
           },
           {
@@ -599,7 +618,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "CvZSU3fws72rKva3",
+            "_id": "SQz9PUOyMRql7lpn",
             "folder": null
           },
           {
@@ -630,7 +649,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "pLZQiY9qbsiCSc5l",
+            "_id": "sRmsyviAheZJdvfd",
             "folder": null
           },
           {
@@ -650,7 +669,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "OWRxrs2EO8tC2qzz",
+            "_id": "jgjiZVOs4cpdT4kU",
             "folder": null
           },
           {
@@ -677,7 +696,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "GkEoog8RSKr69Ym3",
+            "_id": "doCwMyGyvYgTMT8f",
             "folder": null
           },
           {
@@ -715,7 +734,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "ABR5P39L8qr9ylHA",
+            "_id": "yT7npYNnUtNAtWEw",
             "folder": null
           },
           {
@@ -748,7 +767,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "AmMAuJA4gcwW7er8",
+            "_id": "4wcWv1aYbrc9m2GD",
             "folder": null
           },
           {
@@ -761,7 +780,7 @@
               "actions": {
                 "kpptt507ttb5fcjd": {
                   "_id": "kpptt507ttb5fcjd",
-                  "activation": { "type": "swift", "unchained": { "type": "action" } },
+                  "activation": { "type": "immediate", "unchained": { "type": "reaction" } },
                   "duration": { "units": "round", "value": "1" },
                   "name": "Use",
                   "range": { "units": "personal" },
@@ -781,26 +800,7 @@
             "effects": [],
             "flags": {},
             "sort": 1400000,
-            "_id": "tWPUOLswtjrWERf5",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.dMtxCqoMLtD9nEjU"
-            },
-            "name": "Domain (INQ)",
-            "system": {
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "38" }],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "uB3fEqf5707zCr7T",
+            "_id": "C7DSILxfyWGaGZkZ",
             "folder": null
           },
           {
@@ -820,7 +820,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" }],
-                "children": [{ "uuid": ".Item.RpCvUhG4hquGhVRV" }]
+                "children": [{ "uuid": ".Item.kzM0EtJ8mcHHFZmK" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -834,211 +834,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.b7fTc7fndOIx7jbI" }
             },
             "sort": 1500000,
-            "_id": "sal44NtlsfIG6Yg2",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L"
-            },
-            "name": "Destruction",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" }],
-                "children": [{ "uuid": ".Item.NzquyZ910fvNxjJW" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L" }
-            },
-            "sort": 1400000,
-            "_id": "IRP9bVyAaoyG4yPH",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi"
-            },
-            "name": "Piercing",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" }],
-                "children": [{ "uuid": ".Item.iKXez9KAtESgTLpX" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi" }
-            },
-            "sort": 1700000,
-            "_id": "SRwHdxSFf75yiVAe",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca"
-            },
-            "name": "Protection",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" }],
-                "children": [{ "uuid": ".Item.DnlW5ZTcqHApLS8t" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca" }
-            },
-            "sort": 1800000,
-            "_id": "dWfskMFjtxUZFbOy",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM"
-            },
-            "name": "Purity",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" }],
-                "children": [{ "uuid": ".Item.iSk8eDl203L1pO4r" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM" }
-            },
-            "sort": 1900000,
-            "_id": "83Ic8sDnPwNWYBv7",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7"
-            },
-            "name": "Resiliency (Judgment)",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" }],
-                "children": [{ "uuid": ".Item.NZ9mpWKVq1wbi3vc" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7" }
-            },
-            "sort": 2000000,
-            "_id": "QxQunGSuFTQPBord",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx"
-            },
-            "name": "Resistance (Judgment)",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" }],
-                "children": [{ "uuid": ".Item.t87K2MEQ3mJaWIsF" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx" }
-            },
-            "sort": 2100000,
-            "_id": "w74ela3QzxWouaCh",
+            "_id": "GnzXykfpuSaPc7Fv",
             "folder": null
           },
           {
@@ -1058,7 +854,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" }],
-                "children": [{ "uuid": ".Item.JFfMUkHAc45nM2e8" }]
+                "children": [{ "uuid": ".Item.JfHBGMcz1KBF4dIZ" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -1072,7 +868,135 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt" }
             },
             "sort": 1600000,
-            "_id": "qY7vUwo1SvAeY9m4",
+            "_id": "p0e7wqWXR2s7LHY2",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM"
+            },
+            "name": "Purity",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" }],
+                "children": [{ "uuid": ".Item.3BBquBXOwLooXmhJ" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM" }
+            },
+            "sort": 1900000,
+            "_id": "xjtWT1n3lpxYin4y",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7"
+            },
+            "name": "Resiliency (Judgment)",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" }],
+                "children": [{ "uuid": ".Item.fuYFnflOdj4yvnWO" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7" }
+            },
+            "sort": 2000000,
+            "_id": "fXVbqgHi2XtEZP8L",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx"
+            },
+            "name": "Resistance (Judgment)",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" }],
+                "children": [{ "uuid": ".Item.IUprlRMRtpfLMhWq" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx" }
+            },
+            "sort": 2100000,
+            "_id": "vo7Cp1zfvTq5eyNy",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31"
+            },
+            "name": "Smiting",
+            "system": {
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" }],
+                "children": [{ "uuid": ".Item.rBgiTPpin7Q3FOuk" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
+            },
+            "sort": 2200000,
+            "_id": "iXPJHsjkAbwoUTy9",
             "folder": null
           },
           {
@@ -1096,7 +1020,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" } },
             "sort": 0,
-            "_id": "NzquyZ910fvNxjJW",
+            "_id": "b6FlAvbKrAyb8ckw",
             "folder": null
           },
           {
@@ -1111,7 +1035,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" } },
             "sort": 100000,
-            "_id": "RpCvUhG4hquGhVRV",
+            "_id": "kzM0EtJ8mcHHFZmK",
             "folder": null
           },
           {
@@ -1141,7 +1065,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" } },
             "sort": 200000,
-            "_id": "JFfMUkHAc45nM2e8",
+            "_id": "JfHBGMcz1KBF4dIZ",
             "folder": null
           },
           {
@@ -1171,7 +1095,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" } },
             "sort": 300000,
-            "_id": "iKXez9KAtESgTLpX",
+            "_id": "kYviksW6Lx3dm3DI",
             "folder": null
           },
           {
@@ -1201,7 +1125,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" } },
             "sort": 400000,
-            "_id": "DnlW5ZTcqHApLS8t",
+            "_id": "ggdNnJX9uCr3rcqw",
             "folder": null
           },
           {
@@ -1231,7 +1155,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" } },
             "sort": 500000,
-            "_id": "iSk8eDl203L1pO4r",
+            "_id": "3BBquBXOwLooXmhJ",
             "folder": null
           },
           {
@@ -1248,7 +1172,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" } },
             "sort": 600000,
-            "_id": "NZ9mpWKVq1wbi3vc",
+            "_id": "fuYFnflOdj4yvnWO",
             "folder": null
           },
           {
@@ -1265,7 +1189,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" } },
             "sort": 700000,
-            "_id": "t87K2MEQ3mJaWIsF",
+            "_id": "IUprlRMRtpfLMhWq",
             "folder": null
           },
           {
@@ -1280,19 +1204,27 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" } },
             "sort": 800000,
-            "_id": "cdGv9IjQKyMGmYJ1",
+            "_id": "rBgiTPpin7Q3FOuk",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi"
             },
-            "name": "Smiting",
+            "name": "Piercing",
             "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
               "associations": { "classes": ["Inquisitor"] },
               "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" }],
-                "children": [{ "uuid": ".Item.cdGv9IjQKyMGmYJ1" }]
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" }],
+                "children": [{ "uuid": ".Item.kYviksW6Lx3dm3DI" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -1303,10 +1235,78 @@
             "type": "feat",
             "effects": [],
             "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi" }
             },
-            "sort": 2200000,
-            "_id": "31GSI6ERbRjU0opc",
+            "sort": 1700000,
+            "_id": "qnFd0sLZuLUvDPIg",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L"
+            },
+            "name": "Destruction",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" }],
+                "children": [{ "uuid": ".Item.b6FlAvbKrAyb8ckw" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L" }
+            },
+            "sort": 1400000,
+            "_id": "E2Rk1V5O6guB0UbQ",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca"
+            },
+            "name": "Protection",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" }],
+                "children": [{ "uuid": ".Item.ggdNnJX9uCr3rcqw" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca" }
+            },
+            "sort": 1800000,
+            "_id": "qNmcgdgXuux7cGjS",
             "folder": null
           },
           {
@@ -1330,7 +1330,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "TEgfNuZCsyg31yTO",
+            "_id": "Dpu0bdm8VAkBoDPs",
             "sort": 0
           },
           {
@@ -1354,7 +1354,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "YUyWadL0x2PgTZIW",
+            "_id": "QI7r7hdIupNuPSJN",
             "sort": 0
           },
           {
@@ -1378,7 +1378,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "Zj6m7Yas0pw8RidO",
+            "_id": "394NkTPNcrgFxpz3",
             "sort": 0
           },
           {
@@ -1402,7 +1402,42 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "PIF9CuDp7IIbk2GV",
+            "_id": "itTFbag634a9swoS",
+            "sort": 0
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.5TzaS38RPAx1oj9p"
+            },
+            "folder": "33jGfHlDL34jvwnX",
+            "name": "Breastplate",
+            "system": {
+              "armor": {
+                "acp": 4,
+                "dex": 3,
+                "material": { "base": { "value": "steel" }, "addon": [] },
+                "value": 6,
+                "enh": 1,
+                "alignments": {}
+              },
+              "baseTypes": ["Breastplate"],
+              "equipmentSubtype": "mediumArmor",
+              "equipped": true,
+              "hardness": 10,
+              "hp": { "base": 30 },
+              "price": { "base": 200, "unit": "gp" },
+              "quantity": 1,
+              "slot": "armor",
+              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
+              "spellFailure": 25,
+              "subType": "armor",
+              "weight": { "value": 30 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "HadSH9YPOxyr5dSf",
             "sort": 0
           },
           {
@@ -1451,7 +1486,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "3I45hA4brtSJFlY7",
+            "_id": "aqPPcCbADX3zcb9V",
             "sort": 0
           },
           {
@@ -1495,42 +1530,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "AdOv8U9scMC45nsj",
-            "sort": 0
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.armors-and-shields.Item.5TzaS38RPAx1oj9p"
-            },
-            "folder": "33jGfHlDL34jvwnX",
-            "name": "Breastplate",
-            "system": {
-              "armor": {
-                "acp": 4,
-                "dex": 3,
-                "material": { "base": { "value": "steel" }, "addon": [] },
-                "value": 6,
-                "enh": 1,
-                "alignments": {}
-              },
-              "baseTypes": ["Breastplate"],
-              "equipmentSubtype": "mediumArmor",
-              "equipped": true,
-              "hardness": 10,
-              "hp": { "base": 30 },
-              "price": { "base": 200, "unit": "gp" },
-              "quantity": 1,
-              "slot": "armor",
-              "sources": [{ "id": "PZO1110", "pages": "150, 151" }],
-              "spellFailure": 25,
-              "subType": "armor",
-              "weight": { "value": 30 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "zOKkxk5QipFNvj5U",
+            "_id": "pbigZfva19cHqeMR",
             "sort": 0
           }
         ],
@@ -1592,7 +1592,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": 2,
+          "senseMotive": 7,
           "perform": -1,
           "bluff": -1
         }
@@ -1604,7 +1604,7 @@
         "name": "human-inquisitor-6 [judgments]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "q1644cDTpT9A1eUi",
+        "_id": "5MJGhHuIXA9HeFMc",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -1647,7 +1647,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "vnHYEh78bfmh6lSy",
+            "_id": "vy2XeLLX3Z6QpNmb",
             "folder": null,
             "sort": 0
           },
@@ -1668,7 +1668,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jU9SzFCweNV3nOow",
+            "_id": "ivpPIbt1SXDpHC7A",
             "folder": null,
             "sort": 0
           },
@@ -1690,7 +1690,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "MgtuBsnDrd2ffFA7",
+            "_id": "huS84Sd3EUXYc1P4",
             "folder": null,
             "sort": 0
           },
@@ -1711,7 +1711,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "AKKnmt08GsTQPgJk",
+            "_id": "WD6rGJLF3NZykONd",
             "folder": null,
             "sort": 0
           },
@@ -1732,7 +1732,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "kOLXBLEnBEKD42Mt",
+            "_id": "hBnx1qC68WXLHbtY",
             "folder": null,
             "sort": 0
           },
@@ -1753,7 +1753,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "g5ULZi7mH4UXaOkR",
+            "_id": "XEw1Y8OnuQiPWXWq",
             "folder": null,
             "sort": 0
           },
@@ -1794,7 +1794,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "qSv9zekfguTQSssi",
+            "_id": "QXTzWv7N2hwtbvzz",
             "sort": 0
           },
           {
@@ -1891,25 +1891,25 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "zcLssP8PqVSNqIIB": 1,
-                    "Fuxp98slhQvGNPBH": 1,
-                    "NgPN1NWg19cM0r19": 1,
-                    "UF8e5J53f2hsPABT": 1,
-                    "AB2oFpo6N37Xqwi3": 2,
-                    "N3PryRwAM6OC9ph0": 2,
-                    "jDv1tl9AKvizcWMA": 2,
-                    "x4DUpoOYKWRsimFc": 1,
-                    "NBc6maT8s3fkbWa8": 3,
-                    "zWQnqo2lAI82JUL7": 5,
-                    "7XcQA4tLwtvn6fHC": 5,
-                    "PfNgOc3lGgLIQqX5": 5,
-                    "zad4jkRTwO218Fag": 3,
-                    "vfpxGLPzRFR6mwWq": 1
+                    "SHdqFPiHwqje6CZf": 1,
+                    "yJXfWZNoGFff1VCR": 1,
+                    "CBT1BvnOm2ioPO4q": 1,
+                    "mYaPgu57qMPSZY3s": 1,
+                    "kBRewAYeQw6Tm46h": 1,
+                    "dZECoqMZqEqpdhfj": 1,
+                    "26WmrSzStzF3nKHL": 2,
+                    "IzG7gSeDLEuIMxnV": 2,
+                    "M6QSVmlWlezahoaG": 2,
+                    "DltHJs33wsn4GMbK": 3,
+                    "AG9jcMpVLiRft0bL": 3,
+                    "pBH9Sopkj7Jz2HKZ": 5,
+                    "NStD3AwogYOpapRs": 5,
+                    "gcJQwSUdeAgjX5fC": 5
                   }
                 }
               }
             },
-            "_id": "IfdFFjVKiSLmex8p",
+            "_id": "bgP34K0KXNsOtRTr",
             "sort": 0
           },
           {
@@ -1924,7 +1924,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -1945,12 +1945,31 @@
               },
               "restrictions": []
             },
-            "_id": "Tv3EU2lRA2EIjyNY",
+            "_id": "zIwHtjF0yUO1yUkO",
             "effects": [],
             "folder": null,
             "sort": 0,
             "flags": {},
             "_stats": { "compendiumSource": null }
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.dMtxCqoMLtD9nEjU"
+            },
+            "name": "Domain (INQ)",
+            "system": {
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "38" }],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 100000,
+            "_id": "SHdqFPiHwqje6CZf",
+            "folder": null
           },
           {
             "_stats": {
@@ -1984,15 +2003,15 @@
                   { "uuid": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
                 ],
                 "children": [
-                  { "uuid": ".Item.l9zuS2SDX0jKqtwf" },
-                  { "uuid": ".Item.nF3rqwMbqtnsZwRK" },
-                  { "uuid": ".Item.Cke22kKpJC86Gjn7" },
-                  { "uuid": ".Item.OzbrovpAFeb8pIsa" },
-                  { "uuid": ".Item.2Prv8tD3njrrB25p" },
-                  { "uuid": ".Item.nC3nUpZVw9Frge3n" },
-                  { "uuid": ".Item.ndaPTcVziJKMPSRe" },
-                  { "uuid": ".Item.ACOOOrzc5up1gegN" },
-                  { "uuid": ".Item.4AoOJ4qPPXSpqKH5" }
+                  { "uuid": ".Item.ZQAcdZjZIityScvv" },
+                  { "uuid": ".Item.DyRkhSKfqRatmzfZ" },
+                  { "uuid": ".Item.2WhaV0pJn9sdspNS" },
+                  { "uuid": ".Item.jLowMqduhjJxNG8r" },
+                  { "uuid": ".Item.VcL9CV89bM3qwVlv" },
+                  { "uuid": ".Item.hJy1UbKuw9drOCS1" },
+                  { "uuid": ".Item.noUX8wVjSXzJobwa" },
+                  { "uuid": ".Item.yFRFP1FPAjCDaCi9" },
+                  { "uuid": ".Item.sow6j0nYA3xb6sWa" }
                 ]
               },
               "sources": [{ "id": "PZO1115", "pages": "38" }],
@@ -2006,7 +2025,27 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "zcLssP8PqVSNqIIB",
+            "_id": "yJXfWZNoGFff1VCR",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.9Y9dpXEcjXGtH6Pe"
+            },
+            "name": "Monster Lore",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "40" }],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "CBT1BvnOm2ioPO4q",
             "folder": null
           },
           {
@@ -2040,7 +2079,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "Fuxp98slhQvGNPBH",
+            "_id": "mYaPgu57qMPSZY3s",
             "folder": null
           },
           {
@@ -2065,7 +2104,7 @@
             "effects": [],
             "flags": {},
             "sort": 500000,
-            "_id": "NgPN1NWg19cM0r19",
+            "_id": "kBRewAYeQw6Tm46h",
             "folder": null
           },
           {
@@ -2084,7 +2123,7 @@
             "effects": [],
             "flags": {},
             "sort": 600000,
-            "_id": "UF8e5J53f2hsPABT",
+            "_id": "dZECoqMZqEqpdhfj",
             "folder": null
           },
           {
@@ -2117,7 +2156,7 @@
             "effects": [],
             "flags": {},
             "sort": 700000,
-            "_id": "AB2oFpo6N37Xqwi3",
+            "_id": "26WmrSzStzF3nKHL",
             "folder": null
           },
           {
@@ -2145,7 +2184,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "N3PryRwAM6OC9ph0",
+            "_id": "IzG7gSeDLEuIMxnV",
             "folder": null
           },
           {
@@ -2176,14 +2215,14 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "jDv1tl9AKvizcWMA",
+            "_id": "M6QSVmlWlezahoaG",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.9Y9dpXEcjXGtH6Pe"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.10EysX8x5hvz48lr"
             },
-            "name": "Monster Lore",
+            "name": "Solo Tactics",
             "system": {
               "abilityType": "ex",
               "associations": { "classes": ["Inquisitor"] },
@@ -2195,8 +2234,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 300000,
-            "_id": "x4DUpoOYKWRsimFc",
+            "sort": 1000000,
+            "_id": "DltHJs33wsn4GMbK",
             "folder": null
           },
           {
@@ -2223,7 +2262,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "NBc6maT8s3fkbWa8",
+            "_id": "AG9jcMpVLiRft0bL",
             "folder": null
           },
           {
@@ -2261,7 +2300,40 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "zWQnqo2lAI82JUL7",
+            "_id": "pBH9Sopkj7Jz2HKZ",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.S9lYCsz7oA7v3GzR"
+            },
+            "name": "Discern Lies",
+            "system": {
+              "abilityType": "sp",
+              "actions": {
+                "kpptt507ttb5fcjd": {
+                  "_id": "kpptt507ttb5fcjd",
+                  "activation": { "type": "immediate", "unchained": { "type": "reaction" } },
+                  "duration": { "units": "round", "value": "1" },
+                  "name": "Use",
+                  "range": { "units": "personal" },
+                  "sort": 0,
+                  "target": { "value": "self" }
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "41" }],
+              "subType": "classFeat",
+              "tag": "discernLies",
+              "uses": { "maxFormula": "@class.unlevel", "per": "day" },
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 1400000,
+            "_id": "NStD3AwogYOpapRs",
             "folder": null
           },
           {
@@ -2294,79 +2366,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "7XcQA4tLwtvn6fHC",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.S9lYCsz7oA7v3GzR"
-            },
-            "name": "Discern Lies",
-            "system": {
-              "abilityType": "sp",
-              "actions": {
-                "kpptt507ttb5fcjd": {
-                  "_id": "kpptt507ttb5fcjd",
-                  "activation": { "type": "swift", "unchained": { "type": "action" } },
-                  "duration": { "units": "round", "value": "1" },
-                  "name": "Use",
-                  "range": { "units": "personal" },
-                  "sort": 0,
-                  "target": { "value": "self" }
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "41" }],
-              "subType": "classFeat",
-              "tag": "discernLies",
-              "uses": { "maxFormula": "@class.unlevel", "per": "day" },
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 1400000,
-            "_id": "PfNgOc3lGgLIQqX5",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.10EysX8x5hvz48lr"
-            },
-            "name": "Solo Tactics",
-            "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "40" }],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 1000000,
-            "_id": "zad4jkRTwO218Fag",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.dMtxCqoMLtD9nEjU"
-            },
-            "name": "Domain (INQ)",
-            "system": {
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "38" }],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 100000,
-            "_id": "vfpxGLPzRFR6mwWq",
+            "_id": "gcJQwSUdeAgjX5fC",
             "folder": null
           },
           {
@@ -2386,7 +2386,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" }],
-                "children": [{ "uuid": ".Item.fecbPR5b841VVzx7" }]
+                "children": [{ "uuid": ".Item.VfH9bEyTR6P4IlQJ" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -2400,143 +2400,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L" }
             },
             "sort": 1400000,
-            "_id": "l9zuS2SDX0jKqtwf",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt"
-            },
-            "name": "Justice",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" }],
-                "children": [{ "uuid": ".Item.OU9Hay43PfqthDI3" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt" }
-            },
-            "sort": 1600000,
-            "_id": "nF3rqwMbqtnsZwRK",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi"
-            },
-            "name": "Piercing",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" }],
-                "children": [{ "uuid": ".Item.De0IbIedK13FCxAs" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi" }
-            },
-            "sort": 1700000,
-            "_id": "Cke22kKpJC86Gjn7",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca"
-            },
-            "name": "Protection",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" }],
-                "children": [{ "uuid": ".Item.GQbKQxHfyCuiiejI" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca" }
-            },
-            "sort": 1800000,
-            "_id": "OzbrovpAFeb8pIsa",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM"
-            },
-            "name": "Purity",
-            "system": {
-              "actions": {
-                "L2HwkwRFl0rDBq9I": {
-                  "_id": "L2HwkwRFl0rDBq9I",
-                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
-                  "name": "Use",
-                  "sort": 0
-                }
-              },
-              "associations": { "classes": ["Inquisitor"] },
-              "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" }],
-                "children": [{ "uuid": ".Item.JTu9Rtz0Wzs3DqfP" }]
-              },
-              "sources": [{ "id": "PZO1115", "pages": "39" }],
-              "subType": "classFeat",
-              "tags": ["Judgement"],
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM" }
-            },
-            "sort": 1900000,
-            "_id": "2Prv8tD3njrrB25p",
+            "_id": "ZQAcdZjZIityScvv",
             "folder": null
           },
           {
@@ -2556,7 +2420,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" }],
-                "children": [{ "uuid": ".Item.PSspoIZf9ALhxMMY" }]
+                "children": [{ "uuid": ".Item.Y2U3rZTKG37yvdKJ" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -2570,7 +2434,109 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.b7fTc7fndOIx7jbI" }
             },
             "sort": 1500000,
-            "_id": "nC3nUpZVw9Frge3n",
+            "_id": "DyRkhSKfqRatmzfZ",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca"
+            },
+            "name": "Protection",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" }],
+                "children": [{ "uuid": ".Item.YZJksGCwLpFiKxRR" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca" }
+            },
+            "sort": 1800000,
+            "_id": "2WhaV0pJn9sdspNS",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM"
+            },
+            "name": "Purity",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" }],
+                "children": [{ "uuid": ".Item.DfkYBD97XMHcdnoR" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM" }
+            },
+            "sort": 1900000,
+            "_id": "jLowMqduhjJxNG8r",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7"
+            },
+            "name": "Resiliency (Judgment)",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" }],
+                "children": [{ "uuid": ".Item.g3XPi8gZ4Y1VCNWn" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7" }
+            },
+            "sort": 2000000,
+            "_id": "VcL9CV89bM3qwVlv",
             "folder": null
           },
           {
@@ -2590,7 +2556,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" }],
-                "children": [{ "uuid": ".Item.4zRUKU3WksHbp4PK" }]
+                "children": [{ "uuid": ".Item.2Tq6oKjqp1zN2I1c" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -2604,7 +2570,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx" }
             },
             "sort": 2100000,
-            "_id": "ndaPTcVziJKMPSRe",
+            "_id": "hJy1UbKuw9drOCS1",
             "folder": null
           },
           {
@@ -2616,7 +2582,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" }],
-                "children": [{ "uuid": ".Item.YxR2QmX590TioSoX" }]
+                "children": [{ "uuid": ".Item.oE56A8G3P4uSBdqO" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -2630,7 +2596,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
             },
             "sort": 2200000,
-            "_id": "ACOOOrzc5up1gegN",
+            "_id": "noUX8wVjSXzJobwa",
             "folder": null
           },
           {
@@ -2654,7 +2620,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" } },
             "sort": 0,
-            "_id": "fecbPR5b841VVzx7",
+            "_id": "VfH9bEyTR6P4IlQJ",
             "folder": null
           },
           {
@@ -2669,7 +2635,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" } },
             "sort": 100000,
-            "_id": "PSspoIZf9ALhxMMY",
+            "_id": "Y2U3rZTKG37yvdKJ",
             "folder": null
           },
           {
@@ -2699,7 +2665,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" } },
             "sort": 200000,
-            "_id": "OU9Hay43PfqthDI3",
+            "_id": "Ynk2wTtBkeBBeT9m",
             "folder": null
           },
           {
@@ -2729,7 +2695,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" } },
             "sort": 300000,
-            "_id": "De0IbIedK13FCxAs",
+            "_id": "Lqo00Q1Tpd6p6o5Y",
             "folder": null
           },
           {
@@ -2759,7 +2725,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" } },
             "sort": 400000,
-            "_id": "GQbKQxHfyCuiiejI",
+            "_id": "YZJksGCwLpFiKxRR",
             "folder": null
           },
           {
@@ -2789,7 +2755,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" } },
             "sort": 500000,
-            "_id": "JTu9Rtz0Wzs3DqfP",
+            "_id": "DfkYBD97XMHcdnoR",
             "folder": null
           },
           {
@@ -2806,7 +2772,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" } },
             "sort": 600000,
-            "_id": "Jbf3jcnrgsdq9N4w",
+            "_id": "g3XPi8gZ4Y1VCNWn",
             "folder": null
           },
           {
@@ -2823,7 +2789,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" } },
             "sort": 700000,
-            "_id": "4zRUKU3WksHbp4PK",
+            "_id": "2Tq6oKjqp1zN2I1c",
             "folder": null
           },
           {
@@ -2838,14 +2804,14 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" } },
             "sort": 800000,
-            "_id": "YxR2QmX590TioSoX",
+            "_id": "oE56A8G3P4uSBdqO",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt"
             },
-            "name": "Resiliency (Judgment)",
+            "name": "Justice",
             "system": {
               "actions": {
                 "L2HwkwRFl0rDBq9I": {
@@ -2857,8 +2823,8 @@
               },
               "associations": { "classes": ["Inquisitor"] },
               "links": {
-                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" }],
-                "children": [{ "uuid": ".Item.Jbf3jcnrgsdq9N4w" }]
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" }],
+                "children": [{ "uuid": ".Item.Ynk2wTtBkeBBeT9m" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -2869,10 +2835,44 @@
             "type": "feat",
             "effects": [],
             "flags": {
-              "pf1": { "source": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7" }
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt" }
             },
-            "sort": 2000000,
-            "_id": "4AoOJ4qPPXSpqKH5",
+            "sort": 1600000,
+            "_id": "yFRFP1FPAjCDaCi9",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi"
+            },
+            "name": "Piercing",
+            "system": {
+              "actions": {
+                "L2HwkwRFl0rDBq9I": {
+                  "_id": "L2HwkwRFl0rDBq9I",
+                  "activation": { "type": "nonaction", "unchained": { "type": "nonaction" } },
+                  "name": "Use",
+                  "sort": 0
+                }
+              },
+              "associations": { "classes": ["Inquisitor"] },
+              "links": {
+                "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" }],
+                "children": [{ "uuid": ".Item.Lqo00Q1Tpd6p6o5Y" }]
+              },
+              "sources": [{ "id": "PZO1115", "pages": "39" }],
+              "subType": "classFeat",
+              "tags": ["Judgement"],
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {
+              "pf1": { "source": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi" }
+            },
+            "sort": 1700000,
+            "_id": "sow6j0nYA3xb6sWa",
             "folder": null
           },
           {
@@ -2896,31 +2896,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "yNuR2pu3jnj7gXFX",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
-            "name": "Great Fortitude",
-            "system": {
-              "changes": {
-                "0rubibb4": {
-                  "_id": "0rubibb4",
-                  "formula": "2",
-                  "target": "fort",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
-              "subType": "feat",
-              "tags": ["General", "Saving Throw", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "cC1bAtdRHyZi6MGk",
+            "_id": "NSFfP8E5cUehntPE",
             "sort": 0
           },
           {
@@ -2944,7 +2920,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "1QNdC5IIkP76oraw",
+            "_id": "WP1zGYNZl5t54VFV",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.fVRnBIHR4Jq6btvm" },
+            "name": "Great Fortitude",
+            "system": {
+              "changes": {
+                "0rubibb4": {
+                  "_id": "0rubibb4",
+                  "formula": "2",
+                  "target": "fort",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "115, 124" }],
+              "subType": "feat",
+              "tags": ["General", "Saving Throw", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "sRKREIMFH6MBJ1CK",
             "sort": 0
           },
           {
@@ -2968,7 +2968,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "u0GYfMgWd4AgckOU",
+            "_id": "RsrINv5bh3eZdKPj",
             "sort": 0
           },
           {
@@ -3003,7 +3003,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "cuxwz9191i5lWsV3",
+            "_id": "qxgl6z1B0NVqYrw0",
             "sort": 0
           },
           {
@@ -3052,7 +3052,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "BWuGWiZM9vfGlLsH",
+            "_id": "jvNN9hc79bRfqqfh",
             "sort": 0
           },
           {
@@ -3096,7 +3096,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "FIsyyckCXL9MRbaR",
+            "_id": "T5hZsrVe3Nod9w04",
             "sort": 0
           },
           {
@@ -3127,7 +3127,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "9F6aPzMQzPaXAPK3",
+            "_id": "oV5zpCREpBgbNFop",
             "sort": 0
           },
           {
@@ -3152,7 +3152,7 @@
             "type": "buff",
             "effects": [],
             "flags": {},
-            "_id": "0WtZYaTNgVFTwWlE",
+            "_id": "hGcP3IbNSrR3jkgH",
             "sort": 0
           }
         ],
@@ -3214,7 +3214,7 @@
           "craft": 0,
           "disguise": -1,
           "diplomacy": -1,
-          "senseMotive": 2,
+          "senseMotive": 7,
           "perform": -1,
           "bluff": -1
         }
@@ -3226,7 +3226,7 @@
         "name": "human-inquisitor-6 [conditions]",
         "type": "character",
         "folder": "GuYuyoqdabfe4xZV",
-        "_id": "PM69zDoL6pXBTIQG",
+        "_id": "6O9vNfjoXmOJlNc2",
         "system": {
           "abilities": {
             "str": { "value": 14 },
@@ -3269,7 +3269,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "Hz47yf0bmpVaIRAw",
+            "_id": "9mKYE5YDU05dDlLS",
             "folder": null,
             "sort": 0
           },
@@ -3290,7 +3290,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "0AVjMK6rElsccqLs",
+            "_id": "pGulpJcmxhm7RhaQ",
             "folder": null,
             "sort": 0
           },
@@ -3312,7 +3312,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "gMpgSpfGJiNeU5yu",
+            "_id": "2b22Td9B4XEKBQRi",
             "folder": null,
             "sort": 0
           },
@@ -3333,7 +3333,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "jb4SvJfACjLtvABk",
+            "_id": "9Tb89DPJQHrSsUhN",
             "folder": null,
             "sort": 0
           },
@@ -3354,7 +3354,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "NWv97FzAwuLSOXTV",
+            "_id": "ULNVUT44v8mHAzCY",
             "folder": null,
             "sort": 0
           },
@@ -3375,7 +3375,7 @@
             "type": "skill",
             "effects": [],
             "flags": {},
-            "_id": "7aHTCe3NUTV3n30h",
+            "_id": "acjQ6r36PAm2gydB",
             "folder": null,
             "sort": 0
           },
@@ -3416,7 +3416,7 @@
             "type": "race",
             "effects": [],
             "flags": {},
-            "_id": "YFavm0T4ldPHLW9C",
+            "_id": "E14Tq2AZh2fHp2Bl",
             "sort": 0
           },
           {
@@ -3513,25 +3513,25 @@
               "pf1": {
                 "links": {
                   "classAssociations": {
-                    "1HPI85lVjt3BIchI": 1,
-                    "fwIWX5o8jnBqhC28": 1,
-                    "41qK49CN3bWDvRVX": 1,
-                    "haF74V6xu3UNIjvx": 1,
-                    "eqKupFpoFIXKJ0SI": 1,
-                    "iKYS0TY6iWYT4O2e": 1,
-                    "YYueN7mPs1uA4xrM": 2,
-                    "WJHsoLbzJXN0DTAw": 2,
-                    "7JTmcA65FE9zDb8g": 2,
-                    "qAmEhpDnCN4OBUfr": 3,
-                    "wpZzIqYr7shU7Zfh": 3,
-                    "GRPqom7yrfkzhJbf": 5,
-                    "b2JX2sBoz7fiStPQ": 5,
-                    "h2wJbKbcwR2Bdc69": 5
+                    "tMsVCtoZnzCxJ33q": 1,
+                    "hGIeVeOJdJnKBNvk": 1,
+                    "NF8qxF7Hvh76XFfT": 1,
+                    "FSgfFi60vAe0y4Jy": 1,
+                    "oDry3gyagWT4YCMB": 2,
+                    "GNsWdqEsDV8ifQMo": 2,
+                    "SwvpJfPIsP5b2K8Q": 3,
+                    "YiGUe9G4GbxlSABN": 3,
+                    "6lGCAB2GiTTdDuFR": 5,
+                    "w3AfpzNmSvLqcMcF": 5,
+                    "KbpCE3NWDTO5lHv6": 5,
+                    "y4SLt4rVpBS2lF80": 1,
+                    "oBvZt6MfNAT8ypWY": 2,
+                    "zUN95u5hQR13m95U": 1
                   }
                 }
               }
             },
-            "_id": "bwfLbx5oueQo5bDV",
+            "_id": "gxmE0iix51VRl17Z",
             "sort": 0
           },
           {
@@ -3546,7 +3546,7 @@
               "ability": "wis",
               "asf": { "enabled": false },
               "cantrips": { "enabled": true },
-              "slots": { "domain": { "formula": 0 }, "auto": true, "ability": { "auto": true } },
+              "slots": { "domain": { "value": 0 }, "auto": true, "ability": { "auto": true } },
               "cl": { "formula": "" },
               "casts": {},
               "preparation": {},
@@ -3567,7 +3567,7 @@
               },
               "restrictions": []
             },
-            "_id": "Cpo7wfjFYjBlCcHe",
+            "_id": "JaZyxjdD1WPsRhuE",
             "effects": [],
             "folder": null,
             "sort": 0,
@@ -3590,7 +3590,7 @@
             "effects": [],
             "flags": {},
             "sort": 100000,
-            "_id": "1HPI85lVjt3BIchI",
+            "_id": "tMsVCtoZnzCxJ33q",
             "folder": null
           },
           {
@@ -3625,15 +3625,15 @@
                   { "uuid": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
                 ],
                 "children": [
-                  { "uuid": ".Item.wpOILs6pcnOOgjOX" },
-                  { "uuid": ".Item.56YLCTN7GbkzMeEY" },
-                  { "uuid": ".Item.qkQshJEkGE8io4Dx" },
-                  { "uuid": ".Item.VI42ppIRcc0ZuPjs" },
-                  { "uuid": ".Item.hQC0TsOS0kXMnLcV" },
-                  { "uuid": ".Item.GKtJ4bSFgZaBnVzP" },
-                  { "uuid": ".Item.wr2aqmkCj8XtDsd9" },
-                  { "uuid": ".Item.GWa9hE8IQahZO99g" },
-                  { "uuid": ".Item.7JwSr6WlDDVg8ghh" }
+                  { "uuid": ".Item.EBAiO1OJyruH4moq" },
+                  { "uuid": ".Item.3fVig1vNTQDrzoAz" },
+                  { "uuid": ".Item.EohELsVbHSgHfAiQ" },
+                  { "uuid": ".Item.da4iCKOPzgDgYSPD" },
+                  { "uuid": ".Item.WXQZDDeFQksY3yZS" },
+                  { "uuid": ".Item.LVNCiabciTrRPBBZ" },
+                  { "uuid": ".Item.9v4HIV4BDxuV6NUG" },
+                  { "uuid": ".Item.THecj1uCw3tHnR6Z" },
+                  { "uuid": ".Item.EYwthfO4LuRsVKvv" }
                 ]
               },
               "sources": [{ "id": "PZO1115", "pages": "38" }],
@@ -3647,18 +3647,23 @@
             "effects": [],
             "flags": {},
             "sort": 200000,
-            "_id": "fwIWX5o8jnBqhC28",
+            "_id": "hGIeVeOJdJnKBNvk",
             "folder": null
           },
           {
             "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.9Y9dpXEcjXGtH6Pe"
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk"
             },
-            "name": "Monster Lore",
+            "name": "Orisons",
             "system": {
-              "abilityType": "ex",
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "40" }],
+              "associations": {
+                "classes": ["Cleric", "Druid", "Inquisitor", "Oracle", "Shaman", "Warpriest"]
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "38, 48" },
+                { "id": "PZO1115", "pages": "38, 42" },
+                { "id": "PZO1129", "pages": "35, 60" }
+              ],
               "subType": "classFeat",
               "class": "inquisitor",
               "alignments": {}
@@ -3666,8 +3671,8 @@
             "type": "feat",
             "effects": [],
             "flags": {},
-            "sort": 300000,
-            "_id": "41qK49CN3bWDvRVX",
+            "sort": 500000,
+            "_id": "NF8qxF7Hvh76XFfT",
             "folder": null
           },
           {
@@ -3701,84 +3706,7 @@
             "effects": [],
             "flags": {},
             "sort": 400000,
-            "_id": "haF74V6xu3UNIjvx",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk"
-            },
-            "name": "Orisons",
-            "system": {
-              "associations": {
-                "classes": ["Cleric", "Druid", "Inquisitor", "Oracle", "Shaman", "Warpriest"]
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "38, 48" },
-                { "id": "PZO1115", "pages": "38, 42" },
-                { "id": "PZO1129", "pages": "35, 60" }
-              ],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 500000,
-            "_id": "eqKupFpoFIXKJ0SI",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.HnrnO6l02MdT9lf5"
-            },
-            "name": "Inquisitor Spells",
-            "system": {
-              "associations": { "classes": ["Inquisitor"] },
-              "sources": [{ "id": "PZO1115", "pages": "38" }],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 600000,
-            "_id": "iKYS0TY6iWYT4O2e",
-            "folder": null
-          },
-          {
-            "_stats": {
-              "compendiumSource": "Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX"
-            },
-            "name": "Track",
-            "system": {
-              "abilityType": "ex",
-              "associations": {
-                "classes": ["Hunter", "Inquisitor", "Ranger", "Shifter", "Slayer"]
-              },
-              "contextNotes": {
-                "Qw42GVgB5ETwjSiM": {
-                  "target": "skill.survival",
-                  "text": "+[[max(1, floor(@class.unlevel / 2))]] to follow tracks"
-                }
-              },
-              "sources": [
-                { "id": "PZO1110", "pages": "64" },
-                { "id": "PZO1115", "pages": "40" },
-                { "id": "PZO1129", "pages": "28, 53" },
-                { "id": "PZO1140", "pages": "27" }
-              ],
-              "subType": "classFeat",
-              "class": "inquisitor",
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "flags": {},
-            "sort": 700000,
-            "_id": "YYueN7mPs1uA4xrM",
+            "_id": "FSgfFi60vAe0y4Jy",
             "folder": null
           },
           {
@@ -3806,7 +3734,7 @@
             "effects": [],
             "flags": {},
             "sort": 800000,
-            "_id": "WJHsoLbzJXN0DTAw",
+            "_id": "oDry3gyagWT4YCMB",
             "folder": null
           },
           {
@@ -3837,7 +3765,7 @@
             "effects": [],
             "flags": {},
             "sort": 900000,
-            "_id": "7JTmcA65FE9zDb8g",
+            "_id": "GNsWdqEsDV8ifQMo",
             "folder": null
           },
           {
@@ -3857,7 +3785,7 @@
             "effects": [],
             "flags": {},
             "sort": 1000000,
-            "_id": "qAmEhpDnCN4OBUfr",
+            "_id": "SwvpJfPIsP5b2K8Q",
             "folder": null
           },
           {
@@ -3884,7 +3812,7 @@
             "effects": [],
             "flags": {},
             "sort": 1100000,
-            "_id": "wpZzIqYr7shU7Zfh",
+            "_id": "YiGUe9G4GbxlSABN",
             "folder": null
           },
           {
@@ -3922,7 +3850,7 @@
             "effects": [],
             "flags": {},
             "sort": 1200000,
-            "_id": "GRPqom7yrfkzhJbf",
+            "_id": "6lGCAB2GiTTdDuFR",
             "folder": null
           },
           {
@@ -3955,7 +3883,7 @@
             "effects": [],
             "flags": {},
             "sort": 1300000,
-            "_id": "b2JX2sBoz7fiStPQ",
+            "_id": "w3AfpzNmSvLqcMcF",
             "folder": null
           },
           {
@@ -3968,7 +3896,7 @@
               "actions": {
                 "kpptt507ttb5fcjd": {
                   "_id": "kpptt507ttb5fcjd",
-                  "activation": { "type": "swift", "unchained": { "type": "action" } },
+                  "activation": { "type": "immediate", "unchained": { "type": "reaction" } },
                   "duration": { "units": "round", "value": "1" },
                   "name": "Use",
                   "range": { "units": "personal" },
@@ -3988,7 +3916,79 @@
             "effects": [],
             "flags": {},
             "sort": 1400000,
-            "_id": "h2wJbKbcwR2Bdc69",
+            "_id": "KbpCE3NWDTO5lHv6",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.HnrnO6l02MdT9lf5"
+            },
+            "name": "Inquisitor Spells",
+            "system": {
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "38" }],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 600000,
+            "_id": "y4SLt4rVpBS2lF80",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX"
+            },
+            "name": "Track",
+            "system": {
+              "abilityType": "ex",
+              "associations": {
+                "classes": ["Hunter", "Inquisitor", "Ranger", "Shifter", "Slayer"]
+              },
+              "contextNotes": {
+                "Qw42GVgB5ETwjSiM": {
+                  "target": "skill.survival",
+                  "text": "+[[max(1, floor(@class.unlevel / 2))]] to follow tracks"
+                }
+              },
+              "sources": [
+                { "id": "PZO1110", "pages": "64" },
+                { "id": "PZO1115", "pages": "40" },
+                { "id": "PZO1129", "pages": "28, 53" },
+                { "id": "PZO1140", "pages": "27" }
+              ],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 700000,
+            "_id": "oBvZt6MfNAT8ypWY",
+            "folder": null
+          },
+          {
+            "_stats": {
+              "compendiumSource": "Compendium.pf1.class-abilities.Item.9Y9dpXEcjXGtH6Pe"
+            },
+            "name": "Monster Lore",
+            "system": {
+              "abilityType": "ex",
+              "associations": { "classes": ["Inquisitor"] },
+              "sources": [{ "id": "PZO1115", "pages": "40" }],
+              "subType": "classFeat",
+              "class": "inquisitor",
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "flags": {},
+            "sort": 300000,
+            "_id": "zUN95u5hQR13m95U",
             "folder": null
           },
           {
@@ -4008,7 +4008,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" }],
-                "children": [{ "uuid": ".Item.1bqRKiKDOMi8hKtd" }]
+                "children": [{ "uuid": ".Item.NtF06lHJSoyAosTT" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4022,7 +4022,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.LaSR2WkVuqgG1C6L" }
             },
             "sort": 1400000,
-            "_id": "wpOILs6pcnOOgjOX",
+            "_id": "EBAiO1OJyruH4moq",
             "folder": null
           },
           {
@@ -4042,7 +4042,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" }],
-                "children": [{ "uuid": ".Item.flry3EUxzct2Qyr0" }]
+                "children": [{ "uuid": ".Item.Fn3sV5kGYWtdHRqg" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4056,7 +4056,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.b7fTc7fndOIx7jbI" }
             },
             "sort": 1500000,
-            "_id": "56YLCTN7GbkzMeEY",
+            "_id": "3fVig1vNTQDrzoAz",
             "folder": null
           },
           {
@@ -4076,7 +4076,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" }],
-                "children": [{ "uuid": ".Item.STYOzxcwaaCcjJY0" }]
+                "children": [{ "uuid": ".Item.Azn58OquM738xiBN" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4090,7 +4090,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.j6ZSm23YrshsdfBt" }
             },
             "sort": 1600000,
-            "_id": "qkQshJEkGE8io4Dx",
+            "_id": "EohELsVbHSgHfAiQ",
             "folder": null
           },
           {
@@ -4110,7 +4110,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" }],
-                "children": [{ "uuid": ".Item.01v1OhkmcynG2wy6" }]
+                "children": [{ "uuid": ".Item.FmkexQ0ubsxdkfUQ" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4124,7 +4124,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.Po86Ft2nHRNpNogi" }
             },
             "sort": 1700000,
-            "_id": "VI42ppIRcc0ZuPjs",
+            "_id": "da4iCKOPzgDgYSPD",
             "folder": null
           },
           {
@@ -4144,7 +4144,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" }],
-                "children": [{ "uuid": ".Item.pBXLA6FVw6Kgi6um" }]
+                "children": [{ "uuid": ".Item.qF0zd28qgrKNT1yP" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4158,7 +4158,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.APjE7Cvu9fQFYKca" }
             },
             "sort": 1800000,
-            "_id": "hQC0TsOS0kXMnLcV",
+            "_id": "WXQZDDeFQksY3yZS",
             "folder": null
           },
           {
@@ -4178,7 +4178,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" }],
-                "children": [{ "uuid": ".Item.teWuOmuBVLN1LZ9R" }]
+                "children": [{ "uuid": ".Item.ZcBPAbCGcUPygAMt" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4192,7 +4192,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.asMZBthOLKiIF4bM" }
             },
             "sort": 1900000,
-            "_id": "GKtJ4bSFgZaBnVzP",
+            "_id": "LVNCiabciTrRPBBZ",
             "folder": null
           },
           {
@@ -4212,7 +4212,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" }],
-                "children": [{ "uuid": ".Item.o2jVv6unzgc6UAZp" }]
+                "children": [{ "uuid": ".Item.tS3XEyofEi296PZm" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4226,7 +4226,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.yta6JuJRGAR0UEE7" }
             },
             "sort": 2000000,
-            "_id": "wr2aqmkCj8XtDsd9",
+            "_id": "9v4HIV4BDxuV6NUG",
             "folder": null
           },
           {
@@ -4246,7 +4246,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" }],
-                "children": [{ "uuid": ".Item.RLNrD1RajKPsFFPe" }]
+                "children": [{ "uuid": ".Item.3vaHLpqK2yAZOTlk" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4260,7 +4260,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.zkcLVRBuqCmo7EKx" }
             },
             "sort": 2100000,
-            "_id": "GWa9hE8IQahZO99g",
+            "_id": "THecj1uCw3tHnR6Z",
             "folder": null
           },
           {
@@ -4272,7 +4272,7 @@
               "associations": { "classes": ["Inquisitor"] },
               "links": {
                 "supplements": [{ "uuid": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" }],
-                "children": [{ "uuid": ".Item.p1JPbqdcswRozwIZ" }]
+                "children": [{ "uuid": ".Item.GQhNBo7lHbqaTYz7" }]
               },
               "sources": [{ "id": "PZO1115", "pages": "39" }],
               "subType": "classFeat",
@@ -4286,7 +4286,7 @@
               "pf1": { "source": "Compendium.pf1.class-abilities.Item.BNP9ZzsT0hEy2V31" }
             },
             "sort": 2200000,
-            "_id": "7JwSr6WlDDVg8ghh",
+            "_id": "EYwthfO4LuRsVKvv",
             "folder": null
           },
           {
@@ -4310,7 +4310,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.gBRAvqqjrLw4Cnhm" } },
             "sort": 0,
-            "_id": "1bqRKiKDOMi8hKtd",
+            "_id": "NtF06lHJSoyAosTT",
             "folder": null
           },
           {
@@ -4325,7 +4325,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.hzu5SyhALN2TBoAe" } },
             "sort": 100000,
-            "_id": "flry3EUxzct2Qyr0",
+            "_id": "Fn3sV5kGYWtdHRqg",
             "folder": null
           },
           {
@@ -4355,7 +4355,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.QAL8jtr7BkTSVpXK" } },
             "sort": 200000,
-            "_id": "STYOzxcwaaCcjJY0",
+            "_id": "Azn58OquM738xiBN",
             "folder": null
           },
           {
@@ -4385,7 +4385,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.yqdRqkADURTHBvVH" } },
             "sort": 300000,
-            "_id": "01v1OhkmcynG2wy6",
+            "_id": "FmkexQ0ubsxdkfUQ",
             "folder": null
           },
           {
@@ -4415,7 +4415,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.WrxSFJ9MJvFO3Mmu" } },
             "sort": 400000,
-            "_id": "pBXLA6FVw6Kgi6um",
+            "_id": "qF0zd28qgrKNT1yP",
             "folder": null
           },
           {
@@ -4445,7 +4445,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.mKqlvosmPK2iAxL4" } },
             "sort": 500000,
-            "_id": "teWuOmuBVLN1LZ9R",
+            "_id": "ZcBPAbCGcUPygAMt",
             "folder": null
           },
           {
@@ -4462,7 +4462,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.cA2R9j90XCY3mRvl" } },
             "sort": 600000,
-            "_id": "o2jVv6unzgc6UAZp",
+            "_id": "tS3XEyofEi296PZm",
             "folder": null
           },
           {
@@ -4479,7 +4479,7 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.W9TR1oh1KpDxOKr1" } },
             "sort": 700000,
-            "_id": "RLNrD1RajKPsFFPe",
+            "_id": "3vaHLpqK2yAZOTlk",
             "folder": null
           },
           {
@@ -4494,32 +4494,8 @@
             "effects": [],
             "flags": { "pf1": { "source": "Compendium.pf1.buffs.Item.kFYQF6YT5GIO5EdP" } },
             "sort": 800000,
-            "_id": "p1JPbqdcswRozwIZ",
+            "_id": "GQhNBo7lHbqaTYz7",
             "folder": null
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
-            "name": "Toughness",
-            "system": {
-              "changes": {
-                "bl5pemy2": {
-                  "_id": "bl5pemy2",
-                  "formula": "max(3, @attributes.hd.total)",
-                  "target": "mhp",
-                  "type": "untyped"
-                }
-              },
-              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
-              "subType": "feat",
-              "tags": ["General", "Defensive"],
-              "alignments": {}
-            },
-            "type": "feat",
-            "effects": [],
-            "folder": null,
-            "flags": {},
-            "_id": "xtBKNCQHhLfkQsWJ",
-            "sort": 0
           },
           {
             "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.iAbIGhm7T2OK9Brt" },
@@ -4542,7 +4518,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "n6BBD3jFLaOTmGxq",
+            "_id": "AicYq6pi57eaHGLi",
             "sort": 0
           },
           {
@@ -4566,7 +4542,7 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "gwUlj0V0SctLCDpV",
+            "_id": "DHmYIdyG8Y00n0cZ",
             "sort": 0
           },
           {
@@ -4590,7 +4566,31 @@
             "effects": [],
             "folder": null,
             "flags": {},
-            "_id": "9GLMkFK2HWqsq0JG",
+            "_id": "X9Fx2SW67i90AlAH",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq" },
+            "name": "Toughness",
+            "system": {
+              "changes": {
+                "bl5pemy2": {
+                  "_id": "bl5pemy2",
+                  "formula": "max(3, @attributes.hd.total)",
+                  "target": "mhp",
+                  "type": "untyped"
+                }
+              },
+              "sources": [{ "id": "PZO1110", "pages": "116, 135" }],
+              "subType": "feat",
+              "tags": ["General", "Defensive"],
+              "alignments": {}
+            },
+            "type": "feat",
+            "effects": [],
+            "folder": null,
+            "flags": {},
+            "_id": "IF3r7eln8yl1yt9R",
             "sort": 0
           },
           {
@@ -4625,51 +4625,7 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "NEN9qZNcY28E1GLR",
-            "sort": 0
-          },
-          {
-            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.lIPJinb2J7sEB0Ng" },
-            "folder": "LhglMTF2yolyMayX",
-            "name": "Headband of Inspired Wisdom +2",
-            "system": {
-              "armor": {
-                "material": {
-                  "base": { "value": "leather" },
-                  "normal": { "value": "leather" },
-                  "addon": []
-                },
-                "alignments": {}
-              },
-              "aura": { "school": "trs" },
-              "changes": {
-                "5rvzw2j6": { "_id": "5rvzw2j6", "formula": "2", "target": "wis", "type": "enh" }
-              },
-              "cl": 8,
-              "creation": {
-                "cost": { "unit": "gp", "value": 2000 },
-                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom}</p>"
-              },
-              "equipmentSubtype": "lightArmor",
-              "equipped": true,
-              "hp": { "base": 10 },
-              "price": { "base": 4000, "unit": "gp" },
-              "quantity": 1,
-              "resizing": true,
-              "slot": "headband",
-              "sources": [
-                { "id": "PZO1123", "pages": "250" },
-                { "id": "PZO1110", "pages": "516" }
-              ],
-              "subType": "wondrous",
-              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
-              "weight": { "value": 1 },
-              "mods": {}
-            },
-            "type": "equipment",
-            "effects": [],
-            "flags": {},
-            "_id": "ZIDKEnG3nVQkBkVP",
+            "_id": "GxdHyK4gTsp4mUsy",
             "sort": 0
           },
           {
@@ -4718,7 +4674,51 @@
             "type": "equipment",
             "effects": [],
             "flags": {},
-            "_id": "igxe9JwWlvFEkhQB",
+            "_id": "kDzYRFu57d6Jwfnx",
+            "sort": 0
+          },
+          {
+            "_stats": { "compendiumSource": "Compendium.pf1.items.Item.lIPJinb2J7sEB0Ng" },
+            "folder": "LhglMTF2yolyMayX",
+            "name": "Headband of Inspired Wisdom +2",
+            "system": {
+              "armor": {
+                "material": {
+                  "base": { "value": "leather" },
+                  "normal": { "value": "leather" },
+                  "addon": []
+                },
+                "alignments": {}
+              },
+              "aura": { "school": "trs" },
+              "changes": {
+                "5rvzw2j6": { "_id": "5rvzw2j6", "formula": "2", "target": "wis", "type": "enh" }
+              },
+              "cl": 8,
+              "creation": {
+                "cost": { "unit": "gp", "value": 2000 },
+                "description": "<p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item}, @UUID[Compendium.pf1.spells.Item.b9ggsagifzk4fwut]{owl's wisdom}</p>"
+              },
+              "equipmentSubtype": "lightArmor",
+              "equipped": true,
+              "hp": { "base": 10 },
+              "price": { "base": 4000, "unit": "gp" },
+              "quantity": 1,
+              "resizing": true,
+              "slot": "headband",
+              "sources": [
+                { "id": "PZO1123", "pages": "250" },
+                { "id": "PZO1110", "pages": "516" }
+              ],
+              "subType": "wondrous",
+              "unidentified": { "name": "Headband", "price": { "base": 0, "unit": "gp" } },
+              "weight": { "value": 1 },
+              "mods": {}
+            },
+            "type": "equipment",
+            "effects": [],
+            "flags": {},
+            "_id": "Wi6pcmoZtAHz6ww4",
             "sort": 0
           }
         ],
@@ -4728,7 +4728,7 @@
             "img": "systems/pf1/icons/conditions/sickened.svg",
             "statuses": ["sickened"],
             "showIcon": 2,
-            "_id": "dU7ESTJyGZaJdG9R",
+            "_id": "9d7kllFDuhSbSUOB",
             "type": "base",
             "system": { "changes": [] },
             "disabled": false,
@@ -4751,9 +4751,9 @@
             "_stats": {
               "coreVersion": "14.370",
               "systemId": "pf1",
-              "systemVersion": "11.11",
-              "createdTime": 1795407416269,
-              "modifiedTime": 1795407416269,
+              "systemVersion": "12.1",
+              "createdTime": 1797912214375,
+              "modifiedTime": 1797912214375,
               "lastModifiedBy": "7UYomJpxzjJzDpJa",
               "compendiumSource": null,
               "duplicateSource": null,
@@ -4818,7 +4818,7 @@
           "craft": -2,
           "disguise": -3,
           "diplomacy": -3,
-          "senseMotive": 0,
+          "senseMotive": 5,
           "perform": -3,
           "bluff": -3
         }
