@@ -4,21 +4,18 @@
  * - rolled: shows a per-level roll entry list (L1 read-only / always maxed).
  */
 import { sectionStep } from "../../model/buildSections.js";
-import { setHpRoll, setMaxHpOverride, totalLevel } from "../../model/doc.js";
+import { setHpRoll, setMaxHpOverride } from "../../model/doc.js";
+import { hpRollRows } from "../../model/hp.js";
 import { HeartIcon } from "../icons.js";
 import { NumberField } from "./NumberField.js";
 import { Panel } from "./Panel.js";
 import type { BuilderProps } from "./types.js";
-import { classByTag } from "@pf1/engine";
 
 export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) {
   const auto = sheet.hp.auto;
   const mode = doc.build.settings?.hpMode ?? "average";
   const hpRolls = doc.build.hpRolls ?? [];
-  const charLevel = totalLevel(doc);
-
-  // Build per-level info for rolled mode
-  const levelRows = buildLevelRows(doc, refData, charLevel);
+  const levelRows = hpRollRows(doc, refData);
 
   const hasOverride = doc.build.maxHpOverride != null && doc.build.maxHpOverride > 0;
 
@@ -40,20 +37,19 @@ export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) 
           <p className="hint" style={{ marginBottom: 8 }}>
             Enter your rolls per character level. Level 1 is always maxed (PF1 standard).
           </p>
-          {charLevel === 0 ? (
+          {levelRows.length === 0 ? (
             <p className="empty">No class levels yet.</p>
           ) : (
             <div className="hp-rolls-list">
-              {levelRows.map(({ charLv, die, isFirst }) => {
-                const stored = hpRolls[charLv - 1];
-                const displayVal = isFirst ? die : (stored ?? Math.floor(die / 2) + 1);
+              {levelRows.map(({ charLevel, average, dice, firstDie }) => {
+                const displayVal = firstDie ?? hpRolls[charLevel - 1] ?? average;
                 return (
-                  <div className="hp-roll-row" key={charLv}>
-                    <span className="hp-roll-level">Lv {charLv}</span>
-                    {isFirst ? (
+                  <div className="hp-roll-row" key={charLevel}>
+                    <span className="hp-roll-level">Lv {charLevel}</span>
+                    {firstDie !== undefined ? (
                       <>
                         <span className="hp-roll-info">
-                          {die} (d{die}, L1 always maxed)
+                          {firstDie} (d{firstDie}, L1 always maxed)
                         </span>
                         <span className="num" style={{ textAlign: "right", color: "var(--muted)" }}>
                           {displayVal}
@@ -61,15 +57,17 @@ export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) 
                       </>
                     ) : (
                       <>
-                        <span className="hp-roll-info">d{die}</span>
+                        <span className="hp-roll-info">
+                          {dice.map((die) => `d${die}`).join(" or ")}
+                        </span>
                         <NumberField
                           className="num"
                           size={3}
                           value={displayVal}
                           min={1}
-                          max={die}
-                          onCommit={(n) => update((d) => setHpRoll(d, charLv, n))}
-                          aria-label={`HP roll for level ${charLv}`}
+                          max={dice[0]}
+                          onCommit={(n) => update((d) => setHpRoll(d, charLevel, n))}
+                          aria-label={`HP roll for level ${charLevel}`}
                         />
                       </>
                     )}
@@ -116,31 +114,4 @@ export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) 
       )}
     </Panel>
   );
-}
-
-// ---------------------------------------------------------------------------
-
-interface LevelRow {
-  charLv: number;
-  die: number;
-  isFirst: boolean;
-}
-
-function buildLevelRows(
-  doc: BuilderProps["doc"],
-  refData: BuilderProps["refData"],
-  charLevel: number,
-): LevelRow[] {
-  const rows: LevelRow[] = [];
-  let isFirst = true;
-  let charLv = 1;
-  for (const cls of doc.identity.classes) {
-    const def = classByTag(refData, cls.tag);
-    const die = def?.hd ?? 8;
-    for (let i = 0; i < cls.level && charLv <= charLevel; i++, charLv++) {
-      rows.push({ charLv, die, isFirst });
-      isFirst = false;
-    }
-  }
-  return rows;
 }

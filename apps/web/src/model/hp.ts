@@ -26,7 +26,7 @@
  * module trying to merge them into one status.
  */
 
-import { compute } from "@pf1/engine";
+import { classByTag, compute } from "@pf1/engine";
 import type { CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
 
 type Hp = CharacterDoc["live"]["hp"];
@@ -322,4 +322,33 @@ export function effectiveHp(hp: { current: number; nonlethal: number }): number 
  */
 export function isHpLow(effective: number, max: number): boolean {
   return max > 0 && effective <= Math.floor(max / 4);
+}
+
+/** One character level's row in the rolled-HP list. */
+export interface HpRollRow {
+  charLevel: number;
+  /** The Hit Die at character level 1, which is always maxed. Absent on later levels. */
+  firstDie?: number;
+  /** What `compute()` counts for this level until a roll is entered. */
+  average: number;
+  /** Hit Dice this level's roll could have used, largest first. */
+  dice: number[];
+}
+
+/**
+ * The document doesn't say which class was taken at which character level, so
+ * every level after 1st offers every Hit Die the character has past 1st.
+ * Averages follow class-list order to match `compute()`.
+ */
+export function hpRollRows(doc: CharacterDoc, refData: RefData): HpRollRow[] {
+  const perLevel = doc.identity.classes.flatMap((cls) =>
+    Array<number>(cls.level).fill(classByTag(refData, cls.tag)?.hd ?? 8),
+  );
+  const dice = [...new Set(perLevel.slice(1))].sort((a, b) => b - a);
+  return perLevel.map((die, i) => ({
+    charLevel: i + 1,
+    ...(i === 0 && { firstDie: die }),
+    average: Math.floor(die / 2) + 1,
+    dice,
+  }));
 }

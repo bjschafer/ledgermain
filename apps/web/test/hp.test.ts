@@ -6,10 +6,18 @@ import type { CharacterDoc } from "@pf1/schema";
 
 import { setAbilityAffliction } from "../src/model/afflictions.js";
 import { addBuff, makeActiveBuff } from "../src/model/buffs.js";
-import { addClass, createEmptyDoc, setClassLevel, setSorcererBloodline } from "../src/model/doc.js";
+import {
+  addClass,
+  createEmptyDoc,
+  setClassLevel,
+  setHpMode,
+  setHpRoll,
+  setSorcererBloodline,
+} from "../src/model/doc.js";
 import {
   applyGrantedTempHp,
   effectiveHp,
+  hpRollRows,
   hpState,
   isHpLow,
   isImmuneToNonlethal,
@@ -341,5 +349,37 @@ describe("effectiveHp() / isHpLow()", () => {
 
   it("is low once effective HP goes negative", () => {
     expect(isHpLow(-3, 40)).toBe(true);
+  });
+});
+
+describe("hpRollRows()", () => {
+  function classes(...levels: [string, number][]): CharacterDoc {
+    return levels.reduce(
+      (d, [tag, level]) => setClassLevel(addClass(d, tag), tag, level),
+      createEmptyDoc("t"),
+    );
+  }
+
+  it("takes a d10 roll for the level gained when the first of two classes goes up", () => {
+    // Fighter 4 / Wizard 3 gains a fighter level: 10 + 3x6 + 3x4 + a rolled 9 = 49.
+    let d = setHpMode(classes(["fighter", 5], ["wizard", 3]), "rolled");
+    [6, 6, 6, 4, 4, 4, 9].forEach((roll, i) => (d = setHpRoll(d, i + 2, roll)));
+    expect(hpRollRows(d, ref).at(-1)).toMatchObject({ charLevel: 8, dice: [10, 6] });
+    expect(compute(d, ref).hp.max).toBe(49);
+  });
+
+  it("leaves out a die only 1st level used", () => {
+    const rows = hpRollRows(classes(["fighter", 1], ["wizard", 2]), ref);
+    expect(rows[0]!.firstDie).toBe(10);
+    expect(rows.slice(1).map((r) => r.dice)).toEqual([[6], [6]]);
+  });
+
+  it("keeps a single class to its own die, and has no rows without a class", () => {
+    expect(hpRollRows(classes(["wizard", 2]), ref)[1]).toEqual({
+      charLevel: 2,
+      average: 4,
+      dice: [6],
+    });
+    expect(hpRollRows(createEmptyDoc("t"), ref)).toEqual([]);
   });
 });
