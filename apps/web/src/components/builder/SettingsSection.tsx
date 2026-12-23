@@ -331,7 +331,8 @@ export function SettingsSection({
                     value={heroCap}
                     min={1}
                     max={999}
-                    onCommit={(n) => update((d) => setHeroPointsCap(d, n))}
+                    allowEmpty
+                    onCommit={(n) => update((d) => setHeroPointsCap(d, n ?? null))}
                     aria-label="Hero point cap"
                   />
                   {settings.heroPointsCap != null && (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 /**
  * Base props for {@link NumberField}. Every numeric control in the app renders
@@ -74,25 +74,19 @@ export type NumberFieldProps = RequiredProps | OptionalProps;
 /**
  * A controlled numeric input rendered as a `− value +` stepper pill.
  *
- * Typing edits freely while focused; the value commits to the parent on blur or
- * Enter (or on every keystroke when `commitOnChange` is set). This avoids the
- * "clamp on every keystroke" problem where deleting a digit mid-edit snaps the
- * value to the min/max before the user can finish typing. The `−` / `+` buttons
- * and arrow keys commit immediately, clamped to `[min, max]`.
+ * Typing edits a local draft; it commits to the parent on blur or Enter (or on
+ * every keystroke when `commitOnChange` is set). Whatever is typed is clamped to
+ * `[min, max]` when the field is left, never mid-edit, where deleting a digit
+ * would snap the value before the user can finish typing. The `−` / `+` buttons
+ * and arrow keys commit immediately, clamped the same way.
  *
- * The committed value is `Number(raw)` — NaN (non-numeric text) becomes 0, so
- * the model layer is responsible for any further clamping (1–50 for abilities,
- * 0–maxRank for skills, etc.). When `allowEmpty` is set, an empty field commits
- * `undefined` instead (used for "infinite" buff durations).
+ * Empty or non-numeric text counts as 0 before clamping. When `allowEmpty` is
+ * set, an empty field commits `undefined` instead (used for "infinite" buff
+ * durations and fields that fall back to a default).
  *
- * When `value` changes externally (e.g. maxRank drops due to a class removal)
- * the local display resyncs to the new value — but only while the field is
- * unfocused. Without that guard, a `commitOnChange` field fights the user:
- * clearing the input commits `0` immediately, the parent's `value` prop echoes
- * back as `0`, and the resync effect would overwrite the just-cleared local
- * text with `"0"` before the next keystroke lands, making it impossible to
- * type a fresh value. Suppressing resync while focused lets local edits (an
- * empty field mid-retype) stand until blur/Enter hands off deliberately.
+ * The draft hides `value` until the field is left, so a `commitOnChange` field
+ * can sit empty mid-retype. Leaving a field nobody typed in commits nothing: a
+ * stored value outside the bounds (an imported HP roll) survives tabbing past.
  */
 export function NumberField(props: NumberFieldProps) {
   const {
@@ -120,26 +114,15 @@ export function NumberField(props: NumberFieldProps) {
     allowEmpty?: boolean;
   };
 
-  const [local, setLocal] = useState(value == null ? "" : String(value));
-  // Tracks focus outside React state: flipping it must never itself trigger
-  // the resync effect below (a state-based flag would, since its own change
-  // re-runs effects whose dependency array it appeared in).
-  const focused = useRef(false);
+  const [draft, setDraft] = useState<string | null>(null);
 
-  // Resync display when the committed prop value changes externally. Skipped
-  // while focused so a `commitOnChange` field's own echo doesn't clobber the
-  // text the user is mid-typing (see doc comment above).
-  useEffect(() => {
-    if (focused.current) return;
-    setLocal(value == null ? "" : String(value));
-  }, [value]);
-
-  function commit(raw: string): void {
+  function commit(raw: string, bounded: boolean): void {
     if (allowEmpty && raw.trim() === "") {
       onCommit(undefined);
       return;
     }
-    onCommit(Number(raw));
+    const typed = Number(raw);
+    onCommit(bounded ? clamp(typed) : typed);
   }
 
   function clamp(n: number): number {
@@ -152,6 +135,7 @@ export function NumberField(props: NumberFieldProps) {
   /** Apply `delta` to the committed value (used by buttons and arrow keys). */
   function bump(delta: number): void {
     const base = value == null ? (min ?? 0) : value;
+    setDraft(null);
     onCommit(clamp(base + delta));
   }
 
@@ -167,26 +151,23 @@ export function NumberField(props: NumberFieldProps) {
       max={max}
       step={step}
       style={block ? undefined : { width: `${size}ch` }}
-      value={local}
+      value={draft ?? value ?? ""}
       placeholder={placeholder}
       aria-label={ariaLabel}
       disabled={disabled}
       onChange={(e) => {
-        setLocal(e.target.value);
+        setDraft(e.target.value);
         onDraft?.(e.target.value);
-        if (commitOnChange) commit(e.target.value);
-      }}
-      onFocus={() => {
-        focused.current = true;
+        if (commitOnChange) commit(e.target.value, false);
       }}
       onBlur={(e) => {
-        focused.current = false;
-        commit(e.target.value);
+        if (draft === null) return;
+        setDraft(null);
+        commit(e.target.value, true);
       }}
       onKeyDown={(e) => {
         if (e.key === "Enter") {
-          commit((e.target as HTMLInputElement).value);
-          (e.target as HTMLInputElement).blur();
+          e.currentTarget.blur();
         } else if (e.key === "ArrowUp") {
           e.preventDefault();
           bump(step);

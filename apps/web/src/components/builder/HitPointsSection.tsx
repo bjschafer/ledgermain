@@ -99,7 +99,8 @@ export function HitPointsSection({ doc, sheet, refData, update }: BuilderProps) 
             value={doc.build.maxHpOverride ?? auto}
             min={1}
             max={100000}
-            onCommit={(n) => update((d) => setMaxHpOverride(d, n))}
+            allowEmpty
+            onCommit={(n) => update((d) => setMaxHpOverride(d, n ?? null))}
             aria-label="Max HP override"
           />
           <button
