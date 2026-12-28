@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 export const FOUNDRY_REPO = "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git";
 
 /** Pinned upstream commit (Foundry PF1 system v12.1). */
-export const FOUNDRY_SHA = "d7afcea81747c1b5621983783f43a617a2e733a1";
+export const FOUNDRY_SHA = "03ac3c57e1a8975741a3e6c19fdcc115fce7c095";
 
 /** Human-readable system version corresponding to FOUNDRY_SHA. */
 export const SYSTEM_VERSION = "12.1";
