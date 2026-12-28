@@ -2042,17 +2042,17 @@
         "activation": "free",
         "damage": {
           "formula": "(min(9, floor((@class.unlevel - 2) / 2)))d6",
-          "types": ["precision"]
+          "types": ["nonlethal", "precision"]
         },
-        "name": "Use"
+        "name": "Use nonlethal"
       },
       {
         "activation": "free",
         "damage": {
           "formula": "(min(9, floor((@class.unlevel - 2) / 2)))d6",
-          "types": ["nonlethal", "precision"]
+          "types": ["precision"]
         },
-        "name": "Use nonlethal"
+        "name": "Use"
       }
     ],
     "changes": [],

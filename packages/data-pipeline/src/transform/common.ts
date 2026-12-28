@@ -105,9 +105,14 @@ const LONG_SKILL_REF = new RegExp(
   "g",
 );
 
-/** Rewrites `@skills.<long id>` roll-data paths to the short ids roll data is keyed by. */
+/**
+ * Rewrites `@skills.<long id>` roll-data paths to the short ids roll data is keyed by.
+ * Upstream spells a subskill either `@skills.knowledge.arcana` or `@skills.knowledge.subSkills.arcana`.
+ */
 export function normalizeSkillFormula(formula: string): string {
-  return formula.replace(LONG_SKILL_REF, (_, long: string) => `@skills.${normalizeSkillId(long)}`);
+  return formula
+    .replace(/(@skills\.[A-Za-z]+)\.subSkills\b/g, "$1")
+    .replace(LONG_SKILL_REF, (_, long: string) => `@skills.${normalizeSkillId(long)}`);
 }
 
 const KNOWLEDGE_IDS = Object.entries(FOUNDRY_LONG_SKILL_IDS)
@@ -233,7 +238,8 @@ export function normalizeUses(
   value: unknown,
 ): { maxFormula?: string; per?: string; source?: string } | undefined {
   if (!isDict(value)) return undefined;
-  const maxFormula = str(value.maxFormula);
+  const rawMaxFormula = str(value.maxFormula);
+  const maxFormula = rawMaxFormula === undefined ? undefined : normalizeSkillFormula(rawMaxFormula);
   const per = str(value.per);
   const source = str(value.source);
   return maxFormula !== undefined || per !== undefined || source !== undefined

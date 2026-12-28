@@ -69,8 +69,8 @@
     "witchPatrons": 61,
     "wizardSchools": 17
   },
-  "dataVersion": "12.1+d7afcea81747",
-  "generatedAt": "2026-12-22T01:56:42+02:00",
+  "dataVersion": "12.1+03ac3c57e1a8",
+  "generatedAt": "2026-12-28T00:37:47+02:00",
   "hashes": {
     "alchemist-discoveries.json": "812036552c7bd5597c4b65befef2742f755bc7ff6d5e0e9e6aaed2e7ca67948c",
     "arcanist-exploits.json": "0d5bae6d2188c2cee3290cbd5ba55802a2aed6778467b2e284feead0e7c8cdb8",
@@ -82,7 +82,7 @@
     "bloodrager-bloodlines.json": "df33d41024014679c1bff5f73f845daa698b816fa37c2ecbdf7a24e12bbe49a6",
     "buffs.json": "337d1e71045ce66e0537b6071ba597b22d124bf5fce97d0714ab30916015e397",
     "cavalier-orders.json": "a07b8bf54bcc0777b9c46ad225a3a2253832d25199bf17616a867245a1bc4a6a",
-    "class-features.json": "8025e85547f2bd9a8d6443f7636fdd82ad05612aa23fb83f871aeba9243c6014",
+    "class-features.json": "5b4db5bec3c4fb470953484de364d799426b9be4c32648d3fb3abd716f7153d1",
     "classes.json": "1706b7cf87eba97df8871e6fe6a08ce86888d5970d5061bbd6d1682be80d8f7c",
     "domain-spell-lists.json": "442e3bd1a6330bfcdde1592d714db1769657149af8681940bb08278534cdeb66",
     "domains.json": "30be7c019eabe48c2382c0b3b29327b6ec10a4bbda4e85632f86b6260a75c12f",
@@ -137,11 +137,11 @@
   "schemaVersion": 31,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
-    "foundry": "d7afcea81747c1b5621983783f43a617a2e733a1",
+    "foundry": "03ac3c57e1a8975741a3e6c19fdcc115fce7c095",
     "pfContent": "c66bf333cafc451d817ead660473dd01d9846fb3",
     "pfData": "1324eb749cb46644af801cb7347f16f36e69ea96"
   },
   "sourceRepo": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1.git",
-  "sourceSha": "d7afcea81747c1b5621983783f43a617a2e733a1",
+  "sourceSha": "03ac3c57e1a8975741a3e6c19fdcc115fce7c095",
   "systemVersion": "12.1"
 }

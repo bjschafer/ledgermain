@@ -55,6 +55,11 @@ describe("normalizeSkillId", () => {
     expect(
       normalizeSkillFormula("@skills.knowledge.arcana.rank + @skills.craft.alchemy.rank"),
     ).toBe("@skills.kar.rank + @skills.crf.alchemy.rank");
+    expect(
+      normalizeSkillFormula(
+        "@skills.knowledge.subSkills.arcana.rank + @skills.craft.subSkills.alchemy.rank",
+      ),
+    ).toBe("@skills.kar.rank + @skills.crf.alchemy.rank");
   });
 
   it("leaves short ids that prefix a long one alone", () => {
@@ -93,15 +98,17 @@ describe("vendored skill ids", () => {
     expect([...bad]).toEqual([]);
   });
 
-  it("every @skills path in a change formula uses a short id", () => {
+  it("every @skills path in a change or uses formula uses a short id", () => {
     const bad = new Set<string>();
+    const check = (formula: string) => {
+      for (const [path, id] of formula.matchAll(/@skills\.([A-Za-z]+)/g)) {
+        if (!isShort(id!)) bad.add(path);
+      }
+    };
     for (const collection of [ref.buffs, ref.classFeatures, ref.items, ref.races, ref.feats]) {
       for (const entry of Object.values(collection)) {
-        for (const c of entry.changes ?? []) {
-          for (const [path, id] of c.formula.matchAll(/@skills\.([A-Za-z]+)/g)) {
-            if (!isShort(id!)) bad.add(path);
-          }
-        }
+        for (const c of entry.changes ?? []) check(c.formula);
+        if ("uses" in entry) check(entry.uses?.maxFormula ?? "");
       }
     }
     expect([...bad]).toEqual([]);
