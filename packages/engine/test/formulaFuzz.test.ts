@@ -22,7 +22,7 @@
  * Runs are seeded, so a failure reported by CI reproduces exactly.
  */
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import {
   DiceTermError,
@@ -141,8 +141,8 @@ const mutatedFormula: fc.Arbitrary<string> = wellFormed.chain((src) =>
 );
 
 describe("formula fuzz: arbitrary input", () => {
-  test("parseFormula throws nothing but FormulaSyntaxError", () => {
-    fc.assert(
+  test("parseFormula throws nothing but FormulaSyntaxError", async () => {
+    await fc.assert(
       fc.property(fc.oneof(rawFormula, mutatedFormula), (src) => {
         try {
           parseFormula(src);
@@ -159,8 +159,8 @@ describe("formula fuzz: arbitrary input", () => {
     );
   });
 
-  test("tryEvaluateFormula throws nothing but FormulaSyntaxError", () => {
-    fc.assert(
+  test("tryEvaluateFormula throws nothing but FormulaSyntaxError", async () => {
+    await fc.assert(
       fc.property(fc.oneof(rawFormula, mutatedFormula), (src) => {
         let value: number | null;
         try {
@@ -184,8 +184,8 @@ describe("formula fuzz: arbitrary input", () => {
 });
 
 describe("formula fuzz: well-formed input", () => {
-  test("anything the grammar builds parses and evaluates without throwing", () => {
-    fc.assert(
+  test("anything the grammar builds parses and evaluates without throwing", async () => {
+    await fc.assert(
       fc.property(wellFormed, (src) => {
         const value = tryEvaluateFormula(src, rollData);
         expect(value === null || typeof value === "number").toBe(true);
@@ -194,8 +194,8 @@ describe("formula fuzz: well-formed input", () => {
     );
   });
 
-  test("a dice term is the only thing that makes evaluation return null", () => {
-    fc.assert(
+  test("a dice term is the only thing that makes evaluation return null", async () => {
+    await fc.assert(
       fc.property(wellFormed, (src) => {
         if (tryEvaluateFormula(src, rollData) !== null) return;
         expect(() => evaluateFormula(src, rollData)).toThrow(DiceTermError);
