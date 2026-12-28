@@ -35923,7 +35923,7 @@
     "subType": "feat",
     "tags": ["Combat", "Conduit"],
     "uses": {
-      "maxFormula": "@skills.knowledge.subSkills.planes.rank",
+      "maxFormula": "@skills.kpl.rank",
       "per": "day"
     },
     "uuid": "Compendium.pf1.feats.Item.SKStYsOqcnZPzytA"

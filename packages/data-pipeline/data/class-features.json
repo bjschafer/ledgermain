@@ -30956,22 +30956,22 @@
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.history.rank, 1d6)",
+        "formula": "if(@skills.khi.rank, 1d6)",
         "target": "skill.khi",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.nobility.rank, 1d6)",
+        "formula": "if(@skills.kno.rank, 1d6)",
         "target": "skill.kno",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.arcana.rank, 1d6)",
+        "formula": "if(@skills.kar.rank, 1d6)",
         "target": "skill.kar",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.geography.rank, 1d6)",
+        "formula": "if(@skills.kge.rank, 1d6)",
         "target": "skill.kge",
         "type": "untyped"
       },
@@ -30981,32 +30981,32 @@
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.dungeoneering.rank, 1d6)",
+        "formula": "if(@skills.kdu.rank, 1d6)",
         "target": "skill.kdu",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.planes.rank, 1d6)",
+        "formula": "if(@skills.kpl.rank, 1d6)",
         "target": "skill.kpl",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.local.rank, 1d6)",
+        "formula": "if(@skills.klo.rank, 1d6)",
         "target": "skill.klo",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.engineering.rank, 1d6)",
+        "formula": "if(@skills.ken.rank, 1d6)",
         "target": "skill.ken",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.nature.rank, 1d6)",
+        "formula": "if(@skills.kna.rank, 1d6)",
         "target": "skill.kna",
         "type": "untyped"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.religion.rank, 1d6)",
+        "formula": "if(@skills.kre.rank, 1d6)",
         "target": "skill.kre",
         "type": "untyped"
       }

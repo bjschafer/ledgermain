@@ -4896,27 +4896,27 @@
   "ora1YS0VXYjJIQkh": {
     "changes": [
       {
-        "formula": "if(@skills.knowledge.subSkills.nobility.rank, 2)",
+        "formula": "if(@skills.kno.rank, 2)",
         "target": "skill.kno",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.geography.rank, 2)",
+        "formula": "if(@skills.kge.rank, 2)",
         "target": "skill.kge",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.planes.rank, 2)",
+        "formula": "if(@skills.kpl.rank, 2)",
         "target": "skill.kpl",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.local.rank, 2)",
+        "formula": "if(@skills.klo.rank, 2)",
         "target": "skill.klo",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.nature.rank, 2)",
+        "formula": "if(@skills.kna.rank, 2)",
         "target": "skill.kna",
         "type": "competence"
       },
@@ -4926,27 +4926,27 @@
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.dungeoneering.rank, 2)",
+        "formula": "if(@skills.kdu.rank, 2)",
         "target": "skill.kdu",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.arcana.rank, 2)",
+        "formula": "if(@skills.kar.rank, 2)",
         "target": "skill.kar",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.religion.rank, 2)",
+        "formula": "if(@skills.kre.rank, 2)",
         "target": "skill.kre",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.history.rank, 2)",
+        "formula": "if(@skills.khi.rank, 2)",
         "target": "skill.khi",
         "type": "competence"
       },
       {
-        "formula": "if(@skills.knowledge.subSkills.engineering.rank, 2)",
+        "formula": "if(@skills.ken.rank, 2)",
         "target": "skill.ken",
         "type": "competence"
       }
