@@ -21,7 +21,7 @@
   "devDependencies": {
     "@pf1/data-pipeline": "workspace:*",
     "@types/bun": "^1.1.14",
-    "fast-check": "^4.9.0",
+    "fast-check": "^5.0.0",
     "oxc-parser": "^0.164.0"
   }
 }
