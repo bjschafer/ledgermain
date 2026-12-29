@@ -10,8 +10,18 @@ import { reload } from "./reload.js";
 const SAMPLE_ID = "sample-kordrek-ironvein";
 const ACTIVE_ID_KEY = "pf1-tracker:activeCharacterId";
 
-/** Give the sample two stacks of the same potion so the pin has to pick one. */
-async function seedPotions(page: Page) {
+interface PreparedSeed {
+  spellId: string;
+  expended: boolean;
+  metamagic: { slug: string }[];
+}
+
+/**
+ * Give the sample two stacks of the same potion so the pin has to pick one,
+ * plus any extra prepared spells. Only safe while another character is open:
+ * the app autosaves the open one and would overwrite this.
+ */
+async function seedSample(page: Page, prepared: PreparedSeed[]) {
   // The sample is seeded after first paint; wait for it before editing.
   await expect
     .poll(() =>
@@ -33,7 +43,7 @@ async function seedPotions(page: Page) {
     )
     .toBe(true);
   await page.evaluate(
-    () =>
+    (extra) =>
       new Promise<void>((resolve, reject) => {
         const open = indexedDB.open("pf1-tracker");
         open.onerror = () => reject(open.error);
@@ -49,19 +59,21 @@ async function seedPotions(page: Page) {
               { name: "Potion of Cure Light Wounds", equipped: true, quantity: 2 },
               { name: "Potion of Cure Light Wounds", equipped: true, quantity: 1, price: 51 },
             );
+            doc.live.spells.prepared.push(...extra);
             doc.version = (doc.version ?? 1) + 1; // an edited copy is never re-seeded
             store.put(doc);
           };
         };
       }),
+    prepared,
   );
 }
 
-async function gotoSamplePlay(page: Page) {
+async function gotoSamplePlay(page: Page, prepared: PreparedSeed[] = []) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByRole("tab", { name: "Play" })).toBeVisible({ timeout: 20_000 });
-  await seedPotions(page);
+  await seedSample(page, prepared);
   await page.evaluate(([key, id]: readonly [string, string]) => localStorage.setItem(key, id), [
     ACTIVE_ID_KEY,
     SAMPLE_ID,
@@ -163,32 +175,9 @@ test("pin one of each kind, reorder, reload, spend from both places", async ({ p
 test("spell pins track the prepared group across surfaces, reload and character switch", async ({
   page,
 }) => {
-  await gotoSamplePlay(page);
-
-  await page.evaluate(() => {
-    const { promise, resolve, reject } = Promise.withResolvers<void>();
-    const open = indexedDB.open("pf1-tracker");
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const tx = open.result.transaction("characters", "readwrite");
-      tx.onerror = () => reject(tx.error);
-      tx.oncomplete = () => resolve();
-      const get = tx.objectStore("characters").get("sample-kordrek-ironvein");
-      get.onsuccess = () => {
-        const doc = get.result;
-        doc.live.spells.prepared.push({
-          spellId: "xoc3vhg3btmfjauq",
-          expended: false,
-          metamagic: [{ slug: "empower-spell" }],
-        });
-        doc.version = (doc.version ?? 1) + 1;
-        tx.objectStore("characters").put(doc);
-      };
-    };
-    return promise;
-  });
-  await reload(page);
-  await page.getByRole("tab", { name: "Play" }).click();
+  await gotoSamplePlay(page, [
+    { spellId: "xoc3vhg3btmfjauq", expended: false, metamagic: [{ slug: "empower-spell" }] },
+  ]);
 
   const spells = page.locator("#play-spells");
   await expect(spells).toBeVisible();
