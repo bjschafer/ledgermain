@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -10,8 +11,6 @@ import { typeSearch } from "./search.js";
  * the higher slot level, a spontaneous caster's cast-time toggle spends the
  * higher slot, and Magical Lineage's chosen spell casts cheaper again.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -9,8 +10,6 @@ import { typeSearch } from "./search.js";
  * picks carries the catalog back-pointer the widening reads, and that the
  * sheet says what widened it.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

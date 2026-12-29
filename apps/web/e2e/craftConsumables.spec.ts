@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -10,8 +11,6 @@ import { typeSearch } from "./search.js";
  * `test/crafting.test.ts` pins the arithmetic; what this adds is that the
  * controls exist, wire together, and can be reached by pressing them.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

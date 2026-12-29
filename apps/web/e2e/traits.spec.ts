@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -8,8 +9,6 @@ import { typeSearch } from "./search.js";
  * search, add, and confirm the pick lands in the panel's chosen list after the
  * dialog closes.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The deity's favored weapon end-to-end: the picker only appears for a class
  * that grants one, and the pick reaches the sheet's proficiency strip.
@@ -9,8 +11,6 @@ import { expect, test, type Page } from "@playwright/test";
  * choice is reachable through the real builder and shows up where a player
  * looks for it.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

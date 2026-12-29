@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
@@ -10,8 +11,6 @@ import { typeSearch } from "./search.js";
  * open the manager, search, add, and confirm the pick lands in the panel's
  * known list after the dialog closes.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

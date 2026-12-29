@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Precision riders on a weapon line, end to end. The engine fixtures
  * (`packages/engine/test/precisionDamage.test.ts`) prove the dice against the
  * class tables; this checks the row a rogue at the table actually reads.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

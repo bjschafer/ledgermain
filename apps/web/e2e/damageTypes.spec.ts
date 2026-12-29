@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -10,8 +11,6 @@ import { typeSearch } from "./search.js";
  * this exercises the whole path — Change -> collectModifiers -> computeDefenses
  * -> qualifier normalization -> parse -> resolve -> applyDamage.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

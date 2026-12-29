@@ -1,12 +1,12 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The narrow "Sections" control: one tap opens every destination of the
  * current tab, grouped, and choosing one lands its panel under the sticky
  * header with the matching chip active.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const errors: string[] = [];

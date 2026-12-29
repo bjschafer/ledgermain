@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Category-scoped save bonuses on the sheet: a bonus that applies only against
  * a kind of effect renders as a situational line under the seal rather than
@@ -7,8 +9,6 @@ import { expect, type Page, test } from "@playwright/test";
  * poison, +4 racial vs. spells and spell-like abilities"), since it puts two
  * different totals on one save and only one of them on the others.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -14,8 +15,6 @@ import { typeSearch } from "./search.js";
  * behaves per-requirement rather than all-or-nothing, and that the substituted
  * AC lands on the sheet a player actually reads.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

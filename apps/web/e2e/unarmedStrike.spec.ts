@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The unarmed strike end-to-end: it isn't a compendium weapon, so the picker
  * synthesizes it from the character's own class level and size. What this adds
@@ -7,8 +9,6 @@ import { expect, test, type Page } from "@playwright/test";
  * actually reach it from the weapon picker, that it lands as a normal weapon
  * row with the right die, and that levelling up offers to update that die.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

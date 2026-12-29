@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * A monk's flurry of blows, end to end: the attack line carries it, and a
  * saved roll can be switched over to it. The model fixtures
@@ -7,8 +9,6 @@ import { expect, test, type Page } from "@playwright/test";
  * prove the sequences against the printed columns; what this adds is that a
  * player can actually reach them from the app.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

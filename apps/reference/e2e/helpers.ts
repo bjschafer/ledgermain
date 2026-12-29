@@ -1,7 +1,12 @@
 import { expect, type Page } from "@playwright/test";
 
-// Network noise we don't control (favicon) — not app bugs.
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
+// Network noise, not app bugs. Firefox logs a failed font download when a
+// navigation cancels one in flight: 2152398850 is NS_BINDING_ABORTED, so a font
+// that is really missing carries another status and still fails the test.
+const benign = (t: string) =>
+  /favicon|net::ERR_|Failed to load resource|downloadable font: download failed.*status=2152398850\b/i.test(
+    t,
+  );
 
 export interface ErrorGuard {
   consoleErrors: string[];

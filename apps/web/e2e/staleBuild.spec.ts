@@ -1,13 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * A tab left open across a deploy asks for chunks the deploy deleted. Aborting
  * the Settings chunk request stands in for that missing file: the page should
  * reload into the new build once, keep the edit made just before, and only
  * show the crash screen when the reload didn't help.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

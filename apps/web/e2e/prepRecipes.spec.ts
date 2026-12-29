@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 
 /**
@@ -9,8 +10,6 @@ import { reload } from "./reload.js";
  * The planning arithmetic is pinned by unit tests (apps/web/test/
  * prepRecipes.test.ts); this drives the flows a player actually clicks.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

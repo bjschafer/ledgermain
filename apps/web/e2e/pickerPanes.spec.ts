@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
@@ -11,8 +12,6 @@ import { typeSearch } from "./search.js";
  * scroll position survive a switch or a rotation, and the Chosen count
  * updates the moment a pick is added or removed.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

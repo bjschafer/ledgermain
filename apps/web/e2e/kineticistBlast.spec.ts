@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The kineticist's air/water simple-blast choice reaching the sheet: air and
  * water each offer two blasts, and the pick decides which composite blast the
@@ -10,8 +12,6 @@ import { expect, test, type Page } from "@playwright/test";
  * builder and that a composite blast appears/disappears as the player changes
  * it — the visible payoff of a pick that otherwise looks cosmetic.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

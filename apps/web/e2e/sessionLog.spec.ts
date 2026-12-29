@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 
 /**
@@ -10,8 +11,6 @@ import { reload } from "./reload.js";
  * the log didn't record, and the level-up toast's jump landing on a build
  * section that actually has something outstanding.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

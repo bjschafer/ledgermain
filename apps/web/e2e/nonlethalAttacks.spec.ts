@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Attacking for nonlethal damage, end to end. The engine fixtures
  * (`packages/engine/test/nonlethalAttacks.test.ts`) prove the numbers against
@@ -7,8 +9,6 @@ import { expect, test, type Page } from "@playwright/test";
  * the live state, the -4 shows up as a labelled component, and a catalog sap
  * arrives nonlethal.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

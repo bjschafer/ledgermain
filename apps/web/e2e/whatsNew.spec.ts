@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 
 /**
@@ -14,8 +15,6 @@ import { reload } from "./reload.js";
  */
 
 const SEEN_KEY = "pf1-tracker:changelogLastSeen";
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

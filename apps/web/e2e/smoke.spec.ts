@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Smoke: proves the app actually renders in a real browser and that
  * RefData is fetched + parsed client-side (the slice unit tests + `vite build`
@@ -7,9 +9,6 @@ import { expect, test } from "@playwright/test";
  * once `store.status === "ready"` (doc + sheet + RefData all loaded — see
  * App.tsx), so it's a faithful "data loaded" signal.
  */
-
-// Network noise we don't control (favicon) — not app bugs.
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 test("draws with its own fonts and contacts no other host", async ({ page, baseURL }) => {
   const elsewhere: string[] = [];

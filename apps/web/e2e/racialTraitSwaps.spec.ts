@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
+import { benign } from "./benign.js";
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

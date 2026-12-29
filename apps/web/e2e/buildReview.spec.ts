@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { expect, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
 import { reload } from "./reload.js";
 
 /**
@@ -10,8 +11,6 @@ import { reload } from "./reload.js";
  * acceptance criterion from the issue, on both a phone and a desktop
  * viewport.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

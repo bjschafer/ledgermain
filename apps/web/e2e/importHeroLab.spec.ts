@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
+import { benign } from "./benign.js";
+
 /**
  * Drive the real Settings file picker with a real Hero Lab classic `.por`
  * portfolio and confirm the imported character lands on the sheet.
@@ -10,8 +12,6 @@ import { fileURLToPath } from "node:url";
  * `DecompressionStream` and `File.arrayBuffer()` (the unit tests run under
  * Bun), plus the async import handler behind the picker.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

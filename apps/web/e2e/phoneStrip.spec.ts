@@ -1,12 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The phone stat strip as a set of controls: a hit taken from the middle of the
  * spell list, and a breakdown opened without going to the sheet.
  */
 test.use({ viewport: { width: 390, height: 844 } });
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const errors: string[] = [];

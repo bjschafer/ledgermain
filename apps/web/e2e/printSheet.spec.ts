@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Printable character sheet: the Settings-tab entry point takes over the whole
  * viewport with a read-only sheet, and Back returns to the normal app. Reuses
  * the smoke spec's console/pageerror guards.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

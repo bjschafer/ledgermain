@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * Elemental Defense in the tracker: spending some of the burn you're holding
  * on the defense moves a real number on the sheet, and a rest takes it back.
@@ -8,8 +10,6 @@ import { expect, test, type Page } from "@playwright/test";
  * arithmetic; this covers that the counter is reachable under the Burn row
  * and that the sheet follows it.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

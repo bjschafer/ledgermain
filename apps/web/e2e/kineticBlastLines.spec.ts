@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { benign } from "./benign.js";
+
 /**
  * The blast lines and the burn/nonlethal link, end to end: picking an element
  * puts real attack lines on the sheet, and accepting burn in the tracker both
@@ -9,8 +11,6 @@ import { expect, test, type Page } from "@playwright/test";
  * adds is that a player can reach it by building a kineticist and pressing
  * the tracker's own buttons.
  */
-
-const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];
