@@ -26,11 +26,15 @@ function guard(page: Page) {
   return { consoleErrors, pageErrors };
 }
 
-async function bootApp(page: Page) {
-  await page.goto("/");
+async function waitForSheet(page: Page) {
   await expect(
     page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value"),
   ).toBeVisible({ timeout: 15_000 });
+}
+
+async function bootApp(page: Page) {
+  await page.goto("/");
+  await waitForSheet(page);
 }
 
 test("a first-ever visit is seeded silently, with no 'new' cue", async ({ page }) => {
@@ -63,7 +67,7 @@ test("a returning reader sees a dot that clears once Settings is opened", async 
     [SEEN_KEY, "1900-01-01-stale"],
   );
   await reload(page);
-  await bootApp(page);
+  await waitForSheet(page);
 
   const settingsTab = page.getByRole("tab", { name: /Settings/ });
   await expect(settingsTab.locator(".mode-tab-dot")).toBeVisible();
@@ -85,7 +89,7 @@ test("a returning reader sees a dot that clears once Settings is opened", async 
 
   // ...and it stays cleared across a reload.
   await reload(page);
-  await bootApp(page);
+  await waitForSheet(page);
   await expect(page.locator(".mode-tab-dot")).toHaveCount(0);
 
   expect(consoleErrors).toEqual([]);

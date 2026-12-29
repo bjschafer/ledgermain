@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { benign } from "./benign.js";
-import { reload } from "./reload.js";
+import { reload, reopen } from "./reload.js";
 
 /**
  * The half of `model/appLocation` that only exists in a live browser: the URL
@@ -80,7 +80,8 @@ test("a fresh load of a built character opens on Play", async ({ page }) => {
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
   // A fresh load, not a reload: the first load wrote `#/build` into the URL.
-  await bootApp(page);
+  await reopen(page);
+  await waitForSheet(page);
   await expect(page.getByRole("tab", { name: "Play" })).toHaveAttribute("aria-selected", "true");
   await expect(page).toHaveURL(/#\/play/);
 
@@ -167,12 +168,13 @@ const PLAY_RAIL = 'nav[aria-label="Jump to play section"]';
 const SETTINGS_RAIL = 'nav[aria-label="Jump to settings section"]';
 const BUILD_RAIL = 'nav[aria-label="Jump to build section"]';
 
-async function openSampleOn(page: Page, hash: string) {
+async function openSample(page: Page) {
   await bootApp(page);
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await bootApp(page, hash);
+  await reopen(page);
+  await waitForSheet(page);
 }
 
 interface RailState {
@@ -348,7 +350,7 @@ for (const viewport of [
     page,
   }) => {
     const { consoleErrors, pageErrors } = guard(page);
-    await openSampleOn(page, "/");
+    await openSample(page);
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await expect(page.locator(PLAY_RAIL)).toBeVisible();
     await expect(
@@ -412,7 +414,7 @@ for (const viewport of [
     page,
   }) => {
     const { consoleErrors, pageErrors } = guard(page);
-    await openSampleOn(page, "/");
+    await openSample(page);
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.getByRole("tab", { name: /^Build/ }).click();
     await expect(page.locator(BUILD_RAIL)).toBeVisible();
@@ -462,7 +464,7 @@ for (const viewport of [
 
 test("phone: the reading line follows the header when text size changes", async ({ page }) => {
   const { consoleErrors, pageErrors } = guard(page);
-  await openSampleOn(page, "/");
+  await openSample(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(PLAY_RAIL)).toBeVisible();
 
@@ -486,7 +488,7 @@ test("phone: the reading line follows the header when text size changes", async 
 
 test("phone: toggling a panel and switching tabs keeps the rail honest", async ({ page }) => {
   const { consoleErrors, pageErrors } = guard(page);
-  await openSampleOn(page, "/");
+  await openSample(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(PLAY_RAIL)).toBeVisible();
 

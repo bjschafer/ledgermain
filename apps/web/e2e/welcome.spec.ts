@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
-import { reload } from "./reload.js";
+import { reload, reopen } from "./reload.js";
 
 /**
  * First-visit welcome: three ways in, and the app stays usable however it is
@@ -106,7 +106,7 @@ test("a deep link on a first visit skips the welcome", async ({ page }) => {
     "true",
   );
   await expect(welcome(page)).toHaveCount(0);
-  await page.goto("/");
+  await reopen(page);
   await expect(page.getByRole("tab", { name: "Settings" })).toBeVisible();
   await expect(welcome(page)).toHaveCount(0);
 });

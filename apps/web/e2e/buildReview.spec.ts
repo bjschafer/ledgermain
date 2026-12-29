@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 
 import { benign } from "./benign.js";
-import { reload } from "./reload.js";
+import { reload, reopen } from "./reload.js";
 
 /**
  * The Build tab's Character review panel (#248) in a real browser: the three
@@ -37,7 +37,7 @@ async function openSampleOnBuild(page: Page) {
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await page.goto("/");
+  await reopen(page);
   await waitForSheet(page);
   await page.getByRole("tab", { name: /^Build/ }).click();
 }

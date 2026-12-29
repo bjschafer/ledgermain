@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reopen } from "./reload.js";
+
 /**
  * Below 940px the derived sheet leaves the document flow (`.sheet-col` is
  * `display: none`) and is reachable only through the floating "Sheet" button,
@@ -29,9 +31,8 @@ async function gotoSample(page: Page) {
     ACTIVE_ID_KEY,
     SAMPLE_ID,
   ] as const);
-  // A fresh goto rather than a reload: the first load wrote `#/build` into the
-  // URL, and a reload would open there.
-  await page.goto("/");
+  // Not a plain reload: the first load wrote `#/build` into the URL.
+  await reopen(page);
   await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
 }
 

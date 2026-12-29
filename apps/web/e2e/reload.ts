@@ -24,3 +24,18 @@ export async function reload(page: Page): Promise<void> {
     }),
   ]);
 }
+
+/**
+ * Load the app again with no remembered place, as a new visit would. Use this
+ * instead of a second `page.goto("/")`: the app keeps writing its place into
+ * the URL, and in Firefox a write that lands during the navigation cancels it.
+ */
+export async function reopen(page: Page): Promise<void> {
+  await Promise.all([
+    page.waitForEvent("load"),
+    page.evaluate(() => {
+      window.history.replaceState(null, "", window.location.pathname);
+      window.location.reload();
+    }),
+  ]);
+}
