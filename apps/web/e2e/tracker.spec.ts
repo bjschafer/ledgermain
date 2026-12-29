@@ -10,8 +10,7 @@ import { typeSearch } from "./search.js";
  * Reuses the smoke spec's console/pageerror guards.
  */
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

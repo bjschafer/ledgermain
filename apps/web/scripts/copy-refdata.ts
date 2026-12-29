@@ -54,10 +54,10 @@ const sizes = Object.fromEntries(
 );
 writeFileSync(metaPath, JSON.stringify({ ...meta, sizes }));
 
-// Ship the OGL + NOTICE alongside the data so the deployed app is compliant.
-for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {
+// Ship the data and font licenses + NOTICE so the deployed app is compliant.
+for (const file of ["OGL.txt", "OFL.txt", "NOTICE.md", "LICENSE"]) {
   copyFileSync(join(repoRoot, file), join(publicDir, file));
 }
 
 console.log(`[copy-refdata] ${src} -> ${dest}`);
-console.log(`[copy-refdata] also copied OGL.txt, NOTICE.md, LICENSE -> ${publicDir}`);
+console.log(`[copy-refdata] also copied OGL.txt, OFL.txt, NOTICE.md, LICENSE -> ${publicDir}`);

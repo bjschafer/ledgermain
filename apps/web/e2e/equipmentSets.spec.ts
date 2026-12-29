@@ -13,8 +13,7 @@ import { typeSearch } from "./search.js";
 const SAMPLE_ID = "sample-kordrek-ironvein";
 const ACTIVE_ID_KEY = "pf1-tracker:activeCharacterId";
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

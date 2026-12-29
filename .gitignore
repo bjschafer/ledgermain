@@ -20,6 +20,7 @@ apps/web/public/data/
 # License/notice copies copied from repo root at predev/prebuild by
 # scripts/copy-refdata.ts -- don't commit these duplicates.
 apps/web/public/OGL.txt
+apps/web/public/OFL.txt
 apps/web/public/NOTICE.md
 apps/web/public/LICENSE
 
@@ -27,6 +28,7 @@ apps/web/public/LICENSE
 # predev/prebuild by scripts/build-ref-index.ts, plus the same license copies.
 apps/reference/public/ref/
 apps/reference/public/OGL.txt
+apps/reference/public/OFL.txt
 apps/reference/public/NOTICE.md
 apps/reference/public/LICENSE
 

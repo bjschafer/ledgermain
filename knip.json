@@ -29,7 +29,7 @@
       "project": ["src/**/*.ts", "test/**/*.ts"]
     }
   },
-  "ignoreDependencies": ["@pf1/tokens", "cloudflare"],
+  "ignoreDependencies": ["@pf1/tokens", "@fontsource.*", "cloudflare"],
   "ignoreBinaries": ["distrobox", "ldd"],
   "ignoreUnresolved": ["scripts/build-ref-index.ts"]
 }

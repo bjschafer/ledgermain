@@ -58,7 +58,7 @@ test("the resource description has a phone-sized target and opens from the keybo
   page.on("console", (message) => {
     if (
       message.type() === "error" &&
-      !/fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(message.text())
+      !/favicon|net::ERR_|Failed to load resource/i.test(message.text())
     ) {
       errors.push(message.text());
     }

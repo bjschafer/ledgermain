@@ -8,8 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
  * row with the right die, and that levelling up offers to update that die.
  */
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

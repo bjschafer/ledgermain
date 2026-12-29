@@ -6,8 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
  */
 test.use({ viewport: { width: 390, height: 844 } });
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const errors: string[] = [];

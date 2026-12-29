@@ -15,8 +15,7 @@ import { typeSearch } from "./search.js";
  * AC lands on the sheet a player actually reads.
  */
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

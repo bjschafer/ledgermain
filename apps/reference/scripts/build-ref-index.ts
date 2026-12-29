@@ -349,8 +349,8 @@ const index: RefIndex = {
 const indexJson = JSON.stringify(encodeIndex(index));
 writeFileSync(join(refDir, "index.json"), indexJson);
 
-// Ship the OGL + NOTICE alongside the data so the deployed site is compliant.
-for (const file of ["OGL.txt", "NOTICE.md", "LICENSE"]) {
+// Ship the data and font licenses + NOTICE so the deployed site is compliant.
+for (const file of ["OGL.txt", "OFL.txt", "NOTICE.md", "LICENSE"]) {
   copyFileSync(join(repoRoot, file), join(publicDir, file));
 }
 
@@ -363,4 +363,4 @@ console.log(
 console.log(
   `[build-ref-index] feat-graph.json ${kb(Buffer.byteLength(featGraphJson))} (${featEdges} edges) -> ${refDir}`,
 );
-console.log(`[build-ref-index] also copied OGL.txt, NOTICE.md, LICENSE -> ${publicDir}`);
+console.log(`[build-ref-index] also copied OGL.txt, OFL.txt, NOTICE.md, LICENSE -> ${publicDir}`);

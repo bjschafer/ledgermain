@@ -10,5 +10,10 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./tokens.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1"
   }
 }

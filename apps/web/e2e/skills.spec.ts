@@ -7,8 +7,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
  * and confirm the skill lands in the panel's summary after the dialog closes.
  */
 
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 function guard(page: Page) {
   const consoleErrors: string[] = [];

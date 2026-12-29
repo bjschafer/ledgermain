@@ -12,6 +12,12 @@
    -ink variant when setting `color`.
    ========================================================================== */
 
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/public-sans/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
 :root {
   --bg: #15171c;
   --surface: #1d2027;
@@ -29,8 +35,8 @@
   --oxblood-ink: #d4705a;
   --sage: #88a06a;
 
-  --display: "Fraunces", Georgia, serif;
-  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Fraunces Variable", Georgia, serif;
+  --body: "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   --radius: 4px;

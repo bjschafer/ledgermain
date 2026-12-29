@@ -20,6 +20,31 @@ function spellLevelButton(page: Page, level: number) {
     .getByRole("button", { name: String(level), exact: true });
 }
 
+test("draws with its own fonts and contacts no other host", async ({ page, baseURL }) => {
+  const elsewhere: string[] = [];
+  page.on("request", (req) => {
+    if (/^https?:/.test(req.url()) && !req.url().startsWith(baseURL!)) elsewhere.push(req.url());
+  });
+  await page.goto("/");
+  await expect(searchBox(page)).toBeVisible();
+
+  for (const token of ["--display", "--body", "--mono"]) {
+    // Poll: a face only starts loading once text on the page uses it.
+    await expect
+      .poll(() =>
+        page.evaluate((name) => {
+          const first = (stack: string) => stack.split(",")[0]!.replaceAll('"', "").trim();
+          const family = first(getComputedStyle(document.documentElement).getPropertyValue(name));
+          return [...document.fonts].some(
+            (f) => f.status === "loaded" && first(f.family) === family,
+          );
+        }, token),
+      )
+      .toBe(true);
+  }
+  expect(elsewhere).toEqual([]);
+});
+
 test("typing a query shows results, Enter focuses the first, opening shows the entry", async ({
   page,
 }) => {

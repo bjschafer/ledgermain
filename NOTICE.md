@@ -271,8 +271,9 @@ Community Use Policy.
 ## 4. Application runtime notice
 
 The deployed web app at `apps/web` ships copies of this notice and the
-license texts at `/NOTICE.md`, `/OGL.txt`, and `/LICENSE` (copied by
-`apps/web/scripts/copy-refdata.ts`), and links all three -- along with the
+license texts at `/NOTICE.md`, `/OGL.txt`, `/OFL.txt`, and `/LICENSE` (copied
+by `apps/web/scripts/copy-refdata.ts`), and links the notice, the OGL, and the
+AGPL -- along with the
 Sec.3 declaration and the contact channel that policy requires -- from an
 "About & Legal" panel inside Settings. Nothing in the app's UI --
 declarative text, character exports, derived numbers -- is itself Product
@@ -287,3 +288,13 @@ Inc., Foundry Gaming LLC, or Wizards of the Coast**. "Pathfinder" is a
 trademark of Paizo Inc. "Foundry Virtual Tabletop" is a trademark of
 Foundry Gaming LLC. All other trademarks are the property of their
 respective owners.
+
+## 6. Fonts -- SIL Open Font License 1.1
+
+Both sites serve three typefaces from their own origin, installed as Fontsource
+packages through `packages/tokens`. The fonts are licensed under the **SIL Open
+Font License 1.1** -- see [`OFL.txt`](./OFL.txt) -- not the AGPL:
+
+- Fraunces, Copyright 2018 The Fraunces Project Authors
+- Public Sans, Copyright 2015 The Public Sans Project Authors
+- IBM Plex Mono, Copyright 2017 IBM Corp., with Reserved Font Name "Plex"

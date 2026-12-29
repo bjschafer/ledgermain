@@ -1,8 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
-// Network noise we don't control (CDN fonts, favicon) — not app bugs.
-const benign = (t: string) =>
-  /fonts\.(googleapis|gstatic)|favicon|net::ERR_|Failed to load resource/i.test(t);
+// Network noise we don't control (favicon) — not app bugs.
+const benign = (t: string) => /favicon|net::ERR_|Failed to load resource/i.test(t);
 
 export interface ErrorGuard {
   consoleErrors: string[];
