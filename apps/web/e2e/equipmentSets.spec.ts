@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -38,7 +39,7 @@ async function gotoSample(page: Page, width: number) {
       ACTIVE_ID_KEY,
       SAMPLE_ID,
     ] as const);
-    await page.reload();
+    await reload(page);
     await expect(
       page.getByRole("banner").getByRole("button", { name: "Kordrek Ironvein" }),
     ).toBeVisible({
@@ -176,7 +177,7 @@ for (const width of [390, 1280]) {
     // character swaps them out (and back in). The undo writes through the
     // debounced autosave, so let it land before reloading.
     await page.waitForTimeout(600);
-    await page.reload();
+    await reload(page);
     await expect(ac).toHaveText("19");
     await expect(page.locator("#play-equipment")).toBeVisible();
     await page.getByRole("button", { name: "Kordrek Ironvein" }).click();

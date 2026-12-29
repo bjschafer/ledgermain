@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The round clock (`live.round`) has two faces that must agree: the tap-to-
  * advance chip in the phone stat strip (`StatStrip.tsx`) and the readout in
@@ -61,7 +63,7 @@ test("the strip and the Buffs panel read the same clock", async ({ page }) => {
 test("the round controls stay inside the Buffs panel with extra-large text", async ({ page }) => {
   await gotoPlay(page);
   await page.evaluate(() => localStorage.setItem("lm:textSize", "xlarge"));
-  await page.reload();
+  await reload(page);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole("tab", { name: "Play" }).click();
 
@@ -133,7 +135,7 @@ async function gotoKordrek(page: Page) {
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await page.reload();
+  await reload(page);
   // Kordrek is AC 19; the blank character that loads first is 10.
   await expect(
     page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value"),
@@ -284,7 +286,7 @@ test("the next-expiry line fits the header at phone width and on desktop", async
   // Extra-large text is the tight case: the longest fixture names have to wrap
   // rather than spill past the panel's clipped edge.
   await page.evaluate(() => localStorage.setItem("lm:textSize", "xlarge"));
-  await page.reload();
+  await reload(page);
   await page.locator(".seal", { hasText: "Armor Class" }).locator(".seal-value").waitFor({
     timeout: 20_000,
   });

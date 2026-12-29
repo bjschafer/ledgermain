@@ -1,5 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The heads-up for browsers that delete the data of sites nobody has opened in
  * a while. The suite runs with no sync API, so this browser always holds the
@@ -37,7 +39,7 @@ test.describe("in Safari", () => {
     await expect(notice(page)).toContainText("only copy of Valeros");
     await notice(page).getByRole("button", { name: "Got it" }).click();
     await expect(notice(page)).toHaveCount(0);
-    await page.reload();
+    await reload(page);
     await expect(page.getByLabel("Character name")).toHaveValue("Valeros", { timeout: 20_000 });
     await expect(notice(page)).toHaveCount(0);
   });

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The player-polish pieces that only exist once the real app is running: the
  * session log filling itself from taps elsewhere in the tracker (including the
@@ -181,7 +183,7 @@ test("the log survives a reload, and Clear forgets it", async ({ page }) => {
   await page.locator("#play-log").scrollIntoViewIfNeeded();
   await expect(logRows(page)).toHaveCount(1);
 
-  await page.reload();
+  await reload(page);
   await expect(sealValue(page, "Armor Class")).toBeVisible({ timeout: 15_000 });
   await page.getByRole("tab", { name: "Play" }).click();
   await page.locator("#play-log").scrollIntoViewIfNeeded();
@@ -260,7 +262,7 @@ test("Cast on self logs the slot and the effect as one step that undo takes back
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await page.reload();
+  await reload(page);
   await expect(sealValue(page, "Armor Class")).not.toHaveText("10", { timeout: 20_000 });
   await page.getByRole("tab", { name: "Play" }).click();
 

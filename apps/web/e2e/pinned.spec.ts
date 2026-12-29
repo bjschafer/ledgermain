@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * Pinned strip: pin one of each kind from its source row, reorder, reload,
  * and spend from both the pinned row and the full panel.
@@ -64,7 +66,7 @@ async function gotoSamplePlay(page: Page) {
     ACTIVE_ID_KEY,
     SAMPLE_ID,
   ] as const);
-  await page.goto("/");
+  await reload(page);
   await page.getByRole("tab", { name: "Play" }).click();
   await expect(page.locator("#play-resources")).toBeVisible({ timeout: 20_000 });
 }
@@ -132,7 +134,7 @@ test("pin one of each kind, reorder, reload, spend from both places", async ({ p
   ).toContainText("2");
 
   await page.waitForTimeout(800); // autosave is debounced
-  await page.reload();
+  await reload(page);
   await page.getByRole("tab", { name: "Play" }).click();
   await expect(pinned(page).locator(".pinned-row")).toHaveCount(5);
 
@@ -185,7 +187,7 @@ test("spell pins track the prepared group across surfaces, reload and character 
     };
     return promise;
   });
-  await page.reload();
+  await reload(page);
   await page.getByRole("tab", { name: "Play" }).click();
 
   const spells = page.locator("#play-spells");
@@ -231,7 +233,7 @@ test("spell pins track the prepared group across surfaces, reload and character 
 
   // Reload: all three spell pins survive with their live counts.
   await page.waitForTimeout(800); // autosave is debounced
-  await page.reload();
+  await reload(page);
   await page.getByRole("tab", { name: "Play" }).click();
   await expect(pinned(page).locator(".pinned-row")).toHaveCount(3);
   await expect(pinned(page).locator(".pinned-row").filter({ hasText: "none left" })).toHaveCount(1);

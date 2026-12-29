@@ -29,8 +29,8 @@ async function gotoSample(page: Page) {
     ACTIVE_ID_KEY,
     SAMPLE_ID,
   ] as const);
-  // A fresh goto rather than reload(): the first load wrote its section into
-  // the fragment, and a reload would restore from that.
+  // A fresh goto rather than a reload: the first load wrote `#/build` into the
+  // URL, and a reload would open there.
   await page.goto("/");
   await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
 }

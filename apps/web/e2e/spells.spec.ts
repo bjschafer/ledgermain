@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -326,7 +327,7 @@ async function gotoKordrekSpells(page: Page) {
   await page.evaluate(() =>
     localStorage.setItem("pf1-tracker:activeCharacterId", "sample-kordrek-ironvein"),
   );
-  await page.reload();
+  await reload(page);
   // Kordrek is AC 19; the blank character that loads first is 10.
   await expect(ac).not.toHaveText("10", { timeout: 20_000 });
   await page.getByRole("tab", { name: "Play" }).click();

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The "what's new" cue's stateful half. `test/changelog.test.ts` pins the
  * seen/unseen arithmetic; what this adds is the wiring that only exists in
@@ -62,7 +64,7 @@ test("a returning reader sees a dot that clears once Settings is opened", async 
     ([key, stale]) => localStorage.setItem(key!, stale!),
     [SEEN_KEY, "1900-01-01-stale"],
   );
-  await page.reload();
+  await reload(page);
   await bootApp(page);
 
   const settingsTab = page.getByRole("tab", { name: /Settings/ });
@@ -84,7 +86,7 @@ test("a returning reader sees a dot that clears once Settings is opened", async 
     .toMatch(/^\d{4}-\d{2}-\d{2}-/);
 
   // ...and it stays cleared across a reload.
-  await page.reload();
+  await reload(page);
   await bootApp(page);
   await expect(page.locator(".mode-tab-dot")).toHaveCount(0);
 

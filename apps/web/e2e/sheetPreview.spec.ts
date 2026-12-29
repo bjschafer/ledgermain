@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The ability-score draft preview (#258): typing a new base score shows the
  * sheet's before/after block under the grid before anything is committed, and
@@ -33,7 +35,7 @@ async function gotoSampleBuild(page: Page) {
     ACTIVE_ID_KEY,
     SAMPLE_ID,
   ] as const);
-  await page.reload();
+  await reload(page);
   await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
   await page.getByRole("tab", { name: "Build" }).click();
 }

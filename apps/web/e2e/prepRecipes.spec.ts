@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * Preparation recipes (#246), end to end: save a wizard's loadout under a
  * name, re-apply it (mid-day only while nothing is spent, otherwise at New
@@ -134,7 +136,7 @@ test("save a loadout, then re-apply it after clearing", async ({ page }) => {
   // last update time to reach IndexedDB first, or the reload resurrects
   // an older doc.
   await page.waitForTimeout(600);
-  await page.reload();
+  await reload(page);
   await page.getByRole("tab", { name: "Play" }).click();
   const spells2 = page.locator(".panel").filter({
     has: page.getByRole("heading", { name: "Spells" }),

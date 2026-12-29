@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
+import { reload } from "./reload.js";
+
 /**
  * First-visit welcome: three ways in, and the app stays usable however it is
  * left. Every test here starts on empty storage (the config default marks the
@@ -32,7 +34,7 @@ test("Try sample opens the seeded character in Play and never returns", async ({
   await expect(picker(page)).toContainText("Kordrek Ironvein");
   await expect(page.getByRole("tab", { name: "Play" })).toBeFocused();
 
-  await page.reload();
+  await reload(page);
   await expect(page.locator(".seal", { hasText: "Armor Class" })).toBeVisible();
   await expect(welcome(page)).toHaveCount(0);
 });
@@ -55,7 +57,7 @@ test("Escape and Not now dismiss into a usable Build tab", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "Build" })).toBeFocused();
   await expect(page.getByLabel("Character name")).toBeVisible();
 
-  await page.reload();
+  await reload(page);
   await expect(page.getByLabel("Character name")).toBeVisible();
   await expect(welcome(page)).toHaveCount(0);
 });
@@ -125,7 +127,7 @@ test("the sample is tagged by identity: renamed copies keep it, namesakes don't 
   await page.keyboard.press("Escape");
 
   // Edit the real sample's name: it keeps its tag.
-  await page.reload();
+  await reload(page);
   await openPicker(page);
   await page.getByRole("option", { name: /Kordrek Ironvein sample/ }).click();
   await page.getByRole("tab", { name: "Build" }).click();
@@ -144,7 +146,7 @@ test("a deleted sample stays deleted while other characters exist", async ({ pag
   await page.getByRole("button", { name: "Delete this character" }).click();
   await expect(picker(page)).not.toContainText("Kordrek");
 
-  await page.reload();
+  await reload(page);
   const options = await openPicker(page);
   await expect(options).toHaveCount(2);
   await expect(page.locator(".char-switcher-tag")).toHaveCount(0);

@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -34,7 +35,7 @@ async function gotoKordrekBuild(page: Page) {
   await page.goto("/");
   await expect(ac).toBeVisible({ timeout: 20_000 });
   await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE_ID);
-  await page.reload();
+  await reload(page);
   await expect(ac).not.toHaveText("10", { timeout: 20_000 });
   await page.getByRole("tab", { name: "Build" }).click();
 }

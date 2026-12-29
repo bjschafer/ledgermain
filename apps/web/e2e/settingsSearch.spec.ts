@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 const SAMPLE = "sample-kordrek-ironvein";
 
 async function openSettings(page: Page) {
@@ -13,7 +15,7 @@ async function openSettings(page: Page) {
   });
   await expect(async () => {
     await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE);
-    await page.reload();
+    await reload(page);
     await expect(page.getByRole("banner").getByRole("button", { name: /Kordrek/ })).toBeVisible({
       timeout: 5_000,
     });

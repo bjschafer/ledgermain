@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -32,7 +33,7 @@ async function gotoSampleGear(page: Page) {
   await page.goto("/");
   await expect(acValue(page)).toBeVisible({ timeout: 20_000 });
   await page.evaluate((id) => localStorage.setItem("pf1-tracker:activeCharacterId", id), SAMPLE_ID);
-  await page.reload();
+  await reload(page);
   await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
   await page.getByRole("tab", { name: "Build" }).click();
   return page.locator(".panel", { hasText: "Gear & Inventory" });

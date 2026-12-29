@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
 import { typeSearch } from "./search.js";
 
 /**
@@ -266,7 +267,7 @@ test("a homebrew description carrying real markup renders inert", async ({ page 
       "<script>window.__xss = true</script>" +
       '<a href="javascript:window.__xss = true">tap</a>',
   );
-  await page.reload();
+  await reload(page);
 
   await page.getByRole("tab", { name: "Play" }).click();
   const playFeatsPanel = panelByTitle(page, "Feats");

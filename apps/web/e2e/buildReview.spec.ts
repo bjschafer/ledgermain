@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { expect, type Page, test } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The Build tab's Character review panel (#248) in a real browser: the three
  * groups, the jump on click, and the quiet clear state. Each case drives one
@@ -120,7 +122,7 @@ test("a blank build reviews the missing race and class, and each Go lands on its
   await page.getByRole("tab", { name: /^Build/ }).click();
   await page.evaluate(() => localStorage.removeItem("pf1-tracker:activeCharacterId"));
   // A fresh store seeds the sample and a blank character; create a blank one.
-  await page.reload();
+  await reload(page);
   await waitForSheet(page);
   await page.getByRole("tab", { name: /^Build/ }).click();
 

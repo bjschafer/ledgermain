@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * Repeated controls name the thing they change: steppers by their field, row
  * actions by their spell, pool, item, or buff. Names keep the visible words
@@ -32,7 +34,7 @@ async function gotoSample(page: Page) {
     ACTIVE_ID_KEY,
     SAMPLE_ID,
   ] as const);
-  await page.reload();
+  await reload(page);
   await expect(acValue(page)).not.toHaveText("10", { timeout: 20_000 });
 }
 

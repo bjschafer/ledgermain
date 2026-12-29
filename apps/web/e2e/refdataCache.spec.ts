@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The reference data is tens of megabytes, and re-downloading it on every cold
  * browser cache is what stands between a phone on venue wifi and a blank sheet.
@@ -34,7 +36,7 @@ async function firstVisit(page: Page): Promise<void> {
  * URL by now, and Firefox can abort a goto that races it.
  */
 async function secondVisit(page: Page): Promise<void> {
-  await page.reload();
+  await reload(page);
   await sheetReady(page);
 }
 
