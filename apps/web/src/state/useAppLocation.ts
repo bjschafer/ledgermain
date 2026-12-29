@@ -41,7 +41,8 @@ export function useAppLocation(fallback: AppLocation | null): AppLocationStore {
   const location = chosen ?? fallback;
 
   useEffect(() => {
-    if (!chosen && fallback) setChosen(fallback);
+    // A tab click can land between this render and its effect, so the click wins.
+    if (!chosen && fallback) setChosen((prev) => prev ?? fallback);
   }, [chosen, fallback]);
 
   useEffect(() => {

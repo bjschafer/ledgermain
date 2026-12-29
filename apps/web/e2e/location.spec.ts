@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { reload } from "./reload.js";
+
 /**
  * The half of `model/appLocation` that only exists in a live browser: the URL
  * fragment actually being written, a reload landing where you left off, and a
@@ -44,12 +46,32 @@ test("the tab you're on survives a reload", async ({ page }) => {
   await page.getByRole("tab", { name: "Play" }).click();
   await expect(page).toHaveURL(/#\/play/);
 
-  await page.reload();
+  await reload(page);
   await waitForSheet(page);
   await expect(page.getByRole("tab", { name: "Play" })).toHaveAttribute("aria-selected", "true");
 
   expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+});
+
+test("a tab clicked the instant the character appears stays open", async ({ page }) => {
+  // A mutation callback lands after React commits the default tab but before the
+  // effect that records it, the narrowest moment a click can arrive.
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector("#mode-tab-build[aria-selected=true]")) return;
+      observer.disconnect();
+      document.getElementById("mode-tab-settings")!.click();
+    });
+    observer.observe(document, { attributes: true, childList: true, subtree: true });
+  });
+
+  await bootApp(page);
+  await expect(page.getByRole("tab", { name: /^Settings/ })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page).toHaveURL(/#\/settings/);
 });
 
 test("a fresh load of a built character opens on Play", async ({ page }) => {
