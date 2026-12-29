@@ -1,8 +1,8 @@
 import { env } from "cloudflare:test";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createSession, getSession, renewSessionIfStale } from "../src/session.js";
-import { request } from "./helpers.js";
+import { request, stubFetch } from "./helpers.js";
 
 describe("GET /auth/discord/start", () => {
   it("400s when redirect_uri is missing", async () => {
@@ -53,6 +53,8 @@ describe("GET /auth/discord/callback", () => {
 });
 
 describe("OAuth login-CSRF (browser-nonce cookie)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   /**
    * Drive the real /start endpoint and pull out the two halves the callback
    * must correlate: the `state` param sent to GitHub and the browser-nonce
@@ -100,19 +102,45 @@ describe("OAuth login-CSRF (browser-nonce cookie)", () => {
     expect(await replay.text()).toContain("Invalid or expired OAuth state");
   });
 
-  it("a matching nonce cookie passes the CSRF gate (proceeds to the Discord exchange)", async () => {
-    // This test runtime has no fetch mocking available (`fetchMock` is not
-    // exported by this vitest-plugin version) and no real network, so
-    // full login success can't be exercised here — instead assert the
-    // matching cookie gets PAST the nonce gate: the failure we get back is
-    // the 502 from the (unreachable) Discord token exchange, NOT the 400
-    // CSRF rejection. The rejection paths above prove the gate itself.
+  it("a matching nonce cookie signs in as the Discord user and spends the cookie", async () => {
     const { state, cookie } = await startFlow();
+    const replies = [
+      Response.json({ access_token: "discord-token" }),
+      Response.json({ id: "123456789012345678" }),
+    ];
+    const calls = stubFetch(async () => replies.shift()!);
+    const res = await request(`https://api.test/auth/discord/callback?code=abc&state=${state}`, {
+      headers: { cookie },
+      redirect: "manual",
+    });
+
+    expect(calls.map((c) => String(c.input))).toEqual([
+      "https://discord.com/api/oauth2/token",
+      "https://discord.com/api/users/@me",
+    ]);
+    expect(String(calls[0]!.init!.body)).toContain("code=abc");
+    expect(new Headers(calls[1]!.init!.headers).get("authorization")).toBe("Bearer discord-token");
+
+    expect(res.status).toBe(302);
+    expect(res.headers.get("set-cookie")).toContain("__Host-oauth_nonce=; Max-Age=0");
+    const location = new URL(res.headers.get("location")!);
+    expect(location.origin).toBe("http://localhost:5173");
+    const token = new URLSearchParams(location.hash.slice(1)).get("session")!;
+    const me = await request("https://api.test/api/me", {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    expect(await me.json()).toEqual({ ownerId: "discord:123456789012345678" });
+  });
+
+  it("502s without a session when Discord refuses the code", async () => {
+    const { state, cookie } = await startFlow();
+    stubFetch(async () => Response.json({ error: "invalid_grant" }, { status: 400 }));
     const res = await request(`https://api.test/auth/discord/callback?code=abc&state=${state}`, {
       headers: { cookie },
       redirect: "manual",
     });
     expect(res.status).toBe(502);
+    expect(res.headers.get("location")).toBeNull();
     expect(await res.text()).toContain("Discord token exchange failed");
   });
 });

@@ -12,6 +12,7 @@ import { defineConfig } from "vitest/config";
  * you want to run just this package's tests.
  */
 export default defineConfig({
+  test: { setupFiles: ["./test/setup.ts"] },
   plugins: [
     cloudflareTest({
       wrangler: { configPath: "./wrangler.jsonc" },
