@@ -102,11 +102,10 @@ jobs:
       # skipped on a hit.
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: apps/web/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+        run: apps/web/node_modules/.bin/playwright install chromium firefox webkit
 
       - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: apps/web/node_modules/.bin/playwright install-deps chromium firefox webkit
+        run: .github/scripts/install-playwright-deps.sh apps/web/node_modules/.bin/playwright chromium firefox webkit
 
       # Explicit projects make missing WebKit support an error, not a skip.
       # Keep two workers per runner; parallelism comes from separate machines.
@@ -156,11 +155,10 @@ jobs:
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: apps/reference/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+        run: apps/reference/node_modules/.bin/playwright install chromium firefox webkit
 
       - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: apps/reference/node_modules/.bin/playwright install-deps chromium firefox
+        run: .github/scripts/install-playwright-deps.sh apps/reference/node_modules/.bin/playwright chromium firefox
 
       - name: Run e2e tests
         run: bun run e2e:ref -- --workers=2
