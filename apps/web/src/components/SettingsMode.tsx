@@ -1,6 +1,7 @@
 import type { CharacterDoc } from "@pf1/schema";
 
 import type { PlayLayout } from "../state/usePlayLayout.js";
+import type { SheetSide } from "../state/useSheetSide.js";
 import type { TextSize } from "../state/useTextSize.js";
 
 import { SettingsSearch } from "./builder/SettingsSearch.js";
@@ -14,7 +15,7 @@ import type { BuilderProps } from "./builder/types.js";
  * external-character importers, none of which a player opens mid-session.
  *
  * Settings has no stat strip to stack with, so the rail stands alone as the
- * first of the two layout-grid children.
+ * first of this mode's two layout-grid children.
  */
 export function SettingsMode({
   onActiveSection,
@@ -28,6 +29,8 @@ export function SettingsMode({
   onTextSizeChange,
   playLayout,
   onPlayLayoutChange,
+  sheetSide,
+  onSheetSideChange,
   ...props
 }: BuilderProps & {
   onActiveSection: (sectionId: string) => void;
@@ -41,6 +44,8 @@ export function SettingsMode({
   onTextSizeChange: (size: TextSize) => void;
   playLayout: PlayLayout;
   onPlayLayoutChange: (layout: PlayLayout) => void;
+  sheetSide: SheetSide;
+  onSheetSideChange: (side: SheetSide) => void;
 }) {
   return (
     <>
@@ -59,6 +64,8 @@ export function SettingsMode({
           onTextSizeChange={onTextSizeChange}
           playLayout={playLayout}
           onPlayLayoutChange={onPlayLayoutChange}
+          sheetSide={sheetSide}
+          onSheetSideChange={onSheetSideChange}
         />
       </div>
     </>

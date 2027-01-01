@@ -47,6 +47,7 @@ import { loadChunk } from "../../state/loadChunk.js";
 import { downloadCharacter } from "../../state/storageSafety.js";
 import { showToast } from "../../state/toast.js";
 import { PLAY_LAYOUT_LABEL, PLAY_LAYOUTS, type PlayLayout } from "../../state/usePlayLayout.js";
+import { SHEET_SIDE_LABEL, SHEET_SIDES, type SheetSide } from "../../state/useSheetSide.js";
 import { TEXT_SIZE_LABEL, TEXT_SIZES, type TextSize } from "../../state/useTextSize.js";
 import { CopyButton, writeClipboard } from "../CopyButton.js";
 import { Explainer } from "../Explainer.js";
@@ -96,6 +97,8 @@ export function SettingsSection({
   onTextSizeChange,
   playLayout,
   onPlayLayoutChange,
+  sheetSide,
+  onSheetSideChange,
 }: BuilderProps & {
   onImportCharacter: (doc: CharacterDoc) => void;
   onResetAll: () => void;
@@ -107,6 +110,8 @@ export function SettingsSection({
   onTextSizeChange: (size: TextSize) => void;
   playLayout: PlayLayout;
   onPlayLayoutChange: (layout: PlayLayout) => void;
+  sheetSide: SheetSide;
+  onSheetSideChange: (side: SheetSide) => void;
 }) {
   const settings = doc.build.settings ?? {};
   const hpMode = settings.hpMode ?? "average";
@@ -216,6 +221,32 @@ export function SettingsSection({
                     onClick={() => onPlayLayoutChange(l)}
                   >
                     {PLAY_LAYOUT_LABEL[l]}
+                  </button>
+                ))}
+              </div>
+            </Panel>
+          ),
+        },
+        {
+          id: "settings-sheet-side",
+          label: "Sheet Side",
+          node: (
+            <Panel resizable={false} title="Sheet Side" icon={<GearIcon />}>
+              <p className="hint" style={{ marginBottom: 12 }}>
+                Which side of the page the character sheet sits on, with its hit points, armor class
+                and ability scores. On a phone the sheet opens from its own button either way. Not
+                saved with the character: it applies to this browser/device.
+              </p>
+              <div className="chips">
+                {SHEET_SIDES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className="chip"
+                    aria-pressed={sheetSide === s}
+                    onClick={() => onSheetSideChange(s)}
+                  >
+                    {SHEET_SIDE_LABEL[s]}
                   </button>
                 ))}
               </div>

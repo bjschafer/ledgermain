@@ -9,8 +9,8 @@ const SHOW_AFTER_PX = 400;
  * Floating "scroll to top" button shown at every viewport width (unlike
  * `FloatingControls`, whose bottom-right cluster is mobile-only). Anchored
  * bottom-left so it never sits over that cluster's "Sheet" opener, the
- * toast host (bottom-center), or the sticky derived-sheet column that
- * occupies the desktop/tablet layout's right edge.
+ * toast host (bottom-center), or the sticky derived-sheet column on the right;
+ * it swaps to bottom-right when that column is moved to the left (shell.css).
  *
  * The scroll listener is rAF-throttled rather than reacting to every
  * `scroll` event directly: on iPad Safari a fling can dispatch far more

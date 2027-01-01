@@ -51,6 +51,7 @@ import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./state/useMediaQuery.js";
 import { usePlayLayout, type PlayLayout } from "./state/usePlayLayout.js";
+import { useSheetSide } from "./state/useSheetSide.js";
 import { useTextSize, type TextSize } from "./state/useTextSize.js";
 
 /**
@@ -527,6 +528,7 @@ function Workbench({
   const [sheetOpen, setSheetOpen] = useState(false);
   // The Play rail must rescan in the same render that mounts the phone-only panels.
   const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
+  const [sheetSide, setSheetSide] = useSheetSide();
 
   const onBuildSection = useCallback(
     (id: string) => onActiveSection("build", id),
@@ -547,11 +549,30 @@ function Workbench({
     [onActiveSection],
   );
 
+  const sheetColumn = (
+    <div className="sheet-col">
+      <Sheet
+        doc={props.doc}
+        sheet={props.sheet}
+        refData={props.refData}
+        onToggleDamageMode={onToggleDamageMode}
+        onPin={onPin}
+      />
+    </div>
+  );
+
   return (
     <RollDataProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
       <LinkRefDataProvider refData={props.refData}>
         <SpellBonusesProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
-          <div className={`layout layout--with-nav${mode === "play" ? " layout--play" : ""}`}>
+          <div
+            className={`layout layout--with-nav${mode === "play" ? " layout--play" : ""}${
+              sheetSide === "left" ? " layout--sheet-left" : ""
+            }`}
+          >
+            {/* Moved in the DOM rather than with CSS `order`, so Tab follows
+              the columns as they read on screen. */}
+            {sheetSide === "left" && sheetColumn}
             {/* One boundary around the whole mode, rail included: SectionRestore
               is a sibling of the mode tree, so it waits on the same chunk the
               scroll target arrives in. */}
@@ -574,6 +595,8 @@ function Workbench({
                   onTextSizeChange={onTextSizeChange}
                   playLayout={playLayout}
                   onPlayLayoutChange={onPlayLayoutChange}
+                  sheetSide={sheetSide}
+                  onSheetSideChange={setSheetSide}
                 />
               ) : (
                 <>
@@ -589,15 +612,7 @@ function Workbench({
                 </>
               )}
             </Suspense>
-            <div className="sheet-col">
-              <Sheet
-                doc={props.doc}
-                sheet={props.sheet}
-                refData={props.refData}
-                onToggleDamageMode={onToggleDamageMode}
-                onPin={onPin}
-              />
-            </div>
+            {sheetSide === "right" && sheetColumn}
           </div>
           <FloatingControls onOpenSheet={() => setSheetOpen(true)} />
           <ScrollTopButton />

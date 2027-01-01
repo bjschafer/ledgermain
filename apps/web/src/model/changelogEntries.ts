@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-sheet-side",
+    date: "2027-01-01",
+    title: "Put the sheet on the left",
+    note: "Used to a paper sheet, with hit points and ability scores on the left? Settings, Sheet Side moves the character sheet to that side of the page. Each device remembers its own choice.",
+  },
+  {
     id: "2027-01-01-daily-limits",
     date: "2027-01-01",
     title: "Daily limits in the right units",

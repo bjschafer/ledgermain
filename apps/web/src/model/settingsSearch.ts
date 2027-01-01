@@ -6,6 +6,7 @@
 /** Extra words people reach for, keyed by the Settings section id they belong to. */
 const SECTION_ALIASES: Record<string, string[]> = {
   "settings-text-size": ["font size", "font", "zoom", "bigger text", "larger text", "display"],
+  "settings-sheet-side": ["layout", "column", "swap", "move", "left", "right", "ability scores"],
   "settings-skill-list": ["skills", "untrained", "fold", "hide"],
   "settings-hp-mode": ["hp", "hit points", "hit dice", "rolled", "average", "level up"],
   "settings-rest": ["sleep", "overnight", "new day", "healing", "natural healing"],

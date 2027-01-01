@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Play's third column on wide screens, and the setting that turns it off. */
+import { reload } from "./reload.js";
+
+/** Play's third column on wide screens, which side the sheet is on, and their settings. */
 
 async function openSamplePlay(page: Page, width: number) {
   await page.setViewportSize({ width, height: 1000 });
@@ -44,10 +46,60 @@ test("the two-column setting holds on a wide window and across a reload", async 
   await expect(page.locator("#play-spells .panel")).toBeVisible();
   expect(await sideBySide(page)).toBe(false);
 
-  await page.reload();
+  await reload(page);
   await expect(page.locator("#play-spells .panel")).toBeVisible();
   expect(await sideBySide(page)).toBe(false);
   expect(await page.locator(".app").evaluate((el) => el.getBoundingClientRect().width)).toBe(1280);
+});
+
+test("the sheet moves to the left in every mode and stays there across a reload", async ({
+  page,
+}) => {
+  const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+  /** The sheet, the rail and the panels read left to right without overlapping. */
+  const expectSheetFirst = async () => {
+    const sheet = await box(".sheet-col");
+    const nav = await box(".build-nav");
+    const panels = await box(".build-col");
+    expect(sheet.x + sheet.width).toBeLessThanOrEqual(nav.x);
+    expect(nav.x + nav.width).toBeLessThanOrEqual(panels.x);
+    return { sheet, panels };
+  };
+
+  await openSamplePlay(page, 1440);
+  const before = { sheet: await box(".sheet-col"), panels: await box(".build-col") };
+  expect(before.sheet.x).toBeGreaterThan(before.panels.x);
+
+  await page.getByRole("tab", { name: /^Settings/ }).click();
+  await page.getByRole("button", { name: "Sheet on the left" }).click();
+  await expectSheetFirst();
+  await page.getByRole("tab", { name: /^Build/ }).click();
+  await expect(page.locator(".build-col .panel").first()).toBeVisible();
+  await expectSheetFirst();
+
+  await page.getByRole("tab", { name: /^Play/ }).click();
+  await expect(page.locator("#play-spells .panel")).toBeVisible();
+  await reload(page);
+  await expect(page.locator("#play-spells .panel")).toBeVisible();
+  const after = await expectSheetFirst();
+  expect(after.sheet.width).toBeCloseTo(before.sheet.width, 0);
+  expect(after.panels.width).toBeCloseTo(before.panels.width, 0);
+
+  // The scroll button keeps off the sheet column, which never scrolls out from under it.
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect(page.getByRole("button", { name: "Scroll to top" })).toBeVisible();
+  const button = await box(".scroll-top-btn");
+  expect(button.x).toBeGreaterThan(after.sheet.x + after.sheet.width);
+
+  await page.setViewportSize({ width: 1800, height: 1000 });
+  await expect.poll(() => sideBySide(page)).toBe(true);
+  await expectSheetFirst();
+
+  // Phones have no sheet column, and the Sheet opener holds the right corner.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".sheet-col")).toBeHidden();
+  expect((await box(".build-col")).width).toBeGreaterThan(300);
+  expect((await box(".scroll-top-btn")).x).toBe(16);
 });
 
 test("every rail jump highlights its own section when two columns share the line", async ({

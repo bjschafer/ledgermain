@@ -367,9 +367,15 @@
   grid-template-columns: 142px minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
 
+/* The rail stays beside the panels it jumps to, so it lands between the two. */
+.layout.layout--sheet-left {
+  grid-template-columns: minmax(0, 0.95fr) 142px minmax(0, 1.05fr);
+}
+
 @media (max-width: 940px) {
   .layout,
-  .layout.layout--with-nav {
+  .layout.layout--with-nav,
+  .layout.layout--sheet-left {
     /* `minmax(0, 1fr)`, not bare `1fr` — a bare `1fr` track's automatic
        minimum is its content's min-content size, so a panel header that
        refuses to wrap/shrink (e.g. a long `right`-slot hint) can force the
@@ -401,6 +407,10 @@
 
   .app--wide .layout--play {
     grid-template-columns: 142px minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .app--wide .layout--play.layout--sheet-left {
+    grid-template-columns: minmax(0, 1fr) 142px minmax(0, 2fr);
   }
 
   /* The last row is the only flexible one, so a second column taller than the
@@ -480,13 +490,21 @@
 /* Scroll-to-top: shown at every viewport width once the page has scrolled
    past the fold (ScrollTopButton.tsx). Bottom-left so it never overlaps the
    mobile-only cluster above (bottom-right), the toast host (bottom-center),
-   or the sticky `.sheet-col` that occupies the desktop/tablet layout's right
-   edge. */
+   or the sticky `.sheet-col` on the desktop/tablet layout's right edge. With
+   the sheet moved left it swaps corners, except on phones, where the sheet has
+   no column and the "Sheet" opener holds bottom-right. */
 .scroll-top-btn {
   position: fixed;
   left: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: var(--z-floating-controls);
+}
+
+@media (min-width: 941px) {
+  .layout--sheet-left ~ .scroll-top-btn {
+    left: auto;
+    right: 16px;
+  }
 }
 
 .floating-btn {
