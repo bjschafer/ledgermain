@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-arrange-play",
+    date: "2027-01-01",
+    title: "Put Play in your own order",
+    note: "Tap Arrange panels at the end of Play to drag panels where you want them, including between columns. Nothing moves outside that mode. Each device remembers its own order, and Settings, Play Layout can export it to another device or player.",
+  },
+  {
     id: "2027-01-01-missing-daily-limits",
     date: "2027-01-01",
     title: "More class powers show their full daily limit",

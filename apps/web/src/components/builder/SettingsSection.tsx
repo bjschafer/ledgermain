@@ -41,13 +41,14 @@ import {
 } from "../../model/doc.js";
 import type { ImportReport } from "../../model/externalImport.js";
 import { HERO_POINT_CAP } from "../../model/heroPoints.js";
+import type { LayoutChoices } from "../../model/layoutFile.js";
 import { spellsPanelVisible } from "../../model/spellcasting.js";
 import { DEFAULT_XP_TRACK, type XpTrack } from "../../model/xp.js";
 import { loadChunk } from "../../state/loadChunk.js";
 import { downloadCharacter } from "../../state/storageSafety.js";
 import { showToast } from "../../state/toast.js";
-import { PLAY_LAYOUT_LABEL, PLAY_LAYOUTS, type PlayLayout } from "../../state/usePlayLayout.js";
-import { SHEET_SIDE_LABEL, SHEET_SIDES, type SheetSide } from "../../state/useSheetSide.js";
+import { PLAY_LAYOUT_LABEL, PLAY_LAYOUTS } from "../../state/usePlayLayout.js";
+import { SHEET_SIDE_LABEL, SHEET_SIDES } from "../../state/useSheetSide.js";
 import { TEXT_SIZE_LABEL, TEXT_SIZES, type TextSize } from "../../state/useTextSize.js";
 import { CopyButton, writeClipboard } from "../CopyButton.js";
 import { Explainer } from "../Explainer.js";
@@ -56,6 +57,7 @@ import { AccountErasePanel, AccountPanel } from "./AccountPanel.js";
 import { ImportReportPanel } from "../ImportReportPanel.js";
 import { LocalCopyStatus } from "../LocalCopy.js";
 import { ConfirmAction } from "./ConfirmAction.js";
+import { LayoutTransfer } from "./LayoutTransfer.js";
 import { SharePanel } from "./SharePanel.js";
 import { NumberField } from "./NumberField.js";
 import { Panel } from "./Panel.js";
@@ -95,10 +97,9 @@ export function SettingsSection({
   onOpenPrint,
   textSize,
   onTextSizeChange,
-  playLayout,
-  onPlayLayoutChange,
-  sheetSide,
-  onSheetSideChange,
+  layout,
+  onLayoutChange,
+  onArrangePlay,
 }: BuilderProps & {
   onImportCharacter: (doc: CharacterDoc) => void;
   onResetAll: () => void;
@@ -108,10 +109,9 @@ export function SettingsSection({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
-  playLayout: PlayLayout;
-  onPlayLayoutChange: (layout: PlayLayout) => void;
-  sheetSide: SheetSide;
-  onSheetSideChange: (side: SheetSide) => void;
+  layout: LayoutChoices;
+  onLayoutChange: (next: LayoutChoices) => void;
+  onArrangePlay: () => void;
 }) {
   const settings = doc.build.settings ?? {};
   const hpMode = settings.hpMode ?? "average";
@@ -217,13 +217,21 @@ export function SettingsSection({
                     key={l}
                     type="button"
                     className="chip"
-                    aria-pressed={playLayout === l}
-                    onClick={() => onPlayLayoutChange(l)}
+                    aria-pressed={layout.playLayout === l}
+                    onClick={() => onLayoutChange({ ...layout, playLayout: l })}
                   >
                     {PLAY_LAYOUT_LABEL[l]}
                   </button>
                 ))}
               </div>
+              <p className="hint" style={{ margin: "12px 0" }}>
+                You can also put Play's panels in your own order. They only move while you're
+                arranging them, never during play.
+              </p>
+              <button type="button" className="btn-ghost" onClick={onArrangePlay}>
+                Arrange Play panels
+              </button>
+              <LayoutTransfer layout={layout} onLayoutChange={onLayoutChange} />
             </Panel>
           ),
         },
@@ -243,8 +251,8 @@ export function SettingsSection({
                     key={s}
                     type="button"
                     className="chip"
-                    aria-pressed={sheetSide === s}
-                    onClick={() => onSheetSideChange(s)}
+                    aria-pressed={layout.sheetSide === s}
+                    onClick={() => onLayoutChange({ ...layout, sheetSide: s })}
                   >
                     {SHEET_SIDE_LABEL[s]}
                   </button>

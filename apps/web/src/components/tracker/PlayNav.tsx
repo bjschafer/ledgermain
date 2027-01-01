@@ -5,6 +5,7 @@ import { isBuffLive } from "@pf1/engine";
 import { activeAbilityAfflictions, totalNegativeLevels } from "../../model/afflictions.js";
 import { heroPoints } from "../../model/heroPoints.js";
 import { effectiveHp, isHpLow } from "../../model/hp.js";
+import type { PlayArrangement } from "../../model/playArrangement.js";
 import type { BuilderProps } from "../builder/types.js";
 import { SectionNav, type NavBadge } from "../SectionNav.js";
 
@@ -80,10 +81,20 @@ export function PlayNav({
   sheet,
   sessionLog,
   narrow,
+  arrangement,
+  arranging,
   onActiveChange,
-}: BuilderProps & { narrow: boolean; onActiveChange?: (sectionId: string) => void }) {
+}: BuilderProps & {
+  narrow: boolean;
+  arrangement: PlayArrangement;
+  arranging: boolean;
+  onActiveChange?: (sectionId: string) => void;
+}) {
   const badges = usePlayBadges({ doc, sheet });
-  const revision = useMemo(() => [doc, narrow, sessionLog], [doc, narrow, sessionLog]);
+  const revision = useMemo(
+    () => [doc, narrow, sessionLog, arrangement],
+    [doc, narrow, sessionLog, arrangement],
+  );
 
   return (
     <SectionNav
@@ -92,6 +103,8 @@ export function PlayNav({
       ariaLabel="Jump to play section"
       className="play-nav"
       badges={badges}
+      // Its jumps land under the arrange toolbar, and open collapsed panels on the way.
+      inert={arranging}
       onActiveChange={onActiveChange}
     />
   );

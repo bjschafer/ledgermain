@@ -1,7 +1,6 @@
 import type { CharacterDoc } from "@pf1/schema";
 
-import type { PlayLayout } from "../state/usePlayLayout.js";
-import type { SheetSide } from "../state/useSheetSide.js";
+import type { LayoutChoices } from "../model/layoutFile.js";
 import type { TextSize } from "../state/useTextSize.js";
 
 import { SettingsSearch } from "./builder/SettingsSearch.js";
@@ -27,10 +26,9 @@ export function SettingsMode({
   onOpenPrint,
   textSize,
   onTextSizeChange,
-  playLayout,
-  onPlayLayoutChange,
-  sheetSide,
-  onSheetSideChange,
+  layout,
+  onLayoutChange,
+  onArrangePlay,
   ...props
 }: BuilderProps & {
   onActiveSection: (sectionId: string) => void;
@@ -42,10 +40,9 @@ export function SettingsMode({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
-  playLayout: PlayLayout;
-  onPlayLayoutChange: (layout: PlayLayout) => void;
-  sheetSide: SheetSide;
-  onSheetSideChange: (side: SheetSide) => void;
+  layout: LayoutChoices;
+  onLayoutChange: (next: LayoutChoices) => void;
+  onArrangePlay: () => void;
 }) {
   return (
     <>
@@ -62,10 +59,9 @@ export function SettingsMode({
           onOpenPrint={onOpenPrint}
           textSize={textSize}
           onTextSizeChange={onTextSizeChange}
-          playLayout={playLayout}
-          onPlayLayoutChange={onPlayLayoutChange}
-          sheetSide={sheetSide}
-          onSheetSideChange={onSheetSideChange}
+          layout={layout}
+          onLayoutChange={onLayoutChange}
+          onArrangePlay={onArrangePlay}
         />
       </div>
     </>

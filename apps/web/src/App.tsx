@@ -38,19 +38,22 @@ import { Welcome } from "./components/Welcome.js";
 import { PlayNav } from "./components/tracker/PlayNav.js";
 import { StatStrip } from "./components/tracker/StatStrip.js";
 import { Tracker } from "./components/tracker/Tracker.js";
+import type { LayoutChoices } from "./model/layoutFile.js";
+import type { PlayArrangement } from "./model/playArrangement.js";
 import { getRefDataProgress, subscribeRefDataProgress } from "./refdata/loader.js";
 import { RollDataProvider } from "./state/rollData.js";
 import { LinkRefDataProvider } from "./state/linkRefData.js";
 import { SpellBonusesProvider } from "./state/spellBonuses.js";
 import { prefersReducedMotion } from "./state/motion.js";
-import { useJumpRequest, type JumpRequest } from "./state/navigation.js";
+import { requestJump, useJumpRequest, type JumpRequest } from "./state/navigation.js";
 import { expandPanelsIn } from "./state/panelExpand.js";
 import { requestPersistenceQuietly } from "./state/storageSafety.js";
 import { loadChunk } from "./state/loadChunk.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./state/useMediaQuery.js";
-import { usePlayLayout, type PlayLayout } from "./state/usePlayLayout.js";
+import { usePlayArrangement } from "./state/usePlayArrangement.js";
+import { usePlayLayout } from "./state/usePlayLayout.js";
 import { useSheetSide } from "./state/useSheetSide.js";
 import { useTextSize, type TextSize } from "./state/useTextSize.js";
 
@@ -178,6 +181,17 @@ export function App() {
   const [printOpen, setPrintOpen] = useState(false);
   const [textSize, setTextSize] = useTextSize();
   const [playLayout, setPlayLayout] = usePlayLayout();
+  // Held here, above Print, so an Undo toast still reaches the page after a trip there and back.
+  const [sheetSide, setSheetSide] = useSheetSide();
+  const [arrangement, setArrangement] = usePlayArrangement();
+  const onLayoutChange = useCallback(
+    (next: LayoutChoices) => {
+      setArrangement(next.arrangement);
+      setPlayLayout(next.playLayout);
+      setSheetSide(next.sheetSide);
+    },
+    [setArrangement, setPlayLayout, setSheetSide],
+  );
   const changelogUnseen = useChangelogCue(mode, store.status === "ready");
   const jumpTarget = useJumpTarget(setMode);
   // Decided once from the URL as it arrived: our own fragment replaces it as soon as the app settles.
@@ -380,8 +394,9 @@ export function App() {
               onOpenPrint={() => setPrintOpen(true)}
               textSize={textSize}
               onTextSizeChange={setTextSize}
-              playLayout={playLayout}
-              onPlayLayoutChange={setPlayLayout}
+              layout={{ arrangement, playLayout, sheetSide }}
+              onLayoutChange={onLayoutChange}
+              onArrangementChange={setArrangement}
             />
           )}
         </div>
@@ -505,8 +520,9 @@ function Workbench({
   onOpenPrint,
   textSize,
   onTextSizeChange,
-  playLayout,
-  onPlayLayoutChange,
+  layout,
+  onLayoutChange,
+  onArrangementChange,
   ...props
 }: BuilderProps & {
   mode: Mode;
@@ -522,13 +538,22 @@ function Workbench({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
-  playLayout: PlayLayout;
-  onPlayLayoutChange: (layout: PlayLayout) => void;
+  layout: LayoutChoices;
+  onLayoutChange: (next: LayoutChoices) => void;
+  onArrangementChange: (next: PlayArrangement) => void;
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   // The Play rail must rescan in the same render that mounts the phone-only panels.
   const narrow = useMediaQuery(NARROW_LAYOUT_QUERY);
-  const [sheetSide, setSheetSide] = useSheetSide();
+  const [arranging, setArranging] = useState(false);
+  // Leaving Play ends it: coming back mid-fight should show panels, not tiles.
+  useEffect(() => {
+    if (mode !== "play") setArranging(false);
+  }, [mode]);
+  const onArrangePlay = useCallback(() => {
+    setArranging(true);
+    requestJump({ mode: "play" });
+  }, []);
 
   const onBuildSection = useCallback(
     (id: string) => onActiveSection("build", id),
@@ -555,7 +580,7 @@ function Workbench({
         <SpellBonusesProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
           <div
             className={`layout layout--with-nav${mode === "play" ? " layout--play" : ""}${
-              sheetSide === "left" ? " layout--sheet-left" : ""
+              layout.sheetSide === "left" ? " layout--sheet-left" : ""
             }`}
           >
             {/* One boundary around the whole mode, rail included: SectionRestore
@@ -578,10 +603,9 @@ function Workbench({
                   onOpenPrint={onOpenPrint}
                   textSize={textSize}
                   onTextSizeChange={onTextSizeChange}
-                  playLayout={playLayout}
-                  onPlayLayoutChange={onPlayLayoutChange}
-                  sheetSide={sheetSide}
-                  onSheetSideChange={setSheetSide}
+                  layout={layout}
+                  onLayoutChange={onLayoutChange}
+                  onArrangePlay={onArrangePlay}
                 />
               ) : (
                 <>
@@ -589,10 +613,23 @@ function Workbench({
                     jump rail (see components/tracker/PlayNav). */}
                   <div className="mobile-build-header">
                     <StatStrip {...props} playing />
-                    <PlayNav {...props} narrow={narrow} onActiveChange={onPlaySection} />
+                    <PlayNav
+                      {...props}
+                      narrow={narrow}
+                      arrangement={layout.arrangement}
+                      arranging={arranging}
+                      onActiveChange={onPlaySection}
+                    />
                   </div>
                   <div className="build-col">
-                    <Tracker {...props} narrow={narrow} />
+                    <Tracker
+                      {...props}
+                      narrow={narrow}
+                      arrangement={layout.arrangement}
+                      onArrangementChange={onArrangementChange}
+                      arranging={arranging}
+                      onArrangingChange={setArranging}
+                    />
                   </div>
                 </>
               )}

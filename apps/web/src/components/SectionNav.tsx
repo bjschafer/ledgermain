@@ -31,8 +31,8 @@ export interface Section {
   group: string;
 }
 
-function sameIds(a: readonly Section[], b: readonly Section[]): boolean {
-  return a.length === b.length && a.every((s, i) => s.id === b[i]!.id);
+function sameSections(a: readonly Section[], b: readonly Section[]): boolean {
+  return a.length === b.length && a.every((s, i) => s.id === b[i]!.id && s.group === b[i]!.group);
 }
 
 /**
@@ -56,7 +56,7 @@ export function useNavSections(containerSelector: string, revision: unknown): Se
         group: el.dataset.navGroup ?? "",
       });
     }
-    setSections((prev) => (sameIds(prev, present) ? prev : present));
+    setSections((prev) => (sameSections(prev, present) ? prev : present));
   }, [containerSelector, revision]);
 
   return sections;
@@ -83,6 +83,7 @@ export function SectionNav({
   ariaLabel,
   className,
   badges,
+  inert,
   onActiveChange,
 }: {
   /** Selector for the anchors to list, e.g. `".tracker-col [data-nav-label]"`. */
@@ -92,6 +93,8 @@ export function SectionNav({
   ariaLabel: string;
   className?: string;
   badges?: Partial<Record<string, NavBadge>>;
+  /** Shows the list without letting it be used. */
+  inert?: boolean;
   /** Notified as the reader scrolls, so the app can remember the place. */
   onActiveChange?: (sectionId: string) => void;
 }) {
@@ -120,6 +123,7 @@ export function SectionNav({
       ref={navRef}
       className={`build-nav${className ? ` ${className}` : ""}`}
       aria-label={ariaLabel}
+      inert={inert}
     >
       <SectionIndex groups={indexGroups} active={active} onJump={jumpTo} />
       {groups.map(({ group, items }) => (

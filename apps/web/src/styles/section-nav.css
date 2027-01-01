@@ -307,8 +307,9 @@
 
 /* Collapse a whole group (label included) when none of its panels rendered —
    every conditional panel self-hides to `null`, so a group with no `.panel`
-   inside is empty. */
-.play-group:not(:has(.panel)),
+   inside is empty. A group with a toolbar stays for its button (New day), even
+   when the player has moved every panel out of it. */
+.play-group:not(:has(.panel, .play-group-toolbar)),
 .settings-group:not(:has(.panel)) {
   display: none;
 }

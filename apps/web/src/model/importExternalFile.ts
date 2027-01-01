@@ -20,6 +20,7 @@ import { importFoundryActor, isFoundryActorExport } from "./importFoundry.js";
 import { importHeroLabPortfolio, importHeroLabXml } from "./importHeroLab.js";
 import { importPathbuilderJson } from "./importPathbuilder.js";
 import { importPathbuilderHtml, isPathbuilderStatBlockHtml } from "./importPathbuilderHtml.js";
+import { isLayoutFile } from "./layoutFile.js";
 import { looksLikeZip } from "./zip.js";
 
 export interface ImportedCharacter {
@@ -69,6 +70,12 @@ export async function importCharacterFile(
     parsed = JSON.parse(text);
   } catch {
     throw new Error("That file isn't valid JSON or XML: couldn't read it as any supported format.");
+  }
+  // The Pathbuilder reader below takes any object, and would make an empty character of it.
+  if (isLayoutFile(parsed)) {
+    throw new Error(
+      "That's a layout file, not a character. Import it in Settings, under Play Layout.",
+    );
   }
 
   try {

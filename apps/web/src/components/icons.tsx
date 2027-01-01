@@ -277,6 +277,17 @@ export function SwapIcon() {
   );
 }
 
+export function GripIcon() {
+  return (
+    <Icon>
+      <path
+        d="M9 6V6.01M15 6V6.01M9 12V12.01M15 12V12.01M9 18V18.01M15 18V18.01"
+        strokeWidth="2.75"
+      />
+    </Icon>
+  );
+}
+
 export function ClawIcon() {
   return (
     <Icon>
