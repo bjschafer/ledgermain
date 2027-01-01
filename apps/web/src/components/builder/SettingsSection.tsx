@@ -46,6 +46,7 @@ import { DEFAULT_XP_TRACK, type XpTrack } from "../../model/xp.js";
 import { loadChunk } from "../../state/loadChunk.js";
 import { downloadCharacter } from "../../state/storageSafety.js";
 import { showToast } from "../../state/toast.js";
+import { PLAY_LAYOUT_LABEL, PLAY_LAYOUTS, type PlayLayout } from "../../state/usePlayLayout.js";
 import { TEXT_SIZE_LABEL, TEXT_SIZES, type TextSize } from "../../state/useTextSize.js";
 import { CopyButton, writeClipboard } from "../CopyButton.js";
 import { Explainer } from "../Explainer.js";
@@ -93,6 +94,8 @@ export function SettingsSection({
   onOpenPrint,
   textSize,
   onTextSizeChange,
+  playLayout,
+  onPlayLayoutChange,
 }: BuilderProps & {
   onImportCharacter: (doc: CharacterDoc) => void;
   onResetAll: () => void;
@@ -102,6 +105,8 @@ export function SettingsSection({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
+  playLayout: PlayLayout;
+  onPlayLayoutChange: (layout: PlayLayout) => void;
 }) {
   const settings = doc.build.settings ?? {};
   const hpMode = settings.hpMode ?? "average";
@@ -185,6 +190,32 @@ export function SettingsSection({
                     onClick={() => onTextSizeChange(s)}
                   >
                     {TEXT_SIZE_LABEL[s]}
+                  </button>
+                ))}
+              </div>
+            </Panel>
+          ),
+        },
+        {
+          id: "settings-play-layout",
+          label: "Play Layout",
+          node: (
+            <Panel resizable={false} title="Play Layout" icon={<GearIcon />}>
+              <p className="hint" style={{ marginBottom: 12 }}>
+                On a wide window, Play can put spells, resources and items in their own column
+                beside hit points, buffs and conditions. Narrower windows always use two columns or
+                one. Not saved with the character: it applies to this browser/device.
+              </p>
+              <div className="chips">
+                {PLAY_LAYOUTS.map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    className="chip"
+                    aria-pressed={playLayout === l}
+                    onClick={() => onPlayLayoutChange(l)}
+                  >
+                    {PLAY_LAYOUT_LABEL[l]}
                   </button>
                 ))}
               </div>

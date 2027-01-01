@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-wide-play",
+    date: "2027-01-01",
+    title: "Play fills a wide screen",
+    note: "On a wide window, Play puts spells, resources and items in their own column beside hit points, buffs and conditions. Prefer it the way it was? Pick two columns under Settings, Play Layout.",
+  },
+  {
     id: "2026-12-21-tap-your-stats",
     date: "2026-12-21",
     title: "Take a hit from anywhere",

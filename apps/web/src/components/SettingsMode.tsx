@@ -1,5 +1,6 @@
 import type { CharacterDoc } from "@pf1/schema";
 
+import type { PlayLayout } from "../state/usePlayLayout.js";
 import type { TextSize } from "../state/useTextSize.js";
 
 import { SettingsSearch } from "./builder/SettingsSearch.js";
@@ -25,6 +26,8 @@ export function SettingsMode({
   onOpenPrint,
   textSize,
   onTextSizeChange,
+  playLayout,
+  onPlayLayoutChange,
   ...props
 }: BuilderProps & {
   onActiveSection: (sectionId: string) => void;
@@ -36,6 +39,8 @@ export function SettingsMode({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
+  playLayout: PlayLayout;
+  onPlayLayoutChange: (layout: PlayLayout) => void;
 }) {
   return (
     <>
@@ -52,6 +57,8 @@ export function SettingsMode({
           onOpenPrint={onOpenPrint}
           textSize={textSize}
           onTextSizeChange={onTextSizeChange}
+          playLayout={playLayout}
+          onPlayLayoutChange={onPlayLayoutChange}
         />
       </div>
     </>

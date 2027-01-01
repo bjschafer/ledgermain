@@ -14,9 +14,10 @@ import { expandPanelsIn } from "./panelExpand.js";
  * anchors' `scroll-margin-top` reads, so every `scrollIntoView` in the app
  * (rail taps, deep links, remembered position) lands on the same line.
  *
- * A section is active once its top has reached that line. Near the end of the
- * page a short section can never reach it, so a tapped section stays active
- * until the reader scrolls on their own.
+ * The active section is the one whose top most recently passed that line, in
+ * whichever column it sits. A tapped section stays active while it is still on
+ * the line (a neighbor in the other column may share it) and at the end of the
+ * page, where a short section can never reach the line.
  */
 
 const SCROLL_OFFSET_VAR = "--section-scroll-offset";
@@ -103,20 +104,23 @@ export function useActiveSection(
 
     const compute = () => {
       const end = atPageEnd();
-      // A pin only outlives its jump while the page is stuck at the end.
-      if (pinned.current && !jumping.current && !end) pinned.current = null;
+      const line = obscuredTop(nav, narrow) + GAP_PX;
+      if (pinned.current && !jumping.current && !end) {
+        const top = document.getElementById(pinned.current)?.getBoundingClientRect().top;
+        if (top === undefined || Math.abs(top - line) > TOLERANCE_PX) pinned.current = null;
+      }
       let next: string;
       if (pinned.current && idList.includes(pinned.current)) {
         next = pinned.current;
-      } else if (end) {
-        next = idList[idList.length - 1]!;
       } else {
-        const line = obscuredTop(nav, narrow) + GAP_PX + TOLERANCE_PX;
+        // At the end of the page nothing below the line can still come up to it.
+        const limit = end ? Infinity : line + TOLERANCE_PX;
         next = idList[0]!;
+        let nearest = -Infinity;
         for (const id of idList) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          if (el.getBoundingClientRect().top > line) break;
+          const top = document.getElementById(id)?.getBoundingClientRect().top;
+          if (top === undefined || top > limit || top <= nearest) continue;
+          nearest = top;
           next = id;
         }
       }

@@ -49,6 +49,10 @@ import type { BuilderProps } from "../builder/types.js";
  * sticky `PlayNav` jump rail (rendered from `App.tsx`'s layout header). Panels
  * self-hide when they don't apply; empty groups collapse away via CSS `:has`.
  *
+ * On wide screens CSS moves `beside` into a second column. The markup is the
+ * same at every width, so crossing the breakpoint never remounts a panel and
+ * loses a half-typed amount or an open dialog.
+ *
  * Each is also wrapped in its own `PanelBoundary`, so one panel throwing during
  * a fight loses that panel and not the sheet.
  */
@@ -63,6 +67,22 @@ interface Group {
   name: string;
   action?: ReactNode;
   sections: Section[];
+  /** Follows `sections` when stacked; its own column on wide screens. */
+  beside?: Section[];
+}
+
+function renderSections(group: string, sections: Section[]) {
+  return sections.map((section) => (
+    <div
+      className="play-section"
+      id={section.id}
+      data-nav-label={section.label}
+      data-nav-group={group}
+      key={section.id}
+    >
+      <PanelBoundary label={section.label}>{section.node}</PanelBoundary>
+    </div>
+  ));
 }
 
 export function Tracker(props: BuilderProps & { narrow: boolean }) {
@@ -102,6 +122,8 @@ export function Tracker(props: BuilderProps & { narrow: boolean }) {
             ]
           : []),
         { id: "play-stances", label: "Stances", node: <CombatStancesPanel {...props} /> },
+      ],
+      beside: [
         { id: "play-spells", label: "Spells", node: <PreparedSpellsPanel {...props} /> },
         { id: "play-sla", label: "Spell-Like", node: <SpellLikeAbilitiesPanel {...props} /> },
         { id: "play-resources", label: "Resources", node: <ResourcesPanel {...props} /> },
@@ -171,17 +193,10 @@ export function Tracker(props: BuilderProps & { narrow: boolean }) {
           ) : (
             <h3 className="play-group-head">{group.name}</h3>
           )}
-          {group.sections.map((section) => (
-            <div
-              className="play-section"
-              id={section.id}
-              data-nav-label={section.label}
-              data-nav-group={group.name}
-              key={section.id}
-            >
-              <PanelBoundary label={section.label}>{section.node}</PanelBoundary>
-            </div>
-          ))}
+          <div className="play-group-main">{renderSections(group.name, group.sections)}</div>
+          {group.beside ? (
+            <div className="play-group-beside">{renderSections(group.name, group.beside)}</div>
+          ) : null}
         </section>
       ))}
     </div>

@@ -114,6 +114,7 @@ async function expandPanels(page: Page) {
 }
 
 for (const viewport of [
+  { name: "wide", width: 1700, height: 960 },
   { name: "desktop", width: 1440, height: 960 },
   { name: "phone", width: 390, height: 844 },
 ]) {

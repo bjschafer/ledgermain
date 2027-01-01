@@ -50,6 +50,7 @@ import { loadChunk } from "./state/loadChunk.js";
 import { useAppLocation } from "./state/useAppLocation.js";
 import { useCharacter } from "./state/useCharacter.js";
 import { NARROW_LAYOUT_QUERY, useMediaQuery } from "./state/useMediaQuery.js";
+import { usePlayLayout, type PlayLayout } from "./state/usePlayLayout.js";
 import { useTextSize, type TextSize } from "./state/useTextSize.js";
 
 /**
@@ -175,6 +176,7 @@ export function App() {
   const mode = location?.mode;
   const [printOpen, setPrintOpen] = useState(false);
   const [textSize, setTextSize] = useTextSize();
+  const [playLayout, setPlayLayout] = usePlayLayout();
   const changelogUnseen = useChangelogCue(mode, store.status === "ready");
   const jumpTarget = useJumpTarget(setMode);
   // Decided once from the URL as it arrived: our own fragment replaces it as soon as the app settles.
@@ -209,7 +211,7 @@ export function App() {
   }
 
   return (
-    <div className="app">
+    <div className={playLayout === "wide" ? "app app--wide" : "app"}>
       {welcomeOpen && store.refData && store.doc && (
         <Welcome
           refData={store.refData}
@@ -377,6 +379,8 @@ export function App() {
               onOpenPrint={() => setPrintOpen(true)}
               textSize={textSize}
               onTextSizeChange={setTextSize}
+              playLayout={playLayout}
+              onPlayLayoutChange={setPlayLayout}
             />
           )}
         </div>
@@ -500,6 +504,8 @@ function Workbench({
   onOpenPrint,
   textSize,
   onTextSizeChange,
+  playLayout,
+  onPlayLayoutChange,
   ...props
 }: BuilderProps & {
   mode: Mode;
@@ -515,6 +521,8 @@ function Workbench({
   onOpenPrint: () => void;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
+  playLayout: PlayLayout;
+  onPlayLayoutChange: (layout: PlayLayout) => void;
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   // The Play rail must rescan in the same render that mounts the phone-only panels.
@@ -543,7 +551,7 @@ function Workbench({
     <RollDataProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
       <LinkRefDataProvider refData={props.refData}>
         <SpellBonusesProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
-          <div className="layout layout--with-nav">
+          <div className={`layout layout--with-nav${mode === "play" ? " layout--play" : ""}`}>
             {/* One boundary around the whole mode, rail included: SectionRestore
               is a sibling of the mode tree, so it waits on the same chunk the
               scroll target arrives in. */}
@@ -564,6 +572,8 @@ function Workbench({
                   onOpenPrint={onOpenPrint}
                   textSize={textSize}
                   onTextSizeChange={onTextSizeChange}
+                  playLayout={playLayout}
+                  onPlayLayoutChange={onPlayLayoutChange}
                 />
               ) : (
                 <>
