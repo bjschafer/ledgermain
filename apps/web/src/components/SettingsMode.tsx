@@ -15,7 +15,7 @@ import type { BuilderProps } from "./builder/types.js";
  * external-character importers, none of which a player opens mid-session.
  *
  * Settings has no stat strip to stack with, so the rail stands alone as the
- * first of this mode's two layout-grid children.
+ * first of the two layout-grid children.
  */
 export function SettingsMode({
   onActiveSection,

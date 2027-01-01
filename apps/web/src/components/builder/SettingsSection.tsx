@@ -233,9 +233,9 @@ export function SettingsSection({
           node: (
             <Panel resizable={false} title="Sheet Side" icon={<GearIcon />}>
               <p className="hint" style={{ marginBottom: 12 }}>
-                Which side of the page the character sheet sits on, with its hit points, armor class
-                and ability scores. On a phone the sheet opens from its own button either way. Not
-                saved with the character: it applies to this browser/device.
+                Which side of the panels the character sheet sits on, with its hit points, armor
+                class and ability scores. On a phone the sheet opens from its own button either way.
+                Not saved with the character: it applies to this browser/device.
               </p>
               <div className="chips">
                 {SHEET_SIDES.map((s) => (

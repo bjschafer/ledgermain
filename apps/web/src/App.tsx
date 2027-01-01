@@ -549,18 +549,6 @@ function Workbench({
     [onActiveSection],
   );
 
-  const sheetColumn = (
-    <div className="sheet-col">
-      <Sheet
-        doc={props.doc}
-        sheet={props.sheet}
-        refData={props.refData}
-        onToggleDamageMode={onToggleDamageMode}
-        onPin={onPin}
-      />
-    </div>
-  );
-
   return (
     <RollDataProvider doc={props.doc} sheet={props.sheet} refData={props.refData}>
       <LinkRefDataProvider refData={props.refData}>
@@ -570,9 +558,6 @@ function Workbench({
               sheetSide === "left" ? " layout--sheet-left" : ""
             }`}
           >
-            {/* Moved in the DOM rather than with CSS `order`, so Tab follows
-              the columns as they read on screen. */}
-            {sheetSide === "left" && sheetColumn}
             {/* One boundary around the whole mode, rail included: SectionRestore
               is a sibling of the mode tree, so it waits on the same chunk the
               scroll target arrives in. */}
@@ -612,7 +597,15 @@ function Workbench({
                 </>
               )}
             </Suspense>
-            {sheetSide === "right" && sheetColumn}
+            <div className="sheet-col">
+              <Sheet
+                doc={props.doc}
+                sheet={props.sheet}
+                refData={props.refData}
+                onToggleDamageMode={onToggleDamageMode}
+                onPin={onPin}
+              />
+            </div>
           </div>
           <FloatingControls onOpenSheet={() => setSheetOpen(true)} />
           <ScrollTopButton />

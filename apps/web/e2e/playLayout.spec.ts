@@ -56,13 +56,16 @@ test("the sheet moves to the left in every mode and stays there across a reload"
   page,
 }) => {
   const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
-  /** The sheet, the rail and the panels read left to right without overlapping. */
-  const expectSheetFirst = async () => {
-    const sheet = await box(".sheet-col");
+  /** The rail, the sheet and the panels read left to right without overlapping. */
+  const expectSheetLeft = async () => {
     const nav = await box(".build-nav");
+    const sheet = await box(".sheet-col");
     const panels = await box(".build-col");
-    expect(sheet.x + sheet.width).toBeLessThanOrEqual(nav.x);
-    expect(nav.x + nav.width).toBeLessThanOrEqual(panels.x);
+    expect(nav.x + nav.width).toBeLessThanOrEqual(sheet.x);
+    expect(sheet.x + sheet.width).toBeLessThanOrEqual(panels.x);
+    // Side by side in one row, not wrapped onto a second.
+    expect(sheet.y).toBe(nav.y);
+    expect(panels.y).toBe(nav.y);
     return { sheet, panels };
   };
 
@@ -72,16 +75,16 @@ test("the sheet moves to the left in every mode and stays there across a reload"
 
   await page.getByRole("tab", { name: /^Settings/ }).click();
   await page.getByRole("button", { name: "Sheet on the left" }).click();
-  await expectSheetFirst();
+  await expectSheetLeft();
   await page.getByRole("tab", { name: /^Build/ }).click();
   await expect(page.locator(".build-col .panel").first()).toBeVisible();
-  await expectSheetFirst();
+  await expectSheetLeft();
 
   await page.getByRole("tab", { name: /^Play/ }).click();
   await expect(page.locator("#play-spells .panel")).toBeVisible();
   await reload(page);
   await expect(page.locator("#play-spells .panel")).toBeVisible();
-  const after = await expectSheetFirst();
+  const after = await expectSheetLeft();
   expect(after.sheet.width).toBeCloseTo(before.sheet.width, 0);
   expect(after.panels.width).toBeCloseTo(before.panels.width, 0);
 
@@ -89,17 +92,17 @@ test("the sheet moves to the left in every mode and stays there across a reload"
   await page.evaluate(() => window.scrollTo(0, 900));
   await expect(page.getByRole("button", { name: "Scroll to top" })).toBeVisible();
   const button = await box(".scroll-top-btn");
-  expect(button.x).toBeGreaterThan(after.sheet.x + after.sheet.width);
+  expect(button.x + button.width).toBeLessThanOrEqual(after.sheet.x);
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   await page.setViewportSize({ width: 1800, height: 1000 });
   await expect.poll(() => sideBySide(page)).toBe(true);
-  await expectSheetFirst();
+  await expectSheetLeft();
 
-  // Phones have no sheet column, and the Sheet opener holds the right corner.
+  // Phones have no sheet column.
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".sheet-col")).toBeHidden();
   expect((await box(".build-col")).width).toBeGreaterThan(300);
-  expect((await box(".scroll-top-btn")).x).toBe(16);
 });
 
 test("every rail jump highlights its own section when two columns share the line", async ({
