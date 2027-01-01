@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-missing-daily-limits",
+    date: "2027-01-01",
+    title: "More class powers show their full daily limit",
+    note: "Spirit of the Warrior, Dark Half, Rewind Time and others left out their daily limit, or the extra uses you gain with level. A few, such as Silencing Strike and Flicker, promised too many uses, so check yours.",
+  },
+  {
     id: "2027-01-01-sheet-side",
     date: "2027-01-01",
     title: "Put the sheet on the left",

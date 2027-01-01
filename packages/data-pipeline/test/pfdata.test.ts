@@ -404,6 +404,64 @@ describe("pfDataDescriptionToHtml: ::ab scaling, uses, and sections", () => {
     );
   });
 
+  it("reads a per-step cap with no start level as one per step, not one plus one per step", () => {
+    const cap = (props: string) => one(`::ab[X (Su)]{ability="Text." ${props}}`);
+    // Bastion of the Monument: "rounds per day equal to half his cavalier level".
+    expect(cap("useInc=cavalier~2 useUnit=r useNC=1")).toContain(
+      "You can use this ability for a number of rounds per day equal to half your cavalier level. These rounds do not need to be consecutive, but they must be spent in 1-round increments.",
+    );
+    // Flicker, Whimsy mystery: "times per day equal to half your oracle level (minimum 1)".
+    expect(cap("useInc=oracle~2 useM")).toContain(
+      "a number of times per day equal to half your oracle level (minimum 1).",
+    );
+    // Envenom, Serpentine bloodline: once at 3rd, again every three levels.
+    expect(cap('useInc=sorcerer~3 useF="3~1~3"')).toContain(
+      "You can use this ability once per day for every 3 sorcerer levels you have.",
+    );
+  });
+
+  it("states caps that multiply the level or add a modifier to it", () => {
+    const cap = (props: string) => one(`::ab[X (Su)]{ability="Text." ${props}}`);
+    expect(cap("useL=medium~10 useUnit=m useNC=1")).toContain(
+      "for a number of minutes per day equal to 10 × your medium level.",
+    );
+    expect(cap("useLMod=slayer~Charisma3")).toContain(
+      "a number of times per day equal to 3 + your slayer level + your Charisma modifier.",
+    );
+    // Lay on Hands, Core Rulebook 61.
+    expect(cap('useLMod="half your paladin~Charisma"')).toContain(
+      "a number of times per day equal to half your paladin level + your Charisma modifier.",
+    );
+  });
+
+  it("adds what prose saying only 'once per day' leaves out", () => {
+    // Rewind Time: "at 11th level, and every four levels thereafter, an additional time per day".
+    const rewind = one(
+      '::ab[Rewind Time (Su)]{immediate="Once per day, you can reroll." useInc=oracle~4~7 useF="7~1~4"}',
+    );
+    expect(rewind).toContain(
+      "You can use this ability one additional time per day for every 4 oracle levels beyond 7th.",
+    );
+    // Pass the Torch, Apocalypse mystery: one use, lasting half the level in rounds.
+    expect(
+      one(
+        '::ab[Pass the Torch (Su)]{swift="Once per day, you can ignite." useInc=oracle~2 useUnit=r}',
+      ),
+    ).toContain("You can use this ability for a number of rounds equal to half your oracle level.");
+    // Heavenly Fire: the "once per day" is the target's limit, not the sorcerer's.
+    expect(
+      one(
+        '::ab[Heavenly Fire (Sp)]{standard="A creature cannot benefit more than once per day." useMod=Charisma3}',
+      ),
+    ).toContain("a number of times per day equal to 3 + your Charisma modifier.");
+    expect(one('::ab[X (Su)]{ability="Once per day, you can fly." useF="1~1"}')).not.toContain(
+      "You can use this ability",
+    );
+    expect(
+      one('::ab[X (Su)]{ability="Use it a number of times per day equal to 3." useMod=Charisma3}'),
+    ).not.toContain("You can use this ability");
+  });
+
   it("states no computed cap beside a written-out one", () => {
     // Racial Paragon, Ultimate Intrigue: the use* props alone would read "4 times".
     const html = one(

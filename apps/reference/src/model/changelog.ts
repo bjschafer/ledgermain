@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-missing-daily-limits",
+    date: "2027-01-01",
+    title: "More class powers show their full daily limit",
+    note: "Spirit of the Warrior, Dark Half, Rewind Time and others left out their daily limit, or the extra uses you gain with level. A few, such as Silencing Strike and Flicker, promised too many uses, so check yours.",
+  },
+  {
     id: "2027-01-01-daily-limits",
     date: "2027-01-01",
     title: "Daily limits in the right units",

@@ -323,7 +323,7 @@
   },
   "certainty": {
     "category": "UR_Other Talents",
-    "description": "<p><strong>Certainty:</strong> The rogue chooses one of the skills she selected with <em>rogue's edge.</em> The rogue can reroll a skill check she just made with the selected skill and take the better result. You can use this ability once per day, plus one additional time per day for every 5 rogue levels. A rogue can select this talent multiple times. Each time, the rogue must choose a different skill. (Prerequisite: <em>Rogue's edge</em> class feature)</p>",
+    "description": "<p><strong>Certainty:</strong> The rogue chooses one of the skills she selected with <em>rogue's edge.</em> The rogue can reroll a skill check she just made with the selected skill and take the better result. You can use this ability once per day for every 5 rogue levels you have (minimum 1). A rogue can select this talent multiple times. Each time, the rogue must choose a different skill. (Prerequisite: <em>Rogue's edge</em> class feature)</p>",
     "id": "certainty",
     "name": "Certainty",
     "nameSuffix": "(Ex)",
@@ -2602,7 +2602,7 @@
   },
   "silencing_strike": {
     "category": "Primary Sneak Attack Talents",
-    "description": "<p><strong>Silencing Strike:</strong> Using magic stolen from the Hellknights, Council agents can render foes silent. When a creature is damaged by the rogue's sneak attack, the rogue magically renders the creature mute for 1 round unless it succeeds at a Will save (DC = 10 + half the rogue's level + the rogue's Charisma modifier). You can use this ability once per day, plus one additional time per day for every 2 rogue levels.</p>",
+    "description": "<p><strong>Silencing Strike:</strong> Using magic stolen from the Hellknights, Council agents can render foes silent. When a creature is damaged by the rogue's sneak attack, the rogue magically renders the creature mute for 1 round unless it succeeds at a Will save (DC = 10 + half the rogue's level + the rogue's Charisma modifier). You can use this ability a number of times per day equal to half your rogue level.</p>",
     "id": "silencing_strike",
     "name": "Silencing Strike",
     "nameSuffix": "(Su)",

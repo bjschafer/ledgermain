@@ -1132,20 +1132,29 @@ function timesPerDay(n: number): string {
  *
  * - `useMod=Wisdom3` is "3 + your Wisdom modifier", `useL=cleric` "your
  *   cleric level"; `useM` adds "(minimum 1)".
+ *   `useL=medium~10` is ten per level, and `useLMod=oracle~Charisma3` sums
+ *   level, modifier and constant.
+ * - `useInc=class~step` is one per `step` class levels, counted from zero.
+ * - `useInc=class~step~start` is a flat count from `useF`'s second field and
+ *   one more per `step` class levels beyond `start`th, or (`+`) at `step`th
+ *   level and every `step` levels after.
  * - `useUnit` names what is counted, in full or by initial (`m` is minutes).
  *   Unstated, `useL` counts rounds and everything else counts uses. `useNC` says
- *   they need not be consecutive (`useNC=1`: but are spent in 1-unit
+ *   they need not be consecutive (`useNC=10`: but are spent in 10-unit
  *   increments).
- * - Otherwise a flat count from `useF`'s second field, grown by
- *   `useInc=class~step[~start|+]`: one more per `step` class levels beyond
- *   `start`th, or (`+`) at `step`th level and every `step` levels after.
  *
- * A written-out `usage` is the cap itself, which the body prints verbatim.
+ * A written-out `usage` is the cap itself, which the body prints verbatim, and
+ * `prose` can state it too. "Once per day" alone doesn't: it either opens a
+ * cap that grows, leaving only the growth to add, or limits something else ("a
+ * creature can't benefit more than once per day").
  */
-function abUsesText(props: Record<string, string | true>): string | undefined {
+function abUsesText(props: Record<string, string | true>, prose: string): string | undefined {
   const str = (key: string): string | undefined =>
     typeof props[key] === "string" && props[key] !== "" ? props[key] : undefined;
   if (str("usage") !== undefined) return undefined;
+  const otherProse = prose.replace(/\bonce per day\b/gi, "");
+  if (/per day|\/day|a day\b/i.test(otherProse)) return undefined;
+  const saysOnce = otherProse !== prose;
 
   let expr: string | undefined;
   let defaultUnit = "time";
@@ -1157,45 +1166,66 @@ function abUsesText(props: Record<string, string | true>): string | undefined {
       expr = mod[2] ? `${mod[2]} + ${term}` : term;
     }
   }
-  const byLevel = /^([A-Za-z]+)(\d*)$/.exec(str("useL") ?? "");
+  const byLevel = /^([A-Za-z]+)(\d*)(?:~(\d+))?$/.exec(str("useL") ?? "");
   if (expr === undefined && byLevel) {
-    const term = `your ${byLevel[1]!.toLowerCase()} level`;
+    const term = `${byLevel[3] ? `${byLevel[3]} × ` : ""}your ${byLevel[1]!.toLowerCase()} level`;
     expr = byLevel[2] ? `${byLevel[2]} + ${term}` : term;
     defaultUnit = "round";
   }
+  const levelAndMod = /^([^~]+)~([A-Za-z]+)(\d*)$/.exec(str("useLMod") ?? "");
+  const levelMod = USE_ABILITY_NAMES[levelAndMod?.[2]!.slice(0, 3).toLowerCase() ?? ""];
+  if (expr === undefined && levelAndMod && levelMod) {
+    // The class can bring its own fraction: "half your paladin".
+    const cls = levelAndMod[1]!.toLowerCase();
+    const level = `${cls.includes("your ") ? cls : `your ${cls}`} level`;
+    expr = `${levelAndMod[3] ? `${levelAndMod[3]} + ` : ""}${level} + your ${levelMod} modifier`;
+  }
+  const [incClass = "", incStep, incStart] = (str("useInc") ?? "").toLowerCase().split("~");
+  const step = Number(incStep ?? 0);
+  const fromZero = step > 0 && incStart === undefined;
+  if (expr === undefined && fromZero && step === 2) expr = `half your ${incClass} level`;
 
   const unitProp = str("useUnit") ?? defaultUnit;
   const unitKey = USE_UNIT_INITIALS[unitProp] ?? unitProp;
   const unit = `${unitKey}s`;
 
+  const minimum = props.useM !== undefined ? " (minimum 1)" : "";
   let sentence: string;
-  if (expr !== undefined) {
+  if (expr !== undefined && saysOnce && unitKey !== "time") {
+    // One use a day, so the rounds are how long that use lasts.
+    return inlineToHtml(
+      `You can use this ability for a number of ${unit} equal to ${expr}${minimum}.`,
+    );
+  } else if (expr !== undefined) {
     const amount = unitKey === "time" ? "a number of times" : `for a number of ${unit}`;
-    const minimum = props.useM !== undefined ? " (minimum 1)" : "";
     sentence = `You can use this ability ${amount} per day equal to ${expr}${minimum}.`;
-  } else if (unitKey === "time" && (str("useF") || str("useInc"))) {
-    const count = Number(str("useF")?.split("~")[1]);
-    sentence = `You can use this ability ${timesPerDay(count > 0 ? count : 1)} per day`;
-    const [cls, step, start] = (str("useInc") ?? "").split("~");
-    if (cls && Number(step) > 0) {
-      const levels = `${cls.toLowerCase()} levels`;
+  } else if (fromZero) {
+    const one = unitKey === "time" ? "once" : `for 1 ${unitKey}`;
+    sentence = `You can use this ability ${one} per day for every ${step} ${incClass} levels you have${minimum}.`;
+  } else if (str("useF") || step > 0) {
+    const count = Number(str("useF")?.split("~")[1]) || 1;
+    const amount =
+      unitKey === "time" ? timesPerDay(count) : `for ${count} ${count === 1 ? unitKey : unit}`;
+    if (saysOnce && step === 0) return undefined;
+    sentence = `You can use this ability ${amount} per day`;
+    if (step > 0) {
+      const levels = `${step} ${incClass} levels`;
       const more =
-        start === "+"
-          ? `at ${ordinal(Number(step))} level and every ${step} ${levels} thereafter`
-          : Number(start) > 0
-            ? `for every ${step} ${levels} beyond ${ordinal(Number(start))}`
-            : `for every ${step} ${levels}`;
-      sentence += `, plus one additional time per day ${more}`;
+        incStart === "+"
+          ? `at ${ordinal(step)} level and every ${levels} thereafter`
+          : `for every ${levels} beyond ${ordinal(Number(incStart))}`;
+      const growth = `one additional ${unitKey} per day ${more}`;
+      sentence = saysOnce ? `You can use this ability ${growth}` : `${sentence}, plus ${growth}`;
     }
     sentence += ".";
   } else {
     return undefined;
   }
   if (unitKey !== "time" && props.useNC !== undefined) {
-    // `useNC=1` adds the increment the books pair with it; a bare `useNC` doesn't.
+    // A number adds the increment the books pair with it; a bare `useNC` doesn't.
     sentence +=
-      props.useNC === "1"
-        ? ` These ${unit} do not need to be consecutive, but they must be spent in 1-${unitKey} increments.`
+      typeof props.useNC === "string"
+        ? ` These ${unit} do not need to be consecutive, but they must be spent in ${props.useNC}-${unitKey} increments.`
         : ` These ${unit} do not need to be consecutive.`;
   }
   return inlineToHtml(sentence);
@@ -1240,9 +1270,9 @@ function abBodyText(props: Record<string, string | true>): string[] | undefined 
         : "This provokes attacks of opportunity.",
     );
   }
-  const uses = abUsesText(props);
   const leadText = lead.join(" ");
-  if (uses !== undefined && !/per day|\/day|a day\b/i.test(leadText)) lead.push(uses);
+  const uses = abUsesText(props, leadText);
+  if (uses !== undefined) lead.push(uses);
 
   const labelled: string[] = Object.entries(props)
     .filter(

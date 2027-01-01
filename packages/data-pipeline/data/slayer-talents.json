@@ -294,7 +294,7 @@
   },
   "mystic_veil": {
     "category": "Other Talents",
-    "description": "<p><strong>Mystic Veil:</strong> Samsaran slayers are adept at obscuring the passes of their mountain homes from intruders. The slayer can cast silent image as a spell-like ability, using his slayer level as his caster level. The slayer uses his Intelligence modifier on concentration checks when using this ability, and the DC to disbelieve the illusion is equal to 11 + the slayer's Intelligence modifier. You can use this ability once per day, plus one additional time per day for every 2 slayer levels. (Prerequisite: Samsaran, Intelligence 11+)</p>",
+    "description": "<p><strong>Mystic Veil:</strong> Samsaran slayers are adept at obscuring the passes of their mountain homes from intruders. The slayer can cast silent image as a spell-like ability, using his slayer level as his caster level. The slayer uses his Intelligence modifier on concentration checks when using this ability, and the DC to disbelieve the illusion is equal to 11 + the slayer's Intelligence modifier. You can use this ability a number of times per day equal to half your slayer level. (Prerequisite: Samsaran, Intelligence 11+)</p>",
     "id": "mystic_veil",
     "name": "Mystic Veil",
     "nameSuffix": "(Sp)",
