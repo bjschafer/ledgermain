@@ -3,9 +3,9 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "bun:test";
 
-import { repairSplitWords } from "../src/util/splitWords.js";
+import { repairText } from "../src/util/repairText.js";
 
-describe("repairSplitWords", () => {
+describe("repairText", () => {
   it.each([
     ["one critical conf irmation roll", "one critical confirmation roll"],
     ["a Ref lex saving throw", "a Reflex saving throw"],
@@ -18,8 +18,11 @@ describe("repairSplitWords", () => {
     ["Skill Focus (Bluff ), Dodge", "Skill Focus (Bluff), Dodge"],
     ["Style; Two- Weapon Fighting", "Style; Two-Weapon Fighting"],
     ["the downand- dirty style", "the down-and-dirty style"],
+    ["his Wisdom modi?er", "his Wisdom modifier"],
+    ["(13th and 18th). the devil", "(13th and 18th), the devil"],
+    ["the \u0093devil nuns\u0094 has", "the “devil nuns” has"],
   ])("joins %j", (broken, fixed) => {
-    expect(repairSplitWords(broken)).toBe(fixed);
+    expect(repairText(broken)).toBe(fixed);
   });
 
   it.each([
@@ -32,20 +35,22 @@ describe("repairSplitWords", () => {
     "the wolf lies down",
     "1st- and 2nd-level spells",
     "half (rounded down)",
+    "Is it a modifier? Yes.",
+    "At 4th level, the slayer gains",
   ])("leaves %j alone", (text) => {
-    expect(repairSplitWords(text)).toBe(text);
+    expect(repairText(text)).toBe(text);
   });
 });
 
 const DATA_DIR = join(import.meta.dir, "../data");
 
-it("ships no split word in any vendored file", () => {
+it("ships no repairable damage in any vendored file", () => {
   const broken: string[] = [];
   const files = readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
   expect(files).toContain("rules.json");
   for (const file of files) {
     JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"), (_key, value: unknown) => {
-      if (typeof value === "string" && repairSplitWords(value) !== value) {
+      if (typeof value === "string" && repairText(value) !== value) {
         broken.push(`${file}: ${value.slice(0, 120)}`);
       }
       return value;

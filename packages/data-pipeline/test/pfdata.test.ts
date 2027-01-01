@@ -404,6 +404,29 @@ describe("pfDataDescriptionToHtml: ::ab scaling, uses, and sections", () => {
     );
   });
 
+  it("states no computed cap beside a written-out one", () => {
+    // Racial Paragon, Ultimate Intrigue: the use* props alone would read "4 times".
+    const html = one(
+      '::ab[Racial Paragon]{ability="A feat." usage="3 + half his vigilante level times/day" useF="1~4~2~1~4" useUnit=t}',
+    );
+    expect(html).toContain("(3 + half his vigilante level times/day)");
+    expect(html).not.toContain("You can use this ability");
+  });
+
+  it("reads a unit initial, and counts rounds for a class-level cap that names no unit", () => {
+    expect(one('::ab[Wings (Su)]{ability="You fly." useL=oracle useUnit=m useNC=1}')).toContain(
+      "for a number of minutes per day equal to your oracle level. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.",
+    );
+    // Core Rulebook 79, Aura of Banishment.
+    expect(one('::ab[Aura of Banishment (Su)]{ability="An aura." useL=wizard useNC}')).toContain(
+      "for a number of rounds per day equal to your wizard level. These rounds do not need to be consecutive.",
+    );
+    // Advanced Class Guide shaman, Tribe spirit: uses, stated outright.
+    expect(one('::ab[Touch of Succor (Su)]{ability="A touch." useL=shaman useUnit=t}')).toContain(
+      "a number of times per day equal to your shaman level.",
+    );
+  });
+
   it("labels the action type an action key implies, unless the prose says it", () => {
     expect(one('::ab[Sudden Shift (Sp)]{immediate="You can teleport 10 feet."}')).toBe(
       "<p><strong>Sudden Shift (Sp):</strong> <em>Immediate action:</em> You can teleport 10 feet.</p>",

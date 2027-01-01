@@ -18,7 +18,7 @@ import { parse } from "yaml";
 
 import { resolveFoundryMarkup, stripHtml } from "../util/html.js";
 import { isFolderDoc, readPack } from "../util/packs.js";
-import { reviveSplitWords } from "../util/splitWords.js";
+import { reviveRepairedText } from "../util/repairText.js";
 import { slug } from "./common.js";
 
 interface JournalPage {
@@ -328,7 +328,7 @@ function readSkillPages(rulesPackDir: string, drafts: readonly Draft[]): Draft[]
     (f) => f.startsWith("skills.") && f.endsWith(".yaml"),
   );
   if (!file) throw new Error(`[rules] no skills journal in ${rulesPackDir}`);
-  const journal = parse(readFileSync(join(rulesPackDir, file), "utf8"), reviveSplitWords) as {
+  const journal = parse(readFileSync(join(rulesPackDir, file), "utf8"), reviveRepairedText) as {
     categories?: { _id: string; name: string }[];
     pages?: JournalPage[];
   };

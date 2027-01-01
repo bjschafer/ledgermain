@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import type { SourceRef } from "@pf1/schema";
 
-import { reviveSplitWords } from "./splitWords.js";
+import { reviveRepairedText } from "./repairText.js";
 
 /**
  * Reader for the "Pf Data 1e" dataset's `json/*.json` files: each file is a
@@ -64,7 +64,7 @@ export type PfDataDictionary = Record<string, PfDataEntry>;
 
 /** Parse one `json/*.json` dictionary file from the pinned Pf Data 1e clone. */
 export function readPfDataDictionary(filePath: string): PfDataDictionary {
-  return JSON.parse(readFileSync(filePath, "utf8"), reviveSplitWords) as PfDataDictionary;
+  return JSON.parse(readFileSync(filePath, "utf8"), reviveRepairedText) as PfDataDictionary;
 }
 
 /**
@@ -1114,6 +1114,13 @@ const USE_ABILITY_NAMES: Record<string, string> = {
   cha: "Charisma",
 };
 
+const USE_UNIT_INITIALS: Record<string, string> = {
+  t: "time",
+  r: "round",
+  m: "minute",
+  h: "hour",
+};
+
 function timesPerDay(n: number): string {
   return n === 1 ? "once" : n === 2 ? "twice" : `${n} times`;
 }
@@ -1125,20 +1132,23 @@ function timesPerDay(n: number): string {
  *
  * - `useMod=Wisdom3` is "3 + your Wisdom modifier", `useL=cleric` "your
  *   cleric level"; `useM` adds "(minimum 1)".
- * - `useUnit` counts rounds/minutes/hours instead of uses, and `useNC` says
+ * - `useUnit` names what is counted, in full or by initial (`m` is minutes).
+ *   Unstated, `useL` counts rounds and everything else counts uses. `useNC` says
  *   they need not be consecutive (`useNC=1`: but are spent in 1-unit
  *   increments).
  * - Otherwise a flat count from `useF`'s second field, grown by
  *   `useInc=class~step[~start|+]`: one more per `step` class levels beyond
  *   `start`th, or (`+`) at `step`th level and every `step` levels after.
+ *
+ * A written-out `usage` is the cap itself, which the body prints verbatim.
  */
 function abUsesText(props: Record<string, string | true>): string | undefined {
   const str = (key: string): string | undefined =>
     typeof props[key] === "string" && props[key] !== "" ? props[key] : undefined;
-  const unitKey = str("useUnit") ?? "time";
-  const unit = unitKey === "time" ? "times" : `${unitKey}s`;
+  if (str("usage") !== undefined) return undefined;
 
   let expr: string | undefined;
+  let defaultUnit = "time";
   const mod = /^([A-Za-z]+?)(\d*)(B?)$/.exec(str("useMod") ?? "");
   if (mod) {
     const ability = USE_ABILITY_NAMES[mod[1]!.slice(0, 3).toLowerCase()];
@@ -1151,7 +1161,12 @@ function abUsesText(props: Record<string, string | true>): string | undefined {
   if (expr === undefined && byLevel) {
     const term = `your ${byLevel[1]!.toLowerCase()} level`;
     expr = byLevel[2] ? `${byLevel[2]} + ${term}` : term;
+    defaultUnit = "round";
   }
+
+  const unitProp = str("useUnit") ?? defaultUnit;
+  const unitKey = USE_UNIT_INITIALS[unitProp] ?? unitProp;
+  const unit = `${unitKey}s`;
 
   let sentence: string;
   if (expr !== undefined) {

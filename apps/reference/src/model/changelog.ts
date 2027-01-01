@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-daily-limits",
+    date: "2027-01-01",
+    title: "Daily limits in the right units",
+    note: "About a hundred class powers now give their daily limit in the unit the rules use: minutes, hours or rounds. Some auras and other round-by-round powers wrongly said uses per day, so check yours if you have one.",
+  },
+  {
     id: "2027-01-01-combat-trick-labels",
     date: "2027-01-01",
     title: "Combat tricks say what they need",

@@ -63361,7 +63361,7 @@
   "ranger:jungle-lord:animal-focus:1": {
     "archetypeId": "ranger:jungle-lord",
     "classTag": "ranger",
-    "description": "<p>As a swift action, a jungle lord can take on the aspect of an animal, gaining a bonus or a special ability based on the type of animal emulated. This ability functions as the hunter's animal focus class feature (Path?nder RPG Advanced Class Guide 27), though it applies only to the jungle lord and not an animal companion. The jungle lord can use this ability for 1 minute per day per ranger level. This duration does not need to be consecutive, but it must be spent in 1-minute increments. He can emulate only one animal at a time.</p>",
+    "description": "<p>As a swift action, a jungle lord can take on the aspect of an animal, gaining a bonus or a special ability based on the type of animal emulated. This ability functions as the hunter's animal focus class feature (Pathfinder RPG Advanced Class Guide 27), though it applies only to the jungle lord and not an animal companion. The jungle lord can use this ability for 1 minute per day per ranger level. This duration does not need to be consecutive, but it must be spent in 1-minute increments. He can emulate only one animal at a time.</p>",
     "id": "ranger:jungle-lord:animal-focus:1",
     "level": 1,
     "name": "Animal Focus",
@@ -63406,7 +63406,7 @@
   "ranger:jungle-lord:hunter-s-bond:4": {
     "archetypeId": "ranger:jungle-lord",
     "classTag": "ranger",
-    "description": "<p>A jungle lord forms a close bond with an animal companion. This ability functions like the druid animal companion ability except that the jungle lord's effective druid level is equal to his ranger level -3. The jungle lord gains a +2 bonus on wild empathy and Handle Animal checks regarding his animal companion. A jungle lord can choose his companion from the following list: ape, axe beakB3, baboonB2, bear, big cat (lion, tiger), bird, boar, crocodile (alligator), dinosaur (deinonychus, pteranodon B1, velociraptor), dog, elephantB1, giant chameleonB3, giant geckoB3, giant vultureB3, giraffeB4, hippopotamusB2, moaB5, monitor lizardB1, rhinocerosB1, small cat (cheetah, leopard), snake (constrictor, viper), or wolf. (Superscript B indicates a Path?nder RPG Bestiary volume.)</p><p>The jungle lord can have up to four animal companions, but he must divide up his e?ective druid level between his companions to determine the abilities of each companion. For example, a jungle lord with an effective druid level of 4 can have one 4th-level companion, two and- level companions, or one lst-level and one 3rd-level companion. Each time a jungle lord's effective druid level increases, he must decide how to allocate the increase among his animal companions (including the option of adding a new 1st-level companion). Once an effective druid level is allocated to a particular companion, it cannot be redistributed while that companion is in thejungle lord's service (he must release a companion or wait until a companion dies to allocate its levels to another companion).</p>",
+    "description": "<p>A jungle lord forms a close bond with an animal companion. This ability functions like the druid animal companion ability except that the jungle lord's effective druid level is equal to his ranger level -3. The jungle lord gains a +2 bonus on wild empathy and Handle Animal checks regarding his animal companion. A jungle lord can choose his companion from the following list: ape, axe beakB3, baboonB2, bear, big cat (lion, tiger), bird, boar, crocodile (alligator), dinosaur (deinonychus, pteranodon B1, velociraptor), dog, elephantB1, giant chameleonB3, giant geckoB3, giant vultureB3, giraffeB4, hippopotamusB2, moaB5, monitor lizardB1, rhinocerosB1, small cat (cheetah, leopard), snake (constrictor, viper), or wolf. (Superscript B indicates a Pathfinder RPG Bestiary volume.)</p><p>The jungle lord can have up to four animal companions, but he must divide up his effective druid level between his companions to determine the abilities of each companion. For example, a jungle lord with an effective druid level of 4 can have one 4th-level companion, two 2nd-level companions, or one 1st-level and one 3rd-level companion. Each time a jungle lord's effective druid level increases, he must decide how to allocate the increase among his animal companions (including the option of adding a new 1st-level companion). Once an effective druid level is allocated to a particular companion, it cannot be redistributed while that companion is in the jungle lord's service (he must release a companion or wait until a companion dies to allocate its levels to another companion).</p>",
     "id": "ranger:jungle-lord:hunter-s-bond:4",
     "level": 4,
     "name": "Hunter's Bond",
@@ -63415,7 +63415,7 @@
   "ranger:jungle-lord:inspired-moment:11": {
     "archetypeId": "ranger:jungle-lord",
     "classTag": "ranger",
-    "description": "<p>At 11th level, the jungle lord can have an inspired moment once per day as a free action. The jungle lord gains the following bene?ts until the end of his next turn. His speed increases by 10 feet. He can take an extra move or swift action on his turn. He gains a +4 bonus to AC and on attack rolls, skill checks, or ability checks. Finally, he automatically con?rms any critical threat he scores. He can use this ability one additional time per day at 19th level.</p>",
+    "description": "<p>At 11th level, the jungle lord can have an inspired moment once per day as a free action. The jungle lord gains the following benefits until the end of his next turn. His speed increases by 10 feet. He can take an extra move or swift action on his turn. He gains a +4 bonus to AC and on attack rolls, skill checks, or ability checks. Finally, he automatically confirms any critical threat he scores. He can use this ability one additional time per day at 19th level.</p>",
     "id": "ranger:jungle-lord:inspired-moment:11",
     "level": 11,
     "name": "Inspired Moment",
@@ -63435,7 +63435,7 @@
   "ranger:jungle-lord:victory-cry:20": {
     "archetypeId": "ranger:jungle-lord",
     "classTag": "ranger",
-    "description": "<p>At 20th level, the jungle lord's signature battle cry rallies his animal friends to greater combat prowess and hardiness. The jungle lord can shout his victory cry a number of times per day equal to his Wisdom modi?er as a standard action. Each time he does so, his animal companions within 200 feet gain a +6 morale bonus on attack rolls and to AC, and all threatened critical hits made by his animal companions are automatically con?rmed. Furthermore, following his victory cry, the jungle lord can apply a number of animal aspects equal to his Wisdom modi?er when using animal focus, rather than the usual limit of one. These effects last for 1 minute.</p>",
+    "description": "<p>At 20th level, the jungle lord's signature battle cry rallies his animal friends to greater combat prowess and hardiness. The jungle lord can shout his victory cry a number of times per day equal to his Wisdom modifier as a standard action. Each time he does so, his animal companions within 200 feet gain a +6 morale bonus on attack rolls and to AC, and all threatened critical hits made by his animal companions are automatically confirmed. Furthermore, following his victory cry, the jungle lord can apply a number of animal aspects equal to his Wisdom modifier when using animal focus, rather than the usual limit of one. These effects last for 1 minute.</p>",
     "id": "ranger:jungle-lord:victory-cry:20",
     "level": 20,
     "name": "Victory Cry",
@@ -63445,7 +63445,7 @@
   "ranger:jungle-lord:weapon-and-armor-proficiency:1": {
     "archetypeId": "ranger:jungle-lord",
     "classTag": "ranger",
-    "description": "<p>A jungle lord is pro?cient with the dagger, battleaxe, blowgun, bolas, club, greatclub, handaxe, kukri, lasso (Path?nder RPG Ultimate Equipment 31), longbow, longspear, net, quarterstaff, shortbow, shortspear, sling, spear, and whip. Jungle Lords are not pro?cient with armor and shields.</p>",
+    "description": "<p>A jungle lord is proficient with the dagger, battleaxe, blowgun, bolas, club, greatclub, handaxe, kukri, lasso (Pathfinder RPG Ultimate Equipment 31), longbow, longspear, net, quarterstaff, shortbow, shortspear, sling, spear, and whip. Jungle Lords are not proficient with armor and shields.</p>",
     "id": "ranger:jungle-lord:weapon-and-armor-proficiency:1",
     "level": 1,
     "name": "Weapon and Armor Proficiency",
@@ -64323,7 +64323,7 @@
   "ranger:sword-devil:inspiring-example:4": {
     "archetypeId": "ranger:sword-devil",
     "classTag": "ranger",
-    "description": "<p>At 4th level, the sword-devil forms a bond with her companions, inspiring them to greater zeal in combat by the example of her weaponcraft. As a standard action, the sword-devil may grant half her death vow bonus against a single victim of her death vow to all allies within 30 feet who can see and hear her. This bonus lasts for a number of rounds equal to the sword-devil's Charisma modi?er (minimum 1). This bonus does not stack with any death vow bonuses possessed by the sword-devil‘s allies; they use whichever bonus is higher.</p>",
+    "description": "<p>At 4th level, the sword-devil forms a bond with her companions, inspiring them to greater zeal in combat by the example of her weaponcraft. As a standard action, the sword-devil may grant half her death vow bonus against a single victim of her death vow to all allies within 30 feet who can see and hear her. This bonus lasts for a number of rounds equal to the sword-devil's Charisma modifier (minimum 1). This bonus does not stack with any death vow bonuses possessed by the sword-devil‘s allies; they use whichever bonus is higher.</p>",
     "id": "ranger:sword-devil:inspiring-example:4",
     "level": 4,
     "name": "Inspiring Example",
@@ -64342,7 +64342,7 @@
   "ranger:sword-devil:seething-fury:19": {
     "archetypeId": "ranger:sword-devil",
     "classTag": "ranger",
-    "description": "<p>At 19th level, the sword-devil's countless battles harden her soul and make her lose touch with her humanity. Her growing lack of control over her wrath fuels the potency of her death vow. She adds her Charisma bonus on weapon attack and damage rolls against targets of her death vow, and automatically con?rms threatened critical hits against them.</p>",
+    "description": "<p>At 19th level, the sword-devil's countless battles harden her soul and make her lose touch with her humanity. Her growing lack of control over her wrath fuels the potency of her death vow. She adds her Charisma bonus on weapon attack and damage rolls against targets of her death vow, and automatically confirms threatened critical hits against them.</p>",
     "id": "ranger:sword-devil:seething-fury:19",
     "level": 19,
     "name": "Seething Fury",
@@ -64352,7 +64352,7 @@
   "ranger:sword-devil:slashing-fury:3": {
     "archetypeId": "ranger:sword-devil",
     "classTag": "ranger",
-    "description": "<p>Beginning at 3rd level, the sword-devil can use her Charisma score in place of her Intelligence score as a prerequisite for combat feats. Additionally, she selects one type of light or one-handed slashing melee weapon. When using this weapon, she may use her Dexterity modi?er instead of her Strength modi?er on melee attack rolls. At 8th level and every 5 levels thereafter (13th and 18th). the sword-devil may select an additional type of light or one-handed slashing weapon she may use with this ability. This ability counts as having the Weapon Finesse feat for the purpose of meeting feat prerequisites.</p>",
+    "description": "<p>Beginning at 3rd level, the sword-devil can use her Charisma score in place of her Intelligence score as a prerequisite for combat feats. Additionally, she selects one type of light or one-handed slashing melee weapon. When using this weapon, she may use her Dexterity modifier instead of her Strength modifier on melee attack rolls. At 8th level and every 5 levels thereafter (13th and 18th), the sword-devil may select an additional type of light or one-handed slashing weapon she may use with this ability. This ability counts as having the Weapon Finesse feat for the purpose of meeting feat prerequisites.</p>",
     "id": "ranger:sword-devil:slashing-fury:3",
     "level": 3,
     "name": "Slashing Fury",
@@ -64361,7 +64361,7 @@
   "ranger:sword-devil:untouchable:4": {
     "archetypeId": "ranger:sword-devil",
     "classTag": "ranger",
-    "description": "<p>At 4th level. the sword-devil's con?dence and personality distract her foes in combat, making her more difficult to hit. When unarmored and unencumbered. the sword-devil may add her Charisma bonus (ifany) to her AC and her CMD. In addition, the sword-devil gains a +1 dodge bonus to AC at 6th level, and every three sword-devil levels thereafter (9th, 12th, 15th, and 18th). She loses these bonuses when she wears any armor, when she carries a shield, or when she carriers a medium or heavy load.</p>",
+    "description": "<p>At 4th level, the sword-devil's confidence and personality distract her foes in combat, making her more difficult to hit. When unarmored and unencumbered. the sword-devil may add her Charisma bonus (ifany) to her AC and her CMD. In addition, the sword-devil gains a +1 dodge bonus to AC at 6th level, and every three sword-devil levels thereafter (9th, 12th, 15th, and 18th). She loses these bonuses when she wears any armor, when she carries a shield, or when she carriers a medium or heavy load.</p>",
     "id": "ranger:sword-devil:untouchable:4",
     "level": 4,
     "name": "Untouchable",
@@ -82601,7 +82601,7 @@
   "summoner:broodmaster:eidolon-brood:2": {
     "archetypeId": "summoner:broodmaster",
     "classTag": "summoner",
-    "description": "<p>At 2nd level, instead of a single eidolon, a broodmaster summons two Small eidolons to his side, each less powerful than the single eidolon of a standard summoner. Each eidolon has it own base form and associated base statistics and free evolutions. Regardless of the number of eidolons in the brood, each eidolon has the same base attack bonus and base saving throw bonuses, but the rest of the eidolons� base statistics must be divided between the eidolons, including Hit Dice (minimum 1), skill points, number of feats, armor bonus, Str/Dex bonus, evolution pool (but see below), and maximum number of natural attacks. Individual eidolons in the brood must purchase evolutions separately. Once a broodmaster decides on the forms and abilities of his eidolons, they cannot be changed until the summoner gains a level. Example: A 2nd-level broodmaster can summon two eidolons. Each eidolon has 1 Hit Dice, BAB +2, +3 on its two good saves and +0 on its bad save. The broodmaster decides to give the first eidolon 4 skill points, one feat, a +1 armor bonus, a +1 bonus to Strength, 2 points from the evolution pool, and a maximum of two attacks. The remaining 4 skill points, +1 armor bonus, +1 bonus to Dexterity, and 2 points from the evolution pool go to the second eidolon, but it gains no feats and can have only one natural attack.</p><p>The broodmaster must dismiss all of his eidolons at one time. Likewise, all of the eidolons in a brood are banished if the broodmaster is unconscious, asleep, or killed. However, each eidolon in the brood is sent back to its home plane individually when its hit points are reduced to a negative number equal to or greater than its Constitution score.</p><p>This ability replaces the summoner�s normal eidolon ability.</p>",
+    "description": "<p>At 2nd level, instead of a single eidolon, a broodmaster summons two Small eidolons to his side, each less powerful than the single eidolon of a standard summoner. Each eidolon has it own base form and associated base statistics and free evolutions. Regardless of the number of eidolons in the brood, each eidolon has the same base attack bonus and base saving throw bonuses, but the rest of the eidolons' base statistics must be divided between the eidolons, including Hit Dice (minimum 1), skill points, number of feats, armor bonus, Str/Dex bonus, evolution pool (but see below), and maximum number of natural attacks. Individual eidolons in the brood must purchase evolutions separately. Once a broodmaster decides on the forms and abilities of his eidolons, they cannot be changed until the summoner gains a level. Example: A 2nd-level broodmaster can summon two eidolons. Each eidolon has 1 Hit Dice, BAB +2, +3 on its two good saves and +0 on its bad save. The broodmaster decides to give the first eidolon 4 skill points, one feat, a +1 armor bonus, a +1 bonus to Strength, 2 points from the evolution pool, and a maximum of two attacks. The remaining 4 skill points, +1 armor bonus, +1 bonus to Dexterity, and 2 points from the evolution pool go to the second eidolon, but it gains no feats and can have only one natural attack.</p><p>The broodmaster must dismiss all of his eidolons at one time. Likewise, all of the eidolons in a brood are banished if the broodmaster is unconscious, asleep, or killed. However, each eidolon in the brood is sent back to its home plane individually when its hit points are reduced to a negative number equal to or greater than its Constitution score.</p><p>This ability replaces the summoner's normal eidolon ability.</p>",
     "id": "summoner:broodmaster:eidolon-brood:2",
     "level": 2,
     "name": "Eidolon Brood",

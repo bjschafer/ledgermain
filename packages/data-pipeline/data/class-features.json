@@ -27573,7 +27573,7 @@
   "inquisition-power:illumination:aura-of-enlightenment": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><strong>Aura of Enlightenment (Su) (Level 4):</strong> You can create a 30-foot-radius aura of normal light. Allies in this <em>aura</em> gain a +2 insight bonus on skill checks. This counts as a 2nd-level light effect for the purpose of countering or dispelling darkness effects. You can use this ability a number of times per day equal to your inquisitor level.</p>",
+    "description": "<p><strong>Aura of Enlightenment (Su) (Level 4):</strong> You can create a 30-foot-radius aura of normal light. Allies in this <em>aura</em> gain a +2 insight bonus on skill checks. This counts as a 2nd-level light effect for the purpose of countering or dispelling darkness effects. You can use this ability for a number of rounds per day equal to your inquisitor level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:illumination:aura-of-enlightenment",
     "name": "Aura of Enlightenment",
@@ -27707,7 +27707,7 @@
   "inquisition-power:order:mantle-against-chaos": {
     "abilityType": "sp",
     "changes": [],
-    "description": "<p><strong>Mantle against Chaos (Sp):</strong> You can use protection from chaos on yourself or another creature as a spell-like ability. You can use this ability for a number of ms per day equal to your inquisitor level (minimum 1). These ms do not need to be consecutive, but they must be spent in 1-m increments.</p>",
+    "description": "<p><strong>Mantle against Chaos (Sp):</strong> You can use protection from chaos on yourself or another creature as a spell-like ability. You can use this ability for a number of minutes per day equal to your inquisitor level (minimum 1). These minutes do not need to be consecutive, but they must be spent in 1-minute increments.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:order:mantle-against-chaos",
     "name": "Mantle against Chaos",
@@ -28246,7 +28246,7 @@
   "inquisition-power:truth:grasp-of-honesty": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><strong>Grasp of Honesty (Su) (Level 8):</strong> Any creature you are grappling or pinning is affected by zone of truth (Will negates). Outside of combat, you may use this ability by touching a target with both hands. You can use this ability a number of times per day equal to your inquisitor level. The effect ends if you stop grappling, pinning, or touching the target.</p>",
+    "description": "<p><strong>Grasp of Honesty (Su) (Level 8):</strong> Any creature you are grappling or pinning is affected by zone of truth (Will negates). Outside of combat, you may use this ability by touching a target with both hands. You can use this ability for a number of rounds per day equal to your inquisitor level. These rounds do not need to be consecutive. The effect ends if you stop grappling, pinning, or touching the target.</p>",
     "grantsBuffs": [],
     "id": "inquisition-power:truth:grasp-of-honesty",
     "name": "Grasp of Honesty",
@@ -35774,7 +35774,7 @@
   "subdomain-power:aeon:void-form": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can become semi-tangible. While in this form, you are immune to critical hits and gain a deflection bonus to AC equal to one-fourth of your cleric level. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can become semi-tangible. While in this form, you are immune to critical hits and gain a deflection bonus to AC equal to one-fourth of your cleric level. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:aeon:void-form",
     "name": "Void Form",
@@ -35814,7 +35814,7 @@
   "subdomain-power:ambush:chameleon-aspect": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Swift action:</em> You can subtly alter the color of your scales, blending them with the surrounding environment. While under the effect of this power, you gain concealment from creatures more than 10 feet away (attacks have a 20% miss chance), and total concealment from creatures more than 40 feet away (attacks have a 50% miss chance). You can use this ability for a number of rs per day equal to 3 + your Wisdom modifier.</p>",
+    "description": "<p><em>Swift action:</em> You can subtly alter the color of your scales, blending them with the surrounding environment. While under the effect of this power, you gain concealment from creatures more than 10 feet away (attacks have a 20% miss chance), and total concealment from creatures more than 40 feet away (attacks have a 50% miss chance). You can use this ability for a number of rounds per day equal to 3 + your Wisdom modifier.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:ambush:chameleon-aspect",
     "name": "Chameleon Aspect",
@@ -35888,7 +35888,7 @@
   "subdomain-power:captivation:entrancing-aura": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit an imperceptible 30-foot aura of distraction. Enemies within this aura take a -5 penalty on Perception checks and are treated as though they had 2 fewer Hit Dice (minimum 1 Hit Die) for the purpose of your effects that would give them the fascinated condition. You can use this ability a number of times per day equal to your cleric level. At 16th level: Enemies are instead treated as if they had 3 fewer Hit Dice for such effects.</p>",
+    "description": "<p><em>Standard action:</em> You can emit an imperceptible 30-foot aura of distraction. Enemies within this aura take a -5 penalty on Perception checks and are treated as though they had 2 fewer Hit Dice (minimum 1 Hit Die) for the purpose of your effects that would give them the fascinated condition. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive. At 16th level: Enemies are instead treated as if they had 3 fewer Hit Dice for such effects.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:captivation:entrancing-aura",
     "name": "Entrancing Aura",
@@ -36102,7 +36102,7 @@
   "subdomain-power:fist:wooden-fist": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Free action:</em> Your hands can become as hard as wood, covered in tiny thorns. While you have wooden fists, your unarmed strikes do not provoke attacks of opportunity, deal lethal damage, and gain a bonus on damage rolls equal to 1/2 your cleric level (minimum +1). You can use this ability for a number of rs per day equal to 3 + your Wisdom modifier. These rs do not need to be consecutive.</p>",
+    "description": "<p><em>Free action:</em> Your hands can become as hard as wood, covered in tiny thorns. While you have wooden fists, your unarmed strikes do not provoke attacks of opportunity, deal lethal damage, and gain a bonus on damage rolls equal to 1/2 your cleric level (minimum +1). You can use this ability for a number of rounds per day equal to 3 + your Wisdom modifier. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:fist:wooden-fist",
     "name": "Wooden Fist",
@@ -36186,7 +36186,7 @@
   "subdomain-power:hatred:hateful-aura": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit a 30-foot aura of hatred. Enemies within this aura must attempt a Will save (DC = 10 + 1/2 your cleric level + your Wisdom modifier). Characters who fail their save are filled with hatred, and cannot consider other characters allies for the purpose of any actions or use any teamwork feats. The effect ends immediately if the creature leaves the aura, you end the aura as a free action, or you expend all rounds of this ability. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can emit a 30-foot aura of hatred. Enemies within this aura must attempt a Will save (DC = 10 + 1/2 your cleric level + your Wisdom modifier). Characters who fail their save are filled with hatred, and cannot consider other characters allies for the purpose of any actions or use any teamwork feats. The effect ends immediately if the creature leaves the aura, you end the aura as a free action, or you expend all rounds of this ability. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:hatred:hateful-aura",
     "name": "Hateful Aura",
@@ -36241,7 +36241,7 @@
   "subdomain-power:imagination:haze-of-daydreams": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit a 15-foot-radius haze of daydreams. Creatures within the haze gain the fascinated condition unless they succeed at a Will save (DC equal to 10 + 1/2 your cleric level + your Wisdom modifier). You may designate a number of creatures equal to your cleric level that are not affected by the haze. The fascinated condition ends immediately when the creatures leave the area or the aura expires. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can emit a 15-foot-radius haze of daydreams. Creatures within the haze gain the fascinated condition unless they succeed at a Will save (DC equal to 10 + 1/2 your cleric level + your Wisdom modifier). You may designate a number of creatures equal to your cleric level that are not affected by the haze. The fascinated condition ends immediately when the creatures leave the area or the aura expires. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:imagination:haze-of-daydreams",
     "name": "Haze of Daydreams",
@@ -36261,7 +36261,7 @@
   "subdomain-power:industry:aura-of-efficiency": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit a 30-foot-radius aura that grants your allies a +4 bonus on all saving throws against effects that inflict the fatigued or exhausted condition. Any equipment wielded by your allies within this area gets a bonus to hardness equal to 1/2 your cleric level, and your allies' attacks against targets within this area ignore an equal amount of hardness. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can emit a 30-foot-radius aura that grants your allies a +4 bonus on all saving throws against effects that inflict the fatigued or exhausted condition. Any equipment wielded by your allies within this area gets a bonus to hardness equal to 1/2 your cleric level, and your allies' attacks against targets within this area ignore an equal amount of hardness. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:industry:aura-of-efficiency",
     "name": "Aura of Efficiency",
@@ -36321,7 +36321,7 @@
   "subdomain-power:isolation:aura-of-isolation": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can create a 20-foot aura that causes enemies within to be overcome with feelings of isolation and loss. Your enemies treat the aura as difficult terrain, as they become sluggish within its area of effect. Furthermore, while within the aura, your enemies can't flank with one another, nor can they use or benefit from the aid another action. This is a mind-affecting emotion effect. You can use this ability for a number of rs per day equal to 3 + your Wisdom modifier. These rs do not need to be consecutive.</p>",
+    "description": "<p><em>Standard action:</em> You can create a 20-foot aura that causes enemies within to be overcome with feelings of isolation and loss. Your enemies treat the aura as difficult terrain, as they become sluggish within its area of effect. Furthermore, while within the aura, your enemies can't flank with one another, nor can they use or benefit from the aid another action. This is a mind-affecting emotion effect. You can use this ability for a number of rounds per day equal to 3 + your Wisdom modifier. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:isolation:aura-of-isolation",
     "name": "Aura of Isolation",
@@ -36588,7 +36588,7 @@
   "subdomain-power:psychopomp:spirit-touch": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Swift action:</em> You can give your natural weapons or any weapons you wield the ghost touch weapon special ability. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Swift action:</em> You can give your natural weapons or any weapons you wield the ghost touch weapon special ability. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:psychopomp:spirit-touch",
     "name": "Spirit Touch",
@@ -36628,7 +36628,7 @@
   "subdomain-power:redemption:aura-of-sanctification": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Immediate action:</em> You can emit a 30-foot-radius aura of sanctification. Within this aura, effects that are specifically harmful to good-aligned creatures are inverted so that they no longer harm good creatures and instead harm evil creatures. Similarly, effects that are specifically beneficial to evil creatures instead become beneficial only to good creatures. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Immediate action:</em> You can emit a 30-foot-radius aura of sanctification. Within this aura, effects that are specifically harmful to good-aligned creatures are inverted so that they no longer harm good creatures and instead harm evil creatures. Similarly, effects that are specifically beneficial to evil creatures instead become beneficial only to good creatures. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:redemption:aura-of-sanctification",
     "name": "Aura of Sanctification",
@@ -36674,7 +36674,7 @@
   "subdomain-power:riot:aura-of-bedlam": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit a 30-foot-radius aura of chaos and strife. Enemies in the aura take a penalty on concentration checks and are treated as experiencing vigorous motion (concentration DC = 10 + spell level) when attempting to cast spells. The penalty is equal to one-half of your cleric level. This is a mind-affecting effect. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can emit a 30-foot-radius aura of chaos and strife. Enemies in the aura take a penalty on concentration checks and are treated as experiencing vigorous motion (concentration DC = 10 + spell level) when attempting to cast spells. The penalty is equal to one-half of your cleric level. This is a mind-affecting effect. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:riot:aura-of-bedlam",
     "name": "Aura of Bedlam",
@@ -36842,7 +36842,7 @@
   "subdomain-power:thirst:withering-nimbus": {
     "abilityType": "su",
     "changes": [],
-    "description": "<p><em>Standard action:</em> You can emit a 30-foot nimbus of light. This acts as a daylight spell. In addition, creatures with the aquatic or water subtype within this radius take an amount of damage equal to your cleric level each round that they remain inside the nimbus. Spells and spell-like abilities with the darkness descriptor are automatically dispelled if brought inside this nimbus. You can use this ability a number of times per day equal to your cleric level.</p>",
+    "description": "<p><em>Standard action:</em> You can emit a 30-foot nimbus of light. This acts as a daylight spell. In addition, creatures with the aquatic or water subtype within this radius take an amount of damage equal to your cleric level each round that they remain inside the nimbus. Spells and spell-like abilities with the darkness descriptor are automatically dispelled if brought inside this nimbus. You can use this ability for a number of rounds per day equal to your cleric level. These rounds do not need to be consecutive.</p>",
     "grantsBuffs": [],
     "id": "subdomain-power:thirst:withering-nimbus",
     "name": "Withering Nimbus",
