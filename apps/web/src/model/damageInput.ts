@@ -39,6 +39,8 @@ import {
   type DamageTypeId,
 } from "@pf1/engine";
 
+import { extractOngoing, type OngoingDamageInput } from "./ongoingInput.js";
+
 /**
  * What an amount with no type word attached is assumed to be. Unqualified
  * damage at a table is overwhelmingly weapon damage ("you take 9 damage" from
@@ -73,7 +75,7 @@ interface DamageTerm {
 type DamageParseMode = "additive" | "carve-out";
 
 export interface DamageParse {
-  /** False when the input contained no number at all; `terms` is then empty. */
+  /** False when no damage lands with this hit; `terms` is then empty. */
   ok: boolean;
   terms: DamageTerm[];
   /** Sum of `terms` — the amount that would actually be applied. */
@@ -85,6 +87,11 @@ export interface DamageParse {
    * it is not scoped to the amount it was typed next to.
    */
   bypasses: string[];
+  /**
+   * Damage that repeats each round ("5 bleed", "1d6 fire per round"). Never
+   * part of `terms` or `total`: none of it lands with this hit.
+   */
+  ongoing: OngoingDamageInput[];
   /**
    * Human-readable notes about anything the parser had to decide or discard
    * (an unrecognized type word, a carve-out that overflowed its total).
@@ -269,7 +276,8 @@ function tokenize(raw: string): string[] {
  * entered yet" rather than as an error to show.
  */
 export function parseDamageInput(raw: string, knownBypasses: readonly string[] = []): DamageParse {
-  const tokens = tokenize(raw);
+  const { ongoing, rest: oneHit } = extractOngoing(raw);
+  const tokens = tokenize(oneHit);
   const warnings: string[] = [];
   const vocab = bypassVocabulary(knownBypasses);
 
@@ -332,7 +340,11 @@ export function parseDamageInput(raw: string, knownBypasses: readonly string[] =
         bypasses.add(multi.qualifier);
         continue;
       }
-      warnings.push(`Ignored "${token}": not a damage type.`);
+      warnings.push(
+        /^bleed(?:ing)?$/.test(token)
+          ? 'Put the amount next to "bleed", like "5 bleed" or "1d6 bleed".'
+          : `Ignored "${token}": not a damage type.`,
+      );
       continue;
     }
     if (!target) {
@@ -350,7 +362,7 @@ export function parseDamageInput(raw: string, knownBypasses: readonly string[] =
   const named = [...bypasses].sort();
 
   if (terms.length === 0) {
-    return { ok: false, terms: [], total: 0, mode: "additive", bypasses: named, warnings };
+    return { ok: false, terms: [], total: 0, mode: "additive", bypasses: named, ongoing, warnings };
   }
 
   const lead = terms[0]!;
@@ -372,9 +384,9 @@ export function parseDamageInput(raw: string, knownBypasses: readonly string[] =
       `The ${restTotal} typed damage exceeds the stated total of ${lead.amount}, so it was read as additive.`,
     );
   } else if (sawCarveMarker && rest.length > 0) {
-    return carveOut(lead, rest, named, warnings);
+    return carveOut(lead, rest, named, ongoing, warnings);
   } else if (heuristicCarve) {
-    return carveOut(lead, rest, named, warnings);
+    return carveOut(lead, rest, named, ongoing, warnings);
   }
 
   return {
@@ -383,6 +395,7 @@ export function parseDamageInput(raw: string, knownBypasses: readonly string[] =
     total: terms.reduce((sum, t) => sum + t.amount, 0),
     mode: "additive",
     bypasses: named,
+    ongoing,
     warnings,
   };
 }
@@ -398,6 +411,7 @@ function carveOut(
   lead: DamageTerm,
   rest: DamageTerm[],
   bypasses: string[],
+  ongoing: OngoingDamageInput[],
   warnings: string[],
 ): DamageParse {
   const restTotal = rest.reduce((sum, t) => sum + t.amount, 0);
@@ -406,7 +420,7 @@ function carveOut(
   // amount it was named on.
   const parts = lead.nonlethal ? rest.map((t) => ({ ...t, nonlethal: true })) : rest;
   const terms: DamageTerm[] = remainder > 0 ? [{ ...lead, amount: remainder }, ...parts] : parts;
-  return { ok: true, terms, total: lead.amount, mode: "carve-out", bypasses, warnings };
+  return { ok: true, terms, total: lead.amount, mode: "carve-out", bypasses, ongoing, warnings };
 }
 
 /** One-line echo of a parse, e.g. `"6 unspecified + 3 nonlethal cold = 9"`. */

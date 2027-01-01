@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 
 import { baselineSheet } from "../../model/baseline.js";
-import { advanceRound, currentRound, resetRound } from "../../model/buffs.js";
+import { currentRound, resetRound } from "../../model/buffs.js";
 import { effectiveHp, isHpLow } from "../../model/hp.js";
 import { signed } from "../../model/names.js";
 import { RotateIcon } from "../icons.js";
 import type { BuilderProps } from "../builder/types.js";
+import { runClock } from "./OngoingDamage.js";
 import { HpDialog, StatBreakdownDialog, type StripStat } from "./StatDialog.js";
 
 /**
@@ -27,8 +28,8 @@ import { HpDialog, StatBreakdownDialog, type StripStat } from "./StatDialog.js";
  * breakdown its seal on the sheet would.
  *
  * With `playing` it also carries the round clock: a tap advances it, which
- * runs the same `advanceRound` the Buffs panel's control does (ticking buff
- * durations and timed conditions), so a table that tracks conditions and no
+ * runs the same `runClock` the Buffs panel's control does (ticking buff
+ * durations, timed conditions and ongoing damage), so a table that tracks conditions and no
  * buffs never has to open Buffs to find the clock.
  */
 interface StatStripProps extends BuilderProps {
@@ -135,7 +136,7 @@ export function StatStrip({ playing, ...props }: StatStripProps) {
           <button
             type="button"
             className="stat-strip-item round-advance"
-            onClick={() => update((d) => advanceRound(d).doc)}
+            onClick={() => runClock(props, 1, () => setOpen("hp"))}
             aria-label={`Round ${round}. Advance to round ${round + 1}`}
           >
             <span className="stat-strip-label">

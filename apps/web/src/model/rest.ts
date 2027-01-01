@@ -216,6 +216,9 @@ export function newDaySummary(
   if (before.live.hp.nonlethal > 0 && after.live.hp.nonlethal === 0) {
     segments.push("nonlethal healed");
   }
+  if (before.live.ongoingDamage && !after.live.ongoingDamage) {
+    segments.push("ongoing damage ended");
+  }
 
   return segments.join(" · ");
 }

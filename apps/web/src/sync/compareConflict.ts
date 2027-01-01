@@ -12,11 +12,12 @@
  * "this copy has Power Attack" can't say which side added or removed it.
  */
 import { CONDITIONS, classByTag, compute } from "@pf1/engine";
-import type { AbilityId, CharacterDoc, DerivedSheet, RefData } from "@pf1/schema";
+import type { AbilityId, CharacterDoc, DerivedSheet, OngoingDamage, RefData } from "@pf1/schema";
 
 import { resolveRefData } from "../model/homebrew.js";
 import { migrateDoc } from "../model/migrations.js";
 import { ABILITY_NAMES, SAVE_ABBR, signed, skillName } from "../model/names.js";
+import { ongoingLabel } from "../model/ongoingDamage.js";
 import { formatGp, purseGp } from "../model/purchase.js";
 
 export interface CompareRow {
@@ -146,6 +147,7 @@ function keyLabel(key: string, parent: string | undefined, names: Names): string
 function entryLabel(entry: unknown, names: Names): string {
   if (!isPlainObject(entry)) return formatScalar(entry, names);
   if (typeof entry["name"] === "string" && entry["name"]) return entry["name"];
+  if ("perRound" in entry) return ongoingLabel(entry as unknown as OngoingDamage);
   for (const key of ["itemId", "armorId", "weaponId", "spellId", "buffId", "featId"]) {
     const id = entry[key];
     if (typeof id === "string") return names(id) ?? id;

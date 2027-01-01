@@ -155,6 +155,7 @@ export function healNonlethal(doc: CharacterDoc, amount: number): CharacterDoc {
  * heals nonlethal at 1 HP/level per HOUR — over the 8+ hours a "new day"
  * action represents, that's far more than any accumulated nonlethal total, so
  * a full clear is the exact result under both modes below, not a shortcut.
+ * Ongoing damage ends too: nobody sleeps through a night of bleeding.
  *
  * `opts.mode` controls current-HP healing:
  * - `"full"` (default): heal straight to `max` — the earlier behavior, and
@@ -174,7 +175,10 @@ export function restHp(
   const mode = opts?.mode ?? "full";
   const current =
     mode === "natural" ? Math.min(max, doc.live.hp.current + Math.max(0, opts?.level ?? 0)) : max;
-  return withHp(doc, { current, temp: 0, nonlethal: 0 });
+  const rested = withHp(doc, { current, temp: 0, nonlethal: 0 });
+  return doc.live.ongoingDamage
+    ? { ...rested, live: { ...rested.live, ongoingDamage: undefined } }
+    : rested;
 }
 
 /**

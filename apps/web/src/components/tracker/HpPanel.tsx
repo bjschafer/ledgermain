@@ -21,10 +21,17 @@ import {
   setTempHp,
   type HpState,
 } from "../../model/hp.js";
+import {
+  isBleeding,
+  ongoingImmunity,
+  ongoingLabel,
+  stopBleeding,
+} from "../../model/ongoingDamage.js";
 import { showToast } from "../../state/toast.js";
 import { InfoTip } from "../InfoTip.js";
 import { HeartIcon } from "../icons.js";
 import type { BuilderProps } from "../builder/types.js";
+import { OngoingDamageList, startOngoing } from "./OngoingDamage.js";
 
 /**
  * Toast threshold for Damage/Heal. Routine ±5 clicks at the table shouldn't
@@ -69,17 +76,15 @@ export function HpPanel(props: BuilderProps) {
  * and the phone strip's dialog both show it.
  */
 export function HpControls({
-  doc,
-  sheet,
-  update,
-  undoLast,
   amountRef,
   onApplied,
+  ...props
 }: BuilderProps & {
   amountRef?: Ref<HTMLInputElement>;
   /** Runs after Damage or Heal, once the change is on its way. */
   onApplied?: () => void;
 }) {
+  const { doc, sheet, update, undoLast } = props;
   // Free text rather than a number, so "12b 6c" and "9 damage, 3 of which are
   // cold" are typeable; a bare number still behaves exactly as it always did.
   const [amountText, setAmountText] = useState("");
@@ -147,6 +152,8 @@ export function HpControls({
         </label>
       ) : null}
 
+      <OngoingDamageList {...props} />
+
       <div className="hp-controls">
         <input
           ref={amountRef}
@@ -164,23 +171,33 @@ export function HpControls({
             // Draining the pools is part of the same transaction as the HP
             // hit — a stoneskin that soaked this blow must not still be at
             // full strength for the next one.
-            const next = addNonlethal(
+            const hit = addNonlethal(
               applyDamage(consumePools(doc, preview.resolution.pools), dmgAmt - preview.nonlethal),
               preview.nonlethal,
             );
+            const { ongoing } = preview.parse;
+            const started = startOngoing(hit, sheet, ongoing);
+            const next = started.doc;
             update(() => next);
             setAmountText("");
             // The next attack is a different attack — a chip left on would
             // silently bypass DR for a hit nobody said anything about.
             setBypassOverrides({});
             const droppedToZero = next.live.hp.current <= 0;
-            if (dmgAmt >= HP_TOAST_THRESHOLD || droppedToZero) {
-              showToast({
-                message: `Damage ${dmgAmt}${
+            const messages: string[] = [];
+            if (dmgAmt >= HP_TOAST_THRESHOLD || (droppedToZero && ongoing.length === 0)) {
+              messages.push(
+                `Damage ${dmgAmt}${
                   preview.reduced ? ` (${preview.raw} − ${preview.raw - dmgAmt})` : ""
                 }${
                   preview.nonlethal > 0 ? `, ${preview.nonlethal} nonlethal` : ""
                 } · HP ${current}→${next.live.hp.current}`,
+              );
+            }
+            if (started.message) messages.push(started.message);
+            if (messages.length > 0) {
+              showToast({
+                message: messages.join(" · "),
                 action: undoLast ? { label: "Undo", onAction: undoLast } : undefined,
               });
             }
@@ -196,7 +213,12 @@ export function HpControls({
             const next = applyHealing(doc, amt, max);
             update(() => next);
             setAmountText("");
-            if (amt >= HP_TOAST_THRESHOLD) {
+            if (amt > 0 && isBleeding(doc)) {
+              showToast({
+                message: `Heal ${amt} · HP ${current}→${next.live.hp.current}. Magical healing also stops bleeding.`,
+                action: { label: "Stop bleeding", onAction: () => update(stopBleeding) },
+              });
+            } else if (amt >= HP_TOAST_THRESHOLD) {
               showToast({
                 message: `Heal ${amt} · HP ${current}→${next.live.hp.current}`,
                 action: undoLast ? { label: "Undo", onAction: undoLast } : undefined,
@@ -234,6 +256,10 @@ export function HpControls({
               <code>14, 6 of which sneak</code>: 6 of it is precision damage, which precision
               immunity ignores
               <br />
+              <code>12 and 5 bleed</code>: 12 now, then 5 each time you advance the round.{" "}
+              <code>1d6 bleed</code>, <code>1 Con bleed</code> and{" "}
+              <code>1d6 fire for 3 rounds</code> work too
+              <br />
               <br />
               First letters work: b, p, s, f, c, e, a, w. Use <code>so</code> for sonic and{" "}
               <code>ph</code> for physical.
@@ -248,6 +274,22 @@ export function HpControls({
           Damage types
         </InfoTip>
       </div>
+
+      {preview.parse.ongoing.length > 0 ? (
+        <div className="hp-damage-preview">
+          <span className="hp-damage-terms">
+            {preview.parse.ongoing.map((entry, i) => (
+              <span key={i} className="hp-chip dmg-term">
+                {ongoingLabel(entry)}{" "}
+                {ongoingImmunity(entry, sheet.defenses) ??
+                  (entry.remainingRounds
+                    ? `each round for ${entry.remainingRounds}`
+                    : "each round")}
+              </span>
+            ))}
+          </span>
+        </div>
+      ) : null}
 
       {preview.showTerms ? (
         <div className="hp-damage-preview">

@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-bleed",
+    date: "2027-01-01",
+    title: "Bleed and ongoing damage",
+    note: "Type 5 bleed or 1d6 fire per round in the damage box, or tap Bleeding in Conditions. It lands each time you advance the round, past DR and against your resistances, and Undo takes it back. For dice, enter your roll in Hit Points.",
+  },
+  {
     id: "2027-01-01-arrange-play",
     date: "2027-01-01",
     title: "Put Play in your own order",

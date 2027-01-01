@@ -5,6 +5,7 @@ import { isBuffLive } from "@pf1/engine";
 import { activeAbilityAfflictions, totalNegativeLevels } from "../../model/afflictions.js";
 import { heroPoints } from "../../model/heroPoints.js";
 import { effectiveHp, isHpLow } from "../../model/hp.js";
+import { isBleeding } from "../../model/ongoingDamage.js";
 import type { PlayArrangement } from "../../model/playArrangement.js";
 import type { BuilderProps } from "../builder/types.js";
 import { SectionNav, type NavBadge } from "../SectionNav.js";
@@ -36,7 +37,7 @@ function usePlayBadges({
       badges["play-hp"] = { count: hpEffective, tone: "warn", title: "Low HP" };
     }
 
-    const conditions = doc.live.conditions.length;
+    const conditions = doc.live.conditions.length + (isBleeding(doc) ? 1 : 0);
     if (conditions > 0) {
       badges["play-conditions"] = {
         count: conditions,

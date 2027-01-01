@@ -264,6 +264,86 @@
   color: var(--muted);
 }
 
+/* Ongoing damage: bleed, burning. Each row wraps its owed-roll form underneath. */
+.ongoing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.ongoing-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ongoing-row .hint {
+  white-space: nowrap;
+}
+
+.ongoing-row:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ongoing-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  flex: 1 1 130px;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.ongoing-name {
+  color: var(--oxblood-ink);
+  font-weight: 600;
+}
+
+/* Blocked by an immunity, or covered by a worse bleed. */
+.ongoing-name[data-idle="true"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.ongoing-when {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.ongoing-roll,
+.bleed-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+}
+
+.ongoing-roll label,
+.bleed-form label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.ongoing-roll input {
+  width: 72px;
+}
+
+.bleed-form input {
+  flex: 1 1 110px;
+  min-width: 0;
+  max-width: 180px;
+}
+
 .hp-controls {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) 1fr 1fr;

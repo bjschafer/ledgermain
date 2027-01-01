@@ -10,6 +10,8 @@
   left: 50%;
   bottom: var(--space-5);
   transform: translateX(-50%);
+  /* Otherwise `left: 50%` leaves it only half the screen to lay out in. */
+  width: max-content;
   z-index: var(--z-toast);
   /* The host spans the full toast width but isn't itself clickable — only
      the toast inside it should intercept clicks. */

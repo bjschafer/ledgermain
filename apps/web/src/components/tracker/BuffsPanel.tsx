@@ -20,7 +20,6 @@ import { BuffRollDataScope } from "../../state/rollData.js";
 import { requestJump } from "../../state/navigation.js";
 import {
   addBuff,
-  advanceRound,
   canPauseBuff,
   currentRound,
   expiryPreview,
@@ -47,9 +46,11 @@ import { isSharedWithPhantom, toggleSharedBuffPhantom } from "../../model/phanto
 import { changeTargetLabel, signed } from "../../model/names.js";
 import { InfoTip } from "../InfoTip.js";
 import { RotateIcon, SparkleIcon } from "../icons.js";
+import { runClock } from "./OngoingDamage.js";
 import type { BuilderProps } from "../builder/types.js";
 
-export function BuffsPanel({ doc, sheet, refData, update }: BuilderProps) {
+export function BuffsPanel(props: BuilderProps) {
+  const { doc, sheet, refData, update } = props;
   const [query, setQuery] = useState("");
   const [browsing, setBrowsing] = useState(false);
   const matchQuery = query.trim().toLowerCase();
@@ -99,7 +100,8 @@ export function BuffsPanel({ doc, sheet, refData, update }: BuilderProps) {
       ),
     );
 
-  const tick = (n: number) => update((d) => advanceRound(d, n).doc);
+  const tick = (n: number) =>
+    runClock(props, n, () => requestJump({ mode: "play", section: "play-hp" }));
   // Same clock the Play tab's stat strip reads and drives (StatStrip.tsx) —
   // the strip is hidden above 940px, so this readout is where a desktop
   // player sees the round.

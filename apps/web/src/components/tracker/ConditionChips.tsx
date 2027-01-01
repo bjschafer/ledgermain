@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { CONDITIONS, CONDITION_IDS, EFFECT_IMMUNITY_LABELS, type ConditionDef } from "@pf1/engine";
 
 import { NumberField } from "../builder/NumberField.js";
@@ -33,6 +35,8 @@ export function ConditionChips({
   immunityFor,
   rounds,
   emptyText,
+  extraChip,
+  extraNote,
 }: {
   isActive: (id: string) => boolean;
   /** The active stricter ladder sibling that covers `id`, if any. */
@@ -45,6 +49,10 @@ export function ConditionChips({
     set: (id: string, n: number | undefined) => void;
   };
   emptyText?: string;
+  /** A chip after the table's own, for a state that isn't a plain on/off condition. */
+  extraChip?: ReactNode;
+  /** The row that goes with {@link extraChip} while it's on. */
+  extraNote?: ReactNode;
 }) {
   const impliedBy = new Map<string, string>();
   for (const id of CONDITION_IDS) {
@@ -86,8 +94,9 @@ export function ConditionChips({
             </TipButton>
           );
         })}
+        {extraChip}
       </div>
-      {activeIds.length > 0 ? (
+      {activeIds.length > 0 || extraNote ? (
         <ul className="cond-notes">
           {activeIds.map((id) => {
             const cond = CONDITIONS[id]!;
@@ -121,6 +130,7 @@ export function ConditionChips({
               </li>
             );
           })}
+          {extraNote}
         </ul>
       ) : emptyText ? (
         <div className="empty">{emptyText}</div>

@@ -22,6 +22,7 @@ import { ABILITY_IDS } from "@pf1/schema";
 import type { AbilityAfflictions, CharacterDoc, RefData } from "@pf1/schema";
 
 import { ABILITY_NAMES } from "./names.js";
+import { isBleeding, ongoingLabel, ongoingOf } from "./ongoingDamage.js";
 
 /**
  * How many lines are kept. A fight runs a dozen or so entries and an evening
@@ -193,6 +194,7 @@ export function describeLiveChange(
   }
 
   describeHp(before, after, context, add);
+  describeOngoing(before, after, add);
   describeConditions(before, after, add);
   describeAfflictions(before, after, add);
   describeHeroPoints(before, after, add);
@@ -201,6 +203,12 @@ export function describeLiveChange(
   describeResources(before, after, context, add);
   describeForm(before, after, add);
   describeCompanions(before, after, add);
+
+  // An entered roll that hurt nothing still needs its line: an unlogged change
+  // to the same list would cost the player their undo history.
+  if (parts.length === 0 && owedRolls(after) < owedRolls(before)) {
+    add("ongoing damage had no effect", "hp");
+  }
 
   if (parts.length === 0) return null;
   return { text: capitalize(parts.join(", ")), tone, kind: kind ?? "other" };
@@ -222,13 +230,21 @@ function describeHp(
   // ward is gone. All three deltas are held at zero when the maximum moved in
   // the same transition (see `LiveChangeContext`); everything else is still
   // read either way.
-  const currentDelta = context.maxHpMoved ? 0 : hpAfter.current - hpBefore.current;
-  const tempDelta = context.maxHpMoved ? 0 : hpAfter.temp - hpBefore.temp;
-  const nonlethalDelta = context.maxHpMoved ? 0 : hpAfter.nonlethal - hpBefore.nonlethal;
+  // Ongoing damage is read regardless: a Con bleed moves the maximum in the
+  // same round another bleed takes hit points.
+  const cause = ongoingCause(before, after);
+  const bookkeeping = context.maxHpMoved && cause === "";
+  const currentDelta = bookkeeping ? 0 : hpAfter.current - hpBefore.current;
+  const tempDelta = bookkeeping ? 0 : hpAfter.temp - hpBefore.temp;
+  const nonlethalDelta = bookkeeping ? 0 : hpAfter.nonlethal - hpBefore.nonlethal;
 
   const damage = Math.max(0, -currentDelta) + Math.max(0, -tempDelta);
   if (currentDelta < 0 || (tempDelta < 0 && currentDelta === 0)) {
-    add(`took ${damage} damage (${hpBefore.current} to ${hpAfter.current})`, "hp", "damage");
+    add(
+      `took ${damage} damage${cause} (${hpBefore.current} to ${hpAfter.current})`,
+      "hp",
+      "damage",
+    );
   } else if (currentDelta > 0) {
     add(`healed ${currentDelta} (${hpBefore.current} to ${hpAfter.current})`, "hp", "healing");
   }
@@ -243,6 +259,48 @@ function describeHp(
   if (wasStable !== isStable) {
     if (isStable) add("stabilized", "hp", "healing");
     else add("no longer stabilized", "hp", "damage");
+  }
+}
+
+function owedRolls(doc: CharacterDoc): number {
+  return ongoingOf(doc).reduce((n, e) => n + (e.due ?? 0), 0);
+}
+
+/**
+ * " from bleed" when the ongoing damage is what hurt: the clock moved, or a
+ * roll it was owed got entered. Nothing else takes hit points in either.
+ */
+function ongoingCause(before: CharacterDoc, after: CharacterDoc): string {
+  const list = ongoingOf(before);
+  if (before.live.round === after.live.round && owedRolls(after) >= owedRolls(before)) return "";
+  if (list.length === 0) return "";
+  return list.every((e) => e.bleed) ? " from bleed" : " from ongoing damage";
+}
+
+function describeOngoing(before: CharacterDoc, after: CharacterDoc, add: Add): void {
+  const was = new Map(ongoingOf(before).map((e) => [e.id, e]));
+  const is = new Set(ongoingOf(after).map((e) => e.id));
+  for (const entry of ongoingOf(after)) {
+    const prior = was.get(entry.id);
+    if (!prior) add(`taking ${ongoingLabel(entry)} each round`, "hp", "damage");
+    else if ((entry.due ?? 0) > (prior.due ?? 0)) {
+      add(`${ongoingLabel(entry)} to roll`, "hp", "damage");
+    } else if (
+      before.live.round === after.live.round &&
+      entry.remainingRounds !== 0 &&
+      entry.remainingRounds !== prior.remainingRounds
+    ) {
+      const left = entry.remainingRounds;
+      add(
+        `${ongoingLabel(entry)} ${left ? `for ${plural(left, "round")}` : "until stopped"}`,
+        "hp",
+      );
+    }
+  }
+  for (const entry of ongoingOf(before)) {
+    // A worse bleed replacing this one is already the "taking" line above.
+    if (is.has(entry.id) || (entry.bleed && isBleeding(after))) continue;
+    add(`${ongoingLabel(entry)} ended`, "hp", "healing");
   }
 }
 
@@ -500,9 +558,10 @@ export function pushLogEntry(
 
 /**
  * Where a change lands in the log. A change that moves the round clock is a
- * round marker, never an undo step, even when it also ends a buff: undoing a
+ * round marker, not an undo step, even when it also ends a buff: undoing a
  * round is not something the table does, and folding what ran out into the
- * marker keeps every Next Round the same kind of line. Anything else that
+ * marker keeps every Next Round the same kind of line. The exception is a
+ * round under ongoing damage. Anything else that
  * describes as a line is an undoable step; `override` is a caller's own line
  * for a many-field change like New Day, and is a step too.
  */
@@ -519,9 +578,16 @@ export function classifyTransition(
       after.live.round === undefined
         ? "Combat over"
         : `Round ${Math.max(1, Math.floor(after.live.round))}`;
+    // A round under ongoing damage is a step: it took hit points, and a
+    // mis-tapped clock has to be able to give them back.
+    const undoable = after.live.round !== undefined && ongoingOf(before).length > 0;
     return {
-      line: { text: change ? `${label} · ${change.text}` : label, tone: "neutral", kind: "round" },
-      undoable: false,
+      line: {
+        text: change ? `${label} · ${change.text}` : label,
+        tone: undoable && change ? change.tone : "neutral",
+        kind: "round",
+      },
+      undoable,
     };
   }
   return change ? { line: change, undoable: true } : null;

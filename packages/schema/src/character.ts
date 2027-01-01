@@ -1610,6 +1610,12 @@ export interface CharacterDoc {
      * re-activation would inherit a stale countdown.
      */
     conditionRounds?: Record<string, number>;
+    /**
+     * Damage dealt again every round until something ends it: bleed, burning,
+     * acid. Dealt by the round clock (`model/ongoingDamage.ts`). Absent when
+     * nothing is ongoing.
+     */
+    ongoingDamage?: OngoingDamage[];
     /** Shadowbound exposure. Leaving bright light does not end the first round of blindness. */
     witchPatronLight?: { bright: boolean; blinded: boolean };
     /** Whether the Infernal Contract's damage has been recorded for today's preparation. */
@@ -2956,6 +2962,25 @@ export type SavedRollSource =
   | { kind: "save"; save: "fort" | "ref" | "will" }
   | { kind: "skill"; skillId: SkillId }
   | { kind: "custom" };
+
+/** One source of damage that repeats every round. See `live.ongoingDamage`. */
+export interface OngoingDamage {
+  id: string;
+  /** A number is flat; a string is dice ("1d6", "2d4+1") the player rolls. */
+  perRound: number | string;
+  /** Bleed ignores DR, and bleeds of the same kind don't stack: the worst applies. */
+  bleed?: true;
+  /** Damage type id, for DR and resistance. Absent on a bleed, or when none was named. */
+  type?: string;
+  /** An ability bleed damages this score instead of hit points. */
+  ability?: AbilityId;
+  /** The ability bleed drains rather than damages. */
+  drain?: true;
+  /** Absent means until stopped. 0 means it ended and is only waiting on {@link due}. */
+  remainingRounds?: number;
+  /** Dice only: rounds that have passed whose roll hasn't been entered yet. */
+  due?: number;
+}
 
 /**
  * A buff currently affecting the character at the table. It carries its own
