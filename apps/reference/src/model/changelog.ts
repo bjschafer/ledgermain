@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-combat-trick-labels",
+    date: "2027-01-01",
+    title: "Combat tricks say what they need",
+    note: "The Combat Trick at the end of a feat is an extra for characters with the Combat Stamina feat, and its heading now says so. Without that feat, skip it: the rest of the feat works as written.",
+  },
+  {
     id: "2026-12-13-feat-and-class-option-filters",
     date: "2026-12-13",
     title: "Filter feats by their requirements",

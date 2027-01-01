@@ -117,6 +117,12 @@
   line-height: 1.45;
 }
 
+.stance-style-description :is(h2, h3, h4) {
+  margin: 12px 0 4px;
+  font-size: 1.0625em;
+  color: var(--ink);
+}
+
 .stance-style-description > :first-child {
   margin-top: 0;
 }

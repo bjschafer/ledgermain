@@ -285,6 +285,12 @@
   margin: 0 0 6px;
 }
 
+.spell-detail-desc :is(h2, h3, h4) {
+  margin: 12px 0 4px;
+  font-size: 1.0625em;
+  color: var(--ink);
+}
+
 .spell-detail-desc p:last-child {
   margin-bottom: 0;
 }

@@ -61,7 +61,7 @@ export function SectionedProse({
  */
 export function Description({ html }: { html: string | undefined }) {
   if (!html) return null;
-  return <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="prose sectioned-prose" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 /** `PZO1110 p. 239` — id and pages verbatim; no product-name table exists. */

@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-combat-trick-labels",
+    date: "2027-01-01",
+    title: "Combat tricks say what they need",
+    note: "The Combat Trick at the end of a feat's rules is an extra for characters with the Combat Stamina feat, and its heading now says so. Without that feat, skip it: the rest of the feat works as written.",
+  },
+  {
     id: "2027-01-01-wide-play",
     date: "2027-01-01",
     title: "Play fills a wide screen",
