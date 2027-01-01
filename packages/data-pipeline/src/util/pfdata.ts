@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 import type { SourceRef } from "@pf1/schema";
 
+import { reviveSplitWords } from "./splitWords.js";
+
 /**
  * Reader for the "Pf Data 1e" dataset's `json/*.json` files: each file is a
  * flat dictionary, keyed by a snake_case slug, of entries sharing one loose
@@ -62,7 +64,7 @@ export type PfDataDictionary = Record<string, PfDataEntry>;
 
 /** Parse one `json/*.json` dictionary file from the pinned Pf Data 1e clone. */
 export function readPfDataDictionary(filePath: string): PfDataDictionary {
-  return JSON.parse(readFileSync(filePath, "utf8")) as PfDataDictionary;
+  return JSON.parse(readFileSync(filePath, "utf8"), reviveSplitWords) as PfDataDictionary;
 }
 
 /**

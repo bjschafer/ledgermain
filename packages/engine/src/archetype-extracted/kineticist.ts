@@ -846,7 +846,7 @@ export const KINETICIST_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
     confidence: "high",
     provenance:
       "At 2nd level, an elemental annihilator can select a bonus feat from the following list: " +
-      "Deadly Aim, Double Slice, Point-Blank Shot, Power Attack, Precise Shot, Rapid Shot, Two- " +
+      "Deadly Aim, Double Slice, Point-Blank Shot, Power Attack, Precise Shot, Rapid Shot, Two-" +
       "Weapon Fighting, Weapon Finesse, and Weapon Focus. Rapid Shot and Two-Weapon Fighting can " +
       "be used with a kinetic blast only if the annihilator also possesses flurry of devastation " +
       "(see below). She gains an additional bonus feat at 8th, 10th, 14th, and 18th levels.",

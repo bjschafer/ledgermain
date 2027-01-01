@@ -1761,7 +1761,7 @@
   "4sqgRGhlx1KPagLI": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><strong>Race</strong>: Elf<br /><strong>Replaced Trait(s)</strong>: Languages</p><hr /><p>Mordant Spire elves speak the ancient languages of their ancestors, enemies, and other creatures native to the Steaming Sea. Elves with this racial trait begin play speaking Azlanti and Elven. Elves with high Intelligence scores can choose from the following languages: Aboleth, Abyssal, Aklo, Aquan, Common, and Undercommon. This racial trait replaces an elf 's normal languages.</p><hr /><p><strong>Note</strong></p><p>Remove: Languages (Elf)</p>",
+    "description": "<p><strong>Race</strong>: Elf<br /><strong>Replaced Trait(s)</strong>: Languages</p><hr /><p>Mordant Spire elves speak the ancient languages of their ancestors, enemies, and other creatures native to the Steaming Sea. Elves with this racial trait begin play speaking Azlanti and Elven. Elves with high Intelligence scores can choose from the following languages: Aboleth, Abyssal, Aklo, Aquan, Common, and Undercommon. This racial trait replaces an elf's normal languages.</p><hr /><p><strong>Note</strong></p><p>Remove: Languages (Elf)</p>",
     "id": "4sqgRGhlx1KPagLI",
     "name": "Tongue of the Sea",
     "race": ["Elf"],
@@ -8394,7 +8394,7 @@
       }
     ],
     "contextNotes": [],
-    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Ability Score Modifiers, Adaptability, Elven Immunities, Keen Senses, Multitalented</p><hr /><p>While most think of people with one human and one elven parent when they think of half-elves, some half-elves are raised by two half-elven parents. Such half-elves feel less like outsiders, making them more confident, but less adaptable without the exposure to a human parent. They gain a +2 bonus to Charisma and one other ability score of their choice. This racial trait replaces the half-elf 's usual racial ability score modifiers, as well as adaptability, elven immunities, keen senses, and multitalented.</p><hr /><p><strong>Note</strong></p><p>Select one ability, other than Charisma. Update the target of the untargeted Change on the Changes tab of this trait to reflect your choice.</p><p>remove all of these standard traits:</p><p>+2 to One Ability Score (Half-Elf); Adaptability; Elven Immunities (Half-Elf); Keen Senses (Half-Elf); Multitalented</p>",
+    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Ability Score Modifiers, Adaptability, Elven Immunities, Keen Senses, Multitalented</p><hr /><p>While most think of people with one human and one elven parent when they think of half-elves, some half-elves are raised by two half-elven parents. Such half-elves feel less like outsiders, making them more confident, but less adaptable without the exposure to a human parent. They gain a +2 bonus to Charisma and one other ability score of their choice. This racial trait replaces the half-elf's usual racial ability score modifiers, as well as adaptability, elven immunities, keen senses, and multitalented.</p><hr /><p><strong>Note</strong></p><p>Select one ability, other than Charisma. Update the target of the untargeted Change on the Changes tab of this trait to reflect your choice.</p><p>remove all of these standard traits:</p><p>+2 to One Ability Score (Half-Elf); Adaptability; Elven Immunities (Half-Elf); Keen Senses (Half-Elf); Multitalented</p>",
     "id": "PZivMg8Pl1LRnSQE",
     "name": "Kindred-Raised",
     "openChanges": [
@@ -11921,7 +11921,7 @@
   "Zty4nj3QFPOC0hYX": {
     "changes": [],
     "contextNotes": [],
-    "description": "<p><strong>Race</strong>: Dwarf<br /><strong>Replaced Trait(s)</strong>: Greed, Hatred, Stonecunning, Weapon Familiarity</p><hr /><p>Dwarves with this racial trait can call upon the spirit of a sacred dragon to channel a fraction of that dragon's power. Upon taking this trait, the dwarf must select cold, electricity, or fire as the breath weapon's damage type and either a 15 ft. cone or a 20 ft. line as the breath weapon's shape. Once these selections are made, they cannot be changed. Once per day, the dwarf can make a supernatural breath attack in the selected shape, dealing 1d4 points of damage of the chosen damage type, plus 1d4 points of damage of that type for every 2 levels above 1st the dwarf has (to a maximum of 5d4 at 9th level). Targets in the area can attempt a Reflex save (DC = 10 + half the dwarf 's level + the dwarf 's Constitution bonus) for half damage.</p><p>This replaces greed, hatred, stonecunning, and weapon familiarity.</p><hr /><p><strong>Note</strong></p><p>Delete the non-selected template type attack and edit the remaining one to use only the damage type selected.</p>",
+    "description": "<p><strong>Race</strong>: Dwarf<br /><strong>Replaced Trait(s)</strong>: Greed, Hatred, Stonecunning, Weapon Familiarity</p><hr /><p>Dwarves with this racial trait can call upon the spirit of a sacred dragon to channel a fraction of that dragon's power. Upon taking this trait, the dwarf must select cold, electricity, or fire as the breath weapon's damage type and either a 15 ft. cone or a 20 ft. line as the breath weapon's shape. Once these selections are made, they cannot be changed. Once per day, the dwarf can make a supernatural breath attack in the selected shape, dealing 1d4 points of damage of the chosen damage type, plus 1d4 points of damage of that type for every 2 levels above 1st the dwarf has (to a maximum of 5d4 at 9th level). Targets in the area can attempt a Reflex save (DC = 10 + half the dwarf's level + the dwarf's Constitution bonus) for half damage.</p><p>This replaces greed, hatred, stonecunning, and weapon familiarity.</p><hr /><p><strong>Note</strong></p><p>Delete the non-selected template type attack and edit the remaining one to use only the damage type selected.</p>",
     "id": "Zty4nj3QFPOC0hYX",
     "name": "Breath Weapon (Dwarf)",
     "race": ["Dwarf"],
@@ -14253,7 +14253,7 @@
         "text": "You suffer no movement penalties when blinded or moving in darkness."
       }
     ],
-    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Adaptability</p><hr /><p>Half-elves raised among elves often feel pitied and mistrusted by their longer-lived kin, and yet they receive training in elf weapons. They gain the elf ’s weapon familiarity trait. This racial trait replaces adaptability</p>",
+    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Adaptability</p><hr /><p>Half-elves raised among elves often feel pitied and mistrusted by their longer-lived kin, and yet they receive training in elf weapons. They gain the elf’s weapon familiarity trait. This racial trait replaces adaptability</p>",
     "id": "g968gtWvnVkLGBgC",
     "name": "Weapon Familiarity (Half-Elf)",
     "race": ["Half-Elf"],
@@ -19367,7 +19367,7 @@
       }
     ],
     "contextNotes": [],
-    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Keen Senses</p><hr /><p>Half-elves with this trait practice magical techniques to conceal their fey features from casual scrutiny. These half-elves treat their caster level as 1 higher when casting illusion spells. Half-elves with a Charisma score of 11 or higher also gain the following spell-like abilities 1/day-<em>guidance</em>, <em>innocence</em>, <em>lullaby</em>, and <em>mage hand</em>. The caster level for these effects is equal to the half-elf 's level. The DC for these spells is equal to 10 + the spell's level + the half-elf 's Charisma modifier. This racial trait replaces keen senses.</p>",
+    "description": "<p><strong>Race</strong>: Half-Elf<br /><strong>Replaced Trait(s)</strong>: Keen Senses</p><hr /><p>Half-elves with this trait practice magical techniques to conceal their fey features from casual scrutiny. These half-elves treat their caster level as 1 higher when casting illusion spells. Half-elves with a Charisma score of 11 or higher also gain the following spell-like abilities 1/day-<em>guidance</em>, <em>innocence</em>, <em>lullaby</em>, and <em>mage hand</em>. The caster level for these effects is equal to the half-elf's level. The DC for these spells is equal to 10 + the spell's level + the half-elf's Charisma modifier. This racial trait replaces keen senses.</p>",
     "id": "ua3zeWweXn3jTe64",
     "name": "Disregarded",
     "race": ["Half-Elf"],

@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import { parse } from "yaml";
 
+import { reviveSplitWords } from "./splitWords.js";
+
 /** A raw Foundry source document parsed from a pack YAML file. */
 export interface RawDoc {
   _id: string;
@@ -68,7 +70,7 @@ export function readPack(packDir: string): PackFile[] {
     const text = readFileSync(join(packDir, relPath), "utf8");
     let doc: RawDoc;
     try {
-      doc = parse(text) as RawDoc;
+      doc = parse(text, reviveSplitWords) as RawDoc;
     } catch (err) {
       console.warn(`[packs] failed to parse ${relPath}: ${String(err)}`);
       continue;

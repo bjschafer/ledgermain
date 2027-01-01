@@ -1517,7 +1517,7 @@ export const INVESTIGATOR_ARCHETYPE_EFFECTS_EXTRACTED: Readonly<
       `+${Math.max(1, Math.floor(level / 2))} Sense Motive (Intimidate-to-influence-attitude clause not modeled)`,
     confidence: "medium",
     provenance:
-      "He adds 1/2 his class level (minimum 1) to Intimidate checks made to inf luence a " +
+      "He adds 1/2 his class level (minimum 1) to Intimidate checks made to influence a " +
       "creature's attitude and to Sense Motive checks.",
   },
 

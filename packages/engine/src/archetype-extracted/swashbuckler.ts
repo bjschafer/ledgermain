@@ -192,7 +192,7 @@ export const SWASHBUCKLER_ARCHETYPE_FEATURE_CLASSIFICATION: Readonly<
   },
   "swashbuckler:dashing-thief:thief-s-confidence:1": {
     archetypeId: "swashbuckler:dashing-thief",
-    name: "Thief 's Confidence",
+    name: "Thief's Confidence",
     level: 1,
     bucket: "subsystem",
     note: "swaps the panache killing-blow regain trigger for a steal-maneuver trigger — regain triggers were never Change-modeled (class note 1)",
