@@ -35,6 +35,7 @@ import {
   toggleBuffMaster,
   toggleBuffPaused,
   type DurationUnit,
+  roundsInUnit,
   roundsToDisplay,
   toRounds,
 } from "../../model/buffs.js";
@@ -406,9 +407,9 @@ function NoEffectHint({
 /**
  * A single active-buff row with unit-aware duration display and entry.
  *
- * The unit (rds / min / hr) is local state, initialized from the buff's current
- * `remainingRounds` via {@link roundsToDisplay}. Changing the unit or the value
- * converts back to whole rounds via {@link toRounds} and calls `setBuffRounds`.
+ * The unit (rds / min / hr) follows `remainingRounds` via
+ * {@link roundsToDisplay}. A unit the player picked or typed in holds until the
+ * duration changes by some other route, such as the round clock.
  */
 function BuffRow({
   buff,
@@ -446,18 +447,13 @@ function BuffRow({
   /** Whether this buff instance is currently shared onto the eidolon's derived sheet (Share Spells). */
   sharedWithEidolon?: boolean;
 }) {
-  const [unit, setUnit] = useState<DurationUnit>(
-    () => roundsToDisplay(buff.remainingRounds)?.unit ?? "rds",
-  );
-
-  // Convert remainingRounds to the currently-selected unit for display.
-  // If the conversion rounds to 0 (e.g. 3 rounds in "hr" mode), show ∞ so
-  // the user knows to pick a smaller unit or type a value.
-  const factor = unit === "hr" ? 600 : unit === "min" ? 10 : 1;
-  const displayVal: number | undefined =
-    buff.remainingRounds != null
-      ? Math.round(buff.remainingRounds / factor) || undefined
-      : undefined;
+  const [picked, setPicked] = useState<{ unit: DurationUnit; at: number | undefined }>();
+  const unit =
+    picked && picked.at === buff.remainingRounds
+      ? picked.unit
+      : (roundsToDisplay(buff.remainingRounds)?.unit ?? "rds");
+  const displayVal =
+    buff.remainingRounds === undefined ? undefined : roundsInUnit(buff.remainingRounds, unit);
 
   return (
     <div className={buff.paused ? "buff-row paused" : "buff-row"}>
@@ -510,17 +506,19 @@ function BuffRow({
           allowEmpty
           placeholder="∞"
           value={displayVal}
-          onCommit={(n) =>
-            update((d) =>
-              setBuffRounds(d, buff.instanceId, n == null ? undefined : toRounds(n, unit)),
-            )
-          }
+          onCommit={(n) => {
+            const rounds = n == null ? undefined : toRounds(n, unit);
+            setPicked({ unit, at: rounds });
+            update((d) => setBuffRounds(d, buff.instanceId, rounds));
+          }}
           aria-label={`${buff.name} duration`}
         />
         <select
           className="dur-unit"
           value={unit}
-          onChange={(e) => setUnit(e.target.value as DurationUnit)}
+          onChange={(e) =>
+            setPicked({ unit: e.target.value as DurationUnit, at: buff.remainingRounds })
+          }
           aria-label={`${buff.name} duration unit`}
         >
           <option value="rds">rds</option>

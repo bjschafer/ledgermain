@@ -10,6 +10,7 @@ import {
   formatRoundsLeft,
   hasNoModeledEffect,
   isBuffOnMaster,
+  roundsInUnit,
   roundsToDisplay,
   setBuffRounds,
   suggestRounds,
@@ -69,6 +70,27 @@ describe("roundsToDisplay", () => {
 
   it("10 rds → 1 min", () => {
     expect(roundsToDisplay(10)).toEqual({ value: 1, unit: "min" });
+  });
+
+  it("2999 rds → 5 hr: a long buff one round into its countdown", () => {
+    expect(roundsToDisplay(2999)).toEqual({ value: 5, unit: "hr" });
+  });
+
+  it("2990 rds → 299 min", () => {
+    expect(roundsToDisplay(2990)).toEqual({ value: 299, unit: "min" });
+  });
+
+  it("rounds an uneven count of 100 or more up to whole minutes", () => {
+    expect(roundsToDisplay(99)).toEqual({ value: 99, unit: "rds" });
+    expect(roundsToDisplay(101)).toEqual({ value: 11, unit: "min" });
+  });
+});
+
+describe("roundsInUnit", () => {
+  it("rounds a part unit up, so time left never reads as 0", () => {
+    expect(roundsInUnit(4, "min")).toBe(1);
+    expect(roundsInUnit(299, "hr")).toBe(1);
+    expect(roundsInUnit(2999, "min")).toBe(300);
   });
 });
 

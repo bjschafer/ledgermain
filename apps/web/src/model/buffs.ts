@@ -491,22 +491,34 @@ export function suggestRounds(buff: Buff, casterLevel: number): number | undefin
 /** The display unit for a buff duration. */
 export type DurationUnit = "rds" | "min" | "hr";
 
+const ROUNDS_PER: Record<DurationUnit, number> = { rds: 1, min: 10, hr: 600 };
+
+/**
+ * `rounds` counted in `unit`, rounded up: time still left never reads as less,
+ * or as 0.
+ */
+export function roundsInUnit(rounds: number, unit: DurationUnit): number {
+  return Math.ceil(rounds / ROUNDS_PER[unit]);
+}
+
 /**
  * Convert `remainingRounds` to a human-readable value + unit for display.
  *
  * Selection rule (first match wins):
  * - Exact multiple of 600 → hours   (e.g. 1200 → { value: 2, unit: "hr"  })
  * - Exact multiple of 10  → minutes (e.g.   40 → { value: 4, unit: "min" })
- * - Otherwise             → rounds  (e.g.    7 → { value: 7, unit: "rds" })
+ * - Under 100             → rounds  (e.g.    7 → { value: 7, unit: "rds" })
+ * - Otherwise rounded up to whole minutes, or hours if those come out even
+ *   (e.g. 2999 → { value: 5, unit: "hr" })
  * - `undefined` (indefinite buff)   → `undefined`
  */
 export function roundsToDisplay(
   rounds: number | undefined,
 ): { value: number; unit: DurationUnit } | undefined {
   if (rounds === undefined) return undefined;
-  if (rounds % 600 === 0) return { value: rounds / 600, unit: "hr" };
-  if (rounds % 10 === 0) return { value: rounds / 10, unit: "min" };
-  return { value: rounds, unit: "rds" };
+  if (rounds < 100 && rounds % 10 !== 0) return { value: rounds, unit: "rds" };
+  const unit = roundsInUnit(rounds, "min") % 60 === 0 ? "hr" : "min";
+  return { value: roundsInUnit(rounds, unit), unit };
 }
 
 /**
@@ -514,14 +526,7 @@ export function roundsToDisplay(
  * Fractional values are rounded to the nearest round.
  */
 export function toRounds(value: number, unit: DurationUnit): number {
-  switch (unit) {
-    case "hr":
-      return Math.round(value * 600);
-    case "min":
-      return Math.round(value * 10);
-    default:
-      return Math.round(value);
-  }
+  return Math.round(value * ROUNDS_PER[unit]);
 }
 
 /**
