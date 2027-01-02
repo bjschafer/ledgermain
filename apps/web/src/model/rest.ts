@@ -50,6 +50,7 @@ import { resetFamiliarSlaUses } from "./familiar.js";
 import { restHp } from "./hp.js";
 import { clearKineticistDefenseBurn } from "./kineticistBuild.js";
 import { resetSpiritMagicSlots, restPreparedSpells } from "./preparedSpells.js";
+import { anyOngoing, endAllOngoing } from "./ongoingDamage.js";
 import { itemsRecharged, rechargeDailyItems } from "./playItems.js";
 import { remaining, restAllResources } from "./resources.js";
 import { casterClassesOf, storedClassTag } from "./spellcasting.js";
@@ -216,7 +217,7 @@ export function newDaySummary(
   if (before.live.hp.nonlethal > 0 && after.live.hp.nonlethal === 0) {
     segments.push("nonlethal healed");
   }
-  if (before.live.ongoingDamage && !after.live.ongoingDamage) {
+  if (anyOngoing(before) && !anyOngoing(after)) {
     segments.push("ongoing damage ended");
   }
 
@@ -244,6 +245,7 @@ export function restNewDay(
   }
 
   next = restAbilityDamage(next);
+  next = endAllOngoing(next);
   const pools = refData ? deriveResourcePools(next, refData, derived?.abilities) : undefined;
   next = restAllResources(next, pools);
   // A kineticist's Elemental Defense boost lasts "until the next time your

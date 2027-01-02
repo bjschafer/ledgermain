@@ -427,7 +427,7 @@ export function healFamiliarNonlethal(doc: CharacterDoc, amount: number): Charac
 /** Fully heal the familiar (e.g. alongside the master's own Rest action). */
 export function restFamiliar(doc: CharacterDoc): CharacterDoc {
   if (!doc.live.familiar && !doc.build.familiar) return doc;
-  return withFamiliarLive(doc, { damage: 0, nonlethal: 0 });
+  return withFamiliarLive(doc, { damage: 0, nonlethal: 0, ongoingDamage: undefined });
 }
 
 /** Whether the familiar's OWN condition `id` is currently active (independent of the master's `live.conditions`). */

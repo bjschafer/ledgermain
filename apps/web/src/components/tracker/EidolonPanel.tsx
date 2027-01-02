@@ -35,8 +35,13 @@ import {
 import { signed } from "../../model/names.js";
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
-import { ConditionChips } from "./ConditionChips.js";
 import { CreatureAfflictions } from "./CreatureAfflictions.js";
+import {
+  ConditionChipsWithBleed,
+  CreatureOngoing,
+  offerStopBleeding,
+  type OngoingProps,
+} from "./OngoingDamage.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -47,10 +52,18 @@ import type { BuilderProps } from "../builder/types.js";
  * collapsed-when-absent posture and StatSeal/stat-group vocabulary at
  * compact scale).
  */
-export function EidolonPanel({ doc, refData, update }: BuilderProps) {
+export function EidolonPanel({ doc, sheet, refData, update }: BuilderProps) {
   const [amount, setAmount] = useState(3);
   const eidolon = deriveEidolonSheet(doc, refData);
   if (!eidolon) return null;
+  const ongoing: OngoingProps = {
+    doc,
+    sheet,
+    refData,
+    update,
+    target: "eidolon",
+    name: eidolon.name,
+  };
   const eidolonFeatIds = doc.build.eidolon?.feats ?? [];
 
   const summoned = isEidolonSummoned(doc);
@@ -115,7 +128,10 @@ export function EidolonPanel({ doc, refData, update }: BuilderProps) {
         <button
           type="button"
           className="btn-act heal"
-          onClick={() => update((d) => healEidolon(d, amt))}
+          onClick={() => {
+            update((d) => healEidolon(d, amt));
+            if (amt > 0) offerStopBleeding(ongoing, `${eidolon.name} healed ${amt}`);
+          }}
         >
           Heal
         </button>
@@ -148,9 +164,12 @@ export function EidolonPanel({ doc, refData, update }: BuilderProps) {
         </button>
       </div>
 
+      <CreatureOngoing {...ongoing} />
+
       <div className="eidolon-conditions">
         <h4 className="tracker-sub">Conditions</h4>
-        <ConditionChips
+        <ConditionChipsWithBleed
+          ongoing={ongoing}
           isActive={(id) => hasEidolonCondition(doc, id)}
           supersededBy={(id) => eidolonSupersedingCondition(doc, id)}
           onToggle={(id) => update((d) => toggleEidolonCondition(d, id))}

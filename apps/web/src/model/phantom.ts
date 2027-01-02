@@ -118,7 +118,7 @@ export function healPhantomNonlethal(doc: CharacterDoc, amount: number): Charact
 /** Fully heal the phantom (e.g. alongside the master's own Rest action). */
 export function restPhantom(doc: CharacterDoc): CharacterDoc {
   if (!doc.live.phantom && !doc.build.phantom) return doc;
-  return withPhantomLive(doc, { damage: 0, nonlethal: 0 });
+  return withPhantomLive(doc, { damage: 0, nonlethal: 0, ongoingDamage: undefined });
 }
 
 /** Whether the phantom's OWN condition `id` is currently active (independent of the spiritualist's `live.conditions`). */

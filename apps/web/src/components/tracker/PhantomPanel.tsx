@@ -27,8 +27,13 @@ import {
 } from "../../model/phantomDisplay.js";
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
-import { ConditionChips } from "./ConditionChips.js";
 import { CreatureAfflictions } from "./CreatureAfflictions.js";
+import {
+  ConditionChipsWithBleed,
+  CreatureOngoing,
+  offerStopBleeding,
+  type OngoingProps,
+} from "./OngoingDamage.js";
 import type { BuilderProps } from "../builder/types.js";
 
 const MANIFESTATION_OPTIONS: { id: "ectoplasmic" | "incorporeal" | "confined"; label: string }[] = [
@@ -44,10 +49,18 @@ const MANIFESTATION_OPTIONS: { id: "ectoplasmic" | "incorporeal" | "confined"; l
  * when there's no phantom yet (mirrors `CompanionPanel`'s collapsed-when-
  * absent posture and StatSeal/stat-group vocabulary at compact scale).
  */
-export function PhantomPanel({ doc, refData, update }: BuilderProps) {
+export function PhantomPanel({ doc, sheet, refData, update }: BuilderProps) {
   const [amount, setAmount] = useState(3);
   const phantom = derivePhantomSheet(doc, refData);
   if (!phantom) return null;
+  const ongoing: OngoingProps = {
+    doc,
+    sheet,
+    refData,
+    update,
+    target: "phantom",
+    name: phantom.name,
+  };
 
   const manifestation = doc.live.phantom?.manifestation ?? "ectoplasmic";
 
@@ -120,7 +133,10 @@ export function PhantomPanel({ doc, refData, update }: BuilderProps) {
         <button
           type="button"
           className="btn-act heal"
-          onClick={() => update((d) => healPhantom(d, amt))}
+          onClick={() => {
+            update((d) => healPhantom(d, amt));
+            if (amt > 0) offerStopBleeding(ongoing, `${phantom.name} healed ${amt}`);
+          }}
         >
           Heal
         </button>
@@ -153,9 +169,12 @@ export function PhantomPanel({ doc, refData, update }: BuilderProps) {
         </button>
       </div>
 
+      <CreatureOngoing {...ongoing} />
+
       <div className="phantom-conditions">
         <h4 className="tracker-sub">Conditions</h4>
-        <ConditionChips
+        <ConditionChipsWithBleed
+          ongoing={ongoing}
           isActive={(id) => hasPhantomCondition(doc, id)}
           supersededBy={(id) => phantomSupersedingCondition(doc, id)}
           onToggle={(id) => update((d) => togglePhantomCondition(d, id))}

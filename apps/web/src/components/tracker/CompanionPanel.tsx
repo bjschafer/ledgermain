@@ -30,8 +30,13 @@ import { effectiveHp, isHpLow } from "../../model/hp.js";
 import { signed } from "../../model/names.js";
 import { InfoTip } from "../InfoTip.js";
 import { StatSeal } from "../StatSeal.js";
-import { ConditionChips } from "./ConditionChips.js";
 import { CreatureAfflictions } from "./CreatureAfflictions.js";
+import {
+  ConditionChipsWithBleed,
+  CreatureOngoing,
+  offerStopBleeding,
+  type OngoingProps,
+} from "./OngoingDamage.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -43,10 +48,18 @@ import type { BuilderProps } from "../builder/types.js";
  * `FamiliarPanel`'s collapsed-when-absent posture and StatSeal/stat-group
  * vocabulary at compact scale.
  */
-export function CompanionPanel({ doc, refData, update }: BuilderProps) {
+export function CompanionPanel({ doc, sheet, refData, update }: BuilderProps) {
   const [amount, setAmount] = useState(3);
   const companion = deriveCompanionSheet(doc, refData);
   if (!companion) return null;
+  const ongoing: OngoingProps = {
+    doc,
+    sheet,
+    refData,
+    update,
+    target: "animalCompanion",
+    name: companion.name,
+  };
   const companionFeatIds = doc.build.animalCompanion?.feats ?? [];
 
   // Hunter's Animal Focus applied to the companion — display-only (see
@@ -102,7 +115,10 @@ export function CompanionPanel({ doc, refData, update }: BuilderProps) {
         <button
           type="button"
           className="btn-act heal"
-          onClick={() => update((d) => healCompanion(d, amt))}
+          onClick={() => {
+            update((d) => healCompanion(d, amt));
+            if (amt > 0) offerStopBleeding(ongoing, `${companion.name} healed ${amt}`);
+          }}
         >
           Heal
         </button>
@@ -135,6 +151,8 @@ export function CompanionPanel({ doc, refData, update }: BuilderProps) {
         </button>
       </div>
 
+      <CreatureOngoing {...ongoing} />
+
       {isHunter && (
         <div className="hp-row">
           <span className="hp-inline-label">Animal Focus</span>
@@ -160,7 +178,8 @@ export function CompanionPanel({ doc, refData, update }: BuilderProps) {
 
       <div className="animal-companion-conditions">
         <h4 className="tracker-sub">Conditions</h4>
-        <ConditionChips
+        <ConditionChipsWithBleed
+          ongoing={ongoing}
           isActive={(id) => hasCompanionCondition(doc, id)}
           supersededBy={(id) => companionSupersedingCondition(doc, id)}
           onToggle={(id) => update((d) => toggleCompanionCondition(d, id))}

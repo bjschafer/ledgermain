@@ -10,6 +10,18 @@ import type { Change, CharacterDoc } from "@pf1/schema";
 export const CREATURE_KEYS = ["familiar", "animalCompanion", "phantom", "eidolon"] as const;
 export type CreatureBuildKey = (typeof CREATURE_KEYS)[number];
 
+const CREATURE_FALLBACK_NAMES: Record<CreatureBuildKey, string> = {
+  familiar: "Familiar",
+  animalCompanion: "Animal companion",
+  phantom: "Phantom",
+  eidolon: "Eidolon",
+};
+
+/** The creature's own name, or what it is when it has none. */
+export function creatureName(doc: CharacterDoc, key: CreatureBuildKey): string {
+  return doc.build[key]?.name || CREATURE_FALLBACK_NAMES[key];
+}
+
 /** Replace the creature's permanent modifiers. No-ops if that creature isn't tracked. */
 export function setCreatureChanges(
   doc: CharacterDoc,

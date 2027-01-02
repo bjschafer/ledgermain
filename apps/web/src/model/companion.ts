@@ -229,7 +229,7 @@ export function healCompanionNonlethal(doc: CharacterDoc, amount: number): Chara
 /** Fully heal the companion (e.g. alongside the master's own Rest action). */
 export function restCompanion(doc: CharacterDoc): CharacterDoc {
   if (!doc.live.animalCompanion && !doc.build.animalCompanion) return doc;
-  return withCompanionLive(doc, { damage: 0, nonlethal: 0 });
+  return withCompanionLive(doc, { damage: 0, nonlethal: 0, ongoingDamage: undefined });
 }
 
 /** Whether the companion's OWN condition `id` is currently active (independent of the master's `live.conditions`). */

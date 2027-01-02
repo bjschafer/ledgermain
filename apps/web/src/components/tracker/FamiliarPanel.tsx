@@ -38,8 +38,13 @@ import { SpellBonusesExclusion } from "../../state/spellBonuses.js";
 import { InfoTip } from "../InfoTip.js";
 import { SpellDetail } from "../SpellDetail.js";
 import { StatSeal } from "../StatSeal.js";
-import { ConditionChips } from "./ConditionChips.js";
 import { CreatureAfflictions } from "./CreatureAfflictions.js";
+import {
+  ConditionChipsWithBleed,
+  CreatureOngoing,
+  offerStopBleeding,
+  type OngoingProps,
+} from "./OngoingDamage.js";
 import type { BuilderProps } from "../builder/types.js";
 
 /**
@@ -53,6 +58,14 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
   const [amount, setAmount] = useState(3);
   const familiar = deriveFamiliarSheet(doc, refData, sheet);
   if (!familiar) return null;
+  const ongoing: OngoingProps = {
+    doc,
+    sheet,
+    refData,
+    update,
+    target: "familiar",
+    name: familiar.name,
+  };
 
   const amt = Number.isNaN(amount) ? 0 : amount;
   const { current, nonlethal } = familiar.hp;
@@ -140,7 +153,10 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
         <button
           type="button"
           className="btn-act heal"
-          onClick={() => update((d) => healFamiliar(d, amt))}
+          onClick={() => {
+            update((d) => healFamiliar(d, amt));
+            if (amt > 0) offerStopBleeding(ongoing, `${familiar.name} healed ${amt}`);
+          }}
         >
           Heal
         </button>
@@ -173,9 +189,12 @@ export function FamiliarPanel({ doc, sheet, refData, update }: BuilderProps) {
         </button>
       </div>
 
+      <CreatureOngoing {...ongoing} />
+
       <div className="familiar-conditions">
         <h4 className="tracker-sub">Conditions</h4>
-        <ConditionChips
+        <ConditionChipsWithBleed
+          ongoing={ongoing}
           isActive={(id) => hasFamiliarCondition(doc, id)}
           supersededBy={(id) => familiarSupersedingCondition(doc, id)}
           onToggle={(id) => update((d) => toggleFamiliarCondition(d, id))}

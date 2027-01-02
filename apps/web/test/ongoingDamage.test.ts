@@ -6,8 +6,18 @@ import type { CharacterDoc } from "@pf1/schema";
 
 import { addBuff, makeActiveBuff, makeCustomBuff } from "../src/model/buffs.js";
 import { parseDamageInput } from "../src/model/damageInput.js";
+import { setCompanion } from "../src/model/companion.js";
 import { createEmptyDoc } from "../src/model/doc.js";
+import { addEidolonEvolution, setEidolon } from "../src/model/eidolon.js";
+import {
+  clearFamiliar,
+  restFamiliar,
+  setFamiliar,
+  toggleSharedBuff,
+} from "../src/model/familiar.js";
 import { restHp } from "../src/model/hp.js";
+import { setPhantom } from "../src/model/phantom.js";
+import { restNewDay } from "../src/model/rest.js";
 import {
   addOngoing,
   advanceClock,
@@ -15,6 +25,7 @@ import {
   ongoingLabel,
   ongoingOf,
   ongoingViews,
+  removeOngoing,
   setOngoingRounds,
   settleRoll,
   stopBleeding,
@@ -31,7 +42,7 @@ function character(...inputs: OngoingDamageInput[]): CharacterDoc {
     identity: { ...doc.identity, classes: [{ tag: "fighter", level: 10 }] },
     live: { ...doc.live, hp: { current: 50, temp: 0, nonlethal: 0 } },
   };
-  return inputs.reduce(addOngoing, started);
+  return inputs.reduce((next, input) => addOngoing(next, input), started);
 }
 
 function withBuff(doc: CharacterDoc, target: string, value: string, rounds?: number): CharacterDoc {
@@ -222,12 +233,12 @@ describe("dice", () => {
     const entry = ongoingOf(doc)[0]!;
     expect(entry.due).toBe(2);
     const sheet = compute(doc, refData);
-    const once = settleRoll(doc, sheet, entry.id, 4);
+    const once = settleRoll(doc, refData, sheet, entry.id, 4);
     expect(once.live.hp.current).toBe(46);
     expect(ongoingOf(once)[0]?.due).toBe(1);
-    const twice = settleRoll(once, sheet, entry.id, 2);
+    const twice = settleRoll(once, refData, sheet, entry.id, 2);
     expect(twice.live.hp.current).toBe(44);
-    expect(settleRoll(twice, sheet, entry.id, 6)).toBe(twice);
+    expect(settleRoll(twice, refData, sheet, entry.id, 6)).toBe(twice);
     expect(labels(twice)).toEqual(["1d6 bleed"]);
   });
 
@@ -235,7 +246,7 @@ describe("dice", () => {
     const doc = pass(character({ perRound: "1d6", type: "fire", remainingRounds: 1 }), 3);
     const entry = ongoingOf(doc)[0]!;
     expect(entry).toMatchObject({ due: 1, remainingRounds: 0 });
-    const paid = settleRoll(doc, compute(doc, refData), entry.id, 3);
+    const paid = settleRoll(doc, refData, compute(doc, refData), entry.id, 3);
     expect(paid.live.hp.current).toBe(47);
     expect(paid.live.ongoingDamage).toBeUndefined();
   });
@@ -247,12 +258,155 @@ describe("dice", () => {
   });
 });
 
+describe("creatures", () => {
+  const menagerie = () =>
+    setPhantom(
+      setEidolon(
+        setCompanion(setFamiliar(character(), "imp", "Nix"), "wolf", "Fang"),
+        "biped",
+        "Grix",
+      ),
+      "anger",
+      "Shade",
+    );
+
+  it("bleeds each creature on its own, without touching anyone else", () => {
+    for (const key of ["familiar", "animalCompanion", "eidolon", "phantom"] as const) {
+      let doc = addOngoing(menagerie(), bleed(3), key);
+      doc = addOngoing(doc, bleed(1, { ability: "dex" }), key);
+      const after = pass(doc, 2);
+      expect(after.live[key]?.damage).toBe(6);
+      expect(after.live[key]?.abilityDamage).toEqual({ dex: 2 });
+      expect(after.live.hp.current).toBe(50);
+      expect(after.live.abilityDamage).toBeUndefined();
+      expect(ongoingOf(stopBleeding(after, key), key)).toEqual([]);
+      for (const other of ["familiar", "animalCompanion", "eidolon", "phantom"] as const) {
+        if (other !== key) expect(after.live[other]).toEqual(doc.live[other]);
+      }
+    }
+  });
+
+  // Bestiary, Imp: DR 5/good or silver, Resist acid 10 and cold 10, immune to
+  // fire and poison. None of that helps against bleed.
+  it("applies a familiar's printed resistances and immunities, but not to bleed", () => {
+    const hurt = (input: OngoingDamageInput) =>
+      pass(addOngoing(menagerie(), input, "familiar")).live.familiar?.damage ?? 0;
+    expect(hurt(bleed(4))).toBe(4);
+    expect(hurt({ perRound: 12, type: "acid" })).toBe(2);
+    expect(hurt({ perRound: 12, type: "fire" })).toBe(0);
+    expect(hurt({ perRound: 12, type: "slashing" })).toBe(7);
+    expect(hurt({ perRound: 12, type: "sonic" })).toBe(12);
+  });
+
+  // Bestiary, Creature Types: construct and undead traits include bleed immunity.
+  it("reads bleed immunity out of construct and undead traits", () => {
+    const clockwork = setFamiliar(character(), "clockwork-familiar", "Tick");
+    const doc = addOngoing(clockwork, bleed(4), "familiar");
+    expect(pass(doc).live.familiar?.damage ?? 0).toBe(0);
+  });
+
+  it("applies an eidolon's Immunity evolution", () => {
+    const grix = addEidolonEvolution(menagerie(), "immunity", "fire");
+    const doc = addOngoing(grix, { perRound: 5, type: "fire" }, "eidolon");
+    const summoner: CharacterDoc = {
+      ...doc,
+      identity: { ...doc.identity, classes: [{ tag: "summoner", level: 10 }] },
+    };
+    expect(pass(summoner).live.eidolon?.damage ?? 0).toBe(0);
+  });
+
+  // Pathfinder Unchained, Eidolon Subtypes, Inevitable: at 16th level it gains
+  // immunity to ability damage, ability drain and energy drain.
+  it("applies an eidolon subtype's immunity to ability damage", () => {
+    const base = menagerie();
+    const inevitable = (level: number): CharacterDoc => ({
+      ...base,
+      identity: { ...base.identity, classes: [{ tag: "summonerUnchained", level }] },
+      build: { ...base.build, eidolon: { ...base.build.eidolon!, subtype: "inevitable" } },
+    });
+    const conBleed = (level: number) =>
+      pass(addOngoing(inevitable(level), bleed(2, { ability: "con" }), "eidolon")).live.eidolon;
+    expect(conBleed(15)?.abilityDamage).toEqual({ con: 2 });
+    expect(conBleed(16)?.abilityDamage).toBeUndefined();
+  });
+
+  it("applies resistance from a buff only to the creature it's shared with", () => {
+    const warded = withBuff(menagerie(), "eres.sonic", "10");
+    const shared = toggleSharedBuff(warded, warded.live.activeBuffs[0]!.instanceId);
+    const both = (["familiar", "animalCompanion"] as const).reduce<CharacterDoc>(
+      (d, key) => addOngoing(d, { perRound: 12, type: "sonic" }, key),
+      shared,
+    );
+    const after = pass(both);
+    expect(after.live.familiar?.damage).toBe(2);
+    expect(after.live.animalCompanion?.damage).toBe(12);
+  });
+
+  it("waits for a creature's roll and says whose it is", () => {
+    const doc = addOngoing(
+      addOngoing(menagerie(), bleed("1d6"), "animalCompanion"),
+      bleed(2),
+      "familiar",
+    );
+    const result = advanceClock(doc, refData);
+    expect(clockMessage(doc, result)).toEqual({
+      text: "Nix took 2 bleed · Roll 1d6 bleed for Fang",
+      owedBy: "animalCompanion",
+    });
+    const id = ongoingOf(result.doc, "animalCompanion")[0]!.id;
+    const sheet = compute(result.doc, refData);
+    const paid = settleRoll(result.doc, refData, sheet, id, 5, "animalCompanion");
+    expect(paid.live.animalCompanion?.damage).toBe(5);
+    expect(classifyTransition(result.doc, paid)).toMatchObject({
+      line: { text: "Fang took 5 damage from bleed" },
+      undoable: true,
+    });
+  });
+
+  it("logs a creature's bleed, as one undoable round", () => {
+    const calm = menagerie();
+    const doc = addOngoing(calm, bleed(3), "familiar");
+    expect(classifyTransition(calm, doc)?.line.text).toBe("Nix: taking 3 bleed each round");
+    expect(classifyTransition(doc, pass(doc))).toMatchObject({
+      line: { text: "Round 2 · Nix took 3 damage from bleed" },
+      undoable: true,
+    });
+  });
+
+  it("keeps removing a bleeding creature an undo step", () => {
+    const doc = addOngoing(menagerie(), bleed(3), "familiar");
+    expect(classifyTransition(doc, clearFamiliar(doc))).toMatchObject({
+      line: { text: "Nix: 3 bleed ended" },
+      undoable: true,
+    });
+  });
+
+  it("names the bleed that was stopped while a weaker one runs on", () => {
+    for (const worse of [5, "1d12"]) {
+      const weaker = addOngoing(menagerie(), bleed(2), "familiar");
+      const both = pass(addOngoing(weaker, bleed(worse, { remainingRounds: 3 }), "familiar"));
+      const id = ongoingOf(both, "familiar").find((e) => e.perRound === worse)!.id;
+      const stopped = removeOngoing(both, id, "familiar");
+      expect(classifyTransition(both, stopped)?.line.text).toBe(`Nix: ${worse} bleed ended`);
+    }
+  });
+
+  it("ends on the creature's own rest, and everyone's ends on a new day", () => {
+    const doc = addOngoing(addOngoing(menagerie(), bleed(3), "familiar"), bleed(3), "eidolon");
+    expect(ongoingOf(restFamiliar(doc), "familiar")).toEqual([]);
+    const morning = restNewDay(doc, compute(doc, refData), refData);
+    expect(ongoingOf(morning.doc, "familiar")).toEqual([]);
+    expect(ongoingOf(morning.doc, "eidolon")).toEqual([]);
+    expect(morning.summary).toContain("ongoing damage ended");
+  });
+});
+
 describe("what the player is told", () => {
   it("sums each kind across the rounds and names the rolls still owed", () => {
     const doc = character(bleed(5), { perRound: "1d6", type: "fire" });
     expect(clockMessage(doc, advanceClock(doc, refData, 2))).toEqual({
       text: "Took 10 bleed · HP 50→40 · Roll 1d6 fire",
-      owed: true,
+      owedBy: "self",
     });
     const quiet = character();
     expect(clockMessage(quiet, advanceClock(quiet, refData))).toBeUndefined();
@@ -282,7 +436,7 @@ describe("what the player is told", () => {
   it("keeps a resisted roll and a duration edit as undo steps", () => {
     const doc = pass(withBuff(character({ perRound: "1d6", type: "fire" }), "eres.fire", "10"));
     const id = ongoingOf(doc)[0]!.id;
-    const resisted = settleRoll(doc, compute(doc, refData), id, 4);
+    const resisted = settleRoll(doc, refData, compute(doc, refData), id, 4);
     expect(resisted.live.hp.current).toBe(50);
     expect(classifyTransition(doc, resisted)).toMatchObject({
       line: { text: "Ongoing damage had no effect" },

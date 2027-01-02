@@ -21,17 +21,17 @@ import {
   setTempHp,
   type HpState,
 } from "../../model/hp.js";
-import {
-  isBleeding,
-  ongoingImmunity,
-  ongoingLabel,
-  stopBleeding,
-} from "../../model/ongoingDamage.js";
+import { isBleeding, ongoingImmunity, ongoingLabel } from "../../model/ongoingDamage.js";
 import { showToast } from "../../state/toast.js";
 import { InfoTip } from "../InfoTip.js";
 import { HeartIcon } from "../icons.js";
 import type { BuilderProps } from "../builder/types.js";
-import { OngoingDamageList, startOngoing } from "./OngoingDamage.js";
+import {
+  OngoingDamageList,
+  offerStopBleeding,
+  startOngoing,
+  type OngoingProps,
+} from "./OngoingDamage.js";
 
 /**
  * Toast threshold for Damage/Heal. Routine ±5 clicks at the table shouldn't
@@ -84,7 +84,8 @@ export function HpControls({
   /** Runs after Damage or Heal, once the change is on its way. */
   onApplied?: () => void;
 }) {
-  const { doc, sheet, update, undoLast } = props;
+  const { doc, sheet, refData, update, undoLast } = props;
+  const ongoing: OngoingProps = { doc, sheet, refData, update, target: "self" };
   // Free text rather than a number, so "12b 6c" and "9 damage, 3 of which are
   // cold" are typeable; a bare number still behaves exactly as it always did.
   const [amountText, setAmountText] = useState("");
@@ -152,7 +153,7 @@ export function HpControls({
         </label>
       ) : null}
 
-      <OngoingDamageList {...props} />
+      <OngoingDamageList {...ongoing} />
 
       <div className="hp-controls">
         <input
@@ -175,8 +176,8 @@ export function HpControls({
               applyDamage(consumePools(doc, preview.resolution.pools), dmgAmt - preview.nonlethal),
               preview.nonlethal,
             );
-            const { ongoing } = preview.parse;
-            const started = startOngoing(hit, sheet, ongoing);
+            const starting = preview.parse.ongoing;
+            const started = startOngoing({ ...ongoing, doc: hit }, starting);
             const next = started.doc;
             update(() => next);
             setAmountText("");
@@ -185,7 +186,7 @@ export function HpControls({
             setBypassOverrides({});
             const droppedToZero = next.live.hp.current <= 0;
             const messages: string[] = [];
-            if (dmgAmt >= HP_TOAST_THRESHOLD || (droppedToZero && ongoing.length === 0)) {
+            if (dmgAmt >= HP_TOAST_THRESHOLD || (droppedToZero && starting.length === 0)) {
               messages.push(
                 `Damage ${dmgAmt}${
                   preview.reduced ? ` (${preview.raw} − ${preview.raw - dmgAmt})` : ""
@@ -214,10 +215,7 @@ export function HpControls({
             update(() => next);
             setAmountText("");
             if (amt > 0 && isBleeding(doc)) {
-              showToast({
-                message: `Heal ${amt} · HP ${current}→${next.live.hp.current}. Magical healing also stops bleeding.`,
-                action: { label: "Stop bleeding", onAction: () => update(stopBleeding) },
-              });
+              offerStopBleeding(ongoing, `Heal ${amt} · HP ${current}→${next.live.hp.current}`);
             } else if (amt >= HP_TOAST_THRESHOLD) {
               showToast({
                 message: `Heal ${amt} · HP ${current}→${next.live.hp.current}`,

@@ -21,8 +21,9 @@ import { CONDITIONS } from "@pf1/engine";
 import { ABILITY_IDS } from "@pf1/schema";
 import type { AbilityAfflictions, CharacterDoc, RefData } from "@pf1/schema";
 
+import { CREATURE_KEYS, creatureName } from "./creatureChanges.js";
 import { ABILITY_NAMES } from "./names.js";
-import { isBleeding, ongoingLabel, ongoingOf } from "./ongoingDamage.js";
+import { anyOngoing, ongoingLabel, ongoingOf, type OngoingTarget } from "./ongoingDamage.js";
 
 /**
  * How many lines are kept. A fight runs a dozen or so entries and an evening
@@ -194,7 +195,7 @@ export function describeLiveChange(
   }
 
   describeHp(before, after, context, add);
-  describeOngoing(before, after, add);
+  describeOngoing(before, after, "self", (text, tone) => add(text, "hp", tone));
   describeConditions(before, after, add);
   describeAfflictions(before, after, add);
   describeHeroPoints(before, after, add);
@@ -206,7 +207,10 @@ export function describeLiveChange(
 
   // An entered roll that hurt nothing still needs its line: an unlogged change
   // to the same list would cost the player their undo history.
-  if (parts.length === 0 && owedRolls(after) < owedRolls(before)) {
+  if (
+    parts.length === 0 &&
+    (["self", ...CREATURE_KEYS] as const).some((t) => owedRolls(after, t) < owedRolls(before, t))
+  ) {
     add("ongoing damage had no effect", "hp");
   }
 
@@ -232,7 +236,7 @@ function describeHp(
   // read either way.
   // Ongoing damage is read regardless: a Con bleed moves the maximum in the
   // same round another bleed takes hit points.
-  const cause = ongoingCause(before, after);
+  const cause = ongoingCause(before, after, "self");
   const bookkeeping = context.maxHpMoved && cause === "";
   const currentDelta = bookkeeping ? 0 : hpAfter.current - hpBefore.current;
   const tempDelta = bookkeeping ? 0 : hpAfter.temp - hpBefore.temp;
@@ -262,45 +266,59 @@ function describeHp(
   }
 }
 
-function owedRolls(doc: CharacterDoc): number {
-  return ongoingOf(doc).reduce((n, e) => n + (e.due ?? 0), 0);
+function owedRolls(doc: CharacterDoc, target: OngoingTarget): number {
+  return ongoingOf(doc, target).reduce((n, e) => n + (e.due ?? 0), 0);
 }
 
 /**
  * " from bleed" when the ongoing damage is what hurt: the clock moved, or a
  * roll it was owed got entered. Nothing else takes hit points in either.
  */
-function ongoingCause(before: CharacterDoc, after: CharacterDoc): string {
-  const list = ongoingOf(before);
-  if (before.live.round === after.live.round && owedRolls(after) >= owedRolls(before)) return "";
+function ongoingCause(before: CharacterDoc, after: CharacterDoc, target: OngoingTarget): string {
+  const list = ongoingOf(before, target);
+  if (
+    before.live.round === after.live.round &&
+    owedRolls(after, target) >= owedRolls(before, target)
+  ) {
+    return "";
+  }
   if (list.length === 0) return "";
   return list.every((e) => e.bleed) ? " from bleed" : " from ongoing damage";
 }
 
-function describeOngoing(before: CharacterDoc, after: CharacterDoc, add: Add): void {
-  const was = new Map(ongoingOf(before).map((e) => [e.id, e]));
-  const is = new Set(ongoingOf(after).map((e) => e.id));
-  for (const entry of ongoingOf(after)) {
+function describeOngoing(
+  before: CharacterDoc,
+  after: CharacterDoc,
+  target: OngoingTarget,
+  line: (text: string, tone: Tone) => void,
+): void {
+  const was = new Map(ongoingOf(before, target).map((e) => [e.id, e]));
+  const is = new Set(ongoingOf(after, target).map((e) => e.id));
+  for (const entry of ongoingOf(after, target)) {
     const prior = was.get(entry.id);
-    if (!prior) add(`taking ${ongoingLabel(entry)} each round`, "hp", "damage");
+    if (!prior) line(`taking ${ongoingLabel(entry)} each round`, "damage");
     else if ((entry.due ?? 0) > (prior.due ?? 0)) {
-      add(`${ongoingLabel(entry)} to roll`, "hp", "damage");
+      line(`${ongoingLabel(entry)} to roll`, "damage");
     } else if (
       before.live.round === after.live.round &&
       entry.remainingRounds !== 0 &&
       entry.remainingRounds !== prior.remainingRounds
     ) {
       const left = entry.remainingRounds;
-      add(
+      line(
         `${ongoingLabel(entry)} ${left ? `for ${plural(left, "round")}` : "until stopped"}`,
-        "hp",
+        "neutral",
       );
     }
   }
-  for (const entry of ongoingOf(before)) {
+  for (const entry of ongoingOf(before, target)) {
+    if (is.has(entry.id)) continue;
     // A worse bleed replacing this one is already the "taking" line above.
-    if (is.has(entry.id) || (entry.bleed && isBleeding(after))) continue;
-    add(`${ongoingLabel(entry)} ended`, "hp", "healing");
+    const replaced = ongoingOf(after, target).some(
+      (e) => !was.has(e.id) && e.bleed && entry.bleed && e.ability === entry.ability,
+    );
+    if (replaced) continue;
+    line(`${ongoingLabel(entry)} ended`, "healing");
   }
 }
 
@@ -504,22 +522,17 @@ function describeForm(before: CharacterDoc, after: CharacterDoc, add: Add): void
  * line of its own.
  */
 function describeCompanions(before: CharacterDoc, after: CharacterDoc, add: Add): void {
-  const companions = [
-    { key: "familiar", fallback: "Familiar" },
-    { key: "animalCompanion", fallback: "Animal companion" },
-    { key: "phantom", fallback: "Phantom" },
-    { key: "eidolon", fallback: "Eidolon" },
-  ] as const;
-
-  for (const { key, fallback } of companions) {
+  for (const key of CREATURE_KEYS) {
     const was = before.live[key];
     const is = after.live[key];
     if (!was && !is) continue;
-    const name = after.build[key]?.name || before.build[key]?.name || fallback;
+    const name = creatureName(after.build[key] ? after : before, key);
 
     const damage = (is?.damage ?? 0) - (was?.damage ?? 0);
-    if (damage > 0) add(`${name} took ${damage} damage`, "companion", "damage");
-    else if (damage < 0) add(`${name} healed ${-damage}`, "companion", "healing");
+    if (damage > 0) {
+      const cause = ongoingCause(before, after, key);
+      add(`${name} took ${damage} damage${cause}`, "companion", "damage");
+    } else if (damage < 0) add(`${name} healed ${-damage}`, "companion", "healing");
 
     const nonlethal = (is?.nonlethal ?? 0) - (was?.nonlethal ?? 0);
     if (nonlethal > 0) add(`${name} took ${nonlethal} nonlethal`, "companion", "damage");
@@ -531,6 +544,7 @@ function describeCompanions(before: CharacterDoc, after: CharacterDoc, add: Add)
     if (lost.length > 0) add(`${name} is no longer ${joinNames(lost)}`, "companion", "condition");
 
     describeAbilityAfflictions(was, is, (text, tone) => add(`${name} ${text}`, "companion", tone));
+    describeOngoing(before, after, key, (text, tone) => add(`${name}: ${text}`, "companion", tone));
 
     if (key === "eidolon") {
       const wasSummoned = before.live.eidolon?.summoned ?? false;
@@ -580,7 +594,7 @@ export function classifyTransition(
         : `Round ${Math.max(1, Math.floor(after.live.round))}`;
     // A round under ongoing damage is a step: it took hit points, and a
     // mis-tapped clock has to be able to give them back.
-    const undoable = after.live.round !== undefined && ongoingOf(before).length > 0;
+    const undoable = after.live.round !== undefined && anyOngoing(before);
     return {
       line: {
         text: change ? `${label} · ${change.text}` : label,

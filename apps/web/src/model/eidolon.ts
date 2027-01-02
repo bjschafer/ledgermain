@@ -336,7 +336,7 @@ export function healEidolonNonlethal(doc: CharacterDoc, amount: number): Charact
 /** Fully heal the eidolon (e.g. alongside the master's own Rest action). */
 export function restEidolon(doc: CharacterDoc): CharacterDoc {
   if (!doc.live.eidolon && !doc.build.eidolon) return doc;
-  return withEidolonLive(doc, { damage: 0, nonlethal: 0 });
+  return withEidolonLive(doc, { damage: 0, nonlethal: 0, ongoingDamage: undefined });
 }
 
 /** Whether the eidolon's OWN condition `id` is currently active (independent of the summoner's `live.conditions`). */

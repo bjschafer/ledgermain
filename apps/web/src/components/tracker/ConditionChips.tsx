@@ -20,6 +20,24 @@ function conditionCaveats(cond: ConditionDef, immuneTo: string | undefined): str
   return parts.join(" ");
 }
 
+export interface ConditionChipsProps {
+  isActive: (id: string) => boolean;
+  /** The active stricter ladder sibling that covers `id`, if any. */
+  supersededBy: (id: string) => string | undefined;
+  onToggle: (id: string) => void;
+  immunityFor?: (id: string) => string | undefined;
+  /** Per-condition durations; only the character's conditions carry them. */
+  rounds?: {
+    get: (id: string) => number | undefined;
+    set: (id: string, n: number | undefined) => void;
+  };
+  emptyText?: string;
+  /** A chip after the table's own, for a state that isn't a plain on/off condition. */
+  extraChip?: ReactNode;
+  /** The row that goes with {@link extraChip} while it's on. */
+  extraNote?: ReactNode;
+}
+
 /**
  * The condition toggle grid shared by the character and every tracked
  * creature: chips, a note row per active condition, and a lookup list of all
@@ -37,23 +55,7 @@ export function ConditionChips({
   emptyText,
   extraChip,
   extraNote,
-}: {
-  isActive: (id: string) => boolean;
-  /** The active stricter ladder sibling that covers `id`, if any. */
-  supersededBy: (id: string) => string | undefined;
-  onToggle: (id: string) => void;
-  immunityFor?: (id: string) => string | undefined;
-  /** Per-condition durations; only the character's conditions carry them. */
-  rounds?: {
-    get: (id: string) => number | undefined;
-    set: (id: string, n: number | undefined) => void;
-  };
-  emptyText?: string;
-  /** A chip after the table's own, for a state that isn't a plain on/off condition. */
-  extraChip?: ReactNode;
-  /** The row that goes with {@link extraChip} while it's on. */
-  extraNote?: ReactNode;
-}) {
+}: ConditionChipsProps) {
   const impliedBy = new Map<string, string>();
   for (const id of CONDITION_IDS) {
     const by = supersededBy(id);

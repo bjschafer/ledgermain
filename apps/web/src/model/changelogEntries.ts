@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-creature-bleed",
+    date: "2027-01-01",
+    title: "Bleed for familiars, companions, eidolons and phantoms",
+    note: "Tap Bleeding or Damage each round in the creature's panel. Advancing the round deals it along with yours, and its own immunities and resistances count: an imp shrugs off fire, a construct doesn't bleed. A new day ends it for everyone.",
+  },
+  {
     id: "2027-01-01-bleed",
     date: "2027-01-01",
     title: "Bleed and ongoing damage",
