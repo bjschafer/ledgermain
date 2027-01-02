@@ -198,6 +198,20 @@ function details(summary: string, lang: string, text: string): string {
 }
 
 /**
+ * The attached character minus `ownerId`, which is the player's Discord account
+ * id. Anything that won't parse is dropped: it can't be checked before publishing.
+ */
+function publicCharacter(build: string): string | undefined {
+  try {
+    const doc = JSON.parse(build) as Record<string, unknown>;
+    delete doc.ownerId;
+    return JSON.stringify(doc, null, 2);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * `contactRef` is passed iff the submission carried a contact handle. Note what
  * this function never reads: `value.contact`. The handle lives in the
  * owner-only store (`feedbackContacts.ts`) and only its ref is published, so
@@ -224,8 +238,9 @@ export function issueBody(value: FeedbackBody, contactRef?: string): string {
     // autolink — the raw string is worth more to triage than a sanitized one.
     parts.push("", details("User agent", "", value.userAgent));
   }
-  if (value.build) {
-    parts.push("", details("Attached character (opt-in)", "json", value.build));
+  const character = value.build && publicCharacter(value.build);
+  if (character) {
+    parts.push("", details("Attached character (opt-in)", "json", character));
   }
   parts.push("", "---", "_Submitted via the in-app feedback form._");
   return parts.join("\n");

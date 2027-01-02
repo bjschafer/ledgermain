@@ -153,6 +153,23 @@ describe("issueBody", () => {
     expect(body).toContain('"id": "c1"');
   });
 
+  it("publishes the attached character without the account that owns it", () => {
+    const build = JSON.stringify({ id: "c1", ownerId: "discord:123456789", version: 4 });
+    const body = issueBody({ ...base, build });
+    expect(body).not.toContain("ownerId");
+    expect(body).not.toContain("123456789");
+    expect(body).toContain('"id": "c1"');
+    expect(body).toContain('"version": 4');
+  });
+
+  it("drops an attachment it cannot parse rather than publishing it unchecked", () => {
+    for (const build of ['{"ownerId": "discord:123456789",', "null"]) {
+      const body = issueBody({ ...base, build });
+      expect(body).not.toContain("123456789");
+      expect(body).not.toContain("Attached character");
+    }
+  });
+
   it("omits the optional blocks entirely when absent", () => {
     const body = issueBody(base);
     expect(body).not.toContain("<details>");
