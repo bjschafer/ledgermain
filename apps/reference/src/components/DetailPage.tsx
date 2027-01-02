@@ -5,7 +5,6 @@ import type {
   Monster,
   MonsterTemplate,
   RuleEntry,
-  Spell,
   WeaponRef,
 } from "@pf1/schema";
 
@@ -24,6 +23,7 @@ import type { CollectionOrigin } from "../model/searchHistory.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { COLLECTION_BADGE, type CollectionId } from "../shared/collections.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import type { SpellEntry } from "../shared/spellEntry.js";
 import { AddToCollection } from "./AddToCollection.js";
 import { ClassOptionView } from "./ClassOptionView.js";
 import { CollectionBackLink } from "./CollectionBackLink.js";
@@ -224,7 +224,7 @@ function DetailBody({
       return (
         <SpellView
           key={`${entry.id}:${cl ?? ""}`}
-          spell={entry as Spell}
+          spell={entry as SpellEntry}
           classNames={classNames}
           initialCasterLevel={cl}
         />

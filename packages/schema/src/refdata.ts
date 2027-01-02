@@ -853,6 +853,14 @@ export interface Spell extends RefEntity {
    * `normalize.ts`; absent for the ~all spells whose effect count is fixed.
    */
   projectileCount?: string;
+  /**
+   * Ids of the spells this one's text is written against ("This spell
+   * functions like lesser restoration, except..."), nearest first and
+   * including the ones those are written against in turn, so reading their
+   * descriptions in order completes this one's. Only references that define the
+   * spell as a whole count, not one mode of it or something it creates.
+   */
+  basedOn?: string[];
 }
 
 export interface SpellAction {

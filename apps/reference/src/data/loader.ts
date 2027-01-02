@@ -11,7 +11,6 @@ import type {
   Monster,
   MonsterTemplate,
   RuleEntry,
-  Spell,
   WeaponRef,
 } from "@pf1/schema";
 
@@ -20,6 +19,7 @@ import type { ClassOptionEntry } from "../shared/classOptions.js";
 import type { CollectionId } from "../shared/collections.js";
 import { decodeFeatGraph, type EncodedFeatGraph, type FeatGraph } from "../shared/featGraph.js";
 import { decodeIndex, type EncodedIndex, type RefIndex } from "../shared/indexCodec.js";
+import type { SpellEntry } from "../shared/spellEntry.js";
 import type { SummonSummary, SummonSummaryFile } from "../shared/summonSummary.js";
 
 const BASE = `${import.meta.env.BASE_URL}ref`;
@@ -64,7 +64,7 @@ export function loadSummonSummaries(): Promise<Record<string, SummonSummary>> {
 
 /** The full entry shape for each collection, keyed by collection id. */
 export interface EntryByCollection {
-  spells: Spell;
+  spells: SpellEntry;
   feats: Feat;
   weapons: WeaponRef;
   armors: ArmorRef;

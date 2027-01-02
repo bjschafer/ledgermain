@@ -198,9 +198,11 @@ export const SYSTEM_VERSION = "12.1";
  * archetype pack filed as freestanding `pf-arch-features` docs; they are now
  * folded into the catalog (restricted to the real archetype id) instead of
  * surfacing as phantom `magus:magus-<archetype>-arcana` archetypes. See
- * `transform/magusArcana.ts`'s `ARCHETYPE_ARCANA`.
+ * `transform/magusArcana.ts`'s `ARCHETYPE_ARCANA`. v32 adds `Spell.basedOn`
+ * (spells.json): the spells a "functions like..." description is written
+ * against, resolved from prose by `transform/spellBasis.ts`.
  */
-export const SCHEMA_VERSION = 31;
+export const SCHEMA_VERSION = 32;
 
 /**
  * Second pinned source: archetype data (Foundry's pf1 system ships none).

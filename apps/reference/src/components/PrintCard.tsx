@@ -12,7 +12,6 @@ import type {
   Monster,
   MonsterTemplate,
   RuleEntry,
-  Spell,
   WeaponRef,
 } from "@pf1/schema";
 
@@ -44,6 +43,7 @@ import { readStoredWorksheet } from "../model/track.js";
 import type { ClassOptionEntry } from "../shared/classOptions.js";
 import { capitalize, classLevels, joinDot, schoolName } from "../shared/format.js";
 import type { RefIndex } from "../shared/indexCodec.js";
+import type { SpellEntry } from "../shared/spellEntry.js";
 import { ClassOptionView } from "./ClassOptionView.js";
 import { ConditionView } from "./ConditionView.js";
 import { FeatView } from "./FeatView.js";
@@ -51,6 +51,7 @@ import { ArmorView, ItemView, WeaponView } from "./GearView.js";
 import { MonsterTemplateView, MonsterView } from "./MonsterView.js";
 import { Description, Sources } from "./parts.js";
 import { RuleContents, resolveRuleLinks } from "./RuleView.js";
+import { SpellText } from "./SpellView.js";
 
 interface CardMeta {
   title: string;
@@ -110,7 +111,7 @@ export function PrintCard({
 
   switch (ref.collection) {
     case "spells":
-      return <SpellCard spell={entry as Spell} cl={ref.cl} classNames={index.classNames} />;
+      return <SpellCard spell={entry as SpellEntry} cl={ref.cl} classNames={index.classNames} />;
     case "feats":
       return (
         <CardShell meta={{ title: (entry as Feat).name, sub: "Feat" }}>
@@ -165,7 +166,7 @@ function SpellCard({
   cl,
   classNames,
 }: {
-  spell: Spell;
+  spell: SpellEntry;
   cl: number | undefined;
   classNames: Record<string, string>;
 }) {
@@ -209,7 +210,7 @@ function SpellCard({
           </div>
         ))}
       </dl>
-      <Description html={spell.description} />
+      <SpellText spell={spell} />
       <Sources sources={spell.sources} />
     </CardShell>
   );

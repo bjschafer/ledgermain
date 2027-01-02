@@ -68,6 +68,7 @@ import { slug } from "../src/shared/format.js";
 import { armorSearchBits, itemSearchBits, weaponSearchBits } from "../src/shared/gearFacets.js";
 import { encodeIndex, type IndexEntry, type RefIndex } from "../src/shared/indexCodec.js";
 import { monsterSearchBits } from "../src/shared/monsterFacets.js";
+import type { SpellEntry } from "../src/shared/spellEntry.js";
 import { spellSearchBits } from "../src/shared/spellFacets.js";
 import {
   summonSummaryOf,
@@ -165,7 +166,18 @@ function emit<T extends { id: string; name: string }>(
   });
 }
 
-const spells = readBySlug<Spell>("spells.json").entries;
+const vendoredSpells = readBySlug<Spell>("spells.json");
+const spells: Record<string, SpellEntry> = {};
+for (const [id, { basedOn, ...spell }] of Object.entries(vendoredSpells.entries)) {
+  spells[id] = spell;
+  if (!basedOn) continue;
+  spells[id].bases = basedOn.map((foundryId) => {
+    const baseId = vendoredSpells.urlIds.get(foundryId);
+    const base = baseId && vendoredSpells.entries[baseId];
+    if (!base) throw new Error(`[build-ref-index] "${spell.name}" is based on no known spell`);
+    return { id: base.id, name: base.name, description: base.description ?? "" };
+  });
+}
 
 // Only the tags some spell lists: the index ships this map to every visitor.
 const spellClassTags = new Set(
@@ -213,7 +225,7 @@ for (const id of Object.keys(feats.entries).sort()) {
 const featGraphJson = JSON.stringify(featGraph);
 writeFileSync(join(refDir, "feat-graph.json"), featGraphJson);
 
-emit<Spell>("spells", spells, spellFacet, (spell, row) => {
+emit<SpellEntry>("spells", spells, spellFacet, (spell, row) => {
   row.level = spell.level;
   const classes = spellClassLevels(spell);
   if (classes.length > 0) row.classLevels = classes;

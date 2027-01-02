@@ -295,6 +295,17 @@
   margin-bottom: 0;
 }
 
+/* Text quoted from the spell this one is written against. */
+.spell-basis {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 2px solid var(--gold-dim);
+}
+
+.spell-detail-desc .spell-basis > h4 {
+  margin-top: 0;
+}
+
 /* ---------------------------------------- spontaneous pips (Task 1d) -- */
 
 .spontaneous-pips {

@@ -62,7 +62,8 @@ function damageLabel(part: { text: string; types: string[]; count?: number }): s
  * at-the-table facts a caster reaches for mid-turn (casting time · range ·
  * save DC · damage),
  * and a collapsible **details** disclosure with the full breakdown (target/
- * effect/area, duration, components, SR, concentration) plus the HTML description.
+ * effect/area, duration, components, SR, concentration) plus the HTML description,
+ * followed by that of each spell it is written against (`Spell.basedOn`).
  *
  * `casterLevel` resolves every `@cl`-scaled value — range bands (`medium` →
  * `"Medium (140 ft.)"`), durations (`{units:"round", value:"@cl"}`), and damage
@@ -271,6 +272,7 @@ function SpellDetailBody({
   const srDetail = srCheckDetail(clChecks);
   const linkRefData = useLinkRefData();
   const referenceHref = linkRefData ? spellReferenceHref(linkRefData, spell.id, casterLevel) : null;
+  const bases = (spell.basedOn ?? []).flatMap((id) => linkRefData?.spells[id] ?? []);
   const showSlot = slotLevel !== undefined && slotLevel !== spellLevel;
 
   return (
@@ -393,7 +395,17 @@ function SpellDetailBody({
           </span>
         </div>
       )}
-      {spell.description && <RulesProse className="spell-detail-desc" html={spell.description} />}
+      {spell.description && (
+        <div className="spell-detail-desc">
+          <RulesProse className="spell-detail-prose" html={spell.description} />
+          {bases.map((base) => (
+            <section key={base.id} className="spell-basis">
+              <h4>{base.name}</h4>
+              <RulesProse className="spell-detail-prose" html={base.description ?? ""} />
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

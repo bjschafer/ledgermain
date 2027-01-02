@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-quoted-spells",
+    date: "2027-01-01",
+    title: "Spells that work like another spell show both",
+    note: "When a spell says it functions like another, its details now include the other spell's text underneath. Open Restoration and Lesser Restoration is right there, and Beast Shape IV carries all three before it.",
+  },
+  {
     id: "2027-01-01-creature-bleed",
     date: "2027-01-01",
     title: "Bleed for familiars, companions, eidolons and phantoms",

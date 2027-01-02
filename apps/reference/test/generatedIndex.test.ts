@@ -49,6 +49,7 @@ import {
 import { COLLECTIONS, type CollectionId } from "../src/shared/collections.js";
 import { featPrereqFacts } from "../src/shared/featFacets.js";
 import { decodeFeatGraph, type EncodedFeatGraph } from "../src/shared/featGraph.js";
+import type { SpellEntry } from "../src/shared/spellEntry.js";
 import {
   decodeIndex,
   type EncodedIndex,
@@ -389,6 +390,18 @@ describe("generated index", () => {
     expect(idOf("items", "Ring of Protection +2")).toBe("ring-of-protection-2");
     // A name-slug clash suffixes every entry in it with its source.
     expect(idOf("items", "Bag of Tricks (Gray)")).toBe("bag-of-tricks-gray-aquatic-adventures");
+  });
+
+  it("quotes the spells another spell is written against, nearest first", () => {
+    const restoration = readEntry<SpellEntry>("spells", "restoration");
+    expect(restoration?.bases?.map((b) => b.id)).toEqual(["restoration-lesser"]);
+    expect(restoration?.bases?.[0]?.description).toContain(
+      "1d4 points of temporary ability damage",
+    );
+    expect(readEntry<SpellEntry>("spells", "beast-shape-iii")?.bases?.map((b) => b.id)).toEqual([
+      "beast-shape-ii",
+      "beast-shape-i",
+    ]);
   });
 
   it("links feat prerequisites to the prerequisite's own URL id", () => {

@@ -17,6 +17,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["h4ewhg376sfgp9d8", "joj6h1croepb9itx", "atml1a51o9w777w7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -346,6 +347,7 @@
         }
       }
     ],
+    "basedOn": ["leiz2fbqmoktng36"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -1574,6 +1576,7 @@
         }
       }
     ],
+    "basedOn": ["wu4y1ilg6iq28cr6"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -2302,6 +2305,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -2617,6 +2621,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -3224,6 +3229,7 @@
         "target": "up to 20 entities of 18 HD or fewer"
       }
     ],
+    "basedOn": ["6g7x08y9nl7vlffv", "gl524v9qd5jji2ex"],
     "components": {
       "material": true,
       "somatic": true,
@@ -3331,6 +3337,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["gwyeoo4ksso71zfo", "tjokidgeh3dy9mv0"],
     "components": {
       "material": true,
       "somatic": true,
@@ -3384,6 +3391,7 @@
         }
       }
     ],
+    "basedOn": ["xllxylvvqr82o2d5"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -4305,6 +4313,7 @@
         }
       }
     ],
+    "basedOn": ["c3vws58yy0pk47gs"],
     "components": {
       "material": true,
       "somatic": true,
@@ -4935,6 +4944,7 @@
         }
       }
     ],
+    "basedOn": ["n0bsyxchnigkkuqo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -5152,6 +5162,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["b9ggsagifzk4fwut"],
     "components": {
       "material": true,
       "somatic": true,
@@ -5429,6 +5440,7 @@
         }
       }
     ],
+    "basedOn": ["tr7m97npkbgm4wp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -6057,6 +6069,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["menqakfoa1ftvi3f"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -6669,6 +6682,7 @@
         "target": "one willing extraplanar creature"
       }
     ],
+    "basedOn": ["k3zn13pbr5tr9zac"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -6775,6 +6789,7 @@
         }
       }
     ],
+    "basedOn": ["nee6cxpoekp3aklq"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -6881,6 +6896,7 @@
         "target": "one living creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["jy64xofud29j5ju6"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -6991,6 +7007,7 @@
         }
       }
     ],
+    "basedOn": ["2nn2tshkn4p7k25l"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -7094,6 +7111,7 @@
         "target": "1 corpse steeped in a peat bog for at least 24 hours"
       }
     ],
+    "basedOn": ["c1e7f0ct04k270wy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -7296,6 +7314,7 @@
         "target": "up to one object per 3 caster levels, each weighing 10 lbs. or less whose longest dimension is 6 ft. or less"
       }
     ],
+    "basedOn": ["o6vh3lrmi1hsdzmm"],
     "components": {
       "material": true,
       "somatic": true,
@@ -7349,6 +7368,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["etskn140auk6cjj2"],
     "components": {
       "material": true,
       "somatic": true,
@@ -7852,6 +7872,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["vl2mznu91c3efcam", "tcnirpnzjdaym1fd"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -8010,6 +8031,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["thnav06t8k8ox78j"],
     "components": {
       "material": true,
       "somatic": true,
@@ -8061,6 +8083,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -8757,6 +8780,7 @@
         "target": "one chamber and up to 10 cu. ft. of goods/caster level"
       }
     ],
+    "basedOn": ["d6lfhyonb3ewpjt4"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -9021,6 +9045,7 @@
         }
       }
     ],
+    "basedOn": ["fmk73r47lhjvordp"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -9576,6 +9601,7 @@
         "target": "one construct"
       }
     ],
+    "basedOn": ["n0bsyxchnigkkuqo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -9628,6 +9654,7 @@
         "target": "eidolon touched"
       }
     ],
+    "basedOn": ["fxz69pwpqt9b6uss"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -9726,6 +9753,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -9833,6 +9861,7 @@
         }
       }
     ],
+    "basedOn": ["wu4y1ilg6iq28cr6"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -10050,6 +10079,7 @@
         }
       }
     ],
+    "basedOn": ["68quvqg93a3da02z"],
     "components": {
       "material": true,
       "somatic": true,
@@ -10107,6 +10137,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["d0d86z521shpman1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -10264,6 +10295,7 @@
         "target": "creatures or objects touched"
       }
     ],
+    "basedOn": ["awia42zci8nufpfl"],
     "components": {
       "material": true,
       "somatic": true,
@@ -10643,6 +10675,7 @@
         "target": "corpse of creature whose total number of HD does not exceed your caster level"
       }
     ],
+    "basedOn": ["0y3go94j3gfmkduu"],
     "components": {
       "material": true,
       "somatic": true,
@@ -10892,6 +10925,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -11160,6 +11194,7 @@
         }
       }
     ],
+    "basedOn": ["kq916lznxo0ig68v"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -11335,6 +11370,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -11697,6 +11733,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["w6bdfme0t8frk73p"],
     "components": {
       "material": true,
       "somatic": true,
@@ -12751,6 +12788,7 @@
         "target": "one creature/level"
       }
     ],
+    "basedOn": ["pbmyom76oatconaq"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -12917,6 +12955,7 @@
         "target": "you (teleportation) and creatures within a 10-foot-radius burst (burst of flame) (see text)"
       }
     ],
+    "basedOn": ["ojwg1ki98tq8xyh9"],
     "components": {
       "verbal": true
     },
@@ -13084,6 +13123,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["mqdoexj35atgqafn"],
     "components": {
       "material": true,
       "somatic": true
@@ -13248,6 +13288,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["dvwgvy2b4v92tugv", "gzgg3o1y238crj50"],
     "components": {
       "verbal": true
     },
@@ -13408,6 +13449,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["h7ktzr7anfh382xu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -13659,6 +13701,7 @@
         "target": "one creature, or one nonmagical object of up to 100 cu. ft./level"
       }
     ],
+    "basedOn": ["t44p3oeq43jwcgwg", "d40ia71c2eljm91k"],
     "components": {
       "material": true,
       "somatic": true,
@@ -13817,6 +13860,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["774kmgcb7ygviht0", "tjdfluulncmqacc3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -13973,6 +14017,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["ui70binwqvjsgaam"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -14285,6 +14330,7 @@
         "target": "creature that begins its turn entangled"
       }
     ],
+    "basedOn": ["2nn2tshkn4p7k25l"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -14337,6 +14383,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["00wyen2uho8firph"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -14680,6 +14727,7 @@
         "target": "creature touched; see text"
       }
     ],
+    "basedOn": ["0axqb92kzlesc24q"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -14777,6 +14825,7 @@
         "target": "dead creature touched"
       }
     ],
+    "basedOn": ["thh46ghi51lrl3cl", "c5anior2ysy6s2xy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -15268,6 +15317,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["2p265l26tq5xh0f6", "dvwgvy2b4v92tugv", "gzgg3o1y238crj50"],
     "components": {
       "verbal": true
     },
@@ -15310,6 +15360,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -15985,6 +16036,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["i929fpupr0ekvf1o"],
     "components": {
       "verbal": true
     },
@@ -16290,6 +16342,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["mrtqusfmpohlprve", "pp8bk7vlpgtdv77c"],
     "components": {
       "somatic": true
     },
@@ -16748,6 +16801,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["br37848gchetel0q", "w88ddxpu89qcr5c0", "774kmgcb7ygviht0", "tjdfluulncmqacc3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -17214,6 +17268,7 @@
         "target": "one spell effect"
       }
     ],
+    "basedOn": ["illz0llxfl3hkiny"],
     "components": {
       "material": true,
       "somatic": true,
@@ -17361,6 +17416,7 @@
         "target": "you and a touched chaotic creature from another plane, or you and an enchantment or chaotic spell on a touched creature or object"
       }
     ],
+    "basedOn": ["sg3eq6xpsum65fgm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -17475,6 +17531,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["3lfx1ccxo2hdqrf3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -18125,6 +18182,7 @@
         }
       }
     ],
+    "basedOn": ["niqxt53lhxrjfaty"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -18659,6 +18717,7 @@
         "target": "any number of creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["6efjgs1qvmj6yxqv"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -19338,6 +19397,7 @@
         }
       }
     ],
+    "basedOn": ["ed7fvzc2p4m6n7a2"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -19491,6 +19551,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["3bw76h8kazudq45e", "i929fpupr0ekvf1o"],
     "components": {
       "verbal": true
     },
@@ -19863,6 +19924,7 @@
         "target": "willing creature touched"
       }
     ],
+    "basedOn": ["btbj09zllnb14kyx", "0axqb92kzlesc24q"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -19967,6 +20029,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["wgm8mm1za909pwch"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -20075,6 +20138,7 @@
         }
       }
     ],
+    "basedOn": ["vxi9c3xwa83xthka"],
     "components": {
       "material": true,
       "somatic": true,
@@ -20265,6 +20329,7 @@
         }
       }
     ],
+    "basedOn": ["aigibmi32id0cl65"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -20415,6 +20480,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -20580,6 +20646,7 @@
         }
       }
     ],
+    "basedOn": ["8w67l6dzzsi6oz5f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -20762,6 +20829,7 @@
         "target": "object touched or up to 5 sq. ft./level"
       }
     ],
+    "basedOn": ["yuftnxwtc9du93ho"],
     "components": {
       "material": true,
       "somatic": true,
@@ -21193,6 +21261,7 @@
         "target": "2d4 fresh mushrooms touched"
       }
     ],
+    "basedOn": ["k4whhwm1dsz2upkm"],
     "components": {
       "material": true,
       "somatic": true,
@@ -21631,6 +21700,7 @@
         "target": "one touched creature/level"
       }
     ],
+    "basedOn": ["rekl0ikgnorz60jc"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -21857,6 +21927,7 @@
         "target": "up to one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["5zrqn8bj3jxm05pl"],
     "components": {
       "material": true,
       "somatic": true,
@@ -22084,6 +22155,7 @@
         }
       }
     ],
+    "basedOn": ["8w67l6dzzsi6oz5f"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -22242,6 +22314,7 @@
         "target": "you and touched objects or other touched willing creatures"
       }
     ],
+    "basedOn": ["ptqu8gtrujxsvwy1"],
     "components": {
       "verbal": true
     },
@@ -22468,6 +22541,7 @@
         "target": "one weapon/3 levels"
       }
     ],
+    "basedOn": ["bbrkkjmgo5kof6gn"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -22526,6 +22600,7 @@
         "target": "multiple objects totaling up to 1 cubic ft./level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ydsgl0vjfzp3qv87"],
     "components": {
       "material": true,
       "verbal": true
@@ -22784,6 +22859,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["d8hypv6zdyan3rzr", "78kwl5t99j9e8tzh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -22839,6 +22915,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["z6xg1ckozmmx2s3q"],
     "components": {
       "somatic": true
     },
@@ -23669,6 +23746,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["zqj5qzyl46af27v0"],
     "components": {
       "material": true,
       "verbal": true
@@ -23805,6 +23883,7 @@
         }
       }
     ],
+    "basedOn": ["u3qfd57wvcmhgwca", "0jwi6xovzukorxok"],
     "components": {
       "material": true,
       "somatic": true,
@@ -24397,6 +24476,7 @@
         }
       }
     ],
+    "basedOn": ["8w67l6dzzsi6oz5f"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -24734,6 +24814,7 @@
         "target": "One metal weapon/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["jaxzdishpxpvxu3t"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -24891,6 +24972,7 @@
         "target": "one mirror"
       }
     ],
+    "basedOn": ["lsmtsbph1d14fq0r"],
     "components": {
       "material": true,
       "somatic": true,
@@ -25054,6 +25136,7 @@
         "target": "you and touched objects or other touched willing creatures"
       }
     ],
+    "basedOn": ["ptqu8gtrujxsvwy1"],
     "components": {
       "verbal": true
     },
@@ -25109,6 +25192,7 @@
         "target": "construct touched"
       }
     ],
+    "basedOn": ["o6vh3lrmi1hsdzmm"],
     "components": {
       "material": true,
       "somatic": true,
@@ -25419,6 +25503,7 @@
         "target": "creature or object touched"
       }
     ],
+    "basedOn": ["awia42zci8nufpfl"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -25665,6 +25750,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["iqcjiyi9leldfzxt"],
     "components": {
       "material": true,
       "somatic": true,
@@ -25754,6 +25840,7 @@
         }
       }
     ],
+    "basedOn": ["bacuzpculp9tld48"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -26149,6 +26236,7 @@
         "target": "one or more corpses touched"
       }
     ],
+    "basedOn": ["8uwmrygxgih1fb57"],
     "components": {
       "material": true,
       "somatic": true,
@@ -26374,6 +26462,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["1vh2ewwvzvxunoxk"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -26666,6 +26755,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["z6xg1ckozmmx2s3q"],
     "components": {
       "somatic": true
     },
@@ -26768,6 +26858,7 @@
         }
       }
     ],
+    "basedOn": ["d52bcya77s9kcoes", "jktwukpp2lhxvs0a", "0jwi6xovzukorxok"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -26875,6 +26966,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["wtw123wqg2eej75w", "199pl2cgawz38smh"],
     "components": {
       "somatic": true
     },
@@ -27857,6 +27949,7 @@
         }
       }
     ],
+    "basedOn": ["1i8b1v3dngkxj6jp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -28350,6 +28443,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -28406,6 +28500,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["u2vipq48algenijz", "uab18yhecv8djvbg"],
     "components": {
       "somatic": true
     },
@@ -28556,6 +28651,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["qooag8g9dxck4lik"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -28884,6 +28980,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["q070n0zoq3zojpas"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -29160,6 +29257,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -29438,6 +29536,7 @@
         "target": "willing corporeal creature touched"
       }
     ],
+    "basedOn": ["mqdoexj35atgqafn"],
     "components": {
       "material": true,
       "somatic": true
@@ -30196,6 +30295,7 @@
         "target": "up to 20 entities of 12 HD or fewer"
       }
     ],
+    "basedOn": ["gl524v9qd5jji2ex"],
     "components": {
       "material": true,
       "somatic": true,
@@ -30752,6 +30852,7 @@
         "target": "one creature summoned by a spell or spell-like ability/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["i8kzwa73sjjd07v4"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -30802,6 +30903,7 @@
         }
       }
     ],
+    "basedOn": ["fv17a5jsmapb0wcz", "c3vws58yy0pk47gs"],
     "components": {
       "material": true,
       "somatic": true,
@@ -30909,6 +31011,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["ozj5i12k17ieufpq", "xpwa181h8eghfew2", "m0q7u2z421ja82oz"],
     "components": {
       "material": true,
       "somatic": true,
@@ -31175,6 +31278,7 @@
         "target": "up to 20 entities of 24 HD or fewer"
       }
     ],
+    "basedOn": ["0n789r9rokr1ktd1", "6g7x08y9nl7vlffv", "gl524v9qd5jji2ex"],
     "components": {
       "material": true,
       "somatic": true,
@@ -31234,6 +31338,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["7kure93zue8n5mp3", "3ijtwoy6sbv2i2da"],
     "components": {
       "somatic": true
     },
@@ -31665,6 +31770,7 @@
         }
       }
     ],
+    "basedOn": ["1i8b1v3dngkxj6jp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -31950,6 +32056,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["5icj4nasrlgqojqm", "iqcjiyi9leldfzxt"],
     "components": {
       "material": true,
       "somatic": true,
@@ -32054,6 +32161,7 @@
         "target": "one mindless undead creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["56ntc8i3qfn2nyxc"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -32280,6 +32388,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -32814,6 +32923,7 @@
         "target": "dead creature touched"
       }
     ],
+    "basedOn": ["3w1ozzzf8hk0gdzm"],
     "components": {
       "material": true,
       "somatic": true,
@@ -32866,6 +32976,7 @@
         "target": "one living creature/2 levels (no two of which may be more than 30 feet apart)"
       }
     ],
+    "basedOn": ["ggt7q1ds0fvxxjgx"],
     "components": {
       "material": true,
       "somatic": true,
@@ -32980,6 +33091,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["m1rmcpcaixcpz9ib"],
     "components": {
       "material": true,
       "verbal": true
@@ -33159,6 +33271,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -33232,6 +33345,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -33605,6 +33719,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["kouqz0pm1xl8xilm"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -33898,6 +34013,7 @@
         "target": "you and one creature/level"
       }
     ],
+    "basedOn": ["laz5zb1cdfb9jzit"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -34059,6 +34175,7 @@
         "target": "one touched object of up to 50 lbs./level and 3 cu. ft./level"
       }
     ],
+    "basedOn": ["ptqu8gtrujxsvwy1"],
     "components": {
       "verbal": true
     },
@@ -34272,6 +34389,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["tjdfluulncmqacc3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -34375,6 +34493,7 @@
         "target": "your eidolon"
       }
     ],
+    "basedOn": ["c5ipv2mivkdb03sb"],
     "components": {
       "material": true,
       "somatic": true,
@@ -34589,6 +34708,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["btccs4sjo2nog1a0"],
     "components": {
       "somatic": true
     },
@@ -34641,6 +34761,7 @@
         "target": "one touched object weighing no more than 10 lbs."
       }
     ],
+    "basedOn": ["o4ywdvsm1oty8blq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -34693,6 +34814,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["jmtzhbgzqpboahhn"],
     "components": {
       "material": true,
       "somatic": true
@@ -34948,6 +35070,7 @@
         "target": "one siege engine of any size"
       }
     ],
+    "basedOn": ["x2djoiwxmgh23slx"],
     "components": {
       "material": true,
       "somatic": true,
@@ -35054,6 +35177,7 @@
         }
       }
     ],
+    "basedOn": ["3ntxp3zun1j9mf0m"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -35402,6 +35526,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -35619,6 +35744,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["g4di5mkja7ne1p0j", "v5i28j1imuannezt"],
     "components": {
       "material": true,
       "somatic": true,
@@ -35713,6 +35839,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["m25u0kpeglsma55z", "r26vk747yhmjdeqv"],
     "components": {
       "material": true,
       "somatic": true,
@@ -36101,6 +36228,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["3ijtwoy6sbv2i2da"],
     "components": {
       "somatic": true
     },
@@ -36820,6 +36948,7 @@
         }
       }
     ],
+    "basedOn": ["1ulrw5cgqkyn1ix8"],
     "components": {
       "material": true,
       "somatic": true,
@@ -36872,6 +37001,7 @@
         }
       }
     ],
+    "basedOn": ["ijui94bv4uzu8awb"],
     "components": {
       "material": true,
       "somatic": true,
@@ -36973,6 +37103,7 @@
         }
       }
     ],
+    "basedOn": ["kq916lznxo0ig68v"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -37128,6 +37259,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -37961,6 +38093,7 @@
         }
       }
     ],
+    "basedOn": ["ecfp8vGjgZevbTJi"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -38128,6 +38261,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["oj36nfak6jc2s5ky"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -38570,6 +38704,7 @@
         }
       }
     ],
+    "basedOn": ["a2y1yf0a4jy3610w"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -39188,6 +39323,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -39617,6 +39753,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -39768,6 +39905,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["tbl88ce6qfvcemqz"],
     "components": {
       "material": true,
       "somatic": true,
@@ -39936,6 +40074,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["z6xg1ckozmmx2s3q"],
     "components": {
       "somatic": true
     },
@@ -40217,6 +40356,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["4ratngmltr3z4om5"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -40321,6 +40461,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["71g6nmvy8qnodwyz", "skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -40525,6 +40666,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["3edtpx9oabq3oeeg", "mrtqusfmpohlprve", "pp8bk7vlpgtdv77c"],
     "components": {
       "somatic": true
     },
@@ -40852,6 +40994,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["gzgg3o1y238crj50"],
     "components": {
       "verbal": true
     },
@@ -40900,6 +41043,7 @@
         "target": "willing creature touched"
       }
     ],
+    "basedOn": ["btbj09zllnb14kyx", "0axqb92kzlesc24q"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -41233,6 +41377,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["rvf2gxyy1d4strae"],
     "components": {
       "somatic": true
     },
@@ -41280,6 +41425,7 @@
         "target": "willing wayang touched"
       }
     ],
+    "basedOn": ["08a7k67ixq5htlpb"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -41405,6 +41551,7 @@
         }
       }
     ],
+    "basedOn": ["1gm2ngzes1xi3zuu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -41561,6 +41708,7 @@
         }
       }
     ],
+    "basedOn": ["wralcmyi4tdcai24"],
     "components": {
       "material": true,
       "somatic": true,
@@ -41788,6 +41936,7 @@
         }
       }
     ],
+    "basedOn": ["twthnjx7cnvfzez2"],
     "components": {
       "verbal": true
     },
@@ -41835,6 +41984,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["05i5rxwim12hwktu"],
     "components": {
       "material": true,
       "somatic": true,
@@ -41963,6 +42113,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -42659,6 +42810,7 @@
         }
       }
     ],
+    "basedOn": ["bc1vmv1ezifvfer8"],
     "components": {
       "material": true,
       "somatic": true,
@@ -42819,6 +42971,7 @@
         }
       }
     ],
+    "basedOn": ["2q48ogrz3840xwi7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -43480,6 +43633,7 @@
         }
       }
     ],
+    "basedOn": ["tr7m97npkbgm4wp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -44058,6 +44212,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -44155,6 +44310,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["nfm6i9z9r3n2fku7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -44314,6 +44470,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["e4v1uv8hexeu9sxj"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -44468,6 +44625,7 @@
         }
       }
     ],
+    "basedOn": ["bp4s030vn5iwwf58"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -44985,6 +45143,7 @@
         "target": "one willing creature touched"
       }
     ],
+    "basedOn": ["ojwg1ki98tq8xyh9"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -45095,6 +45254,7 @@
         "target": "unattended Large or smaller object (minimum Tiny)"
       }
     ],
+    "basedOn": ["g9bxi9inholodv0o", "4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -45307,6 +45467,7 @@
         "target": "one fey creature"
       }
     ],
+    "basedOn": ["tjog6bufg5b08lvq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -45786,6 +45947,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -46344,6 +46506,7 @@
         "target": "one creature/level, no two of which can be more than 20 ft. apart"
       }
     ],
+    "basedOn": ["NnbDuJ1RbfbuiiY0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -46409,6 +46572,7 @@
         "target": "one early or advanced firearm/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["aP3q2vkBQ6PnvHFk"],
     "components": {
       "material": true,
       "somatic": true,
@@ -46630,6 +46794,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -47177,6 +47342,7 @@
         }
       }
     ],
+    "basedOn": ["25bv1s6jwr8imm1o"],
     "components": {
       "material": true,
       "somatic": true,
@@ -47296,6 +47462,7 @@
         }
       }
     ],
+    "basedOn": ["fmuea6pmgrylbux7"],
     "components": {
       "verbal": true
     },
@@ -47455,6 +47622,7 @@
         "target": "one undead creature/level, no two of which can be more than 30 ft. apart, or one undead creature; see text"
       }
     ],
+    "basedOn": ["HK5dl4ECkzd6LDLY"],
     "components": {
       "material": true,
       "somatic": true,
@@ -47611,6 +47779,7 @@
         }
       }
     ],
+    "basedOn": ["ViSMOM9zfKVQLvCQ"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -48103,6 +48272,7 @@
         }
       }
     ],
+    "basedOn": ["cnuin981hdq7ryit"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -48295,6 +48465,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["aa0w7tk852iqn3ni"],
     "components": {
       "material": true,
       "somatic": true,
@@ -48796,6 +48967,7 @@
         "target": "your animal companion, familiar, or fiendish servant"
       }
     ],
+    "basedOn": ["menqakfoa1ftvi3f"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -49447,6 +49619,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["h4n6jfsc64csekxh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -50156,6 +50329,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["e0rlki4hwu76l5ya"],
     "components": {
       "material": true,
       "somatic": true,
@@ -50598,6 +50772,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["4jsss37x0pplib8f"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -50818,6 +50993,7 @@
         "target": "one willing undead creature per 3 levels, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["8u1xa5javcxc6szk"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -51099,6 +51275,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["mkn0jklea8knq1lz"],
     "components": {
       "verbal": true
     },
@@ -51301,6 +51478,7 @@
         }
       }
     ],
+    "basedOn": ["e3793htz3ml2thev"],
     "components": {
       "verbal": true
     },
@@ -51452,6 +51630,7 @@
         "target": "one willing animal companion, familiar, or spirit animal"
       }
     ],
+    "basedOn": ["774kmgcb7ygviht0", "tjdfluulncmqacc3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -51721,6 +51900,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["fxz69pwpqt9b6uss"],
     "components": {
       "material": true,
       "somatic": true,
@@ -51982,6 +52162,7 @@
         "target": "One Creature"
       }
     ],
+    "basedOn": ["wu4y1ilg6iq28cr6"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -52254,6 +52435,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["b5mz8voksps5g4yq"],
     "components": {
       "focus": true,
       "material": true,
@@ -52306,6 +52488,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -53101,6 +53284,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["tkjnm3lw7ni82tag"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -53662,6 +53846,7 @@
         }
       }
     ],
+    "basedOn": ["2nn2tshkn4p7k25l"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -53844,6 +54029,7 @@
         }
       }
     ],
+    "basedOn": ["v8czhud6wpmc9esu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -53950,6 +54136,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["oj36nfak6jc2s5ky"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -54166,6 +54353,7 @@
         }
       }
     ],
+    "basedOn": ["jsvjsax2eabrlx8g"],
     "components": {
       "material": true,
       "somatic": true,
@@ -54342,6 +54530,7 @@
         }
       }
     ],
+    "basedOn": ["fv17a5jsmapb0wcz", "c3vws58yy0pk47gs"],
     "components": {
       "material": true,
       "somatic": true,
@@ -54772,6 +54961,7 @@
         "target": "dead animal companion or bonded mount"
       }
     ],
+    "basedOn": ["c5anior2ysy6s2xy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -54920,6 +55110,7 @@
         "target": "up to three elementals or outsiders, totaling no more than 18 HD, no two of which can be more than 30 ft. apart when they appear."
       }
     ],
+    "basedOn": ["y4b1zmhmsa0gvf06"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -55128,6 +55319,7 @@
         "target": "one object; see text"
       }
     ],
+    "basedOn": ["8ai7fslz4zu8xe9s"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -55899,6 +56091,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["cfzk3vkv1c7ncaug"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -56008,6 +56201,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -56388,6 +56582,7 @@
         "target": "creatures or objects touched"
       }
     ],
+    "basedOn": ["gvae8m5lvfnrazq3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -56876,6 +57071,7 @@
         "target": "one Small or smaller creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["2js46u3c4e2oxvyl"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -56922,6 +57118,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["w88ddxpu89qcr5c0", "774kmgcb7ygviht0", "tjdfluulncmqacc3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -57147,6 +57344,7 @@
         "target": "willing creature touched"
       }
     ],
+    "basedOn": ["0axqb92kzlesc24q"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -57479,6 +57677,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -58148,6 +58347,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["oylikodnyku2zewu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -58258,6 +58458,7 @@
         "target": "one creature/level"
       }
     ],
+    "basedOn": ["nn4gjuby3uovsv78"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -58422,6 +58623,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -58480,6 +58682,7 @@
         }
       }
     ],
+    "basedOn": ["vlzave855irdc7yu"],
     "components": {
       "material": true,
       "somatic": true,
@@ -58698,6 +58901,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["vf1baze7fk1p04my"],
     "components": {
       "verbal": true
     },
@@ -58803,6 +59007,7 @@
         "target": "one Medium or smaller animal"
       }
     ],
+    "basedOn": ["0324zq42g3fu4kko"],
     "components": {
       "material": true,
       "somatic": true,
@@ -59182,6 +59387,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["l7e01shgg8c44zfg"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -59462,6 +59668,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["lsboosfk26m0ycqv"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -59623,6 +59830,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["6d4s6bh9ndvwnlvn"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -60437,6 +60645,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -60827,6 +61036,7 @@
         }
       }
     ],
+    "basedOn": ["6oq1wcryviik9ice"],
     "components": {
       "material": true,
       "somatic": true,
@@ -60932,6 +61142,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["u2vipq48algenijz", "uab18yhecv8djvbg"],
     "components": {
       "somatic": true
     },
@@ -61100,6 +61311,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -61157,6 +61369,7 @@
         "target": "creatures touched, up to one/level"
       }
     ],
+    "basedOn": ["9d9rk0olitnscems"],
     "components": {
       "verbal": true
     },
@@ -61908,6 +62121,7 @@
         "target": "you or creature touched"
       }
     ],
+    "basedOn": ["oylikodnyku2zewu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -62180,6 +62394,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["q070n0zoq3zojpas"],
     "components": {
       "material": true,
       "somatic": true,
@@ -62457,6 +62672,7 @@
         "target": "you and touched objects or other touched willing creatures"
       }
     ],
+    "basedOn": ["ptqu8gtrujxsvwy1"],
     "components": {
       "verbal": true
     },
@@ -62962,6 +63178,7 @@
         }
       }
     ],
+    "basedOn": ["jktwukpp2lhxvs0a", "0jwi6xovzukorxok"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -63516,6 +63733,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["78kwl5t99j9e8tzh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -63840,6 +64058,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["myg2b9ww43nnlbr2"],
     "components": {
       "verbal": true
     },
@@ -63979,6 +64198,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -64213,6 +64433,7 @@
         }
       }
     ],
+    "basedOn": ["45rrwvrr14hv2r4f"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -64593,6 +64814,7 @@
         }
       }
     ],
+    "basedOn": ["d52bcya77s9kcoes", "jktwukpp2lhxvs0a", "0jwi6xovzukorxok"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -64694,6 +64916,7 @@
         }
       }
     ],
+    "basedOn": ["nee6cxpoekp3aklq"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -65080,6 +65303,7 @@
         }
       }
     ],
+    "basedOn": ["tr7m97npkbgm4wp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -65944,6 +66168,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["u2vipq48algenijz", "uab18yhecv8djvbg"],
     "components": {
       "somatic": true
     },
@@ -66100,6 +66325,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["gzgg3o1y238crj50"],
     "components": {
       "verbal": true
     },
@@ -66329,6 +66555,7 @@
         "target": "eidolon touched"
       }
     ],
+    "basedOn": ["qwdi86zm5wbnd92l"],
     "components": {
       "material": true,
       "somatic": true,
@@ -66433,6 +66660,7 @@
         }
       }
     ],
+    "basedOn": ["rrheoc0h80mbss7z"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -66777,6 +67005,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["lsboosfk26m0ycqv"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -66887,6 +67116,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["czos99r7p78h74k5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -67179,6 +67409,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["5sltdv83psx6wodr"],
     "components": {
       "material": true,
       "somatic": true
@@ -67623,6 +67854,7 @@
         "target": "one spellcaster"
       }
     ],
+    "basedOn": ["gmgwyjfpeuuc4t4o"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -67831,6 +68063,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["xoc3vhg3btmfjauq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -67892,6 +68125,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["yssjgukwe3dgjhf3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -68266,6 +68500,7 @@
         "target": "any number of creatures, no two of which can be more than 180 ft. apart"
       }
     ],
+    "basedOn": ["r696gayroq1pwaik"],
     "components": {
       "material": true,
       "somatic": true,
@@ -68321,6 +68556,7 @@
         "target": "one or more creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["b8h35mj2mzvhbqux"],
     "components": {
       "material": true,
       "somatic": true,
@@ -68990,6 +69226,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["jbqo4o2b2tmdz7wv"],
     "components": {
       "material": true,
       "somatic": true,
@@ -69833,6 +70070,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -69991,6 +70229,7 @@
         }
       }
     ],
+    "basedOn": ["nee6cxpoekp3aklq"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -70099,6 +70338,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["kouqz0pm1xl8xilm"],
     "components": {
       "material": true,
       "somatic": true,
@@ -70161,6 +70401,7 @@
         }
       }
     ],
+    "basedOn": ["kq916lznxo0ig68v"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -70433,6 +70674,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["w8v617tw8wjlcl53"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -70725,6 +70967,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -71500,6 +71743,7 @@
         "target": "one creature, plus one additional creature for every 3  caster levels"
       }
     ],
+    "basedOn": ["hpdynlxhfnop2wm4"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -71551,6 +71795,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["evoz9r9n186nsjf0"],
     "components": {
       "verbal": true
     },
@@ -71605,6 +71850,7 @@
         }
       }
     ],
+    "basedOn": ["lt5o1ui5tpyamcz4", "0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -71913,6 +72159,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart."
       }
     ],
+    "basedOn": ["jjjy56tcyfq8wa9g"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -71963,6 +72210,7 @@
         "target": "one or more humanoid creatures, no two of which  may be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["hk3xhc08blqzniv0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -72185,6 +72433,7 @@
         "target": "one humanoid creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["2y9e1l6zso9tdg0a"],
     "components": {
       "material": true,
       "somatic": true,
@@ -72447,6 +72696,7 @@
         }
       }
     ],
+    "basedOn": ["ug4qh4cuh5f9ralf"],
     "components": {
       "material": true,
       "somatic": true,
@@ -72674,6 +72924,7 @@
         }
       }
     ],
+    "basedOn": ["xllxylvvqr82o2d5"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -73207,6 +73458,7 @@
         "target": "one caulborn (Pathfinder RPG Bestiary 3 48)"
       }
     ],
+    "basedOn": ["qf4bqjgeff1q4hjt", "y4b1zmhmsa0gvf06"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -73313,6 +73565,7 @@
         }
       }
     ],
+    "basedOn": ["e3793htz3ml2thev"],
     "components": {
       "verbal": true
     },
@@ -73570,6 +73823,7 @@
         "target": "you and a touched lawful creature from another plane, or you and an enchantment or lawful spell on a touched creature or object"
       }
     ],
+    "basedOn": ["sg3eq6xpsum65fgm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -73774,6 +74028,7 @@
         }
       }
     ],
+    "basedOn": ["1b6irvf27vdt5c1l"],
     "components": {
       "material": true,
       "somatic": true,
@@ -73825,6 +74080,7 @@
         "target": "one or more creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["78kwl5t99j9e8tzh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -74430,6 +74686,7 @@
         }
       }
     ],
+    "basedOn": ["lnpyf5gwn8m21y02", "0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -74627,6 +74884,7 @@
         }
       }
     ],
+    "basedOn": ["e3793htz3ml2thev"],
     "components": {
       "verbal": true
     },
@@ -74673,6 +74931,7 @@
         "target": "willing corporeal creature touched"
       }
     ],
+    "basedOn": ["mqdoexj35atgqafn"],
     "components": {
       "material": true,
       "somatic": true
@@ -75132,6 +75391,7 @@
         "target": "eidolon touched"
       }
     ],
+    "basedOn": ["anya5qwdjhdfyk8u", "fxz69pwpqt9b6uss"],
     "components": {
       "material": true,
       "somatic": true,
@@ -75181,6 +75441,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["k59ax9hxy83o19bn", "g3d29t4amz91ewy5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -75228,6 +75489,7 @@
         }
       }
     ],
+    "basedOn": ["c3vws58yy0pk47gs"],
     "components": {
       "material": true,
       "somatic": true,
@@ -75462,6 +75724,7 @@
         "target": "one object of up to 5 lb./level"
       }
     ],
+    "basedOn": ["x23pz2agjub1eh89", "24zg8a05hqum3e6j"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -75797,6 +76060,7 @@
         "target": "one or more living creatures"
       }
     ],
+    "basedOn": ["ifcnx1yyw6e7ousm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -75955,6 +76219,7 @@
         }
       }
     ],
+    "basedOn": ["g33euis7yi9pwddy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -76283,6 +76548,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["lagfx4z1pzeyib95", "rvf2gxyy1d4strae"],
     "components": {
       "somatic": true
     },
@@ -76372,6 +76638,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["vdmgs1xvnnobtg9y"],
     "components": {
       "verbal": true
     },
@@ -76583,6 +76850,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["27o3msobhyghmfid", "kq916lznxo0ig68v"],
     "components": {
       "material": true,
       "somatic": true,
@@ -76682,6 +76950,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["v5i28j1imuannezt"],
     "components": {
       "material": true,
       "somatic": true,
@@ -76789,6 +77058,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["pwueht12qqo0268e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -76969,6 +77239,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["v39qnirlhgje2c0e"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -77084,6 +77355,7 @@
         "target": "unattended Tiny or Small object"
       }
     ],
+    "basedOn": ["4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -77466,6 +77738,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["hi72gh3dlf7a1qyt"],
     "components": {
       "material": true,
       "somatic": true,
@@ -77519,6 +77792,7 @@
         }
       }
     ],
+    "basedOn": ["bzspv3l841ceq2tu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -77568,6 +77842,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -77898,6 +78173,7 @@
         }
       }
     ],
+    "basedOn": ["c3vws58yy0pk47gs"],
     "components": {
       "material": true,
       "somatic": true,
@@ -78153,6 +78429,7 @@
         "target": "armor or shield touched"
       }
     ],
+    "basedOn": ["73han2zqxg59u18g"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -78445,6 +78722,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["k0k8gvqyy3rd5gke"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -78607,6 +78885,7 @@
         }
       }
     ],
+    "basedOn": ["e3793htz3ml2thev"],
     "components": {
       "verbal": true
     },
@@ -78752,6 +79031,7 @@
         }
       }
     ],
+    "basedOn": ["g66w32kdup1f43bp"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -79172,6 +79452,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["mmdypasgl5us00wb"],
     "components": {
       "verbal": true
     },
@@ -79220,6 +79501,7 @@
         }
       }
     ],
+    "basedOn": ["x6y3kyvxf8s31jhy", "0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -79383,6 +79665,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["vl8xeemj0s326gej", "etskn140auk6cjj2"],
     "components": {
       "material": true,
       "somatic": true,
@@ -80139,6 +80422,7 @@
         "target": "you and one other touched creature per three levels"
       }
     ],
+    "basedOn": ["btccs4sjo2nog1a0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -80194,6 +80478,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["tjokidgeh3dy9mv0"],
     "components": {
       "material": true,
       "somatic": true,
@@ -80586,6 +80871,7 @@
         }
       }
     ],
+    "basedOn": ["wu4y1ilg6iq28cr6"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -80636,6 +80922,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["joj6h1croepb9itx", "atml1a51o9w777w7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -80686,6 +80973,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["18kryvj2dfuymk9d"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -80899,6 +81187,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["i929fpupr0ekvf1o"],
     "components": {
       "verbal": true
     },
@@ -81713,6 +82002,7 @@
         "target": "creature or object touched"
       }
     ],
+    "basedOn": ["b5apdmp3s5g78uxw"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -81767,6 +82057,7 @@
         "target": "eidolon touched"
       }
     ],
+    "basedOn": ["qwdi86zm5wbnd92l"],
     "components": {
       "material": true,
       "somatic": true,
@@ -81812,6 +82103,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["yldjnorgbx4jsldz", "pawbnw1nm4f0b98e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -81864,6 +82156,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -81979,6 +82272,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["jg3p4t3dv1a7nqvo", "ui70binwqvjsgaam"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -82195,6 +82489,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -83515,6 +83810,7 @@
         }
       }
     ],
+    "basedOn": ["7re5tyxfpphormys", "ijui94bv4uzu8awb"],
     "components": {
       "material": true,
       "somatic": true,
@@ -83566,6 +83862,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["ppeb97nxg1rmdpme"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -83617,6 +83914,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -83674,6 +83972,7 @@
         }
       }
     ],
+    "basedOn": ["b8lt1275mz4ez4d8", "jsvjsax2eabrlx8g"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -84148,6 +84447,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["kwcyqu98kejbap7d"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -84585,6 +84885,7 @@
         "target": "one or more living creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["zk334ykycwiwb0gn"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -85019,6 +85320,7 @@
         "target": "one 5-foot square of floor touched"
       }
     ],
+    "basedOn": ["hrlql4cdfkppfblb"],
     "components": {
       "material": true,
       "somatic": true,
@@ -85300,6 +85602,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["nokru6mxk9p3r513"],
     "components": {
       "material": true,
       "somatic": true,
@@ -85353,6 +85656,7 @@
         "target": "cone-shaped emanation"
       }
     ],
+    "basedOn": ["uqh87jz757r2cb7r"],
     "components": {
       "material": true,
       "somatic": true,
@@ -85840,6 +86144,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["fxz69pwpqt9b6uss"],
     "components": {
       "material": true,
       "somatic": true,
@@ -85935,6 +86240,7 @@
         "target": "your animal companion, familiar, or fiendish servant"
       }
     ],
+    "basedOn": ["7mm9xz5uiifjkx1p"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -86204,6 +86510,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["y653mq8kmma3kg3w"],
     "components": {
       "material": true,
       "somatic": true,
@@ -86473,6 +86780,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -86587,6 +86895,7 @@
         "target": "weapons that can be thrown"
       }
     ],
+    "basedOn": ["ld8vm51vaavu0p2a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -86973,6 +87282,7 @@
         "target": "four creatures"
       }
     ],
+    "basedOn": ["fa3oswb6t4drz74g"],
     "components": {
       "somatic": true
     },
@@ -87527,6 +87837,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["usdv1eqvibmxun6x"],
     "components": {
       "material": true,
       "somatic": true,
@@ -87588,6 +87899,7 @@
         "target": "One humanoid creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["jnlr9cuepka1l26e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -87768,6 +88080,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["rvf2gxyy1d4strae"],
     "components": {
       "somatic": true
     },
@@ -87915,6 +88228,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["5ll7q13p0skbgonc"],
     "components": {
       "material": true,
       "somatic": true,
@@ -88347,6 +88661,7 @@
         }
       }
     ],
+    "basedOn": ["sugdl20lzrng97wp"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -88523,6 +88838,7 @@
         }
       }
     ],
+    "basedOn": ["wniqskqkk0cubu9u", "r4znakt4ukpebsxg"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -88624,6 +88940,7 @@
         "target": "one corpse"
       }
     ],
+    "basedOn": ["c1e7f0ct04k270wy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -88933,6 +89250,7 @@
         "target": "any number of creatures, no two of which can be more than 180 ft. apart"
       }
     ],
+    "basedOn": ["oylikodnyku2zewu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -89106,6 +89424,7 @@
         "target": "any number of creatures or objects in range"
       }
     ],
+    "basedOn": ["awia42zci8nufpfl"],
     "components": {
       "material": true,
       "somatic": true,
@@ -89327,6 +89646,7 @@
         "target": "one living creature per three levels, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["9tww9fc9049h6iqc"],
     "components": {
       "material": true,
       "somatic": true,
@@ -89448,6 +89768,7 @@
         "target": "two creatures"
       }
     ],
+    "basedOn": ["fa3oswb6t4drz74g"],
     "components": {
       "somatic": true
     },
@@ -89603,6 +89924,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["uus00fo4fn7yro0w"],
     "components": {
       "material": true,
       "somatic": true,
@@ -89719,6 +90041,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -89882,6 +90205,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -90676,6 +91000,7 @@
         "target": "object touched"
       }
     ],
+    "basedOn": ["tsndfcfijmgxs37p"],
     "components": {
       "material": true,
       "verbal": true
@@ -90731,6 +91056,7 @@
         "target": "one corpse"
       }
     ],
+    "basedOn": ["8uwmrygxgih1fb57"],
     "components": {
       "material": true,
       "somatic": true,
@@ -90895,6 +91221,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["ui70binwqvjsgaam"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -91459,6 +91786,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -91557,6 +91885,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -91603,6 +91932,7 @@
         }
       }
     ],
+    "basedOn": ["wa0zb2pncesmm9lz"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -92129,6 +92459,7 @@
         }
       }
     ],
+    "basedOn": ["tr7m97npkbgm4wp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -92178,6 +92509,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["atml1a51o9w777w7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -92860,6 +93192,7 @@
         }
       }
     ],
+    "basedOn": ["uqh87jz757r2cb7r"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -93507,6 +93840,7 @@
         "target": "one animal/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["gygtx59c2tj4ybsb"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -93601,6 +93935,7 @@
         }
       }
     ],
+    "basedOn": ["qieqx88wbae5wgpx", "kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -93816,6 +94151,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["g3d29t4amz91ewy5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -93869,6 +94205,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -93922,6 +94259,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["hosf489xyoexmp57"],
     "components": {
       "material": true,
       "somatic": true,
@@ -94036,6 +94374,7 @@
         "target": "you and one creature"
       }
     ],
+    "basedOn": ["i3w7iwvxrvit0iez"],
     "components": {
       "focus": true,
       "somatic": true
@@ -94143,6 +94482,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["h8zit03e88jxrg9t"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -94396,6 +94736,7 @@
         }
       }
     ],
+    "basedOn": ["66pt5ntiacbzsuov"],
     "components": {
       "material": true,
       "somatic": true,
@@ -94987,6 +95328,7 @@
         }
       }
     ],
+    "basedOn": ["bc3nc0ri47egssht"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -95045,6 +95387,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -95158,6 +95501,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["u2vipq48algenijz", "uab18yhecv8djvbg"],
     "components": {
       "material": true,
       "somatic": true,
@@ -95210,6 +95554,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["zqj5qzyl46af27v0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -95441,6 +95786,7 @@
         "target": "one or more creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["4re1j2w8wkvsvnsi"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -95849,6 +96195,7 @@
         }
       }
     ],
+    "basedOn": ["xX5Xwkv4hrdbRZV3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -96341,6 +96688,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["evoz9r9n186nsjf0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -97081,6 +97429,7 @@
         "target": "one siege engine touched"
       }
     ],
+    "basedOn": ["tgdsx9i3048n7tns"],
     "components": {
       "material": true,
       "somatic": true,
@@ -97249,6 +97598,7 @@
         }
       }
     ],
+    "basedOn": ["1os71jpk7lrrl47b"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -97424,6 +97774,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["2p6fzj5t03oivndd"],
     "components": {
       "verbal": true
     },
@@ -97627,6 +97978,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -97953,6 +98305,7 @@
         }
       }
     ],
+    "basedOn": ["3cwzop9xd0gl8vnd"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -98417,6 +98770,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["rvf2gxyy1d4strae"],
     "components": {
       "somatic": true
     },
@@ -98464,6 +98818,7 @@
         "target": "armor suits or weapons touched"
       }
     ],
+    "basedOn": ["hmqkmh2d5no4nprp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -99034,6 +99389,7 @@
         }
       }
     ],
+    "basedOn": ["wralcmyi4tdcai24"],
     "components": {
       "material": true,
       "somatic": true,
@@ -99089,6 +99445,7 @@
         "target": "one or more humanoid creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["tjog6bufg5b08lvq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -99307,6 +99664,7 @@
         "target": "one living creature/level that is a reptile, has the dragon type, or has the reptilian subtype, and also has a natural armor bonus of at least +1"
       }
     ],
+    "basedOn": ["pq9cw2n3i359oj1f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -99361,6 +99719,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["w8v617tw8wjlcl53"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -99687,6 +100046,7 @@
         "target": "one object/2 levels or 1 10-ft. square/2 levels; see text"
       }
     ],
+    "basedOn": ["ik9u3eel5vfwrtb5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -99902,6 +100262,7 @@
         }
       }
     ],
+    "basedOn": ["3a162m66toj22fpa"],
     "components": {
       "material": true,
       "somatic": true,
@@ -99960,6 +100321,7 @@
         }
       }
     ],
+    "basedOn": ["uqh87jz757r2cb7r"],
     "components": {
       "material": true,
       "somatic": true,
@@ -100227,6 +100589,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["2dc7e9wby8qpi6m0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -100442,6 +100805,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -101125,6 +101489,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -101910,6 +102275,7 @@
         }
       }
     ],
+    "basedOn": ["ijwcwnt3oatnfghq"],
     "components": {
       "verbal": true
     },
@@ -102282,6 +102648,7 @@
         }
       }
     ],
+    "basedOn": ["jsvjsax2eabrlx8g"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -102427,6 +102794,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["57es4kax66ag4tw7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -102656,6 +103024,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["r26vk747yhmjdeqv"],
     "components": {
       "material": true,
       "somatic": true,
@@ -102714,6 +103083,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["743anqr1ahefv8zd"],
     "components": {
       "material": true,
       "somatic": true,
@@ -102770,6 +103140,7 @@
         "target": "one ally"
       }
     ],
+    "basedOn": ["kofz5oklwt5y8v6s"],
     "components": {
       "verbal": true
     },
@@ -102977,6 +103348,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["7d6sv5ecvi7kho3m"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -103192,6 +103564,7 @@
         }
       }
     ],
+    "basedOn": ["g66w32kdup1f43bp"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -103513,6 +103886,7 @@
         "target": "one piece of ammunition or one thrown weapon"
       }
     ],
+    "basedOn": ["09ug139wqsyr0lu6"],
     "components": {
       "material": true,
       "somatic": true,
@@ -103630,6 +104004,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["m8nue3zocbg7c5o1"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -103743,6 +104118,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -103973,6 +104349,7 @@
         "target": "unattended Gargantuan or smaller object (minimum Tiny) or construct"
       }
     ],
+    "basedOn": ["9pn76tz05b9g0peq", "g9bxi9inholodv0o", "4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -104080,6 +104457,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -104141,6 +104519,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -104415,6 +104794,7 @@
         "target": "your eidolon"
       }
     ],
+    "basedOn": ["c5ipv2mivkdb03sb"],
     "components": {
       "material": true,
       "somatic": true,
@@ -104460,6 +104840,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -104955,6 +105336,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["1vh2ewwvzvxunoxk"],
     "components": {
       "material": true,
       "somatic": true,
@@ -105006,6 +105388,7 @@
         }
       }
     ],
+    "basedOn": ["tr7m97npkbgm4wp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -105154,6 +105537,7 @@
         "target": "one creature/4 levels"
       }
     ],
+    "basedOn": ["gquzbutzeh5ezxap"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -105554,6 +105938,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["snspotd2cno49ed5"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -106085,6 +106470,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["pp8bk7vlpgtdv77c"],
     "components": {
       "somatic": true
     },
@@ -106667,6 +107053,7 @@
         "target": "dead creature touched"
       }
     ],
+    "basedOn": ["c5anior2ysy6s2xy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -107787,6 +108174,7 @@
         "target": "three creatures"
       }
     ],
+    "basedOn": ["fa3oswb6t4drz74g"],
     "components": {
       "somatic": true
     },
@@ -108220,6 +108608,7 @@
         }
       }
     ],
+    "basedOn": ["zpwd0f19q1lm04p3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -108375,6 +108764,7 @@
         }
       }
     ],
+    "basedOn": ["ed7fvzc2p4m6n7a2"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -108487,6 +108877,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -108714,6 +109105,7 @@
         }
       }
     ],
+    "basedOn": ["wniqskqkk0cubu9u", "r4znakt4ukpebsxg"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -109144,6 +109536,7 @@
         }
       }
     ],
+    "basedOn": ["ug4qh4cuh5f9ralf"],
     "components": {
       "material": true,
       "somatic": true,
@@ -110118,6 +110511,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["mz9yr5yhr0f3oqtp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -110273,6 +110667,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["xoc3vhg3btmfjauq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -110782,6 +111177,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart."
       }
     ],
+    "basedOn": ["c8pgzp2xc1l1upbs"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -111238,6 +111634,7 @@
         "target": "one living creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["41d87ar2vzt2rnhv"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -111341,6 +111738,7 @@
         "target": "one creature touched"
       }
     ],
+    "basedOn": ["nggb33iyj2umtzri"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -111492,6 +111890,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["3ijtwoy6sbv2i2da"],
     "components": {
       "somatic": true
     },
@@ -111751,6 +112150,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["z0duc2v2n3ioynta", "vqfrp8t0c1lw1jna"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -112133,6 +112533,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["ptqu8gtrujxsvwy1"],
     "components": {
       "verbal": true
     },
@@ -112186,6 +112587,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["gk8fqfvj99d46p2h"],
     "components": {
       "material": true,
       "somatic": true,
@@ -112413,6 +112815,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["siv3ub7hbmcklf8c"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -113132,6 +113535,7 @@
         }
       }
     ],
+    "basedOn": ["kq916lznxo0ig68v"],
     "components": {
       "material": true,
       "somatic": true,
@@ -113532,6 +113936,7 @@
         "target": "one touched object weighing up to 5 lbs./level"
       }
     ],
+    "basedOn": ["l01ajd0m4xgwq3fd"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -114063,6 +114468,7 @@
         "target": "one creature/4 levels"
       }
     ],
+    "basedOn": ["s0uh1psyg0cfd9e6"],
     "components": {
       "material": true,
       "somatic": true,
@@ -114495,6 +114901,7 @@
         "target": "one dose of poison or one venomous creature"
       }
     ],
+    "basedOn": ["1rt2lg6tt2kms0z0"],
     "components": {
       "material": true,
       "somatic": true,
@@ -114947,6 +115354,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["awia42zci8nufpfl"],
     "components": {
       "material": true,
       "somatic": true,
@@ -115058,6 +115466,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["2s198jpks0pvimjf"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -115271,6 +115680,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["ekhygw5fzfe52n35", "skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -116057,6 +116467,7 @@
         "target": "one willing undead creature touched"
       }
     ],
+    "basedOn": ["lgfgb40gpe9f81zh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -116290,6 +116701,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["kwcyqu98kejbap7d"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -116343,6 +116755,7 @@
         "target": "creature touched, or up to eight willing creatures joining hands"
       }
     ],
+    "basedOn": ["q3st18udsalnyz5v"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -116473,6 +116886,7 @@
         "target": "one small chest or coffer and up to 1 cu. ft. of goods"
       }
     ],
+    "basedOn": ["d6lfhyonb3ewpjt4"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -116692,6 +117106,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["xpwa181h8eghfew2", "m0q7u2z421ja82oz"],
     "components": {
       "material": true,
       "somatic": true,
@@ -116850,6 +117265,7 @@
         }
       }
     ],
+    "basedOn": ["kjke96zd1j1jz48z"],
     "components": {
       "material": true,
       "somatic": true,
@@ -117010,6 +117426,7 @@
         "target": "corporeal undead touched; see text"
       }
     ],
+    "basedOn": ["0axqb92kzlesc24q"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -117849,6 +118266,7 @@
         "target": "one incorporeal creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["tyhxeck30qtsp35q"],
     "components": {
       "material": true,
       "somatic": true,
@@ -118118,6 +118536,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["57es4kax66ag4tw7"],
     "components": {
       "material": true,
       "somatic": true,
@@ -118497,6 +118916,7 @@
         }
       }
     ],
+    "basedOn": ["8c326bzvz1dbe6q4"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -118871,6 +119291,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["ngcx59msygjom4h2"],
     "components": {
       "material": true,
       "somatic": true,
@@ -118985,6 +119406,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["ofw6gnp6r7t2wcba"],
     "components": {
       "verbal": true
     },
@@ -119100,6 +119522,7 @@
         "target": "one animal"
       }
     ],
+    "basedOn": ["tjog6bufg5b08lvq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -119318,6 +119741,7 @@
         }
       }
     ],
+    "basedOn": ["lzos34s87qsc620l"],
     "components": {
       "material": true,
       "somatic": true,
@@ -119374,6 +119798,7 @@
         }
       }
     ],
+    "basedOn": ["6ne7ot8lcaiva3f9", "1i8b1v3dngkxj6jp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -119611,6 +120036,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -119874,6 +120300,7 @@
         "target": "object touched or up to 5 sq. ft./level"
       }
     ],
+    "basedOn": ["53dyu81yaw4y0nz4"],
     "components": {
       "material": true,
       "somatic": true,
@@ -119983,6 +120410,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["7vzu76eg8om0gpf0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -121413,6 +121841,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["199pl2cgawz38smh"],
     "components": {
       "somatic": true
     },
@@ -121663,6 +122092,7 @@
         }
       }
     ],
+    "basedOn": ["eg67vvykmv9c6j7h"],
     "components": {
       "verbal": true
     },
@@ -121946,6 +122376,7 @@
         }
       }
     ],
+    "basedOn": ["fwbgmfya11gtko14"],
     "components": {
       "material": true,
       "somatic": true,
@@ -121998,6 +122429,7 @@
         "target": "One or more creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["smbkd2yobhshbpqf", "tjog6bufg5b08lvq"],
     "components": {
       "verbal": true
     },
@@ -123255,6 +123687,7 @@
         "target": "up to three elementals or outsiders, totaling no more than 12 HD, no two of which can be more than 30 ft. apart when they appear"
       }
     ],
+    "basedOn": ["y4b1zmhmsa0gvf06"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -123311,6 +123744,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["xcjp1creu2nn3vjj"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -123360,6 +123794,7 @@
         }
       }
     ],
+    "basedOn": ["3plb67e51webutdz"],
     "components": {
       "material": true,
       "somatic": true,
@@ -123471,6 +123906,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -123572,6 +124008,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -123850,6 +124287,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["lagfx4z1pzeyib95", "rvf2gxyy1d4strae"],
     "components": {
       "somatic": true
     },
@@ -124497,6 +124935,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -124732,6 +125171,7 @@
         }
       }
     ],
+    "basedOn": ["klgbztt1jdgupsoi"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -125690,6 +126130,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["4br9puuneexco5hx"],
     "components": {
       "focus": true,
       "material": true,
@@ -126214,6 +126655,7 @@
         "target": "your mount touched"
       }
     ],
+    "basedOn": ["4re1j2w8wkvsvnsi"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -126317,6 +126759,7 @@
         }
       }
     ],
+    "basedOn": ["niqxt53lhxrjfaty"],
     "components": {
       "material": true,
       "somatic": true,
@@ -126524,6 +126967,7 @@
         "target": "one or more creatures, no two of which can be more than 120 feet apart"
       }
     ],
+    "basedOn": ["w39hhureabm27gza"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -127324,6 +127768,7 @@
         }
       }
     ],
+    "basedOn": ["578t0lra5ll3aifs"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -127689,6 +128134,7 @@
         "target": "your familiar or spirit animal"
       }
     ],
+    "basedOn": ["uuatu68e7gkxnfbi"],
     "components": {
       "material": true,
       "somatic": true,
@@ -127894,6 +128340,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["knyako6zopc1chrv"],
     "components": {
       "material": true,
       "somatic": true,
@@ -128361,6 +128808,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["j7mhkhixnvd0amye"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -128564,6 +129012,7 @@
         "target": "one touched animal of Tiny or smaller size"
       }
     ],
+    "basedOn": ["kdnkszyxk0a7n62w"],
     "components": {
       "verbal": true
     },
@@ -128957,6 +129406,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["mz9yr5yhr0f3oqtp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -129214,6 +129664,7 @@
         }
       }
     ],
+    "basedOn": ["16j7zppo8x5wj7ve"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -129320,6 +129771,7 @@
         "target": "you plus one touched creature/3 levels"
       }
     ],
+    "basedOn": ["df1xj7itjzu1hcyc"],
     "components": {
       "material": true,
       "somatic": true,
@@ -129427,6 +129879,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["qc7vnye0x975gxdf"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -129582,6 +130035,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["m1rmcpcaixcpz9ib"],
     "components": {
       "material": true,
       "verbal": true
@@ -129694,6 +130148,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["8ai7fslz4zu8xe9s"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -129968,6 +130423,7 @@
         "target": "one spell effect"
       }
     ],
+    "basedOn": ["illz0llxfl3hkiny"],
     "components": {
       "material": true,
       "somatic": true,
@@ -130183,6 +130639,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -130397,6 +130854,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["4rcae3wehy2juylt"],
     "components": {
       "somatic": true
     },
@@ -130440,6 +130898,7 @@
         }
       }
     ],
+    "basedOn": ["9ueps4vao672p3iu", "kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -130660,6 +131119,7 @@
         "target": "willing living creature touched"
       }
     ],
+    "basedOn": ["tmqtm9anjgi8zg86"],
     "components": {
       "material": true,
       "somatic": true,
@@ -130989,6 +131449,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["xoc3vhg3btmfjauq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -131193,6 +131654,7 @@
         "target": "you or one gnome touched"
       }
     ],
+    "basedOn": ["ifcnx1yyw6e7ousm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -131258,6 +131720,7 @@
         }
       }
     ],
+    "basedOn": ["6oq1wcryviik9ice"],
     "components": {
       "material": true,
       "somatic": true,
@@ -131424,6 +131887,7 @@
         }
       }
     ],
+    "basedOn": ["ug4qh4cuh5f9ralf"],
     "components": {
       "material": true,
       "somatic": true,
@@ -131482,6 +131946,7 @@
         "target": "one creature or technological object, or a 20-ft.-radius burst"
       }
     ],
+    "basedOn": ["cnn3hvm9e4bub6pr"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -131534,6 +131999,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["e4v1uv8hexeu9sxj"],
     "components": {
       "material": true,
       "somatic": true,
@@ -131593,6 +132059,7 @@
         }
       }
     ],
+    "basedOn": ["2uvfb4b01cr3c823"],
     "components": {
       "material": true,
       "somatic": true,
@@ -131802,6 +132269,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["4br9puuneexco5hx"],
     "components": {
       "verbal": true
     },
@@ -131900,6 +132368,7 @@
         }
       }
     ],
+    "basedOn": ["2nn2tshkn4p7k25l"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -131946,6 +132415,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["ik4riccm7tozdwox", "y653mq8kmma3kg3w"],
     "components": {
       "material": true,
       "somatic": true,
@@ -132093,6 +132563,7 @@
         "target": "one creature of your same race"
       }
     ],
+    "basedOn": ["nepwelwi6tlh1vo0", "4mw83czf7b62rar3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -132192,6 +132663,7 @@
         }
       }
     ],
+    "basedOn": ["kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -132538,6 +133010,7 @@
         "target": "one quasi-real wolflike creature"
       }
     ],
+    "basedOn": ["zpwd0f19q1lm04p3"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -132759,6 +133232,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["tjog6bufg5b08lvq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -132823,6 +133297,7 @@
         "target": "creature or object of up to 1 cu. ft./level touched"
       }
     ],
+    "basedOn": ["6l904edkt8jv9jor"],
     "components": {
       "material": true,
       "somatic": true,
@@ -132928,6 +133403,7 @@
         }
       }
     ],
+    "basedOn": ["vxi9c3xwa83xthka"],
     "components": {
       "material": true,
       "somatic": true,
@@ -132995,6 +133471,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -133378,6 +133855,7 @@
         }
       }
     ],
+    "basedOn": ["bvvjjjidh2duqwta"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -133543,6 +134021,7 @@
         }
       }
     ],
+    "basedOn": ["xllxylvvqr82o2d5"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -133798,6 +134277,7 @@
         "target": "one skull"
       }
     ],
+    "basedOn": ["7vamkma4y88ek4q6"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -133843,6 +134323,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["xcjp1creu2nn3vjj"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -134552,6 +135033,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["awia42zci8nufpfl"],
     "components": {
       "focus": true,
       "material": true,
@@ -134610,6 +135092,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["73wog6v19ui2au25", "kouqz0pm1xl8xilm"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -135222,6 +135705,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -135677,6 +136161,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["d40ia71c2eljm91k"],
     "components": {
       "material": true,
       "somatic": true,
@@ -135958,6 +136443,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["mgliu7tgbwazm3w1"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -136064,6 +136550,7 @@
         }
       }
     ],
+    "basedOn": ["xllxylvvqr82o2d5"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -136290,6 +136777,7 @@
         "target": "a creature you are mounted upon"
       }
     ],
+    "basedOn": ["uaznzgoz4h9bw9fr"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -136997,6 +137485,7 @@
         "target": "dead creature touched"
       }
     ],
+    "basedOn": ["c5anior2ysy6s2xy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -137096,6 +137585,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -137416,6 +137906,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["7il67b57towi3o6w", "m25u0kpeglsma55z", "r26vk747yhmjdeqv"],
     "components": {
       "material": true,
       "somatic": true,
@@ -138187,6 +138678,7 @@
         }
       }
     ],
+    "basedOn": ["uqh87jz757r2cb7r"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -138421,6 +138913,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ejk08uk2e3h5eg3a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -139030,6 +139523,7 @@
         }
       }
     ],
+    "basedOn": ["3v1k7qnzd13s5dj3"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -139283,6 +139777,7 @@
         "target": "standard touched"
       }
     ],
+    "basedOn": ["yk5bgi6j9kbtigof"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -139503,6 +139998,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -140034,6 +140530,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["uab18yhecv8djvbg"],
     "components": {
       "somatic": true
     },
@@ -140085,6 +140582,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -140350,6 +140848,7 @@
         "target": "humanoid creature touched"
       }
     ],
+    "basedOn": ["6rs8aoks1cqkr6o5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -140406,6 +140905,7 @@
         "target": "one creature or object"
       }
     ],
+    "basedOn": ["gmgwyjfpeuuc4t4o"],
     "components": {
       "material": true,
       "somatic": true,
@@ -141108,6 +141608,7 @@
         "target": "one or more humanoid creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["78kwl5t99j9e8tzh"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -141367,6 +141868,7 @@
         }
       }
     ],
+    "basedOn": ["hd7ukybisvv7j5r6", "kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -141434,6 +141936,7 @@
         }
       }
     ],
+    "basedOn": ["vlzave855irdc7yu"],
     "components": {
       "material": true,
       "somatic": true,
@@ -141923,6 +142426,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["3bw76h8kazudq45e", "i929fpupr0ekvf1o"],
     "components": {
       "verbal": true
     },
@@ -142117,6 +142621,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["4ratngmltr3z4om5", "1i8b1v3dngkxj6jp"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -142375,6 +142880,7 @@
         }
       }
     ],
+    "basedOn": ["2uvfb4b01cr3c823"],
     "components": {
       "material": true,
       "somatic": true,
@@ -142484,6 +142990,7 @@
         "target": "two creatures touched"
       }
     ],
+    "basedOn": ["3jaumkutti1ytulq"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -142531,6 +143038,7 @@
         }
       }
     ],
+    "basedOn": ["zymaptg3vmnvfvxl"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -142688,6 +143196,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["synnc5y9jy9ngn1h"],
     "components": {
       "material": true,
       "somatic": true,
@@ -143509,6 +144018,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["vqfrp8t0c1lw1jna"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -143784,6 +144294,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["pgxpdq6q7783u5oo"],
     "components": {
       "material": true,
       "verbal": true
@@ -144038,6 +144549,7 @@
         "target": "creature touched; see text"
       }
     ],
+    "basedOn": ["0axqb92kzlesc24q"],
     "components": {
       "material": true,
       "somatic": true,
@@ -144779,6 +145291,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["hd32fuc6e7j4isbn", "yldjnorgbx4jsldz", "pawbnw1nm4f0b98e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -145372,6 +145885,7 @@
         }
       }
     ],
+    "basedOn": ["p0bhjyhpgn4pfgzi"],
     "components": {
       "material": true,
       "somatic": true,
@@ -145677,6 +146191,7 @@
         "target": "one ioun stone touched"
       }
     ],
+    "basedOn": ["fmuea6pmgrylbux7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -145868,6 +146383,7 @@
         "target": "living creature touched"
       }
     ],
+    "basedOn": ["qooag8g9dxck4lik"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -146756,6 +147272,7 @@
         }
       }
     ],
+    "basedOn": ["8w67l6dzzsi6oz5f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -147086,6 +147603,7 @@
         "target": "one weapon or 50 projectiles, all of which must be together at the time of casting"
       }
     ],
+    "basedOn": ["zq7xi7l5vgpqu7rt", "cvv6oimqks9n62vy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -147195,6 +147713,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["d0d86z521shpman1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -147242,6 +147761,7 @@
         }
       }
     ],
+    "basedOn": ["tcnirpnzjdaym1fd"],
     "components": {
       "material": true,
       "somatic": true,
@@ -147483,6 +148003,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["etskn140auk6cjj2"],
     "components": {
       "material": true,
       "somatic": true,
@@ -147808,6 +148329,7 @@
         "target": "you and up to four willing creatures, none of whom can be on their home plane"
       }
     ],
+    "basedOn": ["q3st18udsalnyz5v"],
     "components": {
       "verbal": true
     },
@@ -147863,6 +148385,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["4mw83czf7b62rar3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -148055,6 +148578,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["199pl2cgawz38smh"],
     "components": {
       "somatic": true
     },
@@ -148154,6 +148678,7 @@
         "target": "one or more living creatures, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["kxbfv92ai5bawxp7"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -149006,6 +149531,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["ifcnx1yyw6e7ousm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -149162,6 +149688,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["siv3ub7hbmcklf8c"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -149599,6 +150126,7 @@
         "target": "one or more corpses touched"
       }
     ],
+    "basedOn": ["u11ttwr45xsibpx4"],
     "components": {
       "material": true,
       "somatic": true,
@@ -149923,6 +150451,7 @@
         "target": "one living creature"
       }
     ],
+    "basedOn": ["zqj5qzyl46af27v0"],
     "components": {
       "material": true,
       "verbal": true
@@ -150246,6 +150775,7 @@
         }
       }
     ],
+    "basedOn": ["exwa9xra4u82j0sx"],
     "components": {
       "material": true,
       "somatic": true,
@@ -150295,6 +150825,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["icjrw9y6pa1uatlz"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -150534,6 +151065,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["774kmgcb7ygviht0", "tjdfluulncmqacc3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -150740,6 +151272,7 @@
         "target": "weapons or projectiles touched"
       }
     ],
+    "basedOn": ["zujht80bgjdk9cyb"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -150787,6 +151320,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["menqakfoa1ftvi3f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -151230,6 +151764,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["6d4s6bh9ndvwnlvn"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -151285,6 +151820,7 @@
         "target": "one creature/level (all of which must be within 30 feet)"
       }
     ],
+    "basedOn": ["p222zrbf0ynwblzd"],
     "components": {
       "material": true,
       "somatic": true,
@@ -151480,6 +152016,7 @@
         }
       }
     ],
+    "basedOn": ["8w67l6dzzsi6oz5f"],
     "components": {
       "focus": true,
       "material": true,
@@ -151693,6 +152230,7 @@
         "target": "one creature per two levels, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["oj36nfak6jc2s5ky"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -151903,6 +152441,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["g2obld7y0lpyztes"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -152560,6 +153099,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["d4oubr5bdoo8w1ev"],
     "components": {
       "material": true,
       "somatic": true,
@@ -153062,6 +153602,7 @@
         }
       }
     ],
+    "basedOn": ["r4znakt4ukpebsxg"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -153481,6 +154022,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["7d6sv5ecvi7kho3m"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -153819,6 +154361,7 @@
         "target": "one humanoid, magical beast, or monstrous humanoid/ level, no two of which can be more than 30 feet apart"
       }
     ],
+    "basedOn": ["lvp3fa556jb5kusd"],
     "components": {
       "material": true,
       "somatic": true,
@@ -153995,6 +154538,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["199pl2cgawz38smh"],
     "components": {
       "somatic": true
     },
@@ -154566,6 +155110,7 @@
         }
       }
     ],
+    "basedOn": ["bvsi2gzhq49mmt2f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -154619,6 +155164,7 @@
         }
       }
     ],
+    "basedOn": ["oylikodnyku2zewu"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -154731,6 +155277,7 @@
         "target": "1 creature or see text"
       }
     ],
+    "basedOn": ["t8ei2mrmqg7252vw"],
     "components": {
       "material": true,
       "somatic": true,
@@ -154783,6 +155330,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["3mfmhx8avu7h3iom"],
     "components": {
       "material": true,
       "somatic": true,
@@ -154850,6 +155398,7 @@
         "target": "one object of up to 10 cu. ft./level or one construct creature of any size"
       }
     ],
+    "basedOn": ["24zg8a05hqum3e6j"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -155160,6 +155709,7 @@
         }
       }
     ],
+    "basedOn": ["8x0y3dyxmvdku35p", "twthnjx7cnvfzez2"],
     "components": {
       "verbal": true
     },
@@ -155388,6 +155938,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["pau0ejk30fs1eebl"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -155443,6 +155994,7 @@
         }
       }
     ],
+    "basedOn": ["0jwi6xovzukorxok"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -155487,6 +156039,7 @@
         "target": "your familiar"
       }
     ],
+    "basedOn": ["tjdfluulncmqacc3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -155593,6 +156146,7 @@
         "target": "one creature"
       }
     ],
+    "basedOn": ["z6xg1ckozmmx2s3q"],
     "components": {
       "somatic": true
     },
@@ -155830,6 +156384,7 @@
         "target": "dead creature touched"
       }
     ],
+    "basedOn": ["338vg8knwliacgbi", "thh46ghi51lrl3cl", "c5anior2ysy6s2xy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -155930,6 +156485,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["yk5bgi6j9kbtigof"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -156411,6 +156967,7 @@
         "target": "you and a touched good creature from another plane, or you and an enchantment or good spell on a touched creature or object"
       }
     ],
+    "basedOn": ["sg3eq6xpsum65fgm"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -156748,6 +157305,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ns8jbp0ilbvbvuif"],
     "components": {
       "material": true,
       "somatic": true,
@@ -157331,6 +157889,7 @@
         "target": "one willing animal of Small, Medium, Large, or Huge size"
       }
     ],
+    "basedOn": ["2y9e1l6zso9tdg0a"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -157474,6 +158033,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["m0q7u2z421ja82oz"],
     "components": {
       "material": true,
       "somatic": true,
@@ -157576,6 +158136,7 @@
         "target": "one creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ewfehtcszgqok4d7", "evoz9r9n186nsjf0"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -157674,6 +158235,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -157939,6 +158501,7 @@
         }
       }
     ],
+    "basedOn": ["0w3hvcp3gb2bhtv5"],
     "components": {
       "material": true,
       "somatic": true,
@@ -158104,6 +158667,7 @@
         }
       }
     ],
+    "basedOn": ["ed7fvzc2p4m6n7a2"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -158257,6 +158821,7 @@
         "target": "undead creature touched"
       }
     ],
+    "basedOn": ["qooag8g9dxck4lik"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -159109,6 +159674,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["61uvtd18e9s6zku3"],
     "components": {
       "material": true,
       "somatic": true,
@@ -159369,6 +159935,7 @@
         "target": "one living creature of 6 HD or less"
       }
     ],
+    "basedOn": ["hk3xhc08blqzniv0"],
     "components": {
       "material": true,
       "somatic": true,
@@ -159812,6 +160379,7 @@
         }
       }
     ],
+    "basedOn": ["zpwd0f19q1lm04p3"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -159971,6 +160539,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["md6ltvqh9paadsm4", "skgjjub1hng29nwo"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -160140,6 +160709,7 @@
         "target": "one primary target, plus one secondary target/level (each of which must be within 30 ft. of the primary target)"
       }
     ],
+    "basedOn": ["6vfauefzzmwl4az7"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -160365,6 +160935,7 @@
         }
       }
     ],
+    "basedOn": ["9ueps4vao672p3iu", "kyo0kwhw2jhuztju"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -161051,6 +161622,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["pawbnw1nm4f0b98e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -161108,6 +161680,7 @@
         }
       }
     ],
+    "basedOn": ["g0x2fnktg1553wv1"],
     "components": {
       "material": true,
       "somatic": true,
@@ -161164,6 +161737,7 @@
         }
       }
     ],
+    "basedOn": ["1i8b1v3dngkxj6jp"],
     "components": {
       "material": true,
       "somatic": true,
@@ -161341,6 +161915,7 @@
         }
       }
     ],
+    "basedOn": ["kq916lznxo0ig68v"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -161974,6 +162549,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["3ze0kso9hxff5u2f"],
     "components": {
       "material": true,
       "somatic": true,
@@ -162105,6 +162681,7 @@
         }
       }
     ],
+    "basedOn": ["65i0wc0e6fq0evk5"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -162199,6 +162776,7 @@
         "target": "one undead creature/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["n0o4kqba2111s9ry"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -162364,6 +162942,7 @@
         "target": "one animal"
       }
     ],
+    "basedOn": ["78kwl5t99j9e8tzh"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -162539,6 +163118,7 @@
         "target": "creature touched"
       }
     ],
+    "basedOn": ["vqfrp8t0c1lw1jna"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -162990,6 +163570,7 @@
         "target": "creatures touched"
       }
     ],
+    "basedOn": ["blvetbc929cfx4m8"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -163098,6 +163679,7 @@
         "target": "you and up to 1 willing creature/2 caster levels, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["ojwg1ki98tq8xyh9"],
     "components": {
       "material": true,
       "somatic": true,
@@ -163467,6 +164049,7 @@
         "target": "you"
       }
     ],
+    "basedOn": ["icjrw9y6pa1uatlz"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -163849,6 +164432,7 @@
         }
       }
     ],
+    "basedOn": ["r696gayroq1pwaik"],
     "components": {
       "material": true,
       "somatic": true,
@@ -164385,6 +164969,7 @@
         "target": "you and touched objects"
       }
     ],
+    "basedOn": ["i616z7l5a9omg68k"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -164529,6 +165114,7 @@
         "target": "one creature or object/level, no two of which can be more than 30 ft. apart"
       }
     ],
+    "basedOn": ["fc7glgr01tgej071"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -164624,6 +165210,7 @@
         "target": "you plus one additional willing creature touched per two caster levels"
       }
     ],
+    "basedOn": ["lnahlmp5mih2ongh"],
     "components": {
       "material": true,
       "somatic": true,
@@ -164773,6 +165360,7 @@
         }
       }
     ],
+    "basedOn": ["pwueht12qqo0268e"],
     "components": {
       "material": true,
       "somatic": true,
@@ -165306,6 +165894,7 @@
         "target": "one weapon or 50 projectiles (all of which must be together at the time of casting)"
       }
     ],
+    "basedOn": ["cvv6oimqks9n62vy"],
     "components": {
       "material": true,
       "somatic": true,
@@ -165545,6 +166134,7 @@
         "target": "see text"
       }
     ],
+    "basedOn": ["iv56csqwu1no7ht8"],
     "components": {
       "somatic": true,
       "verbal": true
@@ -165765,6 +166355,7 @@
         "target": "one fey creature"
       }
     ],
+    "basedOn": ["78kwl5t99j9e8tzh"],
     "components": {
       "focus": true,
       "somatic": true,
@@ -165939,6 +166530,7 @@
         "target": "up to three boulders touched"
       }
     ],
+    "basedOn": ["fv9mgob508qv99zz"],
     "components": {
       "somatic": true,
       "verbal": true

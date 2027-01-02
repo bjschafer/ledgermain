@@ -124,7 +124,7 @@
     "sorcerer-bloodline-mutations.json": "0b5d5238d468cd84d78f642f2df8dc46ba755ea8e6e611bccb42d76e05b3e757",
     "sorcerer-bloodlines.json": "2d2c4fbd3b7ad82e14809827a049cd299d89522bc0576e5015c90afa8d62b5e0",
     "spell-lists.json": "33967caf5cc8973c9de05772bad962bb0b3ec23fe5dab36a0047a4b9015e09c4",
-    "spells.json": "007eea1d25aa7d57c2ef6bfb7af809e904eb63ec3c39d427340ceb47922ecbfa",
+    "spells.json": "a7119a0826bc0f558db6ceaf6e4d55c4ddea2927cd3bf3cbd306152643501ca8",
     "subdomain-spell-lists.json": "dfedb0d2d7cb3e96fb8cde30aef6e788d45eb4646800ad1bebb34020cc0ac27e",
     "subdomains.json": "fc799ec3181d0ef2e8ec9e0c8cb2e242731dccc65eed0ebca2f9461a9aef6ddb",
     "traits.json": "d0628497fe9ec14fbf7c2b2a6f35948896bee4270c6f35abdbcef5d41405a213",
@@ -134,7 +134,7 @@
     "witch-patrons.json": "1ea43879fe281f1a3141bdda5d4fe13455359222160f442f3f9ca26bce47bf12",
     "wizard-schools.json": "1d7d885bd74abbd5d9e6c7d082cd18f734b695ada76948d4616546c3bc31eb2f"
   },
-  "schemaVersion": 31,
+  "schemaVersion": 32,
   "sourcePins": {
     "archetypes": "92ddcb60027e3088e5afd0645183c031ec3e9bb4",
     "foundry": "03ac3c57e1a8975741a3e6c19fdcc115fce7c095",

@@ -10,6 +10,12 @@ export interface ChangelogEntry {
 /** Newest first; `test/changelog.test.ts` enforces the id format, order, and house style. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-quoted-spells",
+    date: "2027-01-01",
+    title: "Spells that work like another spell show both",
+    note: "When a spell says it functions like another, the other spell's text now follows on the same page and on the printed card. Restoration includes Lesser Restoration, and Beast Shape IV carries all three before it.",
+  },
+  {
     id: "2027-01-01-missing-daily-limits",
     date: "2027-01-01",
     title: "More class powers show their full daily limit",

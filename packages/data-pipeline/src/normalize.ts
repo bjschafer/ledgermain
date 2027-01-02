@@ -89,6 +89,7 @@ import { transformPrestigeClassPack } from "./transform/prestigeClasses.js";
 import { transformRace } from "./transform/races.js";
 import { transformRacialTrait } from "./transform/racialTraits.js";
 import { transformSpell } from "./transform/spells.js";
+import { applySpellBasis } from "./transform/spellBasis.js";
 import { applySpellSrSupplements } from "./transform/spellSr.js";
 import { transformTrait } from "./transform/traits.js";
 import {
@@ -704,6 +705,8 @@ export function normalize(opts: NormalizeOptions): {
   // dataset — the pinned Foundry pack's own `system.sr` is upstream-dead (see
   // SCHEMA_VERSION's v18 note), so this is the only source.
   applySpellSrSupplements(spells, opts.pfDataJsonDir);
+
+  applySpellBasis(spells);
 
   // --- per-class spell lists (invert learnedAt.class) ------------------------
   const spellLists: Record<string, SpellList> = {};

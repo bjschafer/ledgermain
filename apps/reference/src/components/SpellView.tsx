@@ -1,4 +1,3 @@
-import type { Spell } from "@pf1/schema";
 import { useState } from "react";
 
 import { detailHref, isPlainClick, navigateHash, printHref } from "../hooks/useHashRoute.js";
@@ -23,15 +22,33 @@ import { loadStoredFeats } from "../model/summonFeatMemory.js";
 import { originState } from "../model/summonOrigin.js";
 import { summonSpellHelper } from "../model/summonSpellLink.js";
 import { capitalize, classLevels, joinDot, schoolName } from "../shared/format.js";
+import type { SpellEntry } from "../shared/spellEntry.js";
 import { Chip, Description, Row, Sources } from "./parts.js";
 import { PrintLink } from "./PrintLink.js";
+
+/** A spell's own text, then that of each spell it is written against. */
+export function SpellText({ spell }: { spell: SpellEntry }) {
+  return (
+    <>
+      <Description html={spell.description} />
+      {spell.bases?.map((base) => (
+        <section key={base.id} className="spell-basis">
+          <h2>
+            <a href={detailHref("spells", base.id)}>{base.name}</a>
+          </h2>
+          <Description html={base.description} />
+        </section>
+      ))}
+    </>
+  );
+}
 
 export function SpellView({
   spell,
   classNames,
   initialCasterLevel,
 }: {
-  spell: Spell;
+  spell: SpellEntry;
   classNames: Record<string, string>;
   /** From the URL's `cl`; a level kept across a print visit takes precedence. */
   initialCasterLevel?: number;
@@ -122,7 +139,7 @@ export function SpellView({
         <Row label="Class levels">{levels.length > 0 ? levels.join(", ") : null}</Row>
       </div>
 
-      <Description html={spell.description} />
+      <SpellText spell={spell} />
       <Sources sources={spell.sources} />
     </>
   );
