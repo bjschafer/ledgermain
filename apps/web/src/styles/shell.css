@@ -71,6 +71,7 @@
 }
 
 .masthead .tagline {
+  margin-top: var(--space-1);
   font-family: var(--mono);
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
