@@ -200,9 +200,10 @@ export const SYSTEM_VERSION = "12.1";
  * surfacing as phantom `magus:magus-<archetype>-arcana` archetypes. See
  * `transform/magusArcana.ts`'s `ARCHETYPE_ARCANA`. v32 adds `Spell.basedOn`
  * (spells.json): the spells a "functions like..." description is written
- * against, resolved from prose by `transform/spellBasis.ts`.
+ * against, resolved from prose by `transform/spellBasis.ts`. v33 adds
+ * `Spell.seeAlso` beside it, for the spells only part of one functions as.
  */
-export const SCHEMA_VERSION = 32;
+export const SCHEMA_VERSION = 33;
 
 /**
  * Second pinned source: archetype data (Foundry's pf1 system ships none).

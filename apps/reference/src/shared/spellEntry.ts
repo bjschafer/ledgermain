@@ -9,7 +9,10 @@ interface SpellBasis {
 }
 
 /**
- * A spell as the shards carry it: `basedOn` arrives as the quoted text, since
- * the base spells usually live in other shards.
+ * A spell as the shards carry it: `basedOn` arrives as the quoted text and
+ * `seeAlso` as `related`, with names, since those spells usually live in other shards.
  */
-export type SpellEntry = Omit<Spell, "basedOn"> & { bases?: SpellBasis[] };
+export type SpellEntry = Omit<Spell, "basedOn" | "seeAlso"> & {
+  bases?: SpellBasis[];
+  related?: Omit<SpellBasis, "description">[];
+};

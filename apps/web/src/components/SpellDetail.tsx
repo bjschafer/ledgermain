@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
 
 import {
   NO_METAMAGIC_EFFECTS,
@@ -272,6 +272,11 @@ function SpellDetailBody({
   const srDetail = srCheckDetail(clChecks);
   const linkRefData = useLinkRefData();
   const referenceHref = linkRefData ? spellReferenceHref(linkRefData, spell.id, casterLevel) : null;
+  const seeAlso = (spell.seeAlso ?? []).flatMap((id) => {
+    const other = linkRefData?.spells[id];
+    const href = linkRefData && spellReferenceHref(linkRefData, id, casterLevel);
+    return other && href ? [{ id, name: other.name, href }] : [];
+  });
   const bases = (spell.basedOn ?? []).flatMap((id) => linkRefData?.spells[id] ?? []);
   const showSlot = slotLevel !== undefined && slotLevel !== spellLevel;
 
@@ -392,6 +397,19 @@ function SpellDetailBody({
           <span className="spell-detail-label">Reference</span>
           <span className="spell-detail-value">
             <ReferenceEntryLink href={referenceHref} label={`${spell.name} at CL ${casterLevel}`} />
+          </span>
+        </div>
+      )}
+      {seeAlso.length > 0 && (
+        <div className="spell-detail-row">
+          <span className="spell-detail-label">See also</span>
+          <span className="spell-detail-value">
+            {seeAlso.map((other, i) => (
+              <Fragment key={other.id}>
+                {i > 0 && " · "}
+                <ReferenceEntryLink href={other.href} label={other.name} />
+              </Fragment>
+            ))}
           </span>
         </div>
       )}

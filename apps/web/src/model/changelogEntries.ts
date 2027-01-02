@@ -48,6 +48,12 @@ export interface ChangelogEntry {
 /** Newest first — `CHANGELOG[0]` is the entry the unseen cue keys off. */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2027-01-01-spell-see-also",
+    date: "2027-01-01",
+    title: "Links from Polymorph to the spells it uses",
+    note: "Some spells borrow another for one use only: Polymorph acts as Beast Shape II, Elemental Body I or Alter Self, depending on the form. Their details now have a See also line that opens each of those in Reference at your caster level.",
+  },
+  {
     id: "2027-01-01-quoted-spells",
     date: "2027-01-01",
     title: "Spells that work like another spell show both",

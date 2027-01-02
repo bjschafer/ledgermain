@@ -404,6 +404,14 @@ describe("generated index", () => {
     ]);
   });
 
+  it("links the spells one use of another functions as by URL id", () => {
+    expect(readEntry<SpellEntry>("spells", "polymorph")?.related).toEqual([
+      { id: "beast-shape-ii", name: "Beast Shape II" },
+      { id: "elemental-body-i", name: "Elemental Body I" },
+      { id: "alter-self", name: "Alter Self" },
+    ]);
+  });
+
   it("links feat prerequisites to the prerequisite's own URL id", () => {
     const numBuckets = index.buckets.feats ?? 1;
     const shard = JSON.parse(

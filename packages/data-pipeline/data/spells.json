@@ -3868,6 +3868,7 @@
     "level": 4,
     "name": "Grove of Respite",
     "school": "con",
+    "seeAlso": ["k4whhwm1dsz2upkm"],
     "sources": [
       {
         "id": "PZO1115",
@@ -13985,6 +13986,7 @@
     "level": 2,
     "name": "Whip of Spiders",
     "school": "con",
+    "seeAlso": ["vxi9c3xwa83xthka"],
     "sources": [
       {
         "id": "PZO1129",
@@ -15740,6 +15742,7 @@
     "level": 4,
     "name": "Magic Aura, Greater",
     "school": "ill",
+    "seeAlso": ["l01ajd0m4xgwq3fd"],
     "sources": [
       {
         "id": "PZO1134",
@@ -20902,6 +20905,7 @@
     "level": 4,
     "name": "Wall of Bone",
     "school": "nec",
+    "seeAlso": ["l83djt5019ujasjh"],
     "sources": [
       {
         "id": "PZO9468",
@@ -22509,6 +22513,7 @@
     "level": 6,
     "name": "Heal",
     "school": "con",
+    "seeAlso": ["dvwyzofd0yifs1ac"],
     "sources": [
       {
         "id": "PZO1110",
@@ -25105,6 +25110,7 @@
     "level": 7,
     "name": "Black Mark",
     "school": "nec",
+    "seeAlso": ["3jaumkutti1ytulq"],
     "sources": [
       {
         "id": "PZO1121",
@@ -27983,6 +27989,7 @@
     "level": 3,
     "name": "Magic Circle against Law",
     "school": "abj",
+    "seeAlso": ["ekhygw5fzfe52n35"],
     "sources": [
       {
         "id": "PZO1110",
@@ -31804,6 +31811,7 @@
     "level": 3,
     "name": "Magic Circle against Chaos",
     "school": "abj",
+    "seeAlso": ["md6ltvqh9paadsm4"],
     "sources": [
       {
         "id": "PZO1110",
@@ -35550,6 +35558,7 @@
     "level": 2,
     "name": "Symbol of Mirroring",
     "school": "ill",
+    "seeAlso": ["4jsss37x0pplib8f"],
     "sources": [
       {
         "id": "PZO1117",
@@ -37896,6 +37905,7 @@
     "level": 3,
     "name": "Disrupt Silence",
     "school": "abj",
+    "seeAlso": ["gmgwyjfpeuuc4t4o"],
     "sources": [
       {
         "id": "PZO1134",
@@ -38234,6 +38244,7 @@
     "level": 6,
     "name": "Control Water",
     "school": "trs",
+    "seeAlso": ["jcr72piqo6g549e1"],
     "sources": [
       {
         "id": "PZO1110",
@@ -42783,6 +42794,7 @@
     "level": 4,
     "name": "Web Cloud",
     "school": "con",
+    "seeAlso": ["j9qpy0d585f8lpm4"],
     "sources": [
       {
         "id": "PZO1121",
@@ -49362,6 +49374,7 @@
     "level": 3,
     "name": "Lissalan Snake Sigil",
     "school": "abj",
+    "seeAlso": ["p8dbns0wei8eayas"],
     "sources": [
       {
         "id": "PZO9065",
@@ -49870,6 +49883,7 @@
     "level": 3,
     "name": "Aqueous Orb",
     "school": "con",
+    "seeAlso": ["gmgwyjfpeuuc4t4o"],
     "sources": [
       {
         "id": "PZO1115",
@@ -56383,6 +56397,7 @@
     "level": 3,
     "name": "Rune of Warding",
     "school": "abj",
+    "seeAlso": ["53dyu81yaw4y0nz4"],
     "sources": [
       {
         "id": "PZO9408",
@@ -62978,6 +62993,7 @@
     "level": 5,
     "name": "Polymorph",
     "school": "trs",
+    "seeAlso": ["774kmgcb7ygviht0", "pawbnw1nm4f0b98e", "kouqz0pm1xl8xilm"],
     "sources": [
       {
         "id": "PZO1110",
@@ -63252,6 +63268,7 @@
     "level": 5,
     "name": "Peacebond, Greater",
     "school": "abj",
+    "seeAlso": ["7vdlcav97p98hgy5"],
     "sources": [
       {
         "id": "PZO1134",
@@ -63410,6 +63427,7 @@
     "level": 7,
     "name": "Fairy Ring Retreat",
     "school": "con",
+    "seeAlso": ["jhyb2ana8jrk2lut"],
     "sources": [
       {
         "id": "PZO1129",
@@ -66406,6 +66424,7 @@
     "level": 6,
     "name": "Harm",
     "school": "nec",
+    "seeAlso": ["4re1j2w8wkvsvnsi"],
     "sources": [
       {
         "id": "PZO1110",
@@ -71336,6 +71355,7 @@
     "level": 4,
     "name": "Slowing Mud",
     "school": "con",
+    "seeAlso": ["jcr72piqo6g549e1"],
     "sources": [
       {
         "id": "PZO1129",
@@ -72071,6 +72091,7 @@
     "level": 4,
     "name": "Brightest Light",
     "school": "evo",
+    "seeAlso": ["7x2z0i8rcx7s81fk"],
     "sources": [
       {
         "id": "PZO1138",
@@ -80642,6 +80663,7 @@
     "level": 6,
     "name": "Knock, Mass",
     "school": "trs",
+    "seeAlso": ["2o9tacbz7tbrlhvv"],
     "sources": [
       {
         "id": "PZO9296",
@@ -81520,6 +81542,7 @@
     "level": 2,
     "name": "Drunkard's Breath",
     "school": "con",
+    "seeAlso": ["kjke96zd1j1jz48z"],
     "sources": [
       {
         "id": "PZO9014",
@@ -87645,6 +87668,7 @@
     "level": 3,
     "name": "Martyr's Last Blessing",
     "school": "con",
+    "seeAlso": ["ejk08uk2e3h5eg3a"],
     "sources": [
       {
         "id": "PZO9068",
@@ -90231,6 +90255,7 @@
     "level": 4,
     "name": "Symbol of Revelation",
     "school": "div",
+    "seeAlso": ["bl71og1gklwncmt7"],
     "sources": [
       {
         "id": "PZO1117",
@@ -94964,6 +94989,7 @@
     "level": 2,
     "name": "Apport Object",
     "school": "con",
+    "seeAlso": ["76flhjqconhe2ty9"],
     "sources": [
       {
         "id": "PZO1132",
@@ -96476,6 +96502,7 @@
     "level": 7,
     "name": "Mage's Magnificent Mansion",
     "school": "con",
+    "seeAlso": ["jhyb2ana8jrk2lut"],
     "sources": [
       {
         "id": "PZO1110",
@@ -97457,6 +97484,7 @@
     "level": 4,
     "name": "Magic Siege Engine, Greater",
     "school": "trs",
+    "seeAlso": ["zq7xi7l5vgpqu7rt"],
     "sources": [
       {
         "id": "PZO1118",
@@ -98894,6 +98922,7 @@
     "level": 6,
     "name": "Dream Travel",
     "school": "con",
+    "seeAlso": ["66vvhyiy5q8yzbq2", "s6q72tw2zra9sycu"],
     "sources": [
       {
         "id": "PZO1132",
@@ -101089,6 +101118,7 @@
     "level": 3,
     "name": "Blot",
     "school": "trs",
+    "seeAlso": ["gmgwyjfpeuuc4t4o"],
     "sources": [
       {
         "id": "PZO9419",
@@ -104373,6 +104403,7 @@
     "level": 7,
     "name": "Object Possession, Greater",
     "school": "nec",
+    "seeAlso": ["cqjtlth3uqafuwnn"],
     "sources": [
       {
         "id": "PZO1132",
@@ -107930,6 +107961,14 @@
     "level": 9,
     "name": "Shapechange",
     "school": "trs",
+    "seeAlso": [
+      "kouqz0pm1xl8xilm",
+      "br37848gchetel0q",
+      "v42t5kpxc8mvd615",
+      "6qpg42rj70oi4css",
+      "y4oyspjsp6cc7btp",
+      "sheso071mxbywlah"
+    ],
     "sources": [
       {
         "id": "PZO1110",
@@ -108415,6 +108454,7 @@
     "level": 6,
     "name": "Last Azlanti's Defending Sword",
     "school": "evo",
+    "seeAlso": ["96wkex2umgqrjwr4"],
     "sources": [
       {
         "id": "PZO9465",
@@ -109077,6 +109117,7 @@
     "level": 6,
     "name": "Share Skin",
     "school": "nec",
+    "seeAlso": ["8ai7fslz4zu8xe9s"],
     "sources": [
       {
         "id": "PZO9439",
@@ -112501,6 +112542,7 @@
     "level": 2,
     "name": "Beacon of Guilt",
     "school": "evo",
+    "seeAlso": ["bl71og1gklwncmt7"],
     "sources": [
       {
         "id": "PZO1136",
@@ -112835,6 +112877,7 @@
     "level": 6,
     "name": "Demon Dream",
     "school": "ill",
+    "seeAlso": ["ifcnx1yyw6e7ousm"],
     "sr": "yes",
     "uuid": "Compendium.pf1.spells.Item.o4M6v7BjXzvzrTec"
   },
@@ -112933,6 +112976,7 @@
     "level": 8,
     "name": "Seamantle",
     "school": "con",
+    "seeAlso": ["gmgwyjfpeuuc4t4o"],
     "sources": [
       {
         "id": "PZO1115",
@@ -114603,6 +114647,7 @@
     "level": 6,
     "name": "Cyclic Reincarnation",
     "school": "trs",
+    "seeAlso": ["3w1ozzzf8hk0gdzm"],
     "sources": [
       {
         "id": "PZO9465",
@@ -115223,6 +115268,7 @@
     "level": 4,
     "name": "Innocuous Shape",
     "school": "trs",
+    "seeAlso": ["774kmgcb7ygviht0", "kouqz0pm1xl8xilm", "42ddkxklxocbodnb"],
     "sources": [
       {
         "id": "PZO9468",
@@ -117183,6 +117229,7 @@
     "level": 4,
     "name": "Resilient Sphere",
     "school": "evo",
+    "seeAlso": ["fb38vn4hm4rur6gm"],
     "sources": [
       {
         "id": "PZO1110",
@@ -118999,6 +119046,7 @@
     "level": 4,
     "name": "Demanding Message",
     "school": "enc",
+    "seeAlso": ["msaqovkgfxi6q8s8"],
     "sources": [
       {
         "id": "PZO1134",
@@ -119600,6 +119648,7 @@
     "level": 6,
     "name": "Path of the Winds",
     "school": "evo",
+    "seeAlso": ["xhd6734dulevnwef"],
     "sources": [
       {
         "id": "PZO1121",
@@ -125300,6 +125349,7 @@
     "level": 5,
     "name": "Dahak's Release",
     "school": "enc",
+    "seeAlso": ["n0bsyxchnigkkuqo", "8u1xa5javcxc6szk"],
     "sources": [
       {
         "id": "PZO9470",
@@ -131629,6 +131679,7 @@
     "level": 5,
     "name": "Cleanse",
     "school": "evo",
+    "seeAlso": ["myg2b9ww43nnlbr2"],
     "sources": [
       {
         "id": "PZO1115",
@@ -136185,6 +136236,13 @@
     "level": 7,
     "name": "Polymorph, Greater",
     "school": "trs",
+    "seeAlso": [
+      "br37848gchetel0q",
+      "hd32fuc6e7j4isbn",
+      "kouqz0pm1xl8xilm",
+      "ik4riccm7tozdwox",
+      "iqcjiyi9leldfzxt"
+    ],
     "sources": [
       {
         "id": "PZO1110",
@@ -142644,6 +142702,7 @@
     "level": 8,
     "name": "Angelic Aspect, Greater",
     "school": "trs",
+    "seeAlso": ["exwa9xra4u82j0sx"],
     "sources": [
       {
         "id": "PZO9431",
@@ -143588,6 +143647,7 @@
     "level": 9,
     "name": "Gate",
     "school": "con",
+    "seeAlso": ["q3st18udsalnyz5v"],
     "sources": [
       {
         "id": "PZO1110",
@@ -156061,6 +156121,7 @@
     "level": 3,
     "name": "Polymorph Familiar",
     "school": "trs",
+    "seeAlso": ["774kmgcb7ygviht0", "w88ddxpu89qcr5c0", "br37848gchetel0q"],
     "sources": [
       {
         "id": "PZO1129",
@@ -156404,6 +156465,7 @@
     "level": 9,
     "name": "False Resurrection, Greater",
     "school": "con",
+    "seeAlso": ["mxqi375ya2rka7cp"],
     "sources": [
       {
         "id": "PZO1134",
@@ -157163,6 +157225,7 @@
     "level": 9,
     "name": "Meteor Swarm",
     "school": "evo",
+    "seeAlso": ["6oq1wcryviik9ice"],
     "sources": [
       {
         "id": "PZO1110",
@@ -160405,6 +160468,7 @@
     "level": 4,
     "name": "Flame Steed",
     "school": "con",
+    "seeAlso": ["tuh5vc2bojaws3ig"],
     "sources": [
       {
         "id": "PZO9494",
@@ -161771,6 +161835,7 @@
     "level": 3,
     "name": "Magic Circle against Good",
     "school": "abj",
+    "seeAlso": ["71g6nmvy8qnodwyz"],
     "sources": [
       {
         "id": "PZO1110",

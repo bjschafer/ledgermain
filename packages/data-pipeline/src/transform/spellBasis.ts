@@ -1,14 +1,15 @@
 import type { Spell } from "@pf1/schema";
 
 /**
- * Finds the spells another spell's text is written against ("This spell
- * functions like lesser restoration, except that..."), whose own text a reader
- * needs beside it. The source names them in prose, never as links.
+ * Finds the spells another spell's text leans on. The source names them in
+ * prose, never as links, in two kinds of sentence:
  *
- * Only a sentence that defines the spell as a whole counts. A conditional one
- * ("If used on an undead creature, harm acts like heal") covers one use of the
- * spell, and a sentence about something it creates ("the servants function as
- * unseen servant spells") covers a part of it.
+ * - One that defines the spell as a whole ("This spell functions like lesser
+ *   restoration, except that..."). The reader needs that text beside this
+ *   one's: {@link Spell.basedOn}.
+ * - One about a single use of the spell ("If used against an undead creature,
+ *   heal instead acts like harm") or something it creates ("the servants
+ *   function as unseen servant spells"): {@link Spell.seeAlso}.
  */
 
 /** Openers that still leave the sentence about the whole spell. */
@@ -21,8 +22,39 @@ const VERB =
   String.raw`(?: (?:otherwise|exactly|just|much|similarly|identically|identical|similar))*` +
   String.raw` (?:as|like|to)(?: per)? (?:an? |the )?`;
 
+/**
+ * Any subject at all. The name is captured in a lookahead because one sentence
+ * can hold a second reference ("functions like magic circle against evil,
+ * except that it is similar to protection from law").
+ */
+const ANY_REFERENCE = new RegExp(
+  String.raw`\b(?:functions?|works?|acts?|operates?|behaves?|is|are|affected|treated)` +
+    String.raw`(?: (?:otherwise|exactly|just|much|instead|similarly|identically|identical|similar))*` +
+    String.raw` (?:as|like|(?<=(?:similar|similarly|identical|identically) )to)(?: per)?` +
+    String.raw` (?:an? |the )?(?=([^.\n;:(]{3,200}))`,
+  "gi",
+);
+
 /** Longest spell name worth trying, in words. */
 const MAX_NAME_WORDS = 8;
+
+/**
+ * Words that can follow a spell's name. Anything else makes the name part of
+ * another noun: "a light catapult", "the scrying sensor".
+ */
+const AFTER_NAME = new Set(
+  "spell spells and or but except save instead against as at for in on upon that to when with any depending".split(
+    " ",
+  ),
+);
+
+/** Names the source gets wrong, by {@link nameKey}. */
+const MISPRINTS: Record<string, string> = {
+  // Shapechange.
+  "beast form iv": "Beast Shape IV",
+};
+
+type NameIndex = ReadonlyMap<string, string>;
 
 function nameKey(text: string): string {
   return text
@@ -39,7 +71,7 @@ function splitQualifier(name: string): [base: string, qualifier: string] | null 
 }
 
 /** Every spelling prose uses for a spell name: "create lesser demiplane" and "lesser create demiplane" alike. */
-function buildNameIndex(spells: readonly Spell[]): Map<string, string> {
+function buildNameIndex(spells: readonly Spell[]): NameIndex {
   const index = new Map<string, string>();
   const add = (name: string, id: string) => {
     const key = nameKey(name);
@@ -52,6 +84,10 @@ function buildNameIndex(spells: readonly Spell[]): Map<string, string> {
     const [base, qualifier] = split;
     add(`${qualifier} ${base}`, spell.id);
     add(base.replace(" ", ` ${qualifier} `), spell.id);
+  }
+  for (const [misprint, name] of Object.entries(MISPRINTS)) {
+    const id = index.get(nameKey(name));
+    if (id) add(misprint, id);
   }
   return index;
 }
@@ -69,7 +105,22 @@ function proseLines(html: string): string {
     .replace(/[ \t]+/g, " ");
 }
 
-function directBasis(spell: Spell, index: ReadonlyMap<string, string>): string[] {
+/** The longest spell name `words` opens with, and the index of the word after it. */
+function nameAt(
+  words: readonly string[],
+  start: number,
+  index: NameIndex,
+): { id: string; end: number } | null {
+  for (let end = Math.min(start + MAX_NAME_WORDS, words.length); end > start; end--) {
+    const id = index.get(words.slice(start, end).join(" "));
+    if (id) return { id, end };
+  }
+  // "the spell dimension door", but "spell immunity" is a name in itself.
+  return words[start] === "spell" ? nameAt(words, start + 1, index) : null;
+}
+
+/** Spells this one's text defines it by as a whole. */
+function directBasis(spell: Spell, prose: string, index: NameIndex): string[] {
   const split = splitQualifier(spell.name);
   const ownNames = split ? [`${split[1]} ${split[0]}`, split[0]] : [spell.name];
   const subject = `(?:this(?: spell| power| effect)?|it|the spell|${ownNames.map(escapeRegExp).join("|")})`;
@@ -77,29 +128,52 @@ function directBasis(spell: Spell, index: ReadonlyMap<string, string>): string[]
     String.raw`(?:^|[.!?:)\n])\s*${LEAD}${subject}${VERB}([^.\n;:(]{3,90})`,
     "gi",
   );
-  const out: string[] = [];
-  for (const match of proseLines(spell.description ?? "").matchAll(sentence)) {
-    const words = nameKey(match[1]!).split(" ");
-    // "the spell dimension door", but "spell immunity" is a name in itself.
-    const id =
-      longestName(words, index) ?? (words[0] === "spell" && longestName(words.slice(1), index));
-    if (id && id !== spell.id && !out.includes(id)) out.push(id);
+  const out = new Set<string>();
+  for (const match of prose.matchAll(sentence)) {
+    const name = nameAt(nameKey(match[1]!).split(" "), 0, index);
+    if (name) out.add(name.id);
+  }
+  out.delete(spell.id);
+  return [...out];
+}
+
+/** Every spell this one says anything functions as, lists included, in reading order. */
+function allReferences(prose: string, index: NameIndex): Set<string> {
+  const out = new Set<string>();
+  for (const match of prose.matchAll(ANY_REFERENCE)) {
+    const words: string[] = [];
+    /** Indexes of the words a comma follows. */
+    const commas = new Set<number>();
+    for (const part of match[1]!.split(",")) {
+      const key = nameKey(part);
+      if (key) words.push(...key.split(" "));
+      commas.add(words.length - 1);
+    }
+    let at = 0;
+    for (;;) {
+      const name = nameAt(words, at, index);
+      if (!name) break;
+      let next = name.end;
+      const ended = next === words.length || commas.has(next - 1);
+      if (!ended && !AFTER_NAME.has(words[next]!)) break;
+      out.add(name.id);
+      // Carry on only through a list: "alter self, giant form II, and plant shape III".
+      if (!ended && !/^(?:and|or)$/.test(words[next]!)) break;
+      while (next < words.length && /^(?:and|or|an?|the)$/.test(words[next]!)) next++;
+      if (next >= words.length) break;
+      at = next;
+    }
   }
   return out;
 }
 
-function longestName(words: string[], index: ReadonlyMap<string, string>): string | undefined {
-  for (let n = Math.min(MAX_NAME_WORDS, words.length); n > 0; n--) {
-    const id = index.get(words.slice(0, n).join(" "));
-    if (id) return id;
-  }
-  return undefined;
-}
-
-/** Sets {@link Spell.basedOn} on every spell whose text defines it by another's. */
+/** Sets {@link Spell.basedOn} and {@link Spell.seeAlso} on every spell whose text names another that way. */
 export function applySpellBasis(spells: readonly Spell[]): void {
   const index = buildNameIndex(spells);
-  const direct = new Map(spells.map((spell) => [spell.id, directBasis(spell, index)]));
+  const prose = new Map(spells.map((spell) => [spell.id, proseLines(spell.description ?? "")]));
+  const direct = new Map(
+    spells.map((spell) => [spell.id, directBasis(spell, prose.get(spell.id)!, index)]),
+  );
   for (const spell of spells) {
     const chain = new Set<string>();
     const follow = (id: string) => {
@@ -111,5 +185,10 @@ export function applySpellBasis(spells: readonly Spell[]): void {
     };
     follow(spell.id);
     if (chain.size > 0) spell.basedOn = [...chain];
+
+    const others = [...allReferences(prose.get(spell.id)!, index)].filter(
+      (id) => id !== spell.id && !chain.has(id),
+    );
+    if (others.length > 0) spell.seeAlso = others;
   }
 }

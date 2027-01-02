@@ -168,15 +168,21 @@ function emit<T extends { id: string; name: string }>(
 
 const vendoredSpells = readBySlug<Spell>("spells.json");
 const spells: Record<string, SpellEntry> = {};
-for (const [id, { basedOn, ...spell }] of Object.entries(vendoredSpells.entries)) {
-  spells[id] = spell;
-  if (!basedOn) continue;
-  spells[id].bases = basedOn.map((foundryId) => {
-    const baseId = vendoredSpells.urlIds.get(foundryId);
-    const base = baseId && vendoredSpells.entries[baseId];
-    if (!base) throw new Error(`[build-ref-index] "${spell.name}" is based on no known spell`);
-    return { id: base.id, name: base.name, description: base.description ?? "" };
-  });
+const namedSpell = (foundryId: string): Spell => {
+  const urlId = vendoredSpells.urlIds.get(foundryId);
+  const spell = urlId && vendoredSpells.entries[urlId];
+  if (!spell) throw new Error(`[build-ref-index] a spell names unknown spell id ${foundryId}`);
+  return spell;
+};
+for (const [id, { basedOn, seeAlso, ...spell }] of Object.entries(vendoredSpells.entries)) {
+  const entry: SpellEntry = spell;
+  if (basedOn) {
+    entry.bases = basedOn
+      .map(namedSpell)
+      .map((base) => ({ id: base.id, name: base.name, description: base.description ?? "" }));
+  }
+  if (seeAlso) entry.related = seeAlso.map(namedSpell).map(({ id, name }) => ({ id, name }));
+  spells[id] = entry;
 }
 
 // Only the tags some spell lists: the index ships this map to every visitor.

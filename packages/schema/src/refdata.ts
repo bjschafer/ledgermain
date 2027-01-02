@@ -858,9 +858,15 @@ export interface Spell extends RefEntity {
    * functions like lesser restoration, except..."), nearest first and
    * including the ones those are written against in turn, so reading their
    * descriptions in order completes this one's. Only references that define the
-   * spell as a whole count, not one mode of it or something it creates.
+   * spell as a whole count; the rest are `seeAlso`.
    */
   basedOn?: string[];
+  /**
+   * Ids of the spells that one use of this spell, or something it creates,
+   * functions as ("If the form is that of a humanoid, the spell functions as
+   * alter self"), in reading order. Never repeats a `basedOn` id.
+   */
+  seeAlso?: string[];
 }
 
 export interface SpellAction {

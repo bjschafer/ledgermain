@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { detailHref, isPlainClick, navigateHash, printHref } from "../hooks/useHashRoute.js";
 import {
@@ -137,6 +137,14 @@ export function SpellView({
         ))}
         <Row label="Spell Resistance">{spell.sr ? capitalize(spell.sr) : null}</Row>
         <Row label="Class levels">{levels.length > 0 ? levels.join(", ") : null}</Row>
+        <Row label="See also">
+          {spell.related?.map((other, i) => (
+            <Fragment key={other.id}>
+              {i > 0 && " · "}
+              <a href={detailHref("spells", other.id)}>{other.name}</a>
+            </Fragment>
+          ))}
+        </Row>
       </div>
 
       <SpellText spell={spell} />
